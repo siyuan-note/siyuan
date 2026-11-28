@@ -6,7 +6,7 @@
 		"id": "20230304000547-ibldj1z",
 		"title": "Artificial Intelligence",
 		"type": "doc",
-		"updated": "20261029135500"
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-qss2syl",
-				"updated": "20261024164212"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -35,6 +35,125 @@
 				{
 					"Type": "NodeText",
 					"Data": "SiYuan provides AI editing, an AI agent, and semantic search. Before using them, configure the API providers and models required for your use case. The API base URL is read-only for official provider presets. Model aggregators, local services, and custom providers allow editing the address."
+				}
+			]
+		},
+		{
+			"ID": "20260804170015-z4c0bhs",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170015-z4c0bhs",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Note"
+				}
+			]
+		},
+		{
+			"ID": "20260804170016-pam6xty",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170016-pam6xty",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20260804170017-q91bhac",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170017-q91bhac",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170018-zmt2yvz",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170018-zmt2yvz",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Document text, images, or queries may be sent to the configured API provider"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170019-w8bodih",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170019-w8bodih",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170020-dm5734f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170020-dm5734f",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "External API calls may incur charges"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170021-ap0ekfa",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170021-ap0ekfa",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170022-oo2oq10",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170022-oo2oq10",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Keep API keys secure and verify the target and content before applying AI-generated changes"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -80,118 +199,17 @@
 			]
 		},
 		{
-			"ID": "20261015225720-okoj5kh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015225720-okoj5kh",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To use a ChatGPT account, open its provider configuration in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and select and save an account for this workspace on the current device. Credentials and account bindings stay on this device and are excluded from conf.json and settings exports."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-mi8ljln",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-mi8ljln",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Sign in and select an account separately on each device. Copying configuration then preserves the destination device’s bindings for existing providers. Select an account again after adding a provider or moving the workspace directory. After upgrading, select an account once more; existing sign-in credentials are retained."
-				}
-			]
-		},
-		{
 			"ID": "20260804170002-24z0hpx",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-24z0hpx",
-				"updated": "20261016202856"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "AI editing"
-				}
-			]
-		},
-		{
-			"ID": "20260804170003-yv7k3qb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170003-yv7k3qb",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI editing processes selected text for tasks such as continuation, summarization, translation, and polishing. Enter a one-time instruction in the top field and select Use to run it without saving it as a custom action. On desktop, Enter runs the instruction and Shift+Enter inserts a new line; on mobile, use the Use button. The separate search field filters common and saved actions. To save an instruction for reuse, choose Custom action... and save it there. On mobile, the result panel displays the AI-generated label in its header."
-				}
-			]
-		},
-		{
-			"ID": "20261123193455-ifou442",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261123193455-ifou442",
-				"updated": "20261123193455"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI Edit"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", choose the default model and reasoning effort for AI editing. The Default effort leaves the choice to the model. Changing either option in the result panel regenerates the current task with that selection."
 				}
 			]
 		},
@@ -203,7 +221,7 @@
 			},
 			"Properties": {
 				"id": "20260804170004-9yg5i8j",
-				"updated": "20261016202856"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -276,7 +294,7 @@
 					},
 					"Properties": {
 						"id": "20260804170007-dt1vz1z",
-						"updated": "20260804180000"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -284,12 +302,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170008-nqia67b",
-								"updated": "20260804180000"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Select the model used by the editor in "
+									"Data": "Choose the default model for this editing task in "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -312,7 +330,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Editor"
+									"TextMarkTextContent": "AI Edit"
 								}
 							]
 						}
@@ -332,7 +350,7 @@
 					},
 					"Properties": {
 						"id": "20260804170009-l87zz79",
-						"updated": "20261016202856"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -340,21 +358,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170010-wxcjvxu",
-								"updated": "20261016202856"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/AI writing"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to open the writing dialog. For AI editing, select text and choose "
+									"Data": "Select a short passage you can send to the provider. Choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -363,11 +372,48 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in the selection toolbar or choose it from the block menu. Copy the result, insert it after the source, retry, or stop generation. AI editing includes source block IDs and sends nearby text as context when editing a selection. Drag the header to move the panel or drag its lower-right corner to resize it. Double-click the header to restore its default size and follow the source again. On mobile, drag the top edge of the bottom panel to adjust its height. To revise the result, choose Continue in Agent Chat. The new session includes the original request, its source text, and the result. While the source editor is open, you can insert a later reply at the original location"
+									"Data": " in the selection toolbar or block menu, enter “Summarize this passage in one sentence,” and select "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Use"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Check that the result preserves the meaning before copying it or inserting it after the source block. Retry or stop if needed. The model receives source block IDs and, for a selection, nearby text as context"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-9oa3sei",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-9oa3sei",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To start writing from a blank position, use /AI writing to open the writing dialog."
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-b6dkvin",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-b6dkvin",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To revise the result further, choose Continue in Agent Chat. The new session receives the original request, source text and existing result. While the source editor remains open, you can insert a later reply at the original location."
 				}
 			]
 		},
@@ -572,121 +618,118 @@
 			]
 		},
 		{
-			"ID": "20260804170015-z4c0bhs",
+			"ID": "20261128145745-976na7t",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804170015-z4c0bhs",
-				"updated": "20260804180000"
+				"id": "20261128145745-976na7t",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Note"
+					"Data": "Reference: reusable actions, models and accounts"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804170003-yv7k3qb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170003-yv7k3qb",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI editing processes selected text for tasks such as continuation, summarization, translation, and polishing. Enter a one-time instruction in the top field and select Use to run it without saving it as a custom action. On desktop, Enter runs the instruction and Shift+Enter inserts a new line; on mobile, use the Use button. The separate search field filters common and saved actions. To save an instruction for reuse, choose Custom action... and save it there. On mobile, the result panel displays the AI-generated label in its header."
 				}
 			]
 		},
 		{
-			"ID": "20260804170016-pam6xty",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261123193455-ifou442",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170016-pam6xty",
-				"updated": "20260804180000"
+				"id": "20261123193455-ifou442",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"ID": "20260804170017-q91bhac",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170017-q91bhac",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170018-zmt2yvz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170018-zmt2yvz",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Document text, images, or queries may be sent to the configured API provider"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "In "
 				},
 				{
-					"ID": "20260804170019-w8bodih",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170019-w8bodih",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170020-dm5734f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170020-dm5734f",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "External API calls may incur charges"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
 				},
 				{
-					"ID": "20260804170021-ap0ekfa",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170021-ap0ekfa",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170022-oo2oq10",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170022-oo2oq10",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Keep API keys secure and verify the target and content before applying AI-generated changes"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI Edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose the default model and reasoning effort for AI editing. The Default effort leaves the choice to the model. Changing either option in the result panel regenerates the current task with that selection."
+				}
+			]
+		},
+		{
+			"ID": "20261015225720-okoj5kh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015225720-okoj5kh",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To use a ChatGPT account, open its provider configuration in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select and save an account for this workspace on the current device. Credentials and account bindings stay on this device and are excluded from conf.json and settings exports."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-mi8ljln",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-mi8ljln",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Sign in and select an account separately on each device. Copying configuration then preserves the destination device’s bindings for existing providers. Select an account again after adding a provider or moving the workspace directory. After upgrading, select an account once more; existing sign-in credentials are retained."
 				}
 			]
 		}

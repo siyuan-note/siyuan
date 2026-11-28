@@ -6,9 +6,85 @@
 		"id": "20230422120236-58nari9",
 		"title": "資料可用性保障",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261128142011"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-y4h9m9r",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-y4h9m9r",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先選擇要保護或找回的內容"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142011-89o91we",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-89o91we",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "誤改一篇文件時，先查文件歷史；要復原較大範圍的資料狀態時，再檢查快照範圍。自動儲存、歷史和快照各有用途，都不能取代裝置之外的獨立備份。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-rztmjf9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-rztmjf9",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復原步驟與範圍請參閱："
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122707-8cr09co",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資料歷史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220708102441-u6wopo9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資料備份"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-crytw01",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "加密筆記本"
+				}
+			]
+		},
 		{
 			"ID": "20230422120301-fq8ivta",
 			"Type": "NodeHeading",
@@ -479,7 +555,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120301-b5cgc38",
-				"updated": "20230422120301"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -493,12 +569,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120301-gs54x5s",
-				"updated": "20230422120301"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通過以上保障措施，希望你不再對資料可用性方面產生太多顧慮，請放心使用。"
+					"Data": "定期確認備份是否存在、時間是否合適，以及復原所需金鑰是否可用。發現異常時，先保留現有資料，再依相應復原流程操作。"
 				}
 			]
 		},

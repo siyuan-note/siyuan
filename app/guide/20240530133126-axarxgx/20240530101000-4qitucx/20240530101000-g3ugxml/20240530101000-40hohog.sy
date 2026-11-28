@@ -7,7 +7,7 @@
 		"id": "20240530101000-40hohog",
 		"title": "ブラウザ",
 		"type": "doc",
-		"updated": "20261117222105"
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-vn1tvf6",
 				"id": "20240530101000-yllodqo",
-				"updated": "20261024164212"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -25,6 +25,21 @@
 					"Data": "ブラウザでの使い方"
 				}
 			]
+		},
+		{
+			"ID": "20261128145745-xcpy0as",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-xcpy0as",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "このコンピューターのブラウザーで開く"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20240530101000-jea0mtn",
@@ -87,223 +102,16 @@
 			]
 		},
 		{
-			"ID": "20240530101000-8fajyrp",
+			"ID": "20261128145745-n2ccb9w",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-ehzd9yn",
-				"id": "20240530101000-8fajyrp",
-				"updated": "20261024164212"
+				"id": "20261128145745-n2ccb9w",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同じ LAN の別端末から利用するには、まず画面ロックパスワードまたは有効な"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190003-oidcja1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC ログイン"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "を設定し、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "認証"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "サーバー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ネットワークサービス"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を有効にして、アプリ終了後に SiYuan を開き直します。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-x2i8slx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-x2i8slx",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "アドレスの "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "127.0.0.1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " をカーネルのあるコンピューターの LAN IP に置き換え、表示されたポートをそのまま使用します。ファイアウォールでもそのポートを許可してください。インターネット経由では次の方法で公開できます："
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ve769rz",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"ID": "20240530101000-yddq6s5",
-				"id": "20240530101000-ve769rz",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-bpe32wv",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-6ss8ui4",
-						"id": "20240530101000-bpe32wv",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-bd4p584",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-nrfqxud",
-								"id": "20240530101000-bd4p584",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "NAT トラバーサル技術を利用してローカルカーネルサービスを公衆ネットワークに公開する (比較的面倒で不安定なため推奨しません)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-fdqpeu8",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-r2ydp2p",
-						"id": "20240530101000-fdqpeu8",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-e25wxs7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-11mpu9p",
-								"id": "20240530101000-e25wxs7",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "独自の SiYuan Server を構築する (推奨)"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ak3x2ah",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-qoaep8q",
-				"id": "20240530101000-ak3x2ah",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "これらの 2 つの解決策に着手する前に、まず SiYuan の"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/siyuan",
-					"TextMarkTextContent": "技術アーキテクチャ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "を理解することから始めてください。"
-				}
-			]
-		},
-		{
-			"ID": "20260903150000-kmzwzmc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260903150000-kmzwzmc",
-				"updated": "20260903150000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デスクトップ版からリモートカーネルに接続する方法については、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260903150000-hpfmx4t",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "リモートカーネルへの接続"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "を参照してください。"
+					"Data": "ログイン後、そのカーネルのワークスペースにあるノートブックと文書が表示されることを確認します。ブラウザーは同じサーバーデータを使用します。ページを閉じてもカーネルは停止しません。引き続きアクセスするにはカーネルを起動したままにしてください。"
 				}
 			]
 		},
@@ -314,7 +122,7 @@
 			"Properties": {
 				"ID": "20240530101000-zvy840s",
 				"id": "20240530101000-b6ssy52",
-				"updated": "20261024161816"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -411,6 +219,326 @@
 			}
 		},
 		{
+			"ID": "20261128145745-6ex7a1b",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-6ex7a1b",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同じ LAN の別の端末で開く"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-8fajyrp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-ehzd9yn",
+				"id": "20240530101000-8fajyrp",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同じ LAN の別端末から利用するには、まず画面ロックパスワードまたは有効な"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190003-oidcja1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC ログイン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を設定し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "認証"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "サーバー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ネットワークサービス"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にして、アプリ終了後に SiYuan を開き直します。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-x2i8slx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-x2i8slx",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "アドレスの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "127.0.0.1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をカーネルのあるコンピューターの LAN IP に置き換え、表示されたポートをそのまま使用します。ファイアウォールでもそのポートを許可してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-hy7joz5",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-hy7joz5",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "インターネット公開とデスクトップからの接続"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-ve769rz",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"ID": "20240530101000-yddq6s5",
+				"id": "20240530101000-ve769rz",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20240530101000-bpe32wv",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"ID": "20240530101000-6ss8ui4",
+						"id": "20240530101000-bpe32wv",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-bd4p584",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-nrfqxud",
+								"id": "20240530101000-bd4p584",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "NAT トラバーサル技術を利用してローカルカーネルサービスを公衆ネットワークに公開する (比較的面倒で不安定なため推奨しません)"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-fdqpeu8",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"ID": "20240530101000-r2ydp2p",
+						"id": "20240530101000-fdqpeu8",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-e25wxs7",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-11mpu9p",
+								"id": "20240530101000-e25wxs7",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "独自の SiYuan Server を構築する (推奨)"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-ak3x2ah",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-qoaep8q",
+				"id": "20240530101000-ak3x2ah",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "これらの 2 つの解決策に着手する前に、まず SiYuan の"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan",
+					"TextMarkTextContent": "技術アーキテクチャ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を理解することから始めてください。"
+				}
+			]
+		},
+		{
+			"ID": "20260903150000-kmzwzmc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260903150000-kmzwzmc",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップ版からリモートカーネルに接続する方法については、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260903150000-hpfmx4t",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "リモートカーネルへの接続"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を参照してください。"
+				}
+			]
+		},
+		{
+			"ID": "20260804120301-oidclog",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260804120301-oidclog",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "OIDC ログイン"
+				}
+			]
+		},
+		{
+			"ID": "20260804190503-oidcrf4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804190503-oidcrf4",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "プロバイダー、コールバック URL、クレームルール、各クライアントでのログイン、Docker 設定、トラブルシューティングについては、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190003-oidcja1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC ログイン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を参照してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-2p4s3mn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-2p4s3mn",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：ロック画面の壁紙"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261022093855-jx42i28",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022093855-jx42i28",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "壁紙は現在のワークスペースに保存され、ノートの同期や設定のエクスポートには含まれません。認証ページにアクセスできる人はログイン前でも画像を見られるため、機密情報を含む画像は選ばないでください。"
+				}
+			]
+		},
+		{
 			"ID": "20261022093855-2gm31el",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -494,60 +622,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " を押すと壁紙と時刻の画面に戻り、入力済みのパスワードと画像認証コードは保持されます。表示と復帰には短いアニメーションが付き、システムで視差効果を減らす設定が有効な場合は直接切り替わります。"
-				}
-			]
-		},
-		{
-			"ID": "20261022093855-jx42i28",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022093855-jx42i28",
-				"updated": "20261022093855"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "壁紙は現在のワークスペースに保存され、ノートの同期や設定のエクスポートには含まれません。認証ページにアクセスできる人はログイン前でも画像を見られるため、機密情報を含む画像は選ばないでください。"
-				}
-			]
-		},
-		{
-			"ID": "20260804120301-oidclog",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804120301-oidclog",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "OIDC ログイン"
-				}
-			]
-		},
-		{
-			"ID": "20260804190503-oidcrf4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804190503-oidcrf4",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "プロバイダー、コールバック URL、クレームルール、各クライアントでのログイン、Docker 設定、トラブルシューティングについては、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190003-oidcja1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC ログイン"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "を参照してください。"
 				}
 			]
 		}

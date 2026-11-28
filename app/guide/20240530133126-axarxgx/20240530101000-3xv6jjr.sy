@@ -8,7 +8,7 @@
 		"id": "20240530101000-3xv6jjr",
 		"title": "プライバシーポリシーと利用規約",
 		"type": "doc",
-		"updated": "20250620101517"
+		"updated": "20261128160020"
 	},
 	"Children": [
 		{
@@ -16,14 +16,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250620101426-a90bax2",
-				"updated": "20250620101515"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/en/privacy.html",
-					"TextMarkTextContent": "プライバシーポリシー"
+					"TextMarkTextContent": "プライバシーポリシー（英語）"
 				}
 			]
 		},
@@ -32,14 +32,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250620101426-xt512s3",
-				"updated": "20250620101517"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/en/eula.html",
-					"TextMarkTextContent": "利用規約"
+					"TextMarkTextContent": "利用規約（英語）"
 				}
 			]
 		},

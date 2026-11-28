@@ -7,7 +7,7 @@
 		"id": "20261122113000-2riheq6",
 		"title": "Политика конфиденциальности и пользовательское соглашение",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261128160020"
 	},
 	"Children": [
 		{
@@ -15,14 +15,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ki4ngt4",
-				"updated": "20261122113000"
+				"updated": "20261128160201"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/privacy.html",
-					"TextMarkTextContent": "Политика конфиденциальности SiYuan"
+					"TextMarkTextContent": "Политика конфиденциальности SiYuan (на китайском)"
 				}
 			]
 		},
@@ -31,14 +31,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-43o41h8",
-				"updated": "20261122113000"
+				"updated": "20261128160201"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/eula.html",
-					"TextMarkTextContent": "Пользовательское соглашение SiYuan"
+					"TextMarkTextContent": "Пользовательское соглашение SiYuan (на китайском)"
 				}
 			]
 		},

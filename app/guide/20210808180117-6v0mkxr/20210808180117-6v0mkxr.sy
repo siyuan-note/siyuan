@@ -8,7 +8,7 @@
 		"id": "20210808180117-6v0mkxr",
 		"title": "SiYuan User Guide",
 		"type": "doc",
-		"updated": "20210808180117"
+		"updated": "20261128160510"
 	},
 	"Children": [
 		{
@@ -16,8 +16,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260722113840-ab93cmj",
-				"updated": "20260722113840"
-			}
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For your first note or a topic-based route to an operation, start here: "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200923234011-ieuun1p",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Please Start Here"
+				}
+			]
 		}
 	]
 }

@@ -6,7 +6,7 @@
 		"id": "20260920123707-taf3ttd",
 		"title": "Decision model",
 		"type": "doc",
-		"updated": "20261024164212"
+		"updated": "20261128151227"
 	},
 	"Children": [
 		{
@@ -53,11 +53,54 @@
 			]
 		},
 		{
+			"ID": "20260920123707-5yw9ara",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260920123707-5yw9ara",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Content and permissions"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260920122941-fvzl2j1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920122941-fvzl2j1",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Turning on the switch alone does not send requests or incur usage charges. Requests are sent to the selected decision service only when you manually run a connection test or use a decision tool, and charges may apply."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-9nilhhu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-9nilhhu",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Tool calls follow the existing capability confirmation policy. Encrypted notebooks must be unlocked; encrypted sources also require their notebook ID, and their selected content is sent in readable form."
+				}
+			]
+		},
+		{
 			"ID": "20260920123707-gv610zn",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-gv610zn",
-				"updated": "20261024161816"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -109,6 +152,107 @@
 			]
 		},
 		{
+			"ID": "20261024161816-daiwg5v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-daiwg5v",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After enabling the feature, you can manually run a connection test using the complete draft settings and a fixed sample; it does not read notes. Testing does not save settings or change the active provider. A successful test checks the connection and basic protocol, not answer quality."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-yk3j0rj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-yk3j0rj",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Try a classification or rating"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128151227-nd2j6lu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-nd2j6lu",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After configuring and selecting a provider, reference one or two ordinary notes in the agent. Explicitly request the decision model and define the criterion, for example: “Classify these by whether they contain an actionable next step, and explain each result.” Check each result, failed or unprocessed item against the source. A successful connection test does not establish rating quality."
+				}
+			]
+		},
+		{
+			"ID": "20260920123707-nuj8zg2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260920123707-nuj8zg2",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Understanding results"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260920122941-falzyb0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920122941-falzyb0",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The main model still understands the request, handles complex reasoning and tool selection, and prepares the final answer. Scores may fall between rubric levels, and probabilities or confidence do not guarantee correctness. Failed and unprocessed items are reported separately; completed items are retained and requests are not automatically retried."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-tupybu0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-tupybu0",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Switching providers affects new requests; a batch already in progress keeps its original provider settings. Errors or refusals are not treated as zero scores or negative answers, and failures never silently switch to another provider."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-fk0fb4p",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-fk0fb4p",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: provider settings, input limits, and usage"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024161816-1u39xqw",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -141,7 +285,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261023110951-npg7ag9",
-				"updated": "20261024164212"
+				"updated": "20261128151248"
 			},
 			"Children": [
 				{
@@ -149,7 +293,7 @@
 					"Data": "Inputs and limits"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261023110951-2reof0v",
@@ -194,45 +338,16 @@
 			]
 		},
 		{
-			"ID": "20260920123707-nuj8zg2",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260920123707-nuj8zg2",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Understanding results"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260920122941-falzyb0",
+			"ID": "20261128151227-dnm3emv",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260920122941-falzyb0",
-				"updated": "20261024161816"
+				"id": "20261128151227-dnm3emv",
+				"updated": "20261128151227"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The main model still understands the request, handles complex reasoning and tool selection, and prepares the final answer. Scores may fall between rubric levels, and probabilities or confidence do not guarantee correctness. Failed and unprocessed items are reported separately; completed items are retained and requests are not automatically retried."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-tupybu0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-tupybu0",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Switching providers affects new requests; a batch already in progress keeps its original provider settings. Errors or refusals are not treated as zero scores or negative answers, and failures never silently switch to another provider. OpenAI automatically caches eligible identical shared input prefixes of at least 1,024 tokens; question content does not count toward this threshold."
+					"Data": "OpenAI automatically caches eligible identical shared input prefixes of at least 1,024 tokens; question content does not count toward this threshold."
 				}
 			]
 		},
@@ -247,63 +362,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Cache reads and writes are already included in the returned input token usage and must not be added again. Cache writes may incur charges, and reuse is not guaranteed."
-				}
-			]
-		},
-		{
-			"ID": "20260920123707-5yw9ara",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260920123707-5yw9ara",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Content and permissions"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260920122941-fvzl2j1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920122941-fvzl2j1",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Turning on the switch alone does not send requests or incur usage charges. Requests are sent to the selected decision service only when you manually run a connection test or use a decision tool, and charges may apply."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-9nilhhu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-9nilhhu",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Tool calls follow the existing capability confirmation policy. Encrypted notebooks must be unlocked; encrypted sources also require their notebook ID, and their selected content is sent in readable form."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-daiwg5v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-daiwg5v",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "After enabling the feature, you can manually run a connection test using the complete draft settings and a fixed sample; it does not read notes. Testing does not save settings or change the active provider. A successful test checks the connection and basic protocol, not answer quality."
 				}
 			]
 		},

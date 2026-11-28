@@ -6,9 +6,93 @@
 		"id": "20211226122707-8cr09co",
 		"title": "資料歷史",
 		"type": "doc",
-		"updated": "20261102161000"
+		"updated": "20261128141055"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-pfklw19",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-pfklw19",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先確定要復原什麼"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-asj3k7z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-asj3k7z",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只想找回某篇文件或資源文件：開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料歷史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件歷史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，找到所需時間的記錄，先預覽可預覽的內容。回滾會覆蓋對應的現有文件；先保存仍需保留的新內容，再確認回滾。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-x3b32h4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-x3b32h4",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "需要復原工作空間的資料狀態時，查看 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的檔案及內容，確認快照包含哪些資料。回滾會以該快照的資料替換現有資料；先另行保存仍需保留的新內容。文件歷史用於復原對應文件，資料快照用於復原快照範圍內的資料；不要將倉庫中的單一檔案複製到 data 中當作快照復原。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-hchm8ps",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-hchm8ps",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "加密內容需要原筆記本及相符的金鑰條件。復原已刪除的加密筆記本與復原一篇文件不同，請先閱讀下方的金鑰和筆記本要求。復原後開啟目標文件與附件核對結果；不要僅憑列表出現記錄就判定已完成。"
+				}
+			]
+		},
 		{
 			"ID": "20220501135134-xpy851g",
 			"Type": "NodeHeading",

@@ -6,16 +6,73 @@
 		"id": "20261122113000-pocthw9",
 		"title": "Синхронизация данных",
 		"type": "doc",
-		"updated": "20261126150544"
+		"updated": "20261128092802"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-6wglw65",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-6wglw65",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Выберите исходную ситуацию"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-gme2cgt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-gme2cgt",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Первая настройка: на устройстве с полным набором заметок выполните описанные ниже действия — инициализируйте ключ хранилища, выберите облачное хранилище и завершите синхронизацию. До подключения других устройств сохраните пригодную для восстановления резервную копию."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-l6vrsqy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-l6vrsqy",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Подключение другого устройства: сначала завершите синхронизацию исходного устройства, затем настройте на новом ту же цель синхронизации и соответствующий ключ. Если на новом устройстве тоже есть нужные заметки, сохраните резервную копию и проверьте направление синхронизации до любых операций перезаписи."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-7h13uwd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-7h13uwd",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Проверьте результат: создайте небольшой тестовый документ на одном устройстве, синхронизируйте его, затем выполните синхронизацию на другом и откройте документ. Проверьте также нужные ресурсы. При загрузке по требованию отсутствие локальной копии вложения само по себе не означает сбой синхронизации заметки. При ошибках или конфликтах следуйте соответствующему разделу ниже, не очищая данные и не создавая ключи заново многократно."
+				}
+			]
+		},
 		{
 			"ID": "20261122113000-5aeltcd",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-5aeltcd",
-				"updated": "20261122113000"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -62,12 +119,203 @@
 			]
 		},
 		{
+			"ID": "20261122113000-zrtqcuz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-zrtqcuz",
+				"updated": "20261128173117"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Примечание"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​​:"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-xiypcky",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-xiypcky",
+				"updated": "20261128173117"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-hxr1kz3",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-hxr1kz3",
+						"updated": "20261128173117"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-z9s008o",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-z9s008o",
+								"updated": "20261128173117"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Не используйте сторонние облачные диски для синхронизации одновременно с синхронизацией SiYuan — это может привести к повреждению данных"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-95a7q5f",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-95a7q5f",
+						"updated": "20261128173117"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-ewtjg21",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-ewtjg21",
+								"updated": "20261128173117"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "SiYuan автоматически проверяет, не находится ли рабочая область в каталоге стороннего сервиса синхронизации, и при обнаружении принудительно завершает работу для предотвращения повреждения данных"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-86jnjoh",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-86jnjoh",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-zh3g84x",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-zh3g84x",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Перед включением синхронизации убедитесь, что системное время на всех участвующих устройствах совпадает"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-0kk9m69",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-0kk9m69",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-72esvif",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-72esvif",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "При большом объёме данных рекомендуется через "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Приложение"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Данные"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Экспорт Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " экспортировать пакет данных, перенести его на новое устройство, выполнить на той же странице настроек "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Импорт Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​, а затем настроить синхронизацию"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-6gzmqns",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-6gzmqns",
-				"updated": "20261126150544"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -210,141 +458,6 @@
 									"TextMarkBlockRefID": "20261122113000-0bkxtqb",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "игнорируемые файлы"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-zrtqcuz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-zrtqcuz",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​​:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-xiypcky",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-xiypcky",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-86jnjoh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-86jnjoh",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-zh3g84x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-zh3g84x",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перед включением синхронизации убедитесь, что системное время на всех участвующих устройствах совпадает"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-0kk9m69",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-0kk9m69",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-72esvif",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-72esvif",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "При большом объёме данных рекомендуется через "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Экспорт Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " экспортировать пакет данных, перенести его на новое устройство, выполнить на той же странице настроек "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Импорт Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, а затем настроить синхронизацию"
 								}
 							]
 						}
@@ -1730,7 +1843,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-51e5n3u",
-				"updated": "20261122113000"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -1746,7 +1859,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-03upqa1",
-				"updated": "20261122113000"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -1772,62 +1885,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "При внезапной потере сети (например, переход в спящий режим или выключение устройства) синхронизация не запускается — нажмите кнопку синхронизации вручную"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-hxr1kz3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-hxr1kz3",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-z9s008o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-z9s008o",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Не используйте сторонние облачные диски для синхронизации одновременно с синхронизацией SiYuan — это может привести к повреждению данных"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-95a7q5f",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-95a7q5f",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ewtjg21",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ewtjg21",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan автоматически проверяет, не находится ли рабочая область в каталоге стороннего сервиса синхронизации, и при обнаружении принудительно завершает работу для предотвращения повреждения данных"
 								}
 							]
 						}

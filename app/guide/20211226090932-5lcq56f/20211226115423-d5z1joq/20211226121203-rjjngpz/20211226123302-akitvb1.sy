@@ -6,7 +6,7 @@
 		"id": "20211226123302-akitvb1",
 		"title": "導入和導出",
 		"type": "doc",
-		"updated": "20261104002100"
+		"updated": "20261128144007"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223850-m1y2b2z",
-				"updated": "20261024163013"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -25,12 +25,26 @@
 			]
 		},
 		{
+			"ID": "20261128144007-1j7k7dq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-1j7k7dq",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先按目標選擇格式：將通用筆記帶入思源用 Markdown；保留思源文檔的區塊屬性和資源用 .sy.zip；將既有 Data 匯出檔匯入目前工作空間用 Data。Data 涉及相同路徑的覆寫，操作前請先讀本節風險說明。"
+				}
+			]
+		},
+		{
 			"ID": "20220511185953-vjaca7x",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511185953-vjaca7x",
-				"updated": "20261024163013"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -44,26 +58,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223850-jevugyb",
-				"updated": "20261024161440"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可匯入 Markdown 檔案或資料夾。遷移其他軟體的資料時，可先匯出為 Markdown；對於提供專用匯入入口的來源，也可使用對應入口。匯入前請核對資源檔案路徑和擴充語法。"
-				}
-			]
-		},
-		{
-			"ID": "20261002211013-g6lzmsj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002211013-g6lzmsj",
-				"updated": "20261002211013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "導入 Markdown 時，[^note]: 形式的註腳定義會轉換為獨立的有序清單項目，正文中的 [^note] 會轉換為上標區塊引用。點擊引用可開啟定義，透過定義的反向連結可返回引用它的正文區塊。註腳中的多個段落會保留在同一清單項目內。沒有對應定義的註腳不產生區塊引用，程式碼範例和跳脫的註腳語法保留為字面文字。"
+					"Data": "在文檔樹中開啟目標筆記本或文檔的選單，選擇「導入」中的 Markdown 入口。桌面本機檔案入口支援選擇檔案或資料夾；也可使用 Markdown .zip 匯入壓縮檔。準備檔案時保留圖片等資源的相對目錄，不要只複製正文檔案。匯入後，在目標位置開啟文檔，檢查正文、圖片和連結，再處理原始資料。"
 				}
 			]
 		},
@@ -211,12 +211,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511185951-ewyusg9",
-				"updated": "20260809232000"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Data"
+				}
+			]
+		},
+		{
+			"ID": "20220511185951-ri1606s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220511185951-ri1606s",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "操作前先備份目前資料並保留原壓縮檔。Data 匯入會寫入目前工作空間；選擇覆寫時，相同路徑的現有檔案會被取代。它匯出的是 data 資料夾，不是包含設定和歷史儲存庫的整個工作空間副本。"
 				}
 			]
 		},
@@ -295,7 +309,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220511185951-6u87zb5",
-				"updated": "20220511185951"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -363,7 +377,7 @@
 					},
 					"Properties": {
 						"id": "20220511185951-jdwhcid",
-						"updated": "20220511185951"
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -371,39 +385,16 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220511185951-dklepzb",
-								"updated": "20220511185951"
+								"updated": "20261128144007"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "已有的文件不做任何處理"
+									"Data": "壓縮檔中沒有、僅在目標工作空間中存在的檔案予以保留"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20220511185951-ri1606s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220511185951-ri1606s",
-				"updated": "20220511185951"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​：使用前請務必留意，避免已有資料被覆蓋無法恢復。"
 				}
 			]
 		},
@@ -507,12 +498,26 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223850-ar008cn",
-				"updated": "20261016200946"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "導出"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-4smniml",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-4smniml",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "供他人閱讀可選擇 PDF；繼續在其他編輯器中處理可選擇 Markdown、HTML 或 Word；在思源之間轉移文檔並保留區塊屬性可選擇 .sy.zip。匯出後開啟產生的檔案，檢查內容與資源；需要包含子文檔或關聯文檔時，先檢查下面的範圍選項。"
 				}
 			]
 		},
@@ -610,7 +615,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220317223850-k4b4s53",
-				"updated": "20261016200946"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -666,7 +671,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220317223850-aq77u1h",
-				"updated": "20220317223850"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -678,7 +683,7 @@
 					},
 					"Properties": {
 						"id": "20220317223850-pf0tfuv",
-						"updated": "20220317223850"
+						"updated": "20261128144607"
 					},
 					"Children": [
 						{
@@ -692,34 +697,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Markdown"
-								}
-							]
-						},
-						{
-							"ID": "20261108001000-75f0e0f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261108001000-75f0e0f",
-								"updated": "20261108001000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "匯出"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中的「匯出 Markdown 包含標題區塊自動編號」預設關閉：複製和匯出 Markdown 時省略編號，但不修改文件或編輯器設定。開啟後，文件啟用編號時 Markdown 輸出會包含編號。複製直接沿用此持久設定，不彈出編號選擇視窗；其他匯出格式不受影響。"
 								}
 							]
 						}
@@ -877,6 +854,49 @@
 			]
 		},
 		{
+			"ID": "20261128144007-mio1ssm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-mio1ssm",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：匯出排版選項"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261108001000-75f0e0f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108001000-75f0e0f",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "匯出"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的「匯出 Markdown 包含標題區塊自動編號」預設關閉：複製和匯出 Markdown 時省略編號，但不修改文件或編輯器設定。開啟後，文件啟用編號時 Markdown 輸出會包含編號。複製直接沿用此持久設定，不彈出編號選擇視窗；其他匯出格式不受影響。"
+				}
+			]
+		},
+		{
 			"ID": "20261015174914-be7kaig",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1002,6 +1022,35 @@
 				{
 					"Type": "NodeText",
 					"Data": " 中有一些選項可以進行導出處理配置，細節請參考該界面上的提示信息。"
+				}
+			]
+		},
+		{
+			"ID": "20261128144007-kc79w5u",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-kc79w5u",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：Markdown 轉換規則"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002211013-g6lzmsj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002211013-g6lzmsj",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "導入 Markdown 時，[^note]: 形式的註腳定義會轉換為獨立的有序清單項目，正文中的 [^note] 會轉換為上標區塊引用。點擊引用可開啟定義，透過定義的反向連結可返回引用它的正文區塊。註腳中的多個段落會保留在同一清單項目內。沒有對應定義的註腳不產生區塊引用，程式碼範例和跳脫的註腳語法保留為字面文字。"
 				}
 			]
 		}

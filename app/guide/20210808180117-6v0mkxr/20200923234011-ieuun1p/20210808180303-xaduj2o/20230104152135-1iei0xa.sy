@@ -6,7 +6,7 @@
 		"id": "20230104152135-1iei0xa",
 		"title": "Share a document to the community",
 		"type": "doc",
-		"updated": "20260809232000"
+		"updated": "20261128160020"
 	},
 	"Children": [
 		{
@@ -39,239 +39,85 @@
 			]
 		},
 		{
-			"ID": "20230104152142-ffu9ddj",
+			"ID": "20230104152142-9t7oojd",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20230104152142-ffu9ddj",
-				"updated": "20260809232000"
+				"id": "20230104152142-9t7oojd",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Note"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "How to use"
+					"Data": "​"
 				}
 			]
 		},
 		{
-			"ID": "20230104152142-5whzbmo",
+			"ID": "20230104152142-l7x5k2g",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20230104152142-5whzbmo",
-				"updated": "20260809232000"
+				"id": "20230104152142-l7x5k2g",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
-					"ID": "20230104152142-i2xkriy",
+					"ID": "20230104152142-z9vvov0",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230104152142-i2xkriy",
+						"id": "20230104152142-z9vvov0",
 						"updated": "20260809232000"
 					},
 					"Children": [
 						{
-							"ID": "20230104152142-sjznahd",
+							"ID": "20230104152142-2uwf36x",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230104152142-sjznahd",
+								"id": "20230104152142-2uwf36x",
 								"updated": "20260809232000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "You need to register and log in to your SiYuan account"
+									"Data": "The community may require points for publishing; refer to its point rules"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20230104152142-r0zanmc",
+					"ID": "20230104152142-b5o3qpm",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230104152142-r0zanmc",
-						"updated": "20260809232000"
+						"id": "20230104152142-b5o3qpm",
+						"updated": "20230104152253"
 					},
 					"Children": [
 						{
-							"ID": "20230104152142-9hf2y34",
+							"ID": "20230104152142-ozxm2wp",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230104152142-9hf2y34",
-								"updated": "20260809232000"
+								"id": "20230104152142-ozxm2wp",
+								"updated": "20230104152253"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Click the editor "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ menu "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Share to community"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"ID": "20230104152142-zehcrat",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20230104152142-zehcrat",
-								"updated": "20230104152204"
-							},
-							"Children": [
-								{
-									"ID": "20230104152142-3b86zbu",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230104152142-3b86zbu",
-										"updated": "20230104152204"
-									},
-									"Children": [
-										{
-											"ID": "20230104152142-rb6w1rn",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230104152142-rb6w1rn",
-												"updated": "20230104152204"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Document title as post title"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230104152142-o8p2qb9",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230104152142-o8p2qb9",
-										"updated": "20230104152142"
-									},
-									"Children": [
-										{
-											"ID": "20230104152142-8hhweqd",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230104152142-8hhweqd",
-												"updated": "20230104152142"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Document tags as post tags"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230104152142-4n9qvjj",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230104152142-4n9qvjj",
-										"updated": "20230104152142"
-									},
-									"Children": [
-										{
-											"ID": "20230104152142-vlbrnqh",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230104152142-vlbrnqh",
-												"updated": "20230104152142"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Documentation exported Markdown as post content with references converted to footnotes"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230104152142-1bqvmk9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104152142-1bqvmk9",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20230104152142-10g0vrg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104152142-10g0vrg",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "After sharing, write the attribute "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-liandi-articleid"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ (previously "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-liandi-articleId"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ ) to the document to associate the community post ID"
+									"Data": "Shared assets uploaded to the cloud cannot be deleted"
 								}
 							]
 						}
@@ -284,7 +130,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230104152142-xyhgano",
-				"updated": "20230104152223"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -299,7 +145,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230104152142-v2a1mld",
-				"updated": "20230104152142"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -361,85 +207,268 @@
 			]
 		},
 		{
-			"ID": "20230104152142-9t7oojd",
+			"ID": "20230104152142-ffu9ddj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20230104152142-9t7oojd",
-				"updated": "20260809232000"
+				"id": "20230104152142-ffu9ddj",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "How to use"
 				}
 			]
 		},
 		{
-			"ID": "20230104152142-l7x5k2g",
+			"ID": "20230104152142-5whzbmo",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20230104152142-l7x5k2g",
-				"updated": "20260809232000"
+				"id": "20230104152142-5whzbmo",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
-					"ID": "20230104152142-z9vvov0",
+					"ID": "20230104152142-i2xkriy",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230104152142-z9vvov0",
+						"id": "20230104152142-i2xkriy",
 						"updated": "20260809232000"
 					},
 					"Children": [
 						{
-							"ID": "20230104152142-2uwf36x",
+							"ID": "20230104152142-sjznahd",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230104152142-2uwf36x",
+								"id": "20230104152142-sjznahd",
 								"updated": "20260809232000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The community may require points for publishing; refer to its point rules"
+									"Data": "You need to register and log in to your SiYuan account"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20230104152142-b5o3qpm",
+					"ID": "20230104152142-r0zanmc",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230104152142-b5o3qpm",
-						"updated": "20230104152253"
+						"id": "20230104152142-r0zanmc",
+						"updated": "20261128160200"
 					},
 					"Children": [
 						{
-							"ID": "20230104152142-ozxm2wp",
+							"ID": "20230104152142-9hf2y34",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230104152142-ozxm2wp",
-								"updated": "20230104152253"
+								"id": "20230104152142-9hf2y34",
+								"updated": "20260809232000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Shared assets uploaded to the cloud cannot be deleted"
+									"Data": "Click the editor "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "︙"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ menu "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Share to community"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160020-3mcc2es",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128160020-3mcc2es",
+				"updated": "20261128160020"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After publishing, open the community post and check its title, tags, body and images to confirm the result."
+				}
+			]
+		},
+		{
+			"ID": "20261128160020-x9l78xr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160020-x9l78xr",
+				"updated": "20261128160020"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: how a post maps to its document"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20230104152142-zehcrat",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230104152142-zehcrat",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"ID": "20230104152142-3b86zbu",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230104152142-3b86zbu",
+						"updated": "20261128160200"
+					},
+					"Children": [
+						{
+							"ID": "20230104152142-rb6w1rn",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230104152142-rb6w1rn",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Document title as post title"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230104152142-o8p2qb9",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230104152142-o8p2qb9",
+						"updated": "20261128160200"
+					},
+					"Children": [
+						{
+							"ID": "20230104152142-8hhweqd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230104152142-8hhweqd",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Document tags as post tags"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230104152142-4n9qvjj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230104152142-4n9qvjj",
+						"updated": "20261128160200"
+					},
+					"Children": [
+						{
+							"ID": "20230104152142-vlbrnqh",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230104152142-vlbrnqh",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Documentation exported Markdown as post content with references converted to footnotes"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230104152142-1bqvmk9",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230104152142-1bqvmk9",
+						"updated": "20261128160200"
+					},
+					"Children": [
+						{
+							"ID": "20230104152142-10g0vrg",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230104152142-10g0vrg",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "After sharing, write the attribute "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-liandi-articleid"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ (previously "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-liandi-articleId"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ ) to the document to associate the community post ID"
 								}
 							]
 						}

@@ -6,7 +6,7 @@
 		"id": "20230805232903-erdoerp",
 		"title": "對接第三方雲端存儲",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261128161308"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-cacfesa",
-				"updated": "20260614133445"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -158,7 +158,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260614133445-eokqk73",
-				"updated": "20260614133445"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -295,9 +295,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "無需網路，直接同步到本地目錄"
+									"Data": "讀寫指定的本地目錄；網路掛載仍依賴網路"
 								}
-							]
+							],
+							"Properties": {
+								"updated": "20261128161308"
+							}
 						},
 						{
 							"Type": "NodeTableCell",
@@ -328,12 +331,141 @@
 			]
 		},
 		{
+			"ID": "20260614133445-rbjxue8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260614133445-rbjxue8",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				}
+			]
+		},
+		{
+			"ID": "20260614133445-sz38qml",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614133445-sz38qml",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "為了保障資料同步的可用性，請確保："
+				}
+			]
+		},
+		{
+			"ID": "20260614133445-l4ui3pr",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260614133445-l4ui3pr",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20260614133445-9hstui8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133445-9hstui8",
+						"updated": "20260614133445"
+					},
+					"Children": [
+						{
+							"ID": "20260614133445-dzcgvk6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133445-dzcgvk6",
+								"updated": "20260614133445"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "多裝置系統時間一致，誤差請控制在一分鐘以內"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133445-mxodbwy",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133445-mxodbwy",
+						"updated": "20260614133445"
+					},
+					"Children": [
+						{
+							"ID": "20260614133445-qupfkjd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133445-qupfkjd",
+								"updated": "20260614133445"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "網路穩定（比如中國大陸地區請勿使用非中國大陸地區的服務）"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614133445-9wfmr3a",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614133445-9wfmr3a",
+						"updated": "20260614133445"
+					},
+					"Children": [
+						{
+							"ID": "20260614133445-hua137u",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614133445-hua137u",
+								"updated": "20260614133445"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "不要啟用 CDN"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260614133445-cca54fs",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-cca54fs",
-				"updated": "20261024163013"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -588,131 +720,41 @@
 			]
 		},
 		{
-			"ID": "20260614133445-rbjxue8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614133445-rbjxue8",
-				"updated": "20260614133445"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260614133445-sz38qml",
+			"ID": "20261128161308-61eoq75",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614133445-sz38qml",
-				"updated": "20260614133445"
+				"id": "20261128161308-61eoq75",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "為了保障資料同步的可用性，請確保："
+					"Data": "連接第三方儲存屬於付費功能。選擇服務並填寫所需連線資訊後，繼續依「資料同步」完成啟用、金鑰和多裝置設定；首次同步後到另一台裝置核對文件和資源。"
 				}
 			]
 		},
 		{
-			"ID": "20260614133445-l4ui3pr",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261128161308-w6jx66l",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614133445-l4ui3pr",
-				"updated": "20260614133445"
+				"id": "20261128161308-w6jx66l",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
-					"ID": "20260614133445-9hstui8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133445-9hstui8",
-						"updated": "20260614133445"
-					},
-					"Children": [
-						{
-							"ID": "20260614133445-dzcgvk6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133445-dzcgvk6",
-								"updated": "20260614133445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "多裝置系統時間一致，誤差請控制在一分鐘以內"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "具體步驟： "
 				},
 				{
-					"ID": "20260614133445-mxodbwy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133445-mxodbwy",
-						"updated": "20260614133445"
-					},
-					"Children": [
-						{
-							"ID": "20260614133445-qupfkjd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133445-qupfkjd",
-								"updated": "20260614133445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "網路穩定（比如中國大陸地區請勿使用非中國大陸地區的服務）"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226121438-xaafdo8",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資料同步"
 				},
 				{
-					"ID": "20260614133445-9wfmr3a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133445-9wfmr3a",
-						"updated": "20260614133445"
-					},
-					"Children": [
-						{
-							"ID": "20260614133445-hua137u",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133445-hua137u",
-								"updated": "20260614133445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "不要啟用 CDN"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		}

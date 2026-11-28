@@ -6,7 +6,7 @@
 		"id": "20230304000829-9jwu3po",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261029135500"
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-wwy3fg7",
-				"updated": "20261015225720"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -35,6 +35,125 @@
 				{
 					"Type": "NodeText",
 					"Data": "思源提供 AI 編輯、AI 智能體和語意搜尋功能。使用這些功能前，需要依照實際用途設定相應的 API 提供商和模型。官方服務商的預設 API 基礎網址為唯讀。模型聚合平台、本機服務和自訂提供商可以編輯 API 基礎網址。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170015-621k9an",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170015-621k9an",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "注意"
+				}
+			]
+		},
+		{
+			"ID": "20260804170016-bqqmdl8",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170016-bqqmdl8",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20260804170017-l7b9jmi",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170017-l7b9jmi",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170018-rrs416x",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170018-rrs416x",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文件文字、圖片或查詢內容可能會傳送給已設定的 API 提供商"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170019-9pkohx0",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170019-9pkohx0",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170020-ksspozo",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170020-ksspozo",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "呼叫外部 API 可能產生費用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170021-oigce6g",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170021-oigce6g",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170022-ser9lg4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170022-ser9lg4",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "請妥善保管 API 金鑰，並在執行 AI 產生的修改前核對目標和內容"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -80,104 +199,17 @@
 			]
 		},
 		{
-			"ID": "20261015225720-wuiykps",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015225720-wuiykps",
-				"updated": "20261015225720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用 ChatGPT 帳號時，在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中開啟 ChatGPT 服務商設定，為目前裝置的工作空間選擇帳號並儲存。登入憑證與帳號綁定儲存在本機，不隨 conf.json 或設定匯出檔案儲存。每台裝置需分別登入並選擇一次帳號；之後複製設定時，既有服務商仍使用目標裝置自己的帳號綁定。新增服務商或移動工作空間目錄後，需要重新選擇帳號。升級後也需要重新選擇一次，既有登入憑證會保留。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170002-ffdgp2j",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-ffdgp2j",
-				"updated": "20261016202635"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "AI 編輯"
-				}
-			]
-		},
-		{
-			"ID": "20260804170003-2ybwg7j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170003-2ybwg7j",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI 編輯用於處理指定文字，例如續寫、摘要、翻譯和潤飾。在頂部輸入框填寫一次性指令，點擊「使用」即可執行，不會自動儲存為自定義操作。桌面端按 Enter 執行，Shift+Enter 換行；行動端點擊「使用」執行。獨立的搜尋框用於篩選常用操作和已儲存的操作。如需重複使用某條指令，請透過「自定義操作...」儲存。行動端結果面板的標題列會顯示「AI 產生」標示。"
-				}
-			]
-		},
-		{
-			"ID": "20261123193455-tn2qs49",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261123193455-tn2qs49",
-				"updated": "20261123193455"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "智慧編輯"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇智慧編輯的預設模型和思考強度。選擇「預設」時，由模型決定思考強度。在結果面板切換模型或思考強度，會依新選項重新產生目前的任務結果。"
 				}
 			]
 		},
@@ -189,7 +221,7 @@
 			},
 			"Properties": {
 				"id": "20260804170004-xvmu96u",
-				"updated": "20261016202635"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -266,7 +298,7 @@
 					},
 					"Properties": {
 						"id": "20260804170007-cua9gzm",
-						"updated": "20260804180000"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -274,7 +306,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170008-2p2a951",
-								"updated": "20260804180000"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
@@ -302,11 +334,11 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "編輯器"
+									"TextMarkTextContent": "智慧編輯"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中選擇編輯器使用的模型"
+									"Data": " 中選擇本次編輯使用的預設模型"
 								}
 							]
 						}
@@ -326,7 +358,7 @@
 					},
 					"Properties": {
 						"id": "20260804170009-5fzfiio",
-						"updated": "20261016202635"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -334,21 +366,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170010-dvzeba4",
-								"updated": "20261016202635"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/AI 編寫"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 喚起編寫對話框。進行 AI 編輯時，劃選文字後使用劃選工具列中的 "
+									"Data": "先選取一小段可傳送給服務商的文字，從選取工具列或區塊標選單選擇 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -357,11 +380,48 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，或從區塊標選單中選擇智慧編輯。可複製結果、插入至原區塊後方、重試或停止產生。智慧編輯會帶入來源區塊 ID，編輯選取範圍時也會附上前後文作為參考。拖曳標題列可移動面板，拖曳右下角可調整寬高，按兩下標題列可恢復預設大小並跟隨原區塊。行動裝置可拖曳底部面板的上緣調整高度。若想接著修改這份結果，點選「在智能體中繼續」。新會話會帶入原指令、原文和已有結果。繼續對話後，原編輯器仍開啟時可將回覆插回原處"
+									"Data": "，輸入「用一句話概括這段內容」，點擊 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "使用"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。看到結果後核對原意，再複製或插入至原區塊後方；需要時重試或停止。模型會收到來源區塊 ID，編輯選取範圍時還會收到前後文"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-b0h2zt7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-b0h2zt7",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從空白處開始撰寫時，可使用 /AI 編寫開啟撰寫對話框。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-lo5x7aq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-lo5x7aq",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要繼續修改結果，選擇「在智能體中繼續」。新會話會帶入原指令、原文與已有結果；原編輯器仍開啟時，可將後續回覆插回原處。"
 				}
 			]
 		},
@@ -566,121 +626,104 @@
 			]
 		},
 		{
-			"ID": "20260804170015-621k9an",
+			"ID": "20261128145745-h3zcs3n",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804170015-621k9an",
-				"updated": "20260804180000"
+				"id": "20261128145745-h3zcs3n",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注意"
+					"Data": "參考：重複操作、模型與帳號"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804170003-2ybwg7j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170003-2ybwg7j",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI 編輯用於處理指定文字，例如續寫、摘要、翻譯和潤飾。在頂部輸入框填寫一次性指令，點擊「使用」即可執行，不會自動儲存為自定義操作。桌面端按 Enter 執行，Shift+Enter 換行；行動端點擊「使用」執行。獨立的搜尋框用於篩選常用操作和已儲存的操作。如需重複使用某條指令，請透過「自定義操作...」儲存。行動端結果面板的標題列會顯示「AI 產生」標示。"
 				}
 			]
 		},
 		{
-			"ID": "20260804170016-bqqmdl8",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261123193455-tn2qs49",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170016-bqqmdl8",
-				"updated": "20260804180000"
+				"id": "20261123193455-tn2qs49",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"ID": "20260804170017-l7b9jmi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170017-l7b9jmi",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170018-rrs416x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170018-rrs416x",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文件文字、圖片或查詢內容可能會傳送給已設定的 API 提供商"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "在 "
 				},
 				{
-					"ID": "20260804170019-9pkohx0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170019-9pkohx0",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170020-ksspozo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170020-ksspozo",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "呼叫外部 API 可能產生費用"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
 				},
 				{
-					"ID": "20260804170021-oigce6g",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170021-oigce6g",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170022-ser9lg4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170022-ser9lg4",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "請妥善保管 API 金鑰，並在執行 AI 產生的修改前核對目標和內容"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智慧編輯"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中選擇智慧編輯的預設模型和思考強度。選擇「預設」時，由模型決定思考強度。在結果面板切換模型或思考強度，會依新選項重新產生目前的任務結果。"
+				}
+			]
+		},
+		{
+			"ID": "20261015225720-wuiykps",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015225720-wuiykps",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用 ChatGPT 帳號時，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中開啟 ChatGPT 服務商設定，為目前裝置的工作空間選擇帳號並儲存。登入憑證與帳號綁定儲存在本機，不隨 conf.json 或設定匯出檔案儲存。每台裝置需分別登入並選擇一次帳號；之後複製設定時，既有服務商仍使用目標裝置自己的帳號綁定。新增服務商或移動工作空間目錄後，需要重新選擇帳號。升級後也需要重新選擇一次，既有登入憑證會保留。"
 				}
 			]
 		}

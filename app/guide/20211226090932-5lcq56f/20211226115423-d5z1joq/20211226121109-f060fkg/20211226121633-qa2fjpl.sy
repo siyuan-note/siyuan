@@ -6,7 +6,7 @@
 		"id": "20211226121633-qa2fjpl",
 		"title": "圖示",
 		"type": "doc",
-		"updated": "20261016202635"
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230418094656-xyftj25",
-				"updated": "20261016202635"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230418094656-t7xqmab",
-				"updated": "20261016202635"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -144,6 +144,47 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-fbdlkbx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-fbdlkbx",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "安裝後，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外觀"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "圖示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選擇圖示包，檢查工具列圖示是否已更換。只想使用圖示包時，完成安裝和選擇即可；下方製作步驟供開發者參考。"
 				}
 			]
 		},
@@ -356,12 +397,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226121706-a90q78f",
-				"updated": "20211226003711"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開發"
+					"Data": "開發參考：製作圖示包"
 				}
 			]
 		},

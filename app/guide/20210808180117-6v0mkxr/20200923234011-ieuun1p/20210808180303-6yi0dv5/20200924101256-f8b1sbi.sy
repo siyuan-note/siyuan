@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261128041434"
+		"updated": "20261128142011"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101312-jj4e0v3",
-				"updated": "20261128041434"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -47,7 +47,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-2skrjys",
-				"updated": "20261024163828"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -86,6 +86,20 @@
 				{
 					"Type": "NodeText",
 					"Data": " to insert the reference."
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-vhsyfw3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-vhsyfw3",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The inserted reference appears as clickable text. Open it and check that it leads to the original block; it does not create a second copy of the note. Once this works, adjust anchor text or completion rules below if needed."
 				}
 			]
 		},
@@ -171,113 +185,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Canceling creates no document. This is available on desktop and mobile. This action is also available when binding or rebinding a database entry. The entry is bound to the new document only after the document has been created successfully; canceling or a creation failure leaves the original binding unchanged."
-				}
-			]
-		},
-		{
-			"ID": "20261024163828-szunoty",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163828-szunoty",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Automatic closing and completion"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261014130425-k3pzlyv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261014130425-k3pzlyv",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Enable automatic closing in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Bidirectional Links"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Auto-close [[ or 【【"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " enables automatic closing, which is off by default. When enabled, typing [[ or 【【 inserts the matching ]] or 】】 after the caret."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-9kl4yx2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-9kl4yx2",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Typing the two closing brackets skips them and completes the reference. Selecting a candidate with Enter also replaces the closing brackets; Backspace inside an empty [[]] or 【【】】 deletes the entire pair."
-				}
-			]
-		},
-		{
-			"ID": "20261014130425-jqqpiql",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261014130425-jqqpiql",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Completing a reference with ]] or 】】 first looks for a document with an exactly matching title, then a title matching without regard to case, then a matching daily note. If none match, a document is created at the configured location for reference creation."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-a6pp30k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-a6pp30k",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "This does not apply in inline code, code blocks or inline math. Input method text is handled after it is committed, and closing brackets already supplied by the input method are preserved."
 				}
 			]
 		},
@@ -507,90 +414,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-4f7jodf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261022133332-4f7jodf",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Filter backlinks by database fields"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-rl5m4fh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-rl5m4fh",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the backlink panel or bottom backlinks, open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Filter backlink sources"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Database fields"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to select a database containing the source blocks and configure combined field conditions. Only sources bound to that database and matching the conditions are shown."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-bsi0cti",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-bsi0cti",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "With no field conditions, all backlink sources bound to the selected database are shown. The database view filters and mentions remain unchanged. This is available on desktop and mobile."
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-hnpzneg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-hnpzneg",
-				"updated": "20261022133332"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To clear only the database conditions, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Reset"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the database menu. Other source filters remain active."
 				}
 			]
 		},
@@ -980,12 +803,218 @@
 			]
 		},
 		{
+			"ID": "20261128142011-hxn1y06",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-hxn1y06",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference settings and syntax"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024163828-szunoty",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163828-szunoty",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Automatic closing and completion"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261014130425-k3pzlyv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-k3pzlyv",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enable automatic closing in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Auto-close [[ or 【【"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " enables automatic closing, which is off by default. When enabled, typing [[ or 【【 inserts the matching ]] or 】】 after the caret."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-9kl4yx2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-9kl4yx2",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Typing the two closing brackets skips them and completes the reference. Selecting a candidate with Enter also replaces the closing brackets; Backspace inside an empty [[]] or 【【】】 deletes the entire pair."
+				}
+			]
+		},
+		{
+			"ID": "20261014130425-jqqpiql",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261014130425-jqqpiql",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Completing a reference with ]] or 】】 first looks for a document with an exactly matching title, then a title matching without regard to case, then a matching daily note. If none match, a document is created at the configured location for reference creation."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-a6pp30k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-a6pp30k",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "This does not apply in inline code, code blocks or inline math. Input method text is handled after it is committed, and closing brackets already supplied by the input method are preserved."
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-4f7jodf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261022133332-4f7jodf",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Filter backlinks by database fields"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-rl5m4fh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-rl5m4fh",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the backlink panel or bottom backlinks, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Filter backlink sources"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Database fields"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to select a database containing the source blocks and configure combined field conditions. Only sources bound to that database and matching the conditions are shown."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-bsi0cti",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-bsi0cti",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With no field conditions, all backlink sources bound to the selected database are shown. The database view filters and mentions remain unchanged. This is available on desktop and mobile."
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-hnpzneg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-hnpzneg",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To clear only the database conditions, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the database menu. Other source filters remain active."
+				}
+			]
+		},
+		{
 			"ID": "20230420123242-xsz318y",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230420123242-xsz318y",
-				"updated": "20261024163013"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -1137,10 +1166,10 @@
 		{
 			"ID": "20220623201008-0h3iwvb",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220623201008-0h3iwvb",
-				"updated": "20220623201232"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{

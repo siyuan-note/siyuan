@@ -6,7 +6,7 @@
 		"id": "20210721160238-yvhbh0h",
 		"title": "Assets hosting",
 		"type": "doc",
-		"updated": "20250115151337"
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -20,6 +20,103 @@
 				{
 					"Type": "NodeText",
 					"Data": "SiYuan provides cloud assets hosting, which is mainly used to copy documents and asset files to platforms such as WeChat MP, Zhihu and Yuque. The editors of these platforms will automatically pull resource files to their platforms when pasting."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-14msa7n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-14msa7n",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before uploading, confirm that the assets are suitable for distribution. Assets hosting lets target platforms retrieve files; it is not an encrypted backup. Deleting a cloud file does not immediately recall distributed copies or CDN caches."
+				}
+			]
+		},
+		{
+			"ID": "20210721160254-s3pqp62",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210721160254-s3pqp62",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Note"
+				}
+			]
+		},
+		{
+			"ID": "20211127232925-9w2c55m",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20211127232925-9w2c55m",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20211127232925-5wk0g8k",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211127232925-5wk0g8k",
+						"updated": "20211127233016"
+					},
+					"Children": [
+						{
+							"ID": "20211127232925-v3v5uup",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211127232925-v3v5uup",
+								"updated": "20211127233016"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Please do not directly use the external link address provided by cloud assets on other platforms. This address is unstable and may affect the availability due to the domain name change"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211127232925-f6or56l",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211127232925-f6or56l",
+						"updated": "20211127233055"
+					},
+					"Children": [
+						{
+							"ID": "20211127232925-smtbm06",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211127232925-smtbm06",
+								"updated": "20211127233055"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Please do not upload illegal or sensitive files. The uploaded files will be reviewed through services provided by third parties (pornography, violent terrorism, sensitive people, etc.). If a user is found to upload illegal files, the user account will be permanently banned, and the corresponding legal responsibility will be assumed"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -277,89 +374,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " space occupied by the file will be released immediately, but the CDN cache cleaning may not take effect in time, which will cause the file URL to remain accessible until the CDN cache expires automatically after 30 days."
-				}
-			]
-		},
-		{
-			"ID": "20210721160254-s3pqp62",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210721160254-s3pqp62",
-				"updated": "20211127233000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				}
-			]
-		},
-		{
-			"ID": "20211127232925-9w2c55m",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20211127232925-9w2c55m",
-				"updated": "20211127233055"
-			},
-			"Children": [
-				{
-					"ID": "20211127232925-5wk0g8k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211127232925-5wk0g8k",
-						"updated": "20211127233016"
-					},
-					"Children": [
-						{
-							"ID": "20211127232925-v3v5uup",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211127232925-v3v5uup",
-								"updated": "20211127233016"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Please do not directly use the external link address provided by cloud assets on other platforms. This address is unstable and may affect the availability due to the domain name change"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211127232925-f6or56l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211127232925-f6or56l",
-						"updated": "20211127233055"
-					},
-					"Children": [
-						{
-							"ID": "20211127232925-smtbm06",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211127232925-smtbm06",
-								"updated": "20211127233055"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Please do not upload illegal or sensitive files. The uploaded files will be reviewed through services provided by third parties (pornography, violent terrorism, sensitive people, etc.). If a user is found to upload illegal files, the user account will be permanently banned, and the corresponding legal responsibility will be assumed"
-								}
-							]
-						}
-					]
 				}
 			]
 		}

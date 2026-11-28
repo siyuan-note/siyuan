@@ -6,7 +6,7 @@
 		"id": "20240508010647-8nuyk31",
 		"title": "收集箱",
 		"type": "doc",
-		"updated": "20261016202635"
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -39,12 +39,91 @@
 			]
 		},
 		{
+			"ID": "20261128154110-p2ksurx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-p2ksurx",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "把收集的內容轉入筆記"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-3ru51qd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-3ru51qd",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "內容進入雲端後，在思源開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "收件箱"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 面板，必要時 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重新整理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。選擇條目，在條目選單中使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "移動"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 並選擇目標筆記本或文件；完成後到目標位置核對新文件。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-y1hd9ul",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-y1hd9ul",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若已開啟可編輯文件，也可選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "插入至目前文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，內容會附加到文末。成功轉入的條目會從雲端收件箱移除；操作後請核對目標內容，收件箱不應作為唯一存檔。"
+				}
+			]
+		},
+		{
 			"ID": "20240508010825-n1qh9ep",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240508010825-n1qh9ep",
-				"updated": "20261016202635"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -509,12 +588,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240508010825-3ill9v5",
-				"updated": "20240508010826"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "API"
+					"Data": "參考：透過 API 接入"
 				}
 			]
 		},

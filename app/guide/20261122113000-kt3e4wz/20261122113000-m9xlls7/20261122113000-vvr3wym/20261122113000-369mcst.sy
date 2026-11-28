@@ -6,7 +6,7 @@
 		"id": "20261122113000-369mcst",
 		"title": "Цитирование блоков контента",
 		"type": "doc",
-		"updated": "20261128041434"
+		"updated": "20261128142011"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-dgnw045",
-				"updated": "20261128041434"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -47,7 +47,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-les5pqn",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -90,6 +90,20 @@
 			]
 		},
 		{
+			"ID": "20261128142011-jebdait",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-jebdait",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Вставленная ссылка отображается как текст, который можно открыть. Проверьте, что он ведёт к исходному блоку: ссылка не создаёт вторую копию заметки. После этого при необходимости настройте текст ссылки и правила дополнения ниже."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-if8jozs",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -109,7 +123,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-8zpv6wi",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -124,7 +138,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-uw71xmr",
-				"updated": "20261122113000"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -157,85 +171,10 @@
 				{
 					"Type": "NodeText",
 					"Data": ", указав корень блокнота или родительский документ."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-d5mimho",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-d5mimho",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Автозакрытие и автодополнение"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-xnenvda",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-xnenvda",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Двусторонние ссылки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Автозакрытие [[ или 【【"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " можно включить автозакрытие (по умолчанию выключено)."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-7wswlwz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-7wswlwz",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При вводе ]] или 】】 сначала выполняется поиск документа с точным совпадением заголовка."
+					"Data": " После подтверждения документ создаётся в выбранном месте, а ссылка вставляется в исходную позицию. Выбор действует только для этого создания и не меняет путь по умолчанию. Отмена не создаёт документ. На компьютере и мобильном устройстве это также доступно при привязке записи базы данных: привязка меняется только после успешного создания."
 				}
 			]
 		},
@@ -484,76 +423,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-5jnhfvr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-5jnhfvr",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Фильтрация обратных ссылок по полям базы данных"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-eeo3q98",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-eeo3q98",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На панели обратных ссылок или в нижней панели откройте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Фильтровать источники обратных ссылок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поля базы данных"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", выберите базу данных и задайте условия фильтрации."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-f4h770h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-f4h770h",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В меню базы данных выберите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Сбросить"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для очистки условий базы данных."
 				}
 			]
 		},
@@ -980,12 +849,188 @@
 			]
 		},
 		{
+			"ID": "20261128142011-y2r1oik",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-y2r1oik",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Настройки и синтаксис ссылок"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-d5mimho",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-d5mimho",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Автозакрытие и автодополнение"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-xnenvda",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-xnenvda",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Двусторонние ссылки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Автозакрытие [[ или 【【"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно включить автозакрытие (по умолчанию выключено)."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-7wswlwz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-7wswlwz",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При вводе ]] или 】】 сначала выполняется поиск документа с точным совпадением заголовка."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Затем проверяется совпадение без учёта регистра и подходящий дневник; при отсутствии совпадений документ создаётся в настроенном месте. Встроенный код, блоки кода и встроенные формулы исключены. Текст метода ввода обрабатывается после подтверждения."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-5jnhfvr",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261122113000-5jnhfvr",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Фильтрация обратных ссылок по полям базы данных"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-eeo3q98",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-eeo3q98",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На панели обратных ссылок или в нижней панели откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Фильтровать источники обратных ссылок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поля базы данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", выберите базу данных и задайте условия фильтрации."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Отображаются только источники, привязанные к выбранной базе и отвечающие условиям. Без условий показаны все источники, привязанные к этой базе. Фильтры исходного представления базы и упоминания не меняются. Доступно на компьютере и мобильном устройстве."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-f4h770h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-f4h770h",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В меню базы данных выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Сбросить"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для очистки условий базы данных."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Остальные фильтры источников сохраняются."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-rluut83",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-rluut83",
-				"updated": "20261126172446"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -1146,10 +1191,10 @@
 		{
 			"ID": "20261122113000-ovrjzx4",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-ovrjzx4",
-				"updated": "20261126195512"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{

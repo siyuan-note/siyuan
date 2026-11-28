@@ -6,7 +6,7 @@
 		"id": "20260907120000-crycn01",
 		"title": "加密笔记本",
 		"type": "doc",
-		"updated": "20261017144106"
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -39,177 +39,11 @@
 			]
 		},
 		{
-			"ID": "20260908120000-cnuse01",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260908120000-cnuse01",
-				"updated": "20260908150000"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用场景"
-				}
-			]
-		},
-		{
-			"ID": "20260908120000-cnuse02",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260908120000-cnuse02",
-				"updated": "20260908150000"
-			},
-			"Children": [
-				{
-					"ID": "20260908120000-cnuse03",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-cnuse03",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-cnuse04",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-cnuse04",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "个人隐私资料：保存日记、医疗记录、财务信息、证件资料等不希望以明文留在磁盘上的内容"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-cnuse05",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-cnuse05",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-cnuse06",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-cnuse06",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "工作机密资料：保存项目规划、会议记录、客户资料、研究材料和其他需要限制本地访问的内容"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-cnuse07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-cnuse07",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-cnuse08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-cnuse08",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "敏感知识库与 AI 辅助：在解锁后使用 AI 进行总结、问答、润色和整理；使用云端 AI 服务时，相关内容可能发送给所配置的服务提供商，请根据隐私要求选择模型和部署方式"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908150000-cnrev01",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-cnrev01",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-cnrev02",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-cnrev02",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "设备与备份防护：在设备遗失、被盗或备份介质泄露时，降低他人直接读取锁定笔记本内容的风险"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260908120000-cnuse09",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-cnuse09",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-cnuse10",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-cnuse10",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "多设备与长期保存：通过数据同步使用加密后的持久化数据，并配合主密码和密钥备份在其他设备上恢复访问"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260907120000-cn00003",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-cn00003",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -225,7 +59,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-cn00004",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -367,34 +201,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260908150000-cnrev07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-cnrev07",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-cnrev08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-cnrev08",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "主密码派生通常需要约 1 秒，解锁时还会重建专用索引，大型笔记本可能需要更久；上传大型资源会占用更多内存，浏览资源时每次请求都需要重新解密"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -403,7 +209,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-cn00011",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -624,11 +430,25 @@
 			]
 		},
 		{
+			"ID": "20261128145745-f9v05gv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-f9v05gv",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "创建后先写一条不敏感的测试笔记，再关闭该笔记本。重新打开时应要求输入主密码；解锁后核对测试内容仍在，再放入正式资料。同时确认独立保存的密钥备份能找到。"
+				}
+			]
+		},
+		{
 			"ID": "20260907120000-cn00022",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-cn00022",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -644,7 +464,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-cn00023",
-				"updated": "20260908150000"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -684,7 +504,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-cn00026",
-						"updated": "20260908150000"
+						"updated": "20261128145920"
 					},
 					"Children": [
 						{
@@ -692,12 +512,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-cn00027",
-								"updated": "20260908150000"
+								"updated": "20261128145745"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "关闭加密笔记本即锁定。关闭前会先保存未写入的编辑和文件历史；锁定会停止新的内容访问，等待或取消进行中的任务，撤销应用管理的密钥访问并关闭数据库连接，并尽力清理应用管理的明文缓存、临时文件和访问令牌"
+									"Data": "关闭加密笔记本即锁定。关闭前会保存尚未写入的编辑和文件历史，等待或取消进行中的任务；锁定后停止新的内容访问，并尽力清理应用管理的明文缓存和临时文件"
 								}
 							]
 						}
@@ -771,6 +591,96 @@
 				{
 					"Type": "NodeText",
 					"Data": " 中设置自动锁定的空闲分钟数。当前工作区中的界面操作会刷新所有已解锁加密笔记本的计时，后台同步、索引等任务不会自动刷新；设置为 0 表示禁用自动锁定。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-q89yj4l",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-q89yj4l",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按情况选择恢复入口"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128145745-t4gzcvo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-t4gzcvo",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "误改或误删内容：先保留当前数据，使用文件历史或快照，并确认恢复范围。加密内容须先解锁；恢复已删除笔记本还需要匹配的密钥和主密码。 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615211733-v6rzowm",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-zu4f6gh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-zu4f6gh",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "本机密钥配置丢失，但还持有匹配的主密码和密钥备份：导入密钥备份后再解锁；导入密钥不会替你找回主密码。 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-cn00031",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "主密码和密钥备份"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-vywt45q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-vywt45q",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "目前无法解锁：可先归档保留密文及恢复材料。归档不能解密内容；移出会影响同步设备。只有找回匹配的旧密码和密钥后，才按独立工作空间流程恢复。 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260925180231-wqj5mq8",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "无法解锁的笔记本的归档与恢复"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1043,7 +953,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261017144106-76oanrr",
-				"updated": "20261017144106"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1052,6 +962,20 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261017144106-kp6get0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017144106-kp6get0",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "扫描仅针对当前加密笔记本，任何文档或数据库读取失败都会中止清理。删除前完整备份资源密文，可在解锁后通过数据历史的资源文件清理记录恢复；历史受保留天数限制。全局清理继续排除加密笔记本。"
+				}
+			]
 		},
 		{
 			"ID": "20261017144106-eyzvkv2",
@@ -1100,20 +1024,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "，查看扫描结果，勾选需要清理的资源，再确认删除。桌面端也可以右键单击笔记本打开同一菜单。"
-				}
-			]
-		},
-		{
-			"ID": "20261017144106-kp6get0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017144106-kp6get0",
-				"updated": "20261017144106"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "扫描仅针对当前加密笔记本，任何文档或数据库读取失败都会中止清理。删除前完整备份资源密文，可在解锁后通过数据历史的资源文件清理记录恢复；历史受保留天数限制。全局清理继续排除加密笔记本。"
 				}
 			]
 		},
@@ -1896,6 +1806,226 @@
 					]
 				}
 			]
+		},
+		{
+			"ID": "20260908120000-cnuse01",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260908120000-cnuse01",
+				"updated": "20261128145920"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用场景"
+				}
+			]
+		},
+		{
+			"ID": "20260908120000-cnuse02",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260908120000-cnuse02",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20260908120000-cnuse03",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-cnuse03",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-cnuse04",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-cnuse04",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "个人隐私资料：保存日记、医疗记录、财务信息、证件资料等不希望以明文留在磁盘上的内容"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-cnuse05",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-cnuse05",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-cnuse06",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-cnuse06",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "工作机密资料：保存项目规划、会议记录、客户资料、研究材料和其他需要限制本地访问的内容"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-cnuse07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-cnuse07",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-cnuse08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-cnuse08",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "敏感知识库与 AI 辅助：在解锁后使用 AI 进行总结、问答、润色和整理；使用云端 AI 服务时，相关内容可能发送给所配置的服务提供商，请根据隐私要求选择模型和部署方式"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908150000-cnrev01",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908150000-cnrev01",
+						"updated": "20260908150000"
+					},
+					"Children": [
+						{
+							"ID": "20260908150000-cnrev02",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908150000-cnrev02",
+								"updated": "20260908150000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "设备与备份防护：在设备遗失、被盗或备份介质泄露时，降低他人直接读取锁定笔记本内容的风险"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-cnuse09",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-cnuse09",
+						"updated": "20260908120000"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-cnuse10",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-cnuse10",
+								"updated": "20260908120000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "多设备与长期保存：通过数据同步使用加密后的持久化数据，并配合主密码和密钥备份在其他设备上恢复访问"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-iepei3f",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-iepei3f",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：解锁与资源处理开销"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128145745-hae8c09",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128145745-hae8c09",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"ID": "20260908150000-cnrev07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908150000-cnrev07",
+						"updated": "20261128145920"
+					},
+					"Children": [
+						{
+							"ID": "20260908150000-cnrev08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908150000-cnrev08",
+								"updated": "20261128145920"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "主密码派生通常需要约 1 秒，解锁时还会重建专用索引，大型笔记本可能需要更久；上传大型资源会占用更多内存，浏览资源时每次请求都需要重新解密"
+								}
+							]
+						}
+					]
+				}
+			],
+			"ListData": {}
 		}
 	]
 }

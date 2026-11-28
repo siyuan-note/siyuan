@@ -6,7 +6,7 @@
 		"id": "20211226121332-irgblss",
 		"title": "資料文件圖庫",
 		"type": "doc",
-		"updated": "20250115151323"
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -20,6 +20,103 @@
 				{
 					"Type": "NodeText",
 					"Data": "思源提供了雲端圖庫服務，主要用於將文檔帶資源文件複製到微信公眾號、知乎和語雀等平台，這些平台的編輯器在貼上時會自動拉取資源文件到它們的平台上。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-sefxoqg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-sefxoqg",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "上傳前請確認資源適合向外分發：圖庫用於讓目標平台取得檔案，不是加密備份。刪除雲端檔案也不會立即撤回已分發的副本或 CDN 快取。"
+				}
+			]
+		},
+		{
+			"ID": "20211226121407-sebgp4q",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20211226121407-sebgp4q",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意"
+				}
+			]
+		},
+		{
+			"ID": "20211226121407-vggperb",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20211226121407-vggperb",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"ID": "20211226121407-ehj3ooe",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226121407-ehj3ooe",
+						"updated": "20211228140125"
+					},
+					"Children": [
+						{
+							"ID": "20211226121407-fq62d32",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121407-fq62d32",
+								"updated": "20211228140125"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "請勿直接在其他平台使用雲端圖庫提供的外連位址，這個位址不穩定，可能會因為換域名而影響可用性"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20211226121407-odieqe8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20211226121407-odieqe8",
+						"updated": "20211228104759"
+					},
+					"Children": [
+						{
+							"ID": "20211226121407-a3bquy9",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20211226121407-a3bquy9",
+								"updated": "20211228104759"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "請勿上傳違法違規或敏感資料文件，上傳的資料文件會通過第三方提供的服務進行審核（色情、暴恐、敏感人物等）。如果發現使用者上傳違規資料文件，使用者賬號會被永久封禁，並承擔相應的法律責任"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -239,89 +336,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 操作。刪除後該文件佔用的雲端存儲空間會立即釋放，但是 CDN 快取清理可能無法及時生效，這會導致該文件 URL 依然可以訪問，直到 CDN 快取 30 天以後自動過期。"
-				}
-			]
-		},
-		{
-			"ID": "20211226121407-sebgp4q",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226121407-sebgp4q",
-				"updated": "20211226010854"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				}
-			]
-		},
-		{
-			"ID": "20211226121407-vggperb",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20211226121407-vggperb",
-				"updated": "20211228140125"
-			},
-			"Children": [
-				{
-					"ID": "20211226121407-ehj3ooe",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226121407-ehj3ooe",
-						"updated": "20211228140125"
-					},
-					"Children": [
-						{
-							"ID": "20211226121407-fq62d32",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121407-fq62d32",
-								"updated": "20211228140125"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "請勿直接在其他平台使用雲端圖庫提供的外連位址，這個位址不穩定，可能會因為換域名而影響可用性"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226121407-odieqe8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226121407-odieqe8",
-						"updated": "20211228104759"
-					},
-					"Children": [
-						{
-							"ID": "20211226121407-a3bquy9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121407-a3bquy9",
-								"updated": "20211228104759"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "請勿上傳違法違規或敏感資料文件，上傳的資料文件會通過第三方提供的服務進行審核（色情、暴恐、敏感人物等）。如果發現使用者上傳違規資料文件，使用者賬號會被永久封禁，並承擔相應的法律責任"
-								}
-							]
-						}
-					]
 				}
 			]
 		}

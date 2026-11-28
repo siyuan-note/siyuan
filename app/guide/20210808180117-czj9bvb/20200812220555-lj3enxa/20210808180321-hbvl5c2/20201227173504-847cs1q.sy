@@ -6,7 +6,7 @@
 		"id": "20201227173504-847cs1q",
 		"title": "Docker 伺服",
 		"type": "doc",
-		"updated": "20261101194733"
+		"updated": "20261128145848"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220518213304-k4jos4j",
-				"updated": "20220518213306"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -113,594 +113,103 @@
 			]
 		},
 		{
-			"ID": "20201227174700-39dg7ur",
+			"ID": "20261128145848-jpuj7jx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145848-jpuj7jx",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先完成一个能登录并保留数据的部署：准备宿主机上的专用工作空间目录，设置鉴权，再按下面的具体命令挂载并启动。已有工作空间先保留独立备份；入口脚本会调整挂载目录的所有权，不要把无关目录作为工作空间挂载。"
+				}
+			]
+		},
+		{
+			"ID": "20230406104726-hhdyre4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20201227174700-39dg7ur"
+				"id": "20230406104726-hhdyre4",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "文件结构"
+					"Data": "​"
 				}
 			]
 		},
 		{
-			"ID": "20201227174134-hptryqy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20201227174134-hptryqy"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "整体程序位于 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/opt/siyuan/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 下，基本上就是 Electron 安装包 resources 文件夹下的结构："
-				}
-			]
-		},
-		{
-			"ID": "20201227174705-0hl54vz",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20201227174705-0hl54vz"
-			},
-			"Children": [
-				{
-					"ID": "20201227174714-t7ew8rk",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227174714-t7ew8rk"
-					},
-					"Children": [
-						{
-							"ID": "20210208145140-jwvzb91",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208145140-jwvzb91"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "appearance：图标、主题、多语言"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201227174726-zztkpj2",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227174726-zztkpj2"
-					},
-					"Children": [
-						{
-							"ID": "20210208145140-em39k3o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208145140-em39k3o"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "guide：帮助文档"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201227174744-z7qo4j2",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227174744-z7qo4j2"
-					},
-					"Children": [
-						{
-							"ID": "20210208145140-1tyrmez",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208145140-1tyrmez"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "stage：界面和静态资源"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201227174842-tr8u7q0",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227174842-tr8u7q0"
-					},
-					"Children": [
-						{
-							"ID": "20210208145140-99h8xv0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208145140-99h8xv0"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "kernel：内核程序"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20201227174908-s19h988",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20201227174908-s19h988",
-				"updated": "20261101194733"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "启动入口"
-				}
-			]
-		},
-		{
-			"ID": "20201227180709-rglrztt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20201227180709-rglrztt",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "镜像入口为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "ENTRYPOINT [\"/opt/siyuan/entrypoint.sh\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，默认命令为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "CMD [\"serve\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。镜像名称后的参数会替换默认命令，因此传入内核参数时必须显式包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261101194733-4cy2195",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101194733-4cy2195",
-				"updated": "20261101194733"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "当主服务使用的端口不是 6806 时，思源还会在 6806 可用时启动反向代理，方便浏览器扩展通过固定地址连接。在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 命令中添加 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可关闭这个额外反代，默认值为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。主服务仍监听 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 指定的端口，包括 6806，发布服务也不受影响。关闭后，原先通过该反代连接的客户端需要改用主服务的实际端口。移除该参数或将其设为 true 并重启内核即可恢复反代。"
-				}
-			]
-		},
-		{
-			"ID": "20261016112115-xcrje9n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016112115-xcrje9n",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "启动前先创建宿主机工作空间目录并配置鉴权。以下示例从宿主机已导出的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SIYUAN_ACCESS_AUTH_CODE"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 环境变量读取强锁屏密码；新 Docker 工作空间没有密码或有效的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190000-oidccn1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC 登录"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 时会拒绝启动。例如，可在 Bash 中按下例私密输入自己选择的密码。不要将真实密码写入共享文件或命令历史；有权限检查容器环境的人仍可读到该值。"
-				}
-			]
-		},
-		{
-			"ID": "20261016112115-dw35lxo",
-			"Type": "NodeCodeBlock",
-			"Properties": {
-				"id": "20261016112115-dw35lxo",
-				"updated": "20261016112115"
-			},
-			"IsFencedCodeBlock": true,
-			"CodeBlockFenceChar": 96,
-			"CodeBlockFenceLen": 3,
-			"CodeBlockOpenFence": "YGBg",
-			"CodeBlockInfo": "YmFzaA==",
-			"CodeBlockCloseFence": "YGBg",
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "YmFzaA=="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "read -r -s -p \"锁屏密码：\" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?请设置非空锁屏密码}\"\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20201227201453-yh75kqd",
+			"ID": "20230406104729-slpoivj",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20201227201453-yh75kqd",
-				"updated": "20210502164159"
+				"id": "20230406104729-slpoivj",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"ID": "20201227201514-c7brkss",
+					"ID": "20230406104740-m2vmsfl",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20201227201514-c7brkss",
-						"updated": "20210502164159"
+						"id": "20230406104740-m2vmsfl",
+						"updated": "20230406104740"
 					},
 					"Children": [
 						{
-							"ID": "20210208145140-7f45i9c",
+							"ID": "20230406104740-fv49tp9",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210208145140-7f45i9c",
-								"updated": "20210502164159"
+								"id": "20230406104740-fv49tp9",
+								"updated": "20230406105003"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
 									"Type": "NodeText",
-									"Data": " 指定工作空间文件夹路径，在宿主机上通过 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-v"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 挂载到容器中"
+									"Data": "请务必确认挂载卷的正确性，否则容器删除后数据会丢失"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20210301201353-sffb1m7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210301201353-sffb1m7",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "更多的参数可参考"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200828105441-r76vmu5",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "这里"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。下面是一条启动命令示例："
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v workspace_dir_host:workspace_dir_container -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE b3log/siyuan serve --workspace=workspace_dir_container"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。通过 Docker 部署并启用发布服务时，除伺服端口映射外，还需在创建容器的命令中添加 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "-p 6808:6808"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。Docker 端口映射格式为宿主机端口:容器端口；若修改发布服务端口，应同步调整容器端口，访问时使用宿主机端口。请使用固定的发布服务端口，不要设置为 0。"
-				}
-			]
-		},
-		{
-			"ID": "20201227174657-0k1ruhd",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20201227174657-0k1ruhd"
-			},
-			"Children": [
-				{
-					"ID": "20201227193950-dp2hioi",
+					"ID": "20230406105020-zfsb9jk",
 					"Type": "NodeListItem",
-					"Data": "*",
 					"ListData": {
-						"Tight": true,
 						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20201227193950-dp2hioi"
+						"id": "20230406105020-zfsb9jk",
+						"updated": "20230406105236"
 					},
 					"Children": [
 						{
-							"ID": "20210208145140-w9i02jr",
+							"ID": "20230406105020-lxhhaqe",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210208145140-w9i02jr",
-								"updated": "20210502164152"
+								"id": "20230406105020-lxhhaqe",
+								"updated": "20230406105236"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_host"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：宿主机上的工作空间文件夹路径"
+									"Data": "不要使用 URL 重写进行重定向，否则鉴权可能会有问题，建议配置反向代理"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20201227194032-68h45ue",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227194032-68h45ue"
-					},
-					"Children": [
-						{
-							"ID": "20210208145140-2ave4tv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208145140-2ave4tv",
-								"updated": "20210502164311"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_container"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：容器内工作空间文件夹路径，和后面 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 指定成一样的"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20201227194509-hdnzkry",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20201227194509-hdnzkry",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例如，在宿主机创建 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 后运行 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v /siyuan/workspace:/siyuan/workspace -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 b3log/siyuan serve --workspace=/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。宿主机与容器内路径可以不同。启动后打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "http://server-ip:6806"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，使用刚才设置的密码登录；启动失败时检查容器日志。"
 				}
 			]
 		},
@@ -710,7 +219,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211112102027-wpzhq6h",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -724,7 +233,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211112102355-akc01dd",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -797,12 +306,154 @@
 			]
 		},
 		{
+			"ID": "20201227174908-s19h988",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20201227174908-s19h988",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "启动入口"
+				}
+			]
+		},
+		{
+			"ID": "20261016112115-xcrje9n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016112115-xcrje9n",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "启动前先创建宿主机工作空间目录并配置鉴权。以下示例从宿主机已导出的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_ACCESS_AUTH_CODE"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 环境变量读取强锁屏密码；新 Docker 工作空间没有密码或有效的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190000-oidccn1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC 登录"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 时会拒绝启动。例如，可在 Bash 中按下例私密输入自己选择的密码。不要将真实密码写入共享文件或命令历史；有权限检查容器环境的人仍可读到该值。"
+				}
+			]
+		},
+		{
+			"ID": "20261016112115-dw35lxo",
+			"Type": "NodeCodeBlock",
+			"Properties": {
+				"id": "20261016112115-dw35lxo",
+				"updated": "20261128145920"
+			},
+			"IsFencedCodeBlock": true,
+			"CodeBlockFenceChar": 96,
+			"CodeBlockFenceLen": 3,
+			"CodeBlockOpenFence": "YGBg",
+			"CodeBlockInfo": "YmFzaA==",
+			"CodeBlockCloseFence": "YGBg",
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "YmFzaA=="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "read -r -s -p \"锁屏密码：\" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?请设置非空锁屏密码}\"\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20201227194509-hdnzkry",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20201227194509-hdnzkry",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，在宿主机创建 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/siyuan/workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后运行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "docker run -d -v /siyuan/workspace:/siyuan/workspace -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 b3log/siyuan serve --workspace=/siyuan/workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。宿主机与容器内路径可以不同。启动后打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "http://server-ip:6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，使用刚才设置的密码登录；启动失败时检查容器日志。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145848-cz0jgwk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145848-cz0jgwk",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "登录后创建一条测试笔记，重新打开网页确认能读到。另在宿主机核对工作空间挂载目录中已产生数据；确认挂载正确前不要删除容器。仅能打开登录页，不代表数据已正确持久化。"
+				}
+			]
+		},
+		{
 			"ID": "20210930091350-4oy2gq8",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210930091350-4oy2gq8",
-				"updated": "20260921003419"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -816,7 +467,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210930091415-2hpf0dh",
-				"updated": "20210930092037"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -831,7 +482,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210930091550-c9aemmk",
-				"updated": "20260921003419"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1002,99 +653,12 @@
 			]
 		},
 		{
-			"ID": "20230406104726-hhdyre4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230406104726-hhdyre4",
-				"updated": "20230406104734"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20230406104729-slpoivj",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230406104729-slpoivj",
-				"updated": "20230406105236"
-			},
-			"Children": [
-				{
-					"ID": "20230406104740-m2vmsfl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230406104740-m2vmsfl",
-						"updated": "20230406104740"
-					},
-					"Children": [
-						{
-							"ID": "20230406104740-fv49tp9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230406104740-fv49tp9",
-								"updated": "20230406105003"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "请务必确认挂载卷的正确性，否则容器删除后数据会丢失"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230406105020-zfsb9jk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230406105020-zfsb9jk",
-						"updated": "20230406105236"
-					},
-					"Children": [
-						{
-							"ID": "20230406105020-lxhhaqe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230406105020-lxhhaqe",
-								"updated": "20230406105236"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "不要使用 URL 重写进行重定向，否则鉴权可能会有问题，建议配置反向代理"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20230406104141-6o5jpu6",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230406104141-6o5jpu6",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1109,7 +673,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230406104201-nbfn2p9",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1174,6 +738,487 @@
 								{
 									"Type": "NodeText",
 									"Data": "不支持导出 PDF 和 Word 等格式"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145848-q4vrq4v",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145848-q4vrq4v",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：启动参数与容器目录"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20201227180709-rglrztt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20201227180709-rglrztt",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "镜像入口为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "ENTRYPOINT [\"/opt/siyuan/entrypoint.sh\"]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，默认命令为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "CMD [\"serve\"]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。镜像名称后的参数会替换默认命令，因此传入内核参数时必须显式包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261101194733-4cy2195",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261101194733-4cy2195",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "当主服务使用的端口不是 6806 时，思源还会在 6806 可用时启动反向代理，方便浏览器扩展通过固定地址连接。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 命令中添加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可关闭这个额外反代，默认值为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。主服务仍监听 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--port"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定的端口，包括 6806，发布服务也不受影响。关闭后，原先通过该反代连接的客户端需要改用主服务的实际端口。移除该参数或将其设为 true 并重启内核即可恢复反代。"
+				}
+			]
+		},
+		{
+			"ID": "20201227201453-yh75kqd",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20201227201453-yh75kqd",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20201227201514-c7brkss",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20201227201514-c7brkss",
+						"updated": "20210502164159"
+					},
+					"Children": [
+						{
+							"ID": "20210208145140-7f45i9c",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208145140-7f45i9c",
+								"updated": "20210502164159"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--workspace"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 指定工作空间文件夹路径，在宿主机上通过 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-v"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 挂载到容器中"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20210301201353-sffb1m7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210301201353-sffb1m7",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更多的参数可参考"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200828105441-r76vmu5",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "这里"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。下面是一条启动命令示例："
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "docker run -d -v workspace_dir_host:workspace_dir_container -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE b3log/siyuan serve --workspace=workspace_dir_container"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。通过 Docker 部署并启用发布服务时，除伺服端口映射外，还需在创建容器的命令中添加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 6808:6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。Docker 端口映射格式为宿主机端口:容器端口；若修改发布服务端口，应同步调整容器端口，访问时使用宿主机端口。请使用固定的发布服务端口，不要设置为 0。"
+				}
+			]
+		},
+		{
+			"ID": "20201227174657-0k1ruhd",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20201227174657-0k1ruhd",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20201227193950-dp2hioi",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227193950-dp2hioi"
+					},
+					"Children": [
+						{
+							"ID": "20210208145140-w9i02jr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208145140-w9i02jr",
+								"updated": "20210502164152"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "workspace_dir_host"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "：宿主机上的工作空间文件夹路径"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201227194032-68h45ue",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227194032-68h45ue"
+					},
+					"Children": [
+						{
+							"ID": "20210208145140-2ave4tv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208145140-2ave4tv",
+								"updated": "20210502164311"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "workspace_dir_container"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "：容器内工作空间文件夹路径，和后面 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--workspace"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 指定成一样的"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20201227174700-39dg7ur",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20201227174700-39dg7ur",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "文件结构"
+				}
+			]
+		},
+		{
+			"ID": "20201227174134-hptryqy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20201227174134-hptryqy"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "整体程序位于 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/opt/siyuan/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下，基本上就是 Electron 安装包 resources 文件夹下的结构："
+				}
+			]
+		},
+		{
+			"ID": "20201227174705-0hl54vz",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20201227174705-0hl54vz"
+			},
+			"Children": [
+				{
+					"ID": "20201227174714-t7ew8rk",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227174714-t7ew8rk"
+					},
+					"Children": [
+						{
+							"ID": "20210208145140-jwvzb91",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208145140-jwvzb91"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "appearance：图标、主题、多语言"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201227174726-zztkpj2",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227174726-zztkpj2"
+					},
+					"Children": [
+						{
+							"ID": "20210208145140-em39k3o",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208145140-em39k3o"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "guide：帮助文档"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201227174744-z7qo4j2",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227174744-z7qo4j2"
+					},
+					"Children": [
+						{
+							"ID": "20210208145140-1tyrmez",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208145140-1tyrmez"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "stage：界面和静态资源"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201227174842-tr8u7q0",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227174842-tr8u7q0"
+					},
+					"Children": [
+						{
+							"ID": "20210208145140-99h8xv0",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208145140-99h8xv0"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "kernel：内核程序"
 								}
 							]
 						}

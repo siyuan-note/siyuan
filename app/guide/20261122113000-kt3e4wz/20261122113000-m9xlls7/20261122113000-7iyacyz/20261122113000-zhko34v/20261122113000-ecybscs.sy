@@ -6,7 +6,7 @@
 		"id": "20261122113000-ecybscs",
 		"title": "Входящие",
 		"type": "doc",
-		"updated": "20261126172446"
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -39,12 +39,91 @@
 			]
 		},
 		{
+			"ID": "20261128154110-cs7p0ap",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-cs7p0ap",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перенос собранного содержимого в заметки"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-4lp01dc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-4lp01dc",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Когда содержимое поступит в облако, откройте панель "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Входящие"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в SiYuan и при необходимости нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обновить"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В меню выбранного элемента выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Переместить"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и укажите блокнот или документ назначения. После завершения проверьте новый документ в этом месте."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-81968ay",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-81968ay",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если открыт доступный для редактирования документ, команда "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вставить в текущий документ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " добавит содержимое в его конец. Успешно перенесённые элементы удаляются из облачных «Входящих». Проверяйте содержимое назначения после операции и не используйте входящие как единственный архив."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-g1i4sau",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-g1i4sau",
-				"updated": "20261126172446"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -497,12 +576,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-tmaldy4",
-				"updated": "20261126150544"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "API"
+					"Data": "Справка: ввод через API"
 				}
 			]
 		},

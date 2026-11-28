@@ -7,9 +7,66 @@
 		"id": "20240530101000-wo49zvq",
 		"title": "データ同期",
 		"type": "doc",
-		"updated": "20261122184916"
+		"updated": "20261128092802"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-ighjxaw",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-ighjxaw",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "この端末で始める操作を選ぶ"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-ro25j3r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-ro25j3r",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "初めての設定：ノートがそろっている端末で、下記の手順に従ってリポジトリのキーを初期化し、クラウドストレージを選んで同期を完了します。他の端末を接続する前に、復元可能なバックアップを保存してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-f52sdf8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-f52sdf8",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "別の端末を追加：先に元の端末の同期を完了し、新しい端末に同じ同期先と対応するキーを設定します。新しい端末にも残したいノートがある場合は、バックアップと同期方向の確認を済ませてから上書き操作を検討してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-v7t41zg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-v7t41zg",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "結果の確認：一方の端末で小さなテスト用ドキュメントを作成して同期し、もう一方でも同期して開きます。必要なアセットも確認してください。オンデマンド取得では、添付ファイルがまだ端末にないことだけで同期失敗とは判断できません。失敗や競合は下記の該当する説明に従い、データの消去やキーの再作成を繰り返さないでください。"
+				}
+			]
+		},
 		{
 			"ID": "20240530101000-qw5ujp4",
 			"Type": "NodeHeading",
@@ -17,7 +74,7 @@
 			"Properties": {
 				"ID": "20240530101000-otrm2qw",
 				"id": "20240530101000-qw5ujp4",
-				"updated": "20261012014930"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -64,13 +121,210 @@
 			]
 		},
 		{
+			"ID": "20240530101000-sotxylv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-gkwbso0",
+				"id": "20240530101000-sotxylv",
+				"updated": "20261128173117"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意事項"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​:"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-tj09nja",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"ID": "20240530101000-ha2h5uo",
+				"id": "20240530101000-tj09nja",
+				"updated": "20261128173117"
+			},
+			"Children": [
+				{
+					"ID": "20240530101000-7vuijma",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20240530101000-7vuijma",
+						"updated": "20261128173117"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-zxpjv1c",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20240530101000-zxpjv1c",
+								"updated": "20261128173117"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "サードパーティの同期ソフトと SiYuan の同期機能を同時に使用しないでください。データが破損する可能性があります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260614203609-yjktil5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260614203609-yjktil5",
+						"updated": "20261128173117"
+					},
+					"Children": [
+						{
+							"ID": "20260614203609-vst7qpa",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260614203609-vst7qpa",
+								"updated": "20261128173117"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "思源はワークスペースがサードパーティ同期ディレクトリにあるかどうかを自動的に検出し、検出された場合はデータ破損を防ぐために強制終了します"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-vg416pf",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-lg1yq5q",
+						"id": "20240530101000-vg416pf",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-4tc1a28",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-zl21nv3",
+								"id": "20240530101000-4tc1a28",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "同期を有効にする前に、同期に参加するすべてのデバイスのシステム時刻が一致していることを確認してください"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-v679ihj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"ID": "20240530101000-16g7gcd",
+						"id": "20240530101000-v679ihj",
+						"updated": "20261024163013"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-s7kb83y",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"ID": "20240530101000-dg237pl",
+								"id": "20240530101000-s7kb83y",
+								"updated": "20261024163013"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "データ量が多い場合は、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "アプリ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "データ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "エクスポート Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " でデータをエクスポートし、新しいデバイスに転送してください。そのデバイスの同じ設定ページで "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "インポート Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ を使ってインポートしてから同期を設定します"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-0goc24t",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-a9tnmh8",
 				"id": "20240530101000-0goc24t",
-				"updated": "20261103163507"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -223,147 +477,6 @@
 									"TextMarkBlockRefID": "20240530101000-nvr8ti7",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "ファイルを無視する"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-sotxylv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-gkwbso0",
-				"id": "20240530101000-sotxylv",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-tj09nja",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-ha2h5uo",
-				"id": "20240530101000-tj09nja",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-vg416pf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-lg1yq5q",
-						"id": "20240530101000-vg416pf",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-4tc1a28",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-zl21nv3",
-								"id": "20240530101000-4tc1a28",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "同期を有効にする前に、同期に参加するすべてのデバイスのシステム時刻が一致していることを確認してください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-v679ihj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-16g7gcd",
-						"id": "20240530101000-v679ihj",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-s7kb83y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-dg237pl",
-								"id": "20240530101000-s7kb83y",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "データ量が多い場合は、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アプリ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "データ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "エクスポート Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " でデータをエクスポートし、新しいデバイスに転送してください。そのデバイスの同じ設定ページで "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "インポート Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ を使ってインポートしてから同期を設定します"
 								}
 							]
 						}
@@ -1852,7 +1965,7 @@
 			"Properties": {
 				"ID": "20240530101000-swfnh4f",
 				"id": "20240530101000-vqxael9",
-				"updated": "20260614203609"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -1876,7 +1989,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240530101000-b9usy7v",
-				"updated": "20260614203609"
+				"updated": "20261128173117"
 			},
 			"Children": [
 				{
@@ -1902,62 +2015,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "スリープやシャットダウンなどで突然ネットワークが切断された場合は自動同期が停止します。ネットワーク接続が復旧したら手動で同期ボタンをクリックして同期を再開してください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-7vuijma",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-7vuijma",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-zxpjv1c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-zxpjv1c",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "サードパーティの同期ソフトと SiYuan の同期機能を同時に使用しないでください。データが破損する可能性があります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614203609-yjktil5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614203609-yjktil5",
-						"updated": "20260614203609"
-					},
-					"Children": [
-						{
-							"ID": "20260614203609-vst7qpa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614203609-vst7qpa",
-								"updated": "20260614203609"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "思源はワークスペースがサードパーティ同期ディレクトリにあるかどうかを自動的に検出し、検出された場合はデータ破損を防ぐために強制終了します"
 								}
 							]
 						}

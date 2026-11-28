@@ -6,7 +6,7 @@
 		"id": "20230104151953-48hwkwf",
 		"title": "分享文檔到社區",
 		"type": "doc",
-		"updated": "20260809232000"
+		"updated": "20261128160020"
 	},
 	"Children": [
 		{
@@ -39,239 +39,85 @@
 			]
 		},
 		{
-			"ID": "20230104151954-i8wz140",
+			"ID": "20230104151954-pd0lmxx",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20230104151954-i8wz140",
-				"updated": "20260809232000"
+				"id": "20230104151954-pd0lmxx",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "注意"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "​"
 				}
 			]
 		},
 		{
-			"ID": "20230104151954-2z1tu4k",
+			"ID": "20230104151954-3xouceb",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20230104151954-2z1tu4k",
-				"updated": "20260809232000"
+				"id": "20230104151954-3xouceb",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
-					"ID": "20230104151954-oajsj20",
+					"ID": "20230104151954-96e5cea",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230104151954-oajsj20",
+						"id": "20230104151954-96e5cea",
 						"updated": "20260809232000"
 					},
 					"Children": [
 						{
-							"ID": "20230104151954-hrgcwx8",
+							"ID": "20230104151954-4mun79t",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230104151954-hrgcwx8",
+								"id": "20230104151954-4mun79t",
 								"updated": "20260809232000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "需要註冊並登錄思源賬號"
+									"Data": "社區發布可能需要積分，請參考社區的積分規則"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20230104151954-fcw8i4u",
+					"ID": "20230104151954-g4fkn3c",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230104151954-fcw8i4u",
-						"updated": "20260809232000"
+						"id": "20230104151954-g4fkn3c",
+						"updated": "20230104151954"
 					},
 					"Children": [
 						{
-							"ID": "20230104151954-j18rxht",
+							"ID": "20230104151954-9dgfebb",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230104151954-j18rxht",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "點擊編輯器 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 菜單 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "分享到社區"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						},
-						{
-							"ID": "20230104151954-v78ecbm",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20230104151954-v78ecbm",
+								"id": "20230104151954-9dgfebb",
 								"updated": "20230104151954"
 							},
 							"Children": [
 								{
-									"ID": "20230104151954-77swn6f",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230104151954-77swn6f",
-										"updated": "20230104151954"
-									},
-									"Children": [
-										{
-											"ID": "20230104151954-br1lk6r",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230104151954-br1lk6r",
-												"updated": "20230104151954"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "文檔標題作為帖子標題"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230104151954-9qqedrt",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230104151954-9qqedrt",
-										"updated": "20230104151954"
-									},
-									"Children": [
-										{
-											"ID": "20230104151954-q9lxkvx",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230104151954-q9lxkvx",
-												"updated": "20230104151954"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "文檔標籤作為帖子標籤"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20230104151954-ek4zc2f",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230104151954-ek4zc2f",
-										"updated": "20230104151954"
-									},
-									"Children": [
-										{
-											"ID": "20230104151954-b09miy1",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230104151954-b09miy1",
-												"updated": "20230104151954"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "文檔導出的 Markdown 作為帖子內容，其中引用轉換為腳註"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230104151954-6uj16rw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230104151954-6uj16rw",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20230104151954-nmmwbf4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230104151954-nmmwbf4",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
 									"Type": "NodeText",
-									"Data": "分享完畢後對文檔寫入屬性 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-liandi-articleid"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​（原為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "custom-liandi-articleId"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ ）用於關聯社區帖子 ID"
+									"Data": "分享上傳到雲端圖庫的資源文件無法刪除"
 								}
 							]
 						}
@@ -284,7 +130,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230104151954-zncy5y5",
-				"updated": "20230104151954"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -299,7 +145,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230104151954-8ueop81",
-				"updated": "20230104151954"
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
@@ -361,85 +207,268 @@
 			]
 		},
 		{
-			"ID": "20230104151954-pd0lmxx",
+			"ID": "20230104151954-i8wz140",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20230104151954-pd0lmxx",
-				"updated": "20260809232000"
+				"id": "20230104151954-i8wz140",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "使用方式"
 				}
 			]
 		},
 		{
-			"ID": "20230104151954-3xouceb",
+			"ID": "20230104151954-2z1tu4k",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20230104151954-3xouceb",
-				"updated": "20260809232000"
+				"id": "20230104151954-2z1tu4k",
+				"updated": "20261128160200"
 			},
 			"Children": [
 				{
-					"ID": "20230104151954-96e5cea",
+					"ID": "20230104151954-oajsj20",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230104151954-96e5cea",
+						"id": "20230104151954-oajsj20",
 						"updated": "20260809232000"
 					},
 					"Children": [
 						{
-							"ID": "20230104151954-4mun79t",
+							"ID": "20230104151954-hrgcwx8",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230104151954-4mun79t",
+								"id": "20230104151954-hrgcwx8",
 								"updated": "20260809232000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "社區發布可能需要積分，請參考社區的積分規則"
+									"Data": "需要註冊並登錄思源賬號"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20230104151954-g4fkn3c",
+					"ID": "20230104151954-fcw8i4u",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230104151954-g4fkn3c",
-						"updated": "20230104151954"
+						"id": "20230104151954-fcw8i4u",
+						"updated": "20261128160200"
 					},
 					"Children": [
 						{
-							"ID": "20230104151954-9dgfebb",
+							"ID": "20230104151954-j18rxht",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230104151954-9dgfebb",
-								"updated": "20230104151954"
+								"id": "20230104151954-j18rxht",
+								"updated": "20260809232000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "分享上傳到雲端圖庫的資源文件無法刪除"
+									"Data": "點擊編輯器 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "︙"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ 菜單 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "分享到社區"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128160020-7h1kgpz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128160020-7h1kgpz",
+				"updated": "20261128160020"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "發布後開啟社區貼文，核對標題、標籤、正文和圖片，確認分享結果符合預期。"
+				}
+			]
+		},
+		{
+			"ID": "20261128160020-eyyp8rq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128160020-eyyp8rq",
+				"updated": "20261128160020"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "參考：貼文與文件的對應關係"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20230104151954-v78ecbm",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20230104151954-v78ecbm",
+				"updated": "20261128160200"
+			},
+			"Children": [
+				{
+					"ID": "20230104151954-77swn6f",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230104151954-77swn6f",
+						"updated": "20261128160200"
+					},
+					"Children": [
+						{
+							"ID": "20230104151954-br1lk6r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230104151954-br1lk6r",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文檔標題作為帖子標題"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230104151954-9qqedrt",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230104151954-9qqedrt",
+						"updated": "20261128160200"
+					},
+					"Children": [
+						{
+							"ID": "20230104151954-q9lxkvx",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230104151954-q9lxkvx",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文檔標籤作為帖子標籤"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230104151954-ek4zc2f",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230104151954-ek4zc2f",
+						"updated": "20261128160200"
+					},
+					"Children": [
+						{
+							"ID": "20230104151954-b09miy1",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230104151954-b09miy1",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文檔導出的 Markdown 作為帖子內容，其中引用轉換為腳註"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230104151954-6uj16rw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230104151954-6uj16rw",
+						"updated": "20261128160200"
+					},
+					"Children": [
+						{
+							"ID": "20230104151954-nmmwbf4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230104151954-nmmwbf4",
+								"updated": "20261128160200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "分享完畢後對文檔寫入屬性 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-liandi-articleid"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​（原為 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-liandi-articleId"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ ）用於關聯社區帖子 ID"
 								}
 							]
 						}

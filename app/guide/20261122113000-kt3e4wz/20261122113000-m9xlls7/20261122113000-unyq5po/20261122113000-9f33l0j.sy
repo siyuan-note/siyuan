@@ -6,7 +6,7 @@
 		"id": "20261122113000-9f33l0j",
 		"title": "Фрагменты шаблонов",
 		"type": "doc",
-		"updated": "20261126162952"
+		"updated": "20261128144715"
 	},
 	"Children": [
 		{
@@ -65,7 +65,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-1e9g7v7",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -74,6 +74,20 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128144007-ldyujjy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-ldyujjy",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для первого шаблона создайте в обычном документе три раздела: «Повестка», «Обсуждение» и «Задачи». Сохраните эту заготовку протокола встречи как шаблон по инструкции ниже. Для этого примера не нужны функции."
+				}
+			]
 		},
 		{
 			"ID": "20261122113000-jugvsit",
@@ -113,7 +127,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-o7116vf",
-				"updated": "20261122171459"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -159,11 +173,25 @@
 			]
 		},
 		{
+			"ID": "20261128144007-vlhre7o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128144007-vlhre7o",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В другом редактируемом документе поставьте курсор в нужное место, найдите сохранённый шаблон и вставьте его. Когда три раздела появятся в позиции курсора, заполните протокол новой встречи. Если шаблон содержит базу данных, сначала прочитайте ниже о режимах копирования. Разрешения для шаблонов с сетевым доступом описаны в справочной части этой главы."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-be5cias",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-be5cias",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -192,12 +220,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-5tfeg5q",
-				"updated": "20261122113000"
+				"updated": "20261128144007"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При достаточной ширине окна на компьютере исходный код и предпросмотр располагаются рядом слева и справа; в узких окнах и на мобильных устройствах предпросмотр находится под исходным кодом. Контекст предпросмотра позволяет выбрать, данные какого документа использовать при выполнении шаблона; сам предпросмотр не изменяет этот документ."
+					"Data": "Контекст предпросмотра определяет, сведения какого документа используются при выполнении шаблона. Предпросмотр не изменяет этот документ. Проверьте результат перед вставкой шаблона в текст."
 				}
 			]
 		},
@@ -230,12 +258,41 @@
 			]
 		},
 		{
-			"ID": "20261122113000-chhflbj",
+			"ID": "20261122113000-6p1jl1a",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261122113000-chhflbj",
-				"updated": "20261126162952"
+				"id": "20261122113000-6p1jl1a",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Сохранение баз данных в шаблоне"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-pso0mkx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-pso0mkx",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При сохранении документа как шаблона параметр «Базы данных в шаблоне» применяет единый режим ко всем блокам баз данных в документе. Вариант «Создать полную копию» выбран по умолчанию: при каждом применении шаблона создаётся независимая база данных, которая больше не синхронизируется с исходной, а контекстные фильтры уровня блока удаляются. Вариант «Создать зеркальную копию» сохраняет существующие ссылки на базу данных и контекстные фильтры: вставленный блок базы данных разделяет данные и настройки представлений с исходной базой. В режиме ссылки целевой документ должен иметь доступ к исходной базе данных в пределах одной границы шифрования, иначе вставка шаблона завершится ошибкой. Сочетание общей базы задач по ссылке с полем связи «Проект» в «Контекстном фильтре» блока базы данных («Содержит любой — Текущий документ») позволяет одному шаблону проекта показывать в каждом документе проекта только связанные с ним задачи."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-275aick",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-275aick",
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -244,7 +301,281 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Написание шаблонов"
+					"Data": "Создание дерева поддокументов"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-u61wj0v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-u61wj0v",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Только при ручной вставке шаблона в редакторе срабатывает "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". После рендеринга шаблона SiYuan сначала показывает полное дерево планируемых поддокументов и создаёт их только после подтверждения; при отмене не вставляется ни шаблон, ни документы. Даже если под тем же родительским документом уже есть документ с таким именем, всегда создаётся новый без переиспользования или перезаписи. Одно действие отмены (Undo) одновременно удаляет вставленное содержимое шаблона и все созданные в этот раз поддокументы. За один раз можно запланировать создание до 128 документов и до 16 уровней вложенности дерева; при этом фактическая глубина дерева файлов по-прежнему ограничивается настройкой «Разрешить создание поддокументов глубже 7 уровней»."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-rwj5anb",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20261122113000-rwj5anb",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{define \"child-review\"}\n## Разбор\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"Материалы\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"Выдержки\")))\n  (dict \"title\" \"Разбор\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-axsanc7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-axsanc7",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перед запуском этого примера создайте в текущем пакете шаблонов файл "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "children/material.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Он используется в примере как шаблон содержимого поддокумента; при желании путь можно заменить на путь к уже существующему шаблону."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-b4to75c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-b4to75c",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Каждый шаблон содержимого поддокумента выполняется в контексте этого поддокумента и может использовать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".title"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".parentID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".rootID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".hPath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-n1tqkpl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-n1tqkpl",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"children\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для получения списка статических описаний поддокументов в плане создания; "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"id\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " возвращает текст статической ссылки на блок запланированного документа по его ID независимо от заголовка или читаемого пути; "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " служит точкой входа для совместимости при поиске по читаемому пути."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-x9dq6mu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-x9dq6mu",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для каждого узла можно через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "define"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " использовать именованный шаблон из текущего файла шаблона или через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ссылаться на внешний шаблон относительно текущего пакета шаблонов. Если какой-либо внешний шаблон отсутствует или не может быть разобран, отменяется вся операция целиком — без вставки содержимого и частичного создания поддокументов."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-j55g4m9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-j55g4m9",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " не выполняется в автоматически применяемых шаблонах содержимого — например, при создании новых документов, ежедневных заметок и записей баз данных. В текущей версии не поддерживается упаковка баз данных или ресурсов, а также экспорт целого поддерева документов в шаблон."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-fo9eplr",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-fo9eplr",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Публикация в магазине шаблонов"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-rc2e1c4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-rc2e1c4",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "См. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+					"TextMarkTextContent": "репозиторий маркета сообщества"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-chhflbj",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-chhflbj",
+				"updated": "20261128144007"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справка: переменные, функции и сетевой доступ"
 				}
 			]
 		},
@@ -1885,6 +2216,80 @@
 			]
 		},
 		{
+			"ID": "20261122113000-h5rghah",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261122113000-h5rghah",
+				"updated": "20261128144715"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "Пример"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-bk6ezmx",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20261122113000-bk6ezmx",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\nСегодня `.action{ now | date \"2006-01-02\" }`.\n\n* С `2020-02-19` прошло `.action{ $before }` дн.\n* До `2048-02-19` осталось `.action{ $after }` дн.\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ubl48ca",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ubl48ca",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$before"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$after"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " задаёт две переменные, в которых вычисляется количество дней от текущей даты до 2020 и 2048 годов соответственно."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-txe1wtm",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -2039,387 +2444,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Сетевые сбои, отказ в доступе и неуспешные HTTP-статусы возвращаются в поле error — с помощью ветки ok можно вывести запасное содержимое. При превышении общих лимитов или прерывании выполнения результат не вставляется. Если прервано создание ежедневной заметки, уже созданный документ остаётся, а шаблон его содержимого не перезапускается автоматически. Панель свойств базы данных использует те же подтверждения сети и разрешения шаблонов. Открытие редактора поля не отправляет запросы; пересчёт запускается после сохранения изменений. Обычные ошибки разбора или вычисления HTTP-шаблона отображаются в проблемном поле и не мешают показу остальных полей; при отмене выполнения или блокировке блокнота результат всё равно отбрасывается."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-6p1jl1a",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-6p1jl1a",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Сохранение баз данных в шаблоне"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-pso0mkx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-pso0mkx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При сохранении документа как шаблона параметр «Базы данных в шаблоне» применяет единый режим ко всем блокам баз данных в документе. Вариант «Создать полную копию» выбран по умолчанию: при каждом применении шаблона создаётся независимая база данных, которая больше не синхронизируется с исходной, а контекстные фильтры уровня блока удаляются. Вариант «Создать зеркальную копию» сохраняет существующие ссылки на базу данных и контекстные фильтры: вставленный блок базы данных разделяет данные и настройки представлений с исходной базой. В режиме ссылки целевой документ должен иметь доступ к исходной базе данных в пределах одной границы шифрования, иначе вставка шаблона завершится ошибкой. Сочетание общей базы задач по ссылке с полем связи «Проект» в «Контекстном фильтре» блока базы данных («Содержит любой — Текущий документ») позволяет одному шаблону проекта показывать в каждом документе проекта только связанные с ним задачи."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-275aick",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-275aick",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Создание дерева поддокументов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-u61wj0v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-u61wj0v",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Только при ручной вставке шаблона в редакторе срабатывает "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". После рендеринга шаблона SiYuan сначала показывает полное дерево планируемых поддокументов и создаёт их только после подтверждения; при отмене не вставляется ни шаблон, ни документы. Даже если под тем же родительским документом уже есть документ с таким именем, всегда создаётся новый без переиспользования или перезаписи. Одно действие отмены (Undo) одновременно удаляет вставленное содержимое шаблона и все созданные в этот раз поддокументы. За один раз можно запланировать создание до 128 документов и до 16 уровней вложенности дерева; при этом фактическая глубина дерева файлов по-прежнему ограничивается настройкой «Разрешить создание поддокументов глубже 7 уровней»."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-rwj5anb",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20261122113000-rwj5anb",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{define \"child-review\"}\n## Разбор\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"Материалы\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"Выдержки\")))\n  (dict \"title\" \"Разбор\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-axsanc7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-axsanc7",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Перед запуском этого примера создайте в текущем пакете шаблонов файл "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "children/material.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Он используется в примере как шаблон содержимого поддокумента; при желании путь можно заменить на путь к уже существующему шаблону."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-b4to75c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-b4to75c",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Каждый шаблон содержимого поддокумента выполняется в контексте этого поддокумента и может использовать "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".title"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".parentID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".rootID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".hPath"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-n1tqkpl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-n1tqkpl",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"children\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для получения списка статических описаний поддокументов в плане создания; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"id\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " возвращает текст статической ссылки на блок запланированного документа по его ID независимо от заголовка или читаемого пути; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " служит точкой входа для совместимости при поиске по читаемому пути."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-x9dq6mu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-x9dq6mu",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Для каждого узла можно через "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "define"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " использовать именованный шаблон из текущего файла шаблона или через "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ссылаться на внешний шаблон относительно текущего пакета шаблонов. Если какой-либо внешний шаблон отсутствует или не может быть разобран, отменяется вся операция целиком — без вставки содержимого и частичного создания поддокументов."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-j55g4m9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-j55g4m9",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " не выполняется в автоматически применяемых шаблонах содержимого — например, при создании новых документов, ежедневных заметок и записей баз данных. В текущей версии не поддерживается упаковка баз данных или ресурсов, а также экспорт целого поддерева документов в шаблон."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-h5rghah",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-h5rghah",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Пример"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-bk6ezmx",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20261122113000-bk6ezmx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\nСегодня `.action{ now | date \"2006-01-02\" }`.\n\n* С `2020-02-19` прошло `.action{ $before }` дн.\n* До `2048-02-19` осталось `.action{ $after }` дн.\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ubl48ca",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ubl48ca",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$before"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$after"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " задаёт две переменные, в которых вычисляется количество дней от текущей даты до 2020 и 2048 годов соответственно."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-fo9eplr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-fo9eplr",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Публикация в магазине шаблонов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-rc2e1c4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-rc2e1c4",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "См. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "репозиторий маркета сообщества"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
 				}
 			]
 		}

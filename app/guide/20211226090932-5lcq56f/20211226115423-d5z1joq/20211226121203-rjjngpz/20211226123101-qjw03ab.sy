@@ -6,7 +6,7 @@
 		"id": "20211226123101-qjw03ab",
 		"title": "小工具",
 		"type": "doc",
-		"updated": "20261024161440"
+		"updated": "20261128154110"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123118-0v3r4kb",
-				"updated": "20261024161440"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -29,21 +29,111 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123118-jglr3dm",
-				"updated": "20261024161440"
+				"updated": "20261128154110"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "小工具是在文檔中執行的工具，以網頁形式嵌入編輯器。小工具檔案由思源內核提供，透過 "
+					"Data": "小工具是插入文檔的工具，以內容區塊的形式顯示和使用。小工具可以透過 API 讀寫資料。"
+				}
+			]
+		},
+		{
+			"ID": "20211226123118-fqy6ibk",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20211226123118-fqy6ibk",
+				"updated": "20261128154408"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用方式"
+				}
+			]
+		},
+		{
+			"ID": "20211226123118-4dtjsok",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20211226123118-4dtjsok",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "iframe"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 顯示，也可以透過 API 讀寫資料。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "集市"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "小工具"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 安裝所需小工具。回到文檔，在空段落輸入 /，搜尋並選擇該小工具；文檔中出現小工具區塊後，即可按小工具本身的說明使用。"
+				}
+			]
+		},
+		{
+			"ID": "20261002002136-0dv9g8q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002002136-0dv9g8q",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖曳小工具右側、底部或右下角的控制點，分別調整寬度、高度或兩者；滑鼠懸停後顯示控制點，觸控螢幕可直接拖曳。只調整一項時，另一項尺寸不變。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-iz1jqhg",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-iz1jqhg",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開發參考"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128154110-hmnp9a6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-hmnp9a6",
+				"updated": "20261128154110"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "小工具檔案安裝在 工作空間/data/widgets/ 中，由思源內核提供，並透過 iframe 顯示。"
 				}
 			]
 		},
@@ -52,7 +142,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230512195228-movvk6h",
-				"updated": "20260730184353"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{
@@ -73,64 +163,12 @@
 			]
 		},
 		{
-			"ID": "20211226123118-fqy6ibk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226123118-fqy6ibk",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
-			"ID": "20211226123118-4dtjsok",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226123118-4dtjsok",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "小工具通過小工具集市安裝，安裝後小工具將被放置到 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空間/data/widgets/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 文件夾下。在編輯器中使用斜桿菜單觸發調用搜索，選擇需要的小工具後就會以小工具區塊的形式插入到文檔中。"
-				}
-			]
-		},
-		{
-			"ID": "20261002002136-0dv9g8q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002002136-0dv9g8q",
-				"updated": "20261002002136"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "將滑鼠移到區塊上即可顯示邊緣的小尺寸控制點：拖曳右側中間的控制點調整寬度，拖曳底部中間的控制點調整高度，拖曳右下角的圓角控制點同時調整寬高。觸控螢幕可直接拖曳控制點，單獨調整寬度或高度時會保留另一項尺寸。"
-				}
-			]
-		},
-		{
 			"ID": "20211226123118-9luabq8",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226123118-9luabq8",
-				"updated": "20260809232000"
+				"updated": "20261128154408"
 			},
 			"Children": [
 				{

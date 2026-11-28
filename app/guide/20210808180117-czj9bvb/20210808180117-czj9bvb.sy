@@ -8,7 +8,7 @@
 		"id": "20210808180117-czj9bvb",
 		"title": "思源笔记用户指南",
 		"type": "doc",
-		"updated": "20210808180117"
+		"updated": "20261128160510"
 	},
 	"Children": [
 		{
@@ -16,8 +16,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260722113904-24g72fp",
-				"updated": "20260722113904"
-			}
+				"updated": "20261128160510"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "第一次使用，或想按主题查找操作，请从这里进入： "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200812220555-lj3enxa",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "请从这里开始"
+				}
+			]
 		}
 	]
 }

@@ -6,7 +6,7 @@
 		"id": "20260613211020-87z3rss",
 		"title": "内容统计",
 		"type": "doc",
-		"updated": "20261016191345"
+		"updated": "20261128091259"
 	},
 	"Children": [
 		{
@@ -239,7 +239,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613211910-hehof5u",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -258,7 +258,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613211910-saj0fin",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -339,7 +339,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "中文字数：每个汉字计 1 个字，连续英文字母整体计 1 个字"
+									"Data": "词数：连续的 ASCII 字符片段按 1 词计算，非 ASCII 字符按每个字符 1 词计算；空白用于分隔"
 								}
 							]
 						}

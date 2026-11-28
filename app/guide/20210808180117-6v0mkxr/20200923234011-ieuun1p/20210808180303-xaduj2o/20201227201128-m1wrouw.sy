@@ -6,7 +6,7 @@
 		"id": "20201227201128-m1wrouw",
 		"title": "Docker hosting",
 		"type": "doc",
-		"updated": "20261101194733"
+		"updated": "20261128145848"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220518213259-b7t9g2c",
-				"updated": "20220518213301"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -113,590 +113,103 @@
 			]
 		},
 		{
-			"ID": "20201227201751-w3gbqzd",
+			"ID": "20261128145848-9mpelva",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145848-9mpelva",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Start with a deployment that lets you sign in and keeps your data: prepare a dedicated workspace folder on the host, configure authentication, then mount it and start the container with the concrete example below. Back up any existing workspace first. The entrypoint changes ownership of the mounted directory, so do not mount unrelated directories as the workspace."
+				}
+			]
+		},
+		{
+			"ID": "20230406105311-bzg0oxo",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20201227201751-w3gbqzd"
+				"id": "20230406105311-bzg0oxo",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Type": "NodeTextMark",
+					"TextMarkType": "tag",
+					"TextMarkTextContent": "Note"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "File structure"
+					"Data": "​"
 				}
 			]
 		},
 		{
-			"ID": "20201227201751-oe2am4n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20201227201751-oe2am4n"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The overall program is located under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/opt/siyuan/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", which is basically the structure under the resources folder of the Electron installation package:"
-				}
-			]
-		},
-		{
-			"ID": "20201227201751-ep0guzc",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20201227201751-ep0guzc"
-			},
-			"Children": [
-				{
-					"ID": "20201227201751-eu0nvks",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227201751-eu0nvks"
-					},
-					"Children": [
-						{
-							"ID": "20210208152449-owk20ip",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208152449-owk20ip"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "appearance: icon, theme, languages"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201227201751-gd22k42",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227201751-gd22k42"
-					},
-					"Children": [
-						{
-							"ID": "20210208152449-qmejh91",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208152449-qmejh91"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "guide: user guide document"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201227201751-8bhzm9k",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227201751-8bhzm9k"
-					},
-					"Children": [
-						{
-							"ID": "20210208152449-5c6c485",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208152449-5c6c485"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "stage: interface and static resources"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20201227201751-qy982a8",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227201751-qy982a8"
-					},
-					"Children": [
-						{
-							"ID": "20210208152449-69f23q7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208152449-69f23q7"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "kernel: kernel program"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20201227201751-5d6snqe",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20201227201751-5d6snqe",
-				"updated": "20261101194733"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Entrypoint"
-				}
-			]
-		},
-		{
-			"ID": "20201227201751-tbpaexo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20201227201751-tbpaexo",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The image uses "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "ENTRYPOINT [\"/opt/siyuan/entrypoint.sh\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and defaults to "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "CMD [\"serve\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Arguments after the image name replace that default command, so include "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " explicitly when supplying kernel parameters."
-				}
-			]
-		},
-		{
-			"ID": "20261101194733-x7aoem3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101194733-x7aoem3",
-				"updated": "20261101194733"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When the main service uses a port other than 6806, SiYuan also starts a proxy on port 6806 if that port is available, allowing browser extensions to use a stable address. Add "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " command to disable this extra proxy; the default is "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". The main service still listens on the port selected by "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", including 6806, and the publish service is unaffected. After disabling the proxy, clients that used it must connect to the actual main service port. Remove the option or set it to true and restart the kernel to restore the proxy."
-				}
-			]
-		},
-		{
-			"ID": "20261016112115-t8sj2l3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016112115-t8sj2l3",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before starting, create the host workspace directory and configure authentication. The examples inherit a strong lock screen password from the exported host variable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SIYUAN_ACCESS_AUTH_CODE"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "; a new Docker workspace refuses to start without a password or a valid configuration for "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190002-oidcen1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC login"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". For example, enter your own password privately in Bash below. Do not put real passwords in shared files or shell history. Anyone who can inspect the container environment can read this value."
-				}
-			]
-		},
-		{
-			"ID": "20261016112115-v44c8li",
-			"Type": "NodeCodeBlock",
-			"Properties": {
-				"id": "20261016112115-v44c8li",
-				"updated": "20261016112115"
-			},
-			"IsFencedCodeBlock": true,
-			"CodeBlockFenceChar": 96,
-			"CodeBlockFenceLen": 3,
-			"CodeBlockOpenFence": "YGBg",
-			"CodeBlockInfo": "YmFzaA==",
-			"CodeBlockCloseFence": "YGBg",
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "YmFzaA=="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "read -r -s -p \"Lock screen password: \" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?Set a nonempty lock screen password}\"\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20201227201751-gmofu4a",
+			"ID": "20230406105311-ryrh0n4",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20201227201751-gmofu4a",
-				"updated": "20210502171445"
+				"id": "20230406105311-ryrh0n4",
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
-					"ID": "20201227201751-n5o2ot2",
+					"ID": "20230406105311-a36930z",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20201227201751-n5o2ot2",
-						"updated": "20210502171445"
+						"id": "20230406105311-a36930z",
+						"updated": "20230406105311"
 					},
 					"Children": [
 						{
-							"ID": "20210208152449-9gz7jy5",
+							"ID": "20230406105311-z04t407",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210208152449-9gz7jy5",
-								"updated": "20210502171445"
+								"id": "20230406105311-z04t407",
+								"updated": "20230406105311"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
 									"Type": "NodeText",
-									"Data": " specifies the workspace folder path, mounted to the container via "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-v"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " on the host"
+									"Data": "Be sure to confirm the correctness of the mounted volume, otherwise the data will be lost after the container is deleted"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20210301202938-prn2v5a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210301202938-prn2v5a",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "More parameters can refer to "
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200924100717-yzwzn64",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "here"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". The following is an example of a startup command: "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v workspace_dir_host:workspace_dir_container -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE b3log/siyuan serve --workspace=workspace_dir_container"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". When deploying with Docker and enabling the publish service, add "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "-p 6808:6808"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to the container creation command in addition to the hosting port mapping. Docker uses host-port:container-port mappings; if you change the publish service port, update the container port accordingly and use the host port to access the service. Use a fixed publish service port rather than 0."
-				}
-			]
-		},
-		{
-			"ID": "20201227201751-pt653to",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20201227201751-pt653to"
-			},
-			"Children": [
-				{
-					"ID": "20201227201751-8l5oixx",
+					"ID": "20230406105311-ejgppdg",
 					"Type": "NodeListItem",
-					"Data": "*",
 					"ListData": {
-						"Tight": true,
 						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
+						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20201227201751-8l5oixx"
+						"id": "20230406105311-ejgppdg",
+						"updated": "20230406105311"
 					},
 					"Children": [
 						{
-							"ID": "20210208152449-7fj2x6h",
+							"ID": "20230406105311-mem3ai2",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210208152449-7fj2x6h",
-								"updated": "20210502171530"
+								"id": "20230406105311-mem3ai2",
+								"updated": "20230406105311"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_host"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": the workspace folder path on the host"
+									"Data": "Do not use URL rewriting for redirection, otherwise there may be problems with authentication, it is recommended to configure a reverse proxy"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20201227201751-pw8tdgg",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20201227201751-pw8tdgg"
-					},
-					"Children": [
-						{
-							"ID": "20210208152449-y2ogxyt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210208152449-y2ogxyt",
-								"updated": "20210502171606"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_container"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": The path of the workspace folder in the container, which is the same as specified in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20201227201751-yyfayag",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20201227201751-yyfayag",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, after creating "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on the host, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v /siyuan/workspace:/siyuan/workspace -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 b3log/siyuan serve --workspace=/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". The host path may differ from the container path. After startup, open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "http://server-ip:6806"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and sign in with the password you entered; check the container logs if startup fails."
 				}
 			]
 		},
@@ -706,7 +219,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211112103107-kqrmi1a",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -720,7 +233,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211112103104-jfoive7",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -793,12 +306,154 @@
 			]
 		},
 		{
+			"ID": "20201227201751-5d6snqe",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20201227201751-5d6snqe",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "Entrypoint"
+				}
+			]
+		},
+		{
+			"ID": "20261016112115-t8sj2l3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016112115-t8sj2l3",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before starting, create the host workspace directory and configure authentication. The examples inherit a strong lock screen password from the exported host variable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_ACCESS_AUTH_CODE"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "; a new Docker workspace refuses to start without a password or a valid configuration for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190002-oidcen1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC login"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". For example, enter your own password privately in Bash below. Do not put real passwords in shared files or shell history. Anyone who can inspect the container environment can read this value."
+				}
+			]
+		},
+		{
+			"ID": "20261016112115-v44c8li",
+			"Type": "NodeCodeBlock",
+			"Properties": {
+				"id": "20261016112115-v44c8li",
+				"updated": "20261128145920"
+			},
+			"IsFencedCodeBlock": true,
+			"CodeBlockFenceChar": 96,
+			"CodeBlockFenceLen": 3,
+			"CodeBlockOpenFence": "YGBg",
+			"CodeBlockInfo": "YmFzaA==",
+			"CodeBlockCloseFence": "YGBg",
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "YmFzaA=="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "read -r -s -p \"Lock screen password: \" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?Set a nonempty lock screen password}\"\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20201227201751-yyfayag",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20201227201751-yyfayag",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, after creating "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/siyuan/workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on the host, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "docker run -d -v /siyuan/workspace:/siyuan/workspace -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 b3log/siyuan serve --workspace=/siyuan/workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The host path may differ from the container path. After startup, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "http://server-ip:6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and sign in with the password you entered; check the container logs if startup fails."
+				}
+			]
+		},
+		{
+			"ID": "20261128145848-e1i835s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145848-e1i835s",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After signing in, create a test note and reopen the page to check that it is readable. Also check on the host that data has appeared in the mounted workspace directory. Do not delete the container before verifying the mount. Reaching the sign-in page alone does not prove that data is persisted correctly."
+				}
+			]
+		},
+		{
 			"ID": "20210930092059-ifrr6wz",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210930092059-ifrr6wz",
-				"updated": "20260921003419"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -812,7 +467,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210930092059-r6bprwz",
-				"updated": "20210930092059"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -827,7 +482,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210930092059-34ljyge",
-				"updated": "20260921003419"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -994,99 +649,12 @@
 			]
 		},
 		{
-			"ID": "20230406105311-bzg0oxo",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230406105311-bzg0oxo",
-				"updated": "20230406105313"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20230406105311-ryrh0n4",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230406105311-ryrh0n4",
-				"updated": "20230406105311"
-			},
-			"Children": [
-				{
-					"ID": "20230406105311-a36930z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230406105311-a36930z",
-						"updated": "20230406105311"
-					},
-					"Children": [
-						{
-							"ID": "20230406105311-z04t407",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230406105311-z04t407",
-								"updated": "20230406105311"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Be sure to confirm the correctness of the mounted volume, otherwise the data will be lost after the container is deleted"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230406105311-ejgppdg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230406105311-ejgppdg",
-						"updated": "20230406105311"
-					},
-					"Children": [
-						{
-							"ID": "20230406105311-mem3ai2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230406105311-mem3ai2",
-								"updated": "20230406105311"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Do not use URL rewriting for redirection, otherwise there may be problems with authentication, it is recommended to configure a reverse proxy"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20230406105311-sq5f3qj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230406105311-sq5f3qj",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1101,7 +669,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230406105311-jvtmuhi",
-				"updated": "20261016112115"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -1166,6 +734,483 @@
 								{
 									"Type": "NodeText",
 									"Data": "Does not support exporting to formats such as PDF and Word"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261128145848-8umw6xr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145848-8umw6xr",
+				"updated": "20261128145848"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: startup parameters and container folders"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20201227201751-tbpaexo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20201227201751-tbpaexo",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The image uses "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "ENTRYPOINT [\"/opt/siyuan/entrypoint.sh\"]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and defaults to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "CMD [\"serve\"]"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Arguments after the image name replace that default command, so include "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " explicitly when supplying kernel parameters."
+				}
+			]
+		},
+		{
+			"ID": "20261101194733-x7aoem3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261101194733-x7aoem3",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When the main service uses a port other than 6806, SiYuan also starts a proxy on port 6806 if that port is available, allowing browser extensions to use a stable address. Add "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " command to disable this extra proxy; the default is "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The main service still listens on the port selected by "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--port"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", including 6806, and the publish service is unaffected. After disabling the proxy, clients that used it must connect to the actual main service port. Remove the option or set it to true and restart the kernel to restore the proxy."
+				}
+			]
+		},
+		{
+			"ID": "20201227201751-gmofu4a",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20201227201751-gmofu4a",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20201227201751-n5o2ot2",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20201227201751-n5o2ot2",
+						"updated": "20210502171445"
+					},
+					"Children": [
+						{
+							"ID": "20210208152449-9gz7jy5",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208152449-9gz7jy5",
+								"updated": "20210502171445"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--workspace"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " specifies the workspace folder path, mounted to the container via "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-v"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " on the host"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20210301202938-prn2v5a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210301202938-prn2v5a",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "More parameters can refer to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200924100717-yzwzn64",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "here"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The following is an example of a startup command: "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "docker run -d -v workspace_dir_host:workspace_dir_container -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE b3log/siyuan serve --workspace=workspace_dir_container"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". When deploying with Docker and enabling the publish service, add "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 6808:6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to the container creation command in addition to the hosting port mapping. Docker uses host-port:container-port mappings; if you change the publish service port, update the container port accordingly and use the host port to access the service. Use a fixed publish service port rather than 0."
+				}
+			]
+		},
+		{
+			"ID": "20201227201751-pt653to",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20201227201751-pt653to",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20201227201751-8l5oixx",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227201751-8l5oixx"
+					},
+					"Children": [
+						{
+							"ID": "20210208152449-7fj2x6h",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208152449-7fj2x6h",
+								"updated": "20210502171530"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "workspace_dir_host"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": the workspace folder path on the host"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201227201751-pw8tdgg",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227201751-pw8tdgg"
+					},
+					"Children": [
+						{
+							"ID": "20210208152449-y2ogxyt",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208152449-y2ogxyt",
+								"updated": "20210502171606"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "workspace_dir_container"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ": The path of the workspace folder in the container, which is the same as specified in "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--workspace"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20201227201751-w3gbqzd",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20201227201751-w3gbqzd",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "File structure"
+				}
+			]
+		},
+		{
+			"ID": "20201227201751-oe2am4n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20201227201751-oe2am4n"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The overall program is located under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/opt/siyuan/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", which is basically the structure under the resources folder of the Electron installation package:"
+				}
+			]
+		},
+		{
+			"ID": "20201227201751-ep0guzc",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20201227201751-ep0guzc"
+			},
+			"Children": [
+				{
+					"ID": "20201227201751-eu0nvks",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227201751-eu0nvks"
+					},
+					"Children": [
+						{
+							"ID": "20210208152449-owk20ip",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208152449-owk20ip"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "appearance: icon, theme, languages"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201227201751-gd22k42",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227201751-gd22k42"
+					},
+					"Children": [
+						{
+							"ID": "20210208152449-qmejh91",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208152449-qmejh91"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "guide: user guide document"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201227201751-8bhzm9k",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227201751-8bhzm9k"
+					},
+					"Children": [
+						{
+							"ID": "20210208152449-5c6c485",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208152449-5c6c485"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "stage: interface and static resources"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20201227201751-qy982a8",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20201227201751-qy982a8"
+					},
+					"Children": [
+						{
+							"ID": "20210208152449-69f23q7",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210208152449-69f23q7"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "kernel: kernel program"
 								}
 							]
 						}

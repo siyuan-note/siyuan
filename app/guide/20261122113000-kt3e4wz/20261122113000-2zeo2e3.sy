@@ -7,7 +7,7 @@
 		"id": "20261122113000-2zeo2e3",
 		"title": "Частые вопросы",
 		"type": "doc",
-		"updated": "20261126195512"
+		"updated": "20261128162031"
 	},
 	"Children": [
 		{
@@ -118,6 +118,452 @@
 			]
 		},
 		{
+			"ID": "20261122113000-2weexim",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-2weexim",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Что делать при утере ключа репозитория данных?"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ihlw0ol",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ihlw0ol",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ключ репозитория данных используется для снимков и синхронизации и отличается от мастер-пароля и резервной копии ключа зашифрованного блокнота. Сброс репозитория данных не восстанавливает утерянный мастер-пароль зашифрованного блокнота и не заменяет соответствующую резервную копию ключа шифрования."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-appxg0i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-appxg0i",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перед сбросом корректно закройте SiYuan и сделайте резервную копию всего рабочего пространства; при наличии зашифрованных блокнотов также отдельно сохраните соответствующую резервную копию ключа шифрования и убедитесь, что мастер-пароль работает. После завершения новой синхронизации и проверки целостности данных и сохранности материалов восстановления при необходимости удалите старый каталог синхронизации и облачные снимки."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-1r7le7a",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-1r7le7a",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-ravr66x",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-ravr66x",
+						"updated": "20261126172446"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-st9wddc",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-st9wddc",
+								"updated": "20261126172446"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Если ранее ключ репозитория данных был корректно инициализирован на нескольких устройствах, он одинаков на всех устройствах, и его можно найти в "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Аккаунт и синхронизация"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Репозиторий данных"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Ключ репозитория данных"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Скопировать строку ключа"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-rj3gg62",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-rj3gg62",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-urr9k4q",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-urr9k4q",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Если ранее настройка была выполнена неверно (например, ключи на разных устройствах не совпадают) или все устройства недоступны и получить строку ключа невозможно, сбросьте ключ следующим образом:"
+								}
+							]
+						},
+						{
+							"ID": "20261122113000-vettbhr",
+							"Type": "NodeList",
+							"ListData": {
+								"Typ": 1
+							},
+							"Properties": {
+								"id": "20261122113000-vettbhr",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"ID": "20261122113000-z81d88w",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "MS4=",
+										"Num": 1
+									},
+									"Properties": {
+										"id": "20261122113000-z81d88w",
+										"updated": "20261122113000"
+									},
+									"Children": [
+										{
+											"ID": "20261122113000-tiejwwa",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261122113000-tiejwwa",
+												"updated": "20261122113000"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Корректно закройте SiYuan и сделайте резервную копию всего рабочего пространства; при наличии зашифрованных блокнотов сохраните также соответствующую резервную копию ключа шифрования и мастер-пароль"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261122113000-3ucxzm7",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "Mi4=",
+										"Num": 2
+									},
+									"Properties": {
+										"id": "20261122113000-3ucxzm7",
+										"updated": "20261122113000"
+									},
+									"Children": [
+										{
+											"ID": "20261122113000-c8g7rg8",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261122113000-c8g7rg8",
+												"updated": "20261122113000"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "Настройки"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "Аккаунт и синхронизация"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "Репозиторий данных"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "Ключ репозитория данных"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "Сбросить репозиторий данных"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261122113000-aymgjit",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "My4=",
+										"Num": 3
+									},
+									"Properties": {
+										"id": "20261122113000-aymgjit",
+										"updated": "20261122113000"
+									},
+									"Children": [
+										{
+											"ID": "20261122113000-g76zxnt",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261122113000-g76zxnt",
+												"updated": "20261122113000"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Повторно инициализируйте ключ репозитория данных; после инициализации на одном устройстве импортируйте ключ на остальных устройствах"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261122113000-4eg2emx",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "NC4=",
+										"Num": 4
+									},
+									"Properties": {
+										"id": "20261122113000-4eg2emx",
+										"updated": "20261122113000"
+									},
+									"Children": [
+										{
+											"ID": "20261122113000-ldi20q9",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261122113000-ldi20q9",
+												"updated": "20261122113000"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Переключитесь в облаке на новый каталог синхронизации; после завершения новой синхронизации и проверки целостности данных и сохранности материалов восстановления при необходимости удалите старый каталог синхронизации"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261122113000-b17nups",
+									"Type": "NodeListItem",
+									"ListData": {
+										"Typ": 1,
+										"Delimiter": 46,
+										"Marker": "NS4=",
+										"Num": 5
+									},
+									"Properties": {
+										"id": "20261122113000-b17nups",
+										"updated": "20261122113000"
+									},
+									"Children": [
+										{
+											"ID": "20261122113000-h4cyl5z",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261122113000-h4cyl5z",
+												"updated": "20261122113000"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "После завершения новой синхронизации и проверки целостности данных и сохранности материалов восстановления при необходимости удалите старые облачные снимки"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-jt49h0l",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-jt49h0l",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Почему после удаления изображения или файла из заметки файл ресурса всё ещё остаётся?"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-h96isz4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-h96isz4",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Вставленные в заметку изображения или файлы являются ссылками на файлы ресурсов. Удаление содержимого из заметки удаляет только ссылку в текущем месте и не удаляет сам файл ресурса, так как на тот же ресурс могут ссылаться другие документы, базы данных, обложки или HTML-блоки."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-u81gg7o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-u81gg7o",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы убедиться, что файл ресурса больше нигде не используется, нужно проверить всё рабочее пространство. Проверка при каждом удалении ссылки снизила бы производительность редактирования; кроме того, автоматическое удаление файлов ресурсов сделало бы ненадёжными отмену действий и многоустройственную синхронизацию и могло бы привести к случайной потере данных. Поэтому SiYuan не удаляет файлы ресурсов автоматически при удалении ссылок и не предоставляет такой опции."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-wy2iztl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-wy2iztl",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Убедившись, что эти файлы больше не нужны, их можно проверить и очистить в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ресурсы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Неиспользуемые ресурсы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Запись об очистке появится в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-36a05no",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "История данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Если файл удалён случайно, его можно выбрать в истории и восстановить."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-ab9mrrj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -192,12 +638,635 @@
 			]
 		},
 		{
+			"ID": "20261122113000-tsyat7y",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-tsyat7y",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Как обновиться до новой версии?"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ymbx0el",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-ymbx0el",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-zl9qmds",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-zl9qmds",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-3ok5o9x",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-3ok5o9x",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Если приложение установлено через магазин приложений, обновляйте его через магазин приложений"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-b0ojbhu",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-b0ojbhu",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-kegyoq1",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-kegyoq1",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Если настольная версия установлена через установщик, можно включить "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "О программе"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Автоматически загружать пакет обновления"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " — тогда SiYuan автоматически загрузит последнюю версию установщика и предложит установку. При выходе можно просмотреть примечания к выпуску и выбрать «Установить сейчас» или «Не сейчас»"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-lxhue6s",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-lxhue6s",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-wgt5fh2",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-wgt5fh2",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Если установка выполнялась вручную через установщик, скачайте новый установщик и установите его повторно"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-dklfxji",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-dklfxji",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы проверить наличие обновлений, откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "О программе"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Текущая версия"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Проверить обновления"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​. За выпуском новых версий можно следить на "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://b3log.org/siyuan/",
+					"TextMarkTextContent": "официальном сайте"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-q14y59b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-q14y59b",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Документы, записанные более новой версией, если их свойства ещё можно прочитать, отображаются в дереве документов бледным заполнителем с заголовком и значком. Обновите SiYuan перед их открытием или редактированием; вложенные документы по-прежнему можно просматривать через стрелку раскрытия."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-setrdpe",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-setrdpe",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Поддерживается ли "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "синхронизация данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " через сторонние облачные диски?"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-q65lawe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-q65lawe",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Прямая синхронизация каталога рабочего пространства через сторонний облачный диск может повредить данные. Чтобы синхронизировать данные через хранилище другого поставщика, см. раздел «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-lef3tmo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Подключение стороннего облачного хранилища"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "»."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-lnfdpyd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-lnfdpyd",
+				"updated": "20261128162031"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Можно также вручную перенести данные через экспорт и импорт Data; это не постоянная синхронизация. Перед импортом создайте резервную копию рабочего пространства назначения. Область действия и шаги описаны в разделе импорта и экспорта."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ymz0zjy",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-ymz0zjy",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-eom2hn9",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-eom2hn9",
+						"updated": "20261126150544"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-9ufyxps",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-9ufyxps",
+								"updated": "20261126150544"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Настольная версия: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Приложение"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Данные"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Экспорт Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Приложение"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Данные"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Импорт Data"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-ybv1il6",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-ybv1il6",
+						"updated": "20261126150544"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-l818w9g",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-l818w9g",
+								"updated": "20261126150544"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Мобильная версия: "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Приложение"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Данные"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Экспорт Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " / "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Приложение"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Данные"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Импорт Data"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-mcpbrn2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-mcpbrn2",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В macOS SiYuan проверяет папки «Рабочий стол», «Документы» и iCloud Drive исключительно для того, чтобы определить, не находится ли рабочее пространство в пути синхронизации iCloud; SiYuan никогда не просматривает ваши личные данные."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-i6adnqx",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-i6adnqx",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Что делать, если у некоторых блоков (например, абзацев в элементах списка) не отображается значок блока?"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-cbjdnmb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-cbjdnmb",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "По умолчанию используется упрощённое отображение значков блоков. Даже при одном элементе списка сохраняются значки блока списка и элемента списка. Чтобы отображать скрытые при упрощении значки текущего блока и его последовательных первых дочерних блоков, включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поведение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Показывать все значки блоков"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и открывайте меню нужного блока или перетаскивайте его напрямую за значок."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-bfuqe9a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-bfuqe9a",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если значок блока содержимого не отображается, поместите курсор в этот блок, несколько раз нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы выделить блок, а затем нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы открыть меню значка блока; в macOS используйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-l20nrtk",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-l20nrtk",
-				"updated": "20261126155724"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -215,7 +1284,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-0ub8ll1",
-				"updated": "20261126155107"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -250,7 +1319,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-6cd0d4h",
-				"updated": "20261126155724"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -635,1104 +1704,6 @@
 			]
 		},
 		{
-			"ID": "20261122113000-setrdpe",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-setrdpe",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Поддерживается ли "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "синхронизация данных"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " через сторонние облачные диски?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-q65lawe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-q65lawe",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Прямая синхронизация каталога рабочего пространства через сторонний облачный диск может повредить данные. Чтобы синхронизировать данные через хранилище другого поставщика, см. раздел «"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-lef3tmo",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Подключение стороннего облачного хранилища"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "»."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-lnfdpyd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-lnfdpyd",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Кроме того, для синхронизации можно вручную экспортировать и импортировать Data:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ymz0zjy",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-ymz0zjy",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-eom2hn9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-eom2hn9",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-9ufyxps",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-9ufyxps",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Настольная версия: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Экспорт Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Импорт Data"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ybv1il6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ybv1il6",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-l818w9g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-l818w9g",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Мобильная версия: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Экспорт Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Импорт Data"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-mcpbrn2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-mcpbrn2",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В macOS SiYuan проверяет папки «Рабочий стол», «Документы» и iCloud Drive исключительно для того, чтобы определить, не находится ли рабочее пространство в пути синхронизации iCloud; SiYuan никогда не просматривает ваши личные данные."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-s8vcyr3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-s8vcyr3",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Является ли SiYuan открытым ПО?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-umdner6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-umdner6",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SiYuan — полностью открытое программное обеспечение; полный исходный код доступен на GitHub."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-tsyat7y",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-tsyat7y",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Как обновиться до новой версии?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ymbx0el",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-ymbx0el",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-zl9qmds",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-zl9qmds",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-3ok5o9x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-3ok5o9x",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Если приложение установлено через магазин приложений, обновляйте его через магазин приложений"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-b0ojbhu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-b0ojbhu",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-kegyoq1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-kegyoq1",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Если настольная версия установлена через установщик, можно включить "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "О программе"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Автоматически загружать пакет обновления"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " — тогда SiYuan автоматически загрузит последнюю версию установщика и предложит установку. При выходе можно просмотреть примечания к выпуску и выбрать «Установить сейчас» или «Не сейчас»"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-lxhue6s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-lxhue6s",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wgt5fh2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wgt5fh2",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Если установка выполнялась вручную через установщик, скачайте новый установщик и установите его повторно"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-dklfxji",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-dklfxji",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы проверить наличие обновлений, откройте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "О программе"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Текущая версия"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Проверить обновления"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​. За выпуском новых версий можно следить на "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://b3log.org/siyuan/",
-					"TextMarkTextContent": "официальном сайте"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-q14y59b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-q14y59b",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Документы, записанные более новой версией, если их свойства ещё можно прочитать, отображаются в дереве документов бледным заполнителем с заголовком и значком. Обновите SiYuan перед их открытием или редактированием; вложенные документы по-прежнему можно просматривать через стрелку раскрытия."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-i6adnqx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-i6adnqx",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Что делать, если у некоторых блоков (например, абзацев в элементах списка) не отображается значок блока?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-cbjdnmb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-cbjdnmb",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "По умолчанию используется упрощённое отображение значков блоков. Даже при одном элементе списка сохраняются значки блока списка и элемента списка. Чтобы отображать скрытые при упрощении значки текущего блока и его последовательных первых дочерних блоков, включите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поведение"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Показывать все значки блоков"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и открывайте меню нужного блока или перетаскивайте его напрямую за значок."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-bfuqe9a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-bfuqe9a",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если значок блока содержимого не отображается, поместите курсор в этот блок, несколько раз нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "↑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы выделить блок, а затем нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы открыть меню значка блока; в macOS используйте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-jt49h0l",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-jt49h0l",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Почему после удаления изображения или файла из заметки файл ресурса всё ещё остаётся?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-h96isz4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-h96isz4",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Вставленные в заметку изображения или файлы являются ссылками на файлы ресурсов. Удаление содержимого из заметки удаляет только ссылку в текущем месте и не удаляет сам файл ресурса, так как на тот же ресурс могут ссылаться другие документы, базы данных, обложки или HTML-блоки."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-u81gg7o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-u81gg7o",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы убедиться, что файл ресурса больше нигде не используется, нужно проверить всё рабочее пространство. Проверка при каждом удалении ссылки снизила бы производительность редактирования; кроме того, автоматическое удаление файлов ресурсов сделало бы ненадёжными отмену действий и многоустройственную синхронизацию и могло бы привести к случайной потере данных. Поэтому SiYuan не удаляет файлы ресурсов автоматически при удалении ссылок и не предоставляет такой опции."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-wy2iztl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-wy2iztl",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Убедившись, что эти файлы больше не нужны, их можно проверить и очистить в "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ресурсы"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Неиспользуемые ресурсы"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Запись об очистке появится в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-36a05no",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "История данных"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Если файл удалён случайно, его можно выбрать в истории и восстановить."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2weexim",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-2weexim",
-				"updated": "20261126172446"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Что делать при утере ключа репозитория данных?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ihlw0ol",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ihlw0ol",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Ключ репозитория данных используется для снимков и синхронизации и отличается от мастер-пароля и резервной копии ключа зашифрованного блокнота. Сброс репозитория данных не восстанавливает утерянный мастер-пароль зашифрованного блокнота и не заменяет соответствующую резервную копию ключа шифрования."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-appxg0i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-appxg0i",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Перед сбросом корректно закройте SiYuan и сделайте резервную копию всего рабочего пространства; при наличии зашифрованных блокнотов также отдельно сохраните соответствующую резервную копию ключа шифрования и убедитесь, что мастер-пароль работает. После завершения новой синхронизации и проверки целостности данных и сохранности материалов восстановления при необходимости удалите старый каталог синхронизации и облачные снимки."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-1r7le7a",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-1r7le7a",
-				"updated": "20261126172446"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-ravr66x",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ravr66x",
-						"updated": "20261126172446"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-st9wddc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-st9wddc",
-								"updated": "20261126172446"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Если ранее ключ репозитория данных был корректно инициализирован на нескольких устройствах, он одинаков на всех устройствах, и его можно найти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Аккаунт и синхронизация"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Репозиторий данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ключ репозитория данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Скопировать строку ключа"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-rj3gg62",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-rj3gg62",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-urr9k4q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-urr9k4q",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Если ранее настройка была выполнена неверно (например, ключи на разных устройствах не совпадают) или все устройства недоступны и получить строку ключа невозможно, сбросьте ключ следующим образом:"
-								}
-							]
-						},
-						{
-							"ID": "20261122113000-vettbhr",
-							"Type": "NodeList",
-							"ListData": {
-								"Typ": 1
-							},
-							"Properties": {
-								"id": "20261122113000-vettbhr",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"ID": "20261122113000-z81d88w",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "MS4=",
-										"Num": 1
-									},
-									"Properties": {
-										"id": "20261122113000-z81d88w",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-tiejwwa",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-tiejwwa",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Корректно закройте SiYuan и сделайте резервную копию всего рабочего пространства; при наличии зашифрованных блокнотов сохраните также соответствующую резервную копию ключа шифрования и мастер-пароль"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-3ucxzm7",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "Mi4=",
-										"Num": 2
-									},
-									"Properties": {
-										"id": "20261122113000-3ucxzm7",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-c8g7rg8",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-c8g7rg8",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "Настройки"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " - "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "Аккаунт и синхронизация"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " - "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "Репозиторий данных"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " - "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "Ключ репозитория данных"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " - "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "Сбросить репозиторий данных"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-aymgjit",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "My4=",
-										"Num": 3
-									},
-									"Properties": {
-										"id": "20261122113000-aymgjit",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-g76zxnt",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-g76zxnt",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Повторно инициализируйте ключ репозитория данных; после инициализации на одном устройстве импортируйте ключ на остальных устройствах"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-4eg2emx",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "NC4=",
-										"Num": 4
-									},
-									"Properties": {
-										"id": "20261122113000-4eg2emx",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-ldi20q9",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-ldi20q9",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Переключитесь в облаке на новый каталог синхронизации; после завершения новой синхронизации и проверки целостности данных и сохранности материалов восстановления при необходимости удалите старый каталог синхронизации"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-b17nups",
-									"Type": "NodeListItem",
-									"ListData": {
-										"Typ": 1,
-										"Delimiter": 46,
-										"Marker": "NS4=",
-										"Num": 5
-									},
-									"Properties": {
-										"id": "20261122113000-b17nups",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-h4cyl5z",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-h4cyl5z",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "После завершения новой синхронизации и проверки целостности данных и сохранности материалов восстановления при необходимости удалите старые облачные снимки"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-lbor1zm",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -1817,6 +1788,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-s8vcyr3",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-s8vcyr3",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Является ли SiYuan открытым ПО?"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-umdner6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-umdner6",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan — полностью открытое программное обеспечение; полный исходный код доступен на GitHub."
 				}
 			]
 		},

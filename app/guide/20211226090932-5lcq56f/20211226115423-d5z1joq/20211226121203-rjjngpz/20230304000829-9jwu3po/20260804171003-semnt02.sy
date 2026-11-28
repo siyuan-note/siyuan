@@ -6,7 +6,7 @@
 		"id": "20260804171003-semnt02",
 		"title": "語意搜尋",
 		"type": "doc",
-		"updated": "20261027103144"
+		"updated": "20261128150301"
 	},
 	"Children": [
 		{
@@ -39,12 +39,131 @@
 			]
 		},
 		{
+			"ID": "20260804170150-jzf9x5u",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170150-jzf9x5u",
+				"updated": "20261128150301"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "啟用前先確認"
+				}
+			]
+		},
+		{
+			"ID": "20260804170151-nasyjhs",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260804170151-nasyjhs",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"ID": "20260804170152-38gc4mm",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170152-38gc4mm",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170153-mlvdom1",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170153-mlvdom1",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "建立索引時會將文件文字傳送給嵌入模型提供商，執行查詢時也會傳送查詢文字"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170154-r1yh18t",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170154-r1yh18t",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170155-0n4rs9w",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170155-0n4rs9w",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "呼叫嵌入模型和重排模型可能產生費用，建立大型工作空間的索引可能耗時較長"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260804170156-smicrj3",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20260804170156-smicrj3",
+						"updated": "20260804180000"
+					},
+					"Children": [
+						{
+							"ID": "20260804170157-ye7asmt",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260804170157-ye7asmt",
+								"updated": "20260804180000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "加密筆記本不支援語意搜尋"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260804170126-8749zd5",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170126-8749zd5",
-				"updated": "20261027103144"
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
@@ -59,7 +178,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170127-a8c9zop",
-				"updated": "20261027103144"
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
@@ -119,92 +238,16 @@
 			]
 		},
 		{
-			"ID": "20260804170129-7fit0vr",
+			"ID": "20261128150301-ejlvicd",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170129-7fit0vr",
-				"updated": "20261027103144"
+				"id": "20261128150301-ejlvicd",
+				"updated": "20261128150301"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "向量維度設為 0 時使用模型預設值。僅在目標模型支援自訂向量維度時填寫其他值。語意搜尋只使用與查詢的服務位址、模型及設定維度一致且實際維度相符的向量。不相容或無法確認來源的舊向量會保留，但不參與檢索；修改設定或升級不會自動重建。需要時可使用下方的重建嵌入索引操作重新計算，這會請求模型服務並可能產生費用。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170130-wwn24t7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170130-wwn24t7",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "重排模型"
-				}
-			]
-		},
-		{
-			"ID": "20260804170131-2bkcw7d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170131-2bkcw7d",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "重排模型為選用設定。啟用後，系統會對向量召回的候選內容再次評分，以提高結果排序的準確性。候選數量越大，通常越準確，但延遲和費用也會增加。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170132-sxaeb6u",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170132-sxaeb6u",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
-			"ID": "20260804170133-d2hod00",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170133-d2hod00",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "開啟全文搜尋，在搜尋選單的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索方式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "語意搜尋"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，然後使用自然語言描述要尋找的內容。筆記本、路徑和區塊類型等篩選條件仍然有效。"
+					"Data": "向量維度保留 0 即使用模型預設值；只有模型支援自訂維度時才填寫其他值。更換模型或維度後的處理見下方索引維護。"
 				}
 			]
 		},
@@ -290,6 +333,67 @@
 				{
 					"Type": "NodeText",
 					"Data": " 中可以檢視已索引、待索引、失敗、因長度忽略和因設定忽略的區塊數量。首次建立索引可能需要較長時間。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170132-sxaeb6u",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170132-sxaeb6u",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用方式"
+				}
+			]
+		},
+		{
+			"ID": "20260804170133-d2hod00",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170133-d2hod00",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟全文搜尋，在搜尋選單的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜索方式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "語意搜尋"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，然後使用自然語言描述要尋找的內容。筆記本、路徑和區塊類型等篩選條件仍然有效。"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-icxqzos",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-icxqzos",
+				"updated": "20261128150301"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "首次使用時，先查看索引進度，等需要尋找的內容完成索引，再用一句話描述一篇已知筆記的主題。檢查結果是否包含相關內容；沒有結果時，先檢查篩選條件、索引進度和失敗數量，不要立即反覆重建索引。"
 				}
 			]
 		},
@@ -535,122 +639,71 @@
 			]
 		},
 		{
-			"ID": "20260804170150-jzf9x5u",
+			"ID": "20261128150301-hg48jqb",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804170150-jzf9x5u",
-				"updated": "20260804205607"
+				"id": "20261128150301-hg48jqb",
+				"updated": "20261128150301"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注意"
+					"Data": "參考：模型與檢索限制"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804170129-7fit0vr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170129-7fit0vr",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "向量維度設為 0 時使用模型預設值。僅在目標模型支援自訂向量維度時填寫其他值。語意搜尋只使用與查詢的服務位址、模型及設定維度一致且實際維度相符的向量。不相容或無法確認來源的舊向量會保留，但不參與檢索；修改設定或升級不會自動重建。需要時可使用下方的重建嵌入索引操作重新計算，這會請求模型服務並可能產生費用。"
 				}
 			]
 		},
 		{
-			"ID": "20260804170151-nasyjhs",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260804170130-wwn24t7",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
 			"Properties": {
-				"id": "20260804170151-nasyjhs",
-				"updated": "20260804205607"
+				"id": "20260804170130-wwn24t7",
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
-					"ID": "20260804170152-38gc4mm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170152-38gc4mm",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170153-mlvdom1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170153-mlvdom1",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "建立索引時會將文件文字傳送給嵌入模型提供商，執行查詢時也會傳送查詢文字"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "重排模型"
+				}
+			]
+		},
+		{
+			"ID": "20260804170131-2bkcw7d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170131-2bkcw7d",
+				"updated": "20261128150307"
+			},
+			"Children": [
 				{
-					"ID": "20260804170154-r1yh18t",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170154-r1yh18t",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170155-0n4rs9w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170155-0n4rs9w",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "呼叫嵌入模型和重排模型可能產生費用，建立大型工作空間的索引可能耗時較長"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170156-smicrj3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170156-smicrj3",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170157-ye7asmt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170157-ye7asmt",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "加密筆記本不支援語意搜尋"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "重排模型為選用設定。啟用後，系統會對向量召回的候選內容再次評分，以提高結果排序的準確性。候選數量越大，通常越準確，但延遲和費用也會增加。"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-mvbe1zp",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128150301-mvbe1zp",
+				"updated": "20261128150301"
+			},
+			"Children": [
 				{
 					"ID": "20260804170158-4y9az7z",
 					"Type": "NodeListItem",
@@ -663,7 +716,7 @@
 					},
 					"Properties": {
 						"id": "20260804170158-4y9az7z",
-						"updated": "20260804205607"
+						"updated": "20261128150307"
 					},
 					"Children": [
 						{
@@ -671,7 +724,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170159-bpjyo41",
-								"updated": "20260804205607"
+								"updated": "20261128150307"
 							},
 							"Children": [
 								{
@@ -694,7 +747,7 @@
 					},
 					"Properties": {
 						"id": "20260804170200-ibk2dyg",
-						"updated": "20260804180000"
+						"updated": "20261128150307"
 					},
 					"Children": [
 						{
@@ -702,7 +755,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804170201-hz1x39q",
-								"updated": "20260804180000"
+								"updated": "20261128150307"
 							},
 							"Children": [
 								{
@@ -713,7 +766,8 @@
 						}
 					]
 				}
-			]
+			],
+			"ListData": {}
 		}
 	]
 }

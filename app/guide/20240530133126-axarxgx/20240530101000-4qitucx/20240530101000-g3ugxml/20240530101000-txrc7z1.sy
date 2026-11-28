@@ -7,9 +7,93 @@
 		"id": "20240530101000-txrc7z1",
 		"title": "データ履歴",
 		"type": "doc",
-		"updated": "20261102161000"
+		"updated": "20261128141055"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-7uup3rf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-7uup3rf",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "何を復元するか選ぶ"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-b6493wo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-b6493wo",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一つのドキュメントやアセットを戻す場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ファイル履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、必要な時点の記録を探して、可能な内容をプレビューします。ロールバックは対応する現在のファイルを上書きします。残したい新しい内容を保存してから確定してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-n0ogbvo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-n0ogbvo",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ワークスペースのデータ状態を戻す場合は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データスナップショット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 内のファイルと内容を確認し、何が含まれるか確かめます。ロールバックは現在のデータをスナップショットのデータで置き換えるため、残したい新しい内容は先に別途保存してください。ファイル履歴は対応するファイルを、スナップショットはその対象範囲のデータを復元します。リポジトリ内のファイルを一つだけ data にコピーしてもスナップショットの復元にはなりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-y99d9fj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-y99d9fj",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "暗号化された内容には、元のノートブックと対応するキーが必要です。削除済みの暗号化ノートブックと一つのドキュメントでは復元方法が異なるため、下記の要件を先に確認してください。復元後は対象のドキュメントと添付ファイルを開いて確かめます。履歴一覧に記録が見えるだけでは復元完了とはいえません。"
+				}
+			]
+		},
 		{
 			"ID": "20240530101000-qdecm05",
 			"Type": "NodeHeading",

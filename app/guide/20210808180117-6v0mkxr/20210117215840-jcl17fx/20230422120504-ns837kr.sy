@@ -6,9 +6,85 @@
 		"id": "20230422120504-ns837kr",
 		"title": "Data Availability Guarantee",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261128142011"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-w8md43t",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-w8md43t",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose what to protect or recover"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142011-x2gdib3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-x2gdib3",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For an accidental change to one document, start with file history. To restore a broader data state, check the scope of a snapshot. Automatic saving, history, and snapshots serve different purposes; none replaces an independent backup kept off the device."
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-fk47zll",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-fk47zll",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Recovery steps and scope:"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Data history"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220708103401-mgydrfg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Data backup"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-cryen01",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Encrypted Notebook"
+				}
+			]
+		},
 		{
 			"ID": "20230422120505-6clcdod",
 			"Type": "NodeHeading",
@@ -495,7 +571,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120505-nki8wlu",
-				"updated": "20261016111431"
+				"updated": "20261128144607"
 			},
 			"Children": [
 				{
@@ -509,12 +585,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120505-t9ql366",
-				"updated": "20230422122731"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Through the above safeguards, we hope you will no longer have too many concerns about data availability, please feel free to use it."
+					"Data": "Regularly check that backups exist, cover the dates you need, and have the keys required for recovery. If something goes wrong, preserve your current data before following the appropriate recovery procedure."
 				}
 			]
 		},

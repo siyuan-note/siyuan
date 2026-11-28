@@ -6,9 +6,93 @@
 		"id": "20210615211733-v6rzowm",
 		"title": "数据历史",
 		"type": "doc",
-		"updated": "20261102161000"
+		"updated": "20261128141055"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-m7o1ewt",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-m7o1ewt",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先确定要恢复什么"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-9l0hjbx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-9l0hjbx",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只想找回某篇文档或某个资源文件：打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，找到所需时间的记录并先预览可预览的内容。回滚会覆盖对应的现有文件；先保存仍需保留的新内容，再确认回滚。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-hpy3v3k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-hpy3v3k",
+				"updated": "20261128141055"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "需要恢复工作空间的数据状态时，查看 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的文件及内容，确认快照包含哪些数据。回滚会用该快照的数据替换现有数据；先另行保存仍需保留的新内容。文件历史用于恢复对应文件，数据快照用于恢复快照范围内的数据；不要将仓库中的单个文件复制到 data 中当作快照恢复。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-c57farv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-c57farv",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "加密内容需要原笔记本和匹配的密钥条件。恢复已删除的加密笔记本与恢复一篇文档不同，请先阅读下方的密钥与笔记本要求。恢复后打开目标文档和附件核对结果；不要仅凭列表出现记录就判断恢复完成。"
+				}
+			]
+		},
 		{
 			"ID": "20220501134357-003dftr",
 			"Type": "NodeHeading",

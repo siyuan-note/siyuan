@@ -7,9 +7,66 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261123215221"
+		"updated": "20261128174233"
 	},
 	"Children": [
+		{
+			"ID": "20261128140431-405ue8g",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-405ue8g",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Start with a reading list"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-z7tuv33",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-z7tuv33",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Type / in the editor and choose Database to create a table view. Add two entries using the blank row at the bottom or the plus button, and enter a book title in each."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-d7f6aet",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-d7f6aet",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Add a single-select field named “Reading status”, with “Unread” and “Read” as options. Give the two entries different statuses."
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-m2rex0i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-m2rex0i",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Filter the current view to show entries whose Reading status is Unread. Check that only the unread book appears; remove the filter to see both entries again. Filtering changes what is displayed, not which entries exist. Read the block-binding instructions below when you want to organize existing chapter notes."
+				}
+			]
+		},
 		{
 			"ID": "20251224101749-fnv59m7",
 			"Type": "NodeHeading",
@@ -1892,7 +1949,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613171129-edm1pru",
-				"updated": "20261024163429"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -1921,7 +1978,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613171129-5zjv62o",
-				"updated": "20261024161058"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -2424,10 +2481,10 @@
 		{
 			"ID": "20260613171129-vqc74gs",
 			"Type": "NodeHeading",
-			"HeadingLevel": 4,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613171129-vqc74gs",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -4478,7 +4535,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261002224707-n5wvv5s",
-				"updated": "20261106090000"
+				"updated": "20261128174235"
 			},
 			"Children": [
 				{
@@ -4492,7 +4549,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-narckt9",
-				"updated": "20261024164212"
+				"updated": "20261128174235"
 			},
 			"Children": [
 				{
@@ -4557,12 +4614,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-qox2ysv",
-				"updated": "20261024164212"
+				"updated": "20261128174233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The source edit is saved and the rule configuration is retained; repair it and enable the rule manually. Locked databases, authentication failures, corrupt data, and write failures still roll back the edit and automatic actions."
+					"Data": "The source edit is saved and the rule configuration is retained; repair it and enable the rule manually. For automatic rules without HTTP, locked databases, authentication failures, corrupt data, and write failures roll back the edit and automatic actions."
 				}
 			]
 		},
@@ -4681,11 +4738,54 @@
 			]
 		},
 		{
+			"ID": "20261024164212-aksjfz7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-aksjfz7",
+				"updated": "20261128174235"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Rule examples"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261016113125-e9334a5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016113125-e9334a5",
+				"updated": "20261128174235"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, to record the first completion time, watch changes to Status, require the triggering item's Status to be Done and Completion time to be empty, then edit the triggering item and set Completion time to Trigger time. After completing the configuration, enable the rule. Without the empty-time condition, completing the item again can overwrite its completion time."
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-s9ne4gk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-s9ne4gk",
+				"updated": "20261128174235"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, create a two-way relation between a task database and a time-log database. When a task status changes to In progress, add a log with its start date set to the trigger time and its relation set to the triggering task. When the status changes to Done, edit related logs whose end date is empty and set that date to the trigger time."
+				}
+			]
+		},
+		{
 			"ID": "20261024163013-wiw3yku",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-wiw3yku",
-				"updated": "20261024164212"
+				"updated": "20261128174235"
 			},
 			"Children": [
 				{
@@ -4851,12 +4951,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016165601-tphvdoa",
-				"updated": "20261024161816"
+				"updated": "20261128174233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Expand Data used for preview, select an actual example entry, and adjust the preview date or referenced fields before viewing the result. These inputs do not modify entries. Empty output clears the field; missing variables, empty source dates, invalid types, or invalid references roll back the triggering edit and all actions."
+					"Data": "Expand Data used for preview, select an actual example entry, and adjust the preview date or referenced fields before viewing the result. These inputs do not modify entries. Empty output clears the field; in automatic rules without HTTP, missing variables, empty source dates, invalid types, or invalid references roll back the triggering edit and all actions."
 				}
 			]
 		},
@@ -4911,7 +5011,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261108182000-cjr8luh",
-				"updated": "20261108182000"
+				"updated": "20261128174235"
 			},
 			"Children": [
 				{
@@ -5010,12 +5110,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261109112907-hyg3j9f",
-				"updated": "20261109112907"
+				"updated": "20261128174233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Execution displays saved, failed, remaining and skipped counts, with an expandable failure list. Retry failed and remaining entries continues only those entries; it does not repeat successful additions. Batches share request, response-size, elapsed-time and write limits. Reaching a limit, denying permission or closing the panel stops further work and preserves committed results. Explicit retry starts a new budget round. A lost response is checked through progress before any further writes. Progress is bound to the current main window for fifteen minutes and is cleared when notebooks begin locking. Check saved values before restarting after progress expires. Existing API calls retain whole-run atomic behavior and null data unless rows mode is explicitly requested."
+					"Data": "Execution displays saved, failed, remaining and skipped counts, with an expandable failure list. Retry failed and remaining entries continues only those entries; it does not repeat successful additions. Batches share request, response-size, elapsed-time and write limits. Reaching a limit, denying permission or closing the panel stops further work and preserves committed results. Explicit retry starts a new budget round. A lost response is checked through progress before any further writes. Progress is bound to the current main window for fifteen minutes and is cleared when notebooks begin locking. Check saved values before restarting after progress expires."
 				}
 			]
 		},
@@ -5449,54 +5549,11 @@
 			]
 		},
 		{
-			"ID": "20261024164212-aksjfz7",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024164212-aksjfz7",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rule examples"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261016113125-e9334a5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016113125-e9334a5",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, to record the first completion time, watch changes to Status, require the triggering item's Status to be Done and Completion time to be empty, then edit the triggering item and set Completion time to Trigger time. After completing the configuration, enable the rule. Without the empty-time condition, completing the item again can overwrite its completion time."
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-s9ne4gk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-s9ne4gk",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, create a two-way relation between a task database and a time-log database. When a task status changes to In progress, add a log with its start date set to the trigger time and its relation set to the triggering task. When the status changes to Done, edit related logs whose end date is empty and set that date to the trigger time."
-				}
-			]
-		},
-		{
 			"ID": "20261024164212-dnilvbf",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024164212-dnilvbf",
-				"updated": "20261024164212"
+				"updated": "20261128174235"
 			},
 			"Children": [
 				{
@@ -5511,12 +5568,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261002224707-ri3sf0d",
-				"updated": "20261016202856"
+				"updated": "20261128174233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Automatic actions and the original edit are undone and redone together, and both roll back if execution fails. Redo retains the original item IDs and timestamps. Automatic actions do not trigger other rules. Imports, sync, history restoration, and undo replay do not trigger rules again; ordinary API writes trigger rules but do not create editor undo entries."
+					"Data": "Automatic actions without HTTP and the original edit are undone and redone together, and both roll back if execution fails. Redo retains the original item IDs and timestamps. Automatic actions do not trigger other rules. Imports, sync, history restoration, and undo replay do not trigger rules again; ordinary API writes trigger rules but do not create editor undo entries."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Rules containing HTTP run after the edit is saved and create a separate undo step; failure preserves the saved edit. See “Automatic HTTP and formatting functions”."
 				}
 			]
 		},

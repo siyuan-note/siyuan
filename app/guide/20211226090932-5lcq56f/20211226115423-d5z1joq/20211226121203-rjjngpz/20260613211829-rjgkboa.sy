@@ -6,7 +6,7 @@
 		"id": "20260613211829-rjgkboa",
 		"title": "內容統計",
 		"type": "doc",
-		"updated": "20261016191345"
+		"updated": "20261128091259"
 	},
 	"Children": [
 		{
@@ -239,7 +239,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613211901-0c24oh4",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -258,7 +258,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613211901-ehsm39v",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -339,7 +339,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "中文：每個漢字計 1 個字；英文：連續英文字母整體計 1 個字"
+									"Data": "詞數：連續的 ASCII 字元片段計為 1 詞，非 ASCII 字元每個計為 1 詞；空白用於分隔"
 								}
 							]
 						}

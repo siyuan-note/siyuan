@@ -6,7 +6,7 @@
 		"id": "20260613212028-gozdm4e",
 		"title": "Content Statistics",
 		"type": "doc",
-		"updated": "20261016191345"
+		"updated": "20261128091259"
 	},
 	"Children": [
 		{
@@ -239,7 +239,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613212037-l0gd4ec",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -258,7 +258,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613212037-u0vyr2d",
-				"updated": "20261016191345"
+				"updated": "20261128171300"
 			},
 			"Children": [
 				{
@@ -339,7 +339,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Each Chinese character counts as 1; each consecutive sequence of English letters counts as 1"
+									"Data": "Word count: each continuous ASCII run counts as one word; each non-ASCII character counts as one word. Whitespace separates runs"
 								}
 							]
 						}

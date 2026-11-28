@@ -7,25 +7,23 @@
 		"id": "20210808180303-xaduj2o",
 		"title": "General Operations",
 		"type": "doc",
-		"updated": "20261016191102"
+		"updated": "20261128161308"
 	},
 	"Children": [
 		{
-			"ID": "20210808180303-1931idj",
-			"Type": "NodeParagraph",
+			"ID": "20261128161308-rapfcy2",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20210808180303-1931idj",
-				"updated": "20240508004436"
+				"id": "20261128161308-rapfcy2",
+				"updated": "20261128161308"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230106104821-9nfphwm",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Workspace"
+					"Type": "NodeText",
+					"Data": "Writing and organization"
 				}
-			]
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20240508004438-d49y0r5",
@@ -130,57 +128,6 @@
 			]
 		},
 		{
-			"ID": "20240508004450-1n0jb1j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508004450-1n0jb1j",
-				"updated": "20240508004451"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240208172514-9dsv6na",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Database"
-				}
-			]
-		},
-		{
-			"ID": "20240508004453-q3oc1ma",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508004453-q3oc1ma",
-				"updated": "20240508004453"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210824202056-udkf7wg",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Widgets"
-				}
-			]
-		},
-		{
-			"ID": "20240508004456-oi2vc7t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508004456-oi2vc7t",
-				"updated": "20240508004456"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506205948-yah52eb",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Plugins"
-				}
-			]
-		},
-		{
 			"ID": "20240508004458-8ze29km",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -266,6 +213,104 @@
 			]
 		},
 		{
+			"ID": "20240508004522-vujpuw1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508004522-vujpuw1",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200924100950-9op5xi1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Shortcuts"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-xirs2i2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-xirs2i2",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Databases and review"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240508004450-1n0jb1j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508004450-1n0jb1j",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240208172514-9dsv6na",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Database"
+				}
+			]
+		},
+		{
+			"ID": "20240508004516-03hidmo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508004516-03hidmo",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20221223221636-ms2b4w9",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Flashcards"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-gn7g0fb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-gn7g0fb",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Workspace and data safety"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20210808180303-1931idj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210808180303-1931idj",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230106104821-9nfphwm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Workspace"
+				}
+			]
+		},
+		{
 			"ID": "20240508004512-8jkoaay",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -283,19 +328,68 @@
 			]
 		},
 		{
-			"ID": "20240508004516-03hidmo",
+			"ID": "20261016191102-t6o363b",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20240508004516-03hidmo",
-				"updated": "20240508004516"
+				"id": "20261016191102-t6o363b",
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20221223221636-ms2b4w9",
+					"TextMarkBlockRefID": "20260907120000-cryen01",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Flashcards"
+					"TextMarkTextContent": "Encrypted Notebook"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-ujuu17i",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-ujuu17i",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI and extensions"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240508004453-q3oc1ma",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508004453-q3oc1ma",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210824202056-udkf7wg",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Widgets"
+				}
+			]
+		},
+		{
+			"ID": "20240508004456-oi2vc7t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508004456-oi2vc7t",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230506205948-yah52eb",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Plugins"
 				}
 			]
 		},
@@ -317,21 +411,36 @@
 			]
 		},
 		{
-			"ID": "20240508004522-vujpuw1",
+			"ID": "20261016191102-lbkdl4e",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20240508004522-vujpuw1",
-				"updated": "20240508004522"
+				"id": "20261016191102-lbkdl4e",
+				"updated": "20261128162556"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200924100950-9op5xi1",
+					"TextMarkBlockRefID": "20260804185002-secvr03",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Shortcuts"
+					"TextMarkTextContent": "Secrets and Variables"
 				}
 			]
+		},
+		{
+			"ID": "20261128161308-qga129h",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-qga129h",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Connections, sharing and access"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20240508004525-mkbjhje",
@@ -385,6 +494,89 @@
 			]
 		},
 		{
+			"ID": "20240508004537-14enffy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240508004537-14enffy",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230104152135-1iei0xa",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Share a document to the community"
+				}
+			]
+		},
+		{
+			"ID": "20240612234728-psk7n6y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240612234728-psk7n6y",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240517031132-jmr5ihm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Publish service"
+				}
+			]
+		},
+		{
+			"ID": "20260614115147-5yguoku",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614115147-5yguoku",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260614104204-staofnm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Network Proxy"
+				}
+			]
+		},
+		{
+			"ID": "20261016191102-t4inbxw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016191102-t4inbxw",
+				"updated": "20261128162556"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190002-oidcen1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "OIDC login"
+				}
+			]
+		},
+		{
+			"ID": "20261128161308-2n4jkf8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128161308-2n4jkf8",
+				"updated": "20261128161308"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Developer reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20240508004531-frsd2ts",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -419,40 +611,6 @@
 			]
 		},
 		{
-			"ID": "20240508004537-14enffy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240508004537-14enffy",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230104152135-1iei0xa",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Share a document to the community"
-				}
-			]
-		},
-		{
-			"ID": "20240612234728-psk7n6y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240612234728-psk7n6y",
-				"updated": "20240612234729"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240517031132-jmr5ihm",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Publish service"
-				}
-			]
-		},
-		{
 			"ID": "20260614115143-k9n53ur",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -466,74 +624,6 @@
 					"TextMarkBlockRefID": "20260612192252-sgw2paw",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "Command Line Interface"
-				}
-			]
-		},
-		{
-			"ID": "20260614115147-5yguoku",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614115147-5yguoku",
-				"updated": "20260614115148"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260614104204-staofnm",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Network Proxy"
-				}
-			]
-		},
-		{
-			"ID": "20261016191102-t4inbxw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016191102-t4inbxw",
-				"updated": "20261016191102"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190002-oidcen1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "OIDC login"
-				}
-			]
-		},
-		{
-			"ID": "20261016191102-lbkdl4e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016191102-lbkdl4e",
-				"updated": "20261016191102"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804185002-secvr03",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Secrets and Variables"
-				}
-			]
-		},
-		{
-			"ID": "20261016191102-t6o363b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016191102-t6o363b",
-				"updated": "20261016191102"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260907120000-cryen01",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Encrypted Notebook"
 				}
 			]
 		}

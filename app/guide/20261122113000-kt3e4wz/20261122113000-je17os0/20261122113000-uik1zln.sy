@@ -6,9 +6,85 @@
 		"id": "20261122113000-uik1zln",
 		"title": "Гарантии доступности данных",
 		"type": "doc",
-		"updated": "20261126172446"
+		"updated": "20261128142011"
 	},
 	"Children": [
+		{
+			"ID": "20261128142011-hr8prt7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142011-hr8prt7",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Выберите, что защитить или восстановить"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128142011-ohho0u9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-ohho0u9",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если случайно изменён один документ, начните с истории файлов. Для восстановления более широкого состояния данных сначала проверьте охват снимка. Автосохранение, история и снимки решают разные задачи; ни одно из них не заменяет независимую резервную копию вне устройства."
+				}
+			]
+		},
+		{
+			"ID": "20261128142011-4wt0jvs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-4wt0jvs",
+				"updated": "20261128142011"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Порядок и область восстановления:"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-36a05no",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "История данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-9p4zt5b",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Резервное копирование данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-3uk67ci",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Шифрование блокнотов"
+				}
+			]
+		},
 		{
 			"ID": "20261122113000-9h4hubh",
 			"Type": "NodeHeading",
@@ -223,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-363q5gj",
-				"updated": "20261126172446"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -263,7 +339,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-1scixnj",
-				"updated": "20261126172446"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
@@ -421,7 +497,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-j9ye1kl",
-						"updated": "20261122113000"
+						"updated": "20261128142011"
 					},
 					"Children": [
 						{
@@ -429,12 +505,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-6qykr05",
-								"updated": "20261122113000"
+								"updated": "20261128142011"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Диапазон поиска ключевых слов можно настроить в разделе "
+									"Data": "Просмотреть и скачать облачные снимки можно в разделе "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -475,7 +551,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-8lkovux",
-				"updated": "20261122113000"
+				"updated": "20261128144608"
 			},
 			"Children": [
 				{
@@ -489,12 +565,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-vkjxrgm",
-				"updated": "20261122113000"
+				"updated": "20261128142011"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Надеемся, что благодаря этим мерам вы сможете спокойно пользоваться приложением, не беспокоясь о доступности данных."
+					"Data": "Регулярно проверяйте наличие копий за нужные даты и ключей, необходимых для восстановления. При обнаружении проблемы сначала сохраните текущие данные, затем выполняйте подходящую процедуру восстановления."
 				}
 			]
 		},

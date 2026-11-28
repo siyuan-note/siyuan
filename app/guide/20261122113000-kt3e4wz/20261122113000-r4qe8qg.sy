@@ -7,7 +7,7 @@
 		"id": "20261122113000-r4qe8qg",
 		"title": "Мобильное приложение",
 		"type": "doc",
-		"updated": "20261126195848"
+		"updated": "20261128140431"
 	},
 	"Children": [
 		{
@@ -676,244 +676,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-zbykkif",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-zbykkif",
-				"updated": "20261126195848"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Пользовательское уведомление для поддержания работы в фоне на Android"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-yg1zpj3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-yg1zpj3",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если вам нужно, чтобы SiYuan максимально долго оставался активным в фоновом режиме, выполните следующие шаги:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-n2ohtsl",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20261122113000-n2ohtsl",
-				"updated": "20261126195848"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-5jd9cms",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-5jd9cms",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wpv8209",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wpv8209",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Установите режим энергосбережения в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Без ограничений"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-rkxabd7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-rkxabd7",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-c0nebbc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-c0nebbc",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Разрешите уведомления"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-uobosgh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261122113000-uobosgh",
-						"updated": "20261126195512"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-z7snshn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-z7snshn",
-								"updated": "20261126195512"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В настольной версии в папке "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "рабочее пространство/data/assets/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ создайте текстовый файл с именем "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "android-notification-texts.txt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ и впишите в него варианты текста уведомления по одному на строку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ozctb3n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261122113000-ozctb3n",
-						"updated": "20261126195848"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-nvwxhq4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-nvwxhq4",
-								"updated": "20261126195848"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Запустите синхронизацию данных, чтобы файл появился в рабочем пространстве SiYuan на Android. Порядок настройки описан в разделе «"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-pocthw9",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Синхронизация данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "»"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-uy0m4v5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-uy0m4v5",
-				"updated": "20261127094542"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если на Android выбран режим "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Загружать по требованию"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", переключитесь на "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Загрузить все"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и дождитесь загрузки файла. После сохранения файла на устройстве полностью закройте и снова откройте SiYuan. Пока служба работает, SiYuan обновляет уведомление каждые 45 секунд. Если в файле есть текст, для уведомления выбирается случайная непустая строка. Пустой файл тоже включает эту функцию. В этом случае в уведомлении отображается название приложения."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-cwhcwyw",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cwhcwyw",
-				"updated": "20261126150544"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -942,7 +710,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-lipvxd3",
-				"updated": "20261126150544"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -957,7 +725,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-zlhg38h",
-				"updated": "20261122113000"
+				"updated": "20261128140431"
 			},
 			"Children": [
 				{
@@ -1002,20 +770,20 @@
 					},
 					"Properties": {
 						"id": "20261122113000-n65aphw",
-						"updated": "20261122113000"
+						"updated": "20261128140431"
 					},
 					"Children": [
 						{
-							"ID": "20261122113000-d8uxyp9",
+							"ID": "20261128140431-t9f99gc",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20261122113000-d8uxyp9",
-								"updated": "20261122113000"
+								"id": "20261128140431-t9f99gc",
+								"updated": "20261128140431"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Автоматический перенос: во время работы SiYuan каждые 7 секунд проверяет локальный каталог быстрых заметок и переносит новые записи в заданное место в панели документов"
+									"Data": "Во время работы SiYuan автоматически переносит локальные быстрые заметки в заданное место. Откройте целевой документ в панели документов и проверьте содержимое. Если перенос ещё не произошёл, сначала проверьте путь сохранения и целевой блокнот. Интервал проверки указан в справке в конце главы."
 								}
 							]
 						}
@@ -1582,6 +1350,282 @@
 				"id": "20261122113000-a1gvsa6",
 				"updated": "20261122113000"
 			}
+		},
+		{
+			"ID": "20261128140431-7cpbf8b",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-7cpbf8b",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Фоновая работа и автоматический перенос"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261128140431-3wy5tdz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-3wy5tdz",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Интервал автоматического переноса"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-d8uxyp9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-d8uxyp9",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Автоматический перенос: во время работы SiYuan каждые 7 секунд проверяет локальный каталог быстрых заметок и переносит новые записи в заданное место в панели документов"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-zbykkif",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261122113000-zbykkif",
+				"updated": "20261128140431"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Пользовательское уведомление для поддержания работы в фоне на Android"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-yg1zpj3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-yg1zpj3",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если вам нужно, чтобы SiYuan максимально долго оставался активным в фоновом режиме, выполните следующие шаги:"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-n2ohtsl",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261122113000-n2ohtsl",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-5jd9cms",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20261122113000-5jd9cms",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-wpv8209",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-wpv8209",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Установите режим энергосбережения в "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "Без ограничений"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-rkxabd7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20261122113000-rkxabd7",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-c0nebbc",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-c0nebbc",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Разрешите уведомления"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-uobosgh",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "My4=",
+						"Num": 3
+					},
+					"Properties": {
+						"id": "20261122113000-uobosgh",
+						"updated": "20261126195512"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-z7snshn",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-z7snshn",
+								"updated": "20261126195512"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "В настольной версии в папке "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "рабочее пространство/data/assets/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ создайте текстовый файл с именем "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "android-notification-texts.txt"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "​ и впишите в него варианты текста уведомления по одному на строку"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-ozctb3n",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "NC4=",
+						"Num": 4
+					},
+					"Properties": {
+						"id": "20261122113000-ozctb3n",
+						"updated": "20261126195848"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-nvwxhq4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-nvwxhq4",
+								"updated": "20261126195848"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Запустите синхронизацию данных, чтобы файл появился в рабочем пространстве SiYuan на Android. Порядок настройки описан в разделе «"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-pocthw9",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Синхронизация данных"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "»"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-uy0m4v5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-uy0m4v5",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если на Android выбран режим "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Загружать по требованию"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", переключитесь на "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Загрузить все"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и дождитесь загрузки файла. После сохранения файла на устройстве полностью закройте и снова откройте SiYuan. Пока служба работает, SiYuan обновляет уведомление каждые 45 секунд. Если в файле есть текст, для уведомления выбирается случайная непустая строка. Пустой файл тоже включает эту функцию. В этом случае в уведомлении отображается название приложения."
+				}
+			]
 		}
 	]
 }

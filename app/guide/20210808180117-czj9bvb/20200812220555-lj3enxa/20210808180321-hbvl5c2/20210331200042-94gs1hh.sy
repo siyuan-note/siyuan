@@ -6,7 +6,7 @@
 		"id": "20210331200042-94gs1hh",
 		"title": "块超链接",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261128151639"
 	},
 	"Children": [
 		{
@@ -52,129 +52,114 @@
 			]
 		},
 		{
-			"ID": "20210331200221-h942rq7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210331200221-h942rq7",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "链接格式"
-				}
-			]
-		},
-		{
-			"ID": "20210331200402-vrkloc7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210331200402-vrkloc7",
-				"updated": "20210502203017"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "siyuan://blocks/{id}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "：直接打开内容块，需要该块所在笔记本已经处于打开状态。"
-				}
-			]
-		},
-		{
-			"ID": "20220312232623-xhnu1dy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220312232623-xhnu1dy",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "支持的查询参数包括："
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "focus=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 表示聚焦打开，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fullscreen=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 表示全屏打开。数据库条目超链接还可包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avItemID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avViewID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avGroupID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，这些参数通常由 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "复制条目超链接"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 自动生成。"
-				}
-			]
-		},
-		{
 			"ID": "20210331200402-sk21ug4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210331200402-sk21ug4",
-				"updated": "20261024163013"
+				"updated": "20261128151639"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "复制并打开一个块链接"
 				}
 			]
+		},
+		{
+			"ID": "20261128151639-3vm69os",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151639-3vm69os",
+				"updated": "20261128151639"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先在思源中打开目标块所在的笔记本。按下方入口复制链接，粘贴到支持超链接的软件中并打开，确认思源桌面端定位到了原块。链接用于定位已有内容，不会把笔记内容复制给对方；接收端仍需能访问该块。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151639-vwxswje",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261128151639-vwxswje",
+				"updated": "20261128151639"
+			},
+			"Children": [
+				{
+					"ID": "20210331201016-h8i10b1",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20210331201016-h8i10b1",
+						"updated": "20261128151654"
+					},
+					"Children": [
+						{
+							"ID": "20210331201016-k6nnbcd",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210331201016-k6nnbcd",
+								"updated": "20261128151654"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": ""
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "块标菜单"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "复制"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "复制块超链接"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ""
+								}
+							]
+						}
+					]
+				}
+			],
+			"ListData": {}
+		},
+		{
+			"ID": "20261128151639-kc39634",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151639-kc39634",
+				"updated": "20261128151639"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "打不开时：检查系统协议注册"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20210331200839-18k56cs",
@@ -182,7 +167,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210331200839-18k56cs",
-				"updated": "20261024163013"
+				"updated": "20261128151654"
 			},
 			"Children": [
 				{
@@ -461,61 +446,108 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20210331200221-h942rq7",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210331200221-h942rq7",
+				"updated": "20261128151639"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参考：链接格式"
+				}
+			]
+		},
+		{
+			"ID": "20210331200402-vrkloc7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210331200402-vrkloc7",
+				"updated": "20210502203017"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan://blocks/{id}"
 				},
 				{
-					"ID": "20210331201016-h8i10b1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210331201016-h8i10b1",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20210331201016-k6nnbcd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210331201016-k6nnbcd",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": ""
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "块标菜单"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复制"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复制块超链接"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ""
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "：直接打开内容块，需要该块所在笔记本已经处于打开状态。"
+				}
+			]
+		},
+		{
+			"ID": "20220312232623-xhnu1dy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220312232623-xhnu1dy",
+				"updated": "20260809232000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "支持的查询参数包括："
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "focus=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 表示聚焦打开，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fullscreen=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 表示全屏打开。数据库条目超链接还可包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avItemID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avViewID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avGroupID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，这些参数通常由 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复制条目超链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 自动生成。"
 				}
 			]
 		}

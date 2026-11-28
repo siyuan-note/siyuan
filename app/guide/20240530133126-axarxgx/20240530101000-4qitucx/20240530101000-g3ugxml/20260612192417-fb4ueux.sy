@@ -6,7 +6,7 @@
 		"id": "20260612192417-fb4ueux",
 		"title": "コマンドラインインターフェース",
 		"type": "doc",
-		"updated": "20261122174034"
+		"updated": "20261128162543"
 	},
 	"Children": [
 		{
@@ -410,6 +410,189 @@
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
 									"Data": "```"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260618123956-ik70oxc",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260618123956-ik70oxc",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "実行前に確認する対象とバックアップ"
+				}
+			]
+		},
+		{
+			"ID": "20260618123956-prj5zdo",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20260618123956-prj5zdo",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"ID": "20260618123956-axfx9zn",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "MS4=",
+						"Num": 1
+					},
+					"Properties": {
+						"id": "20260618123956-axfx9zn",
+						"updated": "20261016112115"
+					},
+					"Children": [
+						{
+							"ID": "20260618123956-pxr4ts8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260618123956-pxr4ts8",
+								"updated": "20261016112115"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "対応する操作では "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--dry-run"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で変更を予行してください。予行の成功は実行の成功を保証しません"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260618123956-mqssm0m",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Properties": {
+						"id": "20260618123956-mqssm0m",
+						"updated": "20260618123956"
+					},
+					"Children": [
+						{
+							"ID": "20260618123956-udu0ju5",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260618123956-udu0ju5",
+								"updated": "20260618123956"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "一括操作の前には、スナップショットを作成するかバックアップをエクスポートしておき、ロールバックしやすくすることを推奨します"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261016112115-gcfa83o",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261016112115-gcfa83o",
+						"updated": "20261016112115"
+					},
+					"ListData": {
+						"Typ": 1,
+						"Delimiter": 46,
+						"Marker": "Mi4=",
+						"Num": 2
+					},
+					"Children": [
+						{
+							"ID": "20261016112115-duwkghp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261016112115-duwkghp",
+								"updated": "20261016112115"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "単発 CLI コマンドは、アプリでロック解除済みでも、暗号化ノートブック、そのブロック、元ファイル、履歴、スナップショットファイルの内容を扱えません。ワークスペースに暗号化ノートブックがひとつでもあると "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "export data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " は拒否されます。アプリの "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "アプリ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "データ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "エクスポート Data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " でデータアーカイブを出力し、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260907120000-cryja01",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "暗号化ノートブック"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "の手順で復元してください。対応するキーバックアップとマスターパスワードは別々に保管してください"
 								}
 							]
 						}
@@ -1620,200 +1803,12 @@
 			]
 		},
 		{
-			"ID": "20260618123956-ik70oxc",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260618123956-ik70oxc",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260618123956-prj5zdo",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260618123956-prj5zdo",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"ID": "20260618123956-axfx9zn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260618123956-axfx9zn",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260618123956-pxr4ts8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618123956-pxr4ts8",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "対応する操作では "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--dry-run"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で変更を予行してください。予行の成功は実行の成功を保証しません"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260618123956-mqssm0m",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260618123956-mqssm0m",
-						"updated": "20260618123956"
-					},
-					"Children": [
-						{
-							"ID": "20260618123956-udu0ju5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618123956-udu0ju5",
-								"updated": "20260618123956"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "一括操作の前には、スナップショットを作成するかバックアップをエクスポートしておき、ロールバックしやすくすることを推奨します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016112115-gcfa83o",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-gcfa83o",
-						"updated": "20261016112115"
-					},
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-duwkghp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-duwkghp",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "単発 CLI コマンドは、アプリでロック解除済みでも、暗号化ノートブック、そのブロック、元ファイル、履歴、スナップショットファイルの内容を扱えません。ワークスペースに暗号化ノートブックがひとつでもあると "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "export data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " は拒否されます。アプリの "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アプリ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "データ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "エクスポート Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " でデータアーカイブを出力し、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260907120000-cryja01",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "暗号化ノートブック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "の手順で復元してください。対応するキーバックアップとマスターパスワードは別々に保管してください"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260618123956-poyqeb5",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123956-poyqeb5",
-				"updated": "20261101194733"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7052,7 +7047,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-j0br2aq",
-				"updated": "20260618123956"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7066,12 +7061,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123956-xb145wo",
-				"updated": "20260618123956"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメントの履歴バージョンの表示と管理を行います。"
+					"Data": "文書の履歴を表示・管理します。history get で対象の内容を確認してから history rollback を実行してください。復元すると、対応する現在のデータが書き換わります。history clear はすべての履歴を削除します。削除前に、それらの復元地点が不要であることを確認し、現在のデータのバックアップを残してください。"
 				}
 			]
 		},
@@ -7602,7 +7597,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618123956-hwmoois",
-				"updated": "20260618123956"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7616,12 +7611,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618123956-aue2jvz",
-				"updated": "20260618123956"
+				"updated": "20261128162543"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ワークスペースのスナップショットの作成と管理を行い、ロールバックやファイル単位の復元に対応します。"
+					"Data": "ワークスペースのスナップショットを作成・管理します。repo checkout は選択したスナップショットに戻し、repo file rollback は指定したファイルだけを復元します。先に内容をプレビューまたは比較し、残したい現在のデータをバックアップしてください。repo purge は古いスナップショットを削除するため、利用できる復元地点が減ります。"
 				}
 			]
 		},

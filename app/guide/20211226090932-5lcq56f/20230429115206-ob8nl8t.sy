@@ -7,7 +7,7 @@
 		"id": "20230429115206-ob8nl8t",
 		"title": "術語表",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261128162031"
 	},
 	"Children": [
 		{
@@ -653,7 +653,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115527-wfbg55f",
-				"updated": "20230429115527"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -668,7 +668,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115527-yhcnfl4",
-				"updated": "20230429115527"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -682,7 +682,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230429115527-mm605dn",
-				"updated": "20230429115611"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
@@ -699,6 +699,10 @@
 				{
 					"Type": "NodeText",
 					"Data": "。建議普通用戶使用密碼短語生成，相同的密碼短語可在其他設備上生成相同的密鑰，以方便初始化資料同步。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 這是資料倉庫的密鑰，不是加密筆記本的主密碼；兩類復原資料應分別保管。"
 				}
 			]
 		},
@@ -824,7 +828,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115527-imhpeay",
-				"updated": "20261024163828"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -1289,7 +1293,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111508-7otqkx3",
-				"updated": "20260614111508"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -1331,12 +1335,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614111508-sef3t3q",
-				"updated": "20260730184353"
+				"updated": "20261128162031"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中，閃卡是基於內容區塊的間隔重複複習功能。可將內容區塊製作為閃卡，系統根據複習表現自動安排下次複習時間。"
+					"Data": "在思源中，可以從內容區塊製作閃卡，也可使用卡源和範本產生不同題型。系統依每張卡的評分安排下次複習；概念和首次製卡步驟見閃卡章節。"
 				}
 			]
 		},

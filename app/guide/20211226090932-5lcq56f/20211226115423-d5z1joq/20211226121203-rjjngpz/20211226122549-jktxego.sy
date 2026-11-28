@@ -7,7 +7,7 @@
 		"id": "20211226122549-jktxego",
 		"title": "快捷鍵",
 		"type": "doc",
-		"updated": "20261128035041"
+		"updated": "20261128162543"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091747-a3qlogr",
-				"updated": "20261024163013"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -81,93 +81,17 @@
 			]
 		},
 		{
-			"ID": "20261015193140-98at8pv",
-			"Type": "NodeParagraph",
+			"ID": "20211226122652-0t4c1qf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261015193140-98at8pv",
-				"updated": "20261024163013"
+				"id": "20211226122652-0t4c1qf",
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快速鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "元素"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中為 Note、Tip、Important、Warning、Caution 五種提示區塊分別設定快捷鍵，預設均未綁定，行動端連接外接鍵盤後也可使用。行為參考引述區塊快捷鍵：轉換目前區塊或選取的區塊，無法轉換時插入空提示區塊。在提示區塊內，使用不同類型的快捷鍵會切換類型；使用相同類型的快捷鍵時，若僅有一個未摺疊子區塊則取消提示區塊，若有多個子區塊或子區塊已摺疊則在目前子區塊後插入空提示區塊。"
-				}
-			]
-		},
-		{
-			"ID": "20261011091952-z1utga6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011091952-z1utga6",
-				"updated": "20261011091952"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快速鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "通用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中設定「上一筆資料庫項目」和「下一筆資料庫項目」，可在目前預覽中依來源檢視的篩選和排序切換項目。預設未綁定快速鍵，行動裝置連接外接鍵盤後也可使用。從資料庫檢視開啟預覽時可切換項目，到達首尾後不再繼續切換。"
+					"Data": "通用"
 				}
 			]
 		},
@@ -218,21 +142,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 關閉彈窗。"
-				}
-			]
-		},
-		{
-			"ID": "20211226122652-0t4c1qf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122652-0t4c1qf",
-				"updated": "20261024164629"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通用"
 				}
 			]
 		},
@@ -3592,6 +3501,62 @@
 			]
 		},
 		{
+			"ID": "20261128162543-h0k7dxb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128162543-h0k7dxb",
+				"updated": "20261128162543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "資料庫項目導覽"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261011091952-z1utga6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011091952-z1utga6",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快速鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中設定「上一筆資料庫項目」和「下一筆資料庫項目」，可在目前預覽中依來源檢視的篩選和排序切換項目。預設未綁定快速鍵，行動裝置連接外接鍵盤後也可使用。從資料庫檢視開啟預覽時可切換項目，到達首尾後不再繼續切換。"
+				}
+			]
+		},
+		{
 			"ID": "20211226122652-3q2xsbj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -4494,7 +4459,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122652-htptsmh",
-				"updated": "20261128035041"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -4509,7 +4474,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122652-xp1hi60",
-				"updated": "20261024163013"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -4529,7 +4494,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20240112151141-ggglv0f",
-				"updated": "20261112025427"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -7295,7 +7260,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "選中游標至頁末內容"
+									"Data": "選取游標至區塊末尾的內容"
 								}
 							]
 						},
@@ -14367,7 +14332,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122652-x2dmpab",
-				"updated": "20261024163013"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -14427,7 +14392,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20211226122652-n2r88dm",
-				"updated": "20261024163013"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -14560,7 +14525,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在左邊插入一行"
+									"Data": "在左邊插入一欄"
 								}
 							]
 						},
@@ -14604,7 +14569,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在右邊插入一行"
+									"Data": "在右邊插入一欄"
 								}
 							]
 						},
@@ -14648,7 +14613,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前行上移"
+									"Data": "目前列上移"
 								}
 							]
 						},
@@ -14710,7 +14675,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前行下移"
+									"Data": "目前列下移"
 								}
 							]
 						},
@@ -14772,7 +14737,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前列左移"
+									"Data": "目前欄左移"
 								}
 							]
 						},
@@ -14834,7 +14799,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "當前列右移"
+									"Data": "目前欄右移"
 								}
 							]
 						},
@@ -14949,7 +14914,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "刪除行"
+									"Data": "刪除欄"
 								}
 							]
 						},
@@ -15493,12 +15458,62 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260128160937-uvbwubc",
-				"updated": "20260811122156"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "提示區塊"
+				}
+			]
+		},
+		{
+			"ID": "20261015193140-98at8pv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015193140-98at8pv",
+				"updated": "20261128162557"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快速鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元素"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中為 Note、Tip、Important、Warning、Caution 五種提示區塊分別設定快捷鍵，預設均未綁定，行動端連接外接鍵盤後也可使用。行為參考引述區塊快捷鍵：轉換目前區塊或選取的區塊，無法轉換時插入空提示區塊。在提示區塊內，使用不同類型的快捷鍵會切換類型；使用相同類型的快捷鍵時，若僅有一個未摺疊子區塊則取消提示區塊，若有多個子區塊或子區塊已摺疊則在目前子區塊後插入空提示區塊。"
 				}
 			]
 		},
@@ -17194,7 +17209,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220619002039-klsrtup",
-				"updated": "20261030123846"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
@@ -19747,12 +19762,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220902195608-jh61ukq",
-				"updated": "20260918223821"
+				"updated": "20261128162557"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上传资源文件"
+					"Data": "上傳資源檔案"
 				}
 			]
 		},

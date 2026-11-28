@@ -6,7 +6,7 @@
 		"id": "20201004194026-s8h2cog",
 		"title": "Use on browser",
 		"type": "doc",
-		"updated": "20261117222105"
+		"updated": "20261128145745"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091447-8iiuxlt",
-				"updated": "20261024161816"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -23,6 +23,21 @@
 					"Data": "Browser usage"
 				}
 			]
+		},
+		{
+			"ID": "20261128145745-967rrgn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-967rrgn",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open on this computer"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20221025092947-gd0wmbi",
@@ -84,190 +99,16 @@
 			]
 		},
 		{
-			"ID": "20221025092947-5m97t0e",
+			"ID": "20261128145745-q796htk",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20221025092947-5m97t0e",
-				"updated": "20261016112115"
+				"id": "20261128145745-q796htk",
+				"updated": "20261128145745"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For another device on the same LAN, first configure a lock screen password or a valid configuration for "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190002-oidcen1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC login"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Authentication"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Server"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Network serving"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and reopen SiYuan after it exits. Then use the kernel computer’s LAN IP in place of "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "127.0.0.1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", keeping the displayed port. The firewall must allow that port. For public-network access, the following deployment options are available:"
-				}
-			]
-		},
-		{
-			"ID": "20210104091447-6y4386v",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20210104091447-6y4386v",
-				"updated": "20221025093157"
-			},
-			"Children": [
-				{
-					"ID": "20210104091447-2wey9jj",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104091447-2wey9jj"
-					},
-					"Children": [
-						{
-							"ID": "20210302223802-1mbrz5a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223802-1mbrz5a"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Publish local kernel services on the public network through the \"intranet penetration\" technology (more troublesome and unstable, not recommended)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210104091447-oo5sodh",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104091447-oo5sodh",
-						"updated": "20221025093157"
-					},
-					"Children": [
-						{
-							"ID": "20210302223802-ghpurq7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223802-ghpurq7",
-								"updated": "20221025093157"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Build your own SiYuan Server (recommended)"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20210104091447-br9zpri",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091447-br9zpri",
-				"updated": "20260804235500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before embarking on these two solutions, please start with understanding SiYuan Technical Architecture (GitHub repo: siyuan-note/siyuan)."
-				}
-			]
-		},
-		{
-			"ID": "20260903150000-cr1ft15",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260903150000-cr1ft15",
-				"updated": "20260903150000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To connect to a remote kernel from the desktop app, see "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260903150000-s4hctea",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Connect to a Remote Kernel"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "After signing in, you should see the notebooks and documents in that kernel’s workspace. The browser uses the same server data. Closing the web page does not stop the kernel; keep it running for continued access."
 				}
 			]
 		},
@@ -277,7 +118,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091447-dluat0m",
-				"updated": "20261024161816"
+				"updated": "20261128145920"
 			},
 			"Children": [
 				{
@@ -380,6 +221,293 @@
 			}
 		},
 		{
+			"ID": "20261128145745-pc292z6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-pc292z6",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open on another device on the same LAN"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20221025092947-5m97t0e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20221025092947-5m97t0e",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For another device on the same LAN, first configure a lock screen password or a valid configuration for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190002-oidcen1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC login"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Authentication"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Network serving"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and reopen SiYuan after it exits. Then use the kernel computer’s LAN IP in place of "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "127.0.0.1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", keeping the displayed port. The firewall must allow that port."
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-wkz58f3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-wkz58f3",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Public-network deployment and desktop access"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20210104091447-6y4386v",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20210104091447-6y4386v",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"ID": "20210104091447-2wey9jj",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20210104091447-2wey9jj"
+					},
+					"Children": [
+						{
+							"ID": "20210302223802-1mbrz5a",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210302223802-1mbrz5a"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Publish local kernel services on the public network through the \"intranet penetration\" technology (more troublesome and unstable, not recommended)"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20210104091447-oo5sodh",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20210104091447-oo5sodh",
+						"updated": "20221025093157"
+					},
+					"Children": [
+						{
+							"ID": "20210302223802-ghpurq7",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210302223802-ghpurq7",
+								"updated": "20221025093157"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Build your own SiYuan Server (recommended)"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20210104091447-br9zpri",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210104091447-br9zpri",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before embarking on these two solutions, please start with understanding SiYuan Technical Architecture (GitHub repo: siyuan-note/siyuan)."
+				}
+			]
+		},
+		{
+			"ID": "20260903150000-cr1ft15",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260903150000-cr1ft15",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To connect to a remote kernel from the desktop app, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260903150000-s4hctea",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Connect to a Remote Kernel"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260804120101-oidclog",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260804120101-oidclog",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "OIDC login"
+				}
+			]
+		},
+		{
+			"ID": "20260804190502-oidcrf3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804190502-oidcrf3",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For complete guidance on providers, callback URLs, claim rules, client sign-in, Docker configuration, and troubleshooting, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804190002-oidcen1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC login"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-5ko83ba",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145745-5ko83ba",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference: lock screen wallpaper"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261022093855-vbzdq85",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022093855-vbzdq85",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The wallpaper belongs to the current workspace, is not synced with notes, and is not included in settings exports. Anyone who can access the authentication page can see it before login, so avoid images containing sensitive information."
+				}
+			]
+		},
+		{
 			"ID": "20261022093855-9vgq1sq",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -467,60 +595,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " to return from the login panel to the wallpaper and clock. Your password and captcha input are kept. Both directions use a short transition; the system preference to reduce motion is respected."
-				}
-			]
-		},
-		{
-			"ID": "20261022093855-vbzdq85",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022093855-vbzdq85",
-				"updated": "20261022093855"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The wallpaper belongs to the current workspace, is not synced with notes, and is not included in settings exports. Anyone who can access the authentication page can see it before login, so avoid images containing sensitive information."
-				}
-			]
-		},
-		{
-			"ID": "20260804120101-oidclog",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804120101-oidclog",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "OIDC login"
-				}
-			]
-		},
-		{
-			"ID": "20260804190502-oidcrf3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804190502-oidcrf3",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For complete guidance on providers, callback URLs, claim rules, client sign-in, Docker configuration, and troubleshooting, see "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190002-oidcen1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC login"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
 				}
 			]
 		}

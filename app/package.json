@@ -111,7 +111,7 @@
     "unzipper": "0.12.5",
     "vditor": "4.0.2-alpha.12",
     "webpack": "^5.112.2",
-    "webpack-bundle-analyzer": "^4.5.0",
+    "webpack-bundle-analyzer": "^5.4.3",
     "webpack-cli": "^7.2.3"
   },
   "dependencies": {

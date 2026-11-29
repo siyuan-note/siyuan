@@ -5,10 +5,11 @@ import {updateAttrViewCellAnimation} from "./action";
 import {isMobile} from "../../../util/functions";
 import {Constants} from "../../../constants";
 import {uploadFiles, uploadLocalFiles} from "../../upload";
-import {pathPosix} from "../../../util/pathName";
+import {getAssetExtension, pathPosix} from "../../../util/pathName";
 import {openMenu} from "../../../menus/commonMenuItem";
 import {MenuItem} from "../../../menus/Menu";
-import {copyPNGByLink, getAssetExportItems, writeAssetToClipboard} from "../../../menus/util";
+import {toggleMenu} from "../../../menus/menuToggle";
+import {copyPNGByLink, getAssetExportItems, getMediaAssetExportItems, writeAssetToClipboard} from "../../../menus/util";
 import {setAVCellPanelPosition} from "./cellPanelPosition";
 import {getAVBatchEditMode, getAVBatchSourceValue} from "./batchValue";
 import {previewAttrViewImages, previewImages} from "../../preview/image";
@@ -307,6 +308,53 @@ export const updateAssetCell = (options: {
             setAVCellPanelPosition(menuElement, cellRect);
         }, Constants.TIMEOUT_LOAD);  // 等待图片加载
     }
+};
+
+export const showReadonlyAVAssetMenu = (asset: HTMLElement, block: Element, cell: HTMLElement, position: IPosition) => {
+    const image = asset.tagName === "IMG";
+    const src = removeCompressURL(asset.getAttribute(image ? "src" : "data-url"));
+    if (!src) {
+        return;
+    }
+    toggleMenu({
+        target: asset,
+        toggle: false,
+        build: menu => {
+            menu.addItem({
+                id: "copy",
+                label: window.siyuan.languages.copyAHref,
+                icon: "iconCopy",
+                click: () => writeText(src),
+            });
+            if (image) {
+                menu.addItem({
+                    id: "copyAsPNG",
+                    label: window.siyuan.languages.copyAsPNG,
+                    icon: "iconImage",
+                    click: () => copyPNGByLink(src),
+                });
+                menu.addItem({
+                    id: "cardPreview",
+                    label: window.siyuan.languages.cardPreview,
+                    icon: "iconPreview",
+                    click: () => previewAVAssetImages(src, block, cell),
+                });
+            }
+            if (src.startsWith("assets/")) {
+                const media = image || Constants.SIYUAN_ASSETS_VIDEO.includes(getAssetExtension(src).toLowerCase());
+                const items = media ? getMediaAssetExportItems(src) : getAssetExportItems(src);
+                items.forEach(item => menu.addItem(item));
+                menu.addItem(writeAssetToClipboard(src));
+            }
+        },
+        show: menu => {
+            if (isMobile()) {
+                menu.fullscreen();
+            } else {
+                menu.popup(position);
+            }
+        },
+    });
 };
 
 export const editAssetItem = (options: {

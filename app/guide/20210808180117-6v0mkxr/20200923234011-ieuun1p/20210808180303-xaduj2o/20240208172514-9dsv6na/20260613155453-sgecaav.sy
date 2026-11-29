@@ -4143,7 +4143,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Images are previewed as thumbnails; other files show a type icon and filename; click to open or download"
+									"Data": ": Images are previewed as thumbnails; other files show a type icon and filename; click to open or download. In a read-only document, right-click an attachment in a table cell or touch and hold it to copy its link or export a workspace asset. Sharing and saving to the gallery depend on the device"
 								}
 							]
 						}

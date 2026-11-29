@@ -187,7 +187,7 @@ import {getIconValueKind} from "../../emoji/iconValue";
 import {escapeAttr, escapeHtml} from "../../util/escape";
 import {openLink} from "../../editor/openLink";
 import {mathRender} from "../render/mathRender";
-import {editAssetItem} from "../render/av/asset";
+import {editAssetItem, showReadonlyAVAssetMenu} from "../render/av/asset";
 import {hasViewFoldContext, sanitizeViewFoldHTML} from "../util/viewFold";
 import {img3115} from "../../boot/compatibleVersion";
 import {dragOverScroll, stopScrollAnimation} from "../../boot/globalEvent/dragover";
@@ -3906,6 +3906,11 @@ export class WYSIWYG {
                 if (getTypeByCellElement(avCellElement) === "mAsset") {
                     const assetImgElement = hasClosestByClassName(target, "av__cellassetimg") || hasClosestByClassName(target, "av__celltext--url");
                     if (assetImgElement) {
+                        if (protyle.disabled) {
+                            event.preventDefault();
+                            showReadonlyAVAssetMenu(assetImgElement, nodeElement, avCellElement, {x, y});
+                            return;
+                        }
                         let index = 0;
                         Array.from(avCellElement.children).find((item, i) => {
                             if (item === assetImgElement) {

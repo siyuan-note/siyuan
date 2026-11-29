@@ -13,6 +13,26 @@ const classList = () => {
         remove: (...names: string[]) => names.forEach(name => values.delete(name)), contains: (name: string) => values.has(name)};
 };
 
+test("document review uses the flashcard title and keeps its document filter", () => {
+    const calls: unknown[][] = [];
+    const {openCardByScope} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
+        require: () => ({
+            fetchPost: (_url: string, _data: unknown, callback: (response: unknown) => void) =>
+                callback({data: {state: "Active"}}),
+            openFlashcardV2ReviewSession: (...args: unknown[]) => calls.push(args),
+            flashcardV2LocationQuery: (field: string, value: string) => ({field, value}),
+        }),
+        window: {siyuan: {config: {}, languages: {riffCard: "Flashcards"}}},
+    });
+    const app = {} as Parameters<typeof openCardByScope>[0];
+    openCardByScope(app, "doc", "doc-id", "Some document");
+    openCardByScope(app, "notebook", "box-id", "Some notebook");
+    assert.deepEqual(JSON.parse(JSON.stringify(calls.map(call => call.slice(1)))), [
+        ["", "Flashcards", {reviewMode: "normal", query: {field: "rootID", value: "doc-id"}}],
+        ["", "Some notebook", {reviewMode: "normal", query: {field: "notebookID", value: "box-id"}}],
+    ]);
+});
+
 test("flashcard review opens the mobile drawer at full height with a close guard", async () => {
     type DialogOptions = ConstructorParameters<typeof import("../dialog/adaptiveDialog").AdaptiveDialog>[0];
     let options: DialogOptions;

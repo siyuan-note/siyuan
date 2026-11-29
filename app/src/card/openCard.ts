@@ -884,7 +884,7 @@ export const openCardByScope = (app: App, cardType: "doc" | "notebook", id: stri
             });
             return;
         }
-        openFlashcardV2ReviewSession(app, "", title, {
+        openFlashcardV2ReviewSession(app, "", cardType === "doc" ? window.siyuan.languages.riffCard : title, {
             reviewMode: "normal",
             query: flashcardV2LocationQuery(cardType === "doc" ? "rootID" : "notebookID", id),
         });

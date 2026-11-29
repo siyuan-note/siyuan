@@ -25,6 +25,38 @@ const browserCases = async (source: string, styles: string[], katexPath: string)
         source + "\nreturn mathRender;")(...Object.values(dependencies));
     const style = document.createElement("style");
     document.head.appendChild(style);
+    style.textContent = `${styles[0]}
+        @counter-style equation-test { system: symbolic; symbols: "x"; }
+        .katex .eqn-num::before { content: counter(katexEqnNo, equation-test); font: 16px monospace; }`;
+    for (const [containerClass, contentClass] of [["protyle-content", "protyle-wysiwyg"], ["protyle-preview", "b3-typography"]]) {
+        const container = document.createElement("div");
+        container.className = containerClass;
+        container.dataset.paddingMode = "responsive";
+        container.dataset.device = "desktop";
+        const content = document.createElement("div");
+        content.className = contentClass;
+        container.appendChild(content);
+        document.body.appendChild(container);
+        for (const tex of ["\\begin{equation}a\\end{equation}", "x\\tag{7}", "\\begin{equation*}b\\end{equation*}",
+            "\\begin{equation}c\\end{equation}", "\\begin{equation}d\\end{equation}"]) {
+            const formula = document.createElement("div");
+            formula.dataset.subtype = "math";
+            formula.dataset.content = tex;
+            content.appendChild(formula);
+            await render(formula);
+            check.equal(formula.querySelector(".ft__error"), null);
+        }
+        const explicitTag = content.children[1].querySelector(".katex-tag");
+        check.match(explicitTag?.textContent ?? "", /\(7\)/);
+        check.equal(content.children[2].querySelector(".katex-tag"), null);
+        // 重复的等宽字符将伪元素的实际计数转换成可测量的宽度。
+        const widths = Array.from(content.querySelectorAll(".eqn-num"), number => number.getBoundingClientRect().width);
+        check.equal(widths.length, 3);
+        check.ok(widths[0] > 0);
+        check.ok(Math.abs(widths[1] - 2 * widths[0]) < 0.25, `${contentClass}: second equation is numbered 2`);
+        check.ok(Math.abs(widths[2] - 3 * widths[0]) < 0.25, `${contentClass}: third equation is numbered 3`);
+        container.remove();
+    }
     for (const css of styles) {
         style.textContent = css;
         for (const className of ["protyle-wysiwyg", "b3-typography"]) {
@@ -68,7 +100,7 @@ const browserCases = async (source: string, styles: string[], katexPath: string)
     return "Math layout passed";
 };
 
-test("KaTeX block alignment, tags and newlines work on desktop, mobile and exports", {
+test("KaTeX automatic numbering, block alignment, tags and newlines", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 30000,
 }, async () => {

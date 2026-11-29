@@ -576,6 +576,12 @@
   container-type: inline-size;
 }
 
+// 公式计数器在响应式容器内部初始化，才能跨公式块递增。
+.protyle-content[data-padding-mode="responsive"] > .protyle-wysiwyg,
+.protyle-preview[data-padding-mode="responsive"] > .b3-typography {
+  counter-reset: katexEqnNo mmlEqnNo;
+}
+
 // 水平边距的断点与 getEditorHorizontalPadding 保持一致，容器尺寸变化时由浏览器实时更新。
 .protyle-content[data-padding-mode="responsive"] {
   > .protyle-top,

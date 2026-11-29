@@ -251,3 +251,48 @@ test("affected CLI runs typecheck even without runtime tests and propagates fail
     assert.equal(passed.status, 0, passed.stderr);
     assert.equal(fs.readFileSync(path.join(root, "app/checked"), "utf8"), "passed");
 });
+
+test("affected CLI runs a Windows-sized file list without running unrelated tests", t => {
+    const {root, write} = fixture(t);
+    const script = write("app/scripts/test-changed.mjs", fs.readFileSync(path.join(__dirname, "test-changed.mjs"), "utf8")
+        .replace('from "typescript"', `from ${JSON.stringify(pathToFileURL(require.resolve("typescript")).href)}`)
+        .replace('"--import", "tsx"', `"--import", ${JSON.stringify(pathToFileURL(require.resolve("tsx")).href)}`));
+    write("app/node_modules/electron/index.js", "module.exports = {};");
+    write("app/src/affected.ts", "export const changed = 0;");
+    write("app/src/other.test.js", 'throw new Error("unselected test ran");');
+    const directory = `src/${"a".repeat(50)}/${"b".repeat(50)}`;
+    const files = Array.from({length: 210}, (_, index) => `${directory}/${"c".repeat(61)}-${index}.test.ts`);
+    assert.ok(files.join(" ").length > 32767);
+    for (const [index, file] of files.entries()) {
+        write(`app/${file}`, [
+            'import {strictEqual} from "node:assert";',
+            'import {mock, test} from "node:test";',
+            'import {readFileSync} from "node:fs";',
+            'const source: string = readFileSync("src/affected.ts", "utf8");',
+            `test("selected ${index}", () => {`,
+            '    strictEqual(typeof mock.module, "function");',
+            `    strictEqual(source.includes("fail") && ${index === 0}, false);`,
+            "});",
+        ].join("\n"));
+    }
+    const git = (...args) => execFileSync("git", args, {cwd: root});
+    git("init", "--quiet");
+    git("add", ".");
+    const tree = git("write-tree").toString("utf8").trim();
+    const {spawnSync} = require("node:child_process");
+    const env = {...process.env};
+    delete env.NODE_TEST_CONTEXT;
+    const invoke = () => spawnSync(process.execPath, [script, "--base", tree, "--run"], {encoding: "utf8", env});
+    write(`app/${files[0]}`, fs.readFileSync(path.join(root, "app", files[0]), "utf8") + "\n");
+    const passed = invoke();
+    assert.equal(passed.status, 0, passed.stderr + passed.stdout.slice(-2000));
+    assert.match(passed.stdout, /# pass 1\b/);
+    assert.match(passed.stdout, /# fail 0\b/);
+
+    write("app/src/affected.ts", "export const fail = 1;");
+    const failed = invoke();
+    assert.equal(failed.status, 1, failed.stderr + failed.stdout.slice(-2000));
+    assert.match(failed.stdout, /# pass 209\b/);
+    assert.match(failed.stdout, /# fail 1\b/);
+    assert.doesNotMatch(failed.stdout, /unselected test ran/);
+});

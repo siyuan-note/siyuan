@@ -8,6 +8,9 @@ import {existsSync, readFileSync, readdirSync, statSync} from "node:fs";
 import {createRequire} from "node:module";
 import {availableParallelism} from "node:os";
 import path from "node:path";
+import {pipeline} from "node:stream/promises";
+import {run as runTests} from "node:test";
+import {spec, tap} from "node:test/reporters";
 import ts from "typescript";
 
 const appRoot = path.resolve(import.meta.dirname, "..");
@@ -231,7 +234,7 @@ export const parseArguments = arguments_ => {
     return options;
 };
 
-const main = () => {
+const main = async () => {
     const arguments_ = process.argv.slice(2);
     const {base, run, explain} = parseArguments(arguments_);
     const touched = changedFiles(base).filter(file =>
@@ -279,17 +282,31 @@ const main = () => {
     if (selected.length === 0) {
         return 0;
     }
-    // 不能复用 scripts/test.mjs：它把四组 glob 无条件追加在参数之后，传文件等于跑全量。
-    // 这里直接调用 node --test，但保留它在启动前安装 Electron 的前提（并行 worker 会同时解压同一运行时）。
+    // 在启动并行测试前安装 Electron，避免多个测试进程同时解压同一运行时。
     createRequire(import.meta.url)("electron");
     const concurrency = Math.min(4, availableParallelism());
-    const result = spawnSync(process.execPath, [
-        "--import", "tsx", "--experimental-test-module-mocks", "--test", `--test-concurrency=${concurrency}`,
-        ...relative,
-    ], {cwd: appRoot, stdio: "inherit"});
-    return result.status ?? 1;
+    // 文件列表留在进程内，避免触发 Windows 的命令行长度限制。
+    const tests = runTests({
+        cwd: appRoot,
+        files: selected,
+        concurrency,
+        execArgv: ["--import", "tsx", "--experimental-test-module-mocks"],
+    });
+    let status = 1;
+    tests.on("test:summary", ({success, file}) => {
+        if (file === undefined) {
+            status = success ? 0 : 1;
+        }
+    });
+    await pipeline(tests, process.stdout.isTTY ? spec : tap, process.stdout, {end: false});
+    return status;
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
-    process.exitCode = main();
+    main().then(status => {
+        process.exitCode = status;
+    }).catch(error => {
+        console.error(error);
+        process.exitCode = 1;
+    });
 }

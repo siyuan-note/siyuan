@@ -255,6 +255,7 @@ export const initWindow = async (app: App) => {
         const msgId = showMessage(window.siyuan.languages.exporting, -1);
         window.siyuan.storage[Constants.LOCAL_EXPORTPDF] = {
             titleImage: ipcData.titleImage !== false,
+            addTitle: ipcData.addTitle ?? window.siyuan.storage[Constants.LOCAL_EXPORTPDF]?.addTitle,
             removeAssets: ipcData.removeAssets,
             keepFold: ipcData.keepFold,
             mergeSubdocs: ipcData.mergeSubdocs,

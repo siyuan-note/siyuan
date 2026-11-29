@@ -128,6 +128,8 @@ const browserCases = async (headingSource, uiSource, desktopSource, mobileSource
     window.siyuan.storage.pdf.paged = true;
     await renderPDF("root");
     check.equal(new DOMParser().parseFromString(html, "text/html").getElementById("titleImage").checked, true);
+    check.equal(new DOMParser().parseFromString(html, "text/html").getElementById("addTitle").checked, true,
+        "Desktop PDF exports without a saved title choice use the global setting");
     check.ok(html.includes('id="headingPageBreaks"'));
     const inline = html.match(/<script>\s*const previewElement[\s\S]*?<\/script>/)[0]
         .replace(/^<script>|<\/script>$/g, "");
@@ -205,15 +207,27 @@ const browserCases = async (headingSource, uiSource, desktopSource, mobileSource
     const exportStyle = html.match(/<style>([\s\S]*?)<\/style>/)[1];
 
     const persist = new Function("Constants", "setStorageVal", "ipcData", persistSource);
-    const ipcData = {titleImage: false, pdfOptions: {margins: {}}, headingPageBreakLevels: [2, 6]};
+    const ipcData = {titleImage: false, addTitle: false, pdfOptions: {margins: {}}, headingPageBreakLevels: [2, 6]};
     window.siyuan = {config, storage: {pdf: {}}, languages: {_kernel: {16: "Untitled"}}};
     persist(Constants, (key, value) => saved = {key, value}, ipcData);
     check.equal(saved.value.titleImage, false);
     await renderPDF("root");
     check.equal(new DOMParser().parseFromString(html, "text/html").getElementById("titleImage").checked, false,
         "Desktop PDF exports restore the preference saved by the parent window");
-    persist(Constants, () => {}, {...ipcData, titleImage: undefined});
+    check.equal(saved.value.addTitle, false);
+    const withoutTitle = new DOMParser().parseFromString(html, "text/html");
+    check.equal(withoutTitle.getElementById("addTitle").checked, false);
+    check.ok(withoutTitle.getElementById("customTitlePanel").classList.contains("fn__none"));
+    check.match(html, /\baddTitle: false,/);
+    config.export.addTitle = false;
+    persist(Constants, () => {}, {...ipcData, addTitle: true});
+    await renderPDF("root");
+    check.equal(new DOMParser().parseFromString(html, "text/html").getElementById("addTitle").checked, true);
+    check.match(html, /\baddTitle: true,/);
+    config.export.addTitle = true;
+    persist(Constants, () => {}, {...ipcData, titleImage: undefined, addTitle: undefined});
     check.equal(window.siyuan.storage.pdf.titleImage, true, "Older export messages preserve the default");
+    check.equal(window.siyuan.storage.pdf.addTitle, true, "Older export messages keep the last saved title choice");
 
     window.siyuan = {config, storage: {pdf: {headingPageBreakLevels: [2, 6]}}, languages: {_kernel: {16: "Untitled"}}};
     const onExport = new Function("Constants", "isInMobileApp", "getScreenWidth", "getThemeMode", "setInlineStyle",

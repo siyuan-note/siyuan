@@ -37,7 +37,7 @@ func TestReconcileFlashcardV2SourceAvailabilityOnlyVersionsChangedSources(t *tes
 			t.Fatalf("unexpected source dependencies: %+v, %v", dependencies, err)
 		}
 		changed := dependencies[0].SourceStatus != desired
-		if err = reconcileFlashcardV2SourceAvailability(ctx, store, dependencies,
+		if err = store.ReconcileSourceAvailability(ctx, dependencies,
 			map[string]bool{sourceID: desired == "active"}); err != nil {
 			t.Fatal(err)
 		}

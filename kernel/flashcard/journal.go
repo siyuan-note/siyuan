@@ -33,6 +33,8 @@ var (
 
 	// ErrCorruptSegment 表示权威分段无法通过结构或校验和验证。
 	ErrCorruptSegment = errors.New("flashcard journal segment is corrupt")
+
+	errSegmentTooLarge = errors.New("flashcard segment exceeds the maximum size")
 )
 
 // OperationBatch 是一次用户操作的原子持久化单位。
@@ -710,7 +712,7 @@ func (journal *Journal) writeSegment(path string, segment *Segment) error {
 	}
 	data = append(data, '\n')
 	if len(data) > journal.maxSegmentBytes {
-		return errors.New("flashcard segment exceeds the maximum size")
+		return errSegmentTooLarge
 	}
 	if err = filelock.WriteFile(path, data); err != nil {
 		return fmt.Errorf("write flashcard segment: %w", err)

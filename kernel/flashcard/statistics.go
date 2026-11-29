@@ -38,6 +38,8 @@ type StatisticsRequest struct {
 	Bucket                StatisticsBucket `json:"bucket"`
 	TimezoneOffsetMinutes int              `json:"timezoneOffsetMinutes"`
 	FutureDays            int              `json:"futureDays"`
+
+	ValidateCards func(context.Context, []CardSearchResult) error `json:"-"`
 }
 
 // StatisticsOverview 汇总当前卡片的排期状态和可用性状态。
@@ -142,6 +144,11 @@ func (projection *Projection) Statistics(ctx context.Context, request Statistics
 	current, scopeIDs, scope, err := projection.resolveStatisticsScope(ctx, request)
 	if err != nil {
 		return StatisticsResult{}, err
+	}
+	if request.ValidateCards != nil {
+		if err = request.ValidateCards(ctx, current); err != nil {
+			return StatisticsResult{}, err
+		}
 	}
 	result := newStatisticsResult(request, scope)
 	if err = projection.collectCurrentStatistics(ctx, request, current, scopeIDs, &result); err != nil {
@@ -286,14 +293,6 @@ func (projection *Projection) collectCurrentStatistics(ctx context.Context, requ
 	futureStart := startOfStatisticsDay(time.UnixMilli(request.Now).In(location))
 	futureEnd := futureStart.AddDate(0, 0, request.FutureDays)
 	futureCounts := make(map[int64]int)
-	eligible, err := projection.SearchCards(ctx, nil, CardSearchOptions{Now: request.Now, ForStudy: true})
-	if err != nil {
-		return err
-	}
-	eligibleIDs := make(map[string]struct{}, len(eligible))
-	for _, card := range eligible {
-		eligibleIDs[card.Card.ID] = struct{}{}
-	}
 	presetThresholds := map[string]int{}
 	for _, item := range current {
 		state := item.ReviewState
@@ -320,7 +319,7 @@ func (projection *Projection) collectCurrentStatistics(ctx context.Context, requ
 		incrementStatisticsDistribution(result.DifficultyDistribution, state.Difficulty)
 		incrementStatisticsDistribution(result.RetrievabilityDistribution,
 			statisticsRetrievability(state.ReviewStateSnapshot, request.Now))
-		if _, available := eligibleIDs[item.Card.ID]; !available {
+		if !item.isStudyEligible(request.Now) {
 			continue
 		}
 		if state.Due < request.Now {

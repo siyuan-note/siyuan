@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -29,6 +30,93 @@ type SourceLifecycleRequest struct {
 type SourceLifecycleResult struct {
 	Batch          *OperationBatch `json:"batch,omitempty"`
 	SourceRevision EntityRevision  `json:"sourceRevision"`
+}
+
+// ReconcileSourceAvailability 按批次协调块的可用性，卡源和生成的卡片在同一事务中提交。
+func (store *Store) ReconcileSourceAvailability(ctx context.Context, dependencies []SourceBlockDependency,
+	availability map[string]bool) error {
+	targets := make([]SourceBlockDependency, 0)
+	for _, dependency := range dependencies {
+		if availability[dependency.SourceID] == (dependency.SourceStatus == "active") {
+			continue
+		}
+		targets = append(targets, dependency)
+	}
+	for batch := range slices.Chunk(targets, 256) {
+		store.mu.Lock()
+		err := store.reconcileSourceAvailabilityLocked(ctx, batch)
+		store.mu.Unlock()
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (store *Store) reconcileSourceAvailabilityLocked(ctx context.Context, dependencies []SourceBlockDependency) error {
+	if store.closed {
+		return errors.New("flashcard store is closed")
+	}
+	changes := make([]Change, 0, len(dependencies))
+	for _, dependency := range dependencies {
+		current, found, err := store.projection.CurrentEntity(ctx, EntityCardSource, dependency.SourceID)
+		if err != nil {
+			return err
+		}
+		// 卡源在读取块树期间可能已被编辑，下一次刷新再按新修订判断可用性。
+		if !found || current.Deleted || current.RevisionID != dependency.SourceRevisionID {
+			continue
+		}
+		conflicted, err := store.projection.entityHasUnresolvedConflict(ctx, EntityCardSource, dependency.SourceID)
+		if err != nil {
+			return err
+		}
+		if conflicted {
+			continue
+		}
+		var source CardSource
+		if err = decodeStrictJSON(current.Payload, &source); err != nil {
+			return err
+		}
+		desiredStatus := "active"
+		if source.Status == "active" {
+			desiredStatus = "orphaned"
+		}
+		source.Status = desiredStatus
+		updatedAt := current.UpdatedAt + 1
+		operationID := DeterministicID("source-availability", source.ID, current.RevisionID, desiredStatus)
+		revision, err := NewOperationEntityRevision(operationID, EntityCardSource, source.ID,
+			[]string{current.RevisionID}, updatedAt, false, source)
+		if err != nil {
+			return err
+		}
+		cardOperationID := DeterministicID("source-availability-cards", source.ID, revision.RevisionID)
+		cardChanges, _, err := store.reconcileSourceChanges(ctx, cardOperationID, source, updatedAt+1)
+		if err != nil {
+			return err
+		}
+		changes = append(changes, Change{Kind: RecordEntityRevision, Revision: &revision})
+		changes = append(changes, cardChanges...)
+	}
+	if len(changes) == 0 {
+		return nil
+	}
+	if err := store.projection.ValidateBusinessChanges(ctx, changes); err != nil {
+		return err
+	}
+	digest, err := checksum(changes)
+	if err != nil {
+		return err
+	}
+	_, err = store.applyLocked(ctx, DeterministicID("source-availability-batch", digest), changes)
+	if errors.Is(err, errSegmentTooLarge) && len(dependencies) > 1 {
+		middle := len(dependencies) / 2
+		if err = store.reconcileSourceAvailabilityLocked(ctx, dependencies[:middle]); err != nil {
+			return err
+		}
+		return store.reconcileSourceAvailabilityLocked(ctx, dependencies[middle:])
+	}
+	return err
 }
 
 // ManageSourceLifecycle 通过卡源状态控制整组卡片是否可复习，并保留卡片原生成状态。

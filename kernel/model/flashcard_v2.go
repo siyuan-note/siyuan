@@ -219,62 +219,7 @@ func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Sto
 	if !reconcile {
 		return nil
 	}
-	return reconcileFlashcardV2SourceAvailability(ctx, store, dependencies, availability)
-}
-
-func reconcileFlashcardV2SourceAvailability(ctx context.Context, store *flashcardv2.Store,
-	dependencies []flashcardv2.SourceBlockDependency, availability map[string]bool) error {
-	for _, dependency := range dependencies {
-		desiredStatus := "active"
-		if !availability[dependency.SourceID] {
-			desiredStatus = "orphaned"
-		}
-		if dependency.SourceStatus == desiredStatus {
-			continue
-		}
-		revision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCardSource,
-			dependency.SourceID)
-		if err != nil {
-			return err
-		}
-		if !found || revision.Deleted {
-			continue
-		}
-		var source flashcardv2.CardSource
-		if err = json.Unmarshal(revision.Payload, &source); err != nil {
-			return err
-		}
-		if source.Status == "deleted" || source.Status == desiredStatus {
-			continue
-		}
-		source.Status = desiredStatus
-		updatedAt := revision.UpdatedAt + 1
-		payload, err := json.Marshal(source)
-		if err != nil {
-			return err
-		}
-		operationID := flashcardv2.DeterministicID("source-availability", source.ID, revision.RevisionID,
-			desiredStatus)
-		mutation, err := store.MutateEntities(ctx, operationID, []flashcardv2.EntityMutation{{
-			EntityType: flashcardv2.EntityCardSource, EntityID: source.ID,
-			ExpectedRevisionID: revision.RevisionID, UpdatedAt: updatedAt, Payload: payload,
-		}})
-		if err != nil {
-			if errors.Is(err, flashcardv2.ErrRevisionConflict) {
-				continue
-			}
-			return err
-		}
-		if len(mutation.Revisions) != 1 {
-			return errors.New("flashcard source availability mutation is incomplete")
-		}
-		reconcileOperationID := flashcardv2.DeterministicID("source-availability-cards", source.ID,
-			mutation.Revisions[0].RevisionID)
-		if _, err = store.ReconcileSourceCards(ctx, reconcileOperationID, source.ID, updatedAt+1); err != nil {
-			return err
-		}
-	}
-	return nil
+	return store.ReconcileSourceAvailability(ctx, dependencies, availability)
 }
 
 func closeFlashcardV2Store() {
@@ -1238,13 +1183,21 @@ func validateFlashcardV2CardIDs(ctx context.Context, store *flashcardv2.Store, c
 
 func validateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,
 	results []flashcardv2.CardSearchResult) error {
-	cardIDs := make([]string, 0, len(results))
-	for index := range results {
-		if results[index].Card.GenerationStatus == flashcardv2.GenerationActive {
-			cardIDs = append(cardIDs, results[index].Card.ID)
+	validatedSources := map[string]struct{}{}
+	for _, result := range results {
+		if result.Card.GenerationStatus != flashcardv2.GenerationActive {
+			continue
 		}
+		sourceID := result.Card.SourceID
+		if _, validated := validatedSources[sourceID]; validated {
+			continue
+		}
+		if err := validateFlashcardV2Source(ctx, store, sourceID); err != nil {
+			return err
+		}
+		validatedSources[sourceID] = struct{}{}
 	}
-	return validateFlashcardV2CardIDs(ctx, store, cardIDs)
+	return nil
 }
 
 // UpdateFlashcardV2SessionCard 更新会话跳过或展示状态。
@@ -1439,47 +1392,10 @@ func GetFlashcardV2Statistics(ctx context.Context,
 	if err = refreshFlashcardV2BlockMetadata(ctx, store, false); err != nil {
 		return flashcardv2.StatisticsResult{}, err
 	}
-	results, err := flashcardV2StatisticsScope(ctx, store, request)
-	if err != nil {
-		return flashcardv2.StatisticsResult{}, err
-	}
-	if err = validateFlashcardV2SearchResults(ctx, store, results); err != nil {
-		return flashcardv2.StatisticsResult{}, err
+	request.ValidateCards = func(ctx context.Context, results []flashcardv2.CardSearchResult) error {
+		return validateFlashcardV2SearchResults(ctx, store, results)
 	}
 	return store.Projection().Statistics(ctx, request)
-}
-
-func flashcardV2StatisticsScope(ctx context.Context, store *flashcardv2.Store,
-	request flashcardv2.StatisticsRequest) ([]flashcardv2.CardSearchResult, error) {
-	options := flashcardv2.CardSearchOptions{Now: request.Now, IncludeInactive: true, IncludeSuspended: true,
-		IncludeBuried: true, IncludePaused: true}
-	results, err := store.Projection().SearchCards(ctx, request.Query, options)
-	if err != nil {
-		return nil, err
-	}
-	requested := map[string]struct{}{}
-	if request.ReviewSetID != "" {
-		cardIDs, setErr := store.Projection().ReviewSetCardIDs(ctx, request.ReviewSetID, options)
-		if setErr != nil {
-			return nil, setErr
-		}
-		for _, cardID := range cardIDs {
-			requested[cardID] = struct{}{}
-		}
-	} else if len(request.CardIDs) != 0 {
-		for _, cardID := range request.CardIDs {
-			requested[cardID] = struct{}{}
-		}
-	} else {
-		return results, nil
-	}
-	filtered := results[:0]
-	for _, result := range results {
-		if _, included := requested[result.Card.ID]; included {
-			filtered = append(filtered, result)
-		}
-	}
-	return filtered, nil
 }
 
 // DeleteFlashcardV2ReviewSet 删除复习集及其静态成员关系，但保留共享卡片和历史。

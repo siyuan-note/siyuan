@@ -391,6 +391,11 @@ func (projection *Projection) ReviewSetCardIDs(ctx context.Context, reviewSetID 
 	return page.CardIDs, err
 }
 
+func (result CardSearchResult) isStudyEligible(now int64) bool {
+	return result.Card.GenerationStatus == GenerationActive && result.Card.EditLater == nil &&
+		!result.ReviewState.Suspended && result.ReviewState.BuriedUntil <= now && result.EffectivePriority != "paused"
+}
+
 // ReviewSetSummaries 批量计算复习集列表摘要，避免前端为每个复习集分别发起请求。
 func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetIDs []string,
 	now int64) (map[string]ReviewSetSummary, error) {
@@ -414,8 +419,7 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 	}
 	dueCardIDs := make(map[string]struct{}, len(eligibleResults))
 	for _, result := range eligibleResults {
-		if result.Card.EditLater == nil && !result.ReviewState.Suspended && result.ReviewState.BuriedUntil <= now &&
-			result.EffectivePriority != "paused" && result.ReviewState.Due <= now {
+		if result.isStudyEligible(now) && result.ReviewState.Due <= now {
 			dueCardIDs[result.Card.ID] = struct{}{}
 		}
 	}

@@ -7,6 +7,7 @@ package flashcard
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"math"
 	"testing"
 )
@@ -141,15 +142,48 @@ func TestStatisticsIntersectsReviewSetAndQuery(t *testing.T) {
 	now := int64(1786431600000)
 	setupQueryFixtures(t, ctx, store, now)
 	query := predicateQuery("flag", QueryEqual, json.RawMessage(`4`))
+	validations := 0
 	result, err := store.Projection().Statistics(ctx, StatisticsRequest{
 		ReviewSetID: "review-set-query", Query: &query, From: now - 86400000, To: now + 1, Now: now,
 		Bucket: StatisticsBucketDay, FutureDays: 1,
+		ValidateCards: func(_ context.Context, results []CardSearchResult) error {
+			validations++
+			assertSearchCardIDs(t, results, []string{"card-query-4"})
+			return nil
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result.Scope != "reviewSet" || result.Overview.CurrentCards != 1 {
+	if validations != 1 || result.Scope != "reviewSet" || result.Overview.CurrentCards != 1 {
 		t.Fatalf("review set query statistics did not intersect scopes: %+v", result)
+	}
+}
+
+func TestStatisticsValidatesItsScopeAndCountsStudyEligibleCards(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now int64 = 1786431600000
+	setupQueryFixtures(t, ctx, store, now)
+	request := StatisticsRequest{From: now - 86400000, To: now + 1, Now: now, Bucket: StatisticsBucketDay, FutureDays: 1}
+	rejected := errors.New("source validation failed")
+	request.ValidateCards = func(_ context.Context, results []CardSearchResult) error {
+		if len(results) != 5 {
+			t.Fatalf("expected the full statistics scope, got %d cards", len(results))
+		}
+		return rejected
+	}
+	if _, err := store.Projection().Statistics(ctx, request); !errors.Is(err, rejected) {
+		t.Fatalf("statistics did not propagate validation failure: %v", err)
+	}
+	request.ValidateCards = nil
+	result, err := store.Projection().Statistics(ctx, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.Overdue != 0 || len(result.FutureDue) != 1 || result.FutureDue[0].Cards != 2 {
+		t.Fatalf("suspended, buried or disabled cards entered the forecast: %+v", result.FutureDue)
 	}
 }
 

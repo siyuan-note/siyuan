@@ -25,9 +25,10 @@ type BlockMetadata struct {
 
 // SourceBlockDependency 汇总一个卡源必须持续存在的普通块引用。
 type SourceBlockDependency struct {
-	SourceID     string   `json:"sourceID"`
-	SourceStatus string   `json:"sourceStatus"`
-	BlockIDs     []string `json:"blockIDs"`
+	SourceID         string   `json:"sourceID"`
+	SourceStatus     string   `json:"sourceStatus"`
+	SourceRevisionID string   `json:"sourceRevisionID"`
+	BlockIDs         []string `json:"blockIDs"`
 }
 
 type blockMetadataSnapshot struct {
@@ -77,7 +78,7 @@ func (projection *Projection) RequiredBlockMetadataIDs(ctx context.Context) ([]s
 
 // SourceBlockDependencies 返回活动或孤立卡源的主引用和必需普通块引用。
 func (projection *Projection) SourceBlockDependencies(ctx context.Context) ([]SourceBlockDependency, error) {
-	rows, err := projection.db.QueryContext(ctx, `SELECT source.id, source.status, ref.entity_id
+	rows, err := projection.db.QueryContext(ctx, `SELECT source.id, source.status, source.revision_id, ref.entity_id
 		FROM card_sources source
 		JOIN card_source_refs ref ON ref.source_id = source.id AND ref.entity_type = 'block'
 			AND (ref.required = 1 OR ref.id = source.primary_ref_id)
@@ -89,12 +90,12 @@ func (projection *Projection) SourceBlockDependencies(ctx context.Context) ([]So
 	defer rows.Close()
 	var ret []SourceBlockDependency
 	for rows.Next() {
-		var sourceID, status, blockID string
-		if err = rows.Scan(&sourceID, &status, &blockID); err != nil {
+		var sourceID, status, revisionID, blockID string
+		if err = rows.Scan(&sourceID, &status, &revisionID, &blockID); err != nil {
 			return nil, fmt.Errorf("scan flashcard source block dependency: %w", err)
 		}
 		if len(ret) == 0 || ret[len(ret)-1].SourceID != sourceID {
-			ret = append(ret, SourceBlockDependency{SourceID: sourceID, SourceStatus: status})
+			ret = append(ret, SourceBlockDependency{SourceID: sourceID, SourceStatus: status, SourceRevisionID: revisionID})
 		}
 		ret[len(ret)-1].BlockIDs = append(ret[len(ret)-1].BlockIDs, blockID)
 	}

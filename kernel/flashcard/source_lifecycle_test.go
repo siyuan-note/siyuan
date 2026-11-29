@@ -9,6 +9,68 @@ import (
 	"testing"
 )
 
+func TestReconcileSourceAvailabilityBatchesSourceAndCardRevisions(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now int64 = 1786431600000
+	setupLegacyCompatibilityBuiltins(t, ctx, store, now)
+	created, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "availability-create",
+		BlockIDs: []string{"missing-a", "missing-b", "available"}, CreatedAt: now + 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	due := now + 86400000
+	if _, err = store.ManageCards(ctx, CardManagementRequest{OperationID: "availability-due",
+		CardIDs: created.CardIDs, Action: CardActionSetDue, ChangedAt: now + 2, Due: due}); err != nil {
+		t.Fatal(err)
+	}
+	availability := make(map[string]bool, len(created.SourceIDs))
+	dependencies, err := store.Projection().SourceBlockDependencies(ctx)
+	if err != nil || len(dependencies) != 3 {
+		t.Fatalf("unexpected source dependencies: %+v, %v", dependencies, err)
+	}
+	for _, dependency := range dependencies {
+		availability[dependency.SourceID] = dependency.BlockIDs[0] == "available"
+	}
+	before := len(store.journal.Batches())
+	if err = store.ReconcileSourceAvailability(ctx, dependencies, availability); err != nil {
+		t.Fatal(err)
+	}
+	batches := store.journal.Batches()
+	if len(batches) != before+1 || len(batches[before].Changes) != 4 {
+		t.Fatalf("want one batch with two sources and two card revisions: got %d new batches", len(batches)-before)
+	}
+	if err = store.ReconcileSourceAvailability(ctx, dependencies, availability); err != nil {
+		t.Fatal(err)
+	}
+	if len(store.journal.Batches()) != before+1 {
+		t.Fatal("reconciling the same dependency snapshot wrote another batch")
+	}
+	dependencies, err = store.Projection().SourceBlockDependencies(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for sourceID := range availability {
+		availability[sourceID] = true
+	}
+	if err = store.ReconcileSourceAvailability(ctx, dependencies, availability); err != nil {
+		t.Fatal(err)
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	for _, cardID := range created.CardIDs {
+		revision, found, readErr := store.Projection().CurrentEntity(ctx, EntityCard, cardID)
+		var card Card
+		if readErr != nil || !found || decodeStrictJSON(revision.Payload, &card) != nil ||
+			card.GenerationStatus != GenerationActive {
+			t.Fatalf("restored card %s was not reactivated: %+v, %v", cardID, card, readErr)
+		}
+		assertReviewStateForTest(t, ctx, store, cardID, due, 0)
+	}
+}
+
 func TestSourceLifecyclePreservesCardStateAndSupportsRetry(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

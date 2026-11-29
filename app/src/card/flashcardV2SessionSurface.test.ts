@@ -133,13 +133,12 @@ test("mobile review uses an expanded drawer with title, progress and actions in 
     assert.ok(create({mobileSheet: sheet}).element);
 });
 
-test("review breadcrumb keeps answers out of the DOM until it can open block previews", () => {
+test("review breadcrumb has its own visible row and keeps answers out of the DOM until it can open block previews", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const contextStart = source.indexOf("const renderFlashcardV2Context =");
     const contextEnd = source.indexOf("const closeFlashcardPathPanels =", contextStart);
-    const toolbarStart = source.indexOf("const sessionContent =");
-    const toolbarEnd = source.indexOf("</div>", toolbarStart);
-    assert.match(source.slice(toolbarStart, toolbarEnd), /data-flashcard-path class="card__v2-session-path ft__on-surface"/);
+    const markup = source.slice(source.indexOf("const sessionContent ="), source.indexOf("const previewFlashcardV2Image ="));
+    assert.match(markup, /<\/div>\s*<\/div>\s*<div data-flashcard-path class="card__v2-session-path card__v2-session-breadcrumb ft__on-surface"><\/div>\s*<div[^>]*card__v2-session-body/);
     const script = transpileModule(`${source.slice(contextStart, contextEnd)}
         renderFlashcardV2Context(model, "source", [], ["Hidden answer"], {}, body, path, isCurrent);`, {
         compilerOptions: {target: ScriptTarget.ES2021},
@@ -149,7 +148,7 @@ test("review breadcrumb keeps answers out of the DOM until it can open block pre
     const path = {innerHTML: "", title: ""};
     const unlock = runInNewContext(script, {
         model: {source: {sourceType: "block"}, template: {contextPolicy: {type: "block"}}},
-        body: {insertAdjacentHTML: () => assert.fail("breadcrumb must stay in the toolbar")},
+        body: {insertAdjacentHTML: () => assert.fail("breadcrumb must stay in its own row")},
         path, isCurrent: () => current,
         flashcardV2PlainText: (text: string) => text.toLowerCase(),
         escapeAttr, escapeHtml,

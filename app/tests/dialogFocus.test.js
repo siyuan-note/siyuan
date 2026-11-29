@@ -286,6 +286,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const modal = document.querySelector(".b3-dialog__container");
         const visibleTitle = modal.querySelector("[data-flashcard-title]");
         const toolbar = modal.querySelector("[data-flashcard-toolbar]");
+        const path = modal.querySelector("[data-flashcard-path]");
+        const card = modal.querySelector(".card__v2-session-content");
         const button = toolbar.querySelector("[data-flashcard-counter]");
         const count = button.querySelector("[data-flashcard-count]");
         const flag = toolbar.querySelector('[data-type="flag"]');
@@ -301,8 +303,23 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         for (const [theme, css] of sources.themes) {
             style.textContent = css + "\n" + sources.css;
             assert.ok(Math.abs(center(titleIcon) - center(flag)) <= 2,
-                JSON.stringify({mobile, theme, title: center(titleIcon), flag: center(flag), count: center(button)}));
+                JSON.stringify({mobile, theme, title: center(titleIcon), flag: center(flag), count: center(button),
+                    titleWidth: visibleTitle.offsetWidth, toolbarWidth: toolbar.offsetWidth,
+                    controlWidths: Array.from(toolbar.children, control => control.offsetWidth)}));
             assert.ok(Math.abs(center(button) - center(flag)) <= 2);
+            assert.equal(getComputedStyle(path).display, "none");
+            const crumb = document.createElement("span");
+            crumb.textContent = "Notebook / Topic / ".repeat(25);
+            path.append(crumb);
+            assert.ok(path.getBoundingClientRect().top >= toolbar.getBoundingClientRect().bottom - 1);
+            assert.ok(path.getBoundingClientRect().width > toolbar.getBoundingClientRect().width);
+            assert.ok(path.scrollWidth > path.clientWidth);
+            assert.equal(getComputedStyle(path).backgroundColor, getComputedStyle(card).backgroundColor);
+            path.replaceChildren();
+        }
+        if (mobile) {
+            assert.equal(getComputedStyle(visibleTitle).fontSize, "17px");
+            assert.equal(getComputedStyle(titleIcon).width, "20px");
         }
         modal.style.width = "300px";
         modal.style.fontSize = "24px";

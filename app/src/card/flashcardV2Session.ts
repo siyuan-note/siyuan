@@ -686,7 +686,6 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
 <div class="card__v2-session-header">
 <span data-flashcard-title class="card__v2-session-title">${flashcardSessionTitle(name)}</span>
 <div data-flashcard-toolbar class="fn__flex card__v2-session-toolbar">
-    <span data-flashcard-path class="card__v2-session-path ft__on-surface"></span>
     ${flashcardV2ReviewCounterHTML(mobile)}
     <button data-type="flag" class="block__icon block__icon--show ariaLabel" data-position="north" aria-label="${window.siyuan.languages.flashcardFlag}" aria-haspopup="menu" disabled><svg><use xlink:href="#iconFlag"></use></svg></button>
     <button data-type="read-aloud" class="block__icon block__icon--show ariaLabel${typeof window.speechSynthesis === "undefined" ? " fn__none" : ""}" aria-label="${window.siyuan.languages.flashcardReadAloud}"><svg><use xlink:href="#iconPlay"></use></svg></button>
@@ -697,6 +696,7 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
     <button data-type="more" class="block__icon block__icon--show ariaLabel" aria-label="${window.siyuan.languages.more}"><svg><use xlink:href="#iconMore"></use></svg></button>
 </div>
 </div>
+<div data-flashcard-path class="card__v2-session-path card__v2-session-breadcrumb ft__on-surface"></div>
 <div class="fn__flex fn__flex-1 card__v2-session-body">
 <div class="card__block fn__flex-1 card__v2-session-content" aria-busy="true">
     <div data-flashcard-face>

@@ -144,7 +144,7 @@ test("preview network failures notify only the current editor and remain retryab
 test("ordered and grouped cloze previews leave mark visibility to their reveal controller", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const flashcardConfig = window.siyuan.config.flashcard;");
-    const end = source.indexOf("if (shouldShowFlashcardRatingsImmediately(", start);
+    const end = source.indexOf("const sourceVisible = shouldShowFlashcardRatingsImmediately(", start);
     assert.ok(start > 0 && end > start);
     const script = transpileModule(source.slice(start, end), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     for (const [sourceType, hasController, legacyMask] of [
@@ -210,6 +210,7 @@ test("draft renderer consumes its snapshot without model, block, context, or ses
         hasFlashcardAnswer: () => false,
         shouldShowFlashcardRatingsImmediately: () => false,
         renderFlashcardV2Context: () => requests.push("context"),
+        closeFlashcardPathPanels() {},
         fetchPost: () => { requests.push("model"); return Promise.resolve(); },
         loadFlashcardV2DOMs: () => { requests.push("blocks"); return Promise.resolve(); },
         window: {siyuan: {config: {flashcard: {}}}},

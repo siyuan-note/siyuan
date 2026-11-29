@@ -4,7 +4,7 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
-import {escapeHtml} from "../util/escape";
+import {escapeAttr, escapeHtml} from "../util/escape";
 
 const loadSurface = (globals: Record<string, unknown>, name = "createSessionSurface") => {
     const path = "src/card/flashcardV2Session.ts";
@@ -131,10 +131,10 @@ test("mobile review uses an expanded drawer with title, progress and actions in 
     assert.ok(create({mobileSheet: sheet}).element);
 });
 
-test("review displays the breadcrumb in the toolbar and filters source, answer and stale responses", () => {
+test("review breadcrumb keeps answers out of the DOM until it can open block previews", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const contextStart = source.indexOf("const renderFlashcardV2Context =");
-    const contextEnd = source.indexOf("const flashcardV2SpeechText =", contextStart);
+    const contextEnd = source.indexOf("const closeFlashcardPathPanels =", contextStart);
     const toolbarStart = source.indexOf("const sessionContent =");
     const toolbarEnd = source.indexOf("</div>", toolbarStart);
     assert.match(source.slice(toolbarStart, toolbarEnd), /data-flashcard-path class="card__v2-session-path ft__on-surface"/);
@@ -144,12 +144,13 @@ test("review displays the breadcrumb in the toolbar and filters source, answer a
     }).outputText;
     let current = true;
     let breadcrumb: (response: {data: {id: string, name: string}[]}) => void;
-    const path = {textContent: "", title: ""};
-    runInNewContext(script, {
-        model: {template: {contextPolicy: {breadcrumb: true, documentTitle: true}}},
+    const path = {innerHTML: "", title: ""};
+    const unlock = runInNewContext(script, {
+        model: {source: {sourceType: "block"}, template: {contextPolicy: {type: "block"}}},
         body: {insertAdjacentHTML: () => assert.fail("breadcrumb must stay in the toolbar")},
         path, isCurrent: () => current,
         flashcardV2PlainText: (text: string) => text.toLowerCase(),
+        escapeAttr, escapeHtml,
         fetchPost: (url: string, _payload: unknown, callback: typeof breadcrumb) => {
             assert.equal(url, "/api/block/getBlockBreadcrumb");
             breadcrumb = callback;
@@ -157,10 +158,62 @@ test("review displays the breadcrumb in the toolbar and filters source, answer a
     });
     breadcrumb({data: [{id: "doc", name: "Notebook"}, {id: "answer", name: "Hidden answer"},
         {id: "parent", name: " Topic "}, {id: "source", name: "Question"}]});
-    assert.deepEqual(path, {textContent: "Notebook / Topic", title: "Notebook / Topic"});
+    assert.equal(path.title, "Notebook / Topic");
+    assert.match(path.innerHTML, /Notebook[\s\S]*Topic/);
+    assert.doesNotMatch(path.innerHTML, /Hidden answer|data-id|<button/);
+    unlock();
+    assert.equal(path.title, "Notebook / Hidden answer / Topic");
+    assert.match(path.innerHTML, /<button[^>]*data-id="parent"[^>]*data-popover-readonly="true">Topic<\/button>/);
+    assert.doesNotMatch(path.innerHTML, /data-id="source"/);
     current = false;
     breadcrumb({data: [{id: "doc", name: "Obsolete"}]});
-    assert.equal(path.textContent, "Notebook / Topic");
+    assert.doesNotMatch(path.innerHTML, /Obsolete/);
+});
+
+test("a document flashcard retains its document title when it is the breadcrumb root", () => {
+    const path = {innerHTML: "", title: ""};
+    const render = loadSurface({escapeAttr, escapeHtml, flashcardV2PlainText: (text: string) => text.toLowerCase(),
+        fetchPost: (_url: string, _data: unknown, loaded: (response: unknown) => void) =>
+            loaded({data: [{id: "document", name: "Notes <example>"}]})}, "renderFlashcardV2Context");
+    render({source: {sourceType: "block"}, template: {}}, "document", [], [], {}, {}, path, () => true, [], true);
+    assert.equal(path.title, "Notes <example>");
+    assert.match(path.innerHTML, /data-id="document"[^>]*>Notes &lt;example/);
+});
+
+test("operable breadcrumb entries use the platform reference surface and reject obsolete anchors", () => {
+    const panels: Array<{targetElement: unknown}> = [];
+    const mobile: Array<{blockID: string, isCurrent: () => boolean, readOnly: boolean}> = [];
+    let isMobile = false;
+    const bind = loadSurface({
+        isMobile: () => isMobile,
+        window: {siyuan: {blockPanels: panels}},
+        BlockPanel: class {
+            targetElement: unknown;
+            constructor(options: {targetElement: unknown, refDefs: Array<{refID: string}>, readOnly: boolean}) {
+                this.targetElement = options.targetElement;
+                assert.equal(options.refDefs[0].refID, "parent");
+                assert.equal(options.readOnly, true);
+            }
+        },
+        openMobileReferencedBlock: (options: {isCurrent: () => boolean, readOnly: boolean}, blockID: string) =>
+            mobile.push({blockID, ...options}),
+    }, "bindFlashcardSourcePath");
+    let click: (event: unknown) => void;
+    const surface = {dataset: {dialogClosing: "false"},
+        querySelector: () => ({addEventListener: (_type: string, handler: typeof click) => { click = handler; }})};
+    bind({}, surface);
+    const anchor = {dataset: {id: "parent"}, isConnected: true};
+    const event = {target: {closest: () => anchor}};
+    click(event);
+    click(event);
+    assert.equal(panels.length, 1);
+    isMobile = true;
+    click(event);
+    assert.equal(mobile[0].blockID, "parent");
+    assert.equal(mobile[0].readOnly, true);
+    assert.equal(mobile[0].isCurrent(), true);
+    anchor.isConnected = false;
+    assert.equal(mobile[0].isCurrent(), false);
 });
 
 test("review shows toolbar controls without hover and puts undo below the rating buttons", () => {
@@ -267,6 +320,7 @@ test("real waiting completion chain clears the previous locate target and invali
             requestPending: false, waitingTimer: undefined, lastReview: undefined,
             dialog: {element}, setFlashcardLocateBlockID, revealController: undefined,
             outline: {update: () => { outlineResets++; }}, clearWaiting: () => { waitingClears++; },
+            closeFlashcardPathPanels() {},
             setReviewActionsEnabled: () => {}, reviewProgress: () => ({}), reviewCounter: {update: () => {}},
             sessionCompletionContent: () => "Completed", weakCards: {cards: (): unknown[] => []},
             nextCard: () => assert.fail("not due yet"), Date: {now: () => 1000},

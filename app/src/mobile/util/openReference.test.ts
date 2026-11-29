@@ -156,6 +156,7 @@ const setup = (readonly = false, deferSheetOpen = false) => {
             editors.push(this);
         }
         enable() { assert.fail("The drawer must not override the editor's readonly policy"); }
+        disable() { this.protyle.disabled = true; }
         isUploading() { return this.uploading; }
         destroy() { this.destroyed++; registered.delete(this); }
     }
@@ -248,6 +249,30 @@ const setup = (readonly = false, deferSheetOpen = false) => {
         finishDestroy: () => { destroyCallbacks.splice(0).forEach(callback => callback()); },
         disposedBindings: () => disposedBindings};
 };
+
+test("the reference drawer can return to a flashcard after saving without a source editor", async () => {
+    const fixture = setup();
+    let closed = 0;
+    let activeCard = true;
+    const opening = fixture.openMobileReferencedBlock({
+        app: fixture.source.app, isCurrent: () => activeCard, onClose: () => { closed++; },
+    }, "card-block");
+    fixture.answer(0);
+    await opening;
+    assert.equal(fixture.editors[0].options.blockId, "card-block");
+    await fixture.dialogs[0].close();
+    assert.equal(fixture.editors[0].destroyed, 1);
+    fixture.finishDestroy();
+    assert.equal(closed, 1);
+
+    const obsolete = fixture.openMobileReferencedBlock({
+        app: fixture.source.app, isCurrent: () => activeCard,
+    }, "obsolete-card-block");
+    activeCard = false;
+    fixture.answer(1);
+    await obsolete;
+    assert.equal(fixture.editors.length, 1);
+});
 
 test("bottom sheet readiness runs after reveal and is cancelled on dismissal or disposal", () => {
     const fixture = setup(false, true);

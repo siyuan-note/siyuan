@@ -12,6 +12,8 @@ import {toggleMenu} from "../menus/menuToggle";
 import {Constants} from "../constants";
 import type {App} from "../index";
 import {Protyle} from "../protyle";
+import {BlockPanel} from "../block/Panel";
+import {openMobileReferencedBlock} from "../mobile/util/openReference";
 import {fetchPost} from "../util/fetch";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
 import {isBrowser, isMobile} from "../util/functions";
@@ -221,6 +223,8 @@ interface IFlashcardV2RenderedCard {
     sourceBlockID?: string;
     playbackController: IFlashcardV2PlaybackController;
     pluginEdit?: () => Promise<void>;
+    unlockSourcePath?: () => void;
+    requiresReveal?: boolean;
 }
 
 export interface IFlashcardV2ReviewSessionOptions {
@@ -407,12 +411,15 @@ const flashcardV2PlainText = (value: string) => {
 const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID: string,
     sensitiveReferences: IFlashcardV2SourceReference[], sensitiveTextValues: string[],
     doms: Record<string, string>, element: HTMLElement, pathElement: HTMLElement, isCurrent: () => boolean,
-    concealedBlockIDs: string[] = []) => {
+    concealedBlockIDs: string[] = [], sourceVisible = false) => {
     const policy = model.template.contextPolicy;
+    const blockCard = model.source.sourceType === "block";
+    const breadcrumb = policy?.breadcrumb ?? blockCard;
+    const documentTitle = policy?.documentTitle ?? blockCard;
     const ancestorDepth = Math.min(5, Math.max(0, Math.floor(policy?.ancestorDepth || 0)));
     const adjacentBefore = Math.min(5, Math.max(0, Math.floor(policy?.adjacentBefore || 0)));
     const adjacentAfter = Math.min(5, Math.max(0, Math.floor(policy?.adjacentAfter || 0)));
-    if (!sourceBlockID || !policy?.breadcrumb && !policy?.documentTitle && ancestorDepth === 0 &&
+    if (!sourceBlockID || !breadcrumb && !documentTitle && ancestorDepth === 0 &&
         adjacentBefore === 0 && adjacentAfter === 0) {
         return;
     }
@@ -425,6 +432,18 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
     const containsSensitiveText = (value: string) => {
         const text = flashcardV2PlainText(value);
         return text.length >= 3 && sensitiveTexts.some((answer) => text.includes(answer) || answer.includes(text));
+    };
+    let paths: {id: string, name: string}[] = [];
+    const renderPath = () => {
+        if (!isCurrent()) {
+            return;
+        }
+        const visiblePaths = sourceVisible ? paths : paths.filter(item =>
+            !concealedBlockIDs.includes(item.id) && !containsSensitiveText(item.name));
+        pathElement.title = visiblePaths.map(item => item.name).join(" / ");
+        pathElement.innerHTML = visiblePaths.map(item => sourceVisible ?
+            `<button type="button" class="b3-button b3-button--text popover__block" data-id="${escapeAttr(item.id)}" data-popover-readonly="true">${escapeHtml(item.name)}</button>` :
+            `<span>${escapeHtml(item.name)}</span>`).join('<span aria-hidden="true">/</span>');
     };
     const showContext = () => {
         if (isCurrent() && element.childElementCount > 0) {
@@ -473,19 +492,10 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
             return;
         }
         const allPaths = response.data as Array<{ id: string, name?: string }>;
-        const paths = allPaths.filter((item, index) => {
-            if (item.id === sourceBlockID || concealedBlockIDs.includes(item.id) || !item.name?.trim() || !policy.breadcrumb && index !== 0 ||
-                !policy.documentTitle && index === 0 && allPaths.length > 1) {
-                return false;
-            }
-            const name = item.name.replace(/\s+/g, " ").trim().toLowerCase();
-            return name.length < 3 || !sensitiveTexts.some((answer) => answer === name || answer.includes(name));
-        });
-        if (paths.length > 0) {
-            const path = paths.map((item) => item.name.trim()).join(" / ");
-            pathElement.textContent = path;
-            pathElement.title = path;
-        }
+        paths = allPaths.filter((item, index) => item.name?.trim() &&
+            (index === 0 ? documentTitle : breadcrumb && item.id !== sourceBlockID))
+            .map(item => ({id: item.id, name: item.name.trim()}));
+        renderPath();
         const ancestors = ancestorDepth === 0 ? [] :
             allPaths.filter((item, index) => item.id !== sourceBlockID && index > 0)
                 .slice(-ancestorDepth).map((item) => item.id);
@@ -511,6 +521,42 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
                 .concat(children.slice(index + 1, index + 1 + adjacentAfter)).map((item) => item.id);
             appendContextBlocks(adjacentIDs, "card__v2-context-block--adjacent");
         });
+    });
+    return () => {
+        sourceVisible = true;
+        renderPath();
+    };
+};
+
+const closeFlashcardPathPanels = (surface: HTMLElement) => {
+    const owned = new Set<HTMLElement>();
+    const panels = (window.siyuan.blockPanels || []).filter(panel => {
+        const anchor = panel.targetElement;
+        if (anchor && (surface.contains(anchor) && anchor.closest("[data-flashcard-path]") ||
+            owned.has(anchor.closest(".block__popover")))) {
+            owned.add(panel.element);
+            return true;
+        }
+        return false;
+    });
+    panels.reverse().forEach(panel => panel.destroy(false));
+};
+
+const bindFlashcardSourcePath = (app: App, surface: HTMLElement) => {
+    surface.querySelector("[data-flashcard-path]").addEventListener("click", (event: MouseEvent) => {
+        const target = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-popover-readonly]");
+        if (!target || !target.dataset.id) {
+            return;
+        }
+        const blockId = target.dataset.id;
+        const isCurrent = () => target.isConnected && surface.dataset.dialogClosing !== "true";
+        if (isMobile()) {
+            void openMobileReferencedBlock({app, isCurrent, readOnly: true}, blockId);
+        } else if (!window.siyuan.blockPanels.some(panel => panel.targetElement === target)) {
+            window.siyuan.blockPanels.push(new BlockPanel({
+                app, targetElement: target, refDefs: [{refID: blockId}], isBacklink: false, readOnly: true, canShow: isCurrent,
+            }));
+        }
     });
 };
 
@@ -696,6 +742,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
     const pathElement = dialog.element.querySelector<HTMLElement>("[data-flashcard-path]");
     const frontElement = dialog.element.querySelector("[data-flashcard-front]") as HTMLElement;
     const answerElement = dialog.element.querySelector("[data-flashcard-answer]") as HTMLElement;
+    closeFlashcardPathPanels(dialog.element);
     pathElement.textContent = "";
     pathElement.title = "";
     contextElement.classList.add("fn__none");
@@ -823,8 +870,9 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
             if (hasInternalAnswer) {
                 hideFlashcardAnswer(contentElement, displayConfig);
             }
-            if (shouldShowFlashcardRatingsImmediately(Boolean(revealController), hasInternalAnswer,
-                hasRenderedAnswer)) {
+            const sourceVisible = shouldShowFlashcardRatingsImmediately(Boolean(revealController), hasInternalAnswer,
+                hasRenderedAnswer);
+            if (sourceVisible) {
                 setActionsVisible(dialog, true);
             }
             const sourceBlockID = references.find((reference) => reference.id === model.source.primaryRefID)?.entityID ||
@@ -840,12 +888,11 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                 .concat([...answerElement.querySelectorAll(".card__v2-anki-cloze")])
                 .map((item) => item.textContent || "");
             // 草稿只使用经过权限检查的快照，避免再次读取正文触发修复写回。
-            if (!draft) {
-                const concealed = revealController?.concealedContent;
+            const concealed = revealController?.concealedContent;
+            const unlockSourcePath = draft ? undefined :
                 renderFlashcardV2Context(model, sourceBlockID, sensitiveReferences,
                     sensitiveTextValues.concat(concealed?.texts.map(escapeHtml) || []), doms,
-                    contextElement, pathElement, isCurrent, concealed?.blockIDs);
-            }
+                    contextElement, pathElement, isCurrent, concealed?.blockIDs, sourceVisible);
             callback({
                 shownAt: performance.now(),
                 model,
@@ -854,6 +901,8 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                 choiceController,
                 pluginAnswerController: pluginResult?.answerController,
                 sourceBlockID,
+                requiresReveal: !sourceVisible,
+                unlockSourcePath,
                 playbackController,
                 pluginEdit: pluginRegistration?.edit ? () => Promise.resolve(pluginRegistration.edit({
                     sourceType: model.source.sourceType,
@@ -910,6 +959,7 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
         height: "min(760px, 86vh)",
         destroyCallback: () => {
             generation++;
+            closeFlashcardPathPanels(dialog.element);
             rendered?.revealController?.destroy?.();
             rendered?.playbackController.cancel();
         },
@@ -933,6 +983,7 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
 <div data-flashcard-action="ratings" class="fn__none"></div>
 <div data-flashcard-action="finish" class="fn__none"></div></div>`,
     });
+    bindFlashcardSourcePath(window.siyuan.ws.app, dialog.element);
     const show = dialog.element.querySelector<HTMLButtonElement>('[data-type="show"]');
     const retry = dialog.element.querySelector<HTMLButtonElement>('[data-type="retry"]');
     const load = () => {
@@ -973,6 +1024,7 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
                 () => showMessage(window.siyuan.languages.flashcardAnswerCheckFailed, 6000, "error"));
                 showFlashcardAnswer(dialog.element.querySelector(".card__block"));
                 dialog.element.querySelector("[data-flashcard-answer]").classList.remove("fn__none");
+                rendered.unlockSourcePath?.();
                 show.disabled = true;
             }
         } else if (["previous", "next", "reset", "retry"].includes(button.dataset.type)) {
@@ -1135,6 +1187,9 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             let pluginAnswerController: IFlashcardV2PluginAnswerController | undefined;
             let answerResult: unknown;
             let sourceBlockID: string | undefined;
+            let sourcePanel: BlockPanel | undefined;
+            let singleBlockSource = false;
+            let unlockSourcePath: (() => void) | undefined;
             let playbackController: IFlashcardV2PlaybackController | undefined;
             let currentModel: IFlashcardV2RenderModel | undefined;
             let pluginEdit: (() => Promise<void>) | undefined;
@@ -1188,6 +1243,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 height: "70vh",
                 content: sessionContent(mobile, name),
                 destroyCallback: () => {
+                    sourcePanel?.destroy(false);
+                    closeFlashcardPathPanels(dialog.element);
                     restoreFullscreen?.();
                     reviewCounter?.destroy();
                     outline?.destroy();
@@ -1202,6 +1259,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     }
                 },
             }, mount);
+            bindFlashcardSourcePath(app, dialog.element);
+            const editSourceButton = dialog.element.querySelector<HTMLButtonElement>('[data-type="edit-source"]');
             const reviewCounter = bindFlashcardV2ReviewCounter(dialog.element, mobile,
                 () => completedPending || sessionFinished ? undefined : queue[index]?.card.id);
             dialog.element.setAttribute("data-key", Constants.DIALOG_OPENCARD);
@@ -1257,6 +1316,11 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 queue[index].card.flag = rendered.model.card.flag ?? queue[index].card.flag;
                 setFlashcardV2FlagIcon(flagIcon, queue[index].card.flag);
                 pluginEdit = rendered.pluginEdit;
+                singleBlockSource = !pluginEdit && !currentModel.source.pluginNamespace && !!sourceBlockID &&
+                    new Set(currentModel.references.filter(reference => reference.entityType === "block")
+                        .map(reference => reference.entityID)).size === 1;
+                unlockSourcePath = rendered.unlockSourcePath;
+                editSourceButton.disabled = !sourceBlockID || singleBlockSource && rendered.requiresReveal;
                 answerResult = undefined;
                 renderPending = false;
                 setReviewActionsEnabled(dialog, true);
@@ -1305,6 +1369,9 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 choiceController = undefined;
                 pluginAnswerController = undefined;
                 sourceBlockID = undefined;
+                singleBlockSource = false;
+                unlockSourcePath = undefined;
+                editSourceButton.disabled = true;
                 currentModel = undefined;
                 pluginEdit = undefined;
                 answerResult = undefined;
@@ -1322,7 +1389,15 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     renderCurrent();
                 }
             };
+            const refreshEditedSource = (generation: number) => {
+                if (!sessionFinished && !requestPending && generation === renderGeneration &&
+                    dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true") {
+                    transferredAnswer = {reveals, values: answerInputs().map(({value, checked}) => ({value, checked}))};
+                    refreshCurrent();
+                }
+            };
             const showCompletion = () => {
+                closeFlashcardPathPanels(dialog.element);
                 outline.update();
                 clearWaiting();
                 renderGeneration++;
@@ -1349,6 +1424,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     return;
                 }
                 playbackController?.cancel();
+                closeFlashcardPathPanels(dialog.element);
+                dialog.element.querySelector("[data-flashcard-path]").replaceChildren();
                 clearWaiting();
                 requestPending = true;
                 renderPending = true;
@@ -1448,6 +1525,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     () => showMessage(window.siyuan.languages.flashcardAnswerCheckFailed, 6000, "error"));
                     showFlashcardAnswer(contentElement);
                     dialog.element.querySelector("[data-flashcard-answer]").classList.remove("fn__none");
+                    unlockSourcePath?.();
+                    editSourceButton.disabled = !sourceBlockID;
                     if (!restoringAnswer) {
                         playbackController?.activate("back");
                         emitFlashcardV2Lifecycle(app, "flashcard-review-answer-revealed", {
@@ -1868,8 +1947,23 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
             });
             let movingReview = false;
-            dialog.element.addEventListener("click", (event) => {
+            dialog.element.addEventListener("click", async (event) => {
                 const target = event.target as HTMLElement;
+                if (sourcePanel && !requestPending && target.closest(
+                    '[data-rating], [data-type="skip"], [data-type="study-later"], [data-type="undo-review"], [data-type="more"], [data-type="review-placement"]')) {
+                    requestPending = true;
+                    try {
+                        await sourcePanel.close();
+                    } catch (error) {
+                        showMessage(escapeHtml(String(error)));
+                        return;
+                    } finally {
+                        requestPending = false;
+                    }
+                    if (sessionFinished) {
+                        return;
+                    }
+                }
                 const placement = target.closest<HTMLElement>('[data-type="review-placement"]');
                 if (placement && dialog.move && !movingReview) {
                     toggleMenu({target: placement, build: (_menu, popup) => {
@@ -2128,7 +2222,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     openCurrentFlagMenu(flag);
                     return;
                 }
-                if (target.closest('[data-type="edit-source"]') && sourceBlockID && !requestPending) {
+                if (target.closest('[data-type="edit-source"]') && sourceBlockID && !editSourceButton.disabled && !requestPending) {
                     if (pluginEdit) {
                         requestPending = true;
                         void pluginEdit().then(() => {
@@ -2140,9 +2234,27 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         });
                         return;
                     }
-                    openFlashcardV2SourceEditor(app, sourceBlockID, () => {
-                        refreshCurrent();
-                    }, false, currentModel?.references);
+                    const generation = renderGeneration;
+                    const isCurrent = () => !sessionFinished && generation === renderGeneration &&
+                        dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true";
+                    const onClose = () => refreshEditedSource(generation);
+                    if (!singleBlockSource) {
+                        openFlashcardV2SourceEditor(app, sourceBlockID, onClose, false, currentModel?.references);
+                    } else if (mobile) {
+                        void openMobileReferencedBlock({app, isCurrent, onClose, title: window.siyuan.languages.edit}, sourceBlockID);
+                    } else if (sourcePanel) {
+                        sourcePanel.destroy();
+                    } else {
+                        sourcePanel = new BlockPanel({
+                            app, targetElement: editSourceButton, refDefs: [{refID: sourceBlockID}], isBacklink: false,
+                            canShow: isCurrent,
+                            onClose: () => {
+                                sourcePanel = undefined;
+                                onClose();
+                            },
+                        });
+                        window.siyuan.blockPanels.push(sourcePanel);
+                    }
                     return;
                 }
                 if (target.closest('[data-type="show"]')) {
@@ -2197,7 +2309,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     return;
                 }
                 const eventTarget = event.target as HTMLElement;
-                if ((event.key === "Enter" || event.key === " ") && eventTarget.closest("[data-flashcard-explanation-link]")) {
+                if ((event.key === "Enter" || event.key === " ") &&
+                    eventTarget.closest("[data-flashcard-explanation-link], [data-popover-readonly]")) {
                     return;
                 }
                 const editing = Boolean(eventTarget.closest("input,textarea,select,[contenteditable=true]"));

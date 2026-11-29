@@ -50,11 +50,15 @@ test("actual review reveal still exposes answer and manual ratings after checker
     const end = source.indexOf("const updateManagedQueueCards", start);
     assert.ok(start > 0 && end > start);
     const calls: string[] = [];
+    const editSourceButton = {disabled: true};
     const globals: Record<string, unknown> = {
         checkFlashcardV2Answer,
         canUseReviewActions: () => true,
         dialog: {element: {querySelector: () => ({classList: {remove: () => calls.push("answer-visible")}})}},
         revealController: undefined,
+        sourceBlockID: "original",
+        editSourceButton,
+        unlockSourcePath: () => calls.push("path-unlocked"),
         reveals: 0, restoringAnswer: false,
         pluginAnswerController: {check: () => { throw new Error("plugin failed"); }},
         choiceController: undefined, typedAnswerController: undefined,
@@ -71,7 +75,8 @@ test("actual review reveal still exposes answer and manual ratings after checker
     };
     execute(`${source.slice(start, end)}; reveal();`, globals);
     assert.equal(globals.answerResult, undefined);
-    assert.deepEqual(calls, ["warning", "flipped", "answer-visible", "revealed-event", "manual-ratings"]);
+    assert.equal(editSourceButton.disabled, false);
+    assert.deepEqual(calls, ["warning", "flipped", "answer-visible", "path-unlocked", "revealed-event", "manual-ratings"]);
 });
 
 test("actual preview show still exposes answer after checker failure without reviewing", () => {

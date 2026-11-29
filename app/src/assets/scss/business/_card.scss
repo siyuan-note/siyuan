@@ -287,9 +287,19 @@
     &-path {
       flex: 1 1 0;
       min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
       white-space: nowrap;
+
+      > * {
+        flex: none;
+      }
+
+      &:empty {
+        display: none;
+      }
     }
 
     &-content {
@@ -1195,6 +1205,12 @@
     &__v2-session {
       &-toolbar {
         padding: 8px 12px;
+        flex-wrap: wrap;
+      }
+
+      &-path {
+        flex-basis: 100%;
+        order: -1;
       }
 
       &-content {

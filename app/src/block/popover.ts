@@ -869,6 +869,7 @@ export const showPopover = async (app: App, showRef = false, automatic = false) 
             refDefs,
             backlink,
             originalRefBlockIDs,
+            readOnly: popoverTargetElement.getAttribute("data-popover-readonly") === "true",
             canShow: automatic ? () => generation === getPopoverGeneration() && isBlockPanelTargetAvailable(targetElement) &&
                 !isPopoverSuspended() && !isPopoverMenuBlocked(targetElement) : undefined,
         }));

@@ -51,10 +51,6 @@
     }
   }
 
-  .card__v2-session-content {
-    background-color: var(--b3-theme-background);
-  }
-
   .card__v2-session-actions {
     flex-wrap: nowrap;
 
@@ -301,6 +297,7 @@
       min-height: 0;
       padding: 16px;
       overflow: auto;
+      background-color: var(--b3-theme-background);
     }
 
     &-actions {

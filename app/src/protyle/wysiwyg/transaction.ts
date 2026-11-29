@@ -26,6 +26,7 @@ import {
     getTopAloneElement
 } from "./getBlock";
 import {Constants} from "../../constants";
+import {renderFlashcardV2Badge} from "../../card/flashcardV2Badge";
 import {CALLOUT_PRESETS, type ICalloutPreset} from "./calloutType";
 import {blockRender} from "../render/blockRender";
 import {renderBlockDirection, syncBlockDirection} from "../render/blockDirection";
@@ -1190,6 +1191,7 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
                         protyle.title.element.removeAttribute(Constants.CUSTOM_RIFF_DECKS);
                     }
                     protyle.title.element.querySelector(".protyle-attr").innerHTML = nodeAttrHTML;
+                    renderFlashcardV2Badge(protyle.title.element);
                 }
                 protyle.wysiwyg.renderCustom(attrsResult);
                 if (data.new[Constants.CUSTOM_SY_FULLWIDTH] !== data.old[Constants.CUSTOM_SY_FULLWIDTH]) {
@@ -1268,6 +1270,7 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
                     nodeAttrHTML += refElement.outerHTML;
                 }
                 attrElement.innerHTML = nodeAttrHTML + Constants.ZWSP;
+                renderFlashcardV2Badge(item);
                 if (data.new["custom-heading-level"] !== data.old["custom-heading-level"] &&
                     item.getAttribute("data-type") === "NodeBlockQueryEmbed") {
                     renderEmbedHeadings(item);

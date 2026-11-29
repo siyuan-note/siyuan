@@ -4,6 +4,7 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
 import {isHandlerIALAttribute} from "../util/ialAttributes";
+import {DOMFixture} from "../render/av/testDOM";
 
 const source = createSourceFile("transaction.ts", readFileSync("src/protyle/wysiwyg/transaction.ts", "utf8"),
     ScriptTarget.ES2021, true);
@@ -103,4 +104,40 @@ test("updateAttrs never applies handler-named attributes", () => {
         new: {bookmark: "b", "custom-foo": "c", onmouseover: "window.xssFired=true", OnClick: "x"},
     });
     assert.deepEqual([...attrs.entries()], [["bookmark", "b"], ["custom-foo", "c"]]);
+});
+
+test("database attribute updates restore the flashcard badge after rebuilding block and title attributes", () => {
+    const onTransaction = source.statements.find(statement => isVariableStatement(statement) &&
+        statement.declarationList.declarations.some(item => item.name.getText(source) === "onTransaction"));
+    const document = new DOMFixture();
+    const title = document.createElement("div");
+    const root = document.createElement("div");
+    root.innerHTML = '<div data-node-id="heading" data-type="NodeHeading"><div class="protyle-attr"></div></div>';
+    title.innerHTML = '<div class="protyle-attr"></div>';
+    const block = root.firstElementChild;
+    const renderFlashcardV2Badge = (element: typeof title) => {
+        assert.ok(element.querySelector(".protyle-attr--av"));
+        const badge = document.createElement("button");
+        badge.setAttribute("data-flashcard-badge", "");
+        element.querySelector(".protyle-attr").append(badge);
+    };
+    const noop = (): undefined => undefined;
+    const sandbox = {onTransaction: undefined as typeof import("./transaction").onTransaction,
+        isHandlerIALAttribute, escapeHtmlTextAndAttr: (text: string) => text, renderFlashcardV2Badge,
+        Constants: {ZWSP: "\u200b"}, invalidateTrackedRangesByOperations: noop, invalidateViewFoldRequests: noop,
+        handleViewFoldSourceOperation: noop, syncBlockDirection: noop, applyViewFoldStates: noop,
+        isUndoViewportPreserved: noop, queueHeadingNumberRefresh: noop, refreshHeadingFoldIndicators: noop,
+        shouldReloadForEmbedConversion: noop, shouldReloadForHeadingBatch: noop, MERMAID_LAYOUT_ATTR: "mermaid-layout",
+    };
+    runInNewContext(transpileModule([applyDeclaration, onTransaction].map(item => item.getText(source).replace(/^export /, "")).join("\n") +
+        "\nglobalThis.onTransaction = onTransaction;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText, sandbox);
+    const protyle = {block: {rootID: "document"}, title: {element: title},
+        wysiwyg: {element: root, renderCustom: noop}} as unknown as IProtyle;
+    for (const [id, element] of [["heading", block], ["document", title]] as const) {
+        element.querySelector(".protyle-attr").innerHTML = "<button data-flashcard-badge></button>";
+        sandbox.onTransaction(protyle, [{action: "updateAttrs", id,
+            data: {old: {}, new: {"custom-avs": "database", "av-names": "Database"}}}], false);
+        assert.equal(element.querySelectorAll("[data-flashcard-badge]").length, 1);
+        assert.ok(element.querySelector(".protyle-attr--av"));
+    }
 });

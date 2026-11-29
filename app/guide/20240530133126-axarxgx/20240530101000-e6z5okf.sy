@@ -8,7 +8,7 @@
 		"id": "20240530101000-e6z5okf",
 		"title": "モバイルアプリ",
 		"type": "doc",
-		"updated": "20261128140431"
+		"updated": "20261129085536"
 	},
 	"Children": [
 		{
@@ -61,7 +61,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-zkftric",
-				"updated": "20261024162311"
+				"updated": "20261129085536"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で、端末に対応する入手方法と更新方法を確認してください。"
+					"Data": " で、端末に対応する入手方法と更新方法を確認してください。 Android 版は Tencent MyApp（应用宝）でも入手できます。"
 				}
 			]
 		},

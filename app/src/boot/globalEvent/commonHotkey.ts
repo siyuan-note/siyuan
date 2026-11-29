@@ -212,7 +212,7 @@ export const filterHotkey = (event: KeyboardEvent, app: App) => {
         if (!cardElement) {
             cardElement = document.querySelector(`.layout__wnd--active div[data-key="${Constants.DIALOG_OPENCARD}"]:not(.fn__none)`);
         }
-        if (cardElement) {
+        if (cardElement && !cardElement.querySelector(".card__v2-session--editing")) {
             event.preventDefault();
             cardElement.firstElementChild.dispatchEvent(new CustomEvent("click", {detail: event.key.toLowerCase()}));
             return true;

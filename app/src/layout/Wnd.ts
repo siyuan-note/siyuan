@@ -1,5 +1,6 @@
 import {toggleMenu} from "../menus/menuToggle";
 import {copyDocumentTitlePreview} from "../protyle/header/documentTitlePreview";
+import {getFlashcardV2InlineEditor} from "../card/flashcardV2InlineEditor";
 import {Layout} from "./index";
 import {genUUID} from "../util/genID";
 import {
@@ -1152,7 +1153,7 @@ export class Wnd {
     };
 
     // 源已关闭或删除时立即清理明文，不能再等待该源上的保存和上传。
-    // Pending title saves resolve to the close result; other paths remain synchronous.
+    // Pending editor saves resolve to the close result.
     public removeTab(id: string, isBatchClose = false, animate = true, isSaveLayout = true, sourceRemoved = false,
                      canClose?: () => boolean): boolean | Promise<boolean> {
         for (let index = 0; index < this.children.length; index++) {
@@ -1164,6 +1165,19 @@ export class Wnd {
                 }
                 if (canClose?.() === false) {
                     return false;
+                }
+                if (item.model instanceof Custom && item.model.type === "siyuan-card") {
+                    const model = item.model;
+                    const editor = getFlashcardV2InlineEditor(item.panelElement);
+                    if (editor) {
+                        return editor.close(false).then(saved => {
+                            if (!saved || !this.children.includes(item) || item.model !== model || canClose?.() === false) {
+                                return false;
+                            }
+                            this.removeTabAction(id, isBatchClose, animate, isSaveLayout);
+                            return true;
+                        });
+                    }
                 }
                 if ((item.model instanceof Editor) && item.model.editor?.protyle) {
                     if (item.model.editor.isUploading()) {

@@ -51,13 +51,15 @@ test("actual review reveal still exposes answer and manual ratings after checker
     assert.ok(start > 0 && end > start);
     const calls: string[] = [];
     const editSourceButton = {disabled: true};
+    const steps = [false, true];
     const globals: Record<string, unknown> = {
         checkFlashcardV2Answer,
         canUseReviewActions: () => true,
         dialog: {element: {querySelector: () => ({classList: {remove: () => calls.push("answer-visible")}})}},
-        revealController: undefined,
+        revealController: {revealNext: () => steps.shift()},
         sourceBlockID: "original",
         editSourceButton,
+        enableInlineSource: () => calls.push("inline-source-enabled"),
         unlockSourcePath: () => calls.push("path-unlocked"),
         reveals: 0, restoringAnswer: false,
         pluginAnswerController: {check: () => { throw new Error("plugin failed"); }},
@@ -68,15 +70,20 @@ test("actual review reveal still exposes answer and manual ratings after checker
         playbackController: undefined,
         emitFlashcardV2Lifecycle: () => calls.push("revealed-event"),
         app: {}, currentModel: undefined, sessionID: "session", reviewSetID: "deck", options: {},
-        outline: {reveal: (complete: boolean) => assert.equal(complete, true)},
-        setActionsVisible: (_dialog: unknown, complete: boolean) => { assert.equal(complete, true); calls.push("manual-ratings"); },
+        outline: {reveal: (complete: boolean) => assert.equal(complete, steps.length === 0)},
+        setActionsVisible: (_dialog: unknown, complete: boolean) => { if (complete) calls.push("manual-ratings"); },
         fetchPost: () => assert.fail("reveal must not submit a review"),
+        assertConcealed: () => {
+            assert.equal(editSourceButton.disabled, true);
+            assert.deepEqual(calls, []);
+        },
         answerResult: {correct: true},
     };
-    execute(`${source.slice(start, end)}; reveal();`, globals);
+    execute(`${source.slice(start, end)}; reveal(); assertConcealed(); reveal();`, globals);
     assert.equal(globals.answerResult, undefined);
     assert.equal(editSourceButton.disabled, false);
-    assert.deepEqual(calls, ["warning", "flipped", "answer-visible", "path-unlocked", "revealed-event", "manual-ratings"]);
+    assert.deepEqual(calls, ["warning", "flipped", "answer-visible", "path-unlocked", "inline-source-enabled",
+        "revealed-event", "manual-ratings"]);
 });
 
 test("actual preview show still exposes answer after checker failure without reviewing", () => {

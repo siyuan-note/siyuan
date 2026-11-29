@@ -14,9 +14,11 @@ test("session outline opens one foreground source editor and refreshes on return
     let close: () => void;
     const opened: unknown[][] = [];
     let refreshes = 0;
+    let editing = false;
     const context = {
         app: {}, dialog: {element: {isConnected: true, dataset: {dialogClosing: "false"}}},
         sessionFinished: false, requestPending: false, renderPending: false,
+        inlineEditing: () => editing,
         mobile: false,
         bindWorkspaceReviewOutline: (_app: unknown, _surface: unknown, _mobile: boolean, callback: (id: string) => void) => { navigate = callback; },
         openFlashcardV2SourceEditor: (_app: unknown, id: string, callback: () => void, locate: boolean) => {
@@ -25,6 +27,10 @@ test("session outline opens one foreground source editor and refreshes on return
         refreshCurrent: () => { refreshes++; },
     };
     runInNewContext(compile(source.slice(start, end)), context);
+    editing = true;
+    navigate("editing");
+    assert.equal(opened.length, 0);
+    editing = false;
     navigate("heading"); navigate("heading");
     assert.deepEqual(opened, [["heading", true]]);
     close();

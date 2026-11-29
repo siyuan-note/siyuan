@@ -5,6 +5,7 @@ import type {App} from "../index";
 import {clearOBG} from "../layout/dock/util";
 import {ensureFlashcardV2} from "./flashcardV2";
 import {openFlashcardV2ReviewSession} from "./flashcardV2Session";
+import type {IFlashcardSessionMount} from "./flashcardV2Session";
 import {normalizeFlashcardTabData, type IFlashcardTabData} from "./flashcardTab";
 import {fetchPost} from "../util/fetch";
 import {showMessage} from "../dialog/message";
@@ -30,10 +31,14 @@ export const newCardModel = (options: {
         },
         init() {
             this.element.classList.add("fn__flex-column");
-            const mount = {
+            const mount: IFlashcardSessionMount = {
                 element: this.element as HTMLElement,
                 signal: controller.signal,
                 close: () => this.tab.parent.removeTab(this.tab.id),
+                registerEditor: editor => {
+                    this.editors.push(editor);
+                    return () => { this.editors = this.editors.filter(item => item !== editor); };
+                },
             };
             if (options.data.transferID) {
                 if (!takeFlashcardSurfaceTransfer(options.data.transferID)?.(mount)) {

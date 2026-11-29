@@ -1132,7 +1132,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The card text is read-only during review. If the card shows an answer field or choices, use them to answer, not to change the card. For a card made from note blocks, click Edit (the pencil icon) to edit the original note. If the source references multiple blocks, use the buttons above the editor to switch between the question and answer blocks. For a card with a single source block, Edit opens the block reference popover on desktop or the reference drawer on mobile. Once any hidden answers are revealed, open the source document or a parent block from the breadcrumb in the review or card preview."
+					"Data": "On desktop or mobile, click or tap the text of a card that displays a single original block, or of a paragraph cloze card, to edit the original block in place once all hidden answers are revealed. Select Continue Review to save and return to the same card. Answer fields and choices are used to answer the card. For a card made from note blocks, click Edit (the pencil icon) to edit the original note. If the source references multiple blocks, use the buttons above the editor to switch between the question and answer blocks. For a card with a single source block, Edit opens the block reference popover on desktop or the reference drawer on mobile. Once any hidden answers are revealed, open the source document or a parent block from the breadcrumb in the review or card preview."
 				}
 			]
 		},

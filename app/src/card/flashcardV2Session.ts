@@ -13,6 +13,12 @@ import {Constants} from "../constants";
 import type {App} from "../index";
 import {Protyle} from "../protyle";
 import {BlockPanel} from "../block/Panel";
+import {
+    flashcardV2InlineSource,
+    getFlashcardV2InlineEditor,
+    isFlashcardV2InlineEditClick,
+    openFlashcardV2InlineEditor,
+} from "./flashcardV2InlineEditor";
 import {openMobileReferencedBlock} from "../mobile/util/openReference";
 import {fetchPost} from "../util/fetch";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
@@ -221,6 +227,7 @@ interface IFlashcardV2RenderedCard {
     choiceController?: IFlashcardV2ChoiceController;
     pluginAnswerController?: IFlashcardV2PluginAnswerController;
     sourceBlockID?: string;
+    inlineSource?: HTMLElement;
     playbackController: IFlashcardV2PlaybackController;
     pluginEdit?: () => Promise<void>;
     unlockSourcePath?: () => void;
@@ -245,13 +252,21 @@ interface IFlashcardSessionSurface {
     dispose: (callback?: () => void) => void;
     mount?: IFlashcardSessionMount;
     move?: (mount?: IFlashcardSessionMount) => boolean;
+    registerEditor?: (editor: Protyle) => (() => void) | undefined;
 }
 
 export interface IFlashcardSessionMount {
     element: HTMLElement;
     signal: AbortSignal;
     close: () => void;
+    registerEditor?: (editor: Protyle) => () => void;
 }
+
+const registerDialogEditor = (dialog: Dialog, editor: Protyle) => {
+    dialog.editors ||= {};
+    dialog.editors.flashcardSource = editor;
+    return () => { delete dialog.editors.flashcardSource; };
+};
 
 const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDialog>[0],
     mount?: IFlashcardSessionMount): IFlashcardSessionSurface => {
@@ -265,7 +280,8 @@ const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDial
                 queueMicrotask(disposed);
             }
         }});
-        return {element: dialog.element, destroy: () => dialog.destroy(), dispose: (callback) => {
+        return {element: dialog.element, destroy: () => dialog.destroy(),
+            registerEditor: editor => registerDialogEditor(dialog, editor), dispose: (callback) => {
             disposed = callback;
             dialog.destroy();
         }};
@@ -281,7 +297,7 @@ const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDial
         element.remove();
     };
     mount.signal.addEventListener("abort", dispose, {once: true});
-    return {element, mount, destroy: mount.close, dispose: (callback) => {
+    return {element, mount, destroy: mount.close, registerEditor: mount.registerEditor, dispose: (callback) => {
         dispose();
         callback?.();
     }};
@@ -295,7 +311,7 @@ const createMovableSessionSurface = (options: ConstructorParameters<typeof Dialo
     const title = element.querySelector("[data-flashcard-title]");
     let version = 0;
     let ended = false;
-    let host: {close: () => void, detach: () => void};
+    let host: {close: () => void, detach: () => void, registerEditor?: IFlashcardSessionMount["registerEditor"]};
     let mount = initialMount;
     let afterClose: (() => void) | undefined;
     const finish = () => {
@@ -317,7 +333,8 @@ const createMovableSessionSurface = (options: ConstructorParameters<typeof Dialo
         if (mount) {
             mount.element.replaceChildren(element);
             mount.signal.addEventListener("abort", onClose, {once: true});
-            host = {close: mount.close, detach: () => target.signal.removeEventListener("abort", onClose)};
+            host = {close: mount.close, detach: () => target.signal.removeEventListener("abort", onClose),
+                registerEditor: mount.registerEditor};
         } else {
             const dialog = new Dialog({...options, title: undefined, content: "", destroyCallback: onClose, beforeClose: () => {
                 if (options.beforeClose?.() === false) { return false; }
@@ -333,7 +350,8 @@ const createMovableSessionSurface = (options: ConstructorParameters<typeof Dialo
                     element.firstElementChild.dispatchEvent(new CustomEvent("click", {detail: event.detail}));
                 }
             });
-            host = {close: () => dialog.destroy(), detach: () => {}};
+            host = {close: () => dialog.destroy(), detach: () => {},
+                registerEditor: editor => registerDialogEditor(dialog, editor)};
         }
     };
     attach(initialMount);
@@ -341,6 +359,7 @@ const createMovableSessionSurface = (options: ConstructorParameters<typeof Dialo
         element,
         get mount() { return mount; },
         destroy: () => host.close(),
+        registerEditor: editor => host.registerEditor?.(editor),
         dispose: (callback) => {
             afterClose = callback;
             if (mount) {
@@ -680,10 +699,16 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
 </div>
 <div class="fn__flex fn__flex-1 card__v2-session-body">
 <div class="card__block fn__flex-1 card__v2-session-content" aria-busy="true">
-    <div data-flashcard-context class="card__v2-context ft__on-surface fn__none"></div>
-    <div class="protyle-wysiwyg" contenteditable="false" data-flashcard-front></div>
-    <div class="fn__none" data-flashcard-answer><div class="fn__hr"></div><div class="protyle-wysiwyg" contenteditable="false"></div></div>
+    <div data-flashcard-face>
+        <div data-flashcard-context class="card__v2-context ft__on-surface fn__none"></div>
+        <div class="protyle-wysiwyg" contenteditable="false" data-flashcard-front></div>
+        <div class="fn__none" data-flashcard-answer><div class="fn__hr"></div><div class="protyle-wysiwyg" contenteditable="false"></div></div>
+    </div>
+    <div class="fn__none" data-flashcard-inline-editor></div>
 </div>
+</div>
+<div data-flashcard-inline-actions class="fn__flex card__action card__v2-session-actions fn__none">
+    <button data-type="resume-review" class="b3-button b3-button--outline">${window.siyuan.languages.continueReview1}</button>
 </div>
 <div data-flashcard-skip-recovery class="fn__flex card__action card__v2-session-actions fn__none" role="status">
     <span class="ft__error">${window.siyuan.languages.flashcardSkipIncomplete}</span>
@@ -714,7 +739,7 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
 const previewFlashcardV2Image = (event: MouseEvent) => {
     const image = event.target;
     if (!(image instanceof HTMLImageElement) || image.classList.contains("emoji") ||
-        image.closest('.card__v2-image-occlusion, .card__v2-occlusion, .fn__none, [data-subtype="plantuml"]')) {
+        image.closest('.card__v2-image-occlusion, .card__v2-occlusion, .fn__none, [data-subtype="plantuml"], [data-flashcard-inline-editor]')) {
         return;
     }
     const src = image.getAttribute("data-src") || image.getAttribute("src");
@@ -901,6 +926,8 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                 choiceController,
                 pluginAnswerController: pluginResult?.answerController,
                 sourceBlockID,
+                inlineSource: !preview && !pluginResult && ankiFront === undefined && specialFront === undefined ?
+                    flashcardV2InlineSource(model, frontReferences, frontElement, sourceBlockID) : undefined,
                 requiresReveal: !sourceVisible,
                 unlockSourcePath,
                 playbackController,
@@ -1189,6 +1216,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             let sourceBlockID: string | undefined;
             let sourcePanel: BlockPanel | undefined;
             let singleBlockSource = false;
+            let inlineSource: HTMLElement | undefined;
             let unlockSourcePath: (() => void) | undefined;
             let playbackController: IFlashcardV2PlaybackController | undefined;
             let currentModel: IFlashcardV2RenderModel | undefined;
@@ -1237,12 +1265,23 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             const createReviewSurface = mobile ? createSessionSurface : createMovableSessionSurface;
             const dialog = createReviewSurface({
                 title: mobile ? undefined : name,
-                mobileSheet,
+                mobileSheet: mobile ? {...mobileSheet,
+                    beforeClose: () => getFlashcardV2InlineEditor(dialog.element)?.close(false) ?? true,
+                } : undefined,
                 positionId: Constants.DIALOG_OPENCARD,
                 width: "min(80vw, 1024px)",
                 height: "70vh",
                 content: sessionContent(mobile, name),
+                beforeClose: mobile ? undefined : () => {
+                    const editor = getFlashcardV2InlineEditor(dialog.element);
+                    if (!editor) { return true; }
+                    void editor.close(false).then(saved => {
+                        if (saved && dialog.element.isConnected) { dialog.destroy(); }
+                    });
+                    return false;
+                },
                 destroyCallback: () => {
+                    getFlashcardV2InlineEditor(dialog.element)?.destroy();
                     sourcePanel?.destroy(false);
                     closeFlashcardPathPanels(dialog.element);
                     restoreFullscreen?.();
@@ -1268,7 +1307,14 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             if (mobile) {
                 dialog.element.querySelector(".b3-dialog__container").setAttribute("aria-label", name);
             }
-            const surface = dialog.element.querySelector(".card__v2-session");
+            const surface = dialog.element.querySelector<HTMLElement>(".card__v2-session");
+            const inlineEditing = () => surface.classList.contains("card__v2-session--editing");
+            const enableInlineSource = () => {
+                if (inlineSource && !window.siyuan.config.readonly) {
+                    inlineSource.dataset.flashcardInlineSource = "";
+                    inlineSource.tabIndex = 0;
+                }
+            };
             const fullscreen = surface.querySelector<HTMLButtonElement>('[data-type="review-fullscreen"]');
             if (fullscreen) {
                 const changeFullscreen = (enabled: boolean) => {
@@ -1280,7 +1326,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             }
             let outlineSourceOpen = false;
             const outline = bindWorkspaceReviewOutline(app, dialog.element, mobile, (blockID) => {
-                if (outlineSourceOpen || sessionFinished || requestPending || renderPending ||
+                if (inlineEditing() || outlineSourceOpen || sessionFinished || requestPending || renderPending ||
                     !dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") { return; }
                 outlineSourceOpen = true;
                 openFlashcardV2SourceEditor(app, blockID, () => {
@@ -1291,7 +1337,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }, true);
             });
             releaseOpening();
-            const canUseReviewActions = () => canUseFlashcardV2ReviewActions({
+            const canUseReviewActions = () => !inlineEditing() && canUseFlashcardV2ReviewActions({
                 renderPending,
                 requestPending,
                 sessionFinished,
@@ -1309,6 +1355,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 choiceController = rendered.choiceController;
                 pluginAnswerController = rendered.pluginAnswerController;
                 sourceBlockID = rendered.sourceBlockID;
+                inlineSource = rendered.inlineSource;
+                if (!rendered.requiresReveal) { enableInlineSource(); }
                 setFlashcardLocateBlockID(dialog.element, sourceBlockID);
                 outline.update(sourceBlockID);
                 playbackController = rendered.playbackController;
@@ -1369,6 +1417,11 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 choiceController = undefined;
                 pluginAnswerController = undefined;
                 sourceBlockID = undefined;
+                if (inlineSource) {
+                    delete inlineSource.dataset.flashcardInlineSource;
+                    inlineSource.removeAttribute("tabindex");
+                    inlineSource = undefined;
+                }
                 singleBlockSource = false;
                 unlockSourcePath = undefined;
                 editSourceButton.disabled = true;
@@ -1395,6 +1448,23 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     transferredAnswer = {reveals, values: answerInputs().map(({value, checked}) => ({value, checked}))};
                     refreshCurrent();
                 }
+            };
+            const startInlineEdit = () => {
+                if (!inlineSource?.hasAttribute("data-flashcard-inline-source") || !canUseReviewActions() ||
+                    window.siyuan.config.readonly || outlineSourceOpen || sourcePanel) {
+                    return false;
+                }
+                const generation = renderGeneration;
+                closeFlashcardPathPanels(dialog.element);
+                playbackController?.cancel();
+                openFlashcardV2InlineEditor({
+                    app, surface, blockID: sourceBlockID, mobile, registerEditor: dialog.registerEditor,
+                    resume: () => {
+                        refreshEditedSource(generation);
+                        dialog.element.focus({preventScroll: true});
+                    },
+                });
+                return true;
             };
             const showCompletion = () => {
                 closeFlashcardPathPanels(dialog.element);
@@ -1527,6 +1597,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     dialog.element.querySelector("[data-flashcard-answer]").classList.remove("fn__none");
                     unlockSourcePath?.();
                     editSourceButton.disabled = !sourceBlockID;
+                    enableInlineSource();
                     if (!restoringAnswer) {
                         playbackController?.activate("back");
                         emitFlashcardV2Lifecycle(app, "flashcard-review-answer-revealed", {
@@ -1902,6 +1973,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 });
             };
             const handleReviewShortcut = (shortcut: string) => {
+                if (inlineEditing()) { return false; }
                 const action = getFlashcardV2ReviewShortcutAction(shortcut);
                 if (action === "revealOrGood") {
                     if (completedPending) {
@@ -1949,6 +2021,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             let movingReview = false;
             dialog.element.addEventListener("click", async (event) => {
                 const target = event.target as HTMLElement;
+                if (inlineEditing()) { return; }
+                if (inlineSource && isFlashcardV2InlineEditClick(event, inlineSource) && startInlineEdit()) { return; }
                 if (sourcePanel && !requestPending && target.closest(
                     '[data-rating], [data-type="skip"], [data-type="study-later"], [data-type="undo-review"], [data-type="more"], [data-type="review-placement"]')) {
                     requestPending = true;
@@ -2294,6 +2368,12 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
             });
             dialog.element.addEventListener("keydown", (event: KeyboardEvent) => {
+                if (inlineEditing()) { return; }
+                if (event.key === "Enter" && event.target === inlineSource && !event.repeat && startInlineEdit()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return;
+                }
                 if (matchHotKey(window.siyuan.config.keymap.general.outline, event)) {
                     if (!event.repeat && outline.available()) {
                         outline.toggle();

@@ -119,6 +119,8 @@ test("mobile review uses an expanded drawer with title, progress and actions in 
         window: {siyuan: {languages: {}}}});
     for (const markup of [render.mobile, render.desktop]) {
         assert.match(markup, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count[\s\S]*data-type="flag"/);
+        assert.match(markup, /data-flashcard-front[\s\S]*class="fn__none" data-flashcard-inline-editor/);
+        assert.match(markup, /data-flashcard-inline-actions[^>]*fn__none[^>]*>\s*<button data-type="resume-review"/);
     }
 
     const sheet = {initiallyExpanded: true};

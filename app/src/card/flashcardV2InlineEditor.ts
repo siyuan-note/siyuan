@@ -1,0 +1,145 @@
+import {Constants} from "../constants";
+import {showMessage} from "../dialog/message";
+import type {App} from "../index";
+import {
+    flushMobileSecondaryEditor,
+    flushSecondaryEditorSave,
+    registerMobileSecondaryEditor,
+} from "../mobile/util/secondaryEditors";
+import {Protyle} from "../protyle";
+import {hasAVEditorSession} from "../protyle/render/av/editorSession";
+import {registerEditorSave} from "../protyle/util/editorSave";
+import type {IFlashcardV2RenderModel, IFlashcardV2SourceReference} from "./flashcardV2Render";
+
+export const flashcardV2InlineSource = (model: IFlashcardV2RenderModel, frontReferences: IFlashcardV2SourceReference[],
+                                       front: HTMLElement, sourceID: string) => {
+    if (!sourceID || model.source.pluginNamespace || frontReferences.length !== 1 ||
+        frontReferences[0].entityID !== sourceID || model.references.some(reference =>
+            reference.entityType !== "block" || reference.entityID !== sourceID)) {
+        return;
+    }
+    const source = Array.from(front.querySelectorAll<HTMLElement>("[data-node-id]"))
+        .find(block => block.dataset.nodeId === sourceID);
+    const isBlockCard = model.source.sourceType === "block" && model.schema?.builtinType === "block-flashcard";
+    const isParagraphCloze = model.source.sourceType === "cloze" && frontReferences[0].role === "content" &&
+        source?.dataset.type === "NodeParagraph";
+    if (isBlockCard || isParagraphCloze) {
+        return source;
+    }
+};
+
+export const isFlashcardV2InlineEditClick = (event: MouseEvent, source: HTMLElement) => {
+    const target = event.target;
+    return !event.defaultPrevented && event.button === 0 && !event.shiftKey && !event.altKey &&
+        !event.ctrlKey && !event.metaKey && target instanceof Element && source.contains(target) &&
+        !target.closest("a, button, input, select, textarea, [role=button], [role=link], [contenteditable=true], " +
+            "[data-type~=a], [data-type~=block-ref], [data-type~=file-annotation-ref], [data-popover-readonly], " +
+            ".img, img, audio, video, iframe, .protyle-action, .av") &&
+        (window.getSelection()?.isCollapsed ?? true);
+};
+
+interface IFlashcardV2InlineEditor {
+    close: (resume: boolean) => Promise<boolean>;
+    destroy: () => void;
+}
+
+const inlineEditors = new WeakMap<HTMLElement, IFlashcardV2InlineEditor>();
+
+export const getFlashcardV2InlineEditor = (container: HTMLElement) =>
+    inlineEditors.get(container.querySelector<HTMLElement>(".card__v2-session"));
+
+export const openFlashcardV2InlineEditor = (options: {
+    app: App,
+    surface: HTMLElement,
+    blockID: string,
+    mobile: boolean,
+    registerEditor?: (editor: Protyle) => (() => void) | undefined,
+    resume: () => void,
+}) => {
+    const {surface} = options;
+    const host = surface.querySelector<HTMLElement>("[data-flashcard-inline-editor]");
+    const mount = document.createElement("div");
+    host.appendChild(mount);
+    const actions = surface.querySelector<HTMLElement>("[data-flashcard-inline-actions]");
+    const resumeButton = actions.querySelector<HTMLButtonElement>('[data-type="resume-review"]');
+    const cover = surface.querySelector<HTMLElement>("[data-flashcard-face]");
+    const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
+    const setEditing = (editing: boolean) => {
+        surface.classList.toggle("card__v2-session--editing", editing);
+        cover.classList.toggle("fn__none", editing);
+        host.classList.toggle("fn__none", !editing);
+        actions.classList.toggle("fn__none", !editing);
+        header.inert = editing;
+    };
+    setEditing(true);
+    resumeButton.focus({preventScroll: true});
+    const editor = new Protyle(options.app, mount, {
+        blockId: options.blockID,
+        action: [Constants.CB_GET_ALL, Constants.CB_GET_FOCUS],
+        render: {gutter: true, breadcrumb: false, title: false, background: false, scroll: false},
+        typewriterMode: false,
+        click: {preventInsetEmptyBlock: true},
+    });
+    const unregister = options.registerEditor?.(editor);
+    const save = options.mobile ? undefined : registerEditorSave(editor.protyle);
+    const isCurrent = () => inlineEditors.get(surface) === inlineEditor;
+    let closing: Promise<boolean> | undefined;
+    const inlineEditor: IFlashcardV2InlineEditor = {
+        close(resume) {
+            if (!isCurrent() || hasAVEditorSession(mount)) {
+                return Promise.resolve(!isCurrent());
+            }
+            if (closing) {
+                return closing;
+            }
+            if (editor.isUploading()) {
+                showMessage(window.siyuan.languages.uploading);
+                return Promise.resolve(false);
+            }
+            mount.inert = true;
+            resumeButton.disabled = true;
+            const flush = options.mobile ? flushMobileSecondaryEditor(editor) : flushSecondaryEditorSave(editor, save, isCurrent);
+            closing = flush.then(() => {
+                if (isCurrent()) {
+                    inlineEditor.destroy();
+                    if (resume) {
+                        options.resume();
+                    }
+                }
+                return true;
+            }, error => {
+                if (isCurrent()) {
+                    console.error("Flashcard source save failed", error);
+                    showMessage(window.siyuan.languages.settingsPendingSaveError);
+                }
+                return false;
+            }).finally(() => {
+                if (isCurrent()) {
+                    mount.inert = false;
+                    resumeButton.disabled = false;
+                    resumeButton.focus({preventScroll: true});
+                    closing = undefined;
+                }
+            });
+            return closing;
+        },
+        destroy() {
+            inlineEditors.delete(surface);
+            save?.dispose();
+            unregister?.();
+            resumeButton.onclick = null;
+            resumeButton.disabled = false;
+            editor.destroy();
+            mount.remove();
+            setEditing(false);
+        },
+    };
+    inlineEditors.set(surface, inlineEditor);
+    resumeButton.onclick = () => { void inlineEditor.close(true); };
+    if (options.mobile) {
+        registerMobileSecondaryEditor(editor, () => {
+            inlineEditor.destroy();
+            options.resume();
+        });
+    }
+};

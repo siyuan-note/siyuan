@@ -310,6 +310,22 @@
       background-color: var(--b3-theme-background);
     }
 
+    [data-flashcard-inline-source] {
+      cursor: text;
+    }
+
+    [data-flashcard-inline-editor] > .protyle {
+      min-height: 4em;
+    }
+
+    &--editing {
+      [data-flashcard-action],
+      [data-flashcard-undo],
+      [data-flashcard-skip-recovery] {
+        display: none;
+      }
+    }
+
     &-actions {
       gap: 8px;
 

@@ -1,0 +1,174 @@
+import * as assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {test} from "node:test";
+import {runInNewContext} from "node:vm";
+import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import type {App} from "../index";
+import type {IFlashcardV2RenderModel, IFlashcardV2SourceReference} from "./flashcardV2Render";
+
+const source = transpileModule(readFileSync("src/card/flashcardV2InlineEditor.ts", "utf8"), {
+    compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+}).outputText;
+
+class ElementFixture {
+    readonly classes = new Set<string>();
+    readonly classList = {toggle: (name: string, enabled: boolean) => enabled ? this.classes.add(name) : this.classes.delete(name)};
+    readonly children = new Map<string, ElementFixture>();
+    dataset: Record<string, string> = {};
+    blocked = false;
+    inert = false;
+    disabled = false;
+    onclick: () => void;
+    focus() {}
+    appendChild(child: ElementFixture) { this.children.set("child", child); }
+    remove() {}
+    querySelector(selector: string) { return this.children.get(selector); }
+    querySelectorAll() { return this.children.values(); }
+    contains(target: ElementFixture) { return this === target || [...this.children.values()].includes(target); }
+    closest() { return this.blocked ? this : null; }
+}
+
+const createFixture = () => {
+    const calls: string[] = [];
+    const surface = new ElementFixture();
+    const host = new ElementFixture();
+    const mount = new ElementFixture();
+    const actions = new ElementFixture();
+    const cover = new ElementFixture();
+    const header = new ElementFixture();
+    const resumeButton = new ElementFixture();
+    surface.children.set("[data-flashcard-inline-editor]", host);
+    surface.children.set("[data-flashcard-inline-actions]", actions);
+    surface.children.set("[data-flashcard-face]", cover);
+    surface.children.set(".card__v2-session-header", header);
+    actions.children.set('[data-type="resume-review"]', resumeButton);
+    const container = new ElementFixture();
+    container.children.set(".card__v2-session", surface);
+    let flush: () => Promise<void>;
+    let selected = false;
+    let uploaded = false;
+    let openChild = false;
+    class Protyle {
+        readonly protyle = {};
+        constructor(_app: unknown, _mount: unknown, options: {blockId: string}) { calls.push(`open:${options.blockId}`); }
+        isUploading() { return uploaded; }
+        destroy() { calls.push("destroy"); }
+    }
+    const moduleExports = {} as typeof import("./flashcardV2InlineEditor");
+    const deps: Record<string, object> = {
+        "../constants": {Constants: {}},
+        "../dialog/message": {showMessage: (message: string) => calls.push(message)},
+        "../mobile/util/secondaryEditors": {
+            flushMobileSecondaryEditor: () => { calls.push("mobile-save"); return flush(); },
+            flushSecondaryEditorSave: () => { calls.push("desktop-save"); return flush(); },
+            registerMobileSecondaryEditor: () => calls.push("mobile-register"),
+        },
+        "../protyle": {Protyle},
+        "../protyle/render/av/editorSession": {hasAVEditorSession: () => openChild},
+        "../protyle/util/editorSave": {registerEditorSave: () => ({dispose: () => calls.push("dispose-save")})},
+    };
+    runInNewContext(source, {
+        exports: moduleExports,
+        require: (path: string) => deps[path],
+        Element: ElementFixture,
+        document: {createElement: () => mount},
+        console: {error() {}},
+        window: {getSelection: () => ({isCollapsed: !selected}),
+            siyuan: {languages: {uploading: "uploading", settingsPendingSaveError: "failed"}}},
+    });
+    return {calls, moduleExports, mount, cover, header, resumeButton,
+        setFlush: (next: typeof flush) => { flush = next; },
+        setSelected: (value: boolean) => { selected = value; },
+        setUploaded: (value: boolean) => { uploaded = value; },
+        setOpenChild: (value: boolean) => { openChild = value; },
+        getActive: () => moduleExports.getFlashcardV2InlineEditor(container as unknown as HTMLElement),
+        open: (mobile: boolean) => moduleExports.openFlashcardV2InlineEditor({
+            app: {} as App, surface: surface as unknown as HTMLElement, blockID: "original", mobile,
+            registerEditor: () => { calls.push("register"); return () => calls.push("unregister"); },
+            resume: () => calls.push("resume"),
+        }),
+    };
+};
+
+test("review inline editing only uses one original block or one inline cloze paragraph", () => {
+    const {moduleExports} = createFixture();
+    const front = new ElementFixture();
+    const sourceBlock = new ElementFixture();
+    sourceBlock.dataset = {nodeId: "original", type: "NodeParagraph"};
+    front.children.set("original", sourceBlock);
+    const ref = {entityType: "block", entityID: "original", role: "content"} as IFlashcardV2SourceReference;
+    const target = (source: object, references = [ref], frontReferences = [ref]) =>
+        moduleExports.flashcardV2InlineSource({
+            source, references, schema: {builtinType: "block-flashcard"},
+        } as IFlashcardV2RenderModel, frontReferences, front as unknown as HTMLElement, "original");
+    assert.equal(target({sourceType: "block"}), sourceBlock);
+    assert.equal(target({sourceType: "cloze"}, [ref, ref]), sourceBlock);
+    const whole = {...ref, role: "occlusion:whole"};
+    assert.equal(target({sourceType: "cloze"}, [whole], [whole]), undefined);
+    assert.equal(target({sourceType: "block"}, [ref, {...ref, entityID: "other"}]), undefined);
+    assert.equal(target({sourceType: "block", pluginNamespace: "plugin"}), undefined);
+    for (const sourceType of ["image-occlusion", "ordered", "qa"]) {
+        assert.equal(target({sourceType}), undefined);
+    }
+    sourceBlock.dataset.type = "NodeHeading";
+    assert.equal(target({sourceType: "cloze"}), undefined);
+    sourceBlock.dataset.nodeId = "different";
+    assert.equal(target({sourceType: "block"}), undefined);
+});
+
+test("inline edit leaves links, media, form controls and text selections to their existing handlers", () => {
+    const f = createFixture();
+    const sourceBlock = new ElementFixture();
+    const target = new ElementFixture();
+    sourceBlock.children.set("text", target);
+    const click = (attributes = {}) => f.moduleExports.isFlashcardV2InlineEditClick(
+        {target, button: 0, ...attributes} as unknown as MouseEvent, sourceBlock as unknown as HTMLElement);
+    assert.equal(click(), true);
+    target.blocked = true;
+    assert.equal(click(), false);
+    target.blocked = false;
+    f.setSelected(true);
+    assert.equal(click(), false);
+    f.setSelected(false);
+    assert.equal(click({ctrlKey: true}), false);
+    assert.equal(click({button: 1}), false);
+    assert.equal(click({target: new ElementFixture()}), false);
+});
+
+test("desktop and mobile keep the edit open until saving succeeds and only resume once", async () => {
+    for (const mobile of [false, true]) {
+        const f = createFixture();
+        f.open(mobile);
+        const active = f.getActive();
+        assert.ok(active);
+        assert.equal(f.cover.classes.has("fn__none"), true);
+        assert.equal(f.header.inert, true);
+        f.setOpenChild(true);
+        assert.equal(await active.close(true), false);
+        f.setOpenChild(false);
+        f.setUploaded(true);
+        assert.equal(await active.close(true), false);
+        assert.ok(f.calls.includes("uploading"));
+        f.setUploaded(false);
+        f.setFlush(() => Promise.reject(new Error("save failed")));
+        assert.equal(await active.close(true), false);
+        assert.equal(f.getActive(), active);
+        assert.equal(f.mount.inert, false);
+        assert.equal(f.resumeButton.disabled, false);
+        assert.ok(f.calls.includes("failed"));
+        let acknowledge: () => void;
+        f.setFlush(() => new Promise<void>(resolve => { acknowledge = resolve; }));
+        const pending = active.close(true);
+        assert.equal(active.close(true), pending);
+        assert.equal(f.mount.inert, true);
+        assert.equal(f.resumeButton.disabled, true);
+        assert.ok(!f.calls.includes("destroy"));
+        acknowledge();
+        assert.equal(await pending, true);
+        assert.equal(f.getActive(), undefined);
+        assert.equal(f.cover.classes.has("fn__none"), false);
+        assert.equal(f.header.inert, false);
+        assert.equal(f.calls.filter(call => call === "resume").length, 1);
+        assert.deepEqual(f.calls.slice(-3), ["unregister", "destroy", "resume"]);
+    }
+});

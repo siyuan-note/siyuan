@@ -31,27 +31,30 @@ export const createMobileSecondaryEditorCloseGuard = (getEditor: () => Protyle, 
     return true;
 };
 
+export const flushSecondaryEditorSave = async (editor: Protyle, save: ReturnType<typeof registerEditorSave>,
+                                               isCurrent: () => boolean) => {
+    await editor.flushPendingTransactions();
+    await save?.flush(async ids => {
+        const {transaction} = await import("../../protyle/wysiwyg/transaction");
+        const protyle = editor.protyle;
+        if (!isCurrent() || !protyle.element.isConnected || protyle.disabled || window.siyuan.config.readonly) {
+            throw new Error(window.siyuan.languages.settingsPendingSaveError);
+        }
+        const blocks = Array.from(protyle.wysiwyg.element.querySelectorAll<HTMLElement>("[data-node-id]"));
+        // 只从仍有效的编辑 DOM 重建失败文本更新，不保留或重放结构事务。
+        const operations: IOperation[] = ids.map(id => {
+            const block = blocks.find(item => item.dataset.nodeId === id);
+            if (!block) throw new Error(window.siyuan.languages.settingsPendingSaveError);
+            return {action: "update", id, data: block.outerHTML};
+        });
+        await transaction(protyle, operations, undefined, {awaitResponse: true});
+    });
+};
+
 export const flushMobileSecondaryEditor = (editor: Protyle) => {
     const record = editors.get(editor);
-    const flushing = Promise.resolve(record?.flushing).catch((): undefined => undefined).then(async () => {
-        await editor.flushPendingTransactions();
-        await record?.save.flush(async ids => {
-            const {transaction} = await import("../../protyle/wysiwyg/transaction");
-            const protyle = editor.protyle;
-            if (editors.get(editor) !== record || !protyle.element.isConnected || protyle.disabled ||
-                window.siyuan.config.readonly) {
-                throw new Error(window.siyuan.languages.settingsPendingSaveError);
-            }
-            const blocks = Array.from(protyle.wysiwyg.element.querySelectorAll<HTMLElement>("[data-node-id]"));
-            // 只从仍有效的编辑 DOM 重建失败文本更新，不保留或重放结构事务。
-            const operations: IOperation[] = ids.map(id => {
-                const block = blocks.find(item => item.dataset.nodeId === id);
-                if (!block) throw new Error(window.siyuan.languages.settingsPendingSaveError);
-                return {action: "update", id, data: block.outerHTML};
-            });
-            await transaction(protyle, operations, undefined, {awaitResponse: true});
-        });
-    });
+    const flushing = Promise.resolve(record?.flushing).catch((): undefined => undefined)
+        .then(() => flushSecondaryEditorSave(editor, record?.save, () => editors.get(editor) === record));
     if (record) {
         record.flushing = flushing;
         const release = () => {

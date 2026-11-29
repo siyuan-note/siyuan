@@ -24,7 +24,9 @@ import {
     showFlashcardAnswer,
 } from "./flashcardMode";
 import {highlightRender} from "../protyle/render/highlightRender";
+import {previewImages} from "../protyle/preview/image";
 import {processRender} from "../protyle/util/processCode";
+import {removeCompressURL} from "../util/imageURL";
 import {
     type IFlashcardV2RenderModel,
     type IFlashcardV2ChoiceController,
@@ -663,6 +665,23 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
 </div>
 </div>`;
 
+const previewFlashcardV2Image = (event: MouseEvent) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || image.classList.contains("emoji") ||
+        image.closest('.card__v2-image-occlusion, .card__v2-occlusion, .fn__none, [data-subtype="plantuml"]')) {
+        return;
+    }
+    const src = image.getAttribute("data-src") || image.getAttribute("src");
+    if (!src) {
+        return;
+    }
+    const video = image.getAttribute(Constants.CUSTOM_SY_LIVE_PHOTO) === "1" ?
+        image.getAttribute(Constants.CUSTOM_SY_LIVE_PHOTO_VIDEO) : undefined;
+    event.preventDefault();
+    event.stopPropagation();
+    previewImages([{src: removeCompressURL(src), video}]);
+};
+
 const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
     current: Pick<IFlashcardV2SessionQueueCard["sessionCard"], "cardID" | "optionOrder" | "dynamicOptions">,
     isCurrent: () => boolean, callback: (rendered: IFlashcardV2RenderedCard) => void,
@@ -672,6 +691,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
         draft?: {model: IFlashcardV2RenderModel, doms: Record<string, string>};
     } = {}) => {
     const contentElement = dialog.element.querySelector(".card__block") as HTMLElement;
+    contentElement.addEventListener("dblclick", previewFlashcardV2Image);
     const contextElement = dialog.element.querySelector("[data-flashcard-context]") as HTMLElement;
     const pathElement = dialog.element.querySelector<HTMLElement>("[data-flashcard-path]");
     const frontElement = dialog.element.querySelector("[data-flashcard-front]") as HTMLElement;

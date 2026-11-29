@@ -8,7 +8,7 @@ import {promisify} from "node:util";
 import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
 import {compile} from "sass";
 
-const browserCase = async (source: string, luteSource: string, reviewCSS: string) => {
+const browserCase = async (source: string, luteSource: string, reviewCSS: string, previewSource: string) => {
     const check: typeof assert = require("node:assert/strict");
     const insert = (text: string) => require("electron").ipcRenderer.invoke("insert-review-text", text);
     new Function(luteSource)();
@@ -86,10 +86,32 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     check.equal(getComputedStyle(inline).webkitTextFillColor, "rgba(0, 0, 0, 0)");
     check.equal(getComputedStyle(block.firstElementChild).visibility, "hidden");
     check.equal(getComputedStyle(layout.querySelector("input")).fontSize, "26px");
+
+    const previews: Array<{src: string, video?: string}> = [];
+    const preview = new Function("previewImages", "removeCompressURL", "Constants",
+        previewSource + "\nreturn previewFlashcardV2Image;")(
+        (images: typeof previews) => previews.push(...images),
+        (src: string) => src.replace("?style=thumb", ""),
+        {CUSTOM_SY_LIVE_PHOTO: "custom-sy-live-photo", CUSTOM_SY_LIVE_PHOTO_VIDEO: "custom-sy-live-photo-video"},
+    ) as (event: MouseEvent) => void;
+    layout.addEventListener("dblclick", preview);
+    layout.innerHTML = '<img data-src="assets/question.png?style=thumb">' +
+        '<div class="fn__none"><img data-src="assets/answer.png" custom-sy-live-photo="1" ' +
+        'custom-sy-live-photo-video="assets/answer.mov"></div>' +
+        '<div class="card__v2-image-occlusion"><img data-src="assets/masked.png"></div>' +
+        '<div class="card__v2-occlusion"><img data-src="assets/concealed.png"></div>' +
+        '<img class="emoji" data-src="assets/emoji.png"><img>' +
+        '<div data-subtype="plantuml"><img data-src="assets/diagram.png"></div>';
+    const images = [...layout.querySelectorAll("img")];
+    const doubleClick = (element: Element) => element.dispatchEvent(new MouseEvent("dblclick", {bubbles: true, cancelable: true}));
+    check.deepEqual(images.map(doubleClick), [false, true, true, true, true, true, true]);
+    images[1].parentElement.classList.remove("fn__none");
+    check.equal(doubleClick(images[1]), false);
+    check.deepEqual(previews, [{src: "assets/question.png", video: undefined}, {src: "assets/answer.png", video: "assets/answer.mov"}]);
     return "Read-only flashcard surfaces verified";
 };
 
-test("review content rejects native text input while answer and source editor inputs remain editable", {
+test("review content stays read-only and previews visible ordinary images", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -100,10 +122,16 @@ test("review content rejects native text input while answer and source editor in
     assert.ok(helper);
     const source = transpileModule(helper.getText(file).replace(/^export /, ""),
         {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const session = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = session.indexOf("const previewFlashcardV2Image =");
+    const end = session.indexOf("const renderFlashcardV2Card =", start);
+    assert.ok(start >= 0 && end > start);
+    assert.match(session.slice(end), /contentElement\.addEventListener\("dblclick", previewFlashcardV2Image\)/);
+    const preview = transpileModule(session.slice(start, end), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const luteSource = readFileSync("stage/protyle/js/lute/lute.min.js", "utf8");
     const reviewCSS = ["src/assets/scss/business/_card.scss", "src/assets/scss/component/_text-field.scss"]
         .map(file => compile(file).css).join("\n");
-    const contents = `const __name = value => value; (${browserCase.toString()})(${JSON.stringify(source)}, ${JSON.stringify(luteSource)}, ${JSON.stringify(reviewCSS)})`;
+    const contents = `const __name = value => value; (${browserCase.toString()})(${JSON.stringify(source)}, ${JSON.stringify(luteSource)}, ${JSON.stringify(reviewCSS)}, ${JSON.stringify(preview)})`;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-review-read-only-"));
     const script = path.join(temporary, "run.cjs");
     writeFileSync(script, `const {app, BrowserWindow, ipcMain} = require("electron");

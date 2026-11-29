@@ -167,12 +167,17 @@ test("draft renderer consumes its snapshot without model, block, context, or ses
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const renderFlashcardV2Card =");
     const body = source.slice(start, source.indexOf("const renderSessionCard =", start));
+    const previewFlashcardV2Image = () => {};
     const node = () => ({
         innerHTML: "", className: "", textContent: "",
         classList: {add() {}, remove() {}},
         querySelector: (): {focus: () => void} => node(),
         querySelectorAll: () => [] as never[],
         appendChild() {}, insertAdjacentHTML() {}, remove() {}, focus() {},
+        addEventListener(type: string, listener: () => void) {
+            assert.equal(type, "dblclick");
+            assert.equal(listener, previewFlashcardV2Image);
+        },
     });
     const model = {card: {id: "draft"}, source: {sourceType: "typed-answer"}, schema: {},
         template: {frontSpec: {}, backSpec: {}, answerMode: "typed"},
@@ -195,7 +200,7 @@ test("draft renderer consumes its snapshot without model, block, context, or ses
             assert.equal(doms.a, "snapshot");
             return doms.a;
         },
-        processRender() {}, highlightRender() {},
+        processRender() {}, highlightRender() {}, previewFlashcardV2Image,
         makeFlashcardV2ContentReadOnly() {},
         prepareFlashcardV2Reveal: (): undefined => undefined,
         bindFlashcardV2ImageViewport: (): undefined => undefined,

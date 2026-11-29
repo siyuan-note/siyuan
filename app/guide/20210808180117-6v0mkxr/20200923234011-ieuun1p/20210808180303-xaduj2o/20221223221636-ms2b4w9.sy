@@ -1667,7 +1667,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the toolbar to flag or skip the current card, or undo the last rating. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card or its source."
+					"Data": "Use the toolbar to flag or skip the current card. Use the button at the bottom to undo the last rating. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card or its source."
 				}
 			]
 		},

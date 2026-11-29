@@ -163,7 +163,7 @@ test("review displays the breadcrumb in the toolbar and filters source, answer a
     assert.equal(path.textContent, "Notebook / Topic");
 });
 
-test("review shows toolbar controls without hover and keeps rating intervals with their buttons", () => {
+test("review shows toolbar controls without hover and puts undo below the rating buttons", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const markup = source.slice(source.indexOf("const flashcardSessionTitle ="), source.indexOf("const renderFlashcardV2Card ="));
     const script = transpileModule(`${markup}\nsessionContent();`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
@@ -174,11 +174,13 @@ test("review shows toolbar controls without hover and keeps rating intervals wit
     const toolbar = html.slice(html.indexOf("data-flashcard-toolbar"), html.indexOf("card__v2-session-body"));
     assert.match(toolbar, /<button data-type="flag"[^>]*block__icon--show[^>]*aria-label="Flag" aria-haspopup="menu"/);
     assert.match(toolbar, /<button data-type="skip"[^>]*block__icon--show[^>]*aria-label="Skip"/);
-    for (const action of ["read-aloud", "edit-source", "more", "undo-review"]) {
+    for (const action of ["read-aloud", "edit-source", "more"]) {
         assert.match(toolbar, new RegExp(`<button data-type="${action}" class="block__icon block__icon--show ariaLabel`));
     }
     assert.doesNotMatch(html, /data-type="toggle-outline"|data-flashcard-outline/);
-    assert.match(toolbar, /<button data-type="undo-review"[^>]*class="[^"]*fn__none/);
+    assert.doesNotMatch(toolbar, /data-type="undo-review"/);
+    assert.match(html, /data-flashcard-action="ratings"[\s\S]*<div data-flashcard-undo[^>]*fn__none[^>]*>\s*<button data-type="undo-review"/);
+    assert.equal(html.match(/data-type="undo-review"/g)?.length, 1);
     const withoutSpeech = runInNewContext(script,
         {flashcardV2ReviewCounterHTML: () => "", escapeHtml, window: {siyuan: {languages: {}}}});
     assert.match(withoutSpeech, /<button data-type="read-aloud"[^>]*class="[^"]*fn__none/);
@@ -202,38 +204,30 @@ test("waiting text stays outside the empty-state icon rule and actions share one
     const script = transpileModule(`${snippet}\nshowWaiting(due);`, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
-    for (const lastReview of [undefined, {}]) {
-        for (const due of [0, 61000]) {
-            const label = {textContent: ""};
-            let action = "";
-            const front = {
-                innerHTML: "",
-                querySelector: (selector: string) => selector === "[data-flashcard-wait]" ? label : {
-                    insertAdjacentHTML: (position: string, html: string) => {
-                        assert.equal(selector, ".card__v2-completion-actions");
-                        assert.equal(position, "afterbegin");
-                        action = html;
-                    },
-                },
-            };
-            runInNewContext(script, {
-                due, lastReview, queue: [], completedPending: true, renderPending: false, index: 0,
-                requestPending: false, waitingTimer: undefined,
-                showCompletion: () => {}, nextCard: () => assert.fail("not due yet"),
-                Date: {now: () => 1000},
-                dialog: {element: {querySelector: () => front}},
-                window: {setInterval: () => 1, siyuan: {languages: {
-                    flashcardFinishSession: "Finish", undo: "Undo", loading: "Loading",
-                    flashcardWaitingDue: "Next in ${time}",
-                }}},
-            });
-            assert.match(front.innerHTML, /<span data-flashcard-wait><\/span>/);
-            assert.doesNotMatch(front.innerHTML, /<div data-flashcard-wait/);
-            assert.match(front.innerHTML, /card__v2-completion-actions/);
-            assert.match(front.innerHTML, /data-type="finish"/);
-            assert.equal(label.textContent, due ? "Next in 1:00" : "Loading");
-            assert.equal(action.includes('data-type="undo-review"'), Boolean(lastReview));
-        }
+    for (const due of [0, 61000]) {
+        const label = {textContent: ""};
+        const front = {
+            innerHTML: "",
+            querySelector: (selector: string) => {
+                assert.equal(selector, "[data-flashcard-wait]");
+                return label;
+            },
+        };
+        runInNewContext(script, {
+            due, queue: [], completedPending: true, renderPending: false, index: 0,
+            requestPending: false, waitingTimer: undefined,
+            showCompletion: () => {}, nextCard: () => assert.fail("not due yet"),
+            Date: {now: () => 1000},
+            dialog: {element: {querySelector: () => front}},
+            window: {setInterval: () => 1, siyuan: {languages: {
+                flashcardFinishSession: "Finish", loading: "Loading", flashcardWaitingDue: "Next in ${time}",
+            }}},
+        });
+        assert.match(front.innerHTML, /<span data-flashcard-wait><\/span>/);
+        assert.doesNotMatch(front.innerHTML, /<div data-flashcard-wait/);
+        assert.match(front.innerHTML, /card__v2-completion-actions/);
+        assert.match(front.innerHTML, /data-type="finish"/);
+        assert.equal(label.textContent, due ? "Next in 1:00" : "Loading");
     }
 });
 
@@ -293,36 +287,33 @@ test("real waiting completion chain clears the previous locate target and invali
     }
 });
 
-test("v2 completion explains normal eligibility without changing buttons or claiming all cards learned", () => {
+test("v2 completion explains normal eligibility and keeps the finish and practice actions", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const sessionCompletionContent =");
     const end = source.indexOf("const sessionContent =", start);
     assert.ok(start > 0 && end > start);
-    const script = transpileModule(`${source.slice(start, end)}\nsessionCompletionContent(canUndo, mode, weakCount);`, {
+    const script = transpileModule(`${source.slice(start, end)}\nsessionCompletionContent(mode, weakCount);`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     for (const mode of ["normal", "reinforcement"]) {
-        for (const canUndo of [false, true]) {
-            for (const weakCount of [0, 2]) {
-                const html = runInNewContext(script, {mode, canUndo, weakCount, escapeHtml,
-                    window: {siyuan: {languages: {
-                        noDueCard: "OLD_ALL_DONE", flashcardNoEligibleCards: "No cards <now>",
-                        flashcardNoEligibleCardsTip: "Eligibility <rules>", flashcardReviewReinforcementTip: "Practice tip",
-                        flashcardRetryWeak: "Retry ${count}", flashcardPendingEdits: "Pending",
-                        flashcardFinishSession: "Finish", undo: "Undo",
-                    }}},
-                }) as string;
-                assert.ok(html.includes(escapeHtml("No cards <now>")));
-                assert.equal(html.includes(escapeHtml("Eligibility <rules>")), mode === "normal");
-                assert.doesNotMatch(html, /OLD_ALL_DONE/);
-                assert.match(html, /data-type="pending-edits"/);
-                assert.match(html, /data-type="finish"/);
-                assert.equal(html.includes('data-type="undo-review"'), canUndo);
-                assert.equal(html.includes('data-type="practice-weak"'), weakCount > 0);
-                assert.equal(html.includes("Practice tip"), weakCount > 0);
-            }
+        for (const weakCount of [0, 2]) {
+            const html = runInNewContext(script, {mode, weakCount, escapeHtml,
+                window: {siyuan: {languages: {
+                    noDueCard: "OLD_ALL_DONE", flashcardNoEligibleCards: "No cards <now>",
+                    flashcardNoEligibleCardsTip: "Eligibility <rules>", flashcardReviewReinforcementTip: "Practice tip",
+                    flashcardRetryWeak: "Retry ${count}", flashcardPendingEdits: "Pending", flashcardFinishSession: "Finish",
+                }}},
+            }) as string;
+            assert.ok(html.includes(escapeHtml("No cards <now>")));
+            assert.equal(html.includes(escapeHtml("Eligibility <rules>")), mode === "normal");
+            assert.doesNotMatch(html, /OLD_ALL_DONE/);
+            assert.match(html, /data-type="pending-edits"/);
+            assert.match(html, /data-type="finish"/);
+            assert.doesNotMatch(html, /data-type="undo-review"/);
+            assert.equal(html.includes('data-type="practice-weak"'), weakCount > 0);
+            assert.equal(html.includes("Practice tip"), weakCount > 0);
         }
     }
-    assert.match(source, /sessionCompletionContent\(false, options.reviewMode\)/);
-    assert.match(source, /sessionCompletionContent\(Boolean\(lastReview\), options.reviewMode,/);
+    assert.match(source, /sessionCompletionContent\(options.reviewMode\)/);
+    assert.match(source, /sessionCompletionContent\(options.reviewMode,/);
 });

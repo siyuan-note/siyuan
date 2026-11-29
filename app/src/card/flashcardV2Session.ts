@@ -583,7 +583,7 @@ const setReviewActionsEnabled = (dialog: IFlashcardSessionSurface, enabled: bool
 };
 
 const setUndoVisible = (dialog: IFlashcardSessionSurface, visible: boolean) => {
-    dialog.element.querySelector('[data-type="undo-review"]').classList.toggle("fn__none", !visible);
+    dialog.element.querySelector("[data-flashcard-undo]").classList.toggle("fn__none", !visible);
 };
 
 const finishSession = (sessionID: string, status: "completed" | "abandoned", callback?: () => void) => {
@@ -603,12 +603,12 @@ const emitFlashcardV2Lifecycle = (app: App, type: TEventBus, detail: Record<stri
 const isFlashcardV2Flag = (value: unknown): value is {flag: number, name: string} => isFlashcardV2Object(value) &&
     typeof value.flag === "number" && typeof value.name === "string";
 
-const sessionCompletionContent = (canUndo: boolean, reviewMode: IFlashcardV2ReviewSessionOptions["reviewMode"],
+const sessionCompletionContent = (reviewMode: IFlashcardV2ReviewSessionOptions["reviewMode"],
     weakCount = 0) => `<div class="card__empty-icon">🔮</div>
 <span>${escapeHtml(window.siyuan.languages.flashcardNoEligibleCards)}</span>
 ${reviewMode === "normal" ? `<span class="ft__on-surface">${escapeHtml(window.siyuan.languages.flashcardNoEligibleCardsTip)}</span>` : ""}
 ${weakCount ? `<div class="fn__hr"></div><span class="ft__on-surface">${window.siyuan.languages.flashcardReviewReinforcementTip}</span>` : ""}
-<span class="card__v2-completion-actions"><button data-type="pending-edits" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardPendingEdits}</button>${weakCount ? `<button data-type="practice-weak" class="b3-button b3-button--outline">${escapeHtml(window.siyuan.languages.flashcardRetryWeak.replace("${count}", weakCount.toString()))}</button>` : ""}${canUndo ? `<button data-type="undo-review" class="b3-button b3-button--outline"><svg><use xlink:href="#iconUndo"></use></svg>${window.siyuan.languages.undo}</button>` : ""}<button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.flashcardFinishSession}</button></span>`;
+<span class="card__v2-completion-actions"><button data-type="pending-edits" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardPendingEdits}</button>${weakCount ? `<button data-type="practice-weak" class="b3-button b3-button--outline">${escapeHtml(window.siyuan.languages.flashcardRetryWeak.replace("${count}", weakCount.toString()))}</button>` : ""}<button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.flashcardFinishSession}</button></span>`;
 
 const flashcardSessionTitle = (name: string) => `<span class="fn__flex">
     <svg class="block__logoicon fn__flex-center fn__flex-shrink" aria-hidden="true"><use xlink:href="#iconRiffCard"></use></svg>
@@ -628,7 +628,6 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
     ${mobile ? "" : `<button data-type="review-fullscreen" class="block__icon block__icon--show ariaLabel" aria-label="${window.siyuan.languages.fullscreen}" aria-pressed="false"><svg><use xlink:href="#iconFullscreen"></use></svg></button>`}
     ${mobile ? "" : `<button data-type="review-placement" data-menu="true" class="block__icon block__icon--show ariaLabel" aria-label="${window.siyuan.languages.flashcardOpenMode}" aria-haspopup="menu"><svg aria-hidden="true"><use xlink:href="#iconOpen"></use></svg></button>`}
     <button data-type="more" class="block__icon block__icon--show ariaLabel" aria-label="${window.siyuan.languages.more}"><svg><use xlink:href="#iconMore"></use></svg></button>
-    <button data-type="undo-review" class="block__icon block__icon--show ariaLabel fn__none" aria-label="${window.siyuan.languages.undo}"><svg><use xlink:href="#iconUndo"></use></svg></button>
 </div>
 </div>
 <div class="fn__flex fn__flex-1 card__v2-session-body">
@@ -658,6 +657,9 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
 </div>
 <div data-flashcard-action="finish" class="fn__flex card__action card__v2-session-actions fn__none">
     <button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
+</div>
+<div data-flashcard-undo class="fn__flex card__action fn__none">
+    <button data-type="undo-review" class="b3-button b3-button--outline"><svg aria-hidden="true"><use xlink:href="#iconUndo"></use></svg>${window.siyuan.languages.undo}</button>
 </div>
 </div>`;
 
@@ -1081,7 +1083,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         title: mobile ? flashcardSessionTitle(name) : name,
                         mobileSheet,
                         width: "520px",
-                        content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(false, options.reviewMode)}</div>`,
+                        content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode)}</div>`,
                     }, mount);
                     completionDialog.element.setAttribute("data-flashcard-v2-review", "");
                     completionDialog.element.querySelector('[data-type="finish"]').addEventListener("click", () =>
@@ -1315,7 +1317,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 dialog.element.querySelector("[data-flashcard-toolbar]").classList.add("fn__none");
                 contentElement.querySelector("[data-flashcard-context]").classList.add("fn__none");
                 frontElement.className = "card__empty card__empty--space card__v2-completion";
-                frontElement.innerHTML = sessionCompletionContent(Boolean(lastReview), options.reviewMode,
+                frontElement.innerHTML = sessionCompletionContent(options.reviewMode,
                     weakCards.cards(queue).length);
                 contentElement.querySelector("[data-flashcard-answer]").classList.add("fn__none");
                 dialog.element.querySelector('[data-flashcard-action="reveal"]').classList.add("fn__none");
@@ -1367,10 +1369,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 const front = dialog.element.querySelector("[data-flashcard-front]");
                 front.innerHTML = `<div class="card__empty-icon">⏳</div><span data-flashcard-wait></span>
 <span class="card__v2-completion-actions"><button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.flashcardFinishSession}</button></span>`;
-                if (lastReview) {
-                    front.querySelector(".card__v2-completion-actions").insertAdjacentHTML("afterbegin",
-                        `<button data-type="undo-review" class="b3-button b3-button--outline"><svg><use xlink:href="#iconUndo"></use></svg>${window.siyuan.languages.undo}</button>`);
-                }
                 const label = front.querySelector("[data-flashcard-wait]");
                 const checkedAt = Date.now();
                 const tick = () => {

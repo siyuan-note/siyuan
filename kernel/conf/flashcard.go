@@ -15,6 +15,7 @@ type Flashcard struct {
 	AnkiConnectEnabled         bool   `json:"ankiConnectEnabled"`         // 是否接收 AnkiConnect 制卡请求
 	AnkiConnectLocalWithoutKey bool   `json:"ankiConnectLocalWithoutKey"` // 是否允许可信本机客户端免密制卡
 	AnkiConnectNotebook        string `json:"ankiConnectNotebook"`        // 第三方卡片正文的普通笔记本
+	ShowOtherImageMasks        bool   `json:"showOtherImageMasks"`        // 新建图片卡复习时显示其他遮挡区域
 	OpenMode                   int    `json:"openMode"`                   // 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口
 	NewCardLimit               int    `json:"newCardLimit"`               // 新卡上限 https://github.com/siyuan-note/siyuan/issues/7695
 	ReviewCardLimit            int    `json:"reviewCardLimit"`            // 复习卡上限 https://github.com/siyuan-note/siyuan/issues/7703

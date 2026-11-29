@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
+import {compile} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import type {IFlashcardV2ClozeDraft} from "./flashcardV2AuthoringTypes";
 
@@ -310,6 +311,7 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     let closeDialog: () => void;
     let upload: () => void;
     let uploads = 0;
+    const uploadSources: string[] = [];
     const messages: string[] = [];
     const opened: string[] = [];
     const menus: Array<[string, boolean]> = [];
@@ -343,8 +345,9 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
         }},
         "../protyle/runtimeCapabilities": {isProtyleUploadDisabled: () => false},
         "../protyle/upload": {uploadFiles: (_protyle: unknown, _files: unknown, _input: unknown,
-            saved: (response: string, result: string) => void, complete: (success: boolean) => void) => {
+            saved: (response: string, result: string) => void, complete: (success: boolean) => void, options: {source: string}) => {
             uploads++;
+            uploadSources.push(options.source);
             upload = () => {
                 saved("", "assets/diagram.png");
                 complete(true);
@@ -438,6 +441,14 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     selection.collapse(unrelated.firstElementChild.firstChild, 4);
     upload();
     const unrelatedSelectionPreserved = selection.anchorNode === unrelated.firstElementChild.firstChild && selection.anchorOffset === 4;
+    const pasted = paragraph("pasted", "/image");
+    editor.appendChild(pasted);
+    invoke(pasted);
+    const clipboard = new DataTransfer();
+    clipboard.items.add(new File(["pixels"], "screenshot", {type: "image/png"}));
+    const paste = new ClipboardEvent("paste", {clipboardData: clipboard, bubbles: true, cancelable: true});
+    dialog.querySelector(".b3-dialog__content").dispatchEvent(paste);
+    upload();
     const declined = paragraph("declined", "");
     declined.firstElementChild.innerHTML = '<span data-type="strong">Keep/image text</span>';
     editor.appendChild(declined);
@@ -481,11 +492,13 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     imageBlock.dataset.flashcardSource = "false";
     renderFlashcardV2Badge(imageBlock);
     return {
-        uploads, messages, opened, undos, menus, badgeCount, transactionSelections, unrelatedSelectionPreserved,
+        uploads, uploadSources, messages, opened, undos, menus, badgeCount, transactionSelections, unrelatedSelectionPreserved,
         remainingBadges: editor.querySelectorAll("[data-flashcard-badge]").length,
         original: editor.firstElementChild.textContent, stale: cancel.textContent,
         image: imageBlock.querySelector("img").dataset.src,
         blankImage: editor.querySelector<HTMLElement>('[data-node-id="blank"] img').dataset.src,
+        pastedImage: editor.querySelector<HTMLElement>('[data-node-id="pasted"] img').dataset.src,
+        pastePrevented: paste.defaultPrevented,
         cancellations, emptyPickerRetainedCommand, cancelCaret, declinedHTML: declined.firstElementChild.innerHTML,
         protectedCommands: [changed.textContent, switched.textContent],
     };
@@ -498,12 +511,164 @@ test("image slash upload preserves surrounding text and its document, and the so
         JSON.stringify(authoringSource("flashcardV2Badge.ts")) + "," +
         JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + ");");
     assert.deepEqual(result, {
-        uploads: 4, messages: ["image-only", "stale-target"], opened: ["assets/diagram.png", "assets/diagram.png"],
-        undos: [["delete:image-block", "update:original"], ["update:blank"]], menus: [["image-block", true]],
-        badgeCount: 1, remainingBadges: 0, transactionSelections: [null, "unrelated"], unrelatedSelectionPreserved: true,
+        uploads: 5, uploadSources: ["drop", "drop", "file-picker", "paste", "drop"], messages: ["image-only", "stale-target"],
+        opened: ["assets/diagram.png", "assets/diagram.png", "assets/diagram.png"],
+        undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [["image-block", true]],
+        badgeCount: 1, remainingBadges: 0, transactionSelections: [null, "unrelated", null], unrelatedSelectionPreserved: true,
         original: "Keep  the text", stale: "/image", image: "assets/diagram.png", blankImage: "assets/diagram.png",
+        pastedImage: "assets/diagram.png", pastePrevented: true,
         cancellations: [["declined", "Keep/image text", "Keep text"], ["interrupted", "/image", ""]],
         emptyPickerRetainedCommand: true, cancelCaret: true, declinedHTML: '<span data-type="strong">Keep text</span>',
         protectedCommands: ["/image edited", "/image"],
     });
+});
+
+const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
+    const render = async (width: number) => {
+        const frame = document.createElement("iframe");
+        frame.style.width = width + "px";
+        frame.style.height = "650px";
+        const loaded = new Promise(resolve => frame.addEventListener("load", resolve, {once: true}));
+        frame.srcdoc = "<!doctype html><html data-frontend='desktop'><body class='body--windows'></body></html>";
+        document.body.append(frame);
+        await loaded;
+        const doc = frame.contentDocument;
+        const win = frame.contentWindow;
+        const style = doc.createElement("style");
+        style.textContent = css;
+        doc.head.append(style);
+        doc.body.innerHTML = dialogHTML;
+        const view = doc.querySelector(".card__v2-image-viewport");
+        const options = doc.querySelector<HTMLDetailsElement>(".card__v2-image-options");
+        const snapshot = () => {
+            const rect = view.getBoundingClientRect();
+            return [rect.left, rect.top, rect.width, rect.height];
+        };
+        const before = snapshot();
+        options.open = true;
+        doc.querySelector('[data-type="imageMaskLabelField"]').classList.remove("fn__none");
+        doc.querySelector('[data-type="imageStepOrder"]').classList.remove("fn__none");
+        const after = snapshot();
+        const imagePositionStable = after.every((value, index) => value === before[index]) && before[3] > 100;
+        const layout = !imagePositionStable ? [
+            ".b3-dialog__container", ".b3-dialog__body", ".card__v2-advanced", '[data-type="imageEditor"]',
+            ".card__v2-image-tools", ".card__v2-image-viewport", ".card__v2-image-zoom",
+        ].map(selector => {
+            const props = win.getComputedStyle(doc.querySelector(selector));
+            return [selector, props.height, props.display, props.gridTemplateRows, props.flex];
+        }) : undefined;
+        const docked = options.getBoundingClientRect().left >= view.getBoundingClientRect().right;
+        const dialog = doc.querySelector(".card__v2-advanced-dialog");
+        dialog.setAttribute("data-image-expanded", "");
+        const inAppFullWidth = Math.abs(dialog.getBoundingClientRect().width - width) < 1;
+
+        doc.body.innerHTML = '<div class="protyle-breadcrumb"><div class="protyle-breadcrumb__bar fn__none"></div>' +
+            '<span class="protyle-breadcrumb__space"></span><div class="protyle-breadcrumb__actions">•••</div></div>' +
+            '<div class="fullscreen"><div class="card__v2-session-header"></div></div>';
+        const actions = doc.querySelector(".protyle-breadcrumb__actions");
+        const rightAligned = actions.getBoundingClientRect().left > width / 2;
+        const header = doc.querySelector(".card__v2-session-header");
+        const windowsInset = parseFloat(win.getComputedStyle(header).paddingRight);
+        doc.body.classList.add("body--window");
+        const detachedInset = parseFloat(win.getComputedStyle(header).paddingRight);
+        doc.body.className = "body--mac body--toolbar-hide";
+        doc.body.style.setProperty("--b3-toolbar-left-mac", "72px");
+        const macInset = parseFloat(win.getComputedStyle(header).paddingLeft);
+        frame.remove();
+        return {imagePositionStable, docked, inAppFullWidth, rightAligned, windowsInset, detachedInset, macInset,
+            ...(!imagePositionStable ? {before, after, layout} : {})};
+    };
+    return [await render(1100), await render(390)];
+};
+
+test("image editor keeps the canvas stationary and fullscreen toolbars reserve window controls", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const imageEditorHTML = source.slice(source.indexOf("const imageEditorHTML ="), source.indexOf("const choiceEditorHTML ="));
+    const dialogHTML = new Function("window", "imageSource", "escapeAttr", "flashcardV2DisclosureIcon", imageEditorHTML +
+        "return imageEditorHTML;")({innerWidth: 0, siyuan: {languages: new Proxy({}, {get: (_target, key) => String(key)})}},
+        {assetID: "assets/test.png"}, (text: string) => text, "");
+    const css = ["component/_dialog.scss", "component/_button.scss", "util/_reset.scss", "main/_main.scss",
+        "protyle/_protyle.scss", "business/_block.scss", "business/_card.scss"]
+        .map(file => compile("src/assets/scss/" + file, {quietDeps: true}).css).join("\n") + "\n.fn__none {display:none !important}";
+    const fixture = '<div class="b3-dialog b3-dialog--open"><div class="b3-dialog__container card__v2-advanced-dialog" data-image-mode ' +
+        'style="width:var(--card-image-dialog-width);height:var(--card-image-dialog-height)">' +
+        '<div class="b3-dialog__body"><div class="b3-dialog__content card__v2-advanced">' +
+        dialogHTML.replace("fn__none card__v2-advanced-section", "card__v2-advanced-section") + "</div></div></div></div>";
+    const result = await runInAuthoringBrowser("(" + imageEditorLayoutCase.toString() + ")(" +
+        JSON.stringify(css) + "," + JSON.stringify(fixture) + ");");
+    assert.deepEqual(result, [true, false].map(docked => ({imagePositionStable: true, docked, inAppFullWidth: true,
+        rightAligned: true, windowsInset: 136.5, detachedInset: 168, macInset: 72})));
+});
+
+const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: string) => {
+    let dialog: HTMLElement;
+    const searchModule = {};
+    const outlineModule = {};
+    const selected: string[] = [];
+    const replies: Record<string, (value: {blocks: object[]}) => void> = {};
+    const dependencies: Record<string, unknown> = {
+        "../dialog": {Dialog: class {
+            element = document.createElement("div");
+            constructor(private options: {content: string, destroyCallback: () => void}) {
+                this.element.innerHTML = options.content;
+                dialog = this.element;
+                document.body.append(dialog);
+            }
+            destroy() {
+                this.element.remove();
+                this.options.destroyCallback();
+            }
+        }},
+        "../protyle/hint/searchRef": {searchRef: ({k}: {k: string}) => new Promise(resolve => { replies[k] = resolve; })},
+        "../util/pathName": {isEncryptedBox: (id: string) => id === "encrypted"},
+    };
+    Object.assign(window, {siyuan: {languages: {search: "Search", emptyContent: "Empty"}},
+        DOMPurify: {sanitize: (input: string) => input.replace(/<\/?mark>/g, "")}});
+    const run = (source: string, exports: object) => new Function("exports", "require", source)(exports,
+        (path: string) => dependencies[path]);
+    run(searchSource, searchModule);
+    run(outlineSource, outlineModule);
+    (searchModule as typeof import("./flashcardV2ImageControls")).openFlashcardImageExplanationSearch(
+        (id, summary) => selected.push(id, summary));
+    const input = dialog.querySelector("input");
+    const query = async (value: string) => {
+        input.value = value;
+        input.dispatchEvent(new Event("input"));
+        await new Promise(resolve => setTimeout(resolve, 200));
+    };
+    await query("first");
+    await query("last");
+    replies.last({blocks: [
+        {id: "encrypted", box: "encrypted", content: "private"},
+        {id: "public", box: "plain", content: "Pick <mark>this</mark>", hPath: "/Page"},
+    ]});
+    replies.first({blocks: [{id: "stale", box: "plain", content: "stale"}]});
+    await Promise.resolve();
+    const buttons = dialog.querySelectorAll("button");
+    buttons[0]?.click();
+
+    const root = document.createElement("div");
+    root.className = "protyle";
+    root.innerHTML = '<div class="protyle-content"><div class="protyle-wysiwyg">' +
+        '<img data-src="assets/image.png" width="120" height="80"></div></div>';
+    document.body.append(root);
+    const image = root.querySelector("img");
+    const controller = new AbortController();
+    (outlineModule as typeof import("./flashcardV2ImageOutline")).showFlashcardImageOutline(image,
+        [{type: "rectangle", x: .25, y: .25, width: .5, height: .5}], controller.signal);
+    const outline = document.querySelector<HTMLCanvasElement>(".card__v2-image-outline");
+    const pixels = outline?.getContext("2d").getImageData(0, 0, outline.width, outline.height).data;
+    const drewOutline = pixels?.some((value, index) => index % 4 === 3 && value > 0) ?? false;
+    const keptOutOfEditableDOM = !root.contains(outline);
+    controller.abort();
+    return {count: buttons.length, selected, drewOutline, keptOutOfEditableDOM,
+        cleared: !document.querySelector(".card__v2-image-outline")};
+};
+
+test("image mask explanations ignore stale and encrypted search results and outlines stay outside edited content", async () => {
+    const result = await runInAuthoringBrowser("(" + imageAuthoringAuxiliaryCase.toString() + ")(" +
+        JSON.stringify(authoringSource("flashcardV2ImageControls.ts")) + "," +
+        JSON.stringify(authoringSource("flashcardV2ImageOutline.ts")) + ");");
+    assert.deepEqual(result, {count: 1, selected: ["public", "Pick this"], drewOutline: true,
+        keptOutOfEditableDOM: true, cleared: true});
 });

@@ -70,7 +70,8 @@ test("source badge previews and manages only cards whose source block owns the b
     const lang = {flashcardPreview: "Preview", flashcardDirectionSettings: "Direction", flashcardDirectionForward: "Forward",
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume"};
     runInNewContext(code, {
-        window: {siyuan: {languages: lang}}, anchor: {isConnected: true, getBoundingClientRect: () => ({left: 5, bottom: 8})},
+        window: {siyuan: {languages: lang}, matchMedia: () => ({matches: false})},
+        anchor: {isConnected: true, getBoundingClientRect: () => ({left: 5, bottom: 8})},
         toggleMenu: ({build}: {build: (menu: unknown, session: unknown) => Promise<void>}) => build(undefined,
             {isCurrent: () => true, show: (show: () => void) => show()}),
         Menu: class {

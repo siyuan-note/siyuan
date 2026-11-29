@@ -73,7 +73,7 @@ export const openFlashcardV2ImageUpload = (protyle: IProtyle, block: HTMLElement
     input.accept = Constants.SIYUAN_ASSETS_IMAGE.join(",");
     const status = panel.querySelector("[role=status]");
     const isCurrent = () => !closed && dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true";
-    const upload = (files: FileList, source: "file-picker" | "drop") => {
+    const upload = (files: FileList, source: "file-picker" | "drop" | "paste") => {
         if (pending || !isCurrent() || !files.length) {
             return;
         }
@@ -81,12 +81,17 @@ export const openFlashcardV2ImageUpload = (protyle: IProtyle, block: HTMLElement
             showMessage(lang.uploadInsertTargetUnavailable);
             return;
         }
-        if (files.length !== 1 || !Constants.SIYUAN_ASSETS_IMAGE.includes(imageExtension(files[0].name))) {
+        const image = files[0];
+        const pastedExtension = {
+            "image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif", "image/webp": ".webp",
+        }[image.type];
+        const file = source === "paste" && !imageExtension(image.name) && pastedExtension ?
+            new File([image], `image${pastedExtension}`, {type: image.type}) : image;
+        if (files.length !== 1 || !Constants.SIYUAN_ASSETS_IMAGE.includes(imageExtension(file.name))) {
             status.textContent = lang.flashcardImageUploadHint;
             showMessage(lang.flashcardImageUploadHint);
             return;
         }
-        const file = files[0];
         const reset = () => {
             pending = false;
             inserting = false;
@@ -169,6 +174,15 @@ export const openFlashcardV2ImageUpload = (protyle: IProtyle, block: HTMLElement
         event.preventDefault();
         event.stopPropagation();
         upload(event.dataTransfer.files, "drop");
+    });
+    dialog.element.addEventListener("paste", event => {
+        const files = event.clipboardData?.files;
+        if (!files?.length) {
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        upload(files, "paste");
     });
     dialog.element.querySelector(".b3-button--cancel").addEventListener("click", () => dialog.destroy());
 };

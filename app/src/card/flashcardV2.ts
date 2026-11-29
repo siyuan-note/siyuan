@@ -10,6 +10,9 @@ import {
 } from "./flashcardV2ImageRegion";
 import {bindFlashcardV2ReviewOptions, flashcardV2ReviewOptionsHTML} from "./flashcardV2ReviewOptions";
 import {bindFlashcardV2Pinch} from "./flashcardV2ImageViewport";
+import {openFlashcardImageExplanationSearch} from "./flashcardV2ImageControls";
+import {showFlashcardImageOutline} from "./flashcardV2ImageOutline";
+import {flashcardConfigApi} from "../config/tabs/flashcardRuntime";
 import {priorityLabel, reviewStateLabel} from "./flashcardV2Study";
 import {createFlashcardV2AnkiImportState} from "./flashcardV2AnkiImport";
 import {loadFlashcardV2GroupNumbers} from "./flashcardV2GroupNumber";
@@ -3713,7 +3716,7 @@ const loadFlashcardV2AdvancedCandidate = async (card: IFlashcardSearchResult): P
     };
 };
 
-const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[]) => {
+const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[], imageOnly = false) => {
     const queryData = await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
         query: {
             version: 1,
@@ -3721,7 +3724,8 @@ const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[]) => {
                 operator: "and",
                 children: [
                     {operator: "predicate", field: "blockID", comparator: "equal", value: blockIDs[0]},
-                    {operator: "predicate", field: "sourceType", comparator: "in", value: advancedSourceTypes},
+                    {operator: "predicate", field: "sourceType", comparator: "in",
+                        value: imageOnly ? ["image-occlusion"] : advancedSourceTypes},
                 ],
             },
         },
@@ -3736,6 +3740,9 @@ const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[]) => {
             offset: 0,
         },
     });
+    if (imageOnly && !queryData) {
+        return;
+    }
     const cardBySource = new Map<string, IFlashcardSearchResult>();
     (queryData?.cards || []).forEach((card) => {
         if (card.sourceStatus === "active" && !cardBySource.has(card.card.sourceID)) {
@@ -3743,9 +3750,17 @@ const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[]) => {
         }
     });
     const candidates = await Promise.all([...cardBySource.values()].map(loadFlashcardV2AdvancedCandidate));
+    if (imageOnly && candidates.some(candidate => !candidate)) {
+        return;
+    }
     return candidates.filter(candidate => candidate?.edit.references.length === blockIDs.length &&
         candidate.edit.references.every((reference, index) => reference.entityID === blockIDs[index]))
         .sort((left, right) => right.updatedAt - left.updatedAt);
+};
+
+export const loadFlashcardV2ImageCandidates = async (blockID: string, asset: string) => {
+    const candidates = await loadFlashcardV2AdvancedCandidates([blockID], true);
+    return candidates?.filter(({edit}) => edit.sourceType === "image-occlusion" && edit.generationConfig.assetID === asset);
 };
 
 const flashcardV2ImageSource = (blockID: string, dom: string, selectedAsset?: string) => {
@@ -3808,10 +3823,17 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
     const labelInput = labelField.querySelector("input");
     const answerInput = labelField.querySelector<HTMLInputElement>('[data-type="imageMaskAnswer"]');
     const explanationInput = labelField.querySelector<HTMLInputElement>('[data-type="imageMaskExplanation"]');
+    const explanationSearch = labelField.querySelector<HTMLButtonElement>('[data-type="searchImageExplanation"]');
+    const explanationSummary = labelField.querySelector<HTMLElement>('[data-type="imageExplanationSummary"]');
+    const explanationSummaries = new Map<string, string>();
     let editingField = false;
-    const shapeSelect = element.querySelector('[data-type="imageShape"]') as HTMLSelectElement;
+    let activeTool = initial?.shapes?.length ? "edit" : "rectangle";
+    const tools = element.querySelectorAll<HTMLButtonElement>("[data-image-tool]");
+    const groupLocations = element.querySelector<HTMLElement>('[data-type="imageGroupLocations"]');
+    const selectionTools = element.querySelector<HTMLElement>(".card__v2-image-selection-tools");
+    const imageDialog = element.closest<HTMLElement>(".card__v2-advanced-dialog");
     const groupSelect = element.querySelector('[data-type="imageGroup"]') as HTMLSelectElement;
-    const frontMode = element.querySelector('[data-type="imageFrontMode"]') as HTMLSelectElement;
+    const frontMode = element.querySelector<HTMLInputElement>('[data-type="imageFrontMode"]');
     const polygonButton = element.querySelector('[data-type="finishPolygon"]') as HTMLButtonElement;
     const undoButton = element.querySelector('[data-type="undoImageShape"]') as HTMLButtonElement;
     const deleteButton = element.querySelector<HTMLButtonElement>('[data-type="deleteImageShape"]');
@@ -3848,6 +3870,8 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
     let pan: {x: number, y: number, left: number, top: number} | undefined;
     let start: IFlashcardV2ImagePoint | undefined;
     let current: IFlashcardV2ImagePoint | undefined;
+    let boxSelecting = false;
+    let extendSelection = false;
     let drawRegionFor: string | undefined;
     let polygon: IFlashcardV2ImagePoint[] = [];
     let touchPolygonPoint: number | undefined;
@@ -3873,8 +3897,9 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
                 }
             });
         });
-        frontMode.value = initial.frontMode || "hideAllAnswerOne";
     }
+    const preferredMode = initial ? initial.frontMode : window.siyuan.config.flashcard.showOtherImageMasks ? "hideCurrent" : "hideAllAnswerOne";
+    frontMode.checked = preferredMode !== "hideCurrent";
 
     const point = (event: PointerEvent) => {
         const rect = canvas.getBoundingClientRect();
@@ -4006,6 +4031,26 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         context.fill();
         context.stroke();
     };
+    const positionSelectionTools = () => {
+        if (!selectionTools || selected < 0) {
+            return;
+        }
+        const box = bounds(editDrag?.draft || shapes[selected]);
+        const stage = image.parentElement;
+        const width = image.clientWidth;
+        const height = image.clientHeight;
+        const left = viewport.scrollLeft - stage.offsetLeft;
+        const top = viewport.scrollTop - stage.offsetTop;
+        const right = left + viewport.clientWidth;
+        const bottom = top + viewport.clientHeight;
+        const boxRight = (box.x + box.width) * width;
+        const boxBottom = (box.y + box.height) * height;
+        const visible = boxRight > left && box.x * width < right && boxBottom > top && box.y * height < bottom;
+        selectionTools.style.visibility = visible ? "" : "hidden";
+        const above = box.y * height - selectionTools.offsetHeight - 6;
+        selectionTools.style.left = `${Math.max(left, Math.min(right - selectionTools.offsetWidth, box.x * width))}px`;
+        selectionTools.style.top = `${Math.max(top, Math.min(bottom - selectionTools.offsetHeight, above >= top ? above : boxBottom + 6))}px`;
+    };
     const redraw = () => {
         if (destroyed) {
             return;
@@ -4076,8 +4121,15 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
             context.strokeRect(region.x * width, region.y * height, region.width * width, region.height * height);
             context.restore();
         }
-        if (!drawRegionFor && start && current && shapeSelect.value !== "polygon") {
-            drawShape({id: "", groupID: groupSelect.value || "", type: shapeSelect.value as TFlashcardV2ImageShapeType,
+        if (boxSelecting && start && current) {
+            const box = dragBounds();
+            context.save();
+            context.strokeStyle = groupColor("", 1);
+            context.setLineDash([4, 3]);
+            context.strokeRect(box.x * width, box.y * height, box.width * width, box.height * height);
+            context.restore();
+        } else if (!drawRegionFor && start && current && activeTool !== "polygon") {
+            drawShape({id: "", groupID: groupSelect.value || "", type: activeTool as TFlashcardV2ImageShapeType,
                 ...dragBounds()}, width, height, .35);
         }
         if (polygon.length > 0) {
@@ -4090,24 +4142,54 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
                 context.fill();
             });
         }
+        positionSelectionTools();
     };
     const updateRegionControls = () => {
         const groupID = shapes[selected]?.groupID;
         drawRegionButton.disabled = !groupID;
+        drawRegionButton.classList.toggle("fn__none", selectedIDs.size !== 1);
         drawRegionButton.setAttribute("aria-pressed", String(!!drawRegionFor));
         resetRegionButton.disabled = !regions.has(groupID);
-        canvas.dataset.mode = drawRegionFor ? "region" : shapeSelect.value;
+        resetRegionButton.classList.toggle("fn__none", selectedIDs.size !== 1 || resetRegionButton.disabled);
+        canvas.dataset.mode = drawRegionFor ? "region" : activeTool;
     };
     const updateOrderControls = () => {
         const groupID = shapes[selected]?.groupID;
         const order = orders.get(groupID);
         const index = order?.indexOf(shapes[selected]?.id) ?? -1;
-        orderField.classList.toggle("fn__none", shapeSelect.value !== "edit" || selectedIDs.size !== 1 ||
+        orderField.classList.toggle("fn__none", selectedIDs.size !== 1 ||
             shapes.filter(shape => shape.groupID === groupID).length < 2);
         orderToggle.checked = !!order;
         stepNumber.textContent = index >= 0 ? `${index + 1} / ${order.length}` : "";
         orderUp.disabled = index <= 0;
         orderDown.disabled = index < 0 || index === order.length - 1;
+    };
+    const refreshSelection = () => {
+        selected = shapes.findIndex(shape => shape.id === [...selectedIDs].at(-1));
+        editingField = false;
+        labelField.classList.toggle("fn__none", selectedIDs.size !== 1);
+        labelInput.value = shapes[selected]?.label || "";
+        answerInput.value = shapes[selected]?.answer || "";
+        explanationInput.value = shapes[selected]?.explanationBlockID || "";
+        if (explanationSummary) {
+            explanationSummary.textContent = explanationSummaries.get(explanationInput.value) || "";
+        }
+        selectionTools?.classList.toggle("fn__none", selected < 0);
+        const selectedGroups = new Set(shapes.filter(shape => selectedIDs.has(shape.id)).map(shape => shape.groupID));
+        deleteButton.disabled = selected < 0;
+        mergeButton.disabled = selectedGroups.size < 2;
+        mergeButton.classList.toggle("fn__none", mergeButton.disabled);
+        const seenGroups = new Set<string>();
+        splitButton.disabled = !shapes.some(({groupID}) => {
+            if (!selectedGroups.has(groupID)) { return false; }
+            if (seenGroups.has(groupID)) { return true; }
+            seenGroups.add(groupID);
+            return false;
+        });
+        splitButton.classList.toggle("fn__none", splitButton.disabled);
+        updateRegionControls();
+        updateOrderControls();
+        redraw();
     };
     const select = (index: number, toggle = false) => {
         if (!toggle) {
@@ -4121,28 +4203,10 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
                 selectedIDs.add(id);
             }
         }
-        selected = shapes.findIndex(shape => shape.id === [...selectedIDs].at(-1));
-        editingField = false;
-        labelField.classList.toggle("fn__none", selectedIDs.size !== 1 || shapeSelect.value !== "edit");
-        labelInput.value = shapes[selected]?.label || "";
-        answerInput.value = shapes[selected]?.answer || "";
-        explanationInput.value = shapes[selected]?.explanationBlockID || "";
-        const selectedGroups = new Set(shapes.filter(shape => selectedIDs.has(shape.id)).map(shape => shape.groupID));
-        deleteButton.disabled = selected < 0;
-        mergeButton.disabled = selectedGroups.size < 2;
-        const seenGroups = new Set<string>();
-        splitButton.disabled = !shapes.some(({groupID}) => {
-            if (!selectedGroups.has(groupID)) { return false; }
-            if (seenGroups.has(groupID)) { return true; }
-            seenGroups.add(groupID);
-            return false;
-        });
-        updateRegionControls();
-        updateOrderControls();
-        redraw();
+        refreshSelection();
     };
     const fitWidth = () => Math.min(image.naturalWidth, viewport.clientWidth,
-        window.innerHeight * (document.fullscreenElement === element ? .8 : .48) * image.naturalWidth / image.naturalHeight);
+        viewport.clientHeight * image.naturalWidth / image.naturalHeight);
     const actualZoom = () => {
         const width = fitWidth();
         return width > 0 ? image.naturalWidth / width : 1;
@@ -4152,9 +4216,8 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         if (destroyed) {
             return;
         }
-        viewport.toggleAttribute("data-zoomed", zoom !== 1);
         const width = fitWidth();
-        image.style.width = zoom !== 1 && width > 0 ? `${width * zoom}px` : "";
+        image.style.width = width > 0 ? `${width * zoom}px` : "";
         zoomIn.disabled = zoom >= zoomLimit();
         zoomOut.disabled = zoom <= 1;
         zoomReset.disabled = zoom === 1;
@@ -4181,6 +4244,10 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
             `<option value="${escapeAttr(groupID)}">${index + 1}</option>`).join("")}`;
         if (groupOrder.includes(selected)) {
             groupSelect.value = selected;
+        }
+        if (groupLocations) {
+            groupLocations.innerHTML = groupOrder.map((id, index) =>
+                `<button type="button" class="b3-button b3-button--outline" data-image-group-location="${escapeAttr(id)}">${index + 1}</button>`).join("");
         }
     };
     const updateAfterEdit = () => {
@@ -4255,7 +4322,7 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         updateGroups();
         groupSelect.value = "";
         onChange(true);
-        redraw();
+        select(shapes.length - 1);
     };
     const finishPolygon = () => {
         if (polygon.length >= 3) {
@@ -4300,7 +4367,8 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         updateAfterEdit();
     };
     const keydown = (event: KeyboardEvent) => {
-        if (event.target === labelInput || event.target === answerInput || event.target === explanationInput ||
+        if (!element.contains(event.target as Node) ||
+            (event.target as HTMLElement)?.matches?.("input, textarea, [contenteditable=true]") ||
             element.classList.contains("fn__none") || event.altKey || !(event.ctrlKey || event.metaKey) ||
             event.key.toLowerCase() !== "z") {
             return;
@@ -4313,6 +4381,12 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
     };
     document.addEventListener("keydown", keydown, true);
     canvas.addEventListener("keydown", event => {
+        const tool = {v: "edit", r: "rectangle", o: "ellipse", p: "polygon"}[event.key?.toLowerCase()];
+        if (tool && !event.altKey && !event.ctrlKey && !event.metaKey && !event.isComposing && pointerID === undefined) {
+            changeTool(tool);
+            event.preventDefault();
+            event.stopPropagation();
+        }
         if (event.code === "Space") {
             spaceHeld = true;
             event.preventDefault();
@@ -4338,36 +4412,47 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         if (event.button !== 0 || pointerID !== undefined) {
             return;
         }
+        canvas.focus({preventScroll: true});
         const at = point(event);
-        if (!spaceHeld && shapeSelect.value === "polygon") {
-            polygon.push(at);
-            touchPolygonPoint = event.pointerType === "touch" ? event.pointerId : undefined;
-            polygonButton.disabled = polygon.length < 3;
-            redraw();
-            return;
-        }
-        if (spaceHeld || shapeSelect.value === "pan") {
+        const multi = event.shiftKey || multiButton.getAttribute("aria-pressed") === "true";
+        const editing = activeTool === "edit";
+        if (spaceHeld || activeTool === "pan") {
             pan = {x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop};
-        } else if (shapeSelect.value === "edit" && !drawRegionFor) {
-            const box = selected >= 0 ? bounds(shapes[selected]) : undefined;
+        } else if (drawRegionFor) {
+            start = current = at;
+        } else {
+            const box = selected >= 0 && polygon.length === 0 ? bounds(shapes[selected]) : undefined;
             const rect = canvas.getBoundingClientRect();
-            const multi = event.shiftKey || multiButton.getAttribute("aria-pressed") === "true";
             const handle = box && !multi && selectedIDs.size === 1 ? handles(box, rect.width, rect.height)
                 .find(item => Math.abs(at.x - item.x) * rect.width <= 9 && Math.abs(at.y - item.y) * rect.height <= 9) : undefined;
-            if (!handle) {
-                let index = shapes.length - 1;
-                while (index >= 0 && !contains(shapes[index], at)) {
-                    index--;
+            let hit = -1;
+            if (editing) {
+                hit = shapes.length - 1;
+                while (hit >= 0 && !contains(shapes[hit], at)) {
+                    hit--;
                 }
-                select(index, multi);
+            } else if (box && contains(shapes[selected], at)) {
+                hit = selected;
             }
-            if (selected < 0 || multi) {
+            if (handle || hit >= 0) {
+                if (!handle) {
+                    select(hit, multi);
+                }
+                if (multi) {
+                    return;
+                }
+                editDrag = {origin: at, shape: shapes[selected], handle};
+            } else if (activeTool === "polygon") {
+                polygon.push(at);
+                touchPolygonPoint = event.pointerType === "touch" ? event.pointerId : undefined;
+                polygonButton.disabled = polygon.length < 3;
+                redraw();
                 return;
+            } else {
+                start = current = at;
+                boxSelecting = editing;
+                extendSelection = multi;
             }
-            editDrag = {origin: at, shape: shapes[selected], handle};
-        } else {
-            start = at;
-            current = at;
         }
         pointerID = event.pointerId;
         canvas.setPointerCapture(event.pointerId);
@@ -4411,6 +4496,8 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         pointerID = undefined;
         start = undefined;
         current = undefined;
+        boxSelecting = false;
+        extendSelection = false;
         editDrag = undefined;
         pan = undefined;
         redraw();
@@ -4436,7 +4523,21 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
             onChange(true);
         } else if (start) {
             const region = dragBounds();
-            if (region.width >= .005 && region.height >= .005) {
+            if (boxSelecting) {
+                if (!extendSelection) {
+                    selectedIDs.clear();
+                }
+                if (region.width >= .005 && region.height >= .005) {
+                    shapes.forEach(shape => {
+                        const box = bounds(shape);
+                        if (box.x < region.x + region.width && box.x + box.width > region.x &&
+                            box.y < region.y + region.height && box.y + box.height > region.y) {
+                            selectedIDs.add(shape.id);
+                        }
+                    });
+                }
+                refreshSelection();
+            } else if (region.width >= .005 && region.height >= .005) {
                 if (drawRegionFor) {
                     if (shapes.some(shape => shape.groupID === drawRegionFor &&
                         !flashcardV2ImageRegionContains(region, bounds(shape)))) {
@@ -4449,7 +4550,7 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
                         onChange(true);
                     }
                 } else {
-                    addShape({type: shapeSelect.value as TFlashcardV2ImageShapeType, ...region});
+                    addShape({type: activeTool as TFlashcardV2ImageShapeType, ...region});
                 }
             }
         }
@@ -4481,17 +4582,50 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         viewport.scrollLeft -= dx;
         viewport.scrollTop -= dy;
     });
-    shapeSelect.addEventListener("change", () => {
+    const updateToolButtons = () => {
+        tools.forEach(button => {
+            const active = button.dataset.imageTool === activeTool;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("b3-button--primary", active);
+            button.classList.toggle("b3-button--outline", !active);
+        });
+    };
+    const changeTool = (tool: string) => {
+        activeTool = tool;
         clearPointer();
         polygon = [];
         drawRegionFor = undefined;
-        polygonButton.classList.toggle("fn__none", shapeSelect.value !== "polygon");
         polygonButton.disabled = true;
-        [deleteButton, multiButton, mergeButton, splitButton, drawRegionButton, resetRegionButton].forEach(button =>
-            button.classList.toggle("fn__none", shapeSelect.value !== "edit"));
+        updateToolButtons();
         select(-1);
-    });
+    };
+    tools.forEach(button => button.addEventListener("click", () => {
+        changeTool(button.dataset.imageTool);
+        canvas.focus({preventScroll: true});
+    }));
     groupSelect.addEventListener("change", redraw);
+    groupLocations?.addEventListener("click", event => {
+        const target = (event.target as HTMLElement).closest<HTMLElement>("[data-image-group-location]");
+        const index = shapes.findIndex(shape => shape.groupID === target?.dataset.imageGroupLocation);
+        if (index < 0) {
+            return;
+        }
+        select(index);
+        const box = bounds(shapes[index]);
+        const stage = image.parentElement;
+        viewport.scrollTo({
+            left: stage.offsetLeft + (box.x + box.width / 2) * image.clientWidth - viewport.clientWidth / 2,
+            top: stage.offsetTop + (box.y + box.height / 2) * image.clientHeight - viewport.clientHeight / 2,
+        });
+        if (window.innerWidth < 840) {
+            const options = groupLocations.closest("details");
+            if (options) {
+                options.open = false;
+            }
+        }
+        canvas.focus({preventScroll: true});
+    });
+    viewport.addEventListener("scroll", positionSelectionTools);
     polygonButton.addEventListener("click", finishPolygon);
     undoButton.addEventListener("click", undo);
     deleteButton.addEventListener("click", deleteShape);
@@ -4505,10 +4639,27 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
                 editingField = true;
             }
             shapes[selected] = {...shapes[selected], [field]: input.value.trim() || undefined};
+            if (field === "explanationBlockID" && explanationSummary) {
+                explanationSummary.textContent = explanationSummaries.get(input.value.trim()) || "";
+            }
             onChange(true);
         });
         input.addEventListener("blur", () => { editingField = false; });
     }
+    explanationSearch?.addEventListener("click", () => {
+        const shapeID = shapes[selected]?.id;
+        openFlashcardImageExplanationSearch((id, summary) => {
+            const index = shapes.findIndex(shape => shape.id === shapeID);
+            if (destroyed || index < 0) {
+                return;
+            }
+            record();
+            explanationSummaries.set(id, summary);
+            shapes[index] = {...shapes[index], explanationBlockID: id};
+            refreshSelection();
+            onChange(true);
+        });
+    });
     mergeButton.addEventListener("click", mergeSelected);
     splitButton.addEventListener("click", splitSelected);
     drawRegionButton.addEventListener("click", () => {
@@ -4591,6 +4742,8 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
     multiButton.addEventListener("click", () => {
         const enabled = multiButton.getAttribute("aria-pressed") === "true";
         multiButton.setAttribute("aria-pressed", String(!enabled));
+        multiButton.classList.toggle("b3-button--primary", !enabled);
+        multiButton.classList.toggle("b3-button--outline", enabled);
         if (enabled) {
             select(selected);
         }
@@ -4599,12 +4752,22 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
     zoomOut.addEventListener("click", () => changeZoom(zoom - .5));
     zoomReset.addEventListener("click", () => changeZoom(1));
     originalButton.addEventListener("click", () => changeZoom(actualZoom()));
-    fullscreenButton.classList.toggle("fn__none", !document.fullscreenEnabled);
-    fullscreenButton.addEventListener("click", () => {
-        const change = document.fullscreenElement === element ? document.exitFullscreen() : element.requestFullscreen();
-        void change.catch(error => console.error("Image editor fullscreen failed", error));
+    const toggleExpanded = (expanded: boolean) => {
+        imageDialog?.toggleAttribute("data-image-expanded", expanded);
+        fullscreenButton.setAttribute("aria-pressed", String(expanded));
+        const lang = window.siyuan.languages;
+        fullscreenButton.setAttribute("aria-label", expanded ? lang.exitFullscreen : lang.fullscreen);
+        fullscreenButton.querySelector("use")?.setAttribute("xlink:href", expanded ? "#iconFullscreenExit" : "#iconFullscreen");
+    };
+    fullscreenButton.addEventListener("click", () => toggleExpanded(fullscreenButton.getAttribute("aria-pressed") !== "true"));
+    element.addEventListener("keydown", event => {
+        const key = event as KeyboardEvent;
+        if (key.key === "Escape" && fullscreenButton.getAttribute("aria-pressed") === "true") {
+            toggleExpanded(false);
+            key.preventDefault();
+            key.stopPropagation();
+        }
     });
-    document.addEventListener("fullscreenchange", layoutImage);
     viewport.addEventListener("wheel", event => {
         if (event.ctrlKey || event.metaKey) {
             event.preventDefault();
@@ -4616,6 +4779,8 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
             viewport.scrollLeft += event.deltaY;
         }
     }, {passive: false});
+    updateToolButtons();
+    updateRegionControls();
     image.addEventListener("load", layoutImage);
     window.addEventListener("resize", layoutImage);
     const observer = new ResizeObserver(redraw);
@@ -4645,7 +4810,7 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
                 ...(regions.has(groupID) ? {visibleRegion: regions.get(groupID)} : {}),
                 ...(orders.has(groupID) ? {stepOrder: orders.get(groupID)} : {}),
             })),
-            frontMode: frontMode.value,
+            frontMode: frontMode.checked ? "hideAllAnswerOne" : "hideCurrent",
         }),
         hasShapes: () => shapes.length > 0,
         redraw,
@@ -4656,9 +4821,9 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
             viewportObserver.disconnect();
             cancelAnimationFrame(frame);
             image.removeEventListener("load", layoutImage);
+            viewport.removeEventListener("scroll", positionSelectionTools);
             window.removeEventListener("resize", layoutImage);
             document.removeEventListener("keydown", keydown, true);
-            document.removeEventListener("fullscreenchange", layoutImage);
         },
     };
 };
@@ -4730,29 +4895,45 @@ ${newInlineTargets.length > 0 ? `<div class="card__v2-advanced-section-action"><
 <div class="card__v2-advanced-section-action"><button data-type="addClozeGroup" class="b3-button b3-button--outline"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.group}</button></div>
 </div>`;
                 const imageEditorHTML = imageSource ? `<div data-type="imageEditor" class="fn__none card__v2-advanced-section">
-<div class="card__v2-advanced-image-toolbar">
-    <select data-type="imageShape" class="b3-select">
-        <option value="rectangle">${window.siyuan.languages.flashcardRectangle}</option>
-        <option value="ellipse">${window.siyuan.languages.flashcardEllipse}</option>
-        <option value="polygon">${window.siyuan.languages.flashcardPolygon}</option>
-        <option value="edit">${window.siyuan.languages.edit}</option>
-        <option value="pan">${window.siyuan.languages.move}</option>
-    </select>
+<div class="card__v2-advanced-image-toolbar card__v2-image-tools">
+    ${[
+        ["edit", window.siyuan.languages.flashcardImageSelectTool, "V"],
+        ["rectangle", window.siyuan.languages.flashcardRectangle, "R"],
+        ["ellipse", window.siyuan.languages.flashcardEllipse, "O"],
+        ["polygon", window.siyuan.languages.flashcardPolygon, "P"],
+        ["pan", window.siyuan.languages.move, "Space"],
+    ].map(([tool, label, key]) => `<button type="button" class="b3-button ${tool === "rectangle" ? "b3-button--primary" : "b3-button--outline"} ariaLabel" data-image-tool="${tool}" aria-pressed="${tool === "rectangle"}" aria-keyshortcuts="${key}" aria-label="${escapeAttr(label + " (" + key + ")")}">${label}</button>`).join("")}
     <span class="fn__space"></span>
-    <label class="fn__flex-center">${window.siyuan.languages.group}<span class="fn__space"></span><select data-type="imageGroup" class="b3-select"><option value="">+</option></select></label>
-    <span class="fn__space"></span>
-    <button data-type="finishPolygon" class="b3-button b3-button--outline fn__none" disabled>${window.siyuan.languages.confirm}</button>
-    <button data-type="selectImageShapes" class="b3-button b3-button--outline fn__none" aria-pressed="false">${window.siyuan.languages.multiSelect}</button>
-    <button data-type="mergeImageShapes" class="b3-button b3-button--outline fn__none" disabled>${window.siyuan.languages.merge}</button>
-    <button data-type="splitImageShapes" class="b3-button b3-button--outline fn__none" disabled>${window.siyuan.languages.split}</button>
-    <button data-type="deleteImageShape" class="b3-button b3-button--outline fn__none" disabled>${window.siyuan.languages.delete}</button>
-    <span class="fn__space"></span>
-    <button data-type="undoImageShape" class="b3-button b3-button--outline">${window.siyuan.languages.undo}</button>
+    <button type="button" data-type="finishPolygon" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.confirm}</button>
+    <button type="button" data-type="selectImageShapes" class="b3-button b3-button--outline" aria-pressed="false">${window.siyuan.languages.multiSelect}</button>
+    <button type="button" data-type="undoImageShape" class="b3-button b3-button--outline">${window.siyuan.languages.undo}</button>
+    ${/^assets\//.test(imageSource.assetID) ? `<button type="button" data-type="recognizeImageMasks" class="b3-button b3-button--outline"><svg aria-hidden="true"><use xlink:href="#iconOCR"></use></svg>${window.siyuan.languages.performOCR}</button>` : ""}
 </div>
+<div class="card__v2-image-viewport">
+    <div class="card__v2-image-editor">
+        <img src="${escapeAttr(imageSource.assetID)}" alt=""><canvas tabindex="0" aria-label="${escapeAttr(window.siyuan.languages.flashcardImageOcclusion)}"></canvas>
+        <div class="card__v2-image-selection-tools fn__none">
+            <button type="button" data-type="drawImageRegion" class="b3-button b3-button--outline" aria-pressed="false" disabled>${window.siyuan.languages.flashcardDrawImageRegion}</button>
+            <button type="button" data-type="resetImageRegion" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.flashcardResetImageRegion}</button>
+            <button type="button" data-type="mergeImageShapes" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.merge}</button>
+            <button type="button" data-type="splitImageShapes" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.flashcardImageSplitGroups}</button>
+            <button type="button" data-type="deleteImageShape" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.delete}</button>
+        </div>
+    </div>
+</div>
+<details class="card__v2-details card__v2-image-options"${window.innerWidth >= 840 ? " open" : ""}>
+<summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.config}</span></summary>
+<div class="card__v2-image-options-body">
+<label class="fn__flex-center">${window.siyuan.languages.group}<span class="fn__space"></span><select data-type="imageGroup" class="b3-select"><option value="">+</option></select></label>
+<div data-type="imageGroupLocations" class="card__v2-image-group-locations" role="group" aria-label="${escapeAttr(window.siyuan.languages.group)}"></div>
 <div data-type="imageMaskLabelField" class="card__v2-image-mask-fields fn__none">
     <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardImageMaskLabel}</div><input type="text" class="b3-text-field fn__block"></label>
     <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardTypedAnswer}</div><input data-type="imageMaskAnswer" type="text" maxlength="2048" class="b3-text-field fn__block"></label>
-    <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardImageExplanationBlock}</div><input data-type="imageMaskExplanation" type="text" class="b3-text-field fn__block" spellcheck="false" autocomplete="off"></label>
+    <div>
+        <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardImageExplanationBlock}</div><input data-type="imageMaskExplanation" type="text" class="b3-text-field fn__block" spellcheck="false" autocomplete="off"></label>
+        <button type="button" data-type="searchImageExplanation" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardImageSearchExplanation}</button>
+        <div data-type="imageExplanationSummary" class="b3-label__text"></div>
+    </div>
 </div>
 <div data-type="imageStepOrder" class="card__v2-advanced-image-toolbar card__v2-image-step-order fn__none">
     <label class="fn__flex-center"><input class="b3-switch" type="checkbox"><span class="fn__space"></span><span>${window.siyuan.languages.flashcardImageSequential}</span></label>
@@ -4762,23 +4943,19 @@ ${newInlineTargets.length > 0 ? `<div class="card__v2-advanced-section-action"><
         <button type="button" data-type="imageStepDown" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.moveToDown)}"><svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg></button>
     </div>
 </div>
-<div class="card__v2-advanced-image-toolbar">
-    <button type="button" data-type="drawImageRegion" class="b3-button b3-button--outline fn__none" aria-pressed="false" disabled>${window.siyuan.languages.flashcardDrawImageRegion}</button>
-    <button type="button" data-type="resetImageRegion" class="b3-button b3-button--outline fn__none" disabled>${window.siyuan.languages.flashcardResetImageRegion}</button>
-    ${/^assets\//.test(imageSource.assetID) ? `<button type="button" data-type="recognizeImageMasks" class="b3-button b3-button--outline"><svg aria-hidden="true"><use xlink:href="#iconOCR"></use></svg>${window.siyuan.languages.performOCR}</button>` : ""}
+<label class="b3-label">
+    <span class="fn__flex-center"><input data-type="imageFrontMode" class="b3-switch" type="checkbox"><span class="fn__space"></span><span>${window.siyuan.languages.flashcardImageHideOtherMasks}</span></span>
+    <span class="b3-label__text">${window.siyuan.languages.flashcardImageHideOtherMasksTip}</span>
+</label>
 </div>
-<select data-type="imageFrontMode" class="b3-select fn__block">
-    <option value="hideAllAnswerOne">${window.siyuan.languages.flashcardImageHideAll}</option>
-    <option value="hideCurrent">${window.siyuan.languages.flashcardImageHideCurrent}</option>
-</select>
-<div class="card__v2-advanced-image-toolbar">
+</details>
+<div class="card__v2-advanced-image-toolbar card__v2-image-zoom">
     <button data-type="zoomImageOut" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.zoomOut)}" disabled><svg aria-hidden="true"><use xlink:href="#iconZoomOut"></use></svg></button>
     <button data-type="resetImageZoom" class="b3-button b3-button--text ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.fitImage)}" disabled>100%</button>
     <button data-type="actualImageSize" class="b3-button b3-button--outline">100%</button>
     <button data-type="zoomImageIn" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.zoomIn)}"><svg aria-hidden="true"><use xlink:href="#iconZoomIn"></use></svg></button>
-    <button data-type="fullscreenImageEditor" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.fullscreen)}"><svg aria-hidden="true"><use xlink:href="#iconFullscreen"></use></svg></button>
+    <button type="button" data-type="fullscreenImageEditor" class="block__icon block__icon--show ariaLabel" aria-pressed="false" aria-label="${escapeAttr(window.siyuan.languages.fullscreen)}"><svg aria-hidden="true"><use xlink:href="#iconFullscreen"></use></svg></button>
 </div>
-<div class="card__v2-image-viewport"><div class="card__v2-image-editor"><img src="${escapeAttr(imageSource.assetID)}" alt=""><canvas tabindex="0"></canvas></div></div>
 </div>` : "";
                 const choiceEditorHTML = blockIDs.length >= 3 ? `<div data-type="choiceEditor" class="fn__none card__v2-advanced-section">
 <div class="b3-label b3-label--inner card__v2-advanced-field"><div class="b3-label__text">${window.siyuan.languages.flashcardChoiceQuestion}</div>${escapeHtml(flashcardV2BlockText(blockIDs[0], doms[blockIDs[0]] || ""))}</div>
@@ -4806,8 +4983,9 @@ ${typedFuzzyEnabled ? `<div class="b3-label__text ft__on-surface">${window.siyua
                 const draftPreview = new FlashcardV2DraftPreview();
                 const dialog = new Dialog({
                     title: window.siyuan.languages.configGroupAdvanced,
-                    width: isMobile() ? "96vw" : "720px",
-                    height: blockIDs.length >= 3 ? "82vh" : undefined,
+                    width: imageSource ? `var(--card-image-dialog-width, ${isMobile() ? "96vw" : "720px"})` :
+                        isMobile() ? "96vw" : "720px",
+                    height: imageSource ? "var(--card-image-dialog-height, auto)" : blockIDs.length >= 3 ? "82vh" : undefined,
                     containerClassName: "card__v2-advanced-dialog",
                     beforeClose: () => { draftPreview.close(); return true; },
                     destroyCallback: () => imageEditor?.destroy(),
@@ -4949,6 +5127,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     const clozeMode = modeElement.value === "cloze";
                     const imageMode = modeElement.value === "imageOcclusion";
                     const choiceMode = modeElement.value === "choiceSingle" || modeElement.value === "choiceMultiple";
+                    dialog.element.querySelector(".card__v2-advanced-dialog")?.toggleAttribute("data-image-mode", imageMode);
                     clozeElement.classList.toggle("fn__none", !clozeMode);
                     imageElement?.classList.toggle("fn__none", !imageMode);
                     choiceElement?.classList.toggle("fn__none", !choiceMode);
@@ -5125,6 +5304,13 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         const onSaved = () => {
                             saved = true;
                             markFlashcardV2SourceBlock(payload.blockIDs[0]);
+                            if (!edit && payload.imageConfig) {
+                                const showOther = payload.imageConfig.frontMode === "hideCurrent";
+                                if (showOther !== !!window.siyuan.config.flashcard.showOtherImageMasks) {
+                                    void flashcardConfigApi.patch("showOtherImageMasks", showOther)
+                                        .catch(error => console.error("Flashcard image preference save failed", error));
+                                }
+                            }
                             dialog.destroy();
                             callback?.();
                         };
@@ -5160,7 +5346,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
 };
 
 const openFlashcardV2AdvancedSourcePicker = (blockIDs: string[], candidates: IFlashcardV2AdvancedCandidate[],
-    callback?: () => void, clozeDraft?: IFlashcardV2ClozeDraft) => {
+    callback?: () => void, clozeDraft?: IFlashcardV2ClozeDraft, imageAsset?: string) => {
     const dialog = new Dialog({
         title: window.siyuan.languages.configGroupAdvanced,
         width: isMobile() ? "92vw" : "520px",
@@ -5186,7 +5372,7 @@ ${candidates.map((candidate, index) => `<li><button type="button" data-candidate
         const candidateIndex = item.dataset.candidateIndex;
         dialog.destroy();
         if (candidateIndex === undefined) {
-            openFlashcardV2AdvancedSourceEditor(blockIDs, undefined, callback, undefined,
+            openFlashcardV2AdvancedSourceEditor(blockIDs, undefined, callback, imageAsset,
                 clozeDraft ? "cloze" : undefined, clozeDraft);
         } else {
             openFlashcardV2AdvancedSourceEditor(blockIDs, candidates[Number(candidateIndex)].edit, callback,
@@ -5195,8 +5381,19 @@ ${candidates.map((candidate, index) => `<li><button type="button" data-candidate
     });
 };
 
-export const openFlashcardV2ImageSource = (blockID: string, asset: string) =>
-    openFlashcardV2AdvancedSourceEditor([blockID], undefined, undefined, asset);
+export const openFlashcardV2ImageSource = (blockID: string, asset: string) => {
+    ensureFlashcardV2(() => {
+        void loadFlashcardV2ImageCandidates(blockID, asset).then(candidates => {
+            if (!candidates) {
+                showMessage(window.siyuan.languages.flashcardLoadFailed);
+            } else if (candidates.length > 1) {
+                openFlashcardV2AdvancedSourcePicker([blockID], candidates, undefined, undefined, asset);
+            } else {
+                openFlashcardV2AdvancedSourceEditor([blockID], candidates[0]?.edit, undefined, asset);
+            }
+        });
+    });
+};
 
 export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: string, writable: boolean) => {
     const lang = window.siyuan.languages;
@@ -5217,6 +5414,7 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: str
                 return;
             }
             const menu = new Menu();
+            const showImageMasks = isMobile() || window.matchMedia("(any-pointer: coarse)").matches;
             const sources = new Map<string, IFlashcardSearchResult[]>();
             for (const card of data?.cards || []) {
                 if (card.sourceBlockID !== blockID || card.sourceStatus !== "active" ||
@@ -5242,6 +5440,22 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: str
                     icon: "iconPreview",
                     click: () => openFlashcardV2Preview(active.map(card => card.card.id)),
                 }];
+                if (showImageMasks && sourceType === "image-occlusion") {
+                    items.push({
+                        label: lang.flashcardImageShowMasks,
+                        icon: "iconImage",
+                        click: () => {
+                            void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {
+                                const config = candidate?.edit.generationConfig;
+                                const image = Array.from(anchor.closest("[data-node-id]")?.querySelectorAll<HTMLImageElement>(
+                                    "img[data-src]") || []).find(item => item.getAttribute("data-src") === config?.assetID);
+                                if (image) {
+                                    showFlashcardImageOutline(image, config.shapes || []);
+                                }
+                            });
+                        },
+                    });
+                }
                 if (writable) {
                     if (sourceType === "qa") {
                         const directions = [

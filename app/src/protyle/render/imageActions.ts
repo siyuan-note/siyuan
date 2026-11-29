@@ -1,4 +1,4 @@
-import {canCreateFlashcardFromImage, createFlashcardFromImage} from "../../card/flashcardV2ImageEntry";
+import {bindFlashcardImageOutline, canCreateFlashcardFromImage, createFlashcardFromImage} from "../../card/flashcardV2ImageEntry";
 import {Constants} from "../../constants";
 import {copyImageOCRText, openImageOCR} from "../../asset/imageOCR";
 import {isEncryptedBox} from "../../util/pathName";
@@ -9,6 +9,7 @@ import {copyPNGByLink} from "../../menus/util";
 const boundImageActions = new WeakSet<HTMLElement>();
 const boundImages = new WeakSet<HTMLImageElement>();
 const flashcardImages = new WeakSet<HTMLImageElement>();
+const outlineImages = new WeakSet<HTMLImageElement>();
 const requests = new WeakMap<HTMLImageElement, AbortController>();
 
 const updateActionCorners = (actions: Element) => {
@@ -36,6 +37,10 @@ const canShowImageAction = (image: HTMLImageElement) => !window.siyuan.isPublish
 
 export const renderImageActions = (root: Element) => {
     root.querySelectorAll<HTMLImageElement>(".img img").forEach(image => {
+        if (!outlineImages.has(image)) {
+            outlineImages.add(image);
+            bindFlashcardImageOutline(image);
+        }
         renderCopyImageAction(image);
         renderFlashcardImageAction(image);
         requests.get(image)?.abort();

@@ -368,10 +368,10 @@
   > .protyle-breadcrumb__bar {
     flex: 1;
     min-width: 0;
+  }
 
-    + .protyle-breadcrumb__space {
-      flex: 0 0 8px;
-    }
+  > .protyle-breadcrumb__bar:not(.fn__none) + .protyle-breadcrumb__space {
+    flex: 0 0 8px;
   }
 
   &__space {

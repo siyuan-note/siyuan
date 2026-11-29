@@ -349,6 +349,7 @@ func settingFlashcardPayload(value *conf.Flashcard) *apicontract.SettingFlashcar
 	result.AnkiConnectEnabled = value.AnkiConnectEnabled
 	result.AnkiConnectLocalWithoutKey = value.AnkiConnectLocalWithoutKey
 	result.AnkiConnectNotebook = value.AnkiConnectNotebook
+	result.ShowOtherImageMasks = value.ShowOtherImageMasks
 	result.OpenMode = value.OpenMode
 	result.NewCardLimit = value.NewCardLimit
 	result.ReviewCardLimit = value.ReviewCardLimit

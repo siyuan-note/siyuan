@@ -421,7 +421,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Type / in a paragraph and choose “Image occlusion”. Select an image or drop it into the dialog to insert it and open the mask editor. Select a mask to enter an optional typed answer or the ID of an explanation block in a regular notebook. Revealing that mask checks your answer and displays its linked explanation. You can jump to the original block. Rate the card after revealing its last mask."
+					"Data": "Type / in a paragraph and choose “Image occlusion”. Choose, drop, or paste an image in the dialog to insert it and open the mask editor. Select a mask to enter an optional typed answer. Search for an explanation block in a regular notebook or paste its ID. Revealing the mask checks your answer and shows the linked explanation. You can jump to the original block. Rate the card after revealing its last mask."
 				}
 			]
 		},
@@ -1553,7 +1553,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open image occlusion from a document image's toolbar or menu. Zoom and Move help you inspect the image; in Edit mode, move, resize, or rotate masks, delete them, or undo a change."
+					"Data": "Open image occlusion from the image toolbar or menu to continue editing its existing masks. If several sources use the image, choose one. Hover over the image or focus its toolbar to see mask outlines in the document. On a touch screen, open the flashcard badge and choose “Show image masks”."
 				}
 			]
 		},
@@ -1567,7 +1567,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Combine selected masks into the current group or split a group into separate cards. When revealing a group step by step, rate it after the last reveal. With local OCR configured, recognized text boxes can become masks."
+					"Data": "Adjust a new mask immediately by dragging it or its handles. With Select active, drag from an empty spot to select multiple masks. Use the toolbar next to the selection to merge, split, delete, or adjust the review area. In Settings, click a group number to jump to it. With the canvas focused, press V for Select, R for Rectangle, O for Ellipse, P for Polygon, or hold Space to pan. When revealing a group step by step, rate it after the last reveal. With local OCR configured, recognized text boxes can become masks."
 				}
 			]
 		},
@@ -1581,7 +1581,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Add a hint to a selected mask to show it on the question side. Set a review area around all masks in the group to limit both review and zoom to that area; Show full image clears it."
+					"Data": "Add a hint to a selected mask to show it on the question side. Set a review area around all masks in the group to limit both review and zoom to that area; Show full image clears it. “Hide other masks during review” controls whether the other masked areas are visible as clues. The last saved choice for a new image source becomes the default for the next new source."
 				}
 			]
 		},

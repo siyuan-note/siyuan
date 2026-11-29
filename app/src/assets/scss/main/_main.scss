@@ -136,7 +136,8 @@ body.body--harmony {
   }
 
   .fullscreen > .protyle-breadcrumb,
-  .fullscreen > .block__icons {
+  .fullscreen > .block__icons,
+  .fullscreen > .card__v2-session-header {
     padding-right: calc(var(--harmony-window-controls-inset) + 8px);
     min-height: var(--harmony-window-controls-bottom);
   }
@@ -399,7 +400,8 @@ html.window-controls-overlay {
     }
 
     .fullscreen > .protyle-breadcrumb,
-    .fullscreen > .block__icons {
+    .fullscreen > .block__icons,
+    .fullscreen > .card__v2-session-header {
       padding-right: calc(var(--b3-window-controls-width) + 8px);
       min-height: var(--b3-window-controls-height);
     }

@@ -470,30 +470,22 @@
 
   &__v2-image-viewport {
     position: relative;
-    max-height: 48vh;
+    grid-area: canvas;
+    display: flex;
+    align-items: safe center;
+    justify-content: safe center;
+    min-width: 0;
+    min-height: 0;
     overflow: auto;
-
-    &[data-zoomed] > .card__v2-image-editor {
-      max-width: none;
-
-      > img {
-        max-width: none;
-        max-height: none;
-      }
-    }
   }
 
   &__v2-image-editor {
     position: relative;
-    display: table;
-    max-width: 100%;
-    margin: 0 auto;
+    flex: none;
     user-select: none;
 
     > img {
       display: block;
-      max-width: 100%;
-      max-height: 48vh;
       pointer-events: none;
     }
 
@@ -1117,6 +1109,20 @@
       min-height: 0;
       overflow: hidden;
     }
+
+    &[data-image-mode] {
+      --card-image-dialog-width: min(96vw, 1180px);
+      --card-image-dialog-height: 88dvh;
+      max-width: 96vw;
+      max-height: 96dvh;
+    }
+
+    &[data-image-mode][data-image-expanded] {
+      --card-image-dialog-width: 100vw;
+      --card-image-dialog-height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
+    }
   }
 
   &__v2-management {
@@ -1669,15 +1675,95 @@
   pointer-events: none;
 }
 
-[data-type="imageEditor"]:fullscreen {
-  box-sizing: border-box;
-  padding: 16px;
-  background: var(--b3-theme-background);
+.card__v2-advanced > [data-type="imageEditor"]:not(.fn__none) {
+  display: grid;
+  position: relative;
+  flex: 1 0 210px;
+  grid-template:
+    "tools tools" auto
+    "canvas options" minmax(0, 1fr)
+    "zoom options" auto / minmax(0, 1fr) minmax(12rem, 25%);
+  min-width: 0;
+  min-height: 0;
 
-  .card__v2-image-viewport,
-  .card__v2-image-viewport:not([data-zoomed]) img {
-    max-height: 80dvh;
+  @media (max-width: 839px) {
+    grid-template:
+      "tools" auto
+      "canvas" minmax(0, 1fr)
+      "zoom" auto / minmax(0, 1fr);
   }
+}
+
+.card__v2-image-tools {
+  grid-area: tools;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-block: 2px;
+
+  > * {
+    flex-shrink: 0;
+  }
+}
+
+.card__v2-image-zoom {
+  grid-area: zoom;
+  padding-inline-end: 5rem;
+}
+
+.card__v2-image-options {
+  grid-area: options;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+
+  @media (max-width: 839px) {
+    position: absolute;
+    z-index: 2;
+    inset-inline: 8px;
+    inset-block-end: 48px;
+    max-height: 55%;
+    background: var(--b3-theme-surface);
+
+    &:not([open]) {
+      inset-inline-start: auto;
+      inset-block-end: 8px;
+    }
+  }
+}
+
+.card__v2-image-options-body,
+.card__v2-image-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
+.card__v2-image-group-locations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.card__v2-image-selection-tools {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: min(75vw, 24rem);
+  padding: 4px;
+  background: var(--b3-theme-surface);
+  border: 1px solid var(--b3-border-color);
+  border-radius: var(--b3-border-radius);
+  box-shadow: var(--b3-dialog-shadow);
+}
+
+.card__v2-image-outline {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+  color: var(--b3-theme-primary);
 }
 
 @keyframes flashcard-reveal-target {

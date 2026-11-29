@@ -1133,6 +1133,8 @@ declare namespace Config {
         ankiConnectLocalWithoutKey: boolean;
         /** 第三方卡片正文的普通笔记本 ID */
         ankiConnectNotebook: string;
+        /** 新建图片遮挡卡复习时是否显示其他遮挡区域，默认为 false。 */
+        showOtherImageMasks: boolean;
         /** 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
         openMode: number;
         /**

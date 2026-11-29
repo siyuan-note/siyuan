@@ -53441,6 +53441,16 @@
             }
           ]
         },
+        "showOtherImageMasks": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "superBlock": {
           "anyOf": [
             {
@@ -59255,6 +59265,9 @@
         "reviewMode": {
           "type": "integer"
         },
+        "showOtherImageMasks": {
+          "type": "boolean"
+        },
         "superBlock": {
           "type": "boolean"
         },
@@ -59278,6 +59291,7 @@
         "requestRetention",
         "reviewCardLimit",
         "reviewMode",
+        "showOtherImageMasks",
         "superBlock",
         "weights"
       ],
@@ -59430,6 +59444,16 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "showOtherImageMasks": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"

@@ -140,6 +140,30 @@ func TestAPIContractSettingImageDisplayCompatibility(t *testing.T) {
 	})
 }
 
+func TestAPIContractSettingFlashcardImageDefault(t *testing.T) {
+	previousConf, previousReadOnly := model.Conf, util.ReadOnly
+	model.Conf = model.NewAppConf()
+	util.ReadOnly = true
+	t.Cleanup(func() { model.Conf, util.ReadOnly = previousConf, previousReadOnly })
+
+	for _, step := range []struct {
+		body      string
+		showOther bool
+	}{
+		{`{"flashcard":{"showOtherImageMasks":true}}`, true},
+		{`{"flashcard":{"reviewMode":2}}`, true},
+		{`{"flashcard":{"showOtherImageMasks":null}}`, false},
+	} {
+		code, message, _ := settingContractRequest(t, "patch", patchSetting, step.body)
+		if code != 0 || model.Conf.Flashcard.Load().ShowOtherImageMasks != step.showOther {
+			t.Fatalf("image mask default patch %s: code=%d message=%s", step.body, code, message)
+		}
+	}
+	if model.Conf.Flashcard.Load().ReviewMode != 2 {
+		t.Fatal("image mask default patch changed another setting")
+	}
+}
+
 func TestAPIContractSettingImageDisplayUpdates(t *testing.T) {
 	previousConf, previousReadOnly, previousMarkdown := model.Conf, util.ReadOnly, util.MarkdownSettings.Load()
 	model.Conf = model.NewAppConf()

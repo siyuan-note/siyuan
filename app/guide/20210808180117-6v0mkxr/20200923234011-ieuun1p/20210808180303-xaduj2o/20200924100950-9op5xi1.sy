@@ -6267,7 +6267,13 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Starts normal review for the focused block and its descendants, or for the whole document in the regular view"
+								}
+							]
 						}
 					]
 				},

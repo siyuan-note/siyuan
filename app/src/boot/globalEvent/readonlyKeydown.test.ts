@@ -474,3 +474,49 @@ test("document shortcuts use summary titles and document-specific empty labels",
         }
     }
 });
+
+test("flashcard shortcut reviews a focused block and keeps the whole document scope in the regular view", () => {
+    const bindings = new Proxy({}, {get: (_target, key) => key});
+    const config = {readonly: false, keymap: {general: bindings, editor: {general: bindings}}};
+    const calls: unknown[][] = [];
+    const keydown = loadFunction("src/boot/globalEvent/keydown.ts", "documentKeydown", {
+        window: {siyuan: {config}},
+        matchHotKey: (binding: string, event: {key: string}) => binding === event.key,
+        isEncryptedBox: (notebookId: string) => notebookId === "encrypted",
+        getDocDisplayName: (name: string) => name,
+        openCardByScope: (_app: unknown, ...args: unknown[]) => calls.push(args),
+        openFlashcardV2BlockScope: (_app: unknown, ...args: unknown[]) => calls.push(args),
+    });
+    const protyle = {block: {id: "heading", rootID: "doc", showAll: true}, notebookId: "ordinary",
+        options: {backlinkData: undefined as object | undefined}, lite: false, title: {getText: () => "Document"},
+        wysiwyg: {element: {dataset: {docType: "NodeHeading"}}}};
+    const press = (repeat = false) => {
+        const event = Object.assign(keyboardEvent("spaceRepetition"), {repeat});
+        const handled = keydown({}, event, protyle, null, false);
+        assert.equal(event.defaultPrevented, Boolean(handled));
+        return handled;
+    };
+    assert.equal(press(), true);
+    assert.equal(press(true), true);
+    protyle.block.showAll = false;
+    assert.equal(press(), true);
+    protyle.block.showAll = true;
+    protyle.block.id = "doc";
+    assert.equal(press(), true);
+    protyle.block.id = "list-item";
+    protyle.wysiwyg.element.dataset.docType = "NodeListItem";
+    assert.equal(press(), true);
+    protyle.options.backlinkData = {};
+    assert.equal(press(), true);
+    protyle.options.backlinkData = undefined;
+    protyle.notebookId = "encrypted";
+    assert.equal(press(), false);
+    protyle.notebookId = "ordinary";
+    config.readonly = true;
+    assert.equal(press(), false);
+    assert.deepEqual(calls, [
+        ["heading", "NodeHeading", "directReview"], ["doc", "doc", "Document", true],
+        ["doc", "doc", "Document", true], ["list-item", "NodeListItem", "directReview"],
+        ["doc", "doc", "Document", true],
+    ]);
+});

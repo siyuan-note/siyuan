@@ -6286,7 +6286,13 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "聚焦块时直接正常复习该块及其子块，普通文档视图复习整篇"
+								}
+							]
 						}
 					]
 				},

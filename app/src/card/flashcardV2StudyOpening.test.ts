@@ -40,6 +40,51 @@ test("scoped review options and statistics use the selected notebook or document
     ]);
 });
 
+test("block review shortcut starts normal review directly with the same scope as the menu", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const start = source.indexOf("export const openFlashcardV2BlockScope");
+    const scope = compile(source.slice(start, source.indexOf("export const openFlashcardV2ReviewPicker", start)));
+    const exports: Record<string, (...args: unknown[]) => unknown> = {};
+    const app = {};
+    const calls: unknown[][] = [];
+    const dialogs: unknown[] = [];
+    const blockIDs = ["heading", "folded-child"];
+    const query = {blockIDs};
+    let pending: Promise<void>;
+    let scopeAvailable = true;
+    runInNewContext(scope, {
+        exports, window: {siyuan: {dialogs, languages: {flashcardReviewSubtree: "Block review"}}},
+        Constants: {DIALOG_OPENCARD: "openCard"},
+        ensureFlashcardV2: (action: () => Promise<void>) => { pending = action(); },
+        getFlashcardV2BlockScope: async (id: string, type: string) => {
+            assert.equal(id, "heading");
+            assert.equal(type, "NodeHeading");
+            return scopeAvailable ? blockIDs : undefined;
+        },
+        flashcardManagementQuery: ({blockIDs: ids}: typeof query) => {
+            assert.equal(ids, blockIDs);
+            return query;
+        },
+        openFlashcardV2ReviewSetSession: (...args: unknown[]) => calls.push(["menu", ...args]),
+        openFlashcardV2ReviewSession: (...args: unknown[]) => calls.push(["direct", ...args.slice(0, 3), {...args[3] as object}]),
+    });
+    const open = async (mode: string) => {
+        exports.openFlashcardV2BlockScope(app, "heading", "NodeHeading", mode);
+        await pending;
+    };
+    await open("directReview");
+    await open("review");
+    dialogs.push({element: {getAttribute: (): null => null, hasAttribute: (name: string) => name === "data-flashcard-v2-review"}});
+    await open("directReview");
+    dialogs.length = 0;
+    scopeAvailable = false;
+    await open("directReview");
+    assert.deepEqual(calls, [
+        ["direct", app, "", "Block review", {reviewMode: "normal", query}],
+        ["menu", app, "", "Block review", "normal", query],
+    ]);
+});
+
 test("tab and split success notify separately from serializable review options; failures do not notify", async () => {
     for (const mode of [1, 2]) {
         for (const outcome of ["tab", "inactive", "hidden", "detached", "empty", "reject"]) {

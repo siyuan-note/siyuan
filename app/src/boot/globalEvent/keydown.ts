@@ -54,6 +54,7 @@ import {setZoom} from "../../layout/topBar";
 /// #endif
 import {openHistory} from "../../history/history";
 import {openCard, openCardByScope} from "../../card/openCard";
+import {openFlashcardV2BlockScope} from "../../card/flashcardV2";
 import {lockScreen} from "../../dialog/processSystem";
 import {isWindow} from "../../util/functions";
 import {reloadProtyle} from "../../protyle/util/reload";
@@ -243,8 +244,15 @@ const documentKeydown = (app: App, event: KeyboardEvent, protyle: IProtyle, rang
     }
     if (!isFileFocus && matchHotKey(window.siyuan.config.keymap.editor.general.spaceRepetition, event) &&
         !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
-        openCardByScope(app, "doc", protyle.block.rootID,
-            getDocDisplayName(protyle.title?.getText() ?? "", !protyle.title?.getText().trim()), true);
+        const {id, rootID, showAll} = protyle.block;
+        if (showAll && id && id !== rootID && !protyle.options.backlinkData && !protyle.lite) {
+            if (!event.repeat) {
+                openFlashcardV2BlockScope(app, id, protyle.wysiwyg.element.dataset.docType, "directReview");
+            }
+        } else {
+            openCardByScope(app, "doc", rootID,
+                getDocDisplayName(protyle.title?.getText() ?? "", !protyle.title?.getText().trim()), true);
+        }
         event.preventDefault();
         return true;
     }

@@ -3201,17 +3201,23 @@ export const openFlashcardV2ManagementByBlocks = (blockIDs: string[], name: stri
     ensureFlashcardV2(() => openFlashcardManagement("", name, `blocks:${[...uniqueBlockIDs].sort().join(",")}`, {blockIDs: uniqueBlockIDs}));
 };
 
-export const openFlashcardV2BlockScope = (app: App, id: string, type: string, mode: "review" | "manage") => {
+export const openFlashcardV2BlockScope = (app: App, id: string, type: string, mode: "review" | "directReview" | "manage") => {
     ensureFlashcardV2(async () => {
         const blockIDs = await getFlashcardV2BlockScope(id, type);
         if (!blockIDs?.length) {
             return;
         }
-        if (mode === "review") {
-            openFlashcardV2ReviewSetSession(app, "", window.siyuan.languages.flashcardReviewSubtree,
-                "normal", flashcardManagementQuery({blockIDs}));
-        } else {
+        if (mode === "manage") {
             openFlashcardManagement("", window.siyuan.languages.flashcardManageSubtree, `subtree:${id}`, {blockIDs});
+            return;
+        }
+        const name = window.siyuan.languages.flashcardReviewSubtree;
+        const query = flashcardManagementQuery({blockIDs});
+        if (mode === "review") {
+            openFlashcardV2ReviewSetSession(app, "", name, "normal", query);
+        } else if (!window.siyuan.dialogs.some(item => item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD ||
+            item.element.hasAttribute("data-flashcard-v2-review"))) {
+            openFlashcardV2ReviewSession(app, "", name, {reviewMode: "normal", query});
         }
     });
 };

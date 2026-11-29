@@ -6236,7 +6236,13 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "聚焦區塊時直接正常複習該區塊及其子區塊，一般文件檢視複習整篇"
+								}
+							]
 						}
 					]
 				},

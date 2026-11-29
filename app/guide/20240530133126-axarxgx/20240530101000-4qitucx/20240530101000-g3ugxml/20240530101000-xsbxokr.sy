@@ -6246,7 +6246,13 @@
 						},
 						{
 							"Type": "NodeTableCell",
-							"Data": "td"
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "フォーカス中のブロックとその子孫を通常復習。通常の文書表示では文書全体が対象"
+								}
+							]
 						}
 					]
 				},

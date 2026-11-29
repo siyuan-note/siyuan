@@ -1752,7 +1752,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the block menu to review or manage cards in the selected block and its descendants. A heading includes its section. Card management also has shortcuts for common review states."
+					"Data": "Open the block menu to review or manage cards in the selected block and its descendants. A heading includes its section. On desktop, press Alt+F (⌥F on macOS) to start normal review for the focused block and its descendants. In the regular document view, the shortcut reviews the whole document. Card management also has shortcuts for common review states."
 				}
 			]
 		},

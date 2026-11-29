@@ -1087,7 +1087,7 @@ const managedCardHeader = (grouped: boolean, sort?: IFlashcardManagementDialog["
         const title = window.siyuan.languages[label];
         if (grouped) { return `<span title="${escapeAttr(title)}">${title}</span>`; }
         const order = sort?.sortBy === key ? sort.sortDescending ? "desc" : "asc" : "";
-        return `<button type="button" data-type="sortColumn" data-sort-key="${key}" class="b3-button b3-button--text" aria-pressed="${!!order}" aria-label="${escapeAttr(order ? title + " - " + window.siyuan.languages[order] : title)}">${title}${order ? `<svg aria-hidden="true"><use xlink:href="#icon${order === "asc" ? "Up" : "Down"}"></use></svg>` : ""}</button>`;
+        return `<button type="button" data-type="sortColumn" data-sort-key="${key}" class="b3-button b3-button--text" title="${escapeAttr(title)}" aria-pressed="${!!order}" aria-label="${escapeAttr(order ? title + " - " + window.siyuan.languages[order] : title)}"><span>${escapeHtml(title)}</span>${order ? `<svg aria-hidden="true"><use xlink:href="#icon${order === "asc" ? "Up" : "Down"}"></use></svg>` : ""}</button>`;
     }).join("")}</span><span class="card__v2-managed-header-actions"></span></li>`;
 
 const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: () => void, signal: AbortSignal) => {

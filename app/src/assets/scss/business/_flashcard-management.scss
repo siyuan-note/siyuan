@@ -1,0 +1,14 @@
+@media (min-width: 960px) and (pointer: fine) {
+  @container flashcard-management-list (min-width: 680px) {
+    .card__v2-management-list .card__v2-managed-metrics {
+      flex-basis: auto;
+      grid-template-columns: 86px 96px 64px 66px 78px;
+    }
+
+    .card__v2-managed-header [data-sort-key] > span {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

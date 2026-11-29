@@ -417,7 +417,9 @@ test("grouped and ungrouped management use the same columns with sorting in the 
         assert.match(header, /<span>Parent block<\/span><span>Prompt<\/span><span>Answer<\/span>/);
     }
     assert.doesNotMatch(renderHeader(true), /data-type="sortColumn"/);
-    assert.match(renderHeader(false, sort), /data-sort-key="due"[^>]*aria-pressed="true"/);
+    const sortableHeader = renderHeader(false, sort);
+    assert.match(sortableHeader, /data-sort-key="due"[^>]*title="([^"]+)"[^>]*aria-pressed="true"[^>]*><span>\1<\/span><svg aria-hidden="true"/);
+    assert.doesNotMatch(sortableHeader, /b3-button--wrap/);
 });
 
 test("state shortcuts stay compact and card flags and columns align with the first content line", () => {

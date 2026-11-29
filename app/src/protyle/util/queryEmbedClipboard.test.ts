@@ -29,6 +29,7 @@ const browserCases = async (source: string) => {
     const identity = (html: string) => html;
     const dependencies = {
         Constants: {ZWSP: "\u200b"},
+        isAndroidBlockCopyEvent: () => false,
         BLOCK_SELECTION_CLASS: "protyle-wysiwyg--select",
         getEditorRange: () => getSelection().getRangeAt(0),
         getBlockSelectionModeElement: (): HTMLElement | null => null,

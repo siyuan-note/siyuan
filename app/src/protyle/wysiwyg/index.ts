@@ -203,6 +203,7 @@ import {bindHeadingFoldIndicators} from "../util/headingFoldIndicator";
 import {isEncryptedBox, parseSiYuanUriInfo} from "../../util/pathName";
 import {processSiYuanUri} from "../../util/uri";
 import {enhanceRichClipboard, prepareExternalClipboardHTML, prepareRichClipboardHTML} from "../util/richClipboard";
+import {isAndroidBlockCopyEvent} from "../util/blockClipboard";
 import {buildBlockDOMClipboardRichData} from "../util/blockDOMClipboard";
 import {expandQueryEmbedsForClipboard} from "../util/queryEmbedClipboard";
 import {cleanListMindmapHTML} from "../render/listMindmap/model";
@@ -924,7 +925,11 @@ export class WYSIWYG {
             }
             event.stopPropagation();
             event.preventDefault();
-            const range = getEditorRange(protyle.wysiwyg.element);
+            const androidBlockCopy = isAndroidBlockCopyEvent(event);
+            const range = androidBlockCopy ? document.createRange() : getEditorRange(protyle.wysiwyg.element);
+            if (androidBlockCopy) {
+                range.setStart(event.target, 0);
+            }
             const semanticRangeText = stripSemanticMarkersFromRangeText(range);
             const nodeElement = hasClosestBlock(range.startContainer);
             if (!nodeElement) {
@@ -932,11 +937,11 @@ export class WYSIWYG {
             }
             const selectionModeElement = getBlockSelectionModeElement(protyle.wysiwyg.element);
             const selectImgElement = nodeElement.querySelector(".img--select");
-            const selectAVElement = nodeElement.querySelector(".av__row--select, .av__cell--select") ||
+            const selectAVElement = !androidBlockCopy && (nodeElement.querySelector(".av__row--select, .av__cell--select") ||
                 (getAVSelectedCells(nodeElement).length > 0 ||
                 (isTableLikeView(nodeElement.dataset.avType) && getAVSelectedItemIDs(nodeElement).length > 0) ?
-                    nodeElement : null);
-            const selectTableElement = nodeElement.querySelector(".table__select")?.clientWidth > 0;
+                    nodeElement : null));
+            const selectTableElement = !androidBlockCopy && nodeElement.querySelector(".table__select")?.clientWidth > 0;
             // 表格内跨多单元格的文本选区：range.cloneContents() 会产出残缺的 td/tr 片段，需要重建合法 table
             let selectTableRange = false;
             let tableRangeElement: HTMLElement = null;
@@ -958,6 +963,9 @@ export class WYSIWYG {
             let selectElements = Array.from(protyle.wysiwyg.element.querySelectorAll(`.${BLOCK_SELECTION_CLASS}`));
             const avCursorSelection = nodeElement.dataset.type === "NodeAttributeView" &&
                 nodeElement.querySelector(".av__cursor")?.contains(range.commonAncestorContainer);
+            if (androidBlockCopy && !selectElements.includes(nodeElement)) {
+                selectElements = [nodeElement];
+            }
             if (selectElements.length === 0 && (avCursorSelection || range.toString() === "") && !range.cloneContents().querySelector("img") &&
                 !selectImgElement && !selectAVElement && !selectTableElement) {
                 const copyElement = selectionModeElement || nodeElement;
@@ -1300,7 +1308,7 @@ export class WYSIWYG {
                 const textHTML = `<!--data-siyuan='${encodeBase64(textSiyuan)}'-->${clipboardHTML}`;
                 event.clipboardData.setData("text/plain", clipboardText);
                 event.clipboardData.setData("text/html", textHTML);
-                if (needClipboardWrite) {
+                if (needClipboardWrite || androidBlockCopy) {
                     const result = await writeClipboardData({
                         textPlain: clipboardText,
                         textHTML: clipboardHTML,
@@ -1308,6 +1316,9 @@ export class WYSIWYG {
                     });
                     if (result.error || result.status === "failed") {
                         console.log("Copy write clipboard error:", result.error);
+                    }
+                    if (androidBlockCopy && result.status === "failed") {
+                        showMessage(window.siyuan.languages.clipboardPermissionDenied, 7000, "error");
                     }
                 }
                 enhanceRichClipboard(clipboardText, textHTML, protyle.notebookId);

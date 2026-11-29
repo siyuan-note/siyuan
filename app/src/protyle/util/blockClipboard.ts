@@ -1,5 +1,8 @@
 import {isIOSPlatform} from "./browserCompatibility";
 
+const androidBlockCopyEvents = new WeakSet<ClipboardEvent>();
+export const isAndroidBlockCopyEvent = (event: ClipboardEvent) => androidBlockCopyEvents.has(event);
+
 const isMindmapBlock = (element: Element) =>
     element.matches('[data-type="NodeMindmap"], [data-type="NodeList"][data-mindmap-view-rendered="true"]');
 
@@ -16,12 +19,23 @@ export const cutBlockSelection = (element: Element) => {
     copyBlockSelection(element, () => document.execCommand("cut"));
 };
 
-export const copyBlockSelection = (element: Element, copy: () => void = () => document.execCommand("copy")) => {
+export const copyBlockSelection = (element: Element, copy?: () => void) => {
+    if (!copy && typeof window.JSAndroid?.writeHTMLClipboard === "function") {
+        const event = new ClipboardEvent("copy", {
+            bubbles: true,
+            cancelable: true,
+            clipboardData: new DataTransfer(),
+        });
+        androidBlockCopyEvents.add(event);
+        element.dispatchEvent(event);
+        return;
+    }
+    const runCopy = copy ?? (() => document.execCommand("copy"));
     const avCursor = element.matches('[data-type="NodeAttributeView"]') ?
         element.querySelector<HTMLElement>(".av__cursor") : null;
     const mindmap = isMindmapBlock(element);
     if (!isIOSPlatform(navigator) && !avCursor && !mindmap) {
-        copy();
+        runCopy();
         return;
     }
     const selection = window.getSelection();
@@ -39,7 +53,7 @@ export const copyBlockSelection = (element: Element, copy: () => void = () => do
     selection.removeAllRanges();
     selection.addRange(range);
     try {
-        copy();
+        runCopy();
     } finally {
         // 复制完成后恢复光标，避免临时文字选区改变块选择模式。
         selection.removeAllRanges();

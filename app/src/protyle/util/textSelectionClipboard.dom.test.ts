@@ -27,7 +27,12 @@ const extract = (file: string, names: string[]) => {
 const browserCases = async (source: string) => {
     const check = require("node:assert/strict");
     const identity = (html: string) => html;
+    let nativeClipboard: {textPlain: string, textHTML: string, textSiyuan: string};
     const dependencies = {
+        writeClipboardData: async (data: typeof nativeClipboard) => {
+            nativeClipboard = data;
+            return {status: "rich"};
+        },
         getContenteditableElement: (element: Element) => element.querySelector('[contenteditable="true"]'),
         getUndoFocusContext: (): undefined => undefined,
         getSelectionOffset: () => ({end: 0}),
@@ -62,7 +67,7 @@ const browserCases = async (source: string) => {
         countBlockWord: () => {},
     };
     const api = new Function(...Object.keys(dependencies), source +
-        "; return {CopyEditor, pasteCrossBlockRange};")(...Object.values(dependencies));
+        "; return {CopyEditor, copyBlockSelection, pasteCrossBlockRange};")(...Object.values(dependencies));
     window.siyuan = {config: {editor: {}}, ctrlIsPressed: false} as unknown as typeof window.siyuan;
     const lute = Lute.New();
     lute.SetTextMark(true);
@@ -113,6 +118,29 @@ const browserCases = async (source: string) => {
         const external = clipboardData.getData("text/html").replace(/<!--data-siyuan='[^']*'-->/, "");
         return {plain: clipboardData.getData("text/plain"), html: external, siyuan: clipboardData.getData("text/siyuan")};
     };
+
+    window.JSAndroid = {writeHTMLClipboard: () => {}} as unknown as typeof window.JSAndroid;
+    root.innerHTML = paragraph("Unselected") + paragraph("**Android block**") + paragraph("Second block");
+    getSelection().removeAllRanges();
+    const originalExecCommand = document.execCommand;
+    document.execCommand = () => check.fail("Android block copy should not require a native DOM copy event");
+    try {
+        const middle = root.children[1];
+        api.copyBlockSelection(middle);
+        check.equal(nativeClipboard.textPlain, "**Android block**");
+        check.match(nativeClipboard.textHTML, /Android block/);
+        check.match(nativeClipboard.textSiyuan, /data-type="NodeParagraph".*Android block/s);
+        check.equal(root.querySelectorAll(".protyle-wysiwyg--select").length, 0);
+        middle.classList.add(dependencies.BLOCK_SELECTION_CLASS);
+        root.lastElementChild.classList.add(dependencies.BLOCK_SELECTION_CLASS);
+        api.copyBlockSelection(middle);
+        check.match(nativeClipboard.textPlain, /^\*\*Android block\*\*\n+Second block$/);
+        check.doesNotMatch(nativeClipboard.textSiyuan, /Unselected/);
+        check.equal(getSelection().rangeCount, 0);
+    } finally {
+        document.execCommand = originalExecCommand;
+        delete window.JSAndroid;
+    }
 
     const mirror = await copy('<div class="av" data-node-id="20261119120000-abcdefg" data-type="NodeAttributeView" data-av-id="db" custom-sy-av-view="selected" custom-sy-av-visible-views="selected"><div class="av__cursor" contenteditable="true">&#8203;</div></div>',
         false, false, (element, range) => range.selectNodeContents(element.querySelector(".av__cursor")));
@@ -234,7 +262,7 @@ test("editor text selections preserve formatting and block structure on the clip
     visit(sourceFile);
     assert.ok(cut);
     const source = ["queryEmbedClipboard.ts", "hasClosest.ts", "normalizeText.ts", "inlineElementBoundary.ts",
-        "inlineElementMarker.ts", "../wysiwyg/removeEmbed.ts"].map(compileModule).join("\n") +
+        "inlineElementMarker.ts", "blockClipboard.ts", "../wysiwyg/removeEmbed.ts"].map(compileModule).join("\n") +
         extract("paste.ts", ["getPlainText", "normalizeVirtualBlockRef", "pasteCrossBlockRange"]) +
         compile(`class CopyEditor {${methods.map(method => method.getText(sourceFile)).join("\n")}
 bindCopy(protyle) {${copy}} bindCut(protyle) {${cut}}}`);

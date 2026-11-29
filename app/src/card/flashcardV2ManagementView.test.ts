@@ -16,21 +16,24 @@ const surface = (inside = true) => {
     return {element: element as unknown as HTMLElement, list, focused: () => focused};
 };
 
-test("pending-edit entry keeps a stable management title while retaining its initial filter", () => {
+test("global and pending-edit entries use the full flashcard management title", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const snippet = source.slice(source.indexOf("export const openFlashcardV2PendingEdits ="),
-        source.indexOf("export const openFlashcardV2ManagementByNotebook =")).replace("export const", "const");
-    let args: unknown[];
-    runInNewContext(transpileModule(`${snippet}\nopenFlashcardV2PendingEdits();`, {
+    const snippet = source.slice(source.indexOf("export const openFlashcardV2Management ="),
+        source.indexOf("export const openFlashcardV2ManagementByNotebook =")).replaceAll("export const", "const");
+    let global: unknown[];
+    let pending: unknown[];
+    runInNewContext(transpileModule(`${snippet}\nopenFlashcardV2Management();\nopenFlashcardV2PendingEdits();`, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {
-        window: {siyuan: {languages: {manage: "Manage", flashcardPendingEdits: "Pending edits"}}},
+        window: {siyuan: {languages: {manage: "Manage", flashcardManageCards: "Manage flashcards", flashcardPendingEdits: "Pending edits"}}},
         ensureFlashcardV2: (callback: () => void) => callback(),
-        openFlashcardV2ReviewSetCards: (...values: unknown[]) => { args = values; },
+        openFlashcardManagement: (...values: unknown[]) => { global = values; },
+        openFlashcardV2ReviewSetCards: (...values: unknown[]) => { pending = values; },
     });
-    assert.equal(args[1], "Manage");
-    assert.equal((args[3] as {editLater: string}).editLater, "true");
-    assert.equal(args[5], false);
+    assert.deepEqual(global, ["", "Manage flashcards", "global"]);
+    assert.equal(pending[1], "Manage flashcards");
+    assert.equal((pending[3] as {editLater: string}).editLater, "true");
+    assert.equal(pending[5], false);
 });
 
 test("management starts ungrouped and saves explicit grouping choices without changing other layout state", () => {
@@ -293,11 +296,11 @@ test("notebook entry keeps its initial scope but uses the stable management titl
     runInNewContext(transpileModule(`${snippet}\nopenFlashcardV2ManagementByNotebook("notebook-a");`, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {
-        window: {siyuan: {languages: {manage: "Manage"}}},
+        window: {siyuan: {languages: {manage: "Manage", flashcardManageCards: "Manage flashcards"}}},
         ensureFlashcardV2: (callback: () => void) => callback(),
         openFlashcardManagement: (...values: unknown[]) => { args = values; },
     });
-    assert.equal(args[1], "Manage");
+    assert.equal(args[1], "Manage flashcards");
     assert.equal((args[3] as {notebookID: string}).notebookID, "notebook-a");
     assert.equal(args[2], "notebook:notebook-a");
 });
@@ -410,6 +413,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     }
     const sort = {sortBy: "due", sortDescending: true};
     for (const header of [renderHeader(true), renderHeader(false, sort)]) {
+        assert.match(header, /b3-list-item--header card__v2-managed-header/);
         assert.match(header, /<span>Parent block<\/span><span>Prompt<\/span><span>Answer<\/span>/);
     }
     assert.doesNotMatch(renderHeader(true), /data-type="sortColumn"/);

@@ -57,6 +57,8 @@ test("native mobile menus list workspaces before navigation and omit the standal
             assert.equal(typeof exports.getMobileMainMenuHandler(id), "function");
         }
         assert.match(html, /data-menu-group="flashcards"/);
+        assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);
+        assert.match(html, /id="menuFlashcards-statistics"[^>]*><svg[^>]*><use xlink:href="#iconChartColumnIncreasing"/);
         for (const id of ["menuCard", "menuFlashcards-manage", "menuFlashcards-reviewSets",
             "menuFlashcards-presets", "menuFlashcards-statistics", "menuFlashcards-anki"]) {
             assert.ok(html.includes(`id="${id}"`));

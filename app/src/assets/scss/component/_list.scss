@@ -64,6 +64,10 @@
 .b3-list {
   --file-toggle-width: 0px;
 
+  &--with-header.b3-list {
+    padding-block-start: 0;
+  }
+
   mark {
     background-color: var(--b3-protyle-inline-mark-background);
     color: var(--b3-protyle-inline-mark-color);
@@ -72,8 +76,12 @@
   &--background .b3-list-item {
     border-radius: var(--b3-border-radius);
 
-    &:hover:not(.b3-list-item--focus):not(.dragover):not(.dragover__current):not(.dragover__top):not(.dragover__bottom),
-    &--focus {
+    &--header {
+      border-radius: 0;
+    }
+
+    &:hover:not(.b3-list-item--header):not(.b3-list-item--focus):not(.dragover):not(.dragover__current):not(.dragover__top):not(.dragover__bottom),
+    &--focus:not(.b3-list-item--header) {
       background-color: var(--b3-list-hover);
     }
 
@@ -244,6 +252,10 @@
       margin: 1px 0;
     }
 
+    &--header {
+      margin-block: 0;
+    }
+
     &--big {
       padding: 16px 24px;
 
@@ -372,6 +384,11 @@
       font-size: 12px;
       font-family: var(--b3-font-family-emoji);
       font-variant-emoji: emoji;
+
+      &--first-line {
+        align-self: flex-start;
+        margin-block-start: calc((var(--b3-ui-list-height, 28px) - 16px) / 2);
+      }
 
       // doc icon in the bookmark panel
       svg {

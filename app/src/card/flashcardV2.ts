@@ -482,8 +482,8 @@ const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary
 <span class="b3-list-item__meta">${revision.payload.defaultReviewMode === "reinforcement" ? window.siyuan.languages.flashcardReviewReinforcement : window.siyuan.languages.flashcardReviewNormal}</span>
 ${revision.payload.queryAST ? `<span class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.filter}"><svg><use xlink:href="#iconFilter"></use></svg></span>` : ""}
 ${summaryHTML}
-<button type="button" data-type="review" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.continueReview1}"><svg><use xlink:href="#iconPlay"></use></svg></button>
-<button type="button" data-type="statistics" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardStatistics}"><svg><use xlink:href="#iconGraph"></use></svg></button>
+<button type="button" data-type="review" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.continueReview1}"><svg><use xlink:href="#iconPlayOutline"></use></svg></button>
+<button type="button" data-type="statistics" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardStatistics}"><svg><use xlink:href="#iconChartColumnIncreasing"></use></svg></button>
 <button type="button" data-type="edit" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></button>
 <button type="button" data-type="delete" class="b3-list-item__action b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></button>
 </li>`;
@@ -829,7 +829,7 @@ ${flashcardTagFilterFields(tags, tagFilters)}
 const renderFlashcardV2Preset = (revision: IFlashcardEntityRevision<IFlashcardPreset>) => {
     const retention = `${Number((revision.payload.requestRetention * 100).toFixed(10))}%`;
     return `<li class="b3-list-item b3-list-item--narrow card__v2-preset${isMobile() ? "" : " b3-list-item--hide-action"}" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}">
-<svg class="b3-list-item__graphic"><use xlink:href="#iconSettings"></use></svg>
+<svg class="b3-list-item__graphic b3-list-item__graphic--first-line"><use xlink:href="#iconSettings"></use></svg>
 <div class="card__v2-preset-content"><div>${escapeHtml(revision.payload.name)}</div>
 <dl class="card__v2-preset-summary">
 <div><dt>${escapeHtml(window.siyuan.languages.flashcardNewCardLimit)}</dt><dd>${revision.payload.newLimit}</dd></div>
@@ -1079,7 +1079,7 @@ const managedCardMetrics = (state: IFlashcardSearchResult["reviewState"]) => {
 };
 
 const managedCardHeader = (grouped: boolean, sort?: IFlashcardManagementDialog["sort"]) =>
-    `<li class="b3-list-item b3-list-item--narrow card__v2-managed-header">
+    `<li class="b3-list-item b3-list-item--narrow b3-list-item--header card__v2-managed-header">
 <span class="card__v2-managed-leading"></span><span class="card__v2-managed-main"><span class="card__v2-managed-text">
 <span>${window.siyuan.languages.flashcardManagementParentBlock}</span><span>${window.siyuan.languages.flashcardManagementPrompt}</span><span>${window.siyuan.languages.flashcardManagementAnswer}</span>
 </span></span>
@@ -2335,7 +2335,7 @@ ${filters.buried === "true" ? `<div class="b3-label__text">${window.siyuan.langu
 </div>
 </div>
 <div class="card__v2-management-content">
-<ul class="b3-list b3-list--background fn__flex-1 card__v2-management-list" tabindex="-1">${cards.length === 0 ? `<li class="b3-list-item card__empty">${filters.editLater === "true" ? window.siyuan.languages.flashcardEditLaterEmpty : window.siyuan.languages.emptyContent}</li>` : managedCardHeader(grouped, sort) + renderManagedCards(cards, grouped, reviewSetID, selectedCardIDs, flagDefinitions)}</ul>
+<ul class="b3-list b3-list--background fn__flex-1 card__v2-management-list${cards.length ? " b3-list--with-header" : ""}" tabindex="-1">${cards.length === 0 ? `<li class="b3-list-item card__empty">${filters.editLater === "true" ? window.siyuan.languages.flashcardEditLaterEmpty : window.siyuan.languages.emptyContent}</li>` : managedCardHeader(grouped, sort) + renderManagedCards(cards, grouped, reviewSetID, selectedCardIDs, flagDefinitions)}</ul>
 <aside data-card-source-preview class="card__v2-management-source-preview fn__none" aria-label="${escapeAttr(window.siyuan.languages.flashcardSourcePreview)}">
 <div class="fn__flex-center"><span class="fn__flex-1">${window.siyuan.languages.flashcardSourcePreview}</span>
 <button type="button" data-type="closeSourcePreview" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.close)}"><svg aria-hidden="true"><use xlink:href="#iconClose"></use></svg></button></div>
@@ -2858,7 +2858,7 @@ ${filters.buried === "true" ? `<div class="b3-label__text">${window.siyuan.langu
                             });
                             menu.addItem({
                                 label: window.siyuan.languages.statistics,
-                                icon: "iconGraph",
+                                icon: "iconChartColumnIncreasing",
                                 click: () => openFlashcardV2Statistics("", {version: 1, root: {
                                     operator: "predicate", field: "cardID", comparator: "equal", value: card.card.id,
                                 }}),
@@ -3184,16 +3184,16 @@ ${filters.buried === "true" ? `<div class="b3-label__text">${window.siyuan.langu
 };
 
 export const openFlashcardV2Management = () => {
-    ensureFlashcardV2(() => openFlashcardManagement("", window.siyuan.languages.manage, "global"));
+    ensureFlashcardV2(() => openFlashcardManagement("", window.siyuan.languages.flashcardManageCards, "global"));
 };
 
 export const openFlashcardV2PendingEdits = () => {
-    ensureFlashcardV2(() => openFlashcardV2ReviewSetCards("", window.siyuan.languages.manage,
+    ensureFlashcardV2(() => openFlashcardV2ReviewSetCards("", window.siyuan.languages.flashcardManageCards,
         0, {editLater: "true"}, undefined, false));
 };
 
 export const openFlashcardV2ManagementByNotebook = (notebookID: string) => {
-    ensureFlashcardV2(() => openFlashcardManagement("", window.siyuan.languages.manage, `notebook:${notebookID}`, {notebookID}));
+    ensureFlashcardV2(() => openFlashcardManagement("", window.siyuan.languages.flashcardManageCards, `notebook:${notebookID}`, {notebookID}));
 };
 
 export const openFlashcardV2ManagementByBlocks = (blockIDs: string[], name: string) => {
@@ -3365,7 +3365,7 @@ export const openFlashcardV2ReviewSets = (app: App) => {
             const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
             const summaries: Record<string, IFlashcardReviewSetSummary> = {};
             const dialog = new Dialog({
-                title: window.siyuan.languages.flashcardReviewSet,
+                title: window.siyuan.languages.flashcardManageDecks,
                 width: isMobile() ? "92vw" : "640px",
                 height: "70vh",
                 content: `<div class="b3-dialog__content card__v2-panel">

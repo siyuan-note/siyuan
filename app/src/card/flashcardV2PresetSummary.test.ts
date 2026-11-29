@@ -49,6 +49,7 @@ test("preset summary retains row identity and copy edit delete actions on deskto
     for (const mobile of [false, true]) {
         const html = render(0.9, mobile);
         assert.match(html, /data-id="preset" data-revision="revision"/);
+        assert.match(html, /class="b3-list-item__graphic b3-list-item__graphic--first-line"/);
         for (const action of ["copy", "edit", "delete"]) {
             assert.ok(html.includes(`data-type="${action}"`));
         }

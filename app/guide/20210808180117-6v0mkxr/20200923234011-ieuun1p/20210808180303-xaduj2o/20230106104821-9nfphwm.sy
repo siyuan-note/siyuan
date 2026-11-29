@@ -220,7 +220,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in the same group"
+									"Data": " in the same group. The buttons above the list open or create a workspace. Use a row’s remove button to remove that workspace"
 								}
 							]
 						}

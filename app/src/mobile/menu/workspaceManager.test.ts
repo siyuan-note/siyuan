@@ -44,8 +44,10 @@ test("the workspace management sheet mounts the list and preserves removal seman
     });
     manager.openMobileWorkspaceManager(() => { closed = true; });
     assert.equal(sheet.title, "Workspaces");
-    assert.match(sheet.content, /data-type="open-workspace"/);
-    assert.match(sheet.content, /data-type="create-workspace"/);
+    const actions = sheet.content.match(/<div class="fn__flex">([\s\S]*?)<\/div>\s*<div class="fn__hr--small"><\/div>\s*<ul data-workspace-list/)?.[1];
+    assert.ok(actions, "workspace-level actions share the row above the list");
+    assert.match(actions, /data-type="open-workspace"[^>]*>Open\.\.\.<\/button>/);
+    assert.match(actions, /data-type="create-workspace"[^>]*>New<\/button>/);
     assert.equal(reads, 1);
     const remove = (path: string) => click({target: {id: "", getAttribute: () => "remove",
         parentElement: {getAttribute: () => path}}, preventDefault() {}, stopPropagation() {}});

@@ -51,6 +51,8 @@ test("workspace menu refreshes its rows and switching requires confirmation", as
     assert.equal(requests[0].signal.aborted, true);
     requests[1].publish([targetPath, currentPath]);
     assert.equal(list.innerHTML.match(/aria-current="true"/g)?.length, 1);
+    assert.equal(list.innerHTML.match(/#iconSelect/g)?.length, 1);
+    assert.doesNotMatch(list.innerHTML, /#iconRight/);
     assert.ok(list.innerHTML.includes(`data-workspace-path="${escapeHtmlTextAndAttr(targetPath)}"`));
     requests[1].publish([targetPath, currentPath]);
     assert.equal(rendered, 2);

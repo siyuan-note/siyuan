@@ -27,11 +27,13 @@ export const confirmMobileWorkspaceSwitch = (path: string) => {
 };
 
 export const renderMobileWorkspaceManager = () => `<div class="b3-label config-item">
-    <button type="button" data-type="open-workspace" class="b3-button b3-button--outline fn__block">${window.siyuan.languages.openBy}...</button>
+    <div class="fn__flex">
+        <button type="button" data-type="open-workspace" class="b3-button b3-button--outline fn__flex-1">${window.siyuan.languages.openBy}...</button>
+        <div class="fn__space"></div>
+        <button type="button" data-type="create-workspace" class="b3-button fn__flex-1">${window.siyuan.languages.new}</button>
+    </div>
     <div class="fn__hr--small"></div>
     <ul data-workspace-list class="b3-list b3-list--background"></ul>
-    <div class="fn__hr--small"></div>
-    <button type="button" data-type="create-workspace" class="b3-button fn__block">${window.siyuan.languages.new}</button>
 </div>`;
 
 const renderWorkspaceList = (workspaceDirElement: Element) => {

@@ -16,7 +16,7 @@ export const mountMobileWorkspaceMenu = (menuElement: HTMLElement, onRender: () 
             return `<button type="button" class="b3-menu__item${current ? " b3-menu__item--selected" : ""}" ${current ? 'disabled aria-current="true"' : `data-workspace-path="${escapeHtmlTextAndAttr(path)}"`}>
     <svg class="b3-menu__icon" aria-hidden="true"><use xlink:href="#iconFolder"></use></svg>
     <span class="b3-menu__label">${escapeHtmlTextAndAttr(pathPosix().basename(path))}</span>
-    <svg class="b3-menu__icon b3-menu__icon--small" aria-hidden="true"><use xlink:href="#${current ? "iconSelect" : "iconRight"}"></use></svg>
+    ${current ? '<svg class="b3-menu__icon b3-menu__icon--small" aria-hidden="true"><use xlink:href="#iconSelect"></use></svg>' : ""}
 </button>`;
         }).join("");
         if (html !== renderedHTML) {

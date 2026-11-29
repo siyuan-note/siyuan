@@ -1,6 +1,6 @@
 import {escapeHtml} from "../util/escape";
 
-export const flashcardV2FlagColors = ["var(--b3-theme-on-surface)", "#d14343", "#d97706", "#2f9e44", "#3b82f6", "#8b5cf6", "#0891b2", "#db2777"];
+export const flashcardV2FlagColors = ["var(--b3-theme-on-surface)", "#d14343", "#d97706", "#2f9e44", "#3b82f6", "#8b5cf6", "#0891b2", "#d946c2"];
 
 const flagNameKeys = ["flashcardNoFlag", "flashcardFlagRed", "flashcardFlagOrange", "flashcardFlagGreen",
     "flashcardFlagBlue", "flashcardFlagPurple", "flashcardFlagCyan", "flashcardFlagPink"];

@@ -1492,7 +1492,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to reopen the most recently closed tab"
+									"Data": " to reopen the most recently closed tab. If the history exceeds its size limit, the newest entries take priority"
 								}
 							]
 						}

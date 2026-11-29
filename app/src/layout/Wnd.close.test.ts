@@ -68,7 +68,7 @@ const createCloseFixture = () => {
         "../plugin/customTabOwner": {isCustomTabUninstalled},
         "../card/flashcardV2InlineEditor": {getFlashcardV2InlineEditor: () => inlineEditor},
         "../util/genID": {genUUID: () => "window"},
-        "../constants": {Constants: {LOCAL_CLOSED_TABS: "closedTabs", SIZE_UNDO: 10}},
+        "../constants": {Constants: {LOCAL_CLOSED_TABS: "closedTabs"}},
         "../dialog/message": {showMessage},
         "../protyle/header/documentTitleClose": closeExports,
         "../window/closeWin": {
@@ -78,7 +78,9 @@ const createCloseFixture = () => {
         "../window/setHeader": {setModelsHash() {}},
         "electron": {webFrame: {clearCache() {}}, ipcRenderer: {send() {}}},
         "./util": {isSensitiveTab: () => false, layoutToJSON() {}, saveLayout() {}},
-        "../protyle/util/compatibility": {sanitizeClosedTabs: (tabs: unknown[]) => tabs, setStorageVal() {}},
+        "../protyle/util/compatibility": {setStorageVal: (key: string, tabs: object[]) => {
+            if (key === "closedTabs") window.siyuan.storage.closedTabs = tabs;
+        }},
         "../util/backForward": {saveBackScroll: () => calls.saveBackScroll++},
         "../protyle/scroll/saveScroll": {saveScroll: () => calls.saveScroll++},
         "../util/fetch": {fetchPost: (url: string, data: {rootIDs: string[]}) => {

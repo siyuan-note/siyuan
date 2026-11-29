@@ -32,7 +32,10 @@ const reopenClosedAsset = (flags: Flags, assetPath: string) => {
     const global = load("src/boot/globalEvent/command/global.ts", {
         "../../../util/pathName": pathName,
         "../../../constants": constants,
-        "../../../protyle/util/compatibility": {sanitizeClosedTabs: (tabs: unknown[]) => tabs, setStorageVal() {}},
+        "../../../protyle/util/compatibility": {
+            sanitizeClosedTabs: (tabs: unknown[]) => tabs,
+            setStorageVal: (key: string, tabs: unknown[]) => {window.siyuan.storage[key] = tabs;},
+        },
         "../../../editor/util": {openFile: (options: {assetPath: string; page: unknown}) => opened.push(options)},
         "../../../util/fetch": {
             fetchPost: (url: string, data: {path: string}, callback: (response: {code: number}) => void) => {
@@ -43,6 +46,7 @@ const reopenClosedAsset = (flags: Flags, assetPath: string) => {
     });
     window.siyuan.storage[constants.Constants.LOCAL_CLOSED_TABS] = [{children: {instance: "Asset", path: assetPath, page: 3}}];
     assert.equal(global.globalCommand("recentClosed", {}), true);
+    assert.equal(window.siyuan.storage[constants.Constants.LOCAL_CLOSED_TABS].length, 0);
     return {requests, opened};
 };
 
@@ -53,19 +57,27 @@ for (const {name, flags} of [
     test(`closed custom tabs reopen their saved data without requiring a registered factory (${name})`, () => {
         const opened: Array<{custom: {id: string; data: object}}> = [];
         const saved = {instance: "Custom", customModelType: "lazy-pluginview", customModelData: {value: "saved"}};
-        const window = {siyuan: {storage: {closed: [{children: saved}]}}};
+        const window = {siyuan: {storage: {closed: [{children: saved}]} as Record<string, unknown[]>}};
+        const writes: unknown[][] = [];
         const api = {} as typeof import("./global");
         const dependencies = {
             Constants: {LOCAL_CLOSED_TABS: "closed"},
-            sanitizeClosedTabs: (tabs: unknown[]) => tabs, setStorageVal() {},
+            sanitizeClosedTabs: (tabs: unknown[]) => tabs.filter(Boolean),
+            setStorageVal: (key: string, tabs: unknown[]) => {
+                writes.push(tabs);
+                window.siyuan.storage[key] = tabs;
+            },
             openFile: (options: {custom: {id: string; data: object}}) => opened.push(options),
         };
+        window.siyuan.storage.closed.push(null);
         runInNewContext(compile("src/boot/globalEvent/command/global.ts", flags), {exports: api, window,
             require: () => dependencies});
         assert.equal(api.globalCommand("recentClosed", {plugins: []} as unknown as import("../../../index").App), true);
         assert.equal(opened.length, 1);
         assert.equal(opened[0].custom.id, saved.customModelType);
         assert.equal(opened[0].custom.data, saved.customModelData);
+        assert.equal(writes.length, 1);
+        assert.equal(writes[0].length, 0);
     });
 
     test(`reopening a closed asset tab checks the file without its URL fragment (${name})`, () => {

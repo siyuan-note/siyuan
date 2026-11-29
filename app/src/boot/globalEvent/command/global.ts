@@ -169,16 +169,14 @@ export const globalCommand = (command: string, app: App, range?: Range, openOnly
             openRecentDocs(openOnly);
             return true;
         case "recentClosed": {
-            const closedTabsLength = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].length;
-            window.siyuan.storage[Constants.LOCAL_CLOSED_TABS] =
-                sanitizeClosedTabs(window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
-            if (closedTabsLength !== window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].length) {
-                setStorageVal(Constants.LOCAL_CLOSED_TABS, window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
+            const storedTabs = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS];
+            const closedTabs = sanitizeClosedTabs(storedTabs);
+            const closeData = closedTabs[closedTabs.length - 1];
+            if (closeData || closedTabs !== storedTabs) {
+                setStorageVal(Constants.LOCAL_CLOSED_TABS, closedTabs.slice(0, -1));
             }
-            if (window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].length > 0) {
-                const closeData = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].pop();
-                setStorageVal(Constants.LOCAL_CLOSED_TABS, window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
-                const childData = closeData.children as ILayoutJSON;
+            if (closeData) {
+                const childData = closeData.children;
                 if (childData.instance === "Search") {
                     openFile({
                         app,

@@ -55,7 +55,7 @@ import {newCenterEmptyTab, resizeTabs, setTabPosition} from "./tabUtil";
 import {setPosition} from "../util/setPosition";
 import {clearOBG} from "./dock/util";
 import {recordBeforeResizeTop, restoreBeforeResizeTop} from "../protyle/util/resize";
-import {isPhablet, sanitizeClosedTabs, setStorageVal} from "../protyle/util/compatibility";
+import {isPhablet, setStorageVal} from "../protyle/util/compatibility";
 import {setTitle} from "../util/processTitle";
 import {dragOverScroll} from "../boot/globalEvent/dragover";
 import {
@@ -1037,17 +1037,14 @@ export class Wnd {
                 flushClosingWindowTab(item.model.editor);
             }
             /// #endif
-            window.siyuan.storage[Constants.LOCAL_CLOSED_TABS] =
-                sanitizeClosedTabs(window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
+            const storedTabs = window.siyuan.storage[Constants.LOCAL_CLOSED_TABS];
+            const closedTabs = Array.isArray(storedTabs) ? storedTabs.slice() : [];
             if (item.headElement && !isSensitiveTab(item) && !isCustomTabUninstalled(item)) {
                 const tabJSON = {};
                 layoutToJSON(item, tabJSON);
-                window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].push(tabJSON);
+                closedTabs.push(tabJSON);
             }
-            while (window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].length > Constants.SIZE_UNDO) {
-                window.siyuan.storage[Constants.LOCAL_CLOSED_TABS].shift();
-            }
-            setStorageVal(Constants.LOCAL_CLOSED_TABS, window.siyuan.storage[Constants.LOCAL_CLOSED_TABS]);
+            setStorageVal(Constants.LOCAL_CLOSED_TABS, closedTabs);
             if (item.model instanceof Custom && item.model.beforeDestroy) {
                 try {
                     item.model.beforeDestroy();

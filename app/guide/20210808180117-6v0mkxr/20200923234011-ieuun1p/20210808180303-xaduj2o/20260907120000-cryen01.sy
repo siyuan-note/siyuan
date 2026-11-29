@@ -1037,7 +1037,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", review the scan results, select the assets to clean up, and confirm deletion. On desktop, right-clicking the notebook opens the same menu."
+					"Data": ". Select a file to preview it, or select it again to close the preview. Use the delete button next to a file or Delete all at the top of the list, then confirm. On desktop, right-clicking the notebook opens the same menu."
 				}
 			]
 		},

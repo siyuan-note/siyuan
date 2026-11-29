@@ -65,12 +65,18 @@ const renderDocument = (content: HTMLElement, text: string, extension: string, u
         });
         content.querySelectorAll("[class]").forEach(item => item.removeAttribute("class"));
         content.querySelectorAll("pre > code").forEach(code => code.parentElement.classList.add("code-block"));
+        const box = new URL(url).searchParams.get("box");
         content.querySelectorAll<HTMLImageElement>("img[src]").forEach(img => {
             const src = img.getAttribute("src");
             const resolved = new URL(src, url);
-            if (dataPath && !/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(src) && resolved.pathname.startsWith("/assets/")) {
-                const source = new URL(dataPath.split("/").map(encodeURIComponent).join("/"), new URL("/", url));
-                resolved.searchParams.set("dataPath", decodeURIComponent(new URL(src, source).pathname.substring(1)));
+            if (!/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(src) && resolved.pathname.startsWith("/assets/")) {
+                if (box) {
+                    resolved.searchParams.delete("dataPath");
+                    resolved.searchParams.set("box", box);
+                } else if (dataPath) {
+                    const source = new URL(dataPath.split("/").map(encodeURIComponent).join("/"), new URL("/", url));
+                    resolved.searchParams.set("dataPath", decodeURIComponent(new URL(src, source).pathname.substring(1)));
+                }
             }
             img.src = resolved.href;
         });
@@ -115,12 +121,13 @@ export class AssetPreview {
         this.element.removeAttribute("data-item");
     }
 
-    public show(path: string, dataPath: string, delay = 0) {
-        if (this.element.dataset.item === dataPath) {
+    public show(path: string, dataPath = "", delay = 0) {
+        const item = dataPath || path;
+        if (this.element.dataset.item === item) {
             return;
         }
         this.clear();
-        this.element.dataset.item = dataPath;
+        this.element.dataset.item = item;
         const extension = getAssetExtension(path).toLowerCase();
         if ([...Constants.SIYUAN_ASSETS_IMAGE, ...Constants.SIYUAN_ASSETS_AUDIO, ...Constants.SIYUAN_ASSETS_VIDEO]
             .includes(extension)) {

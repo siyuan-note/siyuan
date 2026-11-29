@@ -618,6 +618,24 @@
     box-sizing: border-box;
     position: relative;
 
+    &__cleanup {
+      overflow: hidden;
+
+      > .config-assets__list,
+      > .config-assets__preview {
+        min-height: 0;
+      }
+
+      > .config-assets__preview > img {
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      .b3-list-item--hide-action:focus-within > .b3-list-item__action {
+        display: flex;
+      }
+    }
+
     &__list {
       overflow: auto;
       flex: 1;

@@ -10,6 +10,7 @@ const sources = () => {
     }).outputText;
     return {
         preview: compile("config/assetPreview.ts"),
+        encryptedAssets: compile("config/encryptedAssets.ts"),
         assets: compile("config/assets.ts") + "\nexports.assets = assets;",
         media: compile("asset/renderAssets.ts"),
         previewPath: compile("asset/previewPath.ts"),
@@ -112,6 +113,16 @@ const runCases = async source => {
     const imageURL = new URL(container.querySelector("img").src);
     check.equal(imageURL.searchParams.get("dataPath"), "box/doc/assets/same.png");
     check.equal(new URL(requests[0].url).searchParams.get("dataPath"), "box/doc/assets/readme.md");
+
+    preview.show("assets/readme.md?box=encrypted");
+    await settle();
+    const encryptedURLs = [container.querySelector("img").src, requests.at(-1).url].map(url => new URL(url));
+    for (const url of encryptedURLs) {
+        check.equal(url.searchParams.get("box"), "encrypted");
+        check.equal(url.searchParams.has("dataPath"), false);
+    }
+    preview.show("assets/image.png?box=encrypted");
+    check.equal(new URL(container.querySelector("img").src).search, "?box=encrypted");
 
     responseText = "<style>body{display:none}</style><script>window.executed=true</script>" +
         '<h2 onclick="window.executed=true" id="removeAll" class="item" data-type="clear">HTML</h2>' +
@@ -367,6 +378,65 @@ const runCases = async source => {
         check.equal(root.querySelector('.config-assets[data-type="remove"] .b3-list-item--focus'), null);
         assetsAPI.unmountAssetsTab(root);
         root.remove();
+
+        let cleanupDialog;
+        window.siyuan.notebooks = [{id: "encrypted", encrypted: true, closed: false}];
+        const encryptedAssets = load(source.encryptedAssets, {
+            "../dialog/adaptiveDialog": {AdaptiveDialog: class {
+                constructor(options) {
+                    this.element = document.createElement("div");
+                    this.element.className = "b3-dialog--open" + (isMobile ? " mobile-bottom-sheet-dialog" : "");
+                    this.element.innerHTML = '<div class="b3-dialog"><div class="b3-dialog__container">' +
+                        '<div class="b3-dialog__header">Encrypted notebook</div>' +
+                        '<div class="b3-dialog__body">' + options.content + "</div></div></div>";
+                    const container = this.element.querySelector(".b3-dialog__container");
+                    container.style.cssText = `width:${options.width};height:${options.height}`;
+                    if (isMobile) {
+                        container.classList.add("mobile-bottom-sheet", "mobile-sheet-panel");
+                        container.style.cssText = "width:360px;height:340px;max-height:340px";
+                    }
+                    document.body.append(this.element);
+                    cleanupDialog = {element: this.element, destroy: options.destroyCallback};
+                }
+            }},
+            "../dialog/confirmDialog": {},
+            "../dialog/message": {},
+            "../history/notebookDialogs": {trackNotebookHistoryDialog() {}, forgetNotebookHistoryDialog() {}},
+            "../protyle/util/compatibility": {},
+            "../util/escape": escape,
+            "../util/fetch": {fetchSyncPost: async () => ({code: 0, data: Array.from({length: 100}, (_, index) =>
+                ({name: `image ${index}.png`, path: `assets/${index}.png?box=encrypted`, item: `assets/${index}.png`}))})},
+            "../util/functions": {isMobile: () => isMobile},
+            "../util/pathName": {getNotebookName: () => "Encrypted notebook"},
+            "./assetPreview": previewAPI,
+            "./setting/maintenance": {runSettingsMaintenance: action => action()},
+        });
+        encryptedAssets.openEncryptedAssetsCleanup("encrypted");
+        await settle();
+        const cleanupRoot = cleanupDialog.element;
+        const cleanupList = cleanupRoot.querySelector(".config-assets__list");
+        const cleanupPreview = cleanupRoot.querySelector(".config-assets__preview");
+        const fileButton = cleanupList.querySelector(".b3-list-item__text");
+        const removeAll = cleanupRoot.querySelector('[data-type="delete-all"]');
+        fileButton.focus();
+        check.equal(getComputedStyle(cleanupList.querySelector('[data-type="copy"]')).display, "flex");
+        fileButton.click();
+        for (const themeCSS of source.themes) {
+            theme.textContent = themeCSS;
+            cleanupRoot.style.fontSize = "24px";
+            cleanupList.scrollTop = cleanupList.scrollHeight;
+            check.ok(cleanupList.scrollTop > 0);
+            const dialogBounds = cleanupRoot.querySelector(".b3-dialog__container").getBoundingClientRect();
+            const listBounds = cleanupList.getBoundingClientRect();
+            const previewBounds = cleanupPreview.getBoundingClientRect();
+            check.ok(removeAll.getBoundingClientRect().bottom <= listBounds.top);
+            check.ok(listBounds.height > 0 && listBounds.bottom <= previewBounds.top);
+            check.ok(previewBounds.height > 0 && previewBounds.bottom <= dialogBounds.bottom);
+        }
+        fileButton.click();
+        check.equal(cleanupPreview.getBoundingClientRect().height, 0);
+        cleanupDialog.destroy();
+        cleanupRoot.remove();
     }
     style.remove();
     theme.remove();

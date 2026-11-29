@@ -3,6 +3,7 @@ import dayjs from "dayjs";
 import {escapeAttr, escapeHtml} from "../../../../util/escape";
 import {getCalendarRange, getISOWeekForCalendarRow, getISOWeeksInYear, getISOWeekThursday} from "./date";
 import {bindInlineDatePicker} from "../../../../datePicker/inline";
+import {getDateInputValue} from "../../../../datePicker/field";
 import {isMobile} from "../../../../util/functions";
 
 export const openCalendarJump = (anchor: number, weekStart: number, onJump: (date: number) => void) => {
@@ -27,7 +28,7 @@ export const openCalendarJump = (anchor: number, weekStart: number, onJump: (dat
             <label>${escapeHtml(languages.calendarISOWeekYear)}<input class="b3-text-field fn__block" data-calendar-jump-year type="number" min="1" max="9999" step="1" required value="${currentWeek.year}"></label>
             <label>${escapeHtml(languages.calendarISOWeek)}<input class="b3-text-field fn__block" data-calendar-jump-number type="number" min="1" max="${getISOWeeksInYear(currentWeek.year)}" step="1" required value="${currentWeek.week}"></label>
         </div>`,
-        onConfirm: (value, currentDialog) => {
+        onConfirm: (_value, currentDialog) => {
             const mode = currentDialog.element.querySelector<HTMLSelectElement>("[data-calendar-jump-mode]");
             let target: number;
             if (mode.value === "week") {
@@ -42,6 +43,7 @@ export const openCalendarJump = (anchor: number, weekStart: number, onJump: (dat
                 }
             } else {
                 const input = currentDialog.element.querySelector<HTMLInputElement>("[data-dialog-input]");
+                const value = getDateInputValue(input);
                 if (!value || !picker.validate() || !input.reportValidity()) {
                     return;
                 }
@@ -60,7 +62,7 @@ export const openCalendarJump = (anchor: number, weekStart: number, onJump: (dat
     const weekInput = dialog.element.querySelector<HTMLInputElement>("[data-calendar-jump-number]");
     const confirm = dialog.element.querySelector<HTMLButtonElement>("[data-input-confirm]");
     const updateConfirm = () => {
-        confirm.disabled = mode.value !== "week" && (!dateInput.value || !picker.validate());
+        confirm.disabled = mode.value !== "week" && (!getDateInputValue(dateInput) || !picker.validate());
     };
     const picker = bindInlineDatePicker(pickerHost, dateInput, {onChange: updateConfirm});
     dateInput.addEventListener("input", updateConfirm);

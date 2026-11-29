@@ -36,6 +36,7 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             new Function("exports", "require", source[name])(exports, (path: string) => modules[path]);
             if (name === "model") { modules["../../../datePicker/model"] = exports; }
             if (name === "inline") { modules["../../../datePicker/inline"] = exports; }
+            if (name === "field") { modules["../../../datePicker/field"] = exports; }
             if (name === "date") { modules["../date"] = exports; }
         }
         const style = document.createElement("style");
@@ -51,7 +52,7 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             panel.innerHTML = '<div class="b3-menu">' + modules["./date"].getDateHTML([cell]) + "</div>";
             close = modules["./date"].bindDateEvent({menuElement: panel.querySelector(".b3-menu"), cellElements: [cell],
                 data: {}, requireExplicitChange: explicit});
-            return panel.querySelectorAll<HTMLInputElement>("input:not([data-date-picker-part])");
+            return panel.querySelectorAll<HTMLInputElement>("input");
         };
         let inputs = mount(true);
         equal(panel.querySelectorAll(".date-picker__calendar").length, 1, "Range shares one calendar");
@@ -72,23 +73,21 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(updates.length, 1, "Repeated close is idempotent");
         inputs = mount();
         inputs[3].click();
-        equal(inputs[0].dataset.datePickerType, "datetime-local", "Include-time updates semantic type");
-        equal(inputs[0].type, "text", "Include-time never restores a system picker");
-        equal(modules["./inline"].getInlineDateValue(inputs[0]), "2026-02-10T12:30", "Time toggle restores cached time");
-        const timeInputs = panel.querySelectorAll<HTMLInputElement>('[data-date-picker-part="time"]');
-        equal(timeInputs[0].getAttribute("aria-label").includes(window.siyuan.languages.startDate), true, "Start time inherits the real endpoint label");
-        equal(timeInputs[1].getAttribute("aria-label").includes(window.siyuan.languages.endDate), true, "End time inherits the real endpoint label");
+        equal(inputs[0].type, "datetime-local", "Include-time uses the combined native editor");
+        equal(inputs[0].value, "2026-02-10T12:30", "Time toggle restores cached time");
+        equal(inputs[0].labels[0].textContent.trim(), window.siyuan.languages.startDate, "The start date and time share their label");
+        equal(inputs[1].labels[0].textContent.trim(), window.siyuan.languages.endDate, "The end date and time share their label");
         inputs[3].click();
         equal(inputs[0].value, "2026-02-10", "All-day toggle restores date only");
         inputs[2].click();
         equal(inputs[1].classList.contains("fn__none"), true, "End switch hides only its endpoint");
         inputs[2].click();
         equal(inputs[1].value, "2026-02-20", "Hidden endpoint value is preserved");
-        inputs[0].value = "2026-02-31";
+        inputs[0].value = "10000-02-28";
         inputs[0].dispatchEvent(new Event("input", {bubbles: true}));
         close();
-        equal(updates.length, 1, "Invalid text cannot be saved on close");
-        equal(inputs[0].value, "2026-02-31", "Closing does not turn invalid draft into empty");
+        equal(updates.length, 1, "An out-of-range date cannot be saved on close");
+        equal(inputs[0].value, "10000-02-28", "Closing retains the out-of-range draft");
         inputs = mount();
         const menu = panel.querySelector<HTMLElement>(".b3-menu");
         const clear = panel.querySelector<HTMLElement>('[data-type="clearDate"]');
@@ -105,15 +104,15 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             for (const endpoint of [0, 1]) {
                 inputs = mount();
                 const before = updates.length;
-                inputs[endpoint].value = "2026-02-30";
+                inputs[endpoint].value = "10000-02-28";
                 inputs[endpoint].dispatchEvent(new Event("input", {bubbles: true}));
                 if (fireChange) { inputs[endpoint].dispatchEvent(new Event("change", {bubbles: true})); }
                 if (endpoint === 1) { inputs[2].click(); }
                 inputs[3].click();
                 equal(inputs[3].checked, false, "Invalid start or hidden end draft blocks include-time toggle");
-                equal(inputs[endpoint].value, "2026-02-30", "Time toggle never sanitizes invalid text into empty");
+                equal(inputs[endpoint].value, "10000-02-28", "Time toggle keeps the rejected date visible");
                 inputs[3].click();
-                equal(inputs[endpoint].value, "2026-02-30", "Repeated time toggles preserve invalid text");
+                equal(inputs[endpoint].value, "10000-02-28", "Repeated time toggles preserve the rejected date");
                 close();
                 equal(updates.length, before, "Invalid drafts cannot clear or normalize either stored endpoint on close");
             }
@@ -121,19 +120,19 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         inputs = mount();
         inputs[3].click();
         const beforeSeconds = updates.length;
-        inputs[0].value = "2026-02-10T12:30:99";
+        inputs[0].value = "2026-02-10T12:30:01";
         inputs[0].dispatchEvent(new Event("input", {bubbles: true}));
         inputs[0].dispatchEvent(new Event("change", {bubbles: true}));
         inputs[3].click();
         equal(inputs[3].checked, true, "Invalid seconds cannot be truncated into a valid all-day date");
-        equal(inputs[0].value, "2026-02-10T12:30:99", "Invalid seconds survive the rejected toggle");
+        equal(inputs[0].value, "2026-02-10T12:30:01", "Invalid seconds survive the rejected toggle");
         close();
         equal(updates.length, beforeSeconds, "Invalid seconds never change stored dates");
         inputs = mount();
         inputs[0].value = "2026-02-14";
         inputs[0].dispatchEvent(new Event("input", {bubbles: true}));
         inputs[3].click();
-        equal(modules["./inline"].getInlineDateValue(inputs[0]), "2026-02-14T00:00", "Time toggle retains a valid draft before its change or blur event");
+        equal(inputs[0].value, "2026-02-14T00:00", "Time toggle retains a valid draft before its change or blur event");
         inputs[3].click();
         equal(inputs[0].value, "2026-02-14", "A valid input-only draft survives a time round trip");
         close();
@@ -151,29 +150,22 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(updates.at(-1).content, new Date(2026, 1, 11, 12, 34, 56, 123).getTime(), "Calendar date-only edit preserves invisible time precision");
         equal(updates.at(-1).content2, initial.content2, "Editing start does not change end precision");
         inputs = mount();
-        const editedTime = inputs[0].closest(".date-picker__split").querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
-        editedTime.value = "12:35"; editedTime.dispatchEvent(new Event("input", {bubbles: true}));
-        editedTime.value = "12:34"; editedTime.dispatchEvent(new Event("input", {bubbles: true}));
+        inputs[0].value = "2026-02-10T12:35"; inputs[0].dispatchEvent(new Event("input", {bubbles: true}));
+        inputs[0].value = "2026-02-10T12:34"; inputs[0].dispatchEvent(new Event("input", {bubbles: true}));
         close();
         equal(updates.at(-1).content, new Date(2026, 1, 10, 12, 34).getTime(), "Explicit time edit retains minute precision even when reverted to the same minute");
         inputs = mount();
-        const numericTime = inputs[1].closest(".date-picker__split").querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
-        numericTime.value = "1445";
-        numericTime.dispatchEvent(new Event("input", {bubbles: true}));
+        inputs[1].value = "2026-02-20T14:46";
+        inputs[1].dispatchEvent(new Event("input", {bubbles: true}));
         close();
-        equal(updates.at(-1).content2, new Date(2026, 1, 20, 14, 45).getTime(), "Numeric end time saves without blur and intentionally clears old seconds");
-        equal(updates.at(-1).content, initial.content, "Numeric end time leaves start precision intact");
+        equal(updates.at(-1).content2, new Date(2026, 1, 20, 14, 46).getTime(), "Editing the end clock saves without blur and replaces old seconds");
+        equal(updates.at(-1).content, initial.content, "Editing the end clock leaves start precision intact");
         inputs = mount();
-        modules["./inline"].setInlineDateValue(inputs[0], "");
+        inputs[0].value = "";
         inputs[0].dispatchEvent(new Event("input", {bubbles: true}));
         close();
         equal(updates.at(-1).isNotEmpty, false, "Clearing both parts never resurrects original precision");
         equal(updates.at(-1).content2, initial.content2, "Clearing start does not affect end precision");
-        inputs = mount();
-        const beforePartial = updates.length;
-        inputs[0].closest(".date-picker__split").querySelector<HTMLInputElement>('[data-date-picker-part="time"]').value = "";
-        close();
-        equal(updates.length, beforePartial, "Half-filled time cannot restore the original timestamp or save empty");
         inputs = mount();
         inputs[1].focus();
         equal(panel.querySelector(".b3-menu").getBoundingClientRect().right <= innerWidth, true, "Date panel fits narrow viewport");
@@ -184,9 +176,10 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             const rect = button.querySelector("use").getBBox();
             equal(rect.width > 0 && rect.height > 0, true, "Date panel navigation paints real icons");
         }
-        const fillDate = (input: HTMLInputElement, value: string, inputType = "insertText") => {
-            input.value = value;
-            input.dispatchEvent(new InputEvent("input", {bubbles: true, inputType}));
+        const paste = (input: HTMLInputElement, value: string) => {
+            const clipboardData = new DataTransfer();
+            clipboardData.setData("text/plain", value);
+            input.dispatchEvent(new ClipboardEvent("paste", {bubbles: true, cancelable: true, clipboardData}));
         };
         const selectedDate = () => panel.querySelector<HTMLButtonElement>('[aria-selected="true"] button[data-date]')?.dataset.date;
 
@@ -194,13 +187,13 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         document.documentElement.dataset.frontend = "browser-desktop";
         inputs = mount(true);
         inputs[0].focus();
-        fillDate(inputs[0], "2027/1/2");
+        paste(inputs[0], "2027/1/2");
         equal(selectedDate(), "2027-01-02", "Unpadded slash date immediately positions the calendar");
-        equal(inputs[0].value, "2027/1/2", "Preview leaves the draft editable");
-        fillDate(inputs[0], "2027/1/25");
-        equal(selectedDate(), "2027-01-25", "Typing another day digit updates the selected date");
+        equal(inputs[0].value, "2027-01-02", "Paste populates the native value");
+        paste(inputs[0], "2027/1/25");
+        equal(selectedDate(), "2027-01-25", "Pasting a different day updates the selected date");
         inputs[1].focus();
-        fillDate(inputs[1], "20271122", "insertFromPaste");
+        paste(inputs[1], "20271122");
         equal(selectedDate(), "2027-11-22", "Compact end date immediately positions the shared calendar");
         close();
         equal(updates.at(-1).content, new Date(2027, 0, 25).getTime(), "Slash start date is saved");
@@ -209,56 +202,40 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         inputs = mount(true);
         inputs[0].focus();
         for (const draft of ["2028-2-9", "2028.2.9"]) {
-            fillDate(inputs[0], draft);
+            paste(inputs[0], draft);
             equal(selectedDate(), "2028-02-09", "Unpadded Gregorian input positions the calendar");
         }
-        fillDate(inputs[0], "2028-02-29");
-        const press = (key: string) => inputs[0].dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true}));
-        inputs[0].setSelectionRange(1, 1);
-        press("ArrowUp");
-        equal(inputs[0].value, "2029-02-28", "Year steppers clamp the day to February");
-        equal(inputs[0].selectionEnd, 4, "The stepped year is selected");
-        for (const digit of "1998") { press(digit); }
-        equal(inputs[0].selectionStart, 5, "Four year digits advance to the month");
-        press("1");
-        equal(inputs[0].selectionStart, 6, "The first month digit waits for the second digit");
-        press("2");
-        equal(inputs[0].selectionStart, 8, "Two month digits advance to the day");
-        press("ArrowLeft");
-        press("7");
-        equal(inputs[0].selectionStart, 8, "An unambiguous month advances after one digit");
-        press("0");
-        press("9");
-        equal(selectedDate(), "1998-07-09", "Segment edits update the shared calendar");
+        paste(inputs[0], "2028年2月29日");
+        equal(selectedDate(), "2028-02-29", "Pasting a Chinese leap date moves the calendar");
+        inputs[0].dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));
+        equal(updates.at(-1).content, new Date(2028, 1, 29).getTime(), "Enter saves the pasted date");
         close();
-        equal(updates.at(-1).content, new Date(1998, 6, 9).getTime(), "Segment edits commit a historic date");
 
         inputs = mount(true);
         inputs[0].focus();
         inputs[0].dispatchEvent(new CompositionEvent("compositionstart", {bubbles: true}));
-        fillDate(inputs[0], "2028年2月29日", "insertCompositionText");
+        inputs[0].value = "2028-02-29";
+        inputs[0].dispatchEvent(new Event("input", {bubbles: true}));
         equal(selectedDate(), "2026-02-10", "Calendar waits for composition to finish");
         inputs[0].dispatchEvent(new CompositionEvent("compositionend", {bubbles: true}));
-        equal(selectedDate(), "2028-02-29", "Chinese leap date positions the calendar after composition");
-        inputs[0].dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));
-        equal(updates.at(-1).content, new Date(2028, 1, 29).getTime(), "Enter saves Chinese date input");
+        equal(selectedDate(), "2028-02-29", "A complete date positions the calendar after composition");
+        close();
 
         inputs = mount(true);
         inputs[0].focus();
         const beforeInvalidDate = updates.length;
         for (const value of ["2027.2.29", "2027-2-29", "2027-2.28", "2027/02/29", "2027年13月1日", "2027112", "202711220"]) {
-            fillDate(inputs[0], value);
-            equal(inputs[0].getAttribute("aria-invalid"), "true", "Invalid date remains invalid");
-            equal(selectedDate(), undefined, "Invalid date does not select a day");
+            paste(inputs[0], value);
+            equal(inputs[0].value, "2026-02-10", "Invalid paste leaves the date intact");
+            equal(selectedDate(), "2026-02-10", "Invalid paste keeps the selected day");
         }
         close();
         equal(updates.length, beforeInvalidDate, "Invalid draft cannot replace existing dates");
-        equal(inputs[0].value, "202711220", "Invalid draft is preserved");
 
         initial.isNotTime = false;
         inputs = mount(true);
         inputs[0].focus();
-        fillDate(inputs[0], "2028/02/29", "insertFromPaste");
+        paste(inputs[0], "2028/02/29");
         equal(selectedDate(), "2028-02-29", "Pasted padded date positions the calendar in time mode");
         close();
         equal(updates.at(-1).content, new Date(2028, 1, 29, 12, 34, 56, 123).getTime(), "Replacing only the date preserves time precision");
@@ -266,8 +243,8 @@ test("date panels embed a shared calendar without changing range, batch, clear o
 
         inputs = mount(true);
         inputs[1].focus();
-        fillDate(inputs[1], "20271122 14:45", "insertFromPaste");
-        equal(inputs[1].value, "2027-11-22", "Pasting a date and time splits the date into its own field");
+        paste(inputs[1], "20271122 14:45");
+        equal(inputs[1].value, "2027-11-22T14:45", "Pasting a date and time fills one native field");
         equal(selectedDate(), "2027-11-22", "Pasted date and time positions the end calendar");
         close();
         equal(updates.at(-1).content2, new Date(2027, 10, 22, 14, 45).getTime(), "Explicitly pasted time replaces stored precision");
@@ -276,12 +253,13 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             Object.assign(initial, {isNotTime, hasEndDate: false, isNotEmpty2: true, content2: 0});
             inputs = mount(true);
             equal(inputs[1].value, "", "An incorrectly marked empty endpoint stays empty");
-            fillDate(inputs[0], "2025.8.6");
+            paste(inputs[0], isNotTime ? "0003-03-12" : "0003-03-12 10:12");
             inputs[2].click();
-            equal(inputs[1].value, "2025-08-06", "A new end follows the live start draft");
+            equal(inputs[1].value, inputs[0].value, "A new end follows the live start draft");
             close();
             const range = updates.at(-1);
             equal(range.content, range.content2, "Default range preserves the start timestamp including time precision");
+            equal(range.content, new Date(isNotTime ? "0003-03-12T00:00" : "0003-03-12T10:12").getTime(), "Early dates retain their day, month and clock");
         }
         Object.assign(initial, {isNotTime: true, hasEndDate: true});
         inputs = mount(true);
@@ -298,63 +276,16 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             const check = async (code: string, message: string) => {
                 if (!await win.webContents.executeJavaScript(code)) { throw new Error(message); }
             };
-            await run("window.nativeDate = nativeDatePanel.mount()[0]; nativeDate.focus(); nativeDate.setSelectionRange(0, 4)");
-            for (const text of "1984") {
-                await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: text, text});
-                await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: text});
-            }
-            await check('nativeDate.value === "1984-02-10" && nativeDate.selectionStart === 5 && nativeDate.selectionEnd === 7',
-                "Trusted number keys replace the year exactly once and advance to the month");
-            await run("nativeDatePanel.close()");
-            const typeDigit = async (key: string, includeKeyEvents: boolean) => {
-                // Arm the listener before sending input, then await the renderer's actual input event.
-                await run(`window.nativeInput = new Promise(resolve => {
-                    const onInput = event => {
-                        if (!event.isTrusted || event.target !== nativeTime) return;
-                        clearTimeout(timer);
-                        document.removeEventListener("input", onInput, true);
-                        resolve(true);
-                    };
-                    const timer = setTimeout(() => {
-                        document.removeEventListener("input", onInput, true);
-                        resolve(false);
-                    }, 2000);
-                    document.addEventListener("input", onInput, true);
-                })`);
-                if (includeKeyEvents) win.webContents.sendInputEvent({type: "keyDown", keyCode: key});
-                win.webContents.sendInputEvent({type: "char", keyCode: key});
-                if (includeKeyEvents) win.webContents.sendInputEvent({type: "keyUp", keyCode: key});
-                await check("nativeInput", `No trusted input event for digit ${key}`);
-            };
             for (const endpoint of [0, 1]) {
-                for (const digits of ["1234", "2360"]) {
-                    await run(`nativeDatePanel.mount(); window.nativeTime = nativeDatePanel.panel.querySelectorAll('[data-date-picker-part="time"]')[${endpoint}]; nativeTime.focus(); nativeTime.select();`);
-                    let draft = "";
-                    for (const key of digits) {
-                        await typeDigit(key, true);
-                        draft += key;
-                        await check(`nativeTime.value === ${JSON.stringify(draft)}`, "Real range host preserves every numeric draft on either endpoint");
-                    }
-                    await run("window.nativeBefore = nativeDatePanel.updates.length");
-                    if (digits === "2360") {
-                        await run("nativeDatePanel.panel.querySelector('button[data-date=\"2026-02-12\"]').click()");
-                        await check('nativeTime.value === "2360"', "Calendar preserves invalid time draft");
-                        await run("nativeDatePanel.close()");
-                        await check("nativeDatePanel.updates.length === nativeBefore", "Invalid time and date selection do not save");
-                    } else {
-                        await run("nativeTime.setSelectionRange(1, 2)");
-                        await typeDigit("0", false);
-                        await check('nativeTime.value === "1034" && nativeTime.selectionStart === 2', "Middle digit replacement preserves cursor and raw draft");
-                        await run("nativeDatePanel.close()");
-                        await check("nativeDatePanel.updates.length === nativeBefore + 1", "Valid native digits save once without blur");
-                    }
-                }
+                await run(`window.nativeDate = nativeDatePanel.mount()[${endpoint}]; nativeDate.focus(); window.nativeBefore = nativeDatePanel.updates.length`);
+                const key = {key: "Backspace", windowsVirtualKeyCode: 8};
+                await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", ...key});
+                await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", ...key});
+                await check('nativeDate.value === "" && nativeDate.validity.badInput', "Clearing one native segment yields an incomplete draft");
+                await run("nativeDatePanel.close()");
+                await check("nativeDatePanel.updates.length === nativeBefore && nativeDate.validity.badInput",
+                    "Closing preserves the incomplete native field and saves neither endpoint");
             }
-            await run("nativeDatePanel.mount()");
-            await win.webContents.executeJavaScript("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
-            const image = await win.webContents.capturePage();
-            // 交互回调在临时目录的 Electron 脚本中执行。
-            require("node:fs").writeFileSync(require("node:path").join(__dirname, "date-panel-inline-320.png"), image.toPNG());
             return "date panel inline cases passed";
         }});
     assert.match(result, /date panel inline cases passed/);

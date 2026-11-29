@@ -14,7 +14,8 @@ const cases = async (sources, appPath, languages) => {
         new Function("require", "exports", sources[name])(id => load(id.replace("./", "")), exports);
         return exports;
     };
-    const {bindInlineDatePicker, getInlineDateValue} = load("inline");
+    const {bindInlineDatePicker} = load("inline");
+    const {getDateInputValue} = load("field");
     const dialogs = [];
     const writes = [];
     let mobile = false;
@@ -33,7 +34,7 @@ const cases = async (sources, appPath, languages) => {
         async runPending(action) { if (await action()) this.destroy(); }
     }
     const dependencies = {
-        bindInlineDatePicker, getInlineDateValue, dayjs, AdaptiveDialog,
+        bindInlineDatePicker, getDateInputValue, dayjs, AdaptiveDialog,
         Constants: {CUSTOM_REMINDER_WECHAT: "reminder", DIALOG_WECHATREMINDER: "wechat"},
         isMobile: () => mobile, getEditorRange: () => ({}), focusByRange() {},
         isEncryptedBox: () => false, showMessage() {},
@@ -77,37 +78,34 @@ const cases = async (sources, appPath, languages) => {
             }
             check.equal(dialog.element.querySelector(".b3-label__text").innerHTML, methods.getWechatTipHTML(), "both reminder hosts share the same notice rendering");
             check.equal(input.closest(".date-picker__reminder"), calendar.parentElement, "fields and calendar share an aligned column");
-            check.equal(input.closest(".date-picker__split").querySelector(".ft__smaller"), null, "no duplicate date/time captions");
-            check.equal(input.type, "text", "the reminder does not invoke a native mobile picker");
+            check.equal(input.type, "datetime-local", "the reminder uses one native date and time editor");
             check.equal(calendar.querySelectorAll('[role="grid"]').length, 1, "the reminder calendar is visible on initial dialog opening");
-            check.equal(getInlineDateValue(input), "", "opening the calendar does not fill an empty reminder");
+            check.equal(input.value, "", "opening the calendar does not fill an empty reminder");
             check.notEqual(document.activeElement, input, "initial calendar activation does not steal input focus");
             check.equal(writes.length, 0, "opening the calendar sends no reminder");
-            check.equal(input.placeholder, "YYYY-MM-DD");
-            check.equal(input.closest(".date-picker__split").querySelector('[data-date-picker-part="time"]').placeholder, "HH:mm");
             input.focus();
             check.equal(calendar.querySelectorAll(".date-picker").length, 1);
-            const timeInput = input.closest(".date-picker__split").querySelector('[data-date-picker-part="time"]');
-            timeInput.focus();
             check.equal(calendar.querySelectorAll('[role="grid"]').length, 1, "time focus keeps the calendar visible");
             check.equal(buttons.length, 3, "calendar buttons are not host save/cancel controls");
             input.value = "2099-12-01T12:34";
             input.dispatchEvent(new Event("change", {bubbles: true}));
             calendar.querySelector('[data-date="2099-12-15"]').click();
-            check.equal(input.value, "2099-12-15");
-            check.equal(input.closest(".date-picker__split").querySelector('[data-date-picker-part="time"]').value, "12:34");
+            check.equal(input.value, "2099-12-15T12:34", "choosing a day keeps the existing time");
             check.equal(writes.length, 0, "choosing a day sends no reminder");
             check.equal(document.querySelectorAll(".b3-dialog").length, 1);
             input.value = "";
-            timeInput.value = "";
             input.dispatchEvent(new Event("change", {bubbles: true}));
-            check.equal(getInlineDateValue(input), "");
+            check.equal(input.value, "");
             check.equal(calendar.querySelectorAll('[role="grid"]').length, 1, "clearing the reminder keeps the calendar available");
             check.equal(writes.length, 0, "clearing the draft does not remove a reminder");
-            input.value = "2099-02-30T12:34";
+            input.min = "2099-02-01T12:34";
+            input.value = "2099-01-31T12:34";
             input.dispatchEvent(new Event("input", {bubbles: true}));
+            let invalid = 0;
+            input.addEventListener("invalid", () => invalid++);
             buttons[2].click();
-            check.equal(writes.length, 0, "invalid text cannot confirm the last valid date");
+            check.equal(writes.length, 0, "an invalid date cannot confirm the last valid date");
+            check.equal(invalid, 1, "invalid confirmation reports the field");
             input.value = "2099-12-15T12:34";
             input.dispatchEvent(new Event("change", {bubbles: true}));
             buttons[2].click();
@@ -120,7 +118,7 @@ const cases = async (sources, appPath, languages) => {
             node.setAttribute("reminder", storedReminder);
             dialog = open();
             input = dialog.element.querySelector(".date-picker-input");
-            check.equal(getInlineDateValue(input), "2099-12-15T12:34", "initial expansion preserves an existing reminder");
+            check.equal(input.value, "2099-12-15T12:34", "initial expansion preserves an existing reminder");
             check.equal(dialog.element.querySelector('[data-date="2099-12-15"]').closest("td[aria-selected]").getAttribute("aria-selected"), "true");
             check.equal(writes.length, 0, "opening an existing reminder does not write it");
             dialog.element.querySelector(".b3-dialog__action .b3-button--cancel").click();

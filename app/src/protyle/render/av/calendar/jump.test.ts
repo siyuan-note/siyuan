@@ -62,6 +62,9 @@ const loadJump = () => {
                     return {validate: () => input.valid, update() {}, destroy() {}};
                 }};
             }
+            if (name === "../../../../datePicker/field") {
+                return {getDateInputValue: (input: Control) => input.value};
+            }
             if (name === "./date") {
                 return dateExports;
             }

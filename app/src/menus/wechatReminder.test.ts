@@ -12,6 +12,7 @@ const setup = (mobile: boolean) => {
         getAttribute(name: string) { return this.attributes[name]; }
         setAttribute(name: string, value: string) { this.attributes[name] = value; }
         click() { this.listeners.click?.(); }
+        reportValidity() { return false; }
     }
     class ReminderDialog {
         input = new Control();
@@ -57,7 +58,8 @@ const setup = (mobile: boolean) => {
         require: (name: string) => ({
             "dayjs": dayjs,
             "../dialog/adaptiveDialog": {AdaptiveDialog: ReminderDialog},
-            "../datePicker/inline": {getInlineDateValue: (input: Control) => input.value.replace(" ", "T"), bindInlineDatePicker: (_host: unknown, input: Control) => {
+            "../datePicker/field": {getDateInputValue: (input: Control) => input.value},
+            "../datePicker/inline": {bindInlineDatePicker: (_host: unknown, input: Control) => {
                 bound.push(input);
                 const dialog = dialogs.at(-1);
                 return {activate: (target: Control) => activated.push(target),

@@ -65,7 +65,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     equal(root.querySelector('[role="dialog"]').getAttribute("aria-label"), "Date", "Untitled mobile sheet keeps an accessible name");
     ok(root.querySelector(".b3-menu__title--root"), "Mobile sheet keeps its independent drag handle");
     equal((document.activeElement as HTMLElement).dataset.date, "2024-02-28", "mobile focus waits for the sheet");
-    const time = root.querySelectorAll<HTMLInputElement>(".date-picker__fields input")[1];
+    const time = root.querySelector<HTMLInputElement>('.date-picker__fields input[type="datetime-local"]');
     time.click(); equal(parentClosed, 0, "window capturing menu dismissal respects the picker");
     root.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click();
     const year = root.querySelector<HTMLInputElement>(".date-picker__month-editor input");

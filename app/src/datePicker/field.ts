@@ -1,6 +1,226 @@
 import {addDays, addMonths, candidateForDay, dateToDays, daysToDate, formatDate, ICivilDate,
-    IDateConstraints, localToday, normalizeTimeDraft, parseDate, validateDateValue, weekday} from "./model";
+    IDateConstraints, isDatePickerType, localToday, normalizeTimeDraft, parseDate, TDatePickerType, validateDateValue, weekday} from "./model";
 import {createYearInputController} from "./yearInput";
+
+export const isDatePickerOpenKey = (event: KeyboardEvent) =>
+    event.key === " " || event.key === "F4" || event.altKey && event.key === "ArrowDown";
+
+type TCalendarInputType = Exclude<TDatePickerType, "time">;
+const androidEditors = new WeakMap<HTMLInputElement, {
+    type: () => TCalendarInputType;
+    read: () => string;
+    write: (value: string, type?: TCalendarInputType) => void;
+}>();
+
+export const getDateInputType = (input: HTMLInputElement) =>
+    androidEditors.get(input)?.type() ?? (isDatePickerType(input.type) ? input.type : input.dataset.datePickerType);
+
+export const getDateInputValue = (input: HTMLInputElement) => androidEditors.get(input)?.read() ?? input.value;
+
+export const setDateInputValue = (input: HTMLInputElement, value: string, type?: TCalendarInputType) => {
+    const editor = androidEditors.get(input);
+    if (editor) {
+        editor.write(value, type);
+    } else {
+        if (type) { input.type = type; }
+        input.value = value;
+    }
+};
+
+const getAndroidDateOrder = (input: HTMLInputElement) => {
+    const parts = ["year", "month", "day"];
+    try {
+        return new Intl.DateTimeFormat(input.lang || input.ownerDocument.documentElement.lang || undefined, {
+            calendar: "gregory", year: "numeric", month: "2-digit", day: "2-digit",
+        }).formatToParts(0).map(part => parts.indexOf(part.type)).filter(index => index >= 0);
+    } catch {
+        return [0, 1, 2];
+    }
+};
+
+export const bindAndroidDateInput = (input: HTMLInputElement) => {
+    const doc = input.ownerDocument;
+    const view = doc.defaultView;
+    const declaredType = getDateInputType(input);
+    // Android WebView 的原生日期控件在触摸时会打开系统选择器。
+    if (!doc.body?.classList.contains("body--android") || declaredType !== "date" && declaredType !== "datetime-local") { return; }
+    let type: TCalendarInputType = declaredType;
+    const order = getAndroidDateOrder(input);
+    const placeholders = ["YYYY", "MM", "DD", "HH", "mm", "ss", "SSS"];
+    const limits = [275760, 12, 31, 23, 59, 59, 999];
+    const attributes = ["inputmode", "dir", "placeholder", "data-date-picker-type"].map(name => [name, input.getAttribute(name)] as const);
+    let parts: string[] = [];
+    let segments: number[] = [];
+    let ranges: {start: number; end: number}[] = [];
+    let shown = "";
+    let active = 0;
+    let digits = "";
+    let finished = false;
+    let edited = false;
+    const separator = (position: number) => ["", "-", "-", " ", ":", ":", "."][position];
+    const padded = (part: number) => parts[part] ? parts[part].padStart(placeholders[part].length, "0") : "";
+    const reset = () => { digits = ""; finished = false; };
+    const canonical = () => {
+        if (!parts.some(Boolean)) { return ""; }
+        const date = [0, 1, 2].map(padded).join("-");
+        const time = `${padded(3)}:${padded(4)}` + (parts[5] || parts[6] ? ":" + (padded(5) || "00") : "") +
+            (parts[6] ? "." + padded(6) : "");
+        return type === "date" ? date : date + "T" + time;
+    };
+    const read = () => input.value === shown ? canonical() : input.value.replace(" ", "T");
+    const select = () => {
+        if (input.type === "text" && doc.activeElement === input && ranges[active]) {
+            input.setSelectionRange(ranges[active].start, ranges[active].end);
+        }
+    };
+    const render = () => {
+        let end = 0;
+        ranges = [];
+        const display = segments.map((part, position) => {
+            const prefix = separator(position);
+            const text = padded(part) || placeholders[part];
+            const start = end + prefix.length;
+            end = start + text.length;
+            ranges.push({start, end});
+            return prefix + text;
+        }).join("");
+        shown = parts.some(Boolean) || doc.activeElement === input ? display : "";
+        if (input.value !== shown) { input.value = shown; }
+        select();
+    };
+    const write = (value: string, nextType = type) => {
+        if (type === nextType && value === read() && input.value === shown && segments.length) { return; }
+        type = nextType;
+        const match = /^(\d*)-(\d*)-(\d*)(?:[T ](\d*):(\d*)(?::(\d*)(?:\.(\d*))?)?)?$/.exec(value);
+        parts = placeholders.map((_, index) => match?.[index + 1] || "");
+        if (parts[6]) { parts[6] = parts[6].padEnd(3, "0"); }
+        const step = Number(input.step);
+        const timeLength = parts[6] || step > 0 && step % 1 ? 4 : parts[5] || step > 0 && step % 60 ? 3 : 2;
+        segments = type === "date" ? order : [...order, ...[3, 4, 5, 6].slice(0, timeLength)];
+        input.placeholder = segments.map((part, position) => separator(position) + placeholders[part]).join("");
+        active = Math.min(active, segments.length - 1);
+        reset();
+        edited = false;
+        render();
+        if (!match && value) { input.value = value; }
+    };
+    const edit = (data: string, deleting: boolean) => {
+        if (input.readOnly || input.matches(":disabled")) { return false; }
+        const text = (data || "").normalize("NFKC").trim();
+        if (!deleting && !/^\d+$/.test(text)) { return false; }
+        const before = canonical();
+        if (input.selectionStart === 0 && input.selectionEnd === shown.length) {
+            parts.fill("");
+            active = 0;
+            reset();
+        }
+        if (deleting) {
+            if (!parts[segments[active]] && active > 0) { active--; }
+            parts[segments[active]] = "";
+            reset();
+        } else {
+            for (const digit of text) {
+                if (finished) { break; }
+                const part = segments[active];
+                const width = Math.max(placeholders[part].length, part === 0 ? parts[part].length : 0);
+                digits = digits.length === width ? digit : digits + digit;
+                parts[part] = digits;
+                if (digits.length === width || Number(digits) * 10 > limits[part]) {
+                    if (active === segments.length - 1) { finished = true; }
+                    else { active++; reset(); }
+                }
+            }
+        }
+        render();
+        const changed = before !== canonical();
+        edited ||= changed;
+        return changed;
+    };
+    const emit = (inputType: string, data?: string) => {
+        input.dispatchEvent(new view.InputEvent("input", {bubbles: true, inputType, data}));
+    };
+    const onBeforeInput = (event: InputEvent) => {
+        if (!event.cancelable || event.isComposing) { return; }
+        const deleting = event.inputType.startsWith("delete");
+        if (!deleting && !event.inputType.startsWith("insert")) { return; }
+        event.preventDefault();
+        if (edit(event.data, deleting)) { emit(event.inputType, event.data); }
+    };
+    const onInput = (event: InputEvent) => {
+        if (input.value === shown || event.isComposing) { return; }
+        if (!edit(event.data, event.inputType?.startsWith("delete"))) { render(); }
+    };
+    const onCompositionEnd = (event: CompositionEvent) => {
+        render();
+        if (edit(event.data, false)) { emit("insertText", event.data); }
+    };
+    const onFocus = () => { active = 0; reset(); render(); };
+    const onBlur = () => {
+        render();
+        if (edited) {
+            edited = false;
+            input.dispatchEvent(new view.Event("change", {bubbles: true}));
+        }
+    };
+    const onClick = () => {
+        const index = ranges.findIndex(range => input.selectionStart <= range.end);
+        if (index >= 0) { active = index; reset(); select(); }
+    };
+    const onKey = (event: KeyboardEvent) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing || event.keyCode === 229) { return; }
+        const offset = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+        if (!offset) { return; }
+        active = Math.max(0, Math.min(segments.length - 1, active + offset));
+        event.preventDefault();
+        reset();
+        select();
+    };
+    const listeners = {beforeinput: onBeforeInput, input: onInput, compositionend: onCompositionEnd, focus: onFocus, blur: onBlur, click: onClick, keydown: onKey};
+    const initial = input.value;
+    input.type = "text";
+    input.inputMode = "numeric";
+    input.dir = "ltr";
+    write(initial);
+    androidEditors.set(input, {type: () => type, read, write});
+    Object.entries(listeners).forEach(([name, listener]) => input.addEventListener(name, listener, true));
+    return () => {
+        const value = read();
+        Object.entries(listeners).forEach(([name, listener]) => input.removeEventListener(name, listener, true));
+        androidEditors.delete(input);
+        attributes.forEach(([name, value]) => { if (value === null) { input.removeAttribute(name); } else { input.setAttribute(name, value); } });
+        if (validateDateValue(value, {type, step: "any"}) === "valid") { input.type = type; }
+        else { input.dataset.datePickerType = type; }
+        input.value = value;
+    };
+};
+
+export const pasteDateValue = (input: HTMLInputElement, event: ClipboardEvent) => {
+    const type = getDateInputType(input);
+    if ((type !== "date" && type !== "datetime-local") || input.readOnly || input.matches(":disabled")) { return; }
+    event.preventDefault();
+    event.stopPropagation();
+    const text = event.clipboardData?.getData("text/plain").trim();
+    if (!text) { return; }
+    const [date, time, ...extra] = text.split(/[T \t]+/);
+    if (extra.length || time === "" || time && type === "date") { return; }
+    const separated = /^(\d{4,})([-/.])(\d{1,2})\2(\d{1,2})$/.exec(date);
+    const parts = separated ? [separated[1], separated[3], separated[4]] :
+        (/^(\d{4,})年(\d{1,2})月(\d{1,2})日$/.exec(date) || /^(\d{4})(\d{2})(\d{2})$/.exec(date))?.slice(1);
+    const dayFirst = !parts && /^(\d{1,2})\.(\d{1,2})\.(\d{4,})$/.exec(date);
+    if (!parts && !dayFirst) { return; }
+    const [year, month, day] = parts ?? dayFirst.slice(1).reverse();
+    const normalizedDate = `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+    const probe = input.ownerDocument.createElement("input");
+    const previous = getDateInputValue(input);
+    probe.type = type;
+    probe.value = type === "date" ? normalizedDate :
+        `${normalizedDate}T${time?.replace(/^(\d):/, "0$1:") || previous.split("T")[1] || ""}`;
+    if (!probe.value || (probe.value === previous && !time)) { return; }
+    setDateInputValue(input, probe.value);
+    const view = input.ownerDocument.defaultView;
+    input.dispatchEvent(new view.InputEvent("input", {bubbles: true, inputType: "insertFromPaste", data: text}));
+    if (input.isConnected) { input.dispatchEvent(new view.Event("change", {bubbles: true})); }
+};
 
 export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     value: string;
@@ -9,7 +229,6 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     languages: Record<string, string>;
     onStateChange?: () => void;
     onSelect?: () => void;
-    onChange?: (kind: "input" | "change" | "select" | "clear") => void;
     hideFields?: boolean;
     hideClear?: boolean;
 }) => {
@@ -42,49 +261,42 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     }
     const fields = doc.createElement("div");
     fields.className = "date-picker__fields";
-    const composing = new Set<HTMLInputElement>();
+    let composing = false;
     const error = doc.createElement("div");
     error.className = "ft__error";
     error.id = "date-picker-error-" + Math.random().toString(36).substring(2);
     error.setAttribute("role", "status");
-    const createInput = (label: string, placeholder: string) => {
-        const wrapper = doc.createElement("label");
-        wrapper.className = "date-picker__field" + (options.type === "date" ? " date-picker__field--date-only" : "");
-        const text = doc.createElement("span");
-        text.textContent = label;
-        const input = doc.createElement("input");
-        input.type = "text";
-        input.className = "b3-text-field" + (touch ? " b3-text-field" + touch : "");
-        input.placeholder = placeholder;
-        input.dir = "ltr";
-        input.autocomplete = "off";
-        input.spellcheck = false;
-        input.setAttribute("aria-describedby", error.id);
-        wrapper.append(text, input);
-        fields.append(wrapper);
-        return input;
-    };
-    const dateInput = options.type === "time" ? undefined : createInput(lang.date, "YYYY-MM-DD");
-    const timeInput = options.type === "date" ? undefined : createInput(lang.datePickerTime, "HH:mm[:ss[.SSS]]");
-    const inputs = [dateInput, timeInput].filter((input): input is HTMLInputElement => !!input);
-    const probe = doc.createElement("input");
+    const isTimeOnly = options.type === "time";
+    const wrapper = doc.createElement("label");
+    wrapper.className = "date-picker__field" + (options.type === "date" ? " date-picker__field--date-only" : "");
+    const label = doc.createElement("span");
+    label.textContent = isTimeOnly ? lang.datePickerTime : lang.date;
+    const input = doc.createElement("input");
+    input.type = isTimeOnly ? "text" : options.type;
+    input.className = "b3-text-field date-picker-input" + (touch ? " b3-text-field" + touch : "");
+    input.dir = "ltr";
+    input.lang = locale;
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.setAttribute("aria-describedby", error.id);
+    if (isTimeOnly) { input.placeholder = "HH:mm[:ss[.SSS]]"; }
+    wrapper.append(label, input);
+    fields.append(wrapper);
+    input.value = options.value;
+    input.step = options.step || "";
+    const releaseAndroid = !options.hideFields && bindAndroidDateInput(input);
+    const probe = isTimeOnly || releaseAndroid ? doc.createElement("input") : input;
     probe.type = options.type;
     probe.min = options.min || "";
     probe.max = options.max || "";
     probe.step = options.step || "";
     probe.required = !!options.required;
     probe.setAttribute("value", options.stepBase || "");
-    const readValue = () => options.type === "date" ? dateInput.value : options.type === "time" ? normalizeTimeDraft(timeInput.value) :
-        !dateInput.value && !timeInput.value ? "" : `${dateInput.value}T${normalizeTimeDraft(timeInput.value)}`;
-    const setValue = (value: string) => {
-        if (dateInput) { dateInput.value = value.split("T")[0]; }
-        if (timeInput) { timeInput.value = options.type === "time" ? value : value.split("T")[1] || ""; }
-    };
-    setValue(options.value);
+    const readValue = () => isTimeOnly ? normalizeTimeDraft(input.value) : getDateInputValue(input);
     const validate = () => {
         const value = readValue();
-        probe.value = value;
-        return !disposed && !badInput && !composing.size && !yearInput.isComposing() && validateDateValue(value, options) === "valid" &&
+        if (probe !== input) { probe.value = value; }
+        return !disposed && !badInput && !composing && !yearInput.isComposing() && validateDateValue(value, options) === "valid" &&
             (value === "" || probe.value !== "") && probe.validity.valid;
     };
     const notify = (showError = false) => {
@@ -92,7 +304,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         if (showError || error.textContent) {
             error.textContent = valid ? "" : probe.validationMessage || lang.invalid;
         }
-        inputs.forEach(input => input.setAttribute("aria-invalid", String(!valid)));
+        input.setAttribute("aria-invalid", String(!valid));
         options.onStateChange?.();
     };
     let focusDate = parseDate(options.value.split("T")[0]) || localToday();
@@ -176,22 +388,21 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         heading.append(cell);
     }
     const body = calendar.createTBody();
-    const candidate = (date: ICivilDate) => candidateForDay(date, options, normalizeTimeDraft(timeInput?.value || "00:00"));
+    const candidate = (date: ICivilDate) => candidateForDay(date, options, readValue().split("T")[1] || "00:00");
     const selectDay = (date: ICivilDate) => {
-        if (disposed || composing.size || yearInput.isComposing()) { return; }
+        if (disposed || composing || yearInput.isComposing()) { return; }
         const value = candidate(date);
         if (value === undefined) { return; }
         badInput = false;
-        setValue(value);
+        setDateInputValue(input, value);
         focusDate = date;
         month = {...date, day: 1};
         render(true);
         notify();
-        options.onChange?.("select");
         options.onSelect?.();
     };
     const render = (focus = false, preserveYearDraft = false) => {
-        if (!dateInput || disposed) { return; }
+        if (isTimeOnly || disposed) { return; }
         months.value = String(month.month);
         if (!preserveYearDraft) {
             settledMonth = {...month};
@@ -208,7 +419,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         previous.disabled = month.year === 1 && month.month === 1;
         next.disabled = month.year === 275760 && month.month >= 9;
         const start = dateToDays(month) - ((weekday(month) - weekStart + 7) % 7);
-        const selectedDate = parseDate(dateInput.value);
+        const selectedDate = parseDate(readValue().split("T")[0]);
         const selectedValue = selectedDate && formatDate(selectedDate);
         body.replaceChildren();
         let tabStop: HTMLButtonElement;
@@ -235,7 +446,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
                 if (!fallback || selected) { fallback = button; }
                 button.addEventListener("click", () => selectDay(date));
                 button.addEventListener("keydown", event => {
-                    if (yearInput.isComposing() || composing.size) { return; }
+                    if (yearInput.isComposing() || composing) { return; }
                     let target: ICivilDate;
                     if (event.key === "ArrowLeft") { target = addDays(date, -1); }
                     else if (event.key === "ArrowRight") { target = addDays(date, 1); }
@@ -340,65 +551,71 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
             closeMonthEditor(true);
         }
     });
-    inputs.forEach(input => {
-        input.addEventListener("change", () => options.onChange?.("change"));
-        input.addEventListener("compositionstart", () => { composing.add(input); notify(); });
-        input.addEventListener("compositionend", () => { composing.delete(input); badInput = false; notify(true); render(); options.onChange?.("input"); });
-        input.addEventListener("input", () => {
-            if (composing.has(input)) { return; }
-            badInput = false;
-            const date = dateInput && parseDate(dateInput.value);
+    input.addEventListener("paste", event => pasteDateValue(input, event));
+    input.addEventListener("keydown", event => {
+        if (!isTimeOnly && !event.isComposing && event.keyCode !== 229 && isDatePickerOpenKey(event)) {
+            event.preventDefault();
+            event.stopPropagation();
+            focusTarget().focus({preventScroll: true});
+        }
+    });
+    const updateDraft = () => {
+        if (composing) { return; }
+        badInput = false;
+        const value = readValue();
+        const date = !isTimeOnly && parseDate(value.split("T")[0]);
+        if (date || !value) {
             if (date) { focusDate = date; month = {...date, day: 1}; }
             render();
-            notify(true);
-            options.onChange?.("input");
-        });
-    });
-    timeInput?.addEventListener("blur", () => {
-        if (disposed || composing.has(timeInput)) { return; }
-        timeInput.value = normalizeTimeDraft(timeInput.value);
+        }
+        notify(true);
+    };
+    input.addEventListener("input", updateDraft);
+    input.addEventListener("compositionstart", () => { composing = true; notify(); });
+    input.addEventListener("compositionend", () => { composing = false; updateDraft(); });
+    input.addEventListener("blur", () => {
+        if (!isTimeOnly || disposed || composing) { return; }
+        input.value = normalizeTimeDraft(input.value);
         notify();
     });
     const shortcuts = doc.createElement("div");
     shortcuts.className = "date-picker__shortcuts";
     const today = makeButton(lang.calendarToday);
-    today.disabled = !dateInput || candidate(localToday()) === undefined;
+    today.disabled = isTimeOnly || candidate(localToday()) === undefined;
     today.addEventListener("click", () => selectDay(localToday()));
     const clear = makeButton(lang.clear);
     clear.disabled = !!options.required;
     clear.addEventListener("click", () => {
-        if (composing.size || disposed || yearInput.isComposing()) { return; }
+        if (composing || disposed || yearInput.isComposing()) { return; }
         badInput = false;
-        setValue(""); render(); notify();
+        setDateInputValue(input, ""); render(); notify();
         clear.focus({preventScroll: true});
-        options.onChange?.("clear");
         options.onSelect?.();
     });
-    if (dateInput) { toolbar.insertBefore(today, previous); }
+    if (!isTimeOnly) { toolbar.insertBefore(today, previous); }
     shortcuts.append(clear);
     if (!options.hideFields) { root.append(fields); }
-    if (dateInput) { root.append(toolbar, monthEditor, calendar); }
+    if (!isTimeOnly) { root.append(toolbar, monthEditor, calendar); }
     if (!options.hideClear) { root.append(shortcuts); }
     root.append(error);
     host.append(root);
     render();
     notify();
-    const focusTarget = () => calendar.querySelector<HTMLButtonElement>('button[tabindex="0"]') || inputs[0];
+    const focusTarget = () => calendar.querySelector<HTMLButtonElement>('button[tabindex="0"]') || input;
     return {
         element: root,
         clearButton: clear,
-        draft: readValue,
         cancelMonthEdit,
-        isComposing: () => composing.size > 0 || yearInput.isComposing(),
+        isComposing: () => composing || yearInput.isComposing(),
         validate,
         commit: (): string | undefined => {
             if (yearInput.isComposing()) { return; }
-            if (!validate()) { notify(true); (Array.from(composing)[0] || inputs.find(input => !input.value) || inputs[0]).focus(); return; }
-            if (timeInput) { timeInput.value = normalizeTimeDraft(timeInput.value); }
+            if (!validate()) { notify(true); input.focus(); return; }
+            if (isTimeOnly) { input.value = normalizeTimeDraft(input.value); }
             return probe.value;
         },
         focusTarget,
         focus: () => focusTarget().focus({preventScroll: true}),
-        destroy: () => { disposed = true; yearInput.destroy(); root.remove(); },
+        destroy: () => { disposed = true; yearInput.destroy(); if (releaseAndroid) { releaseAndroid(); } root.remove(); },
     };
 };

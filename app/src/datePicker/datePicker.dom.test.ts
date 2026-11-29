@@ -47,7 +47,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const texts = (root: HTMLElement) => root.querySelectorAll<HTMLInputElement>(".date-picker__fields input");
     const confirm = (root: HTMLElement) => click(root, '[data-action="confirm"]');
 
-    const first = open({title: "<img src=x onerror=alert(1)>"});
+    const first = open({title: "<img src=x onerror=alert(1)>", max: "2024-03-31"});
     const root = current();
     equal(root.querySelector(".b3-dialog__header").textContent, "<img src=x onerror=alert(1)>");
     equal(root.querySelector(".b3-dialog__header img"), null);
@@ -61,14 +61,11 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     document.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key: "PageDown", bubbles: true, cancelable: true}));
     equal((document.activeElement as HTMLElement).dataset.date, "2024-03-29");
     equal(texts(root)[0].value, "2024-02-28", "keyboard navigation does not select");
-    edit(texts(root)[0], "2024-02-30");
+    equal(texts(root)[0].type, "date");
+    edit(texts(root)[0], "2024-04-01");
     ok((root.querySelector('[data-action="confirm"]') as HTMLButtonElement).disabled);
-    equal(texts(root)[0].value, "2024-02-30", "invalid draft remains editable");
-    for (const invalid of ["275760-09-14", "275760-10-01"]) {
-        edit(texts(root)[0], invalid);
-        equal(texts(root)[0].value, invalid);
-        ok(root.querySelector<HTMLButtonElement>('[data-action="confirm"]').disabled, "out-of-range years remain invalid drafts");
-    }
+    equal(texts(root)[0].value, "2024-04-01", "An out-of-range date remains editable");
+    ok(texts(root)[0].validity.rangeOverflow);
     edit(texts(root)[0], "2024-02-29");
     confirm(root);
     equal(await first.result, {type: "confirm", value: "2024-02-29", changed: true});
@@ -101,9 +98,15 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const constrainedRoot = current();
     equal(constrainedRoot.querySelector<HTMLButtonElement>('[data-date="2024-04-30"]').getAttribute("aria-disabled"), "true");
     click(constrainedRoot, '[data-date="2024-05-02"]');
-    equal(texts(constrainedRoot)[0].value, "2024-05-02");
-    equal(texts(constrainedRoot)[1].value, "10:05");
-    edit(texts(constrainedRoot)[1], "10:06");
+    equal(texts(constrainedRoot).length, 1, "Date and time share one editor");
+    equal(texts(constrainedRoot)[0].type, "datetime-local");
+    equal(texts(constrainedRoot)[0].value, "2024-05-02T10:05");
+    texts(constrainedRoot)[0].focus();
+    const openCalendar = new KeyboardEvent("keydown", {key: "F4", bubbles: true, cancelable: true});
+    texts(constrainedRoot)[0].dispatchEvent(openCalendar);
+    ok(openCalendar.defaultPrevented && constrainedRoot.querySelector(".date-picker__calendar").contains(document.activeElement),
+        "Calendar shortcuts inside the dialog focus the SiYuan calendar");
+    edit(texts(constrainedRoot)[0], "2024-05-02T10:06");
     ok(constrainedRoot.querySelector<HTMLButtonElement>('[data-action="confirm"]').disabled);
     constrainedRoot.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}));
     equal(await constrained.result, {type: "cancel", reason: "escape"}); await tick();
@@ -136,7 +139,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const future = open({type: "datetime-local", value: "", min: "2099-05-01 10:00"});
     equal(current().querySelector<HTMLInputElement>(".date-picker__month-editor input").value, "2099");
     click(current(), '[data-date="2099-05-01"]');
-    equal(texts(current())[1].value, "10:00"); future.destroy(); await future.result; await tick();
+    equal(texts(current())[0].value, "2099-05-01T10:00"); future.destroy(); await future.result; await tick();
 
     const time = open({type: "time", value: "23:30", min: "22:00", max: "02:00"});
     equal(current().querySelector('[role="dialog"]').getAttribute("aria-label"), "Time");

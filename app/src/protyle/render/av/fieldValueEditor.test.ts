@@ -27,7 +27,6 @@ test("template and fixed automation date fields use dropdowns without changing t
         require: (name: string) => name === "./capabilities" ? capabilities : ({
             "dayjs": require("dayjs"),
             "../../../util/escape": {escapeAttr: String},
-            "../../../datePicker/inline": {getInlineDateValue: (input: {value: string}) => input.value.replace(" ", "T")},
             "../../../datePicker/binding": {bindDatePicker: (input: unknown) => {
                 bound.push(input);
                 return {isOpen: () => open, destroy() { destroyed++; }};

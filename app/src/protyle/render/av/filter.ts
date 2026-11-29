@@ -16,6 +16,7 @@ import {setFilterSelectPosition} from "./selectPosition";
 import {closeInlineFilterDropdowns} from "./filterDropdown";
 import type {IAVRelationContext} from "./host";
 import {validateInlineDateInput} from "../../../datePicker/inline";
+import {isDatePickerOpenKey, pasteDateValue} from "../../../datePicker/field";
 import {createFilterDateDropdown} from "./filterDateDropdown";
 import {showMessage} from "../../../dialog/message";
 
@@ -724,7 +725,7 @@ const genInlineDateHTML = (filter: IAVFilter, valueType: TAVCol, path: string): 
         const hasAbsoluteValue = suffix === "2"
             ? dateVal?.isNotEmpty2
             : dateVal && (dateVal.isNotEmpty || valueType !== "date");
-        const absDate = `<input value="${hasAbsoluteValue ? formatAbsDate(suffix === "2" ? dateVal.content2 : dateVal.content) : ""}" type="text" data-date-picker-type="date" aria-haspopup="dialog" aria-expanded="false" max="9999-12-31" class="b3-text-field b3-text-field--text" data-type="absDate${suffix}" data-path="${path}" style="${isRelative ? "display:none;" : ""}">`;
+        const absDate = `<input value="${hasAbsoluteValue ? formatAbsDate(suffix === "2" ? dateVal.content2 : dateVal.content) : ""}" type="date" aria-haspopup="dialog" aria-expanded="false" max="9999-12-31" class="b3-text-field b3-text-field--text date-picker-input" data-type="absDate${suffix}" data-path="${path}" style="${isRelative ? "display:none;" : ""}">`;
         const relDir = `<select class="b3-select" data-type="dataDirection${suffix}" data-path="${path}" style="${!isRelative ? "display:none;" : ""}">
 <option value="-1"${relativeDate?.direction === -1 ? " selected" : ""}>${window.siyuan.languages.pastDate}</option>
 <option value="1"${relativeDate?.direction === 1 ? " selected" : ""}>${window.siyuan.languages.nextDate}</option>
@@ -1090,6 +1091,10 @@ export const bindInlineFilterEvents = (panelElement: HTMLElement, data: IAV, pro
     });
     const isDateInput = (input: HTMLInputElement) => input.dataset.type?.startsWith("absDate") &&
         input.closest('[data-filter-events-bound="true"]') === panelElement;
+    panelElement.addEventListener("paste", (event: ClipboardEvent) => {
+        const input = event.target as HTMLInputElement;
+        if (isDateInput(input)) { pasteDateValue(input, event); }
+    });
     panelElement.addEventListener("focusin", (event: FocusEvent) => {
         const input = event.target as HTMLInputElement;
         if (isDateInput(input) && !submittedDateValues.has(input)) { submittedDateValues.set(input, input.value); }
@@ -1112,7 +1117,7 @@ export const bindInlineFilterEvents = (panelElement: HTMLElement, data: IAV, pro
     panelElement.addEventListener("click", openDateDropdown);
     panelElement.addEventListener("keydown", (event: KeyboardEvent) => {
         const input = event.target as HTMLInputElement;
-        if (event.altKey && event.key === "ArrowDown" && !event.isComposing && isDateInput(input)) {
+        if (!event.isComposing && event.keyCode !== 229 && isDateInput(input) && isDatePickerOpenKey(event)) {
             event.preventDefault();
             event.stopPropagation();
             dateDropdown ||= createFilterDateDropdown(current);
@@ -1281,7 +1286,8 @@ export const bindInlineFilterEvents = (panelElement: HTMLElement, data: IAV, pro
         } else if (type === "relUnit" || type === "relUnit2") {
             saveRow(row, path, false);
         } else if (type === "filterValue" || type === "absDate" || type === "absDate2") {
-            // select/change 触发（非键盘输入的 change，如浏览器自动填充）
+            // 原生日期的分段修改在离开输入框时提交，避免一次编辑产生多次保存。
+            if (type !== "filterValue" && event.isTrusted && target === panelElement.ownerDocument.activeElement) { return; }
             saveRow(row, path, false);
         }
     });

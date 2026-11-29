@@ -14,7 +14,7 @@ export const createFilterDateDropdown = (current: () => boolean) => {
         owner = input;
         const baseline = input.value;
         const constraints = {type: "date" as const, min: input.min, max: input.max, step: input.step, required: input.required};
-        const valid = validateDateValue(baseline, constraints) === "valid";
+        const valid = !input.validity.badInput && validateDateValue(baseline, constraints) === "valid";
         opening = true;
         input.setAttribute("aria-expanded", "true");
         let session: IDatePickerHandle;

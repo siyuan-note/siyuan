@@ -240,6 +240,82 @@ test("backspacing from an empty paragraph keeps the preceding flashcard badge an
         changed: [["delete", "20261129080000-empty00"], ["update", "source"]]})));
 });
 
+const splitFlashcardSource = async (enterSource: string, badgeSource: string) => {
+    const marker = "data-flashcard-source";
+    const constants = {DATA_FLASHCARD_SOURCE: marker, ATTRIBUTE_EDITING: "data-editing", ZWSP: "\u200b"};
+    const load = (program: string, modules: Record<string, object>) => {
+        const exports = {};
+        new Function("exports", "require", program)(exports, (path: string) => modules[path] || {});
+        return exports;
+    };
+    const badge = load(badgeSource, {"../constants": {Constants: constants}, "../util/pathName": {isEncryptedBox: () => false}}) as
+        typeof import("./flashcardV2Badge");
+    const noop = (): undefined => undefined;
+    const lute = Lute.New();
+    lute.SetProtyleWYSIWYG(true);
+    lute.SetKramdownIAL(true);
+    lute.SetSpin(true);
+    const {enter} = load(enterSource, {
+        "../../constants": {Constants: constants},
+        "../../card/flashcardV2Badge": badge,
+        "../../block/util": {genEmptyElement: () => {
+            const container = document.createElement("div");
+            container.innerHTML = lute.Md2BlockDOM("placeholder");
+            (container.firstElementChild.firstElementChild as HTMLElement).textContent = "";
+            return container.firstElementChild;
+        }},
+        "../util/selection": {getUndoFocusContext: noop, focusByWbr: noop},
+        "../util/selectionOffsets": {getSelectionOffset: (_element: Element, _root: Element, range: Range) => ({start: range.startOffset})},
+        "./getBlock": {getParentBlock: (element: Element) => element.parentElement, getEmbedChildOperationContext: noop,
+            isNotEditBlock: () => false, getContenteditableElement: (element: Element) => element.firstElementChild},
+        "./blockSelection": {getBlockSelectionModeElement: noop},
+        "../util/hasClosest": {hasClosestByClassName: noop},
+        "../util/inlineElementBoundary": {prepareInlineElementBoundaryMutation: noop},
+        "../util/inlineElementMarker": {getTextWithoutSemanticMarkers: (element: Element) => element.textContent},
+        "../util/trackedRange": {activateTrackedRangeInsertion: noop},
+        "../render/mathRender": {mathRender: noop},
+        "./codeBlockEnter": {canEnterCodeBlock: () => false, hasCodeBlockFence: () => false},
+        "./transaction": {transaction: noop},
+        "../../util/highlightById": {scrollCenter: noop},
+    }) as typeof import("../protyle/wysiwyg/enter");
+    const editor = document.createElement("div");
+    editor.className = "protyle";
+    editor.innerHTML = '<div class="protyle-wysiwyg"></div>';
+    document.body.append(editor);
+    const root = editor.firstElementChild as HTMLElement;
+    const results = [];
+    for (const [markdown, offset, isSource] of [["## Question", 8, true], ["Question", 4, true], ["Question", 4, false]] as const) {
+        root.innerHTML = lute.Md2BlockDOM(markdown);
+        const original = root.firstElementChild as HTMLElement;
+        const originalID = original.dataset.nodeId;
+        if (isSource) {
+            original.setAttribute(marker, "true");
+            badge.renderFlashcardV2Badge(original);
+        }
+        const range = document.createRange();
+        range.setStart(original.firstElementChild.firstChild, offset);
+        range.collapse(true);
+        await enter(original, range, {lute, wysiwyg: {element: root}} as unknown as IProtyle);
+        results.push(Array.from(root.children).map(block => ({
+            original: block.getAttribute("data-node-id") === originalID,
+            marker: block.getAttribute(marker),
+            badges: block.querySelectorAll("[data-flashcard-badge]").length,
+        })));
+    }
+    return results;
+};
+
+test("splitting a flashcard source with Enter keeps the badge only on the original block", async () => {
+    const result = await runInAuthoringBrowser(readFileSync("stage/protyle/js/lute/lute.min.js", "utf8") +
+        "\nwindow.siyuan={config:{editor:{markdown:{}}},languages:{riffCard:'Flashcards'}};(" +
+        splitFlashcardSource.toString() + ")(" + JSON.stringify(authoringSource("../protyle/wysiwyg/enter.ts")) +
+        "," + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
+    assert.deepEqual(result, [true, true, false].map(isSource => [
+        {original: true, marker: isSource ? "true" : null, badges: isSource ? 1 : 0},
+        {original: false, marker: null, badges: 0},
+    ]));
+});
+
 const clozeSelectionCase = async (sources: Record<string, string>) => {
     const load = (name: string, modules: Record<string, unknown> = {}) => {
         const exports = {};

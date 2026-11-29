@@ -24,6 +24,7 @@ import {
 } from "./list";
 import {highlightRender} from "../render/highlightRender";
 import {Constants} from "../../constants";
+import {renderFlashcardV2Badge} from "../../card/flashcardV2Badge";
 import {scrollCenter} from "../../util/highlightById";
 import {hideElements} from "../ui/hideElements";
 import {isIPad, setStorageVal} from "../util/compatibility";
@@ -370,6 +371,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
     // 图片后的零宽空格前回车 https://github.com/siyuan-note/siyuan/issues/5690
     const enterElement = document.createElement("div");
     enterElement.innerHTML = protyle.lute.SpinBlockDOM(editableElement.parentElement.outerHTML);
+    const flashcardSource = blockElement.getAttribute(Constants.DATA_FLASHCARD_SOURCE);
     const doOperation: IOperation[] = [];
     const undoOperation: IOperation[] = [];
     let currentElement = blockElement;
@@ -379,6 +381,10 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         if (item.dataset.nodeId === id) {
             blockElement.before(item);
             blockElement.remove();
+            if (flashcardSource !== null) {
+                item.setAttribute(Constants.DATA_FLASHCARD_SOURCE, flashcardSource);
+                renderFlashcardV2Badge(item);
+            }
             item.setAttribute(Constants.ATTRIBUTE_EDITING, "true");
             doOperation.push({
                 action: "update",

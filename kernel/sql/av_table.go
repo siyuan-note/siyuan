@@ -77,10 +77,10 @@ func renderAttributeViewTable(attrView *av.AttributeView, view *av.View, query s
 		return
 	}
 
-	rowsValues := generateAttrViewItems(attrView, view) // 生成行
-	historical := renderContext.HistoricalAttributeViewID != "" && renderContext.HistoricalAttributeViewID == attrView.ID
+	rowsValues := generateAttrViewItems(attrView, view)
+	historical := renderContext.isHistoricalAttributeView(attrView.ID)
 	if !historical {
-		filterNotFoundAttrViewItems(rowsValues) // 实时视图过滤不存在的绑定块，历史源保留当时的条目身份。
+		filterNotFoundAttrViewItems(attrView, rowsValues, renderContext)
 	}
 
 	// 生成行单元格

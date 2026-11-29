@@ -254,6 +254,12 @@
 
     &--header {
       margin-block: 0;
+      padding-block: 4px;
+
+      .b3-button {
+        justify-self: center;
+        max-inline-size: 100%;
+      }
     }
 
     &--big {

@@ -44,6 +44,7 @@ import {zoomOut} from "../../menus/protyle";
 import {preventScroll} from "../scroll/preventScroll";
 import {hideElements} from "../ui/hideElements";
 import {Constants} from "../../constants";
+import {renderFlashcardV2Badge} from "../../card/flashcardV2Badge";
 import {scrollCenter} from "../../util/highlightById";
 import {isMobile} from "../../util/functions";
 import {mathRender} from "../render/mathRender";
@@ -1806,9 +1807,14 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             }
         }
         // 图片前删除到上一个文字块时，图片前有 zwsp
-        previousLastElement.insertAdjacentHTML("afterend",  protyle.lute.SpinBlockDOM(previousLastElement.outerHTML));
+        const flashcardSource = previousLastElement.getAttribute(Constants.DATA_FLASHCARD_SOURCE);
+        previousLastElement.insertAdjacentHTML("afterend", protyle.lute.SpinBlockDOM(previousLastElement.outerHTML));
         previousLastElement = previousLastElement.nextElementSibling as HTMLElement;
         previousLastElement.previousElementSibling.remove();
+        if (flashcardSource !== null && previousLastElement.getAttribute("data-node-id") === previousId) {
+            previousLastElement.setAttribute(Constants.DATA_FLASHCARD_SOURCE, flashcardSource);
+            renderFlashcardV2Badge(previousLastElement);
+        }
         mathRender(getPreviousBlock(removeElement) as HTMLElement);
         const removeParentElement = removeElement.parentElement;
         // https://github.com/siyuan-note/siyuan/issues/12327

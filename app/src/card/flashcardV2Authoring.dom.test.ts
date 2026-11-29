@@ -163,6 +163,83 @@ const authoringSource = (file: string) => transpileModule(readFileSync("src/card
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
+const removeParagraphAfterSource = async (removeSource: string, badgeSource: string) => {
+    const sourceAttribute = "data-flashcard-source";
+    const constants = {DATA_FLASHCARD_SOURCE: sourceAttribute, ATTRIBUTE_EDITING: "data-editing"};
+    const load = (program: string, modules: Record<string, object>) => {
+        const exports = {};
+        new Function("exports", "require", program)(exports, (path: string) => modules[path] || {});
+        return exports;
+    };
+    const badge = load(badgeSource, {
+        "../constants": {Constants: constants},
+        "../util/pathName": {isEncryptedBox: () => false},
+    }) as typeof import("./flashcardV2Badge");
+    const operations: IOperation[] = [];
+    const previous = (block: Element) => block.previousElementSibling;
+    const absent = (): undefined => undefined;
+    const {removeBlock} = load(removeSource, {
+        "../../constants": {Constants: constants},
+        "../../card/flashcardV2Badge": badge,
+        "../../util/checkBlockRef": {confirmBlockRef: () => true},
+        "../render/mathRender": {mathRender: () => {}},
+        "../scroll/preventScroll": {preventScroll: () => {}},
+        "../util/hasClosest": {hasClosestBlock: absent, isInEmbedBlock: () => false},
+        "../util/selection": {focusByWbr: () => {}},
+        "./getBlock": {
+            getPreviousBlock: previous, getPreviousBlockSibling: previous,
+            getParentBlock: absent, getEmbedChildOperationContext: absent, getEmbedChildOperationParentID: absent,
+            getContenteditableElement: (block: Element) => block.firstElementChild,
+            getLastBlock: (block: Element) => block, getTopEmptyElement: (block: Element) => block,
+            isNotEditBlock: () => false,
+        },
+        "./transaction": {transaction: (_protyle: IProtyle, changes: IOperation[]) => operations.push(...changes)},
+        "./verticalVisibility": {getFoldedNavigationOwner: absent},
+        "../../util/functions": {isMobile: () => false},
+    }) as typeof import("../protyle/wysiwyg/remove");
+    const editor = document.createElement("div");
+    editor.className = "protyle";
+    editor.innerHTML = '<div class="protyle-wysiwyg"></div>';
+    document.body.append(editor);
+    const wysiwyg = editor.firstElementChild;
+    const lute = Lute.New();
+    lute.SetProtyleWYSIWYG(true);
+    lute.SetKramdownIAL(true);
+    lute.SetSpin(true);
+    const results = [];
+    for (const marker of ["true", "false", null]) {
+        operations.length = 0;
+        wysiwyg.innerHTML = lute.Md2BlockDOM("Question") +
+            '<div data-node-id="20261129080000-empty00" data-type="NodeParagraph" class="p">' +
+            '<div contenteditable="true"></div><div class="protyle-attr" contenteditable="false"></div></div>';
+        const sourceID = wysiwyg.firstElementChild.getAttribute("data-node-id");
+        if (marker !== null) {
+            wysiwyg.firstElementChild.setAttribute(sourceAttribute, marker);
+            badge.renderFlashcardV2Badge(wysiwyg.firstElementChild);
+        }
+        const empty = wysiwyg.lastElementChild;
+        const range = document.createRange();
+        range.selectNodeContents(empty.firstElementChild);
+        range.collapse(true);
+        await removeBlock({lute, wysiwyg: {element: wysiwyg}, block: {parentID: "document"},
+            contentElement: wysiwyg, scroll: {}} as unknown as IProtyle, empty, range, "Backspace");
+        const remaining = wysiwyg.firstElementChild;
+        results.push({marker: remaining.getAttribute(sourceAttribute), blocks: wysiwyg.childElementCount,
+            badges: remaining.querySelectorAll("[data-flashcard-badge]").length,
+            changed: operations.map(({action, id}) => [action, id === sourceID ? "source" : id])});
+    }
+    return results;
+};
+
+test("backspacing from an empty paragraph keeps the preceding flashcard badge and block ID", async () => {
+    const result = await runInAuthoringBrowser(readFileSync("stage/protyle/js/lute/lute.min.js", "utf8") +
+        "\nwindow.siyuan={config:{editor:{markdown:{}}},languages:{riffCard:'Flashcards'}};(" +
+        removeParagraphAfterSource.toString() + ")(" + JSON.stringify(authoringSource("../protyle/wysiwyg/remove.ts")) +
+        "," + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
+    assert.deepEqual(result, ["true", "false", null].map(marker => ({marker, blocks: 1, badges: marker === "true" ? 1 : 0,
+        changed: [["delete", "20261129080000-empty00"], ["update", "source"]]})));
+});
+
 const clozeSelectionCase = async (sources: Record<string, string>) => {
     const load = (name: string, modules: Record<string, unknown> = {}) => {
         const exports = {};

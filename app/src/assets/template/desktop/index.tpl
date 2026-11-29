@@ -12,8 +12,7 @@
     <script src="../../protyle/js/pdf/pdf.min.mjs?v=6.4.299-siyuan.1" type="module"></script>
 </head>
 <body class="fn__flex-column" aria-busy="true">
-<div id="loading" class="b3-dialog b3-dialog--open app-loading" role="status">
-    <div class="b3-dialog__scrim" style="background-color: #1e1e1e"></div>
+<div id="loading" class="app-loading b3-dialog--open" role="status">
     <img style="position: absolute;width: 24vh;" src="../../icon.svg">
 </div>
 <div id="toolbar" class="toolbar fn__flex"></div>

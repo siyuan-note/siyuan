@@ -11,7 +11,6 @@ class ElementStub extends EventTarget {
     textContent = "";
     children: ElementStub[] = [];
     attributes = new Map<string, string>();
-    style = {removeProperty() {}};
     parent?: ElementStub;
     constructor(public tagName = "DIV") { super(); }
     setAttribute(name: string, value: string) { this.attributes.set(name, value); }

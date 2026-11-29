@@ -219,18 +219,18 @@ func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Sto
 	if !reconcile {
 		return nil
 	}
-	return reconcileFlashcardV2SourceAvailability(ctx, store, dependencies, blockTrees)
+	return reconcileFlashcardV2SourceAvailability(ctx, store, dependencies, availability)
 }
 
 func reconcileFlashcardV2SourceAvailability(ctx context.Context, store *flashcardv2.Store,
-	dependencies []flashcardv2.SourceBlockDependency, blockTrees map[string]*treenode.BlockTree) error {
+	dependencies []flashcardv2.SourceBlockDependency, availability map[string]bool) error {
 	for _, dependency := range dependencies {
-		missing := false
-		for _, blockID := range dependency.BlockIDs {
-			if blockTrees[blockID] == nil {
-				missing = true
-				break
-			}
+		desiredStatus := "active"
+		if !availability[dependency.SourceID] {
+			desiredStatus = "orphaned"
+		}
+		if dependency.SourceStatus == desiredStatus {
+			continue
 		}
 		revision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCardSource,
 			dependency.SourceID)
@@ -243,10 +243,6 @@ func reconcileFlashcardV2SourceAvailability(ctx context.Context, store *flashcar
 		var source flashcardv2.CardSource
 		if err = json.Unmarshal(revision.Payload, &source); err != nil {
 			return err
-		}
-		desiredStatus := "active"
-		if missing {
-			desiredStatus = "orphaned"
 		}
 		if source.Status == "deleted" || source.Status == desiredStatus {
 			continue

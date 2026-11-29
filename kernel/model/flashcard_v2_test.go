@@ -5,10 +5,56 @@
 package model
 
 import (
+	"context"
+	"encoding/json"
+	"path/filepath"
 	"testing"
 
 	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 )
+
+func TestReconcileFlashcardV2SourceAvailabilityOnlyVersionsChangedSources(t *testing.T) {
+	ctx := context.Background()
+	workspace := t.TempDir()
+	store, err := flashcardv2.OpenStore(ctx, filepath.Join(workspace, "v2"),
+		filepath.Join(workspace, "flashcards.db"), "test-device", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	const sourceID = "source"
+	created, err := store.CreateBasicSource(ctx, flashcardv2.BasicSourceRequest{
+		OperationID: "create-source", SourceID: sourceID, BlockIDs: []string{"question", "answer"},
+		Direction: flashcardv2.BasicDirectionForward, CreatedAt: 1786431600000,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	previousRevision := created.SourceRevision.RevisionID
+	for _, desired := range []string{"active", "orphaned", "orphaned", "active"} {
+		dependencies, err := store.Projection().SourceBlockDependencies(ctx)
+		if err != nil || len(dependencies) != 1 || len(dependencies[0].BlockIDs) != 2 {
+			t.Fatalf("unexpected source dependencies: %+v, %v", dependencies, err)
+		}
+		changed := dependencies[0].SourceStatus != desired
+		if err = reconcileFlashcardV2SourceAvailability(ctx, store, dependencies,
+			map[string]bool{sourceID: desired == "active"}); err != nil {
+			t.Fatal(err)
+		}
+		revision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCardSource, sourceID)
+		if err != nil || !found {
+			t.Fatalf("missing source revision: %+v, %v", revision, err)
+		}
+		var source flashcardv2.CardSource
+		if err = json.Unmarshal(revision.Payload, &source); err != nil || source.Status != desired {
+			t.Fatalf("source status = %q, error = %v, want %q", source.Status, err, desired)
+		}
+		if (revision.RevisionID != previousRevision) != changed {
+			t.Fatalf("revision changed for status %q: got %q from %q", desired, revision.RevisionID, previousRevision)
+		}
+		previousRevision = revision.RevisionID
+	}
+}
 
 func TestValidateFlashcardV2MutationsRejectsDedicatedEntityDeletion(t *testing.T) {
 	protected := []flashcardv2.EntityType{

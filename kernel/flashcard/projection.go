@@ -41,9 +41,10 @@ type EntityConflict struct {
 
 // Projection 管理可删除、可重建的本地 SQLite 投影。
 type Projection struct {
-	db     *sql.DB
-	mu     sync.Mutex
-	closed bool
+	db                    *sql.DB
+	mu                    sync.Mutex
+	closed                bool
+	blockMetadataSnapshot *blockMetadataSnapshot
 }
 
 var projectionSchema = []string{

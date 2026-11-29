@@ -294,30 +294,13 @@
       border-bottom: 1px solid var(--b3-border-color);
     }
 
-    &-path {
-      flex: 1 1 0;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      white-space: nowrap;
-
-      > * {
-        flex: none;
-      }
-
-      &:empty {
-        display: none;
-      }
-    }
-
     &-breadcrumb {
-      flex: none;
-      min-height: 30px;
       padding-inline: 16px;
-      font-size: 14px;
-      background-color: var(--b3-theme-background);
+
+      .protyle-breadcrumb__item {
+        flex: 0 0 auto;
+        max-width: 20em;
+      }
     }
 
     &-content {
@@ -341,6 +324,20 @@
       [data-flashcard-undo],
       [data-flashcard-skip-recovery] {
         display: none;
+      }
+    }
+
+    &-footer {
+      display: flex;
+      align-items: center;
+
+      > [data-flashcard-undo] {
+        margin: 8px 0 8px 8px;
+      }
+
+      > .card__v2-session-actions {
+        flex: 1;
+        min-width: 0;
       }
     }
 

@@ -40,7 +40,8 @@ import {getBreadcrumbCustomIcon} from "./icon";
 import {listIndent, listOutdent} from "../wysiwyg/list";
 import {improveBreadcrumbAppearance} from "./appearance";
 import {getCloudURL} from "../../config/util/about";
-import {decodeHTML, escapeAttr, escapeAriaLabel, escapeHtml, escapeSearchHighlight} from "../../util/escape";
+import {escapeAttr, escapeAriaLabel} from "../../util/escape";
+import {breadcrumbItemContents} from "./item";
 import {refreshUndoButtons} from "../undo/globalUndo";
 import {getAllEditor} from "../../layout/getAll";
 import {genEmbedStatTip, type IBlockStat, type IEmbedStat} from "../../layout/status";
@@ -1448,20 +1449,13 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
                     `data-node-id="${item.id}"${item.globalType ? ' data-global-type="document"' : ""}`;
                 const hideIcon = hideIcons && !!item.name?.trim();
                 const previewOnItem = hideIcon && item.globalType !== "notebook";
-                const customIcon = !hideIcon && global && getBreadcrumbCustomIcon(item.icon, "protyle-breadcrumb__graphic");
-                const icon = hideIcon ? "" : customIcon ? (item.globalType === "notebook" ? customIcon :
-                    `<span class="popover__block protyle-breadcrumb__graphic" data-id="${item.id}">${customIcon}</span>`) :
-                    item.globalType === "notebook" ?
-                    '<svg><use xlink:href="#iconNotebook"></use></svg>' :
-                    `<svg class="popover__block" data-id="${item.id}"><use xlink:href="#${getIconByType(item.type, item.subType)}"></use></svg>`;
                 if (index === 0 && !global && !protyle.options.render.breadcrumbDocName) {
                     html += `<span class="protyle-breadcrumb__item${isCurrent ? " protyle-breadcrumb__item--active" : ""}" data-node-id="${item.id}" role="button" tabindex="-1" aria-label="${escapeAriaLabel(item.name || (item.type === "NodeDocument" ? window.siyuan.languages._kernel[16] : window.siyuan.languages.untitled))}"${response.data.length === 1 ? ' style="max-width:none"' : ""}>
-    <svg class="popover__block" data-id="${item.id}"><use xlink:href="#${getIconByType(item.type, item.subType)}"></use></svg>
+    ${breadcrumbItemContents(item, {iconOnly: true, previewOnIcon: true})}
 </span>`;
                 } else {
                     html += `<span class="protyle-breadcrumb__item${isCurrent ? " protyle-breadcrumb__item--active" : ""}${previewOnItem ? " popover__block" : ""}" ${attributes}${previewOnItem ? ` data-id="${item.id}"` : ""} role="button" tabindex="-1" aria-label="${escapeAriaLabel(item.name || (item.type === "NodeDocument" ? window.siyuan.languages._kernel[16] : window.siyuan.languages.untitled))}"${(paths.length === 1 || index === 0) ? ' style="max-width:none"' : ""}>
-    ${icon}
-    ${item.name ? `<span class="protyle-breadcrumb__text" title="${escapeAttr(escapeHtml(decodeHTML(item.name)))}">${escapeSearchHighlight(item.name)}</span>` : ""}
+    ${breadcrumbItemContents(item, {hideIcon, customIcon: global, previewOnIcon: true})}
 </span>`;
                 }
                 if (index !== paths.length - 1) {

@@ -35,6 +35,7 @@ const browserCases = async (sources: string[], css: string) => {
         genUUID: () => String(++sequence), registerBlockPanelOwner() {}, updateHotkeyAfterTip: () => "",
         moveResize: (_element: HTMLElement, callback: () => void) => { move = callback; },
         showMessage: (value: string) => { message = value; },
+        fetchPost() {}, hideElements() {}, resize() {}, getTopBarHeight: () => 32,
         BacklinkContent: class {
             editors: typeof components[number]["editors"] = [];
             constructor(options: {element: HTMLElement}) {
@@ -50,7 +51,7 @@ const browserCases = async (sources: string[], css: string) => {
         },
     }));
     window.siyuan = {blockPanels: [], zIndex: 0, languages: {},
-        config: {keymap: {general: {closeTab: {custom: ""}}}},
+        config: {keymap: {general: {closeTab: {custom: ""}}, editor: {general: {openInNewTab: {custom: ""}}}}},
         menus: {menu: {element: document.createElement("div"), remove: () => { menuClosed++; }}},
     } as unknown as typeof window.siyuan;
     const style = document.createElement("style");
@@ -130,6 +131,24 @@ body {margin:0} .fn__flex-column {display:flex;flex-direction:column} .fn__flex-
     check.ok(panel.element);
     panel.removeEditors({notebookId: "source-notebook", rootIDs: new Set()});
     check.equal(panel.element, undefined, "locking a loaded source notebook clears its content");
+
+    anchor.setAttribute("data-popover-save-on-close", "");
+    panel = new exports.BlockPanel({app: {} as never, targetElement: anchor, refDefs: [{refID: "source"}], isBacklink: false});
+    window.siyuan.blockPanels.push(panel);
+    let editorDestroyed = false;
+    Reflect.set(panel, "previewEditors", [{
+        isUploading: () => false,
+        flushPendingTransactions: () => new Promise<void>(resolve => { finish = resolve; }),
+        destroy: () => { editorDestroyed = true; },
+    }]);
+    check.equal(panel.element.dataset.pin, "false", "the reference does not pin on hover");
+    const saved = panel.close();
+    check.equal(panel.element.hasAttribute("inert"), true);
+    check.equal(editorDestroyed, false);
+    finish();
+    await saved;
+    check.equal(editorDestroyed, true);
+    check.equal(panel.element, undefined);
     return "Backlink popover lifecycle cases passed";
 };
 

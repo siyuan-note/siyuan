@@ -4,7 +4,16 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
-import {escapeAttr, escapeHtml} from "../util/escape";
+import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
+
+const breadcrumbGlobals = {
+    breadcrumbArrow: '<svg class="protyle-breadcrumb__arrow"></svg>',
+    breadcrumbItemContents: (item: {name: string}) => item.name ?
+        `<span class="protyle-breadcrumb__text">${escapeHtml(item.name)}</span>` : "<svg></svg>",
+    closeFlashcardPathPanels() {},
+    escapeAriaLabel, escapeAttr,
+    window: {siyuan: {config: {editor: {}}, languages: {_kernel: {16: "Document"}}}},
+};
 
 const loadSurface = (globals: Record<string, unknown>, name = "createSessionSurface") => {
     const path = "src/card/flashcardV2Session.ts";
@@ -133,25 +142,30 @@ test("mobile review uses an expanded drawer with title, progress and actions in 
     assert.ok(create({mobileSheet: sheet}).element);
 });
 
-test("review breadcrumb has its own visible row and keeps answers out of the DOM until it can open block previews", () => {
+test("review and preview use editor breadcrumbs and open visible entries before the answer is shown", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const contextStart = source.indexOf("const renderFlashcardV2Context =");
     const contextEnd = source.indexOf("const closeFlashcardPathPanels =", contextStart);
     const markup = source.slice(source.indexOf("const sessionContent ="), source.indexOf("const previewFlashcardV2Image ="));
-    assert.match(markup, /<\/div>\s*<\/div>\s*<div data-flashcard-path class="card__v2-session-path card__v2-session-breadcrumb ft__on-surface"><\/div>\s*<div[^>]*card__v2-session-body/);
+    const preview = source.slice(source.indexOf("export const openFlashcardV2Preview ="), source.indexOf("export const openFlashcardV2SourceEditor ="));
+    for (const surface of [markup, preview]) {
+        assert.match(surface, /<\/div>\s*<div class="protyle-breadcrumb card__v2-session-breadcrumb[^\n]*">\s*<div data-flashcard-path class="protyle-breadcrumb__bar protyle-breadcrumb__bar--nowrap"><\/div>\s*<\/div>/);
+    }
     const script = transpileModule(`${source.slice(contextStart, contextEnd)}
         renderFlashcardV2Context(model, "source", [], ["Hidden answer"], {}, body, path, isCurrent);`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     let current = true;
     let breadcrumb: (response: {data: {id: string, name: string}[]}) => void;
-    const path = {innerHTML: "", title: ""};
+    let writes = 0;
+    let html = "";
+    const path = {get innerHTML() { return html; }, set innerHTML(value: string) { html = value; writes++; }};
     const unlock = runInNewContext(script, {
         model: {source: {sourceType: "block"}, template: {contextPolicy: {type: "block"}}},
         body: {insertAdjacentHTML: () => assert.fail("breadcrumb must stay in its own row")},
         path, isCurrent: () => current,
         flashcardV2PlainText: (text: string) => text.toLowerCase(),
-        escapeAttr, escapeHtml,
+        ...breadcrumbGlobals,
         fetchPost: (url: string, _payload: unknown, callback: typeof breadcrumb) => {
             assert.equal(url, "/api/block/getBlockBreadcrumb");
             breadcrumb = callback;
@@ -159,44 +173,51 @@ test("review breadcrumb has its own visible row and keeps answers out of the DOM
     });
     breadcrumb({data: [{id: "doc", name: "Notebook"}, {id: "answer", name: "Hidden answer"},
         {id: "parent", name: " Topic "}, {id: "source", name: "Question"}]});
-    assert.equal(path.title, "Notebook / Topic");
-    assert.match(path.innerHTML, /Notebook[\s\S]*Topic/);
-    assert.doesNotMatch(path.innerHTML, /Hidden answer|data-id|<button/);
+    assert.match(path.innerHTML, /data-id="doc"[^>]*>[\s\S]*Notebook[\s\S]*protyle-breadcrumb__arrow[\s\S]*data-id="parent"[^>]*>[\s\S]*Topic/);
+    assert.doesNotMatch(path.innerHTML, /Hidden answer|data-popover-readonly/);
     unlock();
-    assert.equal(path.title, "Notebook / Hidden answer / Topic");
-    assert.match(path.innerHTML, /<button[^>]*data-id="parent"[^>]*data-popover-readonly="true">Topic<\/button>/);
+    assert.match(path.innerHTML, /Notebook[\s\S]*Hidden answer[\s\S]*Topic/);
     assert.doesNotMatch(path.innerHTML, /data-id="source"/);
+    assert.equal(writes, 2);
+    unlock();
+    assert.equal(writes, 2, "revealing the answer leaves an unchanged breadcrumb in place");
     current = false;
     breadcrumb({data: [{id: "doc", name: "Obsolete"}]});
     assert.doesNotMatch(path.innerHTML, /Obsolete/);
 });
 
-test("a document flashcard retains its document title when it is the breadcrumb root", () => {
-    const path = {innerHTML: "", title: ""};
-    const render = loadSurface({escapeAttr, escapeHtml, flashcardV2PlainText: (text: string) => text.toLowerCase(),
-        fetchPost: (_url: string, _data: unknown, loaded: (response: unknown) => void) =>
-            loaded({data: [{id: "document", name: "Notes <example>"}]})}, "renderFlashcardV2Context");
-    render({source: {sourceType: "block"}, template: {}}, "document", [], [], {}, {}, path, () => true, [], true);
-    assert.equal(path.title, "Notes <example>");
-    assert.match(path.innerHTML, /data-id="document"[^>]*>Notes &lt;example/);
+test("a document flashcard keeps its root entry with or without a title and retains its node when revealed", () => {
+    for (const name of ["Notes <example>", ""]) {
+        let writes = 0;
+        let html = "";
+        const path = {get innerHTML() { return html; }, set innerHTML(value: string) { html = value; writes++; }};
+        const render = loadSurface({...breadcrumbGlobals, flashcardV2PlainText: (text: string) => text.toLowerCase(),
+            fetchPost: (_url: string, _data: unknown, loaded: (response: unknown) => void) =>
+                loaded({data: [{id: "document", type: "NodeDocument", name}]})}, "renderFlashcardV2Context");
+        const unlock = render({source: {sourceType: "block"}, template: {}}, "document", [], [], {}, {}, path, () => true);
+        assert.match(path.innerHTML, name ? /data-id="document"><span[^>]*>Notes &lt;example/ :
+            /data-id="document" aria-label="Document"><svg>/);
+        unlock();
+        assert.equal(writes, 1);
+    }
 });
 
 test("operable breadcrumb entries use the platform reference surface and reject obsolete anchors", () => {
     const panels: Array<{targetElement: unknown}> = [];
-    const mobile: Array<{blockID: string, isCurrent: () => boolean, readOnly: boolean}> = [];
+    const mobile: Array<{blockID: string, isCurrent: () => boolean, readOnly?: boolean}> = [];
     let isMobile = false;
     const bind = loadSurface({
         isMobile: () => isMobile,
         window: {siyuan: {blockPanels: panels}},
         BlockPanel: class {
             targetElement: unknown;
-            constructor(options: {targetElement: unknown, refDefs: Array<{refID: string}>, readOnly: boolean}) {
+            constructor(options: {targetElement: unknown, refDefs: Array<{refID: string}>, readOnly?: boolean}) {
                 this.targetElement = options.targetElement;
                 assert.equal(options.refDefs[0].refID, "parent");
-                assert.equal(options.readOnly, true);
+                assert.equal(options.readOnly, undefined);
             }
         },
-        openMobileReferencedBlock: (options: {isCurrent: () => boolean, readOnly: boolean}, blockID: string) =>
+        openMobileReferencedBlock: (options: {isCurrent: () => boolean, readOnly?: boolean}, blockID: string) =>
             mobile.push({blockID, ...options}),
     }, "bindFlashcardSourcePath");
     let click: (event: unknown) => void;
@@ -211,13 +232,13 @@ test("operable breadcrumb entries use the platform reference surface and reject 
     isMobile = true;
     click(event);
     assert.equal(mobile[0].blockID, "parent");
-    assert.equal(mobile[0].readOnly, true);
+    assert.equal(mobile[0].readOnly, undefined);
     assert.equal(mobile[0].isCurrent(), true);
     anchor.isConnected = false;
     assert.equal(mobile[0].isCurrent(), false);
 });
 
-test("review shows toolbar controls without hover and puts undo below the rating buttons", () => {
+test("review shows toolbar controls without hover and puts undo to the left of the answer and rating buttons", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const markup = source.slice(source.indexOf("const flashcardSessionTitle ="), source.indexOf("const renderFlashcardV2Card ="));
     const script = transpileModule(`${markup}\nsessionContent();`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
@@ -233,7 +254,7 @@ test("review shows toolbar controls without hover and puts undo below the rating
     }
     assert.doesNotMatch(html, /data-type="toggle-outline"|data-flashcard-outline/);
     assert.doesNotMatch(toolbar, /data-type="undo-review"/);
-    assert.match(html, /data-flashcard-action="ratings"[\s\S]*<div data-flashcard-undo[^>]*fn__none[^>]*>\s*<button data-type="undo-review"/);
+    assert.match(html, /class="card__v2-session-footer">\s*<button data-flashcard-undo data-type="undo-review"[^>]*fn__none[^>]*>[\s\S]*#iconLeft[\s\S]*data-flashcard-action="reveal"[\s\S]*data-flashcard-action="ratings"/);
     assert.equal(html.match(/data-type="undo-review"/g)?.length, 1);
     const withoutSpeech = runInNewContext(script,
         {flashcardV2ReviewCounterHTML: () => "", escapeHtml, window: {siyuan: {languages: {}}}});

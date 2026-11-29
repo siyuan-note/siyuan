@@ -554,13 +554,14 @@ export class BlockPanel {
         if (!this.element || this.destroying) {
             return Promise.resolve();
         }
-        if ((this.backlink || this.onClose) && this.editors.length) {
+        const saveEdits = this.onClose || this.targetElement?.hasAttribute("data-popover-save-on-close");
+        if ((this.backlink || saveEdits) && this.editors.length) {
             this.destroying = true;
             this.pin();
             this.element.setAttribute("inert", "");
             const menuZIndex = window.siyuan.menus.menu.element.style.zIndex;
             this.closing = Promise.all(this.editors.map(async editor => {
-                if (this.onClose && editor.isUploading()) {
+                if (saveEdits && editor.isUploading()) {
                     throw new Error(window.siyuan.languages.uploading);
                 }
                 await editor.flushPendingTransactions();

@@ -287,6 +287,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const visibleTitle = modal.querySelector("[data-flashcard-title]");
         const toolbar = modal.querySelector("[data-flashcard-toolbar]");
         const path = modal.querySelector("[data-flashcard-path]");
+        const breadcrumb = path.parentElement;
         const card = modal.querySelector(".card__v2-session-content");
         const button = toolbar.querySelector("[data-flashcard-counter]");
         const count = button.querySelector("[data-flashcard-count]");
@@ -307,16 +308,24 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
                     titleWidth: visibleTitle.offsetWidth, toolbarWidth: toolbar.offsetWidth,
                     controlWidths: Array.from(toolbar.children, control => control.offsetWidth)}));
             assert.ok(Math.abs(center(button) - center(flag)) <= 2);
-            assert.equal(getComputedStyle(path).display, "none");
-            const crumb = document.createElement("span");
-            crumb.textContent = "Notebook / Topic / ".repeat(25);
-            path.append(crumb);
-            assert.ok(path.getBoundingClientRect().top >= toolbar.getBoundingClientRect().bottom - 1);
-            assert.ok(path.getBoundingClientRect().width > toolbar.getBoundingClientRect().width);
+            const contentTop = card.getBoundingClientRect().top;
+            assert.ok(breadcrumb.getBoundingClientRect().height > 0);
+            path.innerHTML = '<button class="protyle-breadcrumb__item"><span class="protyle-breadcrumb__text">Topic</span></button>'.repeat(30);
+            assert.ok(breadcrumb.getBoundingClientRect().top >= toolbar.getBoundingClientRect().bottom - 1);
+            assert.ok(breadcrumb.getBoundingClientRect().width > toolbar.getBoundingClientRect().width);
             assert.ok(path.scrollWidth > path.clientWidth);
-            assert.equal(getComputedStyle(path).backgroundColor, getComputedStyle(card).backgroundColor);
+            assert.equal(card.getBoundingClientRect().top, contentTop);
+            assert.equal(getComputedStyle(breadcrumb).backgroundColor, getComputedStyle(card).backgroundColor);
             path.replaceChildren();
         }
+        const undo = modal.querySelector("[data-flashcard-undo]");
+        const reveal = modal.querySelector('[data-flashcard-action="reveal"]');
+        const ratings = modal.querySelector('[data-flashcard-action="ratings"]');
+        undo.classList.remove("fn__none");
+        assert.ok(undo.getBoundingClientRect().right <= reveal.getBoundingClientRect().left);
+        reveal.classList.add("fn__none");
+        ratings.classList.remove("fn__none");
+        assert.ok(undo.getBoundingClientRect().right <= ratings.getBoundingClientRect().left);
         if (mobile) {
             assert.equal(getComputedStyle(visibleTitle).fontSize, "17px");
             assert.equal(getComputedStyle(titleIcon).width, "20px");
@@ -719,7 +728,7 @@ if (process.versions.electron && process.type === "browser") {
                 escape: compileSearch("util/escape.ts"), counter: compileSearch("card/flashcardV2ReviewCounter.ts"),
                 bounds: {width: layoutOptions[1], height: layoutOptions[2]},
                 session: ts.transpileModule(reviewHeaderSource, {compilerOptions: {target: ts.ScriptTarget.ES2020}}).outputText,
-                css: dialogCSS + ["business/_card.scss", "business/_block.scss", "component/_button.scss"].map(file =>
+                css: dialogCSS + ["protyle/_protyle.scss", "business/_card.scss", "business/_block.scss", "component/_button.scss"].map(file =>
                     require("sass").compile(path.join(__dirname, "../src/assets/scss", file)).css).join("\n"),
                 themes: ["daylight", "midnight"].map(name => [name,
                     fs.readFileSync(path.join(__dirname, "../appearance/themes", name, "theme.css"), "utf8")]),

@@ -105,6 +105,7 @@ const browserCases = async (sources: Record<string, string>, mobile: boolean, cs
             return {code: 0, data: {files, total: files.length, revision: "v1", stale: false}};
         },
     };
+    new Function("require", "exports", sources.item)(() => dependency, dependency);
     const compiled: any = {};
     new Function("require", "exports", sources.breadcrumb)(() => dependency, compiled);
     const wysiwyg = document.createElement("div");
@@ -394,6 +395,7 @@ for (const mobile of [true, false]) {
                 {MOBILE: mobile, BROWSER: true}, false, true, "index.ts"),
             escape: readFileSync(path.join(__dirname, "../../util/escape.ts"), "utf8"),
             icon: readFileSync(path.join(__dirname, "icon.ts"), "utf8"),
+            item: readFileSync(path.join(__dirname, "item.ts"), "utf8"),
             iconValue: readFileSync(path.join(__dirname, "../../emoji/iconValue.ts"), "utf8"),
             appearance: readFileSync(path.join(__dirname, "appearance.ts"), "utf8"),
             hasClosest: readFileSync(path.join(__dirname, "../util/hasClosest.ts"), "utf8"),

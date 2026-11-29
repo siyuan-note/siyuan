@@ -1,5 +1,6 @@
 import {bindFlashcardV2ImageViewport} from "./flashcardV2ImageViewport";
 import {setFullscreen} from "../protyle/breadcrumb/action";
+import {breadcrumbArrow, breadcrumbItemContents} from "../protyle/breadcrumb/item";
 import {bindFlashcardV2ReviewCounter, flashcardV2ReviewCounterHTML} from "./flashcardV2ReviewCounter";
 import {Dialog} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
@@ -24,7 +25,7 @@ import {fetchPost} from "../util/fetch";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
 import {isBrowser, isMobile} from "../util/functions";
 import {genUUID} from "../util/genID";
-import {escapeAttr, escapeHtml} from "../util/escape";
+import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
 import {
     hasFlashcardAnswer,
     hideFlashcardAnswer,
@@ -452,17 +453,26 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
         const text = flashcardV2PlainText(value);
         return text.length >= 3 && sensitiveTexts.some((answer) => text.includes(answer) || answer.includes(text));
     };
-    let paths: {id: string, name: string}[] = [];
+    let paths: IBreadcrumb[] = [];
+    let pathHTML: string;
     const renderPath = () => {
         if (!isCurrent()) {
             return;
         }
         const visiblePaths = sourceVisible ? paths : paths.filter(item =>
             !concealedBlockIDs.includes(item.id) && !containsSensitiveText(item.name));
-        pathElement.title = visiblePaths.map(item => item.name).join(" / ");
-        pathElement.innerHTML = visiblePaths.map(item => sourceVisible ?
-            `<button type="button" class="b3-button b3-button--text popover__block" data-id="${escapeAttr(item.id)}" data-popover-readonly="true">${escapeHtml(item.name)}</button>` :
-            `<span>${escapeHtml(item.name)}</span>`).join('<span aria-hidden="true">/</span>');
+        const html = visiblePaths.map(item => {
+            const label = item.name ? "" : ` aria-label="${escapeAriaLabel(window.siyuan.languages._kernel[16])}"`;
+            const contents = breadcrumbItemContents(item, {
+                hideIcon: !!item.name && window.siyuan.config.editor.hideBreadcrumbIcons === true,
+            });
+            return `<button type="button" class="protyle-breadcrumb__item popover__block" data-popover-save-on-close data-id="${escapeAttr(item.id)}"${label}>${contents}</button>`;
+        }).join(breadcrumbArrow);
+        if (html !== pathHTML) {
+            closeFlashcardPathPanels(pathElement);
+            pathElement.innerHTML = html;
+            pathHTML = html;
+        }
     };
     const showContext = () => {
         if (isCurrent() && element.childElementCount > 0) {
@@ -510,10 +520,10 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
         if (!isCurrent()) {
             return;
         }
-        const allPaths = response.data as Array<{ id: string, name?: string }>;
-        paths = allPaths.filter((item, index) => item.name?.trim() &&
-            (index === 0 ? documentTitle : breadcrumb && item.id !== sourceBlockID))
-            .map(item => ({id: item.id, name: item.name.trim()}));
+        const allPaths = response.data as IBreadcrumb[];
+        paths = allPaths.filter((item, index) => index === 0 && item.type === "NodeDocument" ? documentTitle :
+            item.name?.trim() && (index === 0 ? documentTitle : breadcrumb && item.id !== sourceBlockID))
+            .map(item => ({...item, name: item.name?.trim() || ""}));
         renderPath();
         const ancestors = ancestorDepth === 0 ? [] :
             allPaths.filter((item, index) => item.id !== sourceBlockID && index > 0)
@@ -563,17 +573,17 @@ const closeFlashcardPathPanels = (surface: HTMLElement) => {
 
 const bindFlashcardSourcePath = (app: App, surface: HTMLElement) => {
     surface.querySelector("[data-flashcard-path]").addEventListener("click", (event: MouseEvent) => {
-        const target = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-popover-readonly]");
+        const target = (event.target as HTMLElement).closest<HTMLButtonElement>(".protyle-breadcrumb__item[data-id]");
         if (!target || !target.dataset.id) {
             return;
         }
         const blockId = target.dataset.id;
         const isCurrent = () => target.isConnected && surface.dataset.dialogClosing !== "true";
         if (isMobile()) {
-            void openMobileReferencedBlock({app, isCurrent, readOnly: true}, blockId);
+            void openMobileReferencedBlock({app, isCurrent}, blockId);
         } else if (!window.siyuan.blockPanels.some(panel => panel.targetElement === target)) {
             window.siyuan.blockPanels.push(new BlockPanel({
-                app, targetElement: target, refDefs: [{refID: blockId}], isBacklink: false, readOnly: true, canShow: isCurrent,
+                app, targetElement: target, refDefs: [{refID: blockId}], isBacklink: false, canShow: isCurrent,
             }));
         }
     });
@@ -696,7 +706,9 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
     <button data-type="more" class="block__icon block__icon--show ariaLabel" aria-label="${window.siyuan.languages.more}"><svg><use xlink:href="#iconMore"></use></svg></button>
 </div>
 </div>
-<div data-flashcard-path class="card__v2-session-path card__v2-session-breadcrumb ft__on-surface"></div>
+<div class="protyle-breadcrumb card__v2-session-breadcrumb">
+    <div data-flashcard-path class="protyle-breadcrumb__bar protyle-breadcrumb__bar--nowrap"></div>
+</div>
 <div class="fn__flex fn__flex-1 card__v2-session-body">
 <div class="card__block fn__flex-1 card__v2-session-content" aria-busy="true">
     <div data-flashcard-face>
@@ -714,6 +726,8 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
     <span class="ft__error">${window.siyuan.languages.flashcardSkipIncomplete}</span>
     <button data-type="retry-skip" class="b3-button b3-button--outline">${window.siyuan.languages.retry}</button>
 </div>
+<div class="card__v2-session-footer">
+<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel fn__none" aria-label="${window.siyuan.languages.undo}"><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>
 <div data-flashcard-action="reveal" class="fn__flex card__action card__v2-session-actions">
     <button data-type="show" class="b3-button b3-button--text" disabled><div class="card__icon">👀</div>${window.siyuan.languages.cardShowAnswer}</button>
     <span class="fn__space"></span>
@@ -731,8 +745,6 @@ const sessionContent = (mobile = false, name = "") => `<div class="b3-dialog__co
 <div data-flashcard-action="finish" class="fn__flex card__action card__v2-session-actions fn__none">
     <button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
 </div>
-<div data-flashcard-undo class="fn__flex card__action fn__none">
-    <button data-type="undo-review" class="b3-button b3-button--outline"><svg aria-hidden="true"><use xlink:href="#iconUndo"></use></svg>${window.siyuan.languages.undo}</button>
 </div>
 </div>`;
 
@@ -768,8 +780,10 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
     const frontElement = dialog.element.querySelector("[data-flashcard-front]") as HTMLElement;
     const answerElement = dialog.element.querySelector("[data-flashcard-answer]") as HTMLElement;
     closeFlashcardPathPanels(dialog.element);
-    pathElement.textContent = "";
-    pathElement.title = "";
+    if (!preview) {
+        pathElement.parentElement.classList.remove("fn__none");
+    }
+    pathElement.replaceChildren();
     contextElement.classList.add("fn__none");
     contextElement.innerHTML = "";
     setReviewActionsEnabled(dialog, false);
@@ -995,7 +1009,9 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
 <button data-type="previous" class="b3-button b3-button--outline">${window.siyuan.languages.previous}</button>
 <span data-flashcard-count class="fn__flex-shrink" aria-live="polite"></span>
 <button data-type="next" class="b3-button b3-button--outline">${window.siyuan.languages.next}</button>
-<span data-flashcard-path class="card__v2-session-path ft__on-surface"></span>
+</div>
+<div class="protyle-breadcrumb card__v2-session-breadcrumb${draft ? " fn__none" : ""}">
+<div data-flashcard-path class="protyle-breadcrumb__bar protyle-breadcrumb__bar--nowrap"></div>
 </div>
 <div class="card__block fn__flex-1 card__v2-session-content" aria-busy="true">
 <div data-flashcard-context class="card__v2-context ft__on-surface fn__none"></div>
@@ -1480,6 +1496,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 const contentElement = dialog.element.querySelector(".card__block");
                 const frontElement = contentElement.querySelector("[data-flashcard-front]");
                 dialog.element.querySelector("[data-flashcard-toolbar]").classList.add("fn__none");
+                dialog.element.querySelector(".card__v2-session-breadcrumb").classList.add("fn__none");
                 contentElement.querySelector("[data-flashcard-context]").classList.add("fn__none");
                 frontElement.className = "card__empty card__empty--space card__v2-completion";
                 frontElement.innerHTML = sessionCompletionContent(options.reviewMode,
@@ -2390,7 +2407,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
                 const eventTarget = event.target as HTMLElement;
                 if ((event.key === "Enter" || event.key === " ") &&
-                    eventTarget.closest("[data-flashcard-explanation-link], [data-popover-readonly]")) {
+                    eventTarget.closest("[data-flashcard-explanation-link], [data-flashcard-path], [data-flashcard-undo]")) {
                     return;
                 }
                 const editing = Boolean(eventTarget.closest("input,textarea,select,[contenteditable=true]"));

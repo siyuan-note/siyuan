@@ -173,7 +173,7 @@ test("draft renderer consumes its snapshot without model, block, context, or ses
         classList: {add() {}, remove() {}},
         querySelector: (): {focus: () => void} => node(),
         querySelectorAll: () => [] as never[],
-        appendChild() {}, insertAdjacentHTML() {}, remove() {}, focus() {},
+        appendChild() {}, insertAdjacentHTML() {}, remove() {}, replaceChildren() {}, focus() {},
         addEventListener(type: string, listener: () => void) {
             assert.equal(type, "dblclick");
             assert.equal(listener, previewFlashcardV2Image);

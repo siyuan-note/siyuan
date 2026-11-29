@@ -260,7 +260,7 @@
 	"flashcardStatistics": "Thống kê thẻ học",
 	"flashcardMigrationConfirm": "Nâng cấp các thẻ học hiện có lên định dạng mới? Bản sao lưu định dạng cũ sẽ được giữ nguyên",
 	"flashcardNoEligibleCards": "Hiện không có thẻ nào đủ điều kiện ôn trong phạm vi này",
-	"flashcardNoEligibleCardsTip": "Ôn thông thường phụ thuộc vào thời điểm đến hạn, giới hạn hằng ngày và trạng thái thẻ. Có thể vẫn còn thẻ chưa học dù hiện không có thẻ nào để ôn",
+	"flashcardNoEligibleCardsTip": "Ôn thông thường phụ thuộc vào thời điểm đến hạn, giới hạn hằng ngày và trạng thái thẻ\nCó thể vẫn còn thẻ chưa học dù hiện không có thẻ nào để ôn",
 	"agentQuickPhraseSendTip": "Giữ ${key} và nhấp để gửi",
 	"mobileWorkspaceSwitch": "Chuyển",
 	"mobileWorkspaceSwitchTitle": "Chuyển sang “${x}”?",

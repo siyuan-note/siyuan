@@ -250,7 +250,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
     window.siyuan = {dialogs: [], zIndex: 1, storage: {positions: {}}, config: {},
         menus: {menu: {element: document.createElement("div"), remove() {}}},
         languages: {flashcardNewCard: "New cards", flashcardReviewCard: "Review cards", flashcardSessionProgress: "Progress",
-            flashcardHideSessionCount: "Hide count", flashcardShowSessionCount: "Show count"}};
+            flashcardHideSessionCount: "Hide count", flashcardShowSessionCount: "Show count", ...sources.completionLanguages}};
     const load = (source, modules) => {
         const exports = {};
         new Function("require", "exports", source)(name => modules[name], exports);
@@ -272,10 +272,11 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         "../dialog/tooltip": {showTooltip() {}, hideTooltip() {}}, "../util/escape": escape,
         "../util/fetch": {}, "./flashcardV2Study": {reviewStateLabel: state => state}});
     const render = new Function("Dialog", "AdaptiveDialog", "Constants", "escapeHtml", "flashcardV2ReviewCounterHTML",
-        sources.session + "\nreturn {sessionContent, createSessionSurface, createMovableSessionSurface};")(
+        sources.session + "\nreturn {sessionContent, sessionCompletionContent, createSessionSurface, createMovableSessionSurface};")(
         Dialog, AdaptiveDialog, Constants, escape.escapeHtml, counter.flashcardV2ReviewCounterHTML);
+    const layoutCSS = sources.css + (mobile ? sources.mobileCSS : "");
     const style = document.createElement("style");
-    style.textContent = sources.css;
+    style.textContent = layoutCSS;
     document.head.append(style);
     const tick = () => new Promise(resolve => setTimeout(resolve, 40));
     const open = mobile ? render.createSessionSurface : render.createMovableSessionSurface;
@@ -298,11 +299,18 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         assert.equal(button.getAttribute("aria-description"), "New cards 2 / 5, Review cards 1 / 3");
         assert.equal(getComputedStyle(modal.querySelector(".b3-dialog__header")).display, "none");
         await tick();
+        if (mobile) {
+            const deadline = performance.now() + 2000;
+            while (modal.getBoundingClientRect().bottom > innerHeight + 1 && performance.now() < deadline) {
+                await tick();
+            }
+            assert.ok(modal.getBoundingClientRect().bottom <= innerHeight + 1);
+        }
         const center = node => node.getBoundingClientRect().top + node.getBoundingClientRect().height / 2;
-        modal.style.width = mobile ? "360px" : "800px";
+        modal.style.width = mobile ? "360px" : "min(800px, 96vw)";
         const titleIcon = visibleTitle.querySelector("svg");
         for (const [theme, css] of sources.themes) {
-            style.textContent = css + "\n" + sources.css;
+            style.textContent = css + "\n" + layoutCSS;
             assert.ok(Math.abs(center(titleIcon) - center(flag)) <= 2,
                 JSON.stringify({mobile, theme, title: center(titleIcon), flag: center(flag), count: center(button),
                     titleWidth: visibleTitle.offsetWidth, toolbarWidth: toolbar.offsetWidth,
@@ -321,11 +329,25 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const undo = modal.querySelector("[data-flashcard-undo]");
         const reveal = modal.querySelector('[data-flashcard-action="reveal"]');
         const ratings = modal.querySelector('[data-flashcard-action="ratings"]');
+        const checkUndoArea = actions => {
+            const row = actions.getBoundingClientRect();
+            const expected = mobile ? actions.querySelector("button").getBoundingClientRect() : row;
+            const rect = undo.getBoundingClientRect();
+            assert.equal(rect.width, 24);
+            assert.ok(rect.right <= row.left);
+            assert.ok(Math.abs(rect.top - expected.top) <= 1);
+            assert.ok(Math.abs(rect.bottom - expected.bottom) <= 1);
+            for (const y of [rect.top + 1, rect.bottom - 1]) {
+                const hit = document.elementFromPoint(rect.left + rect.width / 2, y);
+                assert.ok(undo.contains(hit), JSON.stringify({mobile, y, rect, viewport: [innerWidth, innerHeight],
+                    hit: hit?.className}));
+            }
+        };
         undo.classList.remove("fn__none");
-        assert.ok(undo.getBoundingClientRect().right <= reveal.getBoundingClientRect().left);
+        checkUndoArea(reveal);
         reveal.classList.add("fn__none");
         ratings.classList.remove("fn__none");
-        assert.ok(undo.getBoundingClientRect().right <= ratings.getBoundingClientRect().left);
+        checkUndoArea(ratings);
         if (mobile) {
             assert.equal(getComputedStyle(visibleTitle).fontSize, "17px");
             assert.equal(getComputedStyle(titleIcon).width, "20px");
@@ -333,6 +355,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         modal.style.width = "300px";
         modal.style.fontSize = "24px";
         assert.ok(toolbar.scrollWidth <= toolbar.clientWidth + 1);
+        checkUndoArea(ratings);
         if (mobile) {
             assert.equal(button.getAttribute("aria-haspopup"), "dialog");
             button.click();
@@ -355,6 +378,39 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         }
         toolbar.classList.add("fn__none");
         assert.notEqual(getComputedStyle(visibleTitle).display, "none");
+        breadcrumb.classList.add("fn__none");
+        ratings.classList.add("fn__none");
+        card.classList.add("card__v2-session-content--complete");
+        const front = card.querySelector("[data-flashcard-front]");
+        front.className = "card__empty card__empty--space card__v2-completion";
+        front.innerHTML = render.sessionCompletionContent("normal");
+        const tip = front.querySelector(".card__v2-completion-tip");
+        assert.equal(getComputedStyle(tip).whiteSpace, "pre-line");
+        const lines = [tip.previousElementSibling.textContent, ...tip.textContent.split("\n")];
+        assert.equal(lines.length, 3);
+        assert.ok(lines.every(line => line && !/\p{P}$/u.test(line)));
+        for (const width of [mobile ? "360px" : "min(800px, 96vw)", "300px"]) {
+            modal.style.width = width;
+            for (const canUndo of [false, true]) {
+                undo.classList.toggle("fn__none", !canUndo);
+                card.scrollTop = 0;
+                const groupCenter = (front.firstElementChild.getBoundingClientRect().top +
+                    front.lastElementChild.getBoundingClientRect().bottom) / 2;
+                const cardStyle = getComputedStyle(card);
+                const availableHeight = card.clientHeight - parseFloat(cardStyle.paddingTop) - parseFloat(cardStyle.paddingBottom);
+                const fits = front.getBoundingClientRect().height <= availableHeight + 1;
+                if (width !== "300px") {
+                    assert.ok(fits, "the completion message fits at the usual review width");
+                }
+                const expected = center(fits ? card : front);
+                assert.ok(Math.abs(groupCenter - expected) <= 1, JSON.stringify({mobile, width, canUndo, groupCenter, expected}));
+                if (!fits) {
+                    assert.ok(card.scrollHeight > card.clientHeight);
+                    card.scrollTop = card.scrollHeight;
+                    assert.ok(front.lastElementChild.getBoundingClientRect().bottom <= card.getBoundingClientRect().bottom + 1);
+                }
+            }
+        }
     } finally {
         progress.destroy();
         surface.destroy();
@@ -678,7 +734,9 @@ if (process.versions.electron && process.type === "browser") {
     const {app, BrowserWindow, ipcMain} = require("electron");
     app.setPath("userData", process.argv[2]);
     app.whenReady().then(async () => {
-        const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
+        const win = new BrowserWindow({show: false, webPreferences: {
+            nodeIntegration: true, contextIsolation: false, backgroundThrottling: false,
+        }});
         let code = 0;
         try {
             await win.loadURL("data:text/html,<html><body></body></html>");
@@ -720,16 +778,20 @@ if (process.versions.electron && process.type === "browser") {
             const reviewSource = fs.readFileSync(path.join(__dirname, "../src/card/flashcardV2Session.ts"), "utf8");
             const reviewHeaderSource = [
                 reviewSource.slice(reviewSource.indexOf("const createSessionSurface ="), reviewSource.indexOf("let flashcardV2ReviewOpening")),
-                reviewSource.slice(reviewSource.indexOf("const flashcardSessionTitle ="), reviewSource.indexOf("const renderFlashcardV2Card =")),
+                reviewSource.slice(reviewSource.indexOf("const sessionCompletionContent ="), reviewSource.indexOf("const renderFlashcardV2Card =")),
             ].join("\n");
             const layoutOptions = reviewSource.match(/positionId: Constants\.DIALOG_OPENCARD,\s*width: "([^"]+)",\s*height: "([^"]+)"/);
             assert.ok(layoutOptions);
+            const {flashcardNoEligibleCards, flashcardNoEligibleCardsTip, flashcardPendingEdits, flashcardFinishSession} =
+                JSON.parse(fs.readFileSync(path.join(__dirname, "../appearance/langs/zh-CN.json"), "utf8"));
             const reviewHeaderFixture = {dialog: source, move: compileSearch("dialog/moveResize.ts"),
                 escape: compileSearch("util/escape.ts"), counter: compileSearch("card/flashcardV2ReviewCounter.ts"),
                 bounds: {width: layoutOptions[1], height: layoutOptions[2]},
                 session: ts.transpileModule(reviewHeaderSource, {compilerOptions: {target: ts.ScriptTarget.ES2020}}).outputText,
                 css: dialogCSS + ["protyle/_protyle.scss", "business/_card.scss", "business/_block.scss", "component/_button.scss"].map(file =>
                     require("sass").compile(path.join(__dirname, "../src/assets/scss", file)).css).join("\n"),
+                mobileCSS: require("sass").compile(path.join(__dirname, "../src/assets/scss/main/_mobile.scss")).css,
+                completionLanguages: {flashcardNoEligibleCards, flashcardNoEligibleCardsTip, flashcardPendingEdits, flashcardFinishSession},
                 themes: ["daylight", "midnight"].map(name => [name,
                     fs.readFileSync(path.join(__dirname, "../appearance/themes", name, "theme.css"), "utf8")]),
             };

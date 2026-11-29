@@ -320,7 +320,8 @@ test("real waiting completion chain clears the previous locate target and invali
         const label = {textContent: ""};
         const hidden = {classList: {add: () => {}}};
         const front = {innerHTML: "", className: "", querySelector: () => label};
-        const content = {querySelector: (selector: string) =>
+        const completionClasses = new Set<string>();
+        const content = {classList: {add: (name: string) => completionClasses.add(name)}, querySelector: (selector: string) =>
             selector === "[data-flashcard-front]" ? front : hidden};
         const element = {
             getAttribute: (name: string) => attributes.get(name) || null,
@@ -355,6 +356,7 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.equal(isCurrentFlashcardLocateTarget(element, previousBlock, element), false);
         assert.equal(outlineResets, 1);
         assert.equal(waitingClears, 1);
+        assert.ok(completionClasses.has("card__v2-session-content--complete"));
         assert.equal(globals.renderGeneration, 8);
         assert.equal(globals.completedPending, false);
         assert.equal(globals.renderPending, true);

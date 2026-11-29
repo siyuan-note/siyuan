@@ -64,6 +64,10 @@
     }
   }
 
+  .card__v2-session-footer > [data-flashcard-undo] {
+    margin-block: 8px;
+  }
+
   .card__v2-session-actions {
     flex-wrap: nowrap;
 
@@ -309,6 +313,17 @@
       padding: 16px;
       overflow: auto;
       background-color: var(--b3-theme-background);
+
+      &--complete {
+        display: flex;
+        flex-direction: column;
+
+        > [data-flashcard-face] {
+          display: flex;
+          flex: 1 0 auto;
+          flex-direction: column;
+        }
+      }
     }
 
     [data-flashcard-inline-source] {
@@ -332,7 +347,8 @@
       align-items: center;
 
       > [data-flashcard-undo] {
-        margin: 8px 0 8px 8px;
+        align-self: stretch;
+        margin-inline-start: 8px;
       }
 
       > .card__v2-session-actions {
@@ -589,6 +605,15 @@
   &__v2-completion {
     min-height: 240px;
     height: 100%;
+
+    .card__v2-session-content--complete & {
+      min-height: auto;
+      height: auto;
+    }
+
+    &-tip {
+      white-space: pre-line;
+    }
 
     &-actions {
       display: flex;

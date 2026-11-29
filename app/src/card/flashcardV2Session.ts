@@ -683,7 +683,7 @@ const isFlashcardV2Flag = (value: unknown): value is {flag: number, name: string
 const sessionCompletionContent = (reviewMode: IFlashcardV2ReviewSessionOptions["reviewMode"],
     weakCount = 0) => `<div class="card__empty-icon">🔮</div>
 <span>${escapeHtml(window.siyuan.languages.flashcardNoEligibleCards)}</span>
-${reviewMode === "normal" ? `<span class="ft__on-surface">${escapeHtml(window.siyuan.languages.flashcardNoEligibleCardsTip)}</span>` : ""}
+${reviewMode === "normal" ? `<span class="ft__on-surface card__v2-completion-tip">${escapeHtml(window.siyuan.languages.flashcardNoEligibleCardsTip)}</span>` : ""}
 ${weakCount ? `<div class="fn__hr"></div><span class="ft__on-surface">${window.siyuan.languages.flashcardReviewReinforcementTip}</span>` : ""}
 <span class="card__v2-completion-actions"><button data-type="pending-edits" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardPendingEdits}</button>${weakCount ? `<button data-type="practice-weak" class="b3-button b3-button--outline">${escapeHtml(window.siyuan.languages.flashcardRetryWeak.replace("${count}", weakCount.toString()))}</button>` : ""}<button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.flashcardFinishSession}</button></span>`;
 
@@ -1494,6 +1494,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 setReviewActionsEnabled(dialog, true);
                 reviewCounter.update(reviewProgress());
                 const contentElement = dialog.element.querySelector(".card__block");
+                contentElement.classList.add("card__v2-session-content--complete");
                 const frontElement = contentElement.querySelector("[data-flashcard-front]");
                 dialog.element.querySelector("[data-flashcard-toolbar]").classList.add("fn__none");
                 dialog.element.querySelector(".card__v2-session-breadcrumb").classList.add("fn__none");

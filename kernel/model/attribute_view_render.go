@@ -67,6 +67,7 @@ type attributeViewSearchItem struct {
 type attributeViewRowRenderContext struct {
 	cachedAttrViews          map[string]*av.AttributeView
 	rollupFurtherCollections map[string]*av.RollupRenderContext
+	scopeFilter              func(av.Viewable) av.Viewable
 }
 
 func GetAttributeViewSearchTarget(blockID string, keywords []string) (ret *AttributeViewSearchTarget) {
@@ -657,6 +658,9 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 	if nil != err {
 		return
 	}
+	if options.ScopeFilter != nil {
+		view.ClearCalculationResults()
+	}
 
 	// 做一些数据兼容和订正处理
 	changed := checkAttrView(attrView, view)
@@ -706,7 +710,7 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 	}
 	defer renderContext.PushTemplateErrors()
 	var orderReuse *attributeViewOrderReuse
-	if options.HTTPPreview == nil && !ignoreRows && strings.TrimSpace(query) == "" && filterContext == nil && target == nil && targetGroupID == "" && options.RelationContext == nil {
+	if options.HTTPPreview == nil && options.ScopeFilter == nil && !ignoreRows && strings.TrimSpace(query) == "" && filterContext == nil && target == nil && targetGroupID == "" && options.RelationContext == nil {
 		orderReuse = planAttributeViewOrderReuse(attrView, view, nodeID, writable)
 		if reused, found := orderReuse.renderPage(attrView, view, page, pageSize, renderContext); found {
 			timing.Count("order_cache_hit", 1)
@@ -723,6 +727,9 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 		sql.FillAttributeViewTemplateValuesForKeysWithContext(attrView, view, viewable.(av.Collection), templatePlan.required, renderContext)
 	} else {
 		viewable = sql.RenderViewWithContext(attrView, view, query, ignoreRows, renderContext)
+	}
+	if options.ScopeFilter != nil {
+		viewable = options.ScopeFilter(viewable)
 	}
 	if options.TemplateHTTP != nil {
 		if err = renderContext.HTTPTemplateError(); err != nil {
@@ -746,7 +753,7 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 		renderTargetItemID = ""
 	}
 	var targetIndex, targetOffset int
-	rowRenderContext := &attributeViewRowRenderContext{}
+	rowRenderContext := &attributeViewRowRenderContext{scopeFilter: options.ScopeFilter}
 	targetIndex, targetOffset, err = renderViewableInstanceWithOrder(viewable, view, attrView, page, pageSize, ignoreRows,
 		renderTargetItemID, renderContext, rowRenderContext, orderReuse.capture, filterContext)
 	if nil != err {
@@ -886,6 +893,9 @@ func renderAttributeViewGroups(viewable av.Viewable, attrView *av.AttributeView,
 	for _, groupView := range view.Groups {
 		groupViewable := sql.RenderGroupViewWithSourceContext(attrView, view, groupView, query, groupRenderSource,
 			ignoreRows, renderContext)
+		if rowRenderContext.scopeFilter != nil {
+			groupViewable = rowRenderContext.scopeFilter(groupViewable)
+		}
 
 		groupPage, groupPageSize := page, pageSize
 		if nil != groupPaging {

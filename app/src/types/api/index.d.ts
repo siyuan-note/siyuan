@@ -4098,6 +4098,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated"];
     };
+    /**
+     * 只向发布读者列出其有权访问的区块引用的图片。
+     */
     "/api/asset/getDocImageAssets": {
         request: AssetDocumentRequestInput;
         response: { "code": 0; "data": Array<string> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -4780,6 +4783,7 @@ export interface APIPOSTRoutes {
      * deferHTTPTemplates 默认 false；true 时不执行联网模板，返回 pendingHTTPTemplates 字段 ID 供首屏显示加载状态。
      * 同库模板一并延后；仅排序依赖模板时先返回条目，完成查询后确定顺序。
      * 筛选、分组、统计、日历和嵌套视图依赖模板时仅返回结构，完成查询后重新请求最终结果。
+     * 发布读者未指定 blockID 时，数据库至少有一个可发现且有权访问的数据库块。统计仅使用读者有权访问的行和关联值。
      */
     "/api/av/renderAttributeView": {
         request: RenderAttributeViewRequestInput;
@@ -6305,6 +6309,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 发布只读会话请求禁止发布的文档时按文档不存在处理。虚拟引用标记只使用当前会话可解析的引用。
+     * 文档信息仅包含当前发布读者可发现且有权访问的数据库。
      */
     "/api/filetree/getDoc": {
         request: FileTreeGetDocRequestInput;
@@ -6315,13 +6320,14 @@ export interface APIPOSTRoutes {
     };
     /**
      * 旧模板保持既有渲染及回退；对应的新目标对象生效时返回 structuredTemplateRequired，不读取历史路径。
+     * 仅管理员可读取文档新建的保存位置和正文模板路径。
      */
     "/api/filetree/getDocCreateSavePath": {
         request: FileTreeNotebookRequestInput;
         response: { "code": 0; "data": FileTreeCreateSavePathResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null | FileTreeCreateSavePathResult; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
-        authorization?: readonly ["authenticated"];
+        authorization?: readonly ["authenticated","admin"];
     };
     /**
      * 返回指定用途的有效目标及正文模板，不渲染模板、不猜测上下文或日期。
@@ -6418,19 +6424,25 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * 仅向管理员返回引用新建的保存位置。
+     */
     "/api/filetree/getRefCreateSavePath": {
         request: FileTreeNotebookRequestInput;
         response: { "code": 0; "data": FileTreeSavePathResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null | FileTreeSavePathResult; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
-        authorization?: readonly ["authenticated"];
+        authorization?: readonly ["authenticated","admin"];
     };
+    /**
+     * 仅向管理员返回速记的保存位置。
+     */
     "/api/filetree/getShorthandSavePath": {
         request: FileTreeNotebookRequestInput;
         response: { "code": 0; "data": FileTreeSavePathData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
-        authorization?: readonly ["authenticated"];
+        authorization?: readonly ["authenticated","admin"];
     };
     "/api/filetree/heading2Doc": {
         request: FileTreeHeadingDocRequestInput;

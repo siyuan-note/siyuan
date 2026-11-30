@@ -1060,6 +1060,9 @@ func TestCheckAttributeViewBlockTreesAccessableByPublishAccess(t *testing.T) {
 
 	protectedAccess := PublishAccess{{ID: protectedID, Visible: true, Password: protectedPassword}}
 	protectedTrees := map[string]*treenode.BlockTree{protectedID: newBlockTree(protectedID)}
+	if checkAttributeViewBlockTreesAccessableByPublishAccess(c, PublishAccess{{ID: protectedID, Visible: false}}, protectedTrees) {
+		t.Fatal("attribute view with only an unlisted mirror should not be discoverable")
+	}
 	if checkAttributeViewBlockTreesAccessableByPublishAccess(c, protectedAccess, protectedTrees) {
 		t.Fatal("attribute view with only a protected mirror should require authorization")
 	}

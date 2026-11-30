@@ -637,6 +637,7 @@ func newPublishAccessItemFilter(c *gin.Context, publishAccess PublishAccess) *at
 	itemAccessCache := map[*av.AttributeView]map[string]bool{}
 	nestedBlockAccessCache := map[string]bool{}
 	return &attributeViewItemFilter{
+		block: newPublishAssetBlockFilter(c, publishAccess),
 		item: func(attrView *av.AttributeView, itemID string) bool {
 			itemAccess := itemAccessCache[attrView]
 			if nil == itemAccess {
@@ -665,6 +666,16 @@ func newPublishAccessItemFilter(c *gin.Context, publishAccess PublishAccess) *at
 			return accessable
 		},
 	}
+}
+
+func newPublishAssetBlockFilter(c *gin.Context, publishAccess PublishAccess) func(string) bool {
+	denied := make(map[string]bool, len(publishAccess))
+	for _, item := range publishAccess {
+		if item.Disable || (item.Password != "" && !CheckPublishAuthCookie(c, item.ID, item.Password)) {
+			denied[item.ID] = true
+		}
+	}
+	return func(id string) bool { return !denied[id] }
 }
 
 // attributeViewNestedValueBlockID 返回嵌套值绑定的块 ID；非绑定行或缺少绑定信息时返回空串。
@@ -794,7 +805,7 @@ func CheckAttributeViewBlockAccessableByPublishAccess(c *gin.Context, publishAcc
 
 func checkAttributeViewBlockTreesAccessableByPublishAccess(c *gin.Context, publishAccess PublishAccess, blockTrees map[string]*treenode.BlockTree) bool {
 	for _, blockTree := range blockTrees {
-		if checkBlockTreeAccessableByPublishAccess(c, publishAccess, blockTree) {
+		if CheckBlockTreeDiscoverableByPublishAccess(publishAccess, blockTree) && checkBlockTreeAccessableByPublishAccess(c, publishAccess, blockTree) {
 			return true
 		}
 	}
@@ -1479,19 +1490,7 @@ func FilterBlockInfoByPublishAccess(c *gin.Context, publishAccess PublishAccess,
 	filteredAttrViews := []*AttrView{}
 	avIDs := []string{}
 	for _, attrView := range info.AttrViews {
-		avBlocksAccessable := false
-		if attrView.ID != "" {
-			avBlockIDs := treenode.GetMirrorAttrViewBlockIDs(attrView.ID)
-			avBlocks := treenode.GetBlockTrees(avBlockIDs)
-			for _, avBlock := range avBlocks {
-				passwordID, password := GetPathPasswordByPublishAccess(avBlock.BoxID, avBlock.Path, publishAccess)
-				if (password == "" || CheckPublishAuthCookie(c, passwordID, password)) && CheckPathAccessableByPublishIgnore(avBlock.BoxID, avBlock.Path, publishIgnore) {
-					avBlocksAccessable = true
-					break
-				}
-			}
-		}
-		if avBlocksAccessable {
+		if attrView != nil && CheckAttributeViewAccessableByPublishAccess(c, publishAccess, attrView.ID) {
 			filteredAttrViews = append(filteredAttrViews, attrView)
 			avIDs = append(avIDs, attrView.ID)
 		}
@@ -1916,6 +1915,10 @@ func FilterLocalStorageByPublishAccess(localStorage map[string]any) (ret map[str
 // DocAssetsForPublishAccess 返回发布读者可见的文档资源，属性视图行及其关联、汇总内容按其绑定文档的发布访问过滤。
 func DocAssetsForPublishAccess(c *gin.Context, publishAccess PublishAccess, rootID string, retainQueryStr bool) ([]string, error) {
 	return docAssets(rootID, retainQueryStr, newPublishAccessItemFilter(c, publishAccess))
+}
+
+func DocImageAssetsForPublishAccess(c *gin.Context, publishAccess PublishAccess, rootID string) ([]string, error) {
+	return docImageAssets(rootID, newPublishAssetBlockFilter(c, publishAccess))
 }
 
 func FilterAssetContentByPublishAccess(c *gin.Context, publishAccess PublishAccess, assetContent []*AssetContent) (ret []*AssetContent) {

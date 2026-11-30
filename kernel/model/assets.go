@@ -310,6 +310,10 @@ func GenerateAssetsThumbnail(sourceImgPath, resizedImgPath string) (err error) {
 }
 
 func DocImageAssets(rootID string) (ret []string, err error) {
+	return docImageAssets(rootID, nil)
+}
+
+func docImageAssets(rootID string, blockAllowed func(string) bool) (ret []string, err error) {
 	tree, err := LoadTreeByBlockID(rootID)
 	if err != nil {
 		return
@@ -319,8 +323,14 @@ func DocImageAssets(rootID string) (ret []string, err error) {
 		if !entering {
 			return ast.WalkContinue
 		}
+		if blockAllowed != nil && !blockAllowed(n.ID) {
+			return ast.WalkSkipChildren
+		}
 		if ast.NodeImage == n.Type {
 			linkDest := n.ChildByType(ast.NodeLinkDest)
+			if linkDest == nil {
+				return ast.WalkContinue
+			}
 			dest := linkDest.Tokens
 			if 1 > len(dest) { // 双击打开图片不对 https://github.com/siyuan-note/siyuan/issues/5876
 				return ast.WalkContinue
@@ -637,6 +647,7 @@ func multimodalValueOrDefault(value, fallback string) string {
 type attributeViewItemFilter struct {
 	item   func(attrView *av.AttributeView, itemID string) bool
 	nested func(value *av.Value) bool
+	block  func(string) bool
 }
 
 func DocAssets(rootID string, retainQueryStr bool) (ret []string, err error) {
@@ -2677,6 +2688,9 @@ func getAssetsLinkDestsWithOptions(
 ) (ret []string) {
 	ret = []string{}
 	treenode.WalkWithInlineTitles(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if itemFilter != nil && itemFilter.block != nil && !itemFilter.block(n.ID) {
+			return ast.WalkSkipChildren
+		}
 		if entering {
 			if dest := normalizeScannedAsset(treenode.ImageLivePhotoVideo(n), normalize); dest != "" && util.IsAssetLinkDest([]byte(dest), includeServePath) {
 				ret = append(ret, dest)

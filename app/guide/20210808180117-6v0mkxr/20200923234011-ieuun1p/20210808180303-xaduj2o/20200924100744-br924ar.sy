@@ -264,6 +264,20 @@
 			]
 		},
 		{
+			"ID": "20261130150444-8eb268e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-8eb268e",
+				"updated": "20261130150444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop, SiYuan asks for confirmation and shows the full path before opening a file or folder with its default application. File links to network shares are blocked."
+				}
+			]
+		},
+		{
 			"ID": "20220824172815-6f3pj5z",
 			"Type": "NodeParagraph",
 			"Properties": {

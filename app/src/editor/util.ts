@@ -14,6 +14,7 @@ import {
     getDisplayName,
     getDocDisplayName,
     isEncryptedBox,
+    isNetworkFilePath,
     useShell
 } from "../util/pathName";
 import {Constants} from "../constants";
@@ -949,7 +950,7 @@ export const updateBacklinkGraph = (models: IModels, protyle: IProtyle) => {
 };
 
 export const openBy = (url: string, type: "folder" | "app") => {
-    if (!getHostCapabilities().localFileSystem) {
+    if (!getHostCapabilities().localFileSystem || isNetworkFilePath(url)) {
         return;
     }
     /// #if !BROWSER

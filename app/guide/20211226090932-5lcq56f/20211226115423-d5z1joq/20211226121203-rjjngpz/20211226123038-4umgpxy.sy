@@ -260,6 +260,20 @@
 			]
 		},
 		{
+			"ID": "20261130150444-93f788f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-93f788f",
+				"updated": "20261130150444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端使用系統預設應用程式開啟檔案或資料夾前會顯示完整路徑並要求確認。指向網路共用的檔案連結會被封鎖。"
+				}
+			]
+		},
+		{
 			"ID": "20220824172728-jc3gsl1",
 			"Type": "NodeParagraph",
 			"Properties": {

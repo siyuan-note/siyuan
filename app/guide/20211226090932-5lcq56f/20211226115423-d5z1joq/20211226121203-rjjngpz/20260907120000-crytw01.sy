@@ -1379,6 +1379,20 @@
 			]
 		},
 		{
+			"ID": "20261130150444-d6f7a1a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-d6f7a1a",
+				"updated": "20261130150444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復原封存檔時會先用復原金鑰驗證主密碼，再解開封存檔。工作空間所在磁碟須容納兩份解開後的資料，並保留磁碟預留空間。"
+				}
+			]
+		},
+		{
 			"ID": "20260907120000-tw00050",
 			"Type": "NodeHeading",
 			"Properties": {

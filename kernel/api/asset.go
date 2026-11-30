@@ -162,15 +162,19 @@ var renameAsset = contractHandler(apicontract.RenameAsset, func(c *gin.Context, 
 var getDocImageAssets = contractHandler(apicontract.GetDocImageAssets, func(c *gin.Context, request apicontract.AssetDocumentRequest) apicontract.Response[[]string] {
 
 	id := request.ID
-	assets, err := model.DocImageAssets(id)
-	if err != nil {
-		return apicontract.Failure[[]string](-1, err.Error())
-	}
+	var assets []string
+	var err error
 	if model.IsReadOnlyRoleContext(c) {
 		publishAccess := model.GetPublishAccess()
 		if !model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, id) {
 			return apicontract.Failure[[]string](-1, fmt.Sprintf(model.Conf.Language(15), id))
 		}
+		assets, err = model.DocImageAssetsForPublishAccess(c, publishAccess, id)
+	} else {
+		assets, err = model.DocImageAssets(id)
+	}
+	if err != nil {
+		return apicontract.Failure[[]string](-1, err.Error())
 	}
 	return apicontract.Success(assets)
 })

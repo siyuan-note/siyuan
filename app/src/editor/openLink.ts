@@ -1,4 +1,4 @@
-import {getAssetExtension, isLocalPath} from "../util/pathName";
+import {getAssetExtension, isLocalPath, isNetworkFilePath} from "../util/pathName";
 /// #if !BROWSER
 import {shell} from "electron";
 /// #endif
@@ -47,6 +47,9 @@ export const openAssetByAction = (
     /// #if MOBILE
     openByMobile(assetPath);
     /// #else
+    if (isNetworkFilePath(assetPath)) {
+        return;
+    }
     const resolvedAction = resolveAvailableAssetOpenAction(resolveExecutableAssetOpenAction(action, {
         previewable: isPreviewableAsset(assetPath),
         noSplitScreen: window.siyuan.config.fileTree.noSplitScreenWhenOpenTab,

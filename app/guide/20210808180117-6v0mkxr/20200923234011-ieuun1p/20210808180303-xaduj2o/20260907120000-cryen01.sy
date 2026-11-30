@@ -1407,6 +1407,20 @@
 			]
 		},
 		{
+			"ID": "20261130150444-44c4c04",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-44c4c04",
+				"updated": "20261130150444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Restoration checks the master password against the recovery key before extracting the archive. The workspace drive needs enough free space for two copies of the extracted data and a disk reserve."
+				}
+			]
+		},
+		{
 			"ID": "20260907120000-en00050",
 			"Type": "NodeHeading",
 			"Properties": {

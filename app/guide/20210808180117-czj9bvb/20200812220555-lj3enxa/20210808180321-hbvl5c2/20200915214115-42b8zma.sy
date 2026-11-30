@@ -264,6 +264,20 @@
 			]
 		},
 		{
+			"ID": "20261130150444-df0ae74",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-df0ae74",
+				"updated": "20261130150444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端使用系统默认应用打开文件或文件夹前会显示完整路径并请求确认。指向网络共享的文件链接会被拦截。"
+				}
+			]
+		},
+		{
 			"ID": "20210104091255-7fwvx7a",
 			"Type": "NodeParagraph",
 			"Properties": {

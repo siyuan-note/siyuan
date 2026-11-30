@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"math"
 	"os"
 	"path"
 	"path/filepath"
@@ -218,13 +219,34 @@ func writeNotebookArchive(directory string, manifest *notebookArchiveManifest) e
 	return file.Sync()
 }
 
-// readNotebookArchive 完整校验清单与所有条目，再向独立暂存目录写入；摘要只证明复制完整性。
 func readNotebookArchive(archivePath, destination string) (*notebookArchiveManifest, error) {
+	archive, err := openNotebookArchive(archivePath)
+	if err != nil {
+		return nil, err
+	}
+	defer archive.Close()
+	if err = archive.extract(destination, math.MaxInt64); err != nil {
+		return nil, err
+	}
+	return archive.manifest, nil
+}
+
+type notebookArchiveReader struct {
+	*zip.ReadCloser
+	manifest *notebookArchiveManifest
+	entries  map[string]*zip.File
+}
+
+func openNotebookArchive(archivePath string) (archive *notebookArchiveReader, err error) {
 	reader, err := zip.OpenReader(archivePath)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %v", ErrNotebookArchiveInvalid, err)
 	}
-	defer reader.Close()
+	defer func() {
+		if archive == nil {
+			reader.Close()
+		}
+	}()
 	if len(reader.File) > notebookArchiveMaxEntries+1 {
 		return nil, ErrNotebookArchiveInvalid
 	}
@@ -248,7 +270,8 @@ func readNotebookArchive(archivePath, destination string) (*notebookArchiveManif
 	data, readErr := io.ReadAll(io.LimitReader(input, notebookArchiveMaxManifestSize+1))
 	input.Close()
 	manifest := &notebookArchiveManifest{}
-	if readErr != nil || json.Unmarshal(data, manifest) != nil || validateNotebookArchiveManifest(manifest) != nil || len(entries) != len(manifest.Files)+1 {
+	if readErr != nil || len(data) > notebookArchiveMaxManifestSize || json.Unmarshal(data, manifest) != nil ||
+		validateNotebookArchiveManifest(manifest) != nil || len(entries) != len(manifest.Files)+1 {
 		return nil, ErrNotebookArchiveInvalid
 	}
 	for name, expected := range manifest.Files {
@@ -256,9 +279,28 @@ func readNotebookArchive(archivePath, destination string) (*notebookArchiveManif
 		if file == nil || expected.Size < 0 || uint64(expected.Size) != file.UncompressedSize64 {
 			return nil, ErrNotebookArchiveInvalid
 		}
-		input, err = file.Open()
+	}
+	return &notebookArchiveReader{ReadCloser: reader, manifest: manifest, entries: entries}, nil
+}
+
+func (archive *notebookArchiveReader) checkExpandedSize(budget int64) error {
+	for _, expected := range archive.manifest.Files {
+		if expected.Size > budget {
+			return ErrNotebookArchiveInvalid
+		}
+		budget -= expected.Size
+	}
+	return nil
+}
+
+func (archive *notebookArchiveReader) extract(destination string, budget int64) error {
+	if err := archive.checkExpandedSize(budget); err != nil {
+		return err
+	}
+	for name, expected := range archive.manifest.Files {
+		input, err := archive.entries[name].Open()
 		if err != nil {
-			return nil, err
+			return err
 		}
 		var output *os.File
 		var target io.Writer = io.Discard
@@ -269,11 +311,18 @@ func readNotebookArchive(archivePath, destination string) (*notebookArchiveManif
 			}
 			if err != nil {
 				input.Close()
-				return nil, err
+				return err
 			}
 			target = output
 		}
-		actual, copyErr := archiveFingerprint(io.TeeReader(io.LimitReader(input, expected.Size+1), target))
+		// 写入时限制为已核验的条目长度，再单独校验 EOF 和 ZIP 校验和。
+		actual, copyErr := archiveFingerprint(io.TeeReader(io.LimitReader(input, min(expected.Size, budget)), target))
+		if copyErr == nil {
+			var extra [1]byte
+			if n, err := io.ReadFull(input, extra[:]); n != 0 || err != io.EOF {
+				copyErr = ErrNotebookArchiveInvalid
+			}
+		}
 		closeErr := input.Close()
 		if output != nil {
 			if syncErr := output.Sync(); copyErr == nil {
@@ -284,10 +333,11 @@ func readNotebookArchive(archivePath, destination string) (*notebookArchiveManif
 			}
 		}
 		if copyErr != nil || closeErr != nil || actual != expected {
-			return nil, ErrNotebookArchiveInvalid
+			return ErrNotebookArchiveInvalid
 		}
+		budget -= actual.Size
 	}
-	return manifest, nil
+	return nil
 }
 
 func validateNotebookArchiveManifest(manifest *notebookArchiveManifest) error {

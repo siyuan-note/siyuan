@@ -167426,7 +167426,8 @@
       "path": "/api/filetree/getDocCreateSavePath",
       "handler": "getDocCreateSavePath",
       "authorization": [
-        "authenticated"
+        "authenticated",
+        "admin"
       ],
       "body": "json",
       "request": {
@@ -168318,7 +168319,8 @@
       "path": "/api/filetree/getRefCreateSavePath",
       "handler": "getRefCreateSavePath",
       "authorization": [
-        "authenticated"
+        "authenticated",
+        "admin"
       ],
       "body": "json",
       "request": {
@@ -168399,7 +168401,8 @@
       "path": "/api/filetree/getShorthandSavePath",
       "handler": "getShorthandSavePath",
       "authorization": [
-        "authenticated"
+        "authenticated",
+        "admin"
       ],
       "body": "json",
       "request": {

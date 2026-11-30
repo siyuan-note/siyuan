@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "अन्य मिरर (${x})",
+	"searchResultCount": "${x} दस्तावेज़ों में ${y} नतीजे मिले",
 	"flashcardImageSplitGroups": "समूह अलग करें",
 	"flashcardImageHideOtherMasks": "दोहराते समय अन्य ढके हुए क्षेत्र छिपाएँ",
 	"flashcardImageHideOtherMasksTip": "अन्य क्षेत्रों को ढक देता है ताकि उत्तर न दिखें। उन्हें संकेत के रूप में देखने के लिए इसे बंद करें",

@@ -52,6 +52,10 @@ func TestSearchQueryCompatibility(t *testing.T) {
 			t.Fatalf("ignored path flag changed: %s, %v", body, err)
 		}
 	}
+	request, err = FullTextSearchBlock.Decode(strings.NewReader(`{"mergeDatabaseMirrors":true}`))
+	if err != nil || !request.MergeDatabaseMirrors {
+		t.Fatalf("database mirror grouping option was not decoded: %+v, %v", request, err)
+	}
 	for _, body := range []string{`{"page":"1"}`, `{"types":{"p":null}}`, `{"types":{"p":1}}`, `{"paths":[null]}`, `{"query":false}`} {
 		if _, err := SemanticSearchBlock.Decode(strings.NewReader(body)); err == nil {
 			t.Fatalf("invalid search input accepted: %s", body)

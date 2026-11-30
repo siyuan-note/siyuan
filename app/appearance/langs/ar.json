@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "المرايا الأخرى (${x})",
+	"searchResultCount": "عُثر على ${y} نتيجة في ${x} مستند",
 	"flashcardImageSplitGroups": "قسّم المجموعات",
 	"flashcardImageHideOtherMasks": "إخفاء مناطق الحجب الأخرى أثناء المراجعة",
 	"flashcardImageHideOtherMasksTip": "تغطية المناطق الأخرى لتجنب كشف الإجابات. عطّل الخيار لإظهارها كتلميحات",

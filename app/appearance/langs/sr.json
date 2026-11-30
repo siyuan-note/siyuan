@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Друга огледала (${x})",
+	"searchResultCount": "Пронађено резултата: ${y}, број докумената: ${x}",
 	"flashcardImageSplitGroups": "Раздвоји групе",
 	"flashcardImageHideOtherMasks": "Сакриј остале маске при понављању",
 	"flashcardImageHideOtherMasksTip": "Прекрива остале маскиране области да не открију одговоре. Искључите ову опцију да бисте их видели као наговештаје",

@@ -35,6 +35,20 @@ import {
 } from "./config";
 
 describe("search request configuration", () => {
+    it("merges mirrors only for ungrouped keyword search outside replace and publish modes", () => {
+        const config = {types: getDefaultType(), method: 0, group: 0};
+        assert.equal(buildSearchRequest(config).mergeDatabaseMirrors, true);
+        assert.equal(buildSearchRequest({...config, group: 1}).mergeDatabaseMirrors, undefined);
+        assert.equal(buildSearchRequest({...config, method: 3}).mergeDatabaseMirrors, undefined);
+        assert.equal(buildSearchRequest({...config, hasReplace: true}).mergeDatabaseMirrors, undefined);
+        window.siyuan.isPublish = true;
+        try {
+            assert.equal(buildSearchRequest(config).mergeDatabaseMirrors, undefined);
+        } finally {
+            window.siyuan.isPublish = false;
+        }
+    });
+
     it("defaults legacy mind map filters and preserves explicit choices", () => {
         const types = {...getDefaultType()};
         delete types.mindmap;

@@ -97,6 +97,20 @@
 			]
 		},
 		{
+			"ID": "20261130093000-avmshen",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130093000-avmshen",
+				"updated": "20261130093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When you search for a single keyword in content blocks with grouping off, matching mirrors of the same database take up one result. Select Other mirrors to see the matching documents, then select a document to open its database block."
+				}
+			]
+		},
+		{
 			"ID": "20260929000700-l9atr7g",
 			"Type": "NodeHeading",
 			"Properties": {

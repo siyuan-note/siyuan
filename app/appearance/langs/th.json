@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "มิเรอร์อื่น (${x})",
+	"searchResultCount": "พบ ${y} ผลลัพธ์ใน ${x} เอกสาร",
 	"flashcardImageSplitGroups": "แยกกลุ่ม",
 	"flashcardImageHideOtherMasks": "ซ่อนพื้นที่บดบังอื่นระหว่างทบทวน",
 	"flashcardImageHideOtherMasksTip": "ปิดพื้นที่อื่นไว้เพื่อไม่ให้เห็นคำตอบ ปิดตัวเลือกนี้เพื่อแสดงพื้นที่เหล่านั้นเป็นคำใบ้",

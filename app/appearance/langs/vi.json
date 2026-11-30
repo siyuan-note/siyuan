@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Bản sao khác (${x})",
+	"searchResultCount": "Tìm thấy ${y} kết quả trong ${x} tài liệu",
 	"flashcardImageSplitGroups": "Tách nhóm",
 	"flashcardImageHideOtherMasks": "Ẩn các vùng che khác khi ôn tập",
 	"flashcardImageHideOtherMasksTip": "Che các vùng còn lại để tránh lộ đáp án. Tắt tùy chọn để xem chúng như gợi ý",

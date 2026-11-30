@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Diğer yansımalar (${x})",
+	"searchResultCount": "${x} belgede ${y} sonuç bulundu",
 	"flashcardImageSplitGroups": "Grupları ayır",
 	"flashcardImageHideOtherMasks": "Tekrar sırasında diğer maskeleri gizle",
 	"flashcardImageHideOtherMasksTip": "Yanıtları açığa çıkarmamak için diğer maskeli alanları örter. Bunları ipucu olarak görmek için kapatın",

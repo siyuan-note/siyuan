@@ -13,6 +13,8 @@ export const buildSearchRequest = (config: Config.IUILayoutTabSearchConfig): Ful
         page: config.page || 1,
         pageSize: 32,
         searchHPath: !config.hasReplace,
+        ...(config.method === 0 && config.group === 0 && !config.hasReplace && !window.siyuan.isPublish
+            ? {mergeDatabaseMirrors: true} : {}),
     };
 };
 

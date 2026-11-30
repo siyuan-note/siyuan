@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "מופעי מראה נוספים (${x})",
+	"searchResultCount": "נמצאו ${y} תוצאות ב־${x} מסמכים",
 	"flashcardImageSplitGroups": "פיצול קבוצות",
 	"flashcardImageHideOtherMasks": "הסתרת אזורים מוסתרים אחרים בחזרה",
 	"flashcardImageHideOtherMasksTip": "כיסוי אזורים אחרים כדי למנוע חשיפת תשובות. כבו את האפשרות כדי להציג אותם כרמזים",

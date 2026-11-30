@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Other mirrors (${x})",
+	"searchResultCount": "Found ${y} results in ${x} documents",
 	"flashcardImageSplitGroups": "Split groups",
 	"flashcardImageHideOtherMasks": "Hide other masks during review",
 	"flashcardImageHideOtherMasksTip": "Cover other masked areas to avoid revealing answers. Turn this off to show them as clues",

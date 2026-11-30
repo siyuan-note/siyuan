@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Autres miroirs (${x})",
+	"searchResultCount": "${y} résultats dans ${x} documents",
 	"flashcardImageSplitGroups": "Scinder les groupes",
 	"flashcardImageHideOtherMasks": "Masquer les autres zones pendant la révision",
 	"flashcardImageHideOtherMasksTip": "Recouvre les autres zones pour éviter de dévoiler les réponses. Désactivez cette option pour les voir comme indices",

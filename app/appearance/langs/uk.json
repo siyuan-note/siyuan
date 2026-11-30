@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Інші дзеркала (${x})",
+	"searchResultCount": "Знайдено результатів: ${y}, документів: ${x}",
 	"flashcardImageSplitGroups": "Розділити групи",
 	"flashcardImageHideOtherMasks": "Ховати інші маски під час повторення",
 	"flashcardImageHideOtherMasksTip": "Закриває решту замаскованих ділянок, щоб не розкрити відповіді. Вимкніть, щоб бачити їх як підказки",

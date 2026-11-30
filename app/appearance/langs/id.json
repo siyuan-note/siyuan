@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Cerminan lain (${x})",
+	"searchResultCount": "Ditemukan ${y} hasil dalam ${x} dokumen",
 	"flashcardImageSplitGroups": "Pisahkan grup",
 	"flashcardImageHideOtherMasks": "Sembunyikan area tertutup lain saat mengulang",
 	"flashcardImageHideOtherMasksTip": "Menutup area lain agar jawaban tidak terlihat. Nonaktifkan agar area itu terlihat sebagai petunjuk",

@@ -28,7 +28,7 @@ const inputHandlers = (method: number) => {
     return handlers;
 };
 
-const runEnter = (targetId: string, method: number, resultType: string | undefined, bubble = false, keyword = "missing") => {
+const runEnter = (targetId: string, method: number, resultType: string | undefined, bubble = false, keyword = "missing", targetType?: string) => {
     const calls: string[] = [];
     const hidden = {classList: {contains: () => true}};
     const current = resultType ? {getAttribute: () => resultType, dataset: {}} : null;
@@ -47,7 +47,7 @@ const runEnter = (targetId: string, method: number, resultType: string | undefin
     }).outputText, {exports, require: () => dependencies, getSelection: () => ({rangeCount: 1, getRangeAt: () => ({startContainer: {}})}),
         window: {siyuan: {dialogs: [dialog], config: {keymap: {general: {}, editor: {general: {}}}}, storage: {}, menus: {menu: {element: hidden}}}}});
     const handle = exports.searchKeydown as typeof import("./searchKeydown").searchKeydown;
-    const event = {key: "Enter", target: {id: targetId}, defaultPrevented: false,
+    const event = {key: "Enter", target: {id: targetId, dataset: {type: targetType}}, defaultPrevented: false,
         preventDefault() { this.defaultPrevented = true; }, stopPropagation(): void {}};
     let handled = false;
     if (bubble) {
@@ -82,6 +82,12 @@ test("search input Enter retains keyword document creation and ordinary result o
     assert.deepEqual(runEnter("searchInput", 1, "search-new"), {calls: [], handled: false});
     assert.deepEqual(runEnter("searchInput", 0, "search-result"), {calls: ["open"], handled: true});
     assert.deepEqual(runEnter("searchInput", 2, "search-result"), {calls: [], handled: false});
+});
+
+test("Enter on a database mirror control leaves activation to the focused button", () => {
+    for (const type of ["search-mirrors", "search-mirror"]) {
+        assert.deepEqual(runEnter("", 0, "search-item", false, "Giffgaff", type), {calls: [], handled: false});
+    }
 });
 
 test("search input Enter reaches global result opening while beforeinput prevents line breaks", () => {

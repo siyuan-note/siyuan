@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "다른 미러(${x}개)",
+	"searchResultCount": "문서 ${x}개에서 결과 ${y}개를 찾았습니다",
 	"flashcardImageSplitGroups": "그룹 분리",
 	"flashcardImageHideOtherMasks": "복습 중 다른 가림 영역 숨기기",
 	"flashcardImageHideOtherMasksTip": "켜면 다른 가림 영역을 덮어 정답이 보이지 않게 합니다. 끄면 해당 영역을 단서로 볼 수 있습니다",

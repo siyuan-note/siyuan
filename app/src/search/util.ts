@@ -1,6 +1,6 @@
 import {removeSearchCriterion} from "../config/util/resourceConfig";
 import {toggleMenu} from "../menus/menuToggle";
-import type {FileTreeGetDocRequestInput} from "../types/api";
+import type {FileTreeGetDocRequestInput, FullTextSearchBlockData} from "../types/api";
 import {updateSearchMethodControls} from "./methodCapabilities";
 import {bindSearchInput} from "./input";
 import {getAttr} from "./attrs";
@@ -63,6 +63,7 @@ import {getContenteditableElement} from "../protyle/wysiwyg/getBlock";
 import {IDatabaseItemOpenData, openDatabaseItem} from "../protyle/render/av/openDatabaseItem";
 import {scheduleSearchRequest} from "./request";
 import {observeSearchResultSnippets} from "./resultSnippet";
+import {getSearchResultCountText, renderSearchResultContent, toggleSearchMirrors} from "./mirrors";
 import {
     buildSearchRequest,
     cloneSearchConfig,
@@ -605,6 +606,10 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
                 config.hasReplace = !config.hasReplace;
                 element.querySelectorAll(".search__header")[1].classList.toggle("fn__none");
                 element.querySelector("#criteria .b3-chip--current")?.classList.remove("b3-chip--current");
+                if (config.method === 0 && config.group === 0 && searchInputElement.value) {
+                    config.page = 1;
+                    inputEvent(element, config, edit, true);
+                }
                 event.stopPropagation();
                 event.preventDefault();
                 break;
@@ -868,6 +873,21 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
                 break;
             } else if (target.id === "replaceBtn") {
                 replace(element, config, edit, false);
+                event.stopPropagation();
+                event.preventDefault();
+                break;
+            } else if (type === "search-mirrors" || type === "search-mirror") {
+                if (type === "search-mirrors") {
+                    toggleSearchMirrors(target);
+                } else {
+                    clearTimeout(clickTimeout);
+                    openSearchBlockEditor({
+                        rootId: target.dataset.rootId,
+                        protyle: edit.protyle,
+                        id: target.dataset.mirrorId,
+                        cb: closeCB,
+                    });
+                }
                 event.stopPropagation();
                 event.preventDefault();
                 break;
@@ -1635,12 +1655,10 @@ export const inputEvent = (element: Element, config: Config.IUILayoutTabSearchCo
                             nextElement.setAttribute("disabled", "disabled");
                         }
                         const blocks = emitBeforeSearchResultsRender(response.data.blocks, edit, requestConfig, searchInputElement);
-                        onSearch(blocks, edit, element, requestConfig, requestFocusId);
+                        onSearch(blocks, edit, element, requestConfig, requestFocusId,
+                            "databaseMirrors" in response.data ? response.data.databaseMirrors : undefined);
                         if (response.data.matchedBlockCount > 0) {
-                            let text = window.siyuan.languages.findInDoc.replace("${x}", String(response.data.matchedRootCount)).replace("${y}", String(response.data.matchedBlockCount));
-                            if ("docMode" in response.data && response.data.docMode) {
-                                text = window.siyuan.languages.matchDoc.replace("${x}", String(response.data.matchedRootCount));
-                            }
+                            const text = getSearchResultCountText(response.data, searchParam.mergeDatabaseMirrors);
                             searchResultElement.innerHTML = `${requestConfig.page}/${response.data.pageCount || 1}<span class="fn__space"></span>
 <span class="ft__on-surface">${text}</span>`;
                         } else {
@@ -1658,7 +1676,7 @@ const onSearch = (data: IBlock[], edit: Protyle, element: Element, config: Confi
                   focusId?: {
                       currentId?: string,
                       newId?: string
-                  }) => {
+                  }, databaseMirrors?: FullTextSearchBlockData["databaseMirrors"]) => {
     const groupFolded = config.group === 1 && Boolean(window.siyuan.config.search?.groupFolded);
     let resultHTML = "";
     let currentData;
@@ -1711,7 +1729,7 @@ ${countHTML}
             resultHTML += `<div data-type="search-item" class="b3-list-item" data-node-id="${item.id}" data-root-id="${item.rootID}" data-node-type="${item.type || ""}">
 <svg class="b3-list-item__graphic popover__block" data-id="${item.id}"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
 ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}
-<span class="b3-list-item__text${item.type === "NodeAttributeView" ? " search__av-content" : ""}">${item.content}</span>
+${renderSearchResultContent(item, databaseMirrors?.[item.id])}
 ${getAttr(item)}
 ${item.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis">${item.tag.replace(/#/g, "")}</span>` : ""}
 <span class="b3-list-item__meta b3-list-item__meta--ellipsis ariaLabel" data-tooltip-encoding="none" aria-label="${escapeHtmlTextAndAttr(title)}">${title}</span>

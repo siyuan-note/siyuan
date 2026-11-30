@@ -67,7 +67,8 @@ const fixture = (mobile, folded, group = 1) => {
     const previews = [];
     const observedRows = [];
     const config = {group, method: 0, page: 1};
-    const window = {siyuan: {config: {search: folded === undefined ? {} : {groupFolded: folded}}, languages: {}}};
+    const window = {siyuan: {config: {search: folded === undefined ? {} : {groupFolded: folded}},
+        languages: {searchOtherMirrors: "Other mirrors (${x})"}}};
     const context = {window, document: {querySelector: () => list},
         escapeHtml: value => value, escapeHtmlTextAndAttr: value => value, getDisplayName: value => value,
         getNotebookName: () => "Notebook", getNotebookIcon: () => "", getFileTreeIconHTML: () => "",
@@ -77,14 +78,24 @@ const fixture = (mobile, folded, group = 1) => {
             assert.equal(element, list);
             observedRows.push(element.querySelectorAll('[data-type="search-item"]').map(row => row.dataset.nodeId));
         }};
+    context.renderSearchResultContent = load("src/search/mirrors.ts", "renderSearchResultContent", context);
     const onSearch = load(mobile ? "src/mobile/menu/search.ts" : "src/search/util.ts", mobile ? "onRecentBlocks" : "onSearch", context);
     const data = ["one", "two"].map((doc, index) => ({box: "box", hPath: doc, children:
         Array.from({length: index ? 1 : 2}, (_, i) => ({id: doc + i, rootID: doc, type: "NodeParagraph", ial: {}, content: "hit", box: "box", hPath: doc}))}));
     const flat = data.flatMap(item => item.children);
     const element = {querySelector: selector => selector === "#searchList" ? list : selector === ".search__drag" ? drag :
         selector === "#searchInput" ? {value: "hit"} : list.querySelector(selector)};
-    const render = (focus) => mobile ? onSearch(group ? data : flat, config, undefined, focus) :
-        onSearch(group ? data : flat, {protyle: {element: editor}}, element, config, focus);
+    const render = (focus, databaseMirrors) => {
+        const results = group ? data : flat;
+        if (databaseMirrors) {
+            results[0].type = "NodeAttributeView";
+        }
+        if (mobile) {
+            onSearch(results, config, databaseMirrors ? {data: {databaseMirrors}} : undefined, focus);
+        } else {
+            onSearch(results, {protyle: {element: editor}}, element, config, focus, databaseMirrors);
+        }
+    };
     return {render, context, config, list, host, observedRows, previews, window};
 };
 
@@ -138,6 +149,16 @@ for (const mobile of [false, true]) {
         assert.deepEqual(state.observedRows, [["one0", "one1", "two0"]]);
         assert.equal(state.list.querySelectorAll(".fn__none").length, 0);
         assert.equal(state.list.querySelectorAll(".b3-list-item__arrow").length, 0);
+    });
+    test((mobile ? "mobile" : "desktop") + " mirror links stay inside one result row", () => {
+        const state = fixture(mobile, false, 0);
+        state.render(undefined, {one0: [{id: "mirror", rootID: "two", box: "box", hPath: "/Two"}]});
+        assert.equal(state.list.children.length, 3);
+        const first = state.list.firstElementChild;
+        assert.equal(first.querySelector('[data-type="search-mirrors"]').getAttribute("aria-expanded"), "false");
+        assert.ok(first.querySelector(".search__mirror-list").classList.contains("fn__none"));
+        assert.equal(first.querySelector('[data-type="search-mirror"]').getAttribute("data-mirror-id"), "mirror");
+        assert.deepEqual(state.observedRows, [["one0", "one1", "two0"]]);
     });
 }
 

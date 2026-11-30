@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Inne kopie lustrzane (${x})",
+	"searchResultCount": "Wyniki: ${y}, dokumenty: ${x}",
 	"flashcardImageSplitGroups": "Podziel grupy",
 	"flashcardImageHideOtherMasks": "Ukrywaj inne maski podczas powtórek",
 	"flashcardImageHideOtherMasksTip": "Zasłania pozostałe obszary, aby nie zdradzać odpowiedzi. Wyłącz tę opcję, aby zobaczyć je jako wskazówki",

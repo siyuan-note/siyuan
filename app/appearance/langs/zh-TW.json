@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "其他鏡像（${x}）",
+	"searchResultCount": "在 ${x} 份文件中找到 ${y} 筆結果",
 	"flashcardImageSplitGroups": "拆分群組",
 	"flashcardImageHideOtherMasks": "複習時隱藏其他遮擋區域",
 	"flashcardImageHideOtherMasksTip": "開啟後蓋住其他遮擋區域以免洩題，關閉後可查看這些區域作為線索",

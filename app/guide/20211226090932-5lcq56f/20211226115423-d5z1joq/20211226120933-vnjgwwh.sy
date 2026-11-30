@@ -97,6 +97,20 @@
 			]
 		},
 		{
+			"ID": "20261130093000-avmshtw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130093000-avmshtw",
+				"updated": "20261130093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用單一關鍵字搜尋內容區塊且選擇不分組時，同一個資料庫的鏡像命中會合併為一筆結果。點選「其他鏡像」可展開本次命中的其他文件，再點選文件可開啟其中的資料庫區塊。"
+				}
+			]
+		},
+		{
 			"ID": "20260929000700-1t67phl",
 			"Type": "NodeHeading",
 			"Properties": {

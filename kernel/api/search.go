@@ -371,21 +371,22 @@ var fullTextSearchBlock = contractHandler(apicontract.FullTextSearchBlock, func(
 		excludeBoxIDs, excludeDocIDs = deniedBoxIDs, deniedDocIDs
 	}
 	options := model.BlockSearchOptions{
-		Context:          c.Request.Context(),
-		Query:            query,
-		Boxes:            boxes,
-		Paths:            paths,
-		Types:            types,
-		SubTypes:         subTypes,
-		Method:           method,
-		OrderBy:          orderBy,
-		GroupBy:          groupBy,
-		Page:             page,
-		PageSize:         pageSize,
-		SearchHPath:      new(searchHPath),
-		ExcludeBoxIDs:    excludeBoxIDs,
-		ExcludeDocIDs:    excludeDocIDs,
-		PublicFieldsOnly: isReadOnlyRole,
+		Context:              c.Request.Context(),
+		Query:                query,
+		Boxes:                boxes,
+		Paths:                paths,
+		Types:                types,
+		SubTypes:             subTypes,
+		Method:               method,
+		OrderBy:              orderBy,
+		GroupBy:              groupBy,
+		Page:                 page,
+		PageSize:             pageSize,
+		SearchHPath:          new(searchHPath),
+		ExcludeBoxIDs:        excludeBoxIDs,
+		ExcludeDocIDs:        excludeDocIDs,
+		PublicFieldsOnly:     isReadOnlyRole,
+		MergeDatabaseMirrors: request.MergeDatabaseMirrors && !isReadOnlyRole,
 	}
 	if notebook != "" && model.IsEncryptedBox(notebook) {
 		if err := holdEncryptedBoxRequest(c, notebook); err != nil {
@@ -407,7 +408,24 @@ var fullTextSearchBlock = contractHandler(apicontract.FullTextSearchBlock, func(
 	} else {
 		contracts = searchBlockContracts(blocks)
 	}
-	return apicontract.Success(&apicontract.FullTextSearchBlockData{SearchBlocksData: apicontract.SearchBlocksData{Blocks: contracts, MatchedBlockCount: matchedBlockCount, MatchedRootCount: matchedRootCount, PageCount: pageCount}, DocMode: docMode})
+	var databaseMirrors map[string][]apicontract.SearchDatabaseMirror
+	for _, block := range blocks {
+		if len(block.DatabaseMirrors) == 0 {
+			continue
+		}
+		if databaseMirrors == nil {
+			databaseMirrors = make(map[string][]apicontract.SearchDatabaseMirror)
+		}
+		for _, mirror := range block.DatabaseMirrors {
+			databaseMirrors[block.ID] = append(databaseMirrors[block.ID], apicontract.SearchDatabaseMirror{
+				ID: mirror.ID, RootID: mirror.RootID, Box: mirror.Box, HPath: mirror.HPath,
+			})
+		}
+	}
+	return apicontract.Success(&apicontract.FullTextSearchBlockData{
+		SearchBlocksData: apicontract.SearchBlocksData{Blocks: contracts, MatchedBlockCount: matchedBlockCount, MatchedRootCount: matchedRootCount, PageCount: pageCount},
+		DocMode:          docMode, DatabaseMirrors: databaseMirrors,
+	})
 })
 
 func parseSearchBlockRequest(request apicontract.SearchBlockRequest) (page, pageSize int, query string, paths, boxes []string, types, subTypes map[string]bool, method, orderBy, groupBy int) {

@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Otros espejos (${x})",
+	"searchResultCount": "${y} resultados en ${x} documentos",
 	"flashcardImageSplitGroups": "Dividir grupos",
 	"flashcardImageHideOtherMasks": "Ocultar otras máscaras durante el repaso",
 	"flashcardImageHideOtherMasksTip": "Cubre las demás zonas para no revelar las respuestas. Desactiva esta opción para verlas como pistas",

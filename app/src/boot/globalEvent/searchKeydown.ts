@@ -31,6 +31,10 @@ const expandSearchResultGroup = (item: HTMLElement) => {
 };
 
 export const searchKeydown = (app: App, event: KeyboardEvent) => {
+    const targetType = (event.target as HTMLElement)?.dataset?.type;
+    if ((targetType === "search-mirrors" || targetType === "search-mirror") && (event.key === "Enter" || event.key === " ")) {
+        return false;
+    }
     if (getSelection().rangeCount === 0) {
         return false;
     }

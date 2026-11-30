@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "ほかのミラー（${x} 件）",
+	"searchResultCount": "${x} 件のドキュメントに ${y} 件の結果",
 	"flashcardImageSplitGroups": "グループを分割",
 	"flashcardImageHideOtherMasks": "復習時に他のマスクを隠す",
 	"flashcardImageHideOtherMasksTip": "オンにすると他のマスク領域を隠して答えが見えないようにします。オフにするとヒントとして表示します",

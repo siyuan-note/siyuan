@@ -37000,6 +37000,22 @@
             }
           ]
         },
+        "databaseMirrors": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SearchDatabaseMirror"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
         "docMode": {
           "type": "boolean"
         },
@@ -37034,6 +37050,9 @@
               "type": "null"
             }
           ]
+        },
+        "mergeDatabaseMirrors": {
+          "type": "boolean"
         },
         "method": {
           "anyOf": [
@@ -50211,6 +50230,30 @@
         "matchedBlockCount",
         "matchedRootCount",
         "pageCount"
+      ],
+      "additionalProperties": false
+    },
+    "SearchDatabaseMirror": {
+      "type": "object",
+      "properties": {
+        "box": {
+          "type": "string"
+        },
+        "hPath": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "rootID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "box",
+        "hPath",
+        "id",
+        "rootID"
       ],
       "additionalProperties": false
     },

@@ -97,6 +97,20 @@
 			]
 		},
 		{
+			"ID": "20261130093000-avmshcn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130093000-avmshcn",
+				"updated": "20261130093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用单个关键字搜索内容块且选择不分组时，同一个数据库的镜像命中会合并为一条结果。点击「其他镜像」可展开本次命中的其他文档，再点击文档可打开其中的数据库块。"
+				}
+			]
+		},
+		{
 			"ID": "20260929000700-huot6nw",
 			"Type": "NodeHeading",
 			"Properties": {

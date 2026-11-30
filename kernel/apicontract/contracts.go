@@ -937,6 +937,9 @@ var SemanticSearchBlock = define[SearchBlockRequest, SearchBlocksData]("semantic
 // 关键字和查询语法模式下，精确块 ID 仍遵循笔记本、文档路径、类型、子类型和忽略条件。
 // 关键字模式的多词文档搜索按字面量匹配 %、_ 和反斜杠；按文档分组只整理当前页，不改变分页单位。
 // 发布读者的结果、匹配数和分页均排除块备注及原始块属性列。
+// 编辑者可通过 mergeDatabaseMirrors 在不按文档分组的单关键字块搜索中合并同一数据库的镜像。
+// 合并后镜像组计为一条，matchedBlockCount 和 pageCount 据此计算，matchedRootCount 统计命中的不同文档。
+// databaseMirrors 按当前页代表块 ID 提供同组的其他命中镜像，缺省时按块返回结果。
 var FullTextSearchBlock = define[FullTextSearchBlockRequest, *FullTextSearchBlockData]("fullTextSearchBlock", "/api/search/fullTextSearchBlock", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
 
 // SearchRefBlock 的 exactDocTitle 默认关闭，保留候选搜索行为；启用后仅匹配完整文档标题，

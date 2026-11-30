@@ -1719,6 +1719,8 @@ type BlockSearchOptions struct {
 	ExcludeBoxIDs    []string
 	ExcludeDocIDs    []string
 	PublicFieldsOnly bool
+
+	MergeDatabaseMirrors bool
 }
 
 // FullTextSearchBlock 按同一组命名条件搜索内容块。
@@ -1840,10 +1842,24 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 		} else {
 			if 2 > len(strings.Split(strings.TrimSpace(query), " ")) {
 				ftsQuery, hPathQuery := buildKeywordSearchQueries(query)
-				if "" != hPathQuery && searchHPath && isDocumentSearchEnabled(types) {
-					blocks, matchedBlockCount, matchedRootCount = fullTextSearchByFTSAndHPathInBox(ctx, hPathQuery, ftsColumns+":("+ftsQuery+")", boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderBy, beforeLen, page, pageSize, boxID)
+				match := ftsColumns + ":(" + ftsQuery + ")"
+				withHPath := "" != hPathQuery && searchHPath && isDocumentSearchEnabled(types)
+				if options.MergeDatabaseMirrors && groupBy == 0 && strings.Contains(typeFilter, "'av'") {
+					if mirrorGroups := searchMirrorBlockGroups(boxID); len(mirrorGroups) != 0 {
+						var err error
+						blocks, matchedBlockCount, matchedRootCount, err = searchWithDatabaseMirrors(ctx, mirrorGroups,
+							hPathQuery, match, withHPath, boxFilter, pathFilter, boxArgs, pathArgs, typeFilter,
+							ignoreFilter, orderByClause, orderBy, beforeLen, page, pageSize, boxID)
+						if err == nil || ctx.Err() != nil {
+							break
+						}
+						logging.LogErrorf("search with database mirrors failed: %s", err)
+					}
+				}
+				if withHPath {
+					blocks, matchedBlockCount, matchedRootCount = fullTextSearchByFTSAndHPathInBox(ctx, hPathQuery, match, boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderBy, beforeLen, page, pageSize, boxID)
 				} else {
-					blocks, matchedBlockCount, matchedRootCount = fullTextSearchByFTSInBox(ctx, ftsColumns+":("+ftsQuery+")", boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderByClause, beforeLen, page, pageSize, boxID)
+					blocks, matchedBlockCount, matchedRootCount = fullTextSearchByFTSInBox(ctx, match, boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderByClause, beforeLen, page, pageSize, boxID)
 				}
 			} else {
 				docMode = true // 文档全文搜索模式 https://github.com/siyuan-note/siyuan/issues/10584

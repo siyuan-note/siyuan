@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Altre copie speculari (${x})",
+	"searchResultCount": "${y} risultati in ${x} documenti",
 	"flashcardImageSplitGroups": "Dividi gruppi",
 	"flashcardImageHideOtherMasks": "Nascondi le altre maschere durante il ripasso",
 	"flashcardImageHideOtherMasksTip": "Copre le altre aree mascherate per non svelare le risposte. Disattiva l’opzione per mostrarle come indizi",

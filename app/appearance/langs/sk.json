@@ -1,4 +1,6 @@
 {
+	"searchOtherMirrors": "Ďalšie zrkadlá (${x})",
+	"searchResultCount": "Počet výsledkov: ${y}, počet dokumentov: ${x}",
 	"flashcardImageSplitGroups": "Rozdeliť skupiny",
 	"flashcardImageHideOtherMasks": "Pri opakovaní skryť ostatné masky",
 	"flashcardImageHideOtherMasksTip": "Zakryje ďalšie maskované oblasti, aby neprezradili odpovede. Po vypnutí budú viditeľné ako pomôcky",

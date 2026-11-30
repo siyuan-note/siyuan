@@ -3,8 +3,15 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {loadModule} from "../testSupport/loadModule";
 
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+const quickDeckID = "20230218211946-2kw8jgx";
+const defaultName: string = JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8")).default;
+const {getFlashcardDeckDisplayName} = loadModule<typeof import("./flashcardDeckName")>("src/card/flashcardDeckName.ts", {
+    require: () => ({Constants: {QUICK_DECK_ID: quickDeckID}}),
+    window: {siyuan: {languages: {default: defaultName}}},
+});
 
 test("membership labels describe adding existing cards without changing operation values", () => {
     const membership = source.slice(source.indexOf("const openFlashcardV2Membership ="),
@@ -15,7 +22,8 @@ test("membership labels describe adding existing cards without changing operatio
     assert.match(membership, /submission\.submit\(reviewSetID, cardIDs, mode,/);
     assert.doesNotMatch(membership, /<option value="include">\$\{window\.siyuan\.languages\.new\}/);
 });
-const render = (summary?: {cards: number, due: number, included: number, excluded: number}) => {
+const render = (summary?: {cards: number, due: number, included: number, excluded: number},
+    deck: {name: string, legacyDeckID?: string} = {name: "<Set>"}) => {
     const snippet = source.slice(source.indexOf("const renderReviewSet ="),
         source.indexOf("const loadFlashcardV2ReviewSetSummaries ="));
     const script = transpileModule(`${snippet}\nrenderReviewSet(revision, summary);`, {
@@ -25,10 +33,38 @@ const render = (summary?: {cards: number, due: number, included: number, exclude
         window: {siyuan: {languages: new Proxy({}, {get: (_, key) => String(key)})}},
         escapeAttr: (value: string) => value,
         escapeHtml: (value: string) => value.replace(/</g, "&lt;"),
-        revision: {entityID: "set", revisionID: "revision", payload: {name: "<Set>", defaultReviewMode: "normal"}},
+        revision: {entityID: "set", revisionID: "revision", payload: {...deck, defaultReviewMode: "normal"}},
+        getFlashcardDeckDisplayName,
         summary,
     }) as string;
 };
+
+test("only the built-in deck's original name is localized in the deck list", () => {
+    assert.ok(render(undefined, {name: "Built-in Deck", legacyDeckID: quickDeckID}).includes(`>${defaultName}</button>`));
+    assert.match(render(undefined, {name: "Built-in Deck", legacyDeckID: "custom"}), />Built-in Deck<\/button>/);
+    assert.match(render(undefined, {name: "Built-in Deck"}), />Built-in Deck<\/button>/);
+    assert.match(render(undefined, {name: "My deck", legacyDeckID: quickDeckID}), />My deck<\/button>/);
+});
+
+test("saving the default deck keeps its original stored name unless the name is edited", () => {
+    const start = source.indexOf("const openFlashcardV2ReviewSetEditor =");
+    const fields = source.indexOf("const current = revision?.payload;", start);
+    const displayName = source.slice(fields, source.indexOf("const filters =", fields));
+    const save = source.indexOf("const name =", fields);
+    const payload = source.slice(save, source.indexOf("const operation = operationFor(payload);", save));
+    const script = transpileModule(`${displayName}\n${payload}\n[displayName, payload.name];`, {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    const revision = {payload: {name: "Built-in Deck", legacyDeckID: quickDeckID}};
+    for (const [value, storedName] of [[defaultName, "Built-in Deck"], ["My deck", "My deck"]]) {
+        const result = runInNewContext(script, {
+            revision, getFlashcardDeckDisplayName, entityID: "set", filterElements: [],
+            queryEnabled: {checked: false}, order: {value: "priorityDue"}, mode: {value: "normal"},
+            dialog: {element: {querySelector: () => ({value})}},
+        });
+        assert.deepEqual(Array.from(result), [defaultName, storedName]);
+    }
+});
 
 test("review-set counts have visible labels rather than ambiguous added/removed numbers", () => {
     const html = render({cards: 42, due: 7, included: 111, excluded: 222});
@@ -104,6 +140,7 @@ test("empty membership shows a cancellable create path without assigning cards a
             createFlashcardV2MembershipSubmission: () => ({}),
             readFlashcardV2Revision: (revision: unknown) => revision,
             isFlashcardReviewSet: () => true,
+            getFlashcardDeckDisplayName,
             escapeAttr: (value: string) => value,
             escapeHtml: (value: string) => value,
             fetchPost: (url: string, _data: unknown, callback: (response: unknown) => void) => {

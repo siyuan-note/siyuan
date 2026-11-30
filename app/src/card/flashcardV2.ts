@@ -1,5 +1,6 @@
 import {getFlashcardV2BlockScope} from "./flashcardV2BlockScope";
 import {loadFlashcardManagementText} from "./flashcardV2ManagementText";
+import {getFlashcardDeckDisplayName} from "./flashcardDeckName";
 import type {IFlashcardV2ClozeDraft, TFlashcardAuthoringMode} from "./flashcardV2AuthoringTypes";
 import {
     extendFlashcardV2ImageRegion,
@@ -478,7 +479,7 @@ const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary
 <span class="b3-list-item__meta">${window.siyuan.languages.flashcardDueCard} ${summary.due}</span>` : "";
     return `<li class="b3-list-item b3-list-item--narrow card__v2-review-set" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}" data-review-mode="${escapeAttr(revision.payload.defaultReviewMode || "normal")}">
 <svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg>
-<button type="button" data-type="cards" class="b3-list-item__text">${escapeHtml(revision.payload.name)}</button>
+<button type="button" data-type="cards" class="b3-list-item__text">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</button>
 <span class="b3-list-item__meta">${revision.payload.defaultReviewMode === "reinforcement" ? window.siyuan.languages.flashcardReviewReinforcement : window.siyuan.languages.flashcardReviewNormal}</span>
 ${revision.payload.queryAST ? `<span class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.filter}"><svg><use xlink:href="#iconFilter"></use></svg></span>` : ""}
 ${summaryHTML}
@@ -723,6 +724,7 @@ const openFlashcardV2ReviewSetEditor = (revision: IFlashcardEntityRevision<IRevi
         const tags = (response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardTag)))
             .map((item) => item.payload);
         const current = revision?.payload;
+        const displayName = (current && getFlashcardDeckDisplayName(current)) || initialName;
         const filters = reviewSetPredicateValues(current?.queryAST || initialQuery);
         const tagFilters = reviewSetTagValues(current?.queryAST || initialQuery);
         const notebooks = window.siyuan.notebooks.filter((notebook) => !notebook.closed && !notebook.encrypted);
@@ -733,7 +735,7 @@ const openFlashcardV2ReviewSetEditor = (revision: IFlashcardEntityRevision<IRevi
             width: isMobile() ? "92vw" : "560px",
             height: "82vh",
             content: `<div class="b3-dialog__content card__v2-form">
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.name}</div><input data-type="name" required class="b3-text-field fn__block" value="${escapeAttr(current?.name || initialName)}"></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.name}</div><input data-type="name" required class="b3-text-field fn__block" value="${escapeAttr(displayName)}"></label>
 <div class="card__v2-filter">
 <label class="card__v2-filter-toggle">
 <span class="card__v2-filter-copy"><span class="card__v2-filter-title">${window.siyuan.languages.flashcardDynamicFilter}</span><span class="card__v2-filter-tip">${window.siyuan.languages.flashcardDynamicFilterTip}</span></span>
@@ -788,7 +790,7 @@ ${flashcardTagFilterFields(tags, tagFilters)}
             const values = Object.fromEntries(filterElements.map((element) => [element.dataset.filter, element.value.trim()]));
             const payload: IReviewSet = {
                 id: entityID,
-                name,
+                name: current && name === displayName ? current.name : name,
                 legacyDeckID: current?.legacyDeckID,
                 queryAST: queryEnabled.checked ? filtersChanged ?
                     reviewSetQuery(values, current?.queryAST || initialQuery, tagsChanged ? tagFilter.values() : undefined) : current?.queryAST || initialQuery ||
@@ -1285,7 +1287,7 @@ const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => v
             title: window.siyuan.languages.flashcardReviewSet,
             width: isMobile() ? "92vw" : "460px",
             content: `<div class="b3-dialog__content card__v2-form">
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardReviewSet}</div><select data-type="reviewSet" class="b3-select fn__block">${reviewSets.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(revision.payload.name)}</option>`).join("")}</select></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardReviewSet}</div><select data-type="reviewSet" class="b3-select fn__block">${reviewSets.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</option>`).join("")}</select></label>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.manage}</div><select data-type="mode" class="b3-select fn__block"><option value="include">${window.siyuan.languages.addDeck}</option><option value="exclude">${window.siyuan.languages.removeDeck}</option><option value="automatic">${window.siyuan.languages.flashcardMembershipAutomatic}</option></select><div data-type="automaticTip" class="b3-label__text ft__on-surface fn__none">${window.siyuan.languages.flashcardMembershipAutomaticTip}</div></label>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
         });
@@ -3271,7 +3273,10 @@ export const openFlashcardV2ReviewPicker = (app: App) => {
                 content: `<div class="b3-dialog__content card__v2-panel card__v2-review-picker">
 <div class="b3-list b3-list--background card__v2-panel-list">
 <button data-type="all" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.all}</span></button>
-${revisions.map((revision, index) => `<div class="card__v2-picker-row"><input data-type="selectSet" data-index="${index}" type="checkbox" class="fn__none" aria-label="${escapeAttr(revision.payload.name)}"><button data-type="review" data-index="${index}" class="b3-list-item b3-list-item--narrow"><svg class="b3-list-item__graphic"><use xlink:href="#iconPlay"></use></svg><span class="b3-list-item__text">${escapeHtml(revision.payload.name)}</span><span class="b3-list-item__meta">${revision.payload.defaultReviewMode === "reinforcement" ? window.siyuan.languages.flashcardReviewReinforcement : window.siyuan.languages.flashcardReviewNormal}</span></button></div>`).join("")}
+${revisions.map((revision, index) => {
+    const name = getFlashcardDeckDisplayName(revision.payload);
+    return `<div class="card__v2-picker-row"><input data-type="selectSet" data-index="${index}" type="checkbox" class="fn__none" aria-label="${escapeAttr(name)}"><button data-type="review" data-index="${index}" class="b3-list-item b3-list-item--narrow"><svg class="b3-list-item__graphic"><use xlink:href="#iconPlay"></use></svg><span class="b3-list-item__text">${escapeHtml(name)}</span><span class="b3-list-item__meta">${revision.payload.defaultReviewMode === "reinforcement" ? window.siyuan.languages.flashcardReviewReinforcement : window.siyuan.languages.flashcardReviewNormal}</span></button></div>`;
+}).join("")}
 </div>
 <div data-type="selectionOptions" class="card__v2-picker-options fn__none">
 <label class="fn__flex"><span class="fn__flex-1">${window.siyuan.languages.reviewMode}</span><select data-type="reviewMode" class="b3-select"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
@@ -3333,7 +3338,7 @@ ${flashcardV2ReviewOptionsHTML()}
                     next = () => openFlashcardV2ReviewSession(app, "", window.siyuan.languages.riffCard, {reviewMode: "normal"});
                 } else if (target.dataset.type === "review") {
                     const revision = revisions[Number(target.dataset.index)];
-                    next = () => openFlashcardV2ReviewSession(app, revision.entityID, revision.payload.name, {
+                    next = () => openFlashcardV2ReviewSession(app, revision.entityID, getFlashcardDeckDisplayName(revision.payload), {
                         reviewMode: revision.payload.defaultReviewMode || "normal",
                     });
                 } else if (target.dataset.type === "start") {
@@ -3343,7 +3348,7 @@ ${flashcardV2ReviewOptionsHTML()}
                         return;
                     }
                     const reviewOptions = getReviewOptions();
-                    next = () => openFlashcardV2ReviewSession(app, "", selected.map((revision) => revision.payload.name).join(" / "), {
+                    next = () => openFlashcardV2ReviewSession(app, "", selected.map((revision) => getFlashcardDeckDisplayName(revision.payload)).join(" / "), {
                         ...reviewOptions,
                         reviewSetIDs: selected.map((revision) => revision.entityID),
                     });
@@ -3492,7 +3497,7 @@ export const openFlashcardV2BasicSource = (blockIDs: string[]) => {
 <label class="b3-label b3-label--inner card__v2-basic-field">
     <div class="b3-label__text">${window.siyuan.languages.flashcardReviewSet}</div>
     <select data-type="reviewSets" class="b3-select fn__block" multiple size="${Math.min(6, Math.max(2, revisions.length))}">
-        ${revisions.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(revision.payload.name)}</option>`).join("")}
+        ${revisions.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</option>`).join("")}
     </select>
 </label>
 </div>
@@ -5018,7 +5023,7 @@ ${typedEditorHTML}
 ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
     <div class="b3-label__text">${window.siyuan.languages.flashcardReviewSet}</div>
     <select data-type="reviewSets" class="b3-select fn__block" multiple size="${Math.min(6, Math.max(2, revisions.length))}">
-        ${revisions.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(revision.payload.name)}</option>`).join("")}
+        ${revisions.map((revision) => `<option value="${escapeAttr(revision.entityID)}">${escapeHtml(getFlashcardDeckDisplayName(revision.payload))}</option>`).join("")}
     </select>
 </label>`}
 </div>

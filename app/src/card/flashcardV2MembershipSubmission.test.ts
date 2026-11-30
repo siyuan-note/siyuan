@@ -92,6 +92,7 @@ test("dialog submission freezes controls, retries failure, and keeps data refres
             isMobile: () => false, escapeHtml: (s: string) => s, escapeAttr: (s: string) => s,
             fetchPost: (_url: string, _data: unknown, cb: (response: unknown) => void) => cb({data: {entities: [{entityID: "deck", payload: {name: "Deck"}}]}}),
             readFlashcardV2Revision: (r: unknown) => r, isFlashcardReviewSet: () => true,
+            getFlashcardDeckDisplayName: (deck: {name: string}) => deck.name,
             createFlashcardV2MembershipSubmission: factory,
             Dialog: class {element = element; destroy() { destroyed++; }},
             changed: () => changed++, showMessage: () => failures++, console,

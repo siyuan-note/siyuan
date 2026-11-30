@@ -47,6 +47,7 @@ import {forEachPluginSubscriber} from "../plugin/EventBusCore";
 import {appendRemoteQuery} from "../util/hostCapabilities";
 import {setFlashcardLocateBlockID} from "./flashcardLocate";
 import {runCardAction} from "./pendingAction";
+import {getFlashcardDeckDisplayName} from "./flashcardDeckName";
 
 const genCardCount = (cardsData: ICardData, allIndex = 0) => {
     let newIndex = 0;
@@ -746,7 +747,7 @@ export const bindCardEvent = async (options: {
                             response.data.forEach((deck: {id: string, name: string}) => {
                                 window.siyuan.menus.menu.append(new MenuItem({
                                     iconHTML: "",
-                                    label: escapeHtml(deck.name),
+                                    label: escapeHtml(getFlashcardDeckDisplayName({name: deck.name, legacyDeckID: deck.id})),
                                     click() {
                                         void fetchNewRound(() => {
                                             filterElement.setAttribute("data-id", deck.id);

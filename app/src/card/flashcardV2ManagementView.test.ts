@@ -4,6 +4,7 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
+import {escapeHtml} from "../util/escape";
 
 const surface = (inside = true) => {
     let focused = "";
@@ -219,8 +220,12 @@ test("management reuses its dialog and keeps grouped actions behind the explicit
     const studyStart = management.indexOf('if (type === "study")');
     const studyEnd = management.indexOf('if (type === "pagePrevious"', studyStart);
     assert.ok(studyStart >= 0 && studyEnd > studyStart);
-    // Opening a review tab may close the source modal; ordinary refresh still reuses it.
-    assert.doesNotMatch(management.slice(0, studyStart) + management.slice(studyEnd), /dialog\.destroy\(\)/);
+    const openTabStart = management.indexOf('if (type === "managementTab")');
+    const openTabEnd = management.indexOf('if (type === "managementLayout")', openTabStart);
+    assert.ok(openTabStart > 0 && openTabEnd > openTabStart && openTabEnd < studyStart);
+    // Review and management tabs can replace the source modal. Ordinary refresh reuses it.
+    assert.doesNotMatch(management.slice(0, openTabStart) + management.slice(openTabEnd, studyStart) + management.slice(studyEnd),
+        /dialog\.destroy\(\)/);
     assert.match(management, /owner\.dialog\.element\.querySelector\("\.card__v2-management"\)\.outerHTML = content/);
     assert.match(management, /if \(!isCurrent\(\)\) \{ return; \}/);
     const reload = management.slice(management.indexOf("const reloadPage ="),
@@ -309,8 +314,8 @@ test("management restores filters per entry and clearing them keeps the fixed sc
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const filterCount = source.slice(source.indexOf("const flashcardManagementFilterCount ="),
         source.indexOf("const openFlashcardV2ReviewSetEditor ="));
-    const helpers = source.slice(source.indexOf("const openFlashcardManagement ="),
-        source.indexOf("const openFlashcardV2ReviewSetCards ="));
+    const helpers = source.slice(source.indexOf("const openFlashcardManagement ="), source.indexOf("export const mountFlashcardManagement =")) +
+        source.slice(source.indexOf("const saveFlashcardManagementFilters ="), source.indexOf("const openFlashcardV2ReviewSetCards ="));
     const storage = {flashcards: {groupBySource: true, managementFilters: {
         global: {flag: "2"},
         "notebook:fixed": {content: "find me", notebookID: "other"},
@@ -359,22 +364,28 @@ test("the source preview ignores a superseded request and a response after the m
         },
     };
     const open = runInNewContext(script, {
-        sourcePreview: {classList: {remove: () => {}}}, sourcePreviewBody: body,
+        sourcePreview: {classList: {remove: () => {}}, querySelector: () => ({textContent: ""})}, sourcePreviewBody: body,
+        sourceDetails: {innerHTML: ""}, lang: {}, escapeHtml, reviewStateLabel: () => "Review",
+        deck: {selectedOptions: []}, loadFlashcardManagementText() {},
         listenerOptions: {signal: controller.signal},
         window: {siyuan: {languages: {loading: "Loading", emptyContent: "Empty"}},
             DOMPurify: {sanitize: (value: string) => { sanitized = value; return value; }}},
-        fetchPost: (_url: string, {id}: {id: string}, callback: (response: {data: {dom: string}}) => void) =>
-            new Promise<void>(resolve => requests.push({id, complete: dom => { callback({data: {dom}}); resolve(); }})),
+        fetchPost: (url: string, {id}: {id: string}, callback: (response: {data: {dom: string}}) => void) => {
+            if (url !== "/api/block/getBlockDOM") { return Promise.resolve(); }
+            return new Promise<void>(resolve => requests.push({id, complete: dom => { callback({data: {dom}}); resolve(); }}));
+        },
     });
-    open("first");
-    open("second");
+    const card = (id: string) => ({card: {id}, sourceBlockID: id,
+        reviewState: {due: 0, scheduledDays: 0, reps: 0, difficulty: 0, stability: 0, lapses: 0}});
+    open(card("first"));
+    open(card("second"));
     requests[0].complete("out of date");
     requests[1].complete("current");
     await Promise.resolve();
     assert.equal(body.textContent, "current");
     assert.equal(sanitized, "current");
 
-    open("third");
+    open(card("third"));
     controller.abort();
     requests[2].complete("after close");
     await Promise.resolve();
@@ -422,11 +433,12 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     assert.doesNotMatch(sortableHeader, /b3-button--wrap/);
 });
 
-test("state shortcuts stay compact and card flags and columns align with the first content line", () => {
+test("management sidebar and gallery share the list while the table columns stay aligned", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const css = readFileSync("src/assets/scss/business/_card.scss", "utf8");
-    assert.match(source, /class="card__v2-management-tools card__v2-management-tools--states">\$\{managementStateShortcuts/);
-    assert.match(css, /&--states \{\s*flex: 0 0 auto;/);
+    assert.match(source, /class="card__manage-statuses"[^>]+>\$\{managementStateShortcuts/);
+    assert.match(css, /\.card__v2-management\[data-card-layout="gallery"\]\s*\{\s*\.card__v2-management-list/);
+    assert.match(css, /\.card__manage-results\s*\{[\s\S]*?\{\s*justify-content: center;/);
     assert.match(css, /container: flashcard-management-list \/ inline-size;/);
     assert.match(css, /@container flashcard-management-list \(min-width: 680px\) \{\s*&__v2-managed-header \{/);
     assert.match(css, /> \.card__v2-managed-leading,\s*> \.card__v2-managed-main \{\s*align-self: flex-start;/);

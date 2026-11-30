@@ -38,6 +38,7 @@ type StatisticsRequest struct {
 	Bucket                StatisticsBucket `json:"bucket"`
 	TimezoneOffsetMinutes int              `json:"timezoneOffsetMinutes"`
 	FutureDays            int              `json:"futureDays"`
+	Dashboard             bool             `json:"dashboard,omitempty"`
 
 	ValidateCards func(context.Context, []CardSearchResult) error `json:"-"`
 }
@@ -117,6 +118,7 @@ type StatisticsResult struct {
 	StabilityDistribution      []StatisticsDistributionPoint `json:"stabilityDistribution"`
 	DifficultyDistribution     []StatisticsDistributionPoint `json:"difficultyDistribution"`
 	RetrievabilityDistribution []StatisticsDistributionPoint `json:"retrievabilityDistribution"`
+	Dashboard                  *StatisticsDashboard          `json:"dashboard,omitempty"`
 }
 
 type statisticsReview struct {
@@ -151,12 +153,32 @@ func (projection *Projection) Statistics(ctx context.Context, request Statistics
 		}
 	}
 	result := newStatisticsResult(request, scope)
+	if request.Dashboard {
+		result.Dashboard = &StatisticsDashboard{CardBuckets: map[string]int{}}
+	}
 	if err = projection.collectCurrentStatistics(ctx, request, current, scopeIDs, &result); err != nil {
 		return StatisticsResult{}, err
 	}
-	reviews, err := projection.statisticsReviews(ctx, request.From, request.To, scopeIDs)
+	from, to := request.From, request.To
+	if request.Dashboard {
+		today := startOfStatisticsDay(time.UnixMilli(request.Now).In(statisticsLocation(request.TimezoneOffsetMinutes)))
+		from = min(from, today.AddDate(0, -41, 1-today.Day()).UnixMilli())
+		from = max(0, from)
+		to = max(to, request.Now+1)
+	}
+	reviews, err := projection.statisticsReviews(ctx, from, to, scopeIDs)
 	if err != nil {
 		return StatisticsResult{}, err
+	}
+	if request.Dashboard {
+		populateStatisticsDashboard(request, reviews, current, &result)
+		selected := reviews[:0]
+		for _, review := range reviews {
+			if request.From <= review.ReviewedAt && review.ReviewedAt < request.To {
+				selected = append(selected, review)
+			}
+		}
+		reviews = selected
 	}
 	collectReviewStatistics(request, reviews, &result)
 	return result, nil
@@ -311,14 +333,22 @@ func (projection *Projection) collectCurrentStatistics(ctx context.Context, requ
 		if thresholdErr != nil {
 			return thresholdErr
 		}
-		if threshold > 0 && int(state.Lapses) >= threshold {
+		leech := threshold > 0 && int(state.Lapses) >= threshold
+		if leech {
 			result.Overview.Leeches++
 		}
-		incrementStatisticsDistribution(result.IntervalDistribution, float64(state.ScheduledDays))
-		incrementStatisticsDistribution(result.StabilityDistribution, state.Stability)
-		incrementStatisticsDistribution(result.DifficultyDistribution, state.Difficulty)
-		incrementStatisticsDistribution(result.RetrievabilityDistribution,
-			statisticsRetrievability(state.ReviewStateSnapshot, request.Now))
+		if request.Dashboard && item.Card.GenerationStatus == GenerationActive {
+			result.Dashboard.CardBuckets[dashboardCardBucket(item, request.Now, leech)]++
+		}
+		if !request.Dashboard || (state.Reps > 0 && item.Card.GenerationStatus == GenerationActive) {
+			if !request.Dashboard || state.ScheduledDays > 0 {
+				incrementStatisticsDistribution(result.IntervalDistribution, float64(state.ScheduledDays))
+			}
+			incrementStatisticsDistribution(result.StabilityDistribution, state.Stability)
+			incrementStatisticsDistribution(result.DifficultyDistribution, state.Difficulty)
+			incrementStatisticsDistribution(result.RetrievabilityDistribution,
+				statisticsRetrievability(state.ReviewStateSnapshot, request.Now))
+		}
 		if !item.isStudyEligible(request.Now) {
 			continue
 		}
@@ -390,6 +420,11 @@ func (projection *Projection) statisticsReviews(ctx context.Context, from, to in
 		if _, found := undone[eventID]; found {
 			continue
 		}
+		if scopeIDs != nil {
+			if _, found := scopeIDs[review.CardID]; !found {
+				continue
+			}
+		}
 		if len(beforePayload) != 0 {
 			review.Before = &ReviewStateSnapshot{}
 			if err = decodeStrictJSON(beforePayload, review.Before); err != nil {
@@ -400,11 +435,6 @@ func (projection *Projection) statisticsReviews(ctx context.Context, from, to in
 			review.After = &ReviewStateSnapshot{}
 			if err = decodeStrictJSON(afterPayload, review.After); err != nil {
 				return nil, err
-			}
-		}
-		if scopeIDs != nil {
-			if _, found := scopeIDs[review.CardID]; !found {
-				continue
 			}
 		}
 		ret = append(ret, review)

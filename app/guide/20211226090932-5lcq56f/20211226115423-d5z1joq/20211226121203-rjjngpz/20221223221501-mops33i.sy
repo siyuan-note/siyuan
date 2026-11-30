@@ -1785,6 +1785,43 @@
 			]
 		},
 		{
+			"ID": "20261130171500-4ea4f66",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-4ea4f66",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "閃卡管理可以切換表格和卡片檢視，並依卡包、標籤、複習狀態篩選或搜尋。桌面端選擇"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在新分頁中打開"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可以在工作空間頁籤中使用閃卡管理。"
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-0315767",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-0315767",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "閃卡統計可以檢視全部卡片，也可以選擇卡包。日期範圍用於篩選複習行事曆和留存率，學習趨勢和預測的時間範圍可以分別調整。"
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-kk17qt0",
 			"Type": "NodeParagraph",
 			"Properties": {

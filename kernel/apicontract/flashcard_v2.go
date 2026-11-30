@@ -850,6 +850,7 @@ type FlashcardV2StatisticsRequest struct {
 	Bucket                FlashcardV2StatisticsBucket `json:"bucket" api:"optional,nullable"`
 	TimezoneOffsetMinutes int                         `json:"timezoneOffsetMinutes" api:"optional,nullable"`
 	FutureDays            int                         `json:"futureDays" api:"optional,nullable"`
+	Dashboard             bool                        `json:"dashboard,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2StatisticsResult struct {
@@ -866,6 +867,50 @@ type FlashcardV2StatisticsResult struct {
 	StabilityDistribution      []FlashcardV2StatisticsDistributionPoint `json:"stabilityDistribution" api:"optional,nullable"`
 	DifficultyDistribution     []FlashcardV2StatisticsDistributionPoint `json:"difficultyDistribution" api:"optional,nullable"`
 	RetrievabilityDistribution []FlashcardV2StatisticsDistributionPoint `json:"retrievabilityDistribution" api:"optional,nullable"`
+	Dashboard                  *FlashcardV2StatisticsDashboard          `json:"dashboard,omitempty"`
+}
+
+type FlashcardV2StatisticsDashboard struct {
+	Today           FlashcardV2StatisticsStudyDay          `json:"today"`
+	StudyDays       []FlashcardV2StatisticsStudyDay        `json:"studyDays"`
+	Durability      []FlashcardV2StatisticsDurabilityPoint `json:"durability"`
+	Recall          []FlashcardV2StatisticsRecallPoint     `json:"recall"`
+	Retention       []FlashcardV2StatisticsRetentionPoint  `json:"retention"`
+	CardBuckets     map[string]int                         `json:"cardBuckets"`
+	ConsecutiveDays int                                    `json:"consecutiveDays"`
+	PastDue         int                                    `json:"pastDue"`
+}
+
+type FlashcardV2StatisticsStudyDay struct {
+	Start           int64          `json:"start"`
+	Reviews         int            `json:"reviews"`
+	UniqueCards     int            `json:"uniqueCards"`
+	Correct         int            `json:"correct"`
+	DurationTotalMS int64          `json:"durationTotalMS"`
+	DurationKnown   int            `json:"durationKnown"`
+	Ratings         map[string]int `json:"ratings"`
+	NewCards        int            `json:"newCards"`
+}
+
+type FlashcardV2StatisticsDurabilityPoint struct {
+	Start   int64 `json:"start"`
+	Learned int   `json:"learned"`
+	Days10  int   `json:"days10"`
+	Days30  int   `json:"days30"`
+	Days60  int   `json:"days60"`
+	Days90  int   `json:"days90"`
+}
+
+type FlashcardV2StatisticsRecallPoint struct {
+	Days int     `json:"days"`
+	Rate float64 `json:"rate"`
+}
+
+type FlashcardV2StatisticsRetentionPoint struct {
+	MinDays int `json:"minDays"`
+	MaxDays int `json:"maxDays"`
+	Reviews int `json:"reviews"`
+	Passed  int `json:"passed"`
 }
 
 type FlashcardV2StatisticsTimePoint struct {

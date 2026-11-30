@@ -1785,6 +1785,43 @@
 			]
 		},
 		{
+			"ID": "20261130171500-5a049de",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-5a049de",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In card management, switch between table and card views. Use search or filter cards by deck, tag, and review state. On desktop, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in New Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to keep card management in a workspace tab."
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-5874e9e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-5874e9e",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In flashcard statistics, choose a deck or view all cards. The date range filters the review calendar and retention. Learning trends and the forecast have their own time controls."
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-vjsb38a",
 			"Type": "NodeParagraph",
 			"Properties": {

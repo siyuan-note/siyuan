@@ -1,0 +1,48 @@
+import {test} from "node:test";
+import * as assert from "node:assert/strict";
+import {
+    statisticsBucketStart, statisticsChartMarkup, statisticsCharts,
+    trimStatisticsDistribution, type IStatisticsViewOptions,
+} from "./flashcardV2StatisticsView";
+import type {FlashcardV2StatisticsResult} from "../types/api";
+
+Object.defineProperty(globalThis, "window", {value: {siyuan: {languages: {
+    emptyContent: "No <data>", flashcardStatisticsData: "Data", flashcardUpcomingReviews: "Upcoming",
+    flashcardStatisticsOverdue: "Earlier overdue", flashcardReviews: "Reviews", total: "Total",
+}}}});
+
+test("statistics time buckets use local midnight and the start of the local week or month", () => {
+    const time = Date.UTC(2026, 10, 30, 21);
+    assert.equal(statisticsBucketStart(time, "day", 480), Date.UTC(2026, 10, 30, 16));
+    assert.equal(statisticsBucketStart(time, "week", 480), Date.UTC(2026, 10, 29, 16));
+    assert.equal(statisticsBucketStart(time, "month", 480), Date.UTC(2026, 10, 30, 16));
+});
+
+test("distribution trimming preserves zero bins and removes the same count from each tail", () => {
+    const points = [0, 2, 20, 18, 0].map((count, index) => ({count, label: String(index), min: index, max: index + 1}));
+    assert.deepEqual(trimStatisticsDistribution(points, 100), [0, 2, 20, 18, 0]);
+    assert.deepEqual(trimStatisticsDistribution(points, 80), [0, 0, 18, 14, 0]);
+    assert.deepEqual(points.map(point => point.count), [0, 2, 20, 18, 0]);
+});
+
+test("chart markup escapes labels, shows an empty state and retains zero values in the data table", () => {
+    const empty = statisticsChartMarkup({title: "<Title>", labels: ["A"], series: [{name: "Cards", data: [0], color: 0}]}, 0);
+    assert.match(empty, /&lt;Title>[\s\S]*No &lt;data>/);
+    assert.doesNotMatch(empty, /data-statistics-chart/);
+    const html = statisticsChartMarkup({title: "<Title>", labels: ["A", "<B>"],
+        series: [{name: "Cards", data: [7, 0], color: 0}]}, 2);
+    assert.match(html, /data-statistics-chart="2"/);
+    assert.match(html, /&lt;B><\/th><td>0<\/td>/);
+});
+
+test("the forecast window is independent of history and only stacks prior-day overdue cards on today", () => {
+    const today = Date.UTC(2026, 10, 30);
+    const stats = {from: today - 7 * 86400000, to: today, futureDue: Array.from({length: 90}, (_, i) =>
+        ({start: today + i * 86400000, cards: 3})), dashboard: {pastDue: 4}} as FlashcardV2StatisticsResult;
+    const options = {section: "forecast", forecastDays: 30, offsetMinutes: 0, today} as IStatisticsViewOptions;
+    const chart = statisticsCharts(stats, options).charts[0];
+    assert.equal(chart.labels.length, 30);
+    assert.deepEqual(chart.series[0].data.slice(0, 2), [3, 3]);
+    assert.deepEqual(chart.series[1].data.slice(0, 2), [4, 0]);
+    assert.equal(statisticsCharts(stats, {...options, forecastDays: 90}).charts[0].labels.length, 90);
+});

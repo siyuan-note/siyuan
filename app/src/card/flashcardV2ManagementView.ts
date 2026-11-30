@@ -9,6 +9,7 @@ export class FlashcardV2ManagementView {
     private focusType = "";
     private focusID = "";
     private restoreFocus = false;
+    private searchSelection?: [number, number];
     private reload: () => void;
 
     public request(reload?: () => void) {
@@ -42,6 +43,8 @@ export class FlashcardV2ManagementView {
         this.restoreFocus = element.contains(active);
         this.focusType = this.restoreFocus ? active.dataset.type || "" : "";
         this.focusID = this.restoreFocus ? active.closest<HTMLElement>(".b3-list-item")?.dataset.id || "" : "";
+        this.searchSelection = this.focusType === "managementSearch" && active instanceof HTMLInputElement ?
+            [active.selectionStart, active.selectionEnd] : undefined;
         this.scrollTop = preserve ? element.querySelector<HTMLElement>(".card__v2-management-list").scrollTop : 0;
         if (!preserve) {
             this.selected.clear();
@@ -64,6 +67,9 @@ export class FlashcardV2ManagementView {
                 candidate.dataset.type === this.focusType && !candidate.matches(":disabled") &&
                 (candidate.closest<HTMLElement>(".b3-list-item")?.dataset.id || "") === this.focusID);
             (target || element.querySelector<HTMLElement>(".card__v2-management-list")).focus({preventScroll: true});
+            if (this.searchSelection && target instanceof HTMLInputElement) {
+                target.setSelectionRange(...this.searchSelection);
+            }
         }
         element.querySelector<HTMLElement>(".card__v2-management-list").scrollTop = this.scrollTop;
         this.restoreFocus = false;

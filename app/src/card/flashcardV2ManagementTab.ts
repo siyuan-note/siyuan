@@ -1,0 +1,37 @@
+import type {App} from "../index";
+import type {Tab} from "../layout/Tab";
+import {Custom} from "../layout/dock/Custom";
+import type {IFlashcardManagementTabData} from "./flashcardV2";
+
+export const newFlashcardManagementModel = (app: App, tab: Tab, data: IFlashcardManagementTabData) => {
+    const controller = new AbortController();
+    return new Custom({
+        app,
+        tab,
+        data,
+        type: "siyuan-card-management",
+        init() {
+            const host = this.element as HTMLElement;
+            host.classList.add("fn__flex-column");
+            host.textContent = window.siyuan.languages.loading;
+            void import("./flashcardV2").then(({mountFlashcardManagement}) => {
+                if (controller.signal.aborted) { return; }
+                mountFlashcardManagement(data?.filterKey && data.name ? data : {
+                    filterKey: "global", reviewSetID: "", name: window.siyuan.languages.flashcardManageCards, scope: {},
+                }, {
+                    element: host,
+                    signal: controller.signal,
+                    close: () => this.tab.parent.removeTab(this.tab.id),
+                });
+            }).catch(error => {
+                if (!controller.signal.aborted) {
+                    host.textContent = window.siyuan.languages.flashcardLoadFailed;
+                    console.error(error);
+                }
+            });
+        },
+        destroy() {
+            controller.abort();
+        },
+    });
+};

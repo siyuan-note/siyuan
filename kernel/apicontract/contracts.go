@@ -2172,7 +2172,8 @@ var GetFlashcardSessionQueue = define[FlashcardV2GetFlashcardSessionQueueRequest
 // GetFlashcardSourceHistory 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var GetFlashcardSourceHistory = define[FlashcardV2SourceHistoryRequest, FlashcardV2SourceHistoryData]("getFlashcardSourceHistory", "/api/flashcard/getSourceHistory", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// GetFlashcardStatistics 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// GetFlashcardStatistics 统计指定范围的卡片与复习历史。dashboard=true 时返回仪表板数据，分布仅统计已复习的有效卡片。
+// 仪表板的近日趋势最多回溯 42 个历月，按间隔的留存仅统计有复习前状态的正常评分，原有历史汇总仍使用请求范围。
 var GetFlashcardStatistics = define[FlashcardV2StatisticsRequest, FlashcardV2StatisticsResult]("getFlashcardStatistics", "/api/flashcard/getStatistics", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // GetFlashcardStudyPolicy 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。

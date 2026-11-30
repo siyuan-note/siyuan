@@ -36086,6 +36086,96 @@
       ],
       "additionalProperties": false
     },
+    "FlashcardV2StatisticsDashboard": {
+      "type": "object",
+      "properties": {
+        "cardBuckets": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consecutiveDays": {
+          "type": "integer"
+        },
+        "durability": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FlashcardV2StatisticsDurabilityPoint"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pastDue": {
+          "type": "integer"
+        },
+        "recall": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FlashcardV2StatisticsRecallPoint"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retention": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FlashcardV2StatisticsRetentionPoint"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "studyDays": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FlashcardV2StatisticsStudyDay"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "today": {
+          "$ref": "#/$defs/FlashcardV2StatisticsStudyDay"
+        }
+      },
+      "required": [
+        "cardBuckets",
+        "consecutiveDays",
+        "durability",
+        "pastDue",
+        "recall",
+        "retention",
+        "studyDays",
+        "today"
+      ],
+      "additionalProperties": false
+    },
     "FlashcardV2StatisticsDistributionPoint": {
       "type": "object",
       "properties": {
@@ -36129,6 +36219,38 @@
       },
       "required": [
         "cards",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2StatisticsDurabilityPoint": {
+      "type": "object",
+      "properties": {
+        "days10": {
+          "type": "integer"
+        },
+        "days30": {
+          "type": "integer"
+        },
+        "days60": {
+          "type": "integer"
+        },
+        "days90": {
+          "type": "integer"
+        },
+        "learned": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "days10",
+        "days30",
+        "days60",
+        "days90",
+        "learned",
         "start"
       ],
       "additionalProperties": false
@@ -36282,6 +36404,22 @@
       ],
       "additionalProperties": false
     },
+    "FlashcardV2StatisticsRecallPoint": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        },
+        "rate": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "days",
+        "rate"
+      ],
+      "additionalProperties": false
+    },
     "FlashcardV2StatisticsRequestInput": {
       "type": "object",
       "properties": {
@@ -36302,6 +36440,16 @@
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dashboard": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -36396,6 +36544,9 @@
               "type": "null"
             }
           ]
+        },
+        "dashboard": {
+          "$ref": "#/$defs/FlashcardV2StatisticsDashboard"
         },
         "difficultyDistribution": {
           "anyOf": [
@@ -36508,6 +36659,80 @@
         "series",
         "stabilityDistribution",
         "to"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2StatisticsRetentionPoint": {
+      "type": "object",
+      "properties": {
+        "maxDays": {
+          "type": "integer"
+        },
+        "minDays": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "integer"
+        },
+        "reviews": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maxDays",
+        "minDays",
+        "passed",
+        "reviews"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2StatisticsStudyDay": {
+      "type": "object",
+      "properties": {
+        "correct": {
+          "type": "integer"
+        },
+        "durationKnown": {
+          "type": "integer"
+        },
+        "durationTotalMS": {
+          "type": "integer"
+        },
+        "newCards": {
+          "type": "integer"
+        },
+        "ratings": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviews": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "uniqueCards": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "correct",
+        "durationKnown",
+        "durationTotalMS",
+        "newCards",
+        "ratings",
+        "reviews",
+        "start",
+        "uniqueCards"
       ],
       "additionalProperties": false
     },

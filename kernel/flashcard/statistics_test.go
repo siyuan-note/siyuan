@@ -10,6 +10,7 @@ import (
 	"errors"
 	"math"
 	"testing"
+	"time"
 )
 
 func TestStatisticsKeepsDeletedGlobalHistoryAndExcludesUnknownDuration(t *testing.T) {
@@ -60,6 +61,44 @@ func TestStatisticsKeepsDeletedGlobalHistoryAndExcludesUnknownDuration(t *testin
 	}
 	if encoded, marshalErr := json.Marshal(result); marshalErr != nil || !json.Valid(encoded) {
 		t.Fatalf("statistics result is not valid JSON: %s err=%v", encoded, marshalErr)
+	}
+}
+
+func TestStatisticsDashboardUsesRecordedReviewsAndKeepsSelectedHistory(t *testing.T) {
+	now := time.Date(2026, time.November, 30, 12, 0, 0, 0, time.UTC).UnixMilli()
+	day := int64((24 * time.Hour) / time.Millisecond)
+	previous := &ReviewStateSnapshot{State: "review", LastReview: now - 6*day, Stability: 12, Reps: 1}
+	current := ReviewStateSnapshot{State: "review", LastReview: now - 2*day, Stability: 32, Reps: 2, Due: now - day}
+	cards := []CardSearchResult{
+		{Card: Card{ID: "retained", GenerationStatus: GenerationActive}, ReviewState: ReviewState{ReviewStateSnapshot: current}},
+		{Card: Card{ID: "new", GenerationStatus: GenerationActive}, ReviewState: ReviewState{ReviewStateSnapshot: ReviewStateSnapshot{State: "new", Due: now}}},
+	}
+	reviews := []statisticsReview{
+		{CardID: "retained", Kind: "review", Rating: ReviewGood, ReviewedAt: now - 2*day,
+			ReviewMode: "normal", Before: previous, After: &current},
+		{CardID: "legacy", Kind: "review", Rating: ReviewHard, ReviewedAt: now - day, ReviewMode: "normal"},
+		{CardID: "new", Kind: "review", Rating: ReviewEasy, ReviewedAt: now, ReviewMode: "normal",
+			Before: &ReviewStateSnapshot{State: "new"}, After: &ReviewStateSnapshot{State: "learning", Stability: 3, Reps: 1}},
+		{CardID: "retained", Kind: "review", Rating: ReviewAgain, ReviewedAt: now, ReviewMode: "reinforcement",
+			Before: &current, After: &current},
+	}
+	request := StatisticsRequest{Dashboard: true, Now: now, From: now - 2*day, To: now - day}
+	result := newStatisticsResult(request, "global")
+	result.Dashboard = &StatisticsDashboard{CardBuckets: map[string]int{}}
+	populateStatisticsDashboard(request, reviews, cards, &result)
+	dashboard := result.Dashboard
+	if len(dashboard.StudyDays) != 3 || dashboard.ConsecutiveDays != 3 || dashboard.PastDue != 1 ||
+		dashboard.Today.Reviews != 2 || dashboard.Today.UniqueCards != 2 || dashboard.Today.Correct != 1 ||
+		dashboard.Today.NewCards != 1 || dashboard.Today.Ratings["again"] != 1 {
+		t.Fatalf("unexpected study dashboard: %+v", dashboard)
+	}
+	if dashboard.Retention[2].Reviews != 1 || dashboard.Retention[2].Passed != 1 {
+		t.Fatalf("expected one recorded four-day interval in the selected range: %+v", dashboard.Retention)
+	}
+	last := dashboard.Durability[len(dashboard.Durability)-1]
+	if last.Learned != 2 || last.Days30 != 1 || last.Days60 != 0 ||
+		len(dashboard.Recall) != 21 || dashboard.Recall[0].Rate != 1 || dashboard.Recall[20].Rate >= 1 {
+		t.Fatalf("unexpected stability or recall data: %+v %+v", last, dashboard.Recall)
 	}
 }
 

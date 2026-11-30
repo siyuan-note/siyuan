@@ -1785,6 +1785,43 @@
 			]
 		},
 		{
+			"ID": "20261130171500-713d1c5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-713d1c5",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "闪卡管理可以切换表格和卡片视图，并按卡包、标签、复习状态筛选或搜索。桌面端选择"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在新页签中打开"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可以在工作区页签中使用闪卡管理。"
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-07e3d69",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-07e3d69",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "闪卡统计可以查看全部卡片，也可以选择卡包。日期范围用于筛选复习日历和留存率，学习趋势和预测的时间范围可以分别调整。"
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-lhhliaj",
 			"Type": "NodeParagraph",
 			"Properties": {

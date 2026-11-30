@@ -1782,6 +1782,43 @@
 			]
 		},
 		{
+			"ID": "20261130171500-352a848",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-352a848",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カード管理では、テーブル表示とカード表示を切り替え、検索したり、デッキ、タグ、復習状態で絞り込んだりできます。デスクトップで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新しいタブで開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、ワークスペースのタブでカードを管理できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-edec1af",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-edec1af",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "フラッシュカードの統計では、すべてのカードを集計するか、対象のデッキを選べます。日付範囲は復習カレンダーと保持率に適用され、学習傾向と予測の期間は個別に調整できます。"
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-0qi0ts2",
 			"Type": "NodeParagraph",
 			"Properties": {

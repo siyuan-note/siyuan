@@ -1622,9 +1622,13 @@ export type FlashcardV2SourceLifecycleRequestInput = { "action"?: string | null;
 
 export type FlashcardV2SourceLifecycleResult = { "batch"?: FlashcardV2OperationBatch; "sourceRevision": FlashcardV2EntityRevision; };
 
+export type FlashcardV2StatisticsDashboard = { "cardBuckets": Record<string, number> | null; "consecutiveDays": number; "durability": Array<FlashcardV2StatisticsDurabilityPoint> | null; "pastDue": number; "recall": Array<FlashcardV2StatisticsRecallPoint> | null; "retention": Array<FlashcardV2StatisticsRetentionPoint> | null; "studyDays": Array<FlashcardV2StatisticsStudyDay> | null; "today": FlashcardV2StatisticsStudyDay; };
+
 export type FlashcardV2StatisticsDistributionPoint = { "count": number; "label": string; "max": number | null; "min": number; };
 
 export type FlashcardV2StatisticsDuePoint = { "cards": number; "start": number; };
+
+export type FlashcardV2StatisticsDurabilityPoint = { "days10": number; "days30": number; "days60": number; "days90": number; "learned": number; "start": number; };
 
 export type FlashcardV2StatisticsHistory = { "accuracy": number; "averageDurationMS"?: number; "correct": number; "durationKnown": number; "durationTotalMS": number; "durationUnknown": number; "lapses": number; "ratings": Record<string, number> | null; "retentionReviews": number; "reviews": number; "trueRetention": number; "uniqueCards": number; };
 
@@ -1632,9 +1636,15 @@ export type FlashcardV2StatisticsHourPoint = { "correct": number; "hour": number
 
 export type FlashcardV2StatisticsOverview = { "buried": number; "currentCards": number; "deletedCards": number; "generationStatuses": Record<string, number> | null; "leeches": number; "paused": number; "reviewStates": Record<string, number> | null; "suspended": number; };
 
-export type FlashcardV2StatisticsRequestInput = { "bucket"?: string | null; "cardIDs"?: Array<string> | null; "from"?: number | null; "futureDays"?: number | null; "now"?: number | null; "query"?: FlashcardV2QueryASTInput | null; "reviewSetID"?: string | null; "timezoneOffsetMinutes"?: number | null; "to"?: number | null; };
+export type FlashcardV2StatisticsRecallPoint = { "days": number; "rate": number; };
 
-export type FlashcardV2StatisticsResult = { "byHour": Array<FlashcardV2StatisticsHourPoint> | null; "difficultyDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "from": number; "futureDue": Array<FlashcardV2StatisticsDuePoint> | null; "history": FlashcardV2StatisticsHistory; "intervalDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "overdue": number; "overview": FlashcardV2StatisticsOverview; "retrievabilityDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "scope": string; "series": Array<FlashcardV2StatisticsTimePoint> | null; "stabilityDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "to": number; };
+export type FlashcardV2StatisticsRequestInput = { "bucket"?: string | null; "cardIDs"?: Array<string> | null; "dashboard"?: boolean | null; "from"?: number | null; "futureDays"?: number | null; "now"?: number | null; "query"?: FlashcardV2QueryASTInput | null; "reviewSetID"?: string | null; "timezoneOffsetMinutes"?: number | null; "to"?: number | null; };
+
+export type FlashcardV2StatisticsResult = { "byHour": Array<FlashcardV2StatisticsHourPoint> | null; "dashboard"?: FlashcardV2StatisticsDashboard; "difficultyDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "from": number; "futureDue": Array<FlashcardV2StatisticsDuePoint> | null; "history": FlashcardV2StatisticsHistory; "intervalDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "overdue": number; "overview": FlashcardV2StatisticsOverview; "retrievabilityDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "scope": string; "series": Array<FlashcardV2StatisticsTimePoint> | null; "stabilityDistribution": Array<FlashcardV2StatisticsDistributionPoint> | null; "to": number; };
+
+export type FlashcardV2StatisticsRetentionPoint = { "maxDays": number; "minDays": number; "passed": number; "reviews": number; };
+
+export type FlashcardV2StatisticsStudyDay = { "correct": number; "durationKnown": number; "durationTotalMS": number; "newCards": number; "ratings": Record<string, number> | null; "reviews": number; "start": number; "uniqueCards": number; };
 
 export type FlashcardV2StatisticsTimePoint = { "correct": number; "durationKnown": number; "durationTotalMS": number; "reviews": number; "start": number; "uniqueCards": number; };
 
@@ -6819,7 +6829,8 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 统计指定范围的卡片与复习历史。dashboard=true 时返回仪表板数据，分布仅统计已复习的有效卡片。
+     * 仪表板的近日趋势最多回溯 42 个历月，按间隔的留存仅统计有复习前状态的正常评分，原有历史汇总仍使用请求范围。
      */
     "/api/flashcard/getStatistics": {
         request: FlashcardV2StatisticsRequestInput;

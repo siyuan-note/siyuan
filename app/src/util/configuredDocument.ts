@@ -68,7 +68,7 @@ export const previewConfiguredDocument = (notebook: string, currentPath: string,
                                           id = Lute.NewNodeID()) => {
     return fetchSyncPost("/api/filetree/planDocCreate", {
         notebook, contextID: documentParentID(currentPath || "/"), purpose, title, placement, reuse, id,
-    });
+    }, undefined, false);
 };
 
 export const createConfiguredDocument = async (input: Omit<PlanDocCreateRequestInput, "id"> & {id?: string}, options: {

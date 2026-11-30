@@ -84,7 +84,16 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "クイックカード作成"
+					"TextMarkTextContent": "カード作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックフラッシュカード"
 				},
 				{
 					"Type": "NodeText",
@@ -412,7 +421,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カードを作成するには：ブロックアイコンメニューから「クイックカード作成」を選択します。カードを作成すると、元のブロックの横に黄色の縦線が表示されます。"
+					"Data": "ブロックアイコンメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カード作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックフラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。作成すると、元のブロックの横に黄色の縦線が表示されます。"
 				}
 			]
 		},
@@ -1536,7 +1563,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ブロックアイコンやドキュメントタイトルの「カードソース」サブメニューから、カードソースを作成、編集できます。"
+					"Data": "ブロックアイコンやドキュメントタイトルのメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カード作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、カードの種類を選択します。質問と回答のカードを作るには、2 つ以上のブロックを選択します。既存のカードは元のブロックの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カードソース"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " バッジから管理できます。"
 				}
 			]
 		},
@@ -1606,7 +1651,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルのクイックカード"
+					"Data": "モバイルでのカード作成"
 				}
 			],
 			"HeadingLevel": 3
@@ -1621,7 +1666,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通常のノートブックの編集可能な本文ブロックで、モバイルのクイックカードを使えます。ツールバー設定の「テキスト未選択」で「クイックカード作成」を有効にすると、カーソル位置のブロックに作用し、再度タップすると解除します。暗号化ノートブックではこの入口を使えません。"
+					"Data": "モバイルツールバー設定の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "テキスト未選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カード作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にします。通常のノートブックの編集可能な本文で押すと、カーソル位置のブロックの種類選択メニューが開きます。暗号化ノートブックでは利用できません。"
 				}
 			]
 		},

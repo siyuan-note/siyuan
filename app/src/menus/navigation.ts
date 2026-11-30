@@ -44,7 +44,7 @@ import type {IDocTreeItem} from "../layout/dock/docTree/types";
 import type {App} from "../index";
 import {openDocHistory} from "../history/doc";
 import {openEditorTab} from "./util";
-import {createQuickSources, flashcardDocumentTreeMenuItems, flashcardSourceMenuItems} from "../card/makeCard";
+import {flashcardCreationMenu, flashcardDocumentTreeMenuItems} from "../card/makeCard";
 import {emitOpenMenu} from "../plugin/EventBus";
 import {isPhablet, saveExportFile} from "../protyle/util/compatibility";
 import {exportMarkdownZip} from "../protyle/export/exportMd";
@@ -397,14 +397,6 @@ const initMultiMenu = (selection: IDocTreeMenuContext, app: App) => {
     window.siyuan.menus.menu.append(new MenuItem({id: "separator_1", type: "separator"}).element);
     if (!window.siyuan.config.readonly && !encryptedNotebookId) {
         const riffCardMenu: IMenu[] = [{
-            id: "quickMakeCard",
-            iconHTML: "",
-            accelerator: window.siyuan.config.keymap.editor.general.quickMakeCard.custom,
-            label: window.siyuan.languages.quickMakeCard,
-            click: () => {
-                createQuickSources(blockIDs);
-            }
-        }, {
             id: "removeCard",
             iconHTML: "",
             label: window.siyuan.languages.removeCard,
@@ -413,10 +405,9 @@ const initMultiMenu = (selection: IDocTreeMenuContext, app: App) => {
             }
         }];
         riffCardMenu.push({
-            id: "addToDeck",
+            ...flashcardCreationMenu(blockIDs),
+            icon: undefined,
             iconHTML: "",
-            label: window.siyuan.languages.flashcardCardSource,
-            submenu: flashcardSourceMenuItems(blockIDs),
         });
         window.siyuan.menus.menu.append(new MenuItem({
             id: "riffCard",
@@ -1089,14 +1080,6 @@ export const initDocumentMenu = (app: App, options: {
                 closePanel();
                 /// #endif
             }), {
-                id: "quickMakeCard",
-                iconHTML: "",
-                accelerator: window.siyuan.config.keymap.editor.general.quickMakeCard.custom,
-                label: window.siyuan.languages.quickMakeCard,
-                click: () => {
-                    createQuickSources([id]);
-                }
-            }, {
                 id: "removeCard",
                 iconHTML: "",
                 label: window.siyuan.languages.removeCard,
@@ -1105,10 +1088,9 @@ export const initDocumentMenu = (app: App, options: {
                 }
             }];
             riffCardMenu.push({
-                id: "addToDeck",
+                ...flashcardCreationMenu([id]),
+                icon: undefined,
                 iconHTML: "",
-                label: window.siyuan.languages.flashcardCardSource,
-                submenu: flashcardSourceMenuItems([id]),
             });
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "riffCard",

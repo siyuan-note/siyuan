@@ -110,7 +110,7 @@ let toolbarProtyle: IProtyle;
 let fontFamilyMenu: {element: HTMLElement, protyle: IProtyle} | undefined;
 let unmountLiteSlashMenu: (() => void) | undefined;
 
-const getMobileQuickCardBlockID = (protyle: IProtyle | undefined, range: Range | undefined) => {
+const getMobileCardCreationBlockID = (protyle: IProtyle | undefined, range: Range | undefined) => {
     if (!protyle?.block.rootID || protyle.lite || protyle.disabled || !range?.collapsed ||
         window.siyuan.config.readonly || window.siyuan.isPublish || isEncryptedBox(protyle.notebookId)) {
         return;
@@ -151,7 +151,7 @@ const applyKeyboardToolbarEntries = (element: HTMLElement, toolbar: Array<string
                     !window.siyuan.config.readonly && !window.siyuan.isPublish;
             }
             if (name === "quickMakeCard") {
-                return !!getMobileQuickCardBlockID(protyle, range);
+                return !!getMobileCardCreationBlockID(protyle, range);
             }
             if (name === "flashcardCloze") {
                 return !!protyle?.toolbar.getFlashcardClozeBlock(protyle, range);
@@ -1857,11 +1857,11 @@ export const initKeyboardToolbar = () => {
             return;
         }
         if (type === "quickMakeCard") {
-            const blockID = getMobileQuickCardBlockID(protyle, range);
+            const blockID = getMobileCardCreationBlockID(protyle, range);
             if (blockID) {
-                const {createQuickSources} = await import("../../card/makeCard");
-                if (getCurrentEditor()?.protyle === protyle && getMobileQuickCardBlockID(protyle, range) === blockID) {
-                    createQuickSources([blockID]);
+                const {openFlashcardCreationMenu} = await import("../../card/makeCard");
+                if (getCurrentEditor()?.protyle === protyle && getMobileCardCreationBlockID(protyle, range) === blockID) {
+                    openFlashcardCreationMenu([blockID]);
                 }
             }
             return;

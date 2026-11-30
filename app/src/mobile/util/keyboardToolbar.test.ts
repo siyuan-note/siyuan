@@ -16,11 +16,11 @@ const compiled = transpileModule(`${declaration.getText(source).replace(/^export
     compilerOptions: {target: ScriptTarget.ES2021},
 }).outputText;
 
-test("keyboard quick card uses the editable block at the caret only in an ordinary notebook", () => {
+test("keyboard card creation uses the editable block at the caret only in an ordinary notebook", () => {
     const declaration = source.statements.find(node => isVariableStatement(node) &&
-        node.declarationList.declarations.some(item => item.name.getText(source) === "getMobileQuickCardBlockID"));
+        node.declarationList.declarations.some(item => item.name.getText(source) === "getMobileCardCreationBlockID"));
     assert.ok(declaration);
-    const code = transpileModule(`${declaration.getText(source)}\ngetMobileQuickCardBlockID;`, {
+    const code = transpileModule(`${declaration.getText(source)}\ngetMobileCardCreationBlockID;`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     const editor = {};

@@ -5545,7 +5545,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "クイックカード作成"
+									"Data": "カード作成"
 								}
 							]
 						},

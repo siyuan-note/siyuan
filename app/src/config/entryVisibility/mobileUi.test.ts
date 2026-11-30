@@ -32,7 +32,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         }
         if (id === "config/entryVisibility/runtime") {
             return {
-                ENTRY_PROFILE_FULL: "full", ENTRY_PROFILE_SIMPLE: "simple", ENTRY_VISIBILITY_VERSION: 7,
+                ENTRY_PROFILE_FULL: "full", ENTRY_PROFILE_SIMPLE: "simple", ENTRY_VISIBILITY_VERSION: 8,
                 createEntryProfileSnapshot: (template: string) => ({"editor.slash.menu": !mobile,
                     [frequentPath]: template === "full"}), createEntryOrderSnapshot: () => ({}),
                 getConfiguredEntryVisibility: () => true,

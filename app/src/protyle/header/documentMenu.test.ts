@@ -103,12 +103,12 @@ const setup = (mobile = false, readonly = false, encrypted = false) => {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {
         exports: cardExports,
-        require: (name: string) => name === "./flashcardV2" ? {
+        require: (name: string) => name === "../util/fetch" ? {fetchPost: record("blockCard")} : name === "./flashcardV2" ? {
             openFlashcardV2DocumentTree: record("tree"), openFlashcardV2ScopeSettings: record("settings"),
         } : {},
         ...globals,
     });
-    dependencies["../../card/makeCard"] = {...cardExports, createQuickSources: record("quickMakeCard")};
+    dependencies["../../card/makeCard"] = cardExports;
     const documentModule = load("documentMenu") as typeof import("./documentMenu");
     dependencies["../../menus/menuToggle"] = loadMenuToggle(globals);
     dependencies["./documentMenu"] = documentModule;
@@ -191,7 +191,7 @@ test("copy document uses persisted numbering without an additional prompt", asyn
     }
 });
 
-test("graph flashcards use the selected document for review, management, and quick sources", async () => {
+test("graph flashcards use the selected document for review, management, and card creation", async () => {
     const menu = setup();
     menu.open();
     const cardItems = menu.items.find(item => item.id === "riffCard").submenu as IMenu[];
@@ -209,9 +209,10 @@ test("graph flashcards use the selected document for review, management, and qui
             [menu.options.app, menu.options.id, "statistics"]]);
     await cardItems.find(item => item.id === "flashcardScopeSettings").click(null, null);
     assert.deepEqual(menu.calls.find(call => call.name === "settings").args, ["document", menu.options.id]);
-    await cardItems.find(item => item.id === "quickMakeCard").click(null, null);
-    assert.equal(JSON.stringify(menu.calls.find(call => call.name === "quickMakeCard").args),
-        JSON.stringify([[menu.options.id]]));
+    assert.ok(!cardItems.some(item => item.id === "quickMakeCard"));
+    const creation = cardItems.find(item => item.id === "addToDeck").submenu as IMenu[];
+    await creation.find(item => item.id === "quickMakeCard").click(null, null);
+    assert.equal(menu.calls.find(call => call.name === "blockCard").args[0], "/api/flashcard/getMigrationStatus");
     await cardItems.find(item => item.id === "removeCard").click(null, null);
     assert.equal(JSON.stringify(menu.calls.filter(call => call.name === "manage")[1].args[0]),
         JSON.stringify([menu.options.id]));

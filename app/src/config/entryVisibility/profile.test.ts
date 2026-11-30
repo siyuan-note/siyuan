@@ -22,6 +22,20 @@ import {mergeEntryOrderPreservingUnknown, resolveEntryOrder} from "./order";
 
 const frequentPath = "editor.slash.menu.frequent";
 
+test("pre-v8 visibility and ordering follow block flashcards into the card creation menu", () => {
+    const imported = normalizeEntryVisibilityImportProfile({
+        name: "Custom", defaults: "full",
+        entries: {"gutter.single.quickMakeCard": true, "gutter.single.addToDeck": false, "gutter.multi.quickMakeCard": false},
+        orders: {"gutter.single": ["plugin:before", "quickMakeCard", "addToDeck", "removeCard"],
+            "gutter.multi": ["plugin:before", "quickMakeCard", "removeCard"]},
+    }, 7, {});
+    assert.deepEqual(imported.entries, {"gutter.single.addToDeck": true, "gutter.single.addToDeck.quickMakeCard": true,
+        "gutter.single.addToDeck.basic": false, "gutter.single.addToDeck.advanced": false, "gutter.multi.addToDeck.quickMakeCard": false});
+    assert.deepEqual(imported.orders, {"gutter.single": ["plugin:before", "addToDeck", "removeCard"],
+        "gutter.multi": ["plugin:before", "addToDeck", "removeCard"]});
+    assert.deepEqual(normalizeEntryVisibilityImportProfile(imported, 8, {}), imported);
+});
+
 test("version 7 profiles preserve sparse defaults and old profiles remain independent", () => {
     for (const defaults of ["simple", "full"] as const) {
         const input: Pick<Config.IEntryVisibilityProfile, "name" | "defaults" | "entries" | "orders"> = {

@@ -15,7 +15,7 @@ import {Constants} from "../../constants";
 import {openCardByScope} from "../../card/openCard";
 import {openFlashcardV2ManagementByRoots} from "../../card/flashcardV2";
 import {getDocDisplayName, getDisplayName, getNotebookName, isEncryptedBox, pathPosix, useShell} from "../../util/pathName";
-import {createQuickSources, flashcardDocumentTreeMenuItems, flashcardSourceMenuItems} from "../../card/makeCard";
+import {flashcardCreationMenu, flashcardDocumentTreeMenuItems} from "../../card/makeCard";
 import {emitOpenMenu} from "../../plugin/EventBus";
 import dayjs from "dayjs";
 import {popSearch} from "../../mobile/menu/search";
@@ -239,14 +239,6 @@ export const openDocumentMenu = (options: {
                     openFlashcardV2ManagementByRoots([id], docInfo.name);
                 }
             }, ...flashcardDocumentTreeMenuItems(app, id), {
-                id: "quickMakeCard",
-                iconHTML: "",
-                label: window.siyuan.languages.quickMakeCard,
-                accelerator: window.siyuan.config.keymap.editor.general.quickMakeCard.custom,
-                click: () => {
-                    createQuickSources([id]);
-                }
-            }, {
                 id: "removeCard",
                 iconHTML: "",
                 label: window.siyuan.languages.removeCard,
@@ -254,10 +246,9 @@ export const openDocumentMenu = (options: {
                     openFlashcardV2ManagementByRoots([id], window.siyuan.languages.removeCard);
                 }
             }, {
-                id: "addToDeck",
+                ...flashcardCreationMenu([id]),
+                icon: undefined,
                 iconHTML: "",
-                label: window.siyuan.languages.flashcardCardSource,
-                submenu: flashcardSourceMenuItems([id]),
             }];
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "riffCard",

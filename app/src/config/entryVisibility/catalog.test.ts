@@ -46,7 +46,7 @@ import {
 import {getBuiltinProfileEntryVisibility} from "./profile";
 import {FLASHCARD_SLASH_TYPES} from "../../card/flashcardV2AuthoringTypes";
 
-test("keyboard quick card is an optional action in the no-selection context", () => {
+test("card creation is an optional keyboard action in the no-selection context", () => {
     const context = TOOLBAR_ENTRY_ROOT_PATH + ".mobile-input";
     const key = "mobile-quickMakeCard";
     const path = context + "." + key;
@@ -1555,13 +1555,13 @@ test("the built-in Markdown asset action has a stable nested link menu identity"
     assert.deepEqual(getEntryCatalogChildren("inline.link.openBy").map(item => item.key), ["openMarkdownEditor"]);
 });
 
-test("card source submenu has stable paths and follows its parent profile", () => {
+test("card creation submenu includes block cards and follows its parent profile", () => {
     const paths = getEntryPaths().filter(path => path.endsWith(".addToDeck"));
     assert.equal(paths.length, 5);
     for (const path of paths) {
         const parent = getEntryCatalogNode(path);
         const children = getEntryCatalogChildren(path);
-        assert.deepEqual(children.map(item => item.key), ["basic", "advanced"]);
+        assert.deepEqual(children.map(item => item.key), ["quickMakeCard", "basic", "advanced"]);
         for (const child of children) {
             assert.equal(child.type, "entry");
             assert.equal(child.simple, parent.simple);
@@ -1578,7 +1578,7 @@ test("workspace and document flashcard menus give global and scoped actions sepa
     for (const parent of ["docTree.document.riffCard", "document.title.riffCard"]) {
         assert.deepEqual(getEntryCatalogChildren(parent).map(item => item.key), [
             "spaceRepetition", "manage", "flashcardReviewDocumentTree", "flashcardManageDocumentTree",
-            "flashcardStatisticsDocumentTree", "flashcardScopeSettings", "quickMakeCard", "removeCard", "addToDeck",
+            "flashcardStatisticsDocumentTree", "flashcardScopeSettings", "removeCard", "addToDeck",
         ]);
     }
     assert.deepEqual(getEntryCatalogChildren("docTree.notebook.riffCard").map(item => item.key),

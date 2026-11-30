@@ -5607,7 +5607,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "快速制卡"
+									"Data": "制卡"
 								}
 							]
 						},

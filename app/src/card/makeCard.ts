@@ -3,6 +3,7 @@ import {Constants} from "../constants";
 import type {App} from "../index";
 import {fetchPost} from "../util/fetch";
 import {genUUID} from "../util/genID";
+import {toggleMenu} from "../menus/menuToggle";
 import {transaction} from "../protyle/wysiwyg/transaction";
 import {renderFlashcardV2Badge} from "./flashcardV2Badge";
 import {
@@ -37,31 +38,24 @@ export const flashcardDocumentTreeMenuItems = (app: App, id: string, onOpen?: ()
     },
 ];
 
-export const createQuickSources = (blockIDs: string[], callback?: () => void) => {
+const createBlockFlashcards = (blockIDs: string[]) => {
     if (blockIDs.length === 0) {
         return;
     }
     fetchPost("/api/flashcard/getMigrationStatus", {}, (statusResponse) => {
         if (statusResponse.data.state === "Legacy") {
-            fetchPost("/api/riff/getRiffCardsByBlockIDs", {blockIDs}, (response) => {
-                const remove = (response.data.blocks as IBlock[]).every((block) => block.riffCard);
-                transaction(undefined, [{
-                    action: remove ? "removeFlashcards" : "addFlashcards",
-                    deckID: Constants.QUICK_DECK_ID,
-                    blockIDs,
-                }], undefined, {callback: () => {
-                    showMessage(remove ? window.siyuan.languages.quickMakeCardCanceled :
-                        window.siyuan.languages.quickMakeCardCompleted);
-                    callback?.();
-                }});
-            });
+            transaction(undefined, [{
+                action: "addFlashcards",
+                deckID: Constants.QUICK_DECK_ID,
+                blockIDs,
+            }]);
             return;
         }
         fetchPost("/api/flashcard/createQuickSources", {
             operationID: genUUID(),
             blockIDs,
             createdAt: Date.now(),
-            toggle: true,
+            toggle: false,
         }, (response) => {
             if (response.data.markedBlockIDs) {
                 const marked = new Set(response.data.markedBlockIDs);
@@ -79,17 +73,22 @@ export const createQuickSources = (blockIDs: string[], callback?: () => void) =>
                     });
                 }
             }
-            showMessage(response.data.cardIDs.length === 0 ? window.siyuan.languages.quickMakeCardEmpty :
-                response.data.action === "removed" ? window.siyuan.languages.quickMakeCardCanceled :
-                window.siyuan.languages.quickMakeCardCompleted);
-            callback?.();
+            if (response.data.cardIDs.length === 0) {
+                showMessage(window.siyuan.languages.emptyContent);
+            }
         });
     });
 };
 
-export const flashcardSourceMenuItems = (blockIDs: string[]): IMenu[] => {
+const flashcardCreationMenuItems = (blockIDs: string[]): IMenu[] => {
     const lang = window.siyuan.languages;
     return [{
+        id: "quickMakeCard",
+        icon: "iconRiffCard",
+        label: lang.flashcardBlockCard,
+        ignore: blockIDs.length === 0,
+        click: () => createBlockFlashcards(blockIDs),
+    }, {
         id: "basic",
         icon: "iconBoth",
         label: lang.flashcardQA,
@@ -104,13 +103,28 @@ export const flashcardSourceMenuItems = (blockIDs: string[]): IMenu[] => {
     }];
 };
 
-export const quickMakeCard = (_protyle: IProtyle, nodeElements: Element[]) => {
-    const blockIDs: string[] = [];
-    nodeElements.forEach((item) => {
-        item.classList.remove("protyle-wysiwyg--select");
-        if (item.getAttribute("data-type") !== "NodeThematicBreak") {
-            blockIDs.push(item.getAttribute("data-node-id"));
-        }
+export const flashcardCreationMenu = (blockIDs: string[]): IMenu => ({
+    id: "addToDeck",
+    icon: "iconRiffCard",
+    label: window.siyuan.languages.configGroupCardCreation,
+    submenu: flashcardCreationMenuItems(blockIDs),
+    ignore: blockIDs.length === 0,
+});
+
+export const openFlashcardCreationMenu = (blockIDs: string[], rect?: DOMRect) => {
+    if (blockIDs.length === 0) {
+        return;
+    }
+    toggleMenu({
+        toggle: false,
+        build: (menu, session) => {
+            flashcardCreationMenuItems(blockIDs).forEach((item, index) => {
+                const element = menu.addItem(item);
+                if (index === 0) {
+                    element?.classList.add("b3-menu__item--current");
+                }
+            });
+            session.show(() => menu.popup({x: rect?.left ?? 0, y: rect?.bottom ?? 0}, session.isCurrent));
+        },
     });
-    createQuickSources(blockIDs);
 };

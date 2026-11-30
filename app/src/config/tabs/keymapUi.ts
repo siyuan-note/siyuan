@@ -24,6 +24,9 @@ import type {App} from "../../index";
 import {CALLOUT_PRESETS} from "../../protyle/wysiwyg/calloutType";
 
 const getKeymapLabel = (key: string) => {
+    if (key === "quickMakeCard") {
+        return window.siyuan.languages.configGroupCardCreation;
+    }
     const callout = CALLOUT_PRESETS.find(item => item.id === key);
     return callout ? `${window.siyuan.languages.callout} - ${callout.title}` : window.siyuan.languages[key];
 };

@@ -83,7 +83,16 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快速制卡"
+					"TextMarkTextContent": "制卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "块闪卡"
 				},
 				{
 					"Type": "NodeText",
@@ -411,7 +420,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "完成制卡：在块标菜单中选择「快速制卡」。制卡后，来源块旁会显示一条黄色竖线。"
+					"Data": "在块标菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "制卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "块闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。制卡后，来源块旁会显示一条黄色竖线。"
 				}
 			]
 		},
@@ -1539,7 +1566,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从块标或文档标题菜单打开「卡源」子菜单，可以新建或编辑卡源。"
+					"Data": "在块标或文档标题菜单中打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "制卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 选择题型。选中至少两个块后可创建问答卡。要管理已有卡片，点击来源块旁的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "卡源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 徽标。"
 				}
 			]
 		},
@@ -1609,7 +1654,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移动端快速制卡"
+					"Data": "移动端制卡"
 				}
 			],
 			"HeadingLevel": 3
@@ -1624,7 +1669,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在普通笔记本的可编辑正文块中，可使用移动工具栏快速制卡。在“未选中文本”下启用“快速制卡”后，按钮作用于光标所在块，再次点击可取消快速制卡；加密笔记本不支持此入口。"
+					"Data": "在移动工具栏设置的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "未选中文本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "制卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在普通笔记本的可编辑正文中，点击该按钮会为光标所在块打开题型菜单。加密笔记本不支持此入口。"
 				}
 			]
 		},

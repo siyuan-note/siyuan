@@ -83,7 +83,16 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Quick make card"
+					"TextMarkTextContent": "Card Creation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Block flashcard"
 				},
 				{
 					"Type": "NodeText",
@@ -407,7 +416,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To create a flashcard: select \"Quick Make Card\" from the block icon menu. A yellow line appears beside the source block."
+					"Data": "From the block icon menu, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card Creation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Block flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". A yellow line appears beside the source block."
 				}
 			]
 		},
@@ -1539,7 +1566,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the Card Source submenu from a block icon or document title to create or edit a card source."
+					"Data": "From the block icon or document title menu, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card Creation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose a card type. Select at least two blocks to create a question-and-answer card. To manage an existing card, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card source"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from its badge."
 				}
 			]
 		},
@@ -1609,7 +1654,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Quick cards on mobile"
+					"Data": "Card creation on mobile"
 				}
 			],
 			"HeadingLevel": 3
@@ -1624,7 +1669,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the mobile quick-card toolbar in an editable body block in an ordinary notebook. Enable Quick make card under No text selected; the button acts on the block at the caret, and tapping it again removes its quick card. This entry is unavailable in encrypted notebooks."
+					"Data": "In the mobile toolbar settings, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Card Creation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "No text selected"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The button opens the card type menu for the editable block at the caret in an ordinary notebook. It is unavailable in encrypted notebooks."
 				}
 			]
 		},

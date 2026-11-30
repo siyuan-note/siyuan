@@ -65,7 +65,7 @@ import {openBacklink, openGraph, openOutline, toggleDockBar} from "../../layout/
 import {mainMenu} from "../../menus/mainMenu";
 import {Search} from "../../search";
 import {Custom} from "../../layout/dock/Custom";
-import {createQuickSources, quickMakeCard} from "../../card/makeCard";
+import {openFlashcardCreationMenu} from "../../card/makeCard";
 import {getContentByInlineHTML} from "../../protyle/wysiwyg/keydown";
 import {searchKeydown} from "./searchKeydown";
 import {historyKeydown} from "../../history/keydown";
@@ -487,7 +487,7 @@ const editKeydown = (app: App, event: KeyboardEvent) => {
     }
     if (!isFileFocus && range && matchHotKey(window.siyuan.config.keymap.editor.general.quickMakeCard, event) && !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
         if (protyle.title?.editElement.contains(range.startContainer)) {
-            quickMakeCard(protyle, [protyle.title.element]);
+            openFlashcardCreationMenu([protyle.block.rootID], protyle.title.element.getBoundingClientRect());
         } else {
             const selectElement: Element[] = [];
             protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select").forEach(item => {
@@ -502,7 +502,9 @@ const editKeydown = (app: App, event: KeyboardEvent) => {
                     selectElement.push(nodeElement);
                 }
             }
-            quickMakeCard(protyle, selectElement);
+            const blockIDs = selectElement.filter(item => item.getAttribute("data-type") !== "NodeThematicBreak")
+                .map(item => item.getAttribute("data-node-id")).filter(Boolean);
+            openFlashcardCreationMenu(blockIDs, range.getBoundingClientRect());
         }
         event.preventDefault();
         return true;
@@ -715,9 +717,9 @@ const fileTreeKeydown = (app: App, event: KeyboardEvent) => {
         return true;
     }
 
-    if (matchHotKey(window.siyuan.config.keymap.editor.general.quickMakeCard, event) && !isEncryptedBox(notebookId)) {
+    if (matchHotKey(window.siyuan.config.keymap.editor.general.quickMakeCard, event) && !window.siyuan.config.readonly && !isEncryptedBox(notebookId)) {
         if (ids.length > 0) {
-            createQuickSources(ids);
+            openFlashcardCreationMenu(ids, (event.target as HTMLElement).getBoundingClientRect());
         }
         event.preventDefault();
         return true;

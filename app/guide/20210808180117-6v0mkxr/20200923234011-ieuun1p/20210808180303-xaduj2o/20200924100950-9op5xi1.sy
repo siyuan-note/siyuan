@@ -5588,7 +5588,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Quick make card"
+									"Data": "Card Creation"
 								}
 							]
 						},

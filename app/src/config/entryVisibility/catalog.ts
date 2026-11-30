@@ -149,7 +149,8 @@ const importChildren = () => [
     node("importMarkdownFolder", () => `Markdown ${window.siyuan.languages.folder}`),
 ];
 
-const flashcardSourceEntry = (simple = true) => node("addToDeck", lang("flashcardCardSource"), simple, [
+const flashcardCreationEntry = (simple = true) => node("addToDeck", lang("configGroupCardCreation"), simple, [
+    node("quickMakeCard", lang("flashcardBlockCard"), simple),
     node("basic", lang("flashcardQA"), simple),
     node("advanced", lang("configGroupAdvanced"), simple),
 ]);
@@ -171,9 +172,8 @@ const docTreeCommon = (multi = false) => [
         node("spaceRepetition", lang("flashcardReviewDocument")),
         node("manage", lang("flashcardManageDocument")),
         ...(!multi ? flashcardDocumentScopeEntries() : []),
-        node("quickMakeCard", lang("quickMakeCard")),
         node("removeCard", lang("removeCard")),
-        flashcardSourceEntry(),
+        flashcardCreationEntry(),
     ]),
     node("openBy", lang("openBy"), true, openChildren()),
     node("export", lang("export"), true, multi ? [
@@ -386,9 +386,8 @@ const gutterMultiple = () => [
     gutterWidth(),
     gutterHeight(),
     separator("separator_quickMakeCard"),
-    node("quickMakeCard", lang("quickMakeCard"), false),
     node("removeCard", lang("removeCard"), false),
-    flashcardSourceEntry(false),
+    flashcardCreationEntry(false),
 ];
 
 const gutterSingle = () => [
@@ -525,9 +524,8 @@ const gutterSingle = () => [
     gutterHeight(),
     separator("separator_4"),
     node("wechatReminder", lang("wechatReminder"), false),
-    node("quickMakeCard", lang("quickMakeCard"), false),
     node("removeCard", lang("removeCard"), false),
-    flashcardSourceEntry(false),
+    flashcardCreationEntry(false),
     node("flashcardReviewSubtree", lang("flashcardReviewSubtree"), false),
     node("flashcardManageSubtree", lang("flashcardManageSubtree"), false),
     separator("separator_5"),
@@ -917,9 +915,8 @@ export const entryCatalog: IEntryCatalogSection[] = [
                 node("spaceRepetition", lang("flashcardReviewDocument"), false),
                 node("manage", lang("flashcardManageDocument"), false),
                 ...flashcardDocumentScopeEntries(),
-                node("quickMakeCard", lang("quickMakeCard"), false),
                 node("removeCard", lang("removeCard"), false),
-                flashcardSourceEntry(false),
+                flashcardCreationEntry(false),
             ]),
             node("search", lang("search")),
             node("transferBlockRef", lang("transferBlockRef")),

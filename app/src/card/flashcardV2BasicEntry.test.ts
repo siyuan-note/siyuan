@@ -4,20 +4,27 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "typescript";
 
-test("card source menu omits quick creation and keeps the question-answer handler", () => {
+test("card creation offers block cards and preserves the question-answer handler", () => {
     const source = readFileSync("src/card/makeCard.ts", "utf8");
-    const snippet = source.slice(source.indexOf("export const flashcardSourceMenuItems"),
-        source.indexOf("export const quickMakeCard")).replace("export const", "const");
-    const code = transpileModule(snippet + "\nflashcardSourceMenuItems(ids);", {
+    const snippet = source.slice(source.indexOf("const flashcardCreationMenuItems"),
+        source.indexOf("export const flashcardCreationMenu"));
+    const code = transpileModule(snippet + "\nflashcardCreationMenuItems(ids);", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     for (const ids of [[], ["a"], ["a", "b"], ["a", "b", "c"]]) {
         const calls: string[][] = [];
+        const blockCards: string[][] = [];
         const actions: IMenu[] = runInNewContext(code, {
             ids, window: {siyuan: {languages: {flashcardQA: "Question and answer"}}},
             openFlashcardV2BasicSource: (blockIDs: string[]) => { calls.push(blockIDs); },
+            createBlockFlashcards: (blockIDs: string[]) => { blockCards.push(blockIDs); },
         });
-        assert.deepEqual(Array.from(actions, item => item.id), ["basic", "advanced"]);
+        assert.deepEqual(Array.from(actions, item => item.id), ["quickMakeCard", "basic", "advanced"]);
+        assert.equal(actions[0].ignore, ids.length === 0);
+        if (!actions[0].ignore) {
+            actions[0].click(null, null);
+            assert.equal(blockCards[0], ids);
+        }
         const basic = actions.find(item => item.id === "basic");
         assert.equal(basic.ignore, ids.length < 2);
         assert.equal(actions.find(item => item.id === "advanced").ignore, ids.length === 0);
@@ -27,6 +34,56 @@ test("card source menu omits quick creation and keeps the question-answer handle
             assert.equal(calls[0], ids);
         }
     }
+});
+
+test("repeated block card creation only adds cards on both storage paths", () => {
+    const source = readFileSync("src/card/makeCard.ts", "utf8");
+    const snippet = source.slice(source.indexOf("const createBlockFlashcards"), source.indexOf("const flashcardCreationMenuItems"));
+    const compiled = transpileModule(snippet + '\ncreateBlockFlashcards(["block"]); createBlockFlashcards(["block"]);', {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const state of ["Legacy", "Active"]) {
+        const actions: unknown[] = [];
+        runInNewContext(compiled, {
+            Constants: {QUICK_DECK_ID: "built-in"}, genUUID: () => "operation",
+            transaction: (_protyle: unknown, ops: {action: string}[]) => actions.push(ops[0].action),
+            fetchPost: (url: string, data: {toggle?: boolean}, completed: (response: unknown) => void) => {
+                if (url !== "/api/flashcard/getMigrationStatus") {
+                    assert.equal(url, "/api/flashcard/createQuickSources");
+                    actions.push(data.toggle);
+                }
+                completed({data: {state, cardIDs: ["card"]}});
+            },
+        });
+        assert.deepEqual(actions, state === "Legacy" ? ["addFlashcards", "addFlashcards"] : [false, false]);
+    }
+});
+
+test("the creation shortcut highlights the block card and waits for confirmation", () => {
+    const source = readFileSync("src/card/makeCard.ts", "utf8");
+    const definition = source.slice(source.indexOf("export const openFlashcardCreationMenu =")).replace("export const", "const");
+    const items: IMenu[] = [];
+    const selected: string[] = [];
+    const menu = {
+        addItem: (item: IMenu) => {
+            items.push(item);
+            return {classList: {add: (name: string) => selected.push(item.id + ":" + name)}};
+        },
+        popup: (position: IPosition) => {
+            assert.equal(position.x, 16);
+            assert.equal(position.y, 40);
+        },
+    };
+    const action = () => { throw new Error("opening the menu must not create a card"); };
+    runInNewContext(transpileModule(definition + '\nopenFlashcardCreationMenu(["block"], {left: 16, bottom: 40});', {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {
+        flashcardCreationMenuItems: () => [{id: "quickMakeCard", click: action}, {id: "advanced", click: action}],
+        toggleMenu: ({build}: {build: (menu: unknown, session: unknown) => void}) =>
+            build(menu, {show: (render: () => void) => render(), isCurrent: () => true}),
+    });
+    assert.equal(items.length, 2);
+    assert.deepEqual(selected, ["quickMakeCard:b3-menu__item--current"]);
 });
 
 test("basic source dialog uses the entry title without changing direction defaults or submitted value", () => {

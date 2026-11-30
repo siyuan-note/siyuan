@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Çizim araçları",
+	"flashcardImageLinkBlock": "Blok bağla",
+	"flashcardImageUnlinkBlock": "Blok bağlantısını kaldır",
+	"flashcardPeekOtherMasks": "Diğer alanları aç",
+	"flashcardCoverOtherMasks": "Diğer alanları yeniden ört",
 	"searchOtherMirrors": "Diğer yansımalar (${x})",
 	"searchResultCount": "${x} belgede ${y} sonuç bulundu",
 	"flashcardImageSplitGroups": "Grupları ayır",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Yanıt",
 	"flashcardExcludeDeletedCards": "Silinen kartları hariç tut",
 	"ankiConnectNotebookUnset": "Defter seçilmedi",
-	"flashcardImageExplanationBlock": "Açıklama bloğu kimliği",
+	"flashcardImageExplanationBlock": "Açıklama bloğu",
 	"flashcardImageUploadHint": "Buraya bir görsel seçin, bırakın veya yapıştırın",
 	"flashcardImageSequential": "Maskeleri sırayla aç",
 	"flashcardReviewDocumentTree": "Bu belgedeki ve alt belgelerindeki kartları tekrar et",

@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "أدوات الرسم",
+	"flashcardImageLinkBlock": "ربط كتلة",
+	"flashcardImageUnlinkBlock": "إلغاء ربط الكتلة",
+	"flashcardPeekOtherMasks": "كشف المناطق الأخرى",
+	"flashcardCoverOtherMasks": "إعادة تغطية المناطق الأخرى",
 	"searchOtherMirrors": "المرايا الأخرى (${x})",
 	"searchResultCount": "عُثر على ${y} نتيجة في ${x} مستند",
 	"flashcardImageSplitGroups": "قسّم المجموعات",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "الإجابة",
 	"flashcardExcludeDeletedCards": "باستثناء البطاقات المحذوفة",
 	"ankiConnectNotebookUnset": "لم يتم اختيار أي دفتر ملاحظات",
-	"flashcardImageExplanationBlock": "معرّف كتلة الشرح",
+	"flashcardImageExplanationBlock": "كتلة الشرح",
 	"flashcardImageUploadHint": "اختر صورة واحدة أو أسقطها أو ألصقها هنا",
 	"flashcardImageSequential": "كشف الأقنعة بالتتابع",
 	"flashcardReviewDocumentTree": "مراجعة بطاقات المستند ومستنداته الفرعية",

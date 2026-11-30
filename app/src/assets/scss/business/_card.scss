@@ -470,6 +470,7 @@
 
   &__v2-image-review-controls {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
     margin: 8px 0;
@@ -481,7 +482,8 @@
     max-width: 100%;
     overflow: auto;
 
-    &[data-image-focused] {
+    &[data-image-focused],
+    &[data-image-preview-expanded] {
       height: var(--card-image-height);
 
       > .card__v2-image-occlusion {
@@ -491,6 +493,16 @@
           max-width: none;
           max-height: none;
         }
+      }
+    }
+
+    &[data-image-preview-expanded] {
+      overscroll-behavior: contain;
+      touch-action: none;
+
+      > .card__v2-image-occlusion {
+        display: table;
+        margin: 0 auto;
       }
     }
   }
@@ -1772,6 +1784,20 @@
   > * {
     flex-shrink: 0;
   }
+
+  @media (min-width: 840px) {
+    > [data-type="imageDrawingTools"] {
+      display: none;
+    }
+  }
+
+  @media (max-width: 839px) {
+    > [data-image-tool="rectangle"],
+    > [data-image-tool="ellipse"],
+    > [data-image-tool="polygon"] {
+      display: none;
+    }
+  }
 }
 
 .card__v2-image-zoom {
@@ -1806,6 +1832,27 @@
   flex-direction: column;
   gap: 8px;
   padding: 8px;
+}
+
+.card__v2-image-search {
+  padding: 16px;
+
+  > .b3-list {
+    max-height: min(440px, 58dvh);
+    overflow: auto;
+
+    > button {
+      width: 100%;
+      text-align: start;
+
+      > .b3-list-item__meta {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
 }
 
 .card__v2-image-group-locations {
@@ -2009,6 +2056,28 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
   gap: 8px;
+}
+
+.card__v2-image-explanation-link {
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.card__v2-image-explanation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  > [data-type="imageExplanationSummary"] {
+    overflow-wrap: anywhere;
+  }
+
+  > button {
+    flex: none;
+    max-width: 65%;
+    white-space: normal;
+  }
 }
 
 .card__v2-image-review-fields {

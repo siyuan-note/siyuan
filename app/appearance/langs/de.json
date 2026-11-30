@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Zeichenwerkzeuge",
+	"flashcardImageLinkBlock": "Block verknüpfen",
+	"flashcardImageUnlinkBlock": "Blockverknüpfung entfernen",
+	"flashcardPeekOtherMasks": "Andere Bereiche aufdecken",
+	"flashcardCoverOtherMasks": "Andere Bereiche wieder abdecken",
 	"searchOtherMirrors": "Weitere Spiegel (${x})",
 	"searchResultCount": "${y} Ergebnisse in ${x} Dokumenten",
 	"flashcardImageSplitGroups": "Gruppen aufteilen",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Antwort",
 	"flashcardExcludeDeletedCards": "Ohne gelöschte Karten",
 	"ankiConnectNotebookUnset": "Kein Notizbuch ausgewählt",
-	"flashcardImageExplanationBlock": "ID des Erklärungsblocks",
+	"flashcardImageExplanationBlock": "Erklärungsblock",
 	"flashcardImageUploadHint": "Ein Bild auswählen, ablegen oder einfügen",
 	"flashcardImageSequential": "Masken nacheinander aufdecken",
 	"flashcardReviewDocumentTree": "Karten dieses Dokuments und seiner Unterdokumente wiederholen",

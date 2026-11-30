@@ -264,6 +264,40 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     }
 });
 
+test("image zoom Escape restores the previous review fullscreen setting without closing the session", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const setup = source.slice(source.indexOf("const fullscreen = surface.querySelector"), source.indexOf("let outlineSourceOpen ="));
+    const script = transpileModule(setup + "\nimageReview;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    for (const [desktop, alreadyFullscreen] of [[true, false], [true, true], [false, false]]) {
+        let fullscreen = alreadyFullscreen;
+        let expanded = false;
+        let escape: (event: object) => void;
+        let intercepted = false;
+        const review = runInNewContext(script, {
+            surface: {
+                querySelector: () => desktop ? {setAttribute() {}, addEventListener() {}} : undefined,
+                classList: {contains: () => fullscreen},
+                hasAttribute: () => expanded,
+                toggleAttribute: (_name: string, enabled: boolean) => { expanded = enabled; },
+            },
+            restoreFullscreen: undefined,
+            setFullscreen: (_element: object, enabled: boolean) => { fullscreen = enabled; },
+            inlineEditing: () => false,
+            dialog: {element: {focus() {}, addEventListener: (_type: string, handler: typeof escape, capture: boolean) => {
+                assert.ok(capture);
+                escape = handler;
+            }}},
+        });
+        review.setExpanded(true);
+        assert.equal(expanded, true);
+        assert.equal(fullscreen, desktop);
+        escape({key: "Escape", preventDefault: () => { intercepted = true; }, stopPropagation() {}});
+        assert.equal(intercepted, true);
+        assert.equal(expanded, false);
+        assert.equal(fullscreen, alreadyFullscreen);
+    }
+});
+
 test("review footer and toolbar adapt to the panel rather than clipping inside a split", () => {
     const styles = readFileSync("src/assets/scss/business/_card.scss", "utf8");
     assert.match(styles, /&__v2-session\s*\{\s*container: flashcard-review \/ inline-size;/);
@@ -342,6 +376,7 @@ test("real waiting completion chain clears the previous locate target and invali
             options: {reviewMode: "normal"},
             requestPending: false, waitingTimer: undefined, lastReview: undefined,
             dialog: {element}, setFlashcardLocateBlockID, revealController: undefined,
+            imageReview: {setExpanded: (expanded: boolean) => assert.equal(expanded, false)},
             outline: {update: () => { outlineResets++; }}, clearWaiting: () => { waitingClears++; },
             closeFlashcardPathPanels() {},
             setReviewActionsEnabled: () => {}, reviewProgress: () => ({}), reviewCounter: {update: () => {}},

@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Nástroje na kreslenie",
+	"flashcardImageLinkBlock": "Prepojiť blok",
+	"flashcardImageUnlinkBlock": "Zrušiť prepojenie bloku",
+	"flashcardPeekOtherMasks": "Odkryť ostatné oblasti",
+	"flashcardCoverOtherMasks": "Znova zakryť ostatné oblasti",
 	"searchOtherMirrors": "Ďalšie zrkadlá (${x})",
 	"searchResultCount": "Počet výsledkov: ${y}, počet dokumentov: ${x}",
 	"flashcardImageSplitGroups": "Rozdeliť skupiny",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Odpoveď",
 	"flashcardExcludeDeletedCards": "Bez odstránených kariet",
 	"ankiConnectNotebookUnset": "Nie je vybratý žiadny zápisník",
-	"flashcardImageExplanationBlock": "ID bloku s vysvetlením",
+	"flashcardImageExplanationBlock": "Blok vysvetlenia",
 	"flashcardImageUploadHint": "Vyberte, presuňte alebo sem vložte jeden obrázok",
 	"flashcardImageSequential": "Odhaliť masky postupne",
 	"flashcardReviewDocumentTree": "Opakovať kartičky z tohto dokumentu a jeho poddokumentov",

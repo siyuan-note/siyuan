@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Herramientas de dibujo",
+	"flashcardImageLinkBlock": "Vincular bloque",
+	"flashcardImageUnlinkBlock": "Desvincular bloque",
+	"flashcardPeekOtherMasks": "Descubrir otras zonas",
+	"flashcardCoverOtherMasks": "Volver a cubrir otras zonas",
 	"searchOtherMirrors": "Otros espejos (${x})",
 	"searchResultCount": "${y} resultados en ${x} documentos",
 	"flashcardImageSplitGroups": "Dividir grupos",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Respuesta",
 	"flashcardExcludeDeletedCards": "Excluir las tarjetas eliminadas",
 	"ankiConnectNotebookUnset": "Ningún cuaderno seleccionado",
-	"flashcardImageExplanationBlock": "ID del bloque de explicación",
+	"flashcardImageExplanationBlock": "Bloque de explicación",
 	"flashcardImageUploadHint": "Selecciona, arrastra o pega una imagen aquí",
 	"flashcardImageSequential": "Revelar las máscaras una a una",
 	"flashcardReviewDocumentTree": "Repasar las tarjetas de este documento y sus subdocumentos",

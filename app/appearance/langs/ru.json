@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Инструменты рисования",
+	"flashcardImageLinkBlock": "Связать блок",
+	"flashcardImageUnlinkBlock": "Отвязать блок",
+	"flashcardPeekOtherMasks": "Открыть другие области",
+	"flashcardCoverOtherMasks": "Снова скрыть другие области",
 	"searchOtherMirrors": "Другие зеркала (${x})",
 	"searchResultCount": "Найдено результатов: ${y}, документов: ${x}",
 	"flashcardImageSplitGroups": "Разделить группы",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Ответ",
 	"flashcardExcludeDeletedCards": "Без удалённых карточек",
 	"ankiConnectNotebookUnset": "Блокнот не выбран",
-	"flashcardImageExplanationBlock": "ID блока с пояснением",
+	"flashcardImageExplanationBlock": "Блок с пояснением",
 	"flashcardImageUploadHint": "Выберите, перетащите или вставьте одно изображение",
 	"flashcardImageSequential": "Открывать маски по очереди",
 	"flashcardReviewDocumentTree": "Повторить карточки документа и его вложенных документов",

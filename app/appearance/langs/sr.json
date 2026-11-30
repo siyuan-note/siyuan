@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Алатке за цртање",
+	"flashcardImageLinkBlock": "Повежи блок",
+	"flashcardImageUnlinkBlock": "Уклони везу са блоком",
+	"flashcardPeekOtherMasks": "Откриј остале области",
+	"flashcardCoverOtherMasks": "Поново покриј остале области",
 	"searchOtherMirrors": "Друга огледала (${x})",
 	"searchResultCount": "Пронађено резултата: ${y}, број докумената: ${x}",
 	"flashcardImageSplitGroups": "Раздвоји групе",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Одговор",
 	"flashcardExcludeDeletedCards": "Bez obrisanih kartica",
 	"ankiConnectNotebookUnset": "Nije izabrana nijedna beležnica",
-	"flashcardImageExplanationBlock": "ИД блока са објашњењем",
+	"flashcardImageExplanationBlock": "Блок објашњења",
 	"flashcardImageUploadHint": "Изаберите, превуците или налепите једну слику овде",
 	"flashcardImageSequential": "Otkrivaj maske redom",
 	"flashcardReviewDocumentTree": "Ponavljaj kartice ovog dokumenta i njegovih poddokumenata",

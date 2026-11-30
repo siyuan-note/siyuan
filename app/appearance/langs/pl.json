@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Narzędzia rysowania",
+	"flashcardImageLinkBlock": "Powiąż blok",
+	"flashcardImageUnlinkBlock": "Usuń powiązanie z blokiem",
+	"flashcardPeekOtherMasks": "Odsłoń pozostałe obszary",
+	"flashcardCoverOtherMasks": "Zakryj ponownie pozostałe obszary",
 	"searchOtherMirrors": "Inne kopie lustrzane (${x})",
 	"searchResultCount": "Wyniki: ${y}, dokumenty: ${x}",
 	"flashcardImageSplitGroups": "Podziel grupy",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Odpowiedź",
 	"flashcardExcludeDeletedCards": "Bez usuniętych fiszek",
 	"ankiConnectNotebookUnset": "Nie wybrano notatnika",
-	"flashcardImageExplanationBlock": "Identyfikator bloku objaśnienia",
+	"flashcardImageExplanationBlock": "Blok wyjaśnienia",
 	"flashcardImageUploadHint": "Wybierz, upuść lub wklej tutaj jeden obraz",
 	"flashcardImageSequential": "Odsłaniaj maski po kolei",
 	"flashcardReviewDocumentTree": "Powtarzaj fiszki z tego dokumentu i jego poddokumentów",

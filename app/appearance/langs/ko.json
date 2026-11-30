@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "그리기 도구",
+	"flashcardImageLinkBlock": "블록 연결",
+	"flashcardImageUnlinkBlock": "블록 연결 해제",
+	"flashcardPeekOtherMasks": "다른 영역 보기",
+	"flashcardCoverOtherMasks": "다른 영역 다시 가리기",
 	"searchOtherMirrors": "다른 미러(${x}개)",
 	"searchResultCount": "문서 ${x}개에서 결과 ${y}개를 찾았습니다",
 	"flashcardImageSplitGroups": "그룹 분리",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "답변",
 	"flashcardExcludeDeletedCards": "삭제된 카드 제외",
 	"ankiConnectNotebookUnset": "선택된 노트북 없음",
-	"flashcardImageExplanationBlock": "해설 블록 ID",
+	"flashcardImageExplanationBlock": "해설 블록",
 	"flashcardImageUploadHint": "이미지 한 장을 선택하거나 끌어 놓거나 붙여 넣으세요",
 	"flashcardImageSequential": "가림 영역을 하나씩 공개",
 	"flashcardReviewDocumentTree": "이 문서와 하위 문서의 카드 복습",

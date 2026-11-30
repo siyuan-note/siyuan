@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Інструменти малювання",
+	"flashcardImageLinkBlock": "Пов’язати блок",
+	"flashcardImageUnlinkBlock": "Відв’язати блок",
+	"flashcardPeekOtherMasks": "Відкрити інші ділянки",
+	"flashcardCoverOtherMasks": "Знову закрити інші ділянки",
 	"searchOtherMirrors": "Інші дзеркала (${x})",
 	"searchResultCount": "Знайдено результатів: ${y}, документів: ${x}",
 	"flashcardImageSplitGroups": "Розділити групи",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Відповідь",
 	"flashcardExcludeDeletedCards": "Без видалених карток",
 	"ankiConnectNotebookUnset": "Записник не вибрано",
-	"flashcardImageExplanationBlock": "Ідентифікатор блоку пояснення",
+	"flashcardImageExplanationBlock": "Блок пояснення",
 	"flashcardImageUploadHint": "Виберіть, перетягніть або вставте сюди одне зображення",
 	"flashcardImageSequential": "Відкривати маски по черзі",
 	"flashcardReviewDocumentTree": "Повторити картки цього документа та його піддокументів",

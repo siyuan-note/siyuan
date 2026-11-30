@@ -68,7 +68,9 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
     const textInput = () => Object.assign(new Control(), {matches: () => true});
     const labelInput = textInput();
     const answerInput = textInput();
-    const explanationInput = textInput();
+    const explanationSearch = new Control();
+    const explanationUnlink = new Control();
+    const explanationSummary = new Control();
     const tools = ["edit", "rectangle", "ellipse", "polygon", "pan"].map(imageTool => Object.assign(new Control(), {dataset: {imageTool}}));
     const groupLocations = new Control();
     const selectionTools = Object.assign(new Control(), {offsetWidth: 150, offsetHeight: 30, style: {left: "", top: ""}});
@@ -82,7 +84,8 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
     controls.set('[data-type="imageGroupLocations"]', groupLocations);
     controls.set(".card__v2-image-selection-tools", selectionTools);
     const fields = new Map([["input", labelInput], ['[data-type="imageMaskAnswer"]', answerInput],
-        ['[data-type="imageMaskExplanation"]', explanationInput]]);
+        ['[data-type="searchImageExplanation"]', explanationSearch], ['[data-type="unlinkImageExplanation"]', explanationUnlink],
+        ['[data-type="imageExplanationSummary"]', explanationSummary]]);
     controls.set('[data-type="imageMaskLabelField"]', Object.assign(new Control(), {
         querySelector: (selector: string) => fields.get(selector),
     }));
@@ -115,6 +118,8 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
         element: Object.assign(new Control(), {querySelector: (selector: string) => controls.get(selector),
             querySelectorAll: () => tools, closest: () => imageDialog, contains: () => true}),
         bindFlashcardV2Pinch: () => {}, escapeAttr: (value: string) => value, genUUID: () => `generated-${++id}`,
+        openFlashcardImageExplanationSearch: (_source: string, select: (id: string, summary: string) => void) =>
+            select("20261128123000-abcdefg", "Explanation"),
         extendFlashcardV2ImageRegion, flashcardV2ImageRegionContains,
         showMessage: (value: string) => messages.push(value),
         requestAnimationFrame: (callback: () => void) => { frame = callback; return 1; },
@@ -128,7 +133,8 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
             disconnect() { disconnected = true; }
         },
     });
-    return {editor, image, canvas, draws, window, document, viewport, labelInput, answerInput, explanationInput, messages, orderControls,
+    return {editor, image, canvas, draws, window, document, viewport, labelInput, answerInput, explanationSearch, explanationUnlink,
+        explanationSummary, messages, orderControls,
         groupLocations, selectionTools, imageDialog, tools,
         chooseTool: (tool: string) => tools.find(button => button.dataset.imageTool === tool).emit("click"),
         control: (key: string) => controls.get('[data-type="' + key + '"]'), frame: () => frame(), resize: () => resize(),
@@ -145,16 +151,49 @@ test("image mask answers and explanation IDs are saved independently and can be 
     state.answerInput.value = " answer ";
     state.answerInput.emit("input");
     state.answerInput.emit("blur");
-    state.explanationInput.value = "20261128123000-abcdefg";
-    state.explanationInput.emit("input");
+    state.explanationSearch.emit("click");
     const shape = () => state.editor.getConfig().shapes[0];
     assert.equal(shape().answer, "answer");
+    assert.equal(shape().explanationBlockID, "20261128123000-abcdefg");
+    assert.equal(state.explanationSummary.textContent, "Explanation");
+    state.explanationUnlink.emit("click");
+    assert.equal(shape().explanationBlockID, undefined);
+    assert.equal(state.explanationSummary.textContent, "");
+    state.control("undoImageShape").emit("click");
     assert.equal(shape().explanationBlockID, "20261128123000-abcdefg");
     state.control("undoImageShape").emit("click");
     assert.equal(shape().answer, "answer");
     assert.equal(shape().explanationBlockID, undefined);
     assert.equal(shape().id, "existing");
     state.editor.destroy();
+});
+
+test("each drawing tool selects and moves a prior mask and can still start a new overlapping mask", () => {
+    for (const tool of ["rectangle", "ellipse", "polygon"]) {
+        const state = setup();
+        state.frame();
+        state.chooseTool(tool);
+        const at = (x: number, y: number, altKey = false) => ({clientX: 20 + x * 480, clientY: 30 + y * 240,
+            button: 0, pointerId: 1, altKey});
+        const drag = (x: number, y: number, endX: number, endY: number, altKey = false) => {
+            state.canvas.emit("pointerdown", at(x, y, altKey));
+            state.canvas.emit("pointerup", at(endX, endY));
+        };
+        drag(.25, .4, .25, .4);
+        assert.equal(state.selectionTools.classList.contains("fn__none"), false);
+        drag(.25, .4, .3, .45);
+        assert.ok(Math.abs(state.editor.getConfig().shapes[0].x - .15) < .001);
+        if (tool === "polygon") {
+            drag(.25, .4, .25, .4, true);
+            drag(.35, .4, .35, .4);
+            drag(.35, .5, .35, .5);
+            state.control("finishPolygon").emit("click");
+        } else {
+            drag(.25, .4, .35, .5, true);
+        }
+        assert.equal(state.editor.getConfig().shapes[1].type, tool);
+        state.editor.destroy();
+    }
 });
 
 test("a group crop must cover its masks, grows when they move, and can be reset and undone", () => {
@@ -368,8 +407,7 @@ for (const [type, pointCount] of [["rectangle", 4], ["ellipse", 32], ["polygon",
         state.labelInput.emit("input");
         state.answerInput.value = "Mercury";
         state.answerInput.emit("input");
-        state.explanationInput.value = "20261128123000-abcdefg";
-        state.explanationInput.emit("input");
+        state.explanationSearch.emit("click");
         state.canvas.emit("pointerdown", at(.25, .2 - 22 / 240));
         state.canvas.emit("pointerup", at(.4, .4));
         const config = state.editor.getConfig();
@@ -415,7 +453,7 @@ test("text inputs retain native undo and redo while the canvas handles shape und
         assert.equal(prevented, target === state.canvas);
         assert.equal(stopped, target === state.canvas);
     };
-    for (const target of [state.labelInput, state.answerInput, state.explanationInput]) {
+    for (const target of [state.labelInput, state.answerInput]) {
         for (const modifier of ["ctrlKey", "metaKey"]) {
             for (const shiftKey of [true, false]) {
                 sendUndo(target, modifier, shiftKey);

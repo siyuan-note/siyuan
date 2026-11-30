@@ -10,7 +10,7 @@ import {compile} from "sass";
 
 const browserCase = async (source: string, regionSource: string, css: string) => {
     const style = document.createElement("style");
-    style.textContent = css + ".card__v2-image-preview-scroll{flex:none;width:600px;height:440px}";
+    style.textContent = css + ".card__v2-image-preview-scroll{flex:none;width:600px;height:440px}.fn__none{display:none!important}";
     document.head.appendChild(style);
     const fixture = document.createElement("div");
     fixture.className = "card__v2-session";
@@ -73,7 +73,37 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
     document.querySelector<HTMLButtonElement>('[data-zoom="in"]').click();
     const zoomed = [previewFrame.offsetWidth, previewFrame.offsetHeight];
     cropped.destroy();
-    return {initialFit, autoFocused, maskedClone, originalStillMounted, closed, clip, inReview, enlarged, zoomed};
+
+    frame.parentElement.replaceWith(layer);
+    cropped.controls.remove();
+    const originalMask = layer.querySelector('[data-shape-id="target"]');
+    const review = {setExpanded: (enabled: boolean) => fixture.toggleAttribute("data-image-review-expanded", enabled)};
+    const live = bindFlashcardV2ImageViewport(layer, img, undefined, undefined, review);
+    const liveViewport = layer.parentElement;
+    live.controls.querySelector<HTMLButtonElement>('[data-zoom="open"]').click();
+    const close = live.controls.querySelector<HTMLButtonElement>('[data-zoom="close"]');
+    const controlsVisible = close.getBoundingClientRect().width > 0 &&
+        liveViewport.getBoundingClientRect().bottom <= live.controls.getBoundingClientRect().top;
+    const liveMaskRetained = liveViewport.querySelector('[data-shape-id="target"]') === originalMask &&
+        !document.querySelector(".card__v2-image-preview-scroll");
+    const beforeZoom = img.offsetWidth;
+    const liveZoomButton = live.controls.querySelector<HTMLButtonElement>('[data-zoom="in"]');
+    liveZoomButton.focus();
+    liveZoomButton.dispatchEvent(new MouseEvent("click", {bubbles: true, detail: 1}));
+    const liveZoomed = img.offsetWidth > beforeZoom && liveViewport.hasAttribute("data-image-preview-expanded");
+    const liveKeyboardFocus = document.activeElement === liveViewport;
+    live.destroy();
+    live.controls.remove();
+    liveViewport.replaceWith(layer);
+    const next = bindFlashcardV2ImageViewport(layer, img, undefined, undefined, review);
+    const nextExpanded = layer.parentElement.hasAttribute("data-image-preview-expanded");
+    review.setExpanded(false);
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    const liveClosed = !layer.parentElement.hasAttribute("data-image-preview-expanded") &&
+        getComputedStyle(next.controls.querySelector('[data-zoom="close"]')).display === "none";
+    next.destroy();
+    return {initialFit, autoFocused, maskedClone, originalStillMounted, closed, clip, inReview, enlarged, zoomed,
+        controlsVisible, liveMaskRetained, liveZoomed, liveKeyboardFocus, nextExpanded, liveClosed};
 };
 
 test("the enlarged review image preserves both masks and the group crop", async () => {
@@ -114,6 +144,12 @@ test("the enlarged review image preserves both masks and the group crop", async 
         assert.deepEqual(result.inReview, [120, 90, -24, -36]);
         assert.deepEqual(result.enlarged, [120, 90, 2]);
         assert.deepEqual(result.zoomed, [180, 135]);
+        assert.equal(result.controlsVisible, true);
+        assert.equal(result.liveMaskRetained, true);
+        assert.equal(result.liveZoomed, true);
+        assert.equal(result.liveKeyboardFocus, true);
+        assert.equal(result.nextExpanded, true);
+        assert.equal(result.liveClosed, true);
     } finally {
         rmSync(path, {recursive: true, force: true});
     }

@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "כלי ציור",
+	"flashcardImageLinkBlock": "קישור בלוק",
+	"flashcardImageUnlinkBlock": "ניתוק קישור לבלוק",
+	"flashcardPeekOtherMasks": "חשיפת האזורים האחרים",
+	"flashcardCoverOtherMasks": "כיסוי מחדש של האזורים האחרים",
 	"searchOtherMirrors": "מופעי מראה נוספים (${x})",
 	"searchResultCount": "נמצאו ${y} תוצאות ב־${x} מסמכים",
 	"flashcardImageSplitGroups": "פיצול קבוצות",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "תשובה",
 	"flashcardExcludeDeletedCards": "ללא כרטיסיות שנמחקו",
 	"ankiConnectNotebookUnset": "לא נבחרה מחברת",
-	"flashcardImageExplanationBlock": "מזהה בלוק ההסבר",
+	"flashcardImageExplanationBlock": "בלוק הסבר",
 	"flashcardImageUploadHint": "יש לבחור תמונה אחת, לגרור אותה לכאן או להדביק אותה",
 	"flashcardImageSequential": "חשיפת המסכות לפי הסדר",
 	"flashcardReviewDocumentTree": "חזרה על כרטיסים במסמך ובמסמכי המשנה שלו",

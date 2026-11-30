@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Drawing tools",
+	"flashcardImageLinkBlock": "Link block",
+	"flashcardImageUnlinkBlock": "Unlink block",
+	"flashcardPeekOtherMasks": "Uncover other areas",
+	"flashcardCoverOtherMasks": "Cover other areas",
 	"searchOtherMirrors": "Other mirrors (${x})",
 	"searchResultCount": "Found ${y} results in ${x} documents",
 	"flashcardImageSplitGroups": "Split groups",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Answer",
 	"flashcardExcludeDeletedCards": "Exclude deleted cards",
 	"ankiConnectNotebookUnset": "No notebook selected",
-	"flashcardImageExplanationBlock": "Explanation block ID",
+	"flashcardImageExplanationBlock": "Explanation block",
 	"flashcardImageUploadHint": "Choose, drop, or paste one image here",
 	"flashcardImageSequential": "Reveal masks one by one",
 	"flashcardReviewDocumentTree": "Review cards in this document and its subdocuments",

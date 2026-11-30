@@ -421,7 +421,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Type / in a paragraph and choose “Image occlusion”. Choose, drop, or paste an image in the dialog to insert it and open the mask editor. Select a mask to enter an optional typed answer. Search for an explanation block in a regular notebook or paste its ID. Revealing the mask checks your answer and shows the linked explanation. You can jump to the original block. Rate the card after revealing its last mask."
+					"Data": "Type / in a paragraph and choose “Image occlusion”. Choose, drop, or paste an image in the dialog to insert it and open the mask editor. Select a mask to enter an optional typed answer. Choose “Link block” to select an explanation from the current document or search regular notebooks. Use the arrow keys and Enter to select a result. The linked block’s summary appears with an unlink button. Revealing the mask checks your answer and shows the linked explanation. You can jump to the original block. Rate the card after revealing its last mask."
 				}
 			]
 		},
@@ -1567,7 +1567,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Adjust a new mask immediately by dragging it or its handles. With Select active, drag from an empty spot to select multiple masks. Use the toolbar next to the selection to merge, split, delete, or adjust the review area. In Settings, click a group number to jump to it. With the canvas focused, press V for Select, R for Rectangle, O for Ellipse, P for Polygon, or hold Space to pan. When revealing a group step by step, rate it after the last reveal. With local OCR configured, recognized text boxes can become masks."
+					"Data": "Adjust a new mask immediately by dragging it or its handles. With Select active, drag from an empty spot to select multiple masks. Use the toolbar next to the selection to merge, split, delete, or adjust the review area. In Settings, click a group number to jump to it. With the canvas focused, press V for Select, R for Rectangle, O for Ellipse, P for Polygon, or hold Space to pan. When revealing a group step by step, rate it after the last reveal. With local OCR configured, recognized text boxes can become masks. In a drawing mode, click an existing mask to select it. Hold Alt (Option on Mac) to start a new mask over an existing one. Wide windows show the three shape buttons, while narrow windows group them under “Drawing tools”."
 				}
 			]
 		},
@@ -1709,7 +1709,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "During image review, zoom while retaining masks or focus automatically. After showing the answer, temporarily reveal other masked areas as needed."
+					"Data": "During image review, choose “Uncover other areas” to uncover other groups on the question side. The current group stays covered until you reveal it. Click the image or its zoom button to review in full screen. Use Space to reveal and the number keys to rate."
 				}
 			]
 		},

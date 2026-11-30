@@ -1133,16 +1133,16 @@ const prepareImageOcclusions = (element: Element, model: IFlashcardV2RenderModel
         .filter(shape => !targetShapeIDs.has(shape.dataset.shapeId));
     const toggle = document.createElement("button");
     toggle.type = "button";
-    toggle.className = "b3-button b3-button--outline fn__none";
-    toggle.textContent = window.siyuan.languages.showAll;
-    toggle.setAttribute("aria-pressed", "false");
+    toggle.className = "b3-button b3-button--outline";
+    toggle.dataset.imageOtherMasks = "";
+    toggle.textContent = window.siyuan.languages.flashcardPeekOtherMasks;
     if (otherShapes.length && display) {
+        let uncovered = false;
         display.controls.appendChild(toggle);
         toggle.addEventListener("click", () => {
-            const hideMasks = toggle.getAttribute("aria-pressed") === "false";
-            otherShapes.forEach(shape => shape.classList.toggle("fn__none", hideMasks));
-            toggle.setAttribute("aria-pressed", String(hideMasks));
-            toggle.textContent = window.siyuan.languages[hideMasks ? "hideAll" : "showAll"];
+            uncovered = !uncovered;
+            otherShapes.forEach(shape => shape.classList.toggle("fn__none", uncovered));
+            toggle.textContent = window.siyuan.languages[uncovered ? "flashcardCoverOtherMasks" : "flashcardPeekOtherMasks"];
         });
     }
     const checkedAnswers: IFlashcardV2AnswerCheckResult[] = [];
@@ -1188,7 +1188,6 @@ const prepareImageOcclusions = (element: Element, model: IFlashcardV2RenderModel
                 return false;
             }
             hint.remove();
-            toggle.classList.remove("fn__none");
             return true;
         },
     };

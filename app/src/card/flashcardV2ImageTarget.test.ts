@@ -72,7 +72,8 @@ const render = (frontMode: string, stepOrder?: string[], selfCheck = false, edge
     const controller = runInNewContext(transpileModule(check + feedback + code +
         "\nprepareImageOcclusions(element, model, bindFlashcardV2ImageViewport, showExplanation);", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText, {
         document: {createElement: () => new ElementStub()},
-        window: {siyuan: {languages: {flashcardImageTarget: "Current answer", flashcardImageTargetTip: "Striped answer"}}},
+        window: {siyuan: {languages: {flashcardImageTarget: "Current answer", flashcardImageTargetTip: "Striped answer",
+            flashcardPeekOtherMasks: "Uncover other areas", flashcardCoverOtherMasks: "Cover other areas"}}},
         element: {querySelectorAll: () => [image], appendChild: (child: ElementStub) => parent.appendChild(child)}, model,
         showExplanation: (id: string) => explanations.push(id),
         bindFlashcardV2ImageViewport: (_wrapper: unknown, _image: unknown, target: unknown) => {
@@ -100,6 +101,14 @@ test("all-hidden mode marks every current shape accessibly and keeps other group
     assert.ok(hint);
     const label = wrapper.children.find(child => child.className === "card__v2-image-mask-label");
     assert.equal(label.textContent, "Region <A>");
+    const toggle = controls.children[0];
+    assert.doesNotMatch(toggle.className, /fn__none/);
+    assert.equal(toggle.textContent, "Uncover other areas");
+    toggle.listeners.get("click")();
+    assert.equal(toggle.textContent, "Cover other areas");
+    assert.match(shapes[3].className, /fn__none/);
+    assert.ok(shapes.slice(0, 3).every(shape => !shape.className.includes("fn__none")));
+    toggle.listeners.get("click")();
     controller.revealNext();
     assert.equal(label.removed, true);
     assert.ok(shapes.slice(0, 3).every(shape => shape.className.includes("--revealed") && shape.attributes["aria-hidden"] === "true"));

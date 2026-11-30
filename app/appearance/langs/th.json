@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "เครื่องมือวาด",
+	"flashcardImageLinkBlock": "เชื่อมโยงบล็อก",
+	"flashcardImageUnlinkBlock": "ยกเลิกการเชื่อมโยงบล็อก",
+	"flashcardPeekOtherMasks": "เปิดส่วนอื่น",
+	"flashcardCoverOtherMasks": "ปิดบังส่วนอื่นอีกครั้ง",
 	"searchOtherMirrors": "มิเรอร์อื่น (${x})",
 	"searchResultCount": "พบ ${y} ผลลัพธ์ใน ${x} เอกสาร",
 	"flashcardImageSplitGroups": "แยกกลุ่ม",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "คำตอบ",
 	"flashcardExcludeDeletedCards": "ไม่รวมบัตรที่ลบแล้ว",
 	"ankiConnectNotebookUnset": "ไม่ได้เลือกสมุดบันทึก",
-	"flashcardImageExplanationBlock": "รหัสบล็อกคำอธิบาย",
+	"flashcardImageExplanationBlock": "บล็อกคำอธิบาย",
 	"flashcardImageUploadHint": "เลือก ลากมาวาง หรือวางภาพหนึ่งภาพที่นี่",
 	"flashcardImageSequential": "เปิดส่วนปิดบังทีละส่วน",
 	"flashcardReviewDocumentTree": "ทบทวนการ์ดในเอกสารนี้และเอกสารย่อย",

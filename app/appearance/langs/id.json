@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Alat gambar",
+	"flashcardImageLinkBlock": "Tautkan blok",
+	"flashcardImageUnlinkBlock": "Lepaskan tautan blok",
+	"flashcardPeekOtherMasks": "Buka area lain",
+	"flashcardCoverOtherMasks": "Tutup kembali area lain",
 	"searchOtherMirrors": "Cerminan lain (${x})",
 	"searchResultCount": "Ditemukan ${y} hasil dalam ${x} dokumen",
 	"flashcardImageSplitGroups": "Pisahkan grup",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Jawaban",
 	"flashcardExcludeDeletedCards": "Kecualikan kartu yang dihapus",
 	"ankiConnectNotebookUnset": "Belum ada buku catatan yang dipilih",
-	"flashcardImageExplanationBlock": "ID blok penjelasan",
+	"flashcardImageExplanationBlock": "Blok penjelasan",
 	"flashcardImageUploadHint": "Pilih, letakkan, atau tempel satu gambar di sini",
 	"flashcardImageSequential": "Buka penutup satu per satu",
 	"flashcardReviewDocumentTree": "Ulas kartu dalam dokumen ini dan subdokumennya",

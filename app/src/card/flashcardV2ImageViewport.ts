@@ -5,7 +5,7 @@ import {isFlashcardV2ImageRegion, type IFlashcardV2ImageRegion} from "./flashcar
 const focusedReviews = new WeakSet<Element>();
 
 export const bindFlashcardV2Pinch = (element: HTMLElement, cancelSingle: () => void,
-    update: (scale: number, x: number, y: number, dx: number, dy: number) => void) => {
+    update: (scale: number, x: number, y: number, dx: number, dy: number) => void, active = () => true) => {
     const points = new Map<number, {x: number, y: number}>();
     const measure = () => {
         const [first, second] = points.values();
@@ -19,7 +19,7 @@ export const bindFlashcardV2Pinch = (element: HTMLElement, cancelSingle: () => v
         event.stopImmediatePropagation();
     };
     element.addEventListener("pointerdown", event => {
-        if (event.pointerType !== "touch") {
+        if (event.pointerType !== "touch" || !active()) {
             return;
         }
         points.set(event.pointerId, {x: event.clientX, y: event.clientY});
@@ -82,30 +82,117 @@ const mountImageRegion = (layer: HTMLElement, image: HTMLImageElement, region: I
     };
 };
 
+export interface IFlashcardV2ImageReview {
+    setExpanded: (expanded: boolean) => void;
+}
+
+const bindImageZoom = (viewport: HTMLElement, content: HTMLElement, image: HTMLImageElement, controls: HTMLElement,
+    region?: ReturnType<typeof mountImageRegion>, active = () => true) => {
+    const zoomIn = controls.querySelector<HTMLButtonElement>('[data-zoom="in"]');
+    const zoomOut = controls.querySelector<HTMLButtonElement>('[data-zoom="out"]');
+    let zoom = 1;
+    let drag: {pointer: number, x: number, y: number, left: number, top: number} | undefined;
+    const layout = () => {
+        const aspect = image.naturalWidth / image.naturalHeight;
+        if (Number.isFinite(aspect) && aspect > 0) {
+            if (region) {
+                region.layout(region.fitWidth(viewport.clientWidth, viewport.clientHeight) * zoom);
+            } else {
+                const width = Math.min(image.naturalWidth, viewport.clientWidth, viewport.clientHeight * aspect);
+                image.style.width = `${Math.floor(width * zoom)}px`;
+            }
+        }
+        zoomIn.disabled = zoom >= 8;
+        zoomOut.disabled = zoom <= 1;
+    };
+    const zoomTo = (value: number, x = viewport.clientWidth / 2, y = viewport.clientHeight / 2) => {
+        const oldWidth = content.offsetWidth;
+        const oldHeight = content.offsetHeight;
+        const pointX = (viewport.scrollLeft + x - content.offsetLeft) / Math.max(1, oldWidth);
+        const pointY = (viewport.scrollTop + y - content.offsetTop) / Math.max(1, oldHeight);
+        zoom = Math.max(1, Math.min(8, value));
+        layout();
+        viewport.scrollLeft = content.offsetLeft + pointX * content.offsetWidth - x;
+        viewport.scrollTop = content.offsetTop + pointY * content.offsetHeight - y;
+    };
+    controls.querySelector('[data-zoom="fit"]').addEventListener("click", () => zoomTo(1));
+    zoomIn.addEventListener("click", () => zoomTo(zoom * 1.5));
+    zoomOut.addEventListener("click", () => zoomTo(zoom / 1.5));
+    viewport.addEventListener("wheel", (event) => {
+        if (active() && (event.ctrlKey || event.metaKey)) {
+            event.preventDefault();
+            const rect = viewport.getBoundingClientRect();
+            zoomTo(zoom * (event.deltaY < 0 ? 1.25 : .8), event.clientX - rect.left, event.clientY - rect.top);
+        }
+        if (active() && event.shiftKey && !event.ctrlKey && !event.metaKey && event.deltaX === 0) {
+            event.preventDefault();
+            viewport.scrollLeft += event.deltaY;
+        }
+    }, {passive: false});
+    bindFlashcardV2Pinch(viewport, () => { drag = undefined; }, (scale, x, y, dx, dy) => {
+        if (!active()) { return; }
+        const rect = viewport.getBoundingClientRect();
+        zoomTo(zoom * scale, x - rect.left, y - rect.top);
+        viewport.scrollLeft -= dx;
+        viewport.scrollTop -= dy;
+    }, active);
+    viewport.addEventListener("pointerdown", (event) => {
+        if (active() && event.button === 0 && zoom > 1) {
+            drag = {pointer: event.pointerId, x: event.clientX, y: event.clientY,
+                left: viewport.scrollLeft, top: viewport.scrollTop};
+            viewport.setPointerCapture(event.pointerId);
+        }
+    });
+    viewport.addEventListener("pointermove", (event) => {
+        if (drag?.pointer === event.pointerId) {
+            viewport.scrollLeft = drag.left + drag.x - event.clientX;
+            viewport.scrollTop = drag.top + drag.y - event.clientY;
+        }
+    });
+    viewport.addEventListener("lostpointercapture", () => { drag = undefined; });
+    return {layout, reset: () => { zoom = 1; }};
+};
+
 export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLImageElement,
     target: {left: number, top: number, right: number, bottom: number} | undefined,
-    visibleRegion?: IFlashcardV2ImageRegion) => {
+    visibleRegion?: IFlashcardV2ImageRegion, review?: IFlashcardV2ImageReview) => {
     const lang = window.siyuan.languages;
     const region = isFlashcardV2ImageRegion(visibleRegion) ? visibleRegion : undefined;
-    const session = wrapper.closest(".card__v2-session");
+    const session = wrapper.closest<HTMLElement>(".card__v2-session");
     const card = wrapper.closest(".card__block");
     const inlineViewport = document.createElement("span");
     inlineViewport.className = "card__v2-image-review-scroll";
+    if (review) {
+        inlineViewport.tabIndex = -1;
+        image.draggable = false;
+    }
     wrapper.insertAdjacentElement("beforebegin", inlineViewport);
     inlineViewport.appendChild(wrapper);
     const inlineRegion = region && mountImageRegion(wrapper, image, region);
     const controls = document.createElement("div");
     controls.className = "card__v2-image-review-controls";
     controls.innerHTML = `<button type="button" data-zoom="open" class="b3-button b3-button--outline" aria-label="${escapeAttr(lang.zoomIn)}"><svg aria-hidden="true"><use xlink:href="#iconZoomIn"></use></svg></button>
-${target && session && !region ? `<button type="button" data-zoom="auto" class="b3-button b3-button--outline" aria-pressed="false">${lang.flashcardFocusImageMask}</button>` : ""}`;
+${target && session && !region ? `<button type="button" data-zoom="auto" class="b3-button b3-button--outline" aria-pressed="false">${lang.flashcardFocusImageMask}</button>` : ""}
+${review ? `<button type="button" data-zoom="close" class="b3-button b3-button--outline fn__none">${lang.exitFullscreen}</button>
+<button type="button" data-zoom="out" class="b3-button b3-button--outline fn__none" aria-label="${escapeAttr(lang.zoomOut)}"><svg aria-hidden="true"><use xlink:href="#iconZoomOut"></use></svg></button>
+<button type="button" data-zoom="fit" class="b3-button b3-button--outline fn__none">${lang.fitImage}</button>
+<button type="button" data-zoom="in" class="b3-button b3-button--outline fn__none" aria-label="${escapeAttr(lang.zoomIn)}"><svg aria-hidden="true"><use xlink:href="#iconZoomIn"></use></svg></button>` : ""}`;
     inlineViewport.insertAdjacentElement("afterend", controls);
+    const openButton = controls.querySelector<HTMLButtonElement>('[data-zoom="open"]');
+    const closeButton = controls.querySelector<HTMLButtonElement>('[data-zoom="close"]');
     const focusButton = controls.querySelector<HTMLButtonElement>('[data-zoom="auto"]');
+    const expanded = () => !!review && session.hasAttribute("data-image-review-expanded");
+    const liveZoom = review && bindImageZoom(inlineViewport, inlineRegion?.frame || wrapper, image, controls, inlineRegion, expanded);
     const originalWidth = image.style.width;
     const originalHeight = image.style.height;
     const fitInline = () => {
         const height = (card?.clientHeight || 0) - controls.offsetHeight - 30;
         if (height > 0) {
             inlineViewport.style.setProperty("--card-image-height", `${height}px`);
+        }
+        if (expanded()) {
+            liveZoom.layout();
+            return;
         }
         if (inlineRegion) {
             if (image.naturalWidth && image.naturalHeight) {
@@ -137,6 +224,33 @@ ${target && session && !region ? `<button type="button" data-zoom="auto" class="
     };
     const inlineSize = new ResizeObserver(fitInline);
     inlineSize.observe(card || inlineViewport);
+    const syncExpanded = () => {
+        const enabled = expanded();
+        inlineViewport.toggleAttribute("data-image-preview-expanded", enabled);
+        openButton.classList.toggle("fn__none", enabled);
+        focusButton?.classList.toggle("fn__none", enabled);
+        controls.querySelectorAll('[data-zoom="close"], [data-zoom="fit"], [data-zoom="out"], [data-zoom="in"]').forEach(button => {
+            button.classList.toggle("fn__none", !enabled);
+        });
+        if (!enabled) {
+            liveZoom.reset();
+            inlineViewport.scrollTo(0, 0);
+        }
+        fitInline();
+    };
+    const reviewMode = review && new MutationObserver(syncExpanded);
+    if (reviewMode) {
+        reviewMode.observe(session, {attributeFilter: ["data-image-review-expanded"]});
+        syncExpanded();
+        controls.addEventListener("click", event => {
+            if (event.detail && expanded()) { inlineViewport.focus({preventScroll: true}); }
+        });
+        closeButton.addEventListener("click", () => {
+            review.setExpanded(false);
+            syncExpanded();
+            openButton.focus({preventScroll: true});
+        });
+    }
     image.addEventListener("load", fitInline);
     focusButton?.addEventListener("click", () => {
         if (focusedReviews.has(session)) {
@@ -153,7 +267,15 @@ ${target && session && !region ? `<button type="button" data-zoom="auto" class="
         if (!wrapper.isConnected || preview) {
             return;
         }
-        const size = new ResizeObserver(() => layout());
+        if (review) {
+            if (!expanded()) {
+                review.setExpanded(true);
+                syncExpanded();
+                inlineViewport.focus({preventScroll: true});
+            }
+            return;
+        }
+        const size = new ResizeObserver(() => zoom.layout());
         const dialog = new AdaptiveDialog({
             title: lang.flashcardImageOcclusion,
             width: "100vw",
@@ -182,72 +304,12 @@ ${target && session && !region ? `<button type="button" data-zoom="auto" class="
         viewport.appendChild(clone);
         const previewRegion = region && mountImageRegion(clone, previewImage, region);
         const previewContent = previewRegion?.frame || clone;
-        const zoomIn = dialog.element.querySelector<HTMLButtonElement>('[data-zoom="in"]');
-        const zoomOut = dialog.element.querySelector<HTMLButtonElement>('[data-zoom="out"]');
-        let zoom = 1;
-        let drag: {pointer: number, x: number, y: number, left: number, top: number} | undefined;
-        const layout = () => {
-            const aspect = previewImage.naturalWidth / previewImage.naturalHeight;
-            if (Number.isFinite(aspect) && aspect > 0) {
-                if (previewRegion) {
-                    previewRegion.layout(previewRegion.fitWidth(viewport.clientWidth, viewport.clientHeight) * zoom);
-                } else {
-                    const width = Math.min(previewImage.naturalWidth, viewport.clientWidth, viewport.clientHeight * aspect);
-                    previewImage.style.width = `${Math.floor(width * zoom)}px`;
-                }
-            }
-            zoomIn.disabled = zoom >= 8;
-            zoomOut.disabled = zoom <= 1;
-        };
-        const zoomTo = (value: number, x = viewport.clientWidth / 2, y = viewport.clientHeight / 2) => {
-            const oldWidth = previewContent.offsetWidth;
-            const oldHeight = previewContent.offsetHeight;
-            const pointX = (viewport.scrollLeft + x - previewContent.offsetLeft) / Math.max(1, oldWidth);
-            const pointY = (viewport.scrollTop + y - previewContent.offsetTop) / Math.max(1, oldHeight);
-            zoom = Math.max(1, Math.min(8, value));
-            layout();
-            viewport.scrollLeft = previewContent.offsetLeft + pointX * previewContent.offsetWidth - x;
-            viewport.scrollTop = previewContent.offsetTop + pointY * previewContent.offsetHeight - y;
-        };
-        previewImage.addEventListener("load", layout, {once: true});
+        const zoom = bindImageZoom(viewport, previewContent, previewImage, dialog.element, previewRegion);
+        previewImage.addEventListener("load", zoom.layout, {once: true});
         size.observe(viewport);
-        dialog.element.querySelector('[data-zoom="fit"]').addEventListener("click", () => zoomTo(1));
-        zoomIn.addEventListener("click", () => zoomTo(zoom * 1.5));
-        zoomOut.addEventListener("click", () => zoomTo(zoom / 1.5));
-        viewport.addEventListener("wheel", (event) => {
-            if (event.ctrlKey || event.metaKey) {
-                event.preventDefault();
-                const rect = viewport.getBoundingClientRect();
-                zoomTo(zoom * (event.deltaY < 0 ? 1.25 : .8), event.clientX - rect.left, event.clientY - rect.top);
-            }
-            if (event.shiftKey && !event.ctrlKey && !event.metaKey && event.deltaX === 0) {
-                event.preventDefault();
-                viewport.scrollLeft += event.deltaY;
-            }
-        }, {passive: false});
-        bindFlashcardV2Pinch(viewport, () => { drag = undefined; }, (scale, x, y, dx, dy) => {
-            const rect = viewport.getBoundingClientRect();
-            zoomTo(zoom * scale, x - rect.left, y - rect.top);
-            viewport.scrollLeft -= dx;
-            viewport.scrollTop -= dy;
-        });
-        viewport.addEventListener("pointerdown", (event) => {
-            if (event.button === 0 && zoom > 1) {
-                drag = {pointer: event.pointerId, x: event.clientX, y: event.clientY,
-                    left: viewport.scrollLeft, top: viewport.scrollTop};
-                viewport.setPointerCapture(event.pointerId);
-            }
-        });
-        viewport.addEventListener("pointermove", (event) => {
-            if (drag?.pointer === event.pointerId) {
-                viewport.scrollLeft = drag.left + drag.x - event.clientX;
-                viewport.scrollTop = drag.top + drag.y - event.clientY;
-            }
-        });
-        viewport.addEventListener("lostpointercapture", () => { drag = undefined; });
-        layout();
+        zoom.layout();
     };
-    controls.querySelector('[data-zoom="open"]').addEventListener("click", open);
+    openButton.addEventListener("click", open);
     image.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -261,6 +323,7 @@ ${target && session && !region ? `<button type="button" data-zoom="auto" class="
         },
         destroy: () => {
             inlineSize.disconnect();
+            reviewMode?.disconnect();
             image.removeEventListener("load", fitInline);
             preview?.destroy();
         },

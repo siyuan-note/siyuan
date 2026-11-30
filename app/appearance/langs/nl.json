@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "Tekengereedschap",
+	"flashcardImageLinkBlock": "Blok koppelen",
+	"flashcardImageUnlinkBlock": "Blok ontkoppelen",
+	"flashcardPeekOtherMasks": "Andere gebieden onthullen",
+	"flashcardCoverOtherMasks": "Andere gebieden opnieuw bedekken",
 	"searchOtherMirrors": "Overige spiegelingen (${x})",
 	"searchResultCount": "${y} resultaten in ${x} documenten",
 	"flashcardImageSplitGroups": "Groepen splitsen",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "Antwoord",
 	"flashcardExcludeDeletedCards": "Verwijderde kaarten uitsluiten",
 	"ankiConnectNotebookUnset": "Geen notitieboek geselecteerd",
-	"flashcardImageExplanationBlock": "ID van het uitlegblok",
+	"flashcardImageExplanationBlock": "Uitlegblok",
 	"flashcardImageUploadHint": "Kies, sleep of plak hier één afbeelding",
 	"flashcardImageSequential": "Maskers één voor één onthullen",
 	"flashcardReviewDocumentTree": "Kaarten in dit document en zijn subdocumenten herhalen",

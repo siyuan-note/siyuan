@@ -1,4 +1,9 @@
 {
+	"flashcardImageDrawingTools": "描画ツール",
+	"flashcardImageLinkBlock": "ブロックをリンク",
+	"flashcardImageUnlinkBlock": "ブロックのリンクを解除",
+	"flashcardPeekOtherMasks": "他の範囲を表示",
+	"flashcardCoverOtherMasks": "他の範囲を再度隠す",
 	"searchOtherMirrors": "ほかのミラー（${x} 件）",
 	"searchResultCount": "${x} 件のドキュメントに ${y} 件の結果",
 	"flashcardImageSplitGroups": "グループを分割",
@@ -29,7 +34,7 @@
 	"flashcardManagementAnswer": "答え",
 	"flashcardExcludeDeletedCards": "削除済みカードを除く",
 	"ankiConnectNotebookUnset": "ノートブック未選択",
-	"flashcardImageExplanationBlock": "解説ブロックの ID",
+	"flashcardImageExplanationBlock": "解説ブロック",
 	"flashcardImageUploadHint": "画像を1枚選択、ドロップ、または貼り付け",
 	"flashcardImageSequential": "マスクを順番に表示",
 	"flashcardReviewDocumentTree": "このドキュメントと子ドキュメントのカードを復習",

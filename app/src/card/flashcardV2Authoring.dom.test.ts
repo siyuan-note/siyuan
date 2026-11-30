@@ -711,7 +711,17 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
             return [selector, props.height, props.display, props.gridTemplateRows, props.flex];
         }) : undefined;
         const docked = options.getBoundingClientRect().left >= view.getBoundingClientRect().right;
+        const toolbar = doc.querySelector(".card__v2-image-tools");
+        const drawing = [...toolbar.querySelectorAll('[data-image-tool="rectangle"], [data-image-tool="ellipse"], [data-image-tool="polygon"], [data-type="imageDrawingTools"]')]
+            .filter(button => win.getComputedStyle(button).display !== "none");
+        const drawingTools = drawing.map((button: HTMLElement) => button.dataset.imageTool || button.dataset.type);
+        const toolRects = drawing.map(button => button.getBoundingClientRect());
+        const toolsAligned = toolRects.every((rect, index) => rect.top === toolRects[0].top &&
+            (index === 0 || rect.left - toolRects[index - 1].right >= 4));
         const dialog = doc.querySelector(".card__v2-advanced-dialog");
+        const optionBounds = options.getBoundingClientRect();
+        const backgroundInset = optionBounds.left >= dialog.getBoundingClientRect().left + 8 &&
+            optionBounds.right <= dialog.getBoundingClientRect().right - 8;
         dialog.setAttribute("data-image-expanded", "");
         const inAppFullWidth = Math.abs(dialog.getBoundingClientRect().width - width) < 1;
 
@@ -728,7 +738,8 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
         doc.body.style.setProperty("--b3-toolbar-left-mac", "72px");
         const macInset = parseFloat(win.getComputedStyle(header).paddingLeft);
         frame.remove();
-        return {imagePositionStable, docked, inAppFullWidth, rightAligned, windowsInset, detachedInset, macInset,
+        return {imagePositionStable, docked, inAppFullWidth, rightAligned, windowsInset, detachedInset, macInset, drawingTools, toolsAligned,
+            backgroundInset,
             ...(!imagePositionStable ? {before, after, layout} : {})};
     };
     return [await render(1100), await render(390)];
@@ -750,7 +761,8 @@ test("image editor keeps the canvas stationary and fullscreen toolbars reserve w
     const result = await runInAuthoringBrowser("(" + imageEditorLayoutCase.toString() + ")(" +
         JSON.stringify(css) + "," + JSON.stringify(fixture) + ");");
     assert.deepEqual(result, [true, false].map(docked => ({imagePositionStable: true, docked, inAppFullWidth: true,
-        rightAligned: true, windowsInset: 136.5, detachedInset: 168, macInset: 72})));
+        rightAligned: true, windowsInset: 136.5, detachedInset: 168, macInset: 72, toolsAligned: true, backgroundInset: true,
+        drawingTools: docked ? ["rectangle", "ellipse", "polygon"] : ["imageDrawingTools"]})));
 });
 
 const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: string) => {
@@ -773,17 +785,22 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
             }
         }},
         "../protyle/hint/searchRef": {searchRef: ({k}: {k: string}) => new Promise(resolve => { replies[k] = resolve; })},
+        "../util/fetch": {fetchSyncPost: async (url: string) => ({code: 0, data: url.endsWith("getBlockInfo") ?
+            {rootID: "page", box: "plain", rootTitle: "Current document"} : url.endsWith("getFullHPathByID") ? "/Notebook/Page" :
+                {content: '<div data-type="NodeParagraph" data-node-id="block"><div contenteditable="true">Current block</div></div>'}})},
         "../util/pathName": {isEncryptedBox: (id: string) => id === "encrypted"},
     };
     Object.assign(window, {siyuan: {languages: {search: "Search", emptyContent: "Empty"}},
-        DOMPurify: {sanitize: (input: string) => input.replace(/<\/?mark>/g, "")}});
+        DOMPurify: {sanitize: (input: string) => input}});
     const run = (source: string, exports: object) => new Function("exports", "require", source)(exports,
         (path: string) => dependencies[path]);
     run(searchSource, searchModule);
     run(outlineSource, outlineModule);
     (searchModule as typeof import("./flashcardV2ImageControls")).openFlashcardImageExplanationSearch(
-        (id, summary) => selected.push(id, summary));
+        "image-source", (id, summary) => selected.push(id, summary));
     const input = dialog.querySelector("input");
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const currentCandidates = [...dialog.querySelectorAll("button")].map(button => button.firstElementChild.textContent);
     const query = async (value: string) => {
         input.value = value;
         input.dispatchEvent(new Event("input"));
@@ -796,9 +813,12 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
         {id: "public", box: "plain", content: "Pick <mark>this</mark>", hPath: "/Page"},
     ]});
     replies.first({blocks: [{id: "stale", box: "plain", content: "stale"}]});
-    await Promise.resolve();
+    await new Promise(resolve => setTimeout(resolve, 0));
     const buttons = dialog.querySelectorAll("button");
-    buttons[0]?.click();
+    const highlight = dialog.querySelector("mark")?.textContent;
+    input.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
+    const focusedResult = document.activeElement === buttons[0];
+    input.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));
 
     const root = document.createElement("div");
     root.className = "protyle";
@@ -814,7 +834,7 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
     const drewOutline = pixels?.some((value, index) => index % 4 === 3 && value > 0) ?? false;
     const keptOutOfEditableDOM = !root.contains(outline);
     controller.abort();
-    return {count: buttons.length, selected, drewOutline, keptOutOfEditableDOM,
+    return {count: buttons.length, currentCandidates, highlight, focusedResult, selected, drewOutline, keptOutOfEditableDOM,
         cleared: !document.querySelector(".card__v2-image-outline")};
 };
 
@@ -822,6 +842,7 @@ test("image mask explanations ignore stale and encrypted search results and outl
     const result = await runInAuthoringBrowser("(" + imageAuthoringAuxiliaryCase.toString() + ")(" +
         JSON.stringify(authoringSource("flashcardV2ImageControls.ts")) + "," +
         JSON.stringify(authoringSource("flashcardV2ImageOutline.ts")) + ");");
-    assert.deepEqual(result, {count: 1, selected: ["public", "Pick this"], drewOutline: true,
+    assert.deepEqual(result, {count: 1, currentCandidates: ["/Notebook/Page", "Current block"], highlight: "this", focusedResult: true,
+        selected: ["public", "Pick this"], drewOutline: true,
         keptOutOfEditableDOM: true, cleared: true});
 });

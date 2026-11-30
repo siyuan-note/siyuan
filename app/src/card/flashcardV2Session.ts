@@ -21,7 +21,7 @@ import {
     openFlashcardV2InlineEditor,
 } from "./flashcardV2InlineEditor";
 import {openMobileReferencedBlock} from "../mobile/util/openReference";
-import {fetchPost} from "../util/fetch";
+import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
 import {isBrowser, isMobile} from "../util/functions";
 import {genUUID} from "../util/genID";
@@ -400,7 +400,7 @@ const referenceHTML = (references: IFlashcardV2SourceReference[], doms: Record<s
 const loadFlashcardV2DOMs = (model: IFlashcardV2RenderModel, references: IFlashcardV2SourceReference[],
     callback: (doms: Record<string, string>) => void) => {
     const blockIDs = references.map((reference) => reference.entityID);
-    let headingRequest: ReturnType<typeof fetchPost> | undefined;
+    let supplementalRequest: Promise<void> | undefined;
     return fetchPost("/api/block/getBlockDOMs", {ids: blockIDs}, (response) => {
         const doms = response.data as Record<string, string>;
         if (model.schema?.builtinType === "block-flashcard" && references.length === 1) {
@@ -411,15 +411,32 @@ const loadFlashcardV2DOMs = (model: IFlashcardV2RenderModel, references: IFlashc
                 .find((element) => element.dataset.nodeId === blockID);
             if (sourceElement && shouldLoadFlashcardV2HeadingChildren(
                 sourceElement.getAttribute("data-type"), sourceElement.getAttribute("fold"), window.siyuan.config.flashcard.heading)) {
-                headingRequest = fetchPost("/api/block/getHeadingChildrenDOM", {
+                supplementalRequest = fetchPost("/api/block/getHeadingChildrenDOM", {
                     id: blockID,
                     removeFoldAttr: true,
                 }, (headingResponse) => callback({[blockID]: headingResponse.data as string}));
                 return;
             }
+            if (!sourceElement && Object.hasOwn(doms, blockID) && window.siyuan.config.flashcard.mark) {
+                // 文档块的 DOM 只包含正文，富文本标题需要单独读取。
+                supplementalRequest = fetchSyncPost("/api/block/getDocTitle", {id: blockID}, undefined, false)
+                    .then(({code, data}) => {
+                        if (code !== 0 || data?.format !== "inline-ast") {
+                            return;
+                        }
+                        template.innerHTML = data.blockDOM;
+                        const title = template.content.querySelector("[data-document-title]");
+                        if (title?.querySelector('span[data-type~="mark"]')) {
+                            // 标题片段用于复习，点击时不能按正文块进入原地编辑。
+                            title.removeAttribute("data-node-id");
+                            doms[blockID] = title.outerHTML + doms[blockID];
+                        }
+                    }).catch(() => {}).then(() => callback(doms));
+                return;
+            }
         }
         callback(doms);
-    }).then(() => headingRequest);
+    }).then(() => supplementalRequest);
 };
 
 const flashcardV2PlainText = (value: string) => {

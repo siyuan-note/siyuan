@@ -217,7 +217,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " elements within content blocks are treated as fill-in-the-blank answers"
+									"Data": " elements are treated as fill-in-the-blank answers, including marks in the title when the entire document is used as a block flashcard"
 								}
 							]
 						}

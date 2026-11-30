@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "同時填入答案",
+	"flashcardSelectImageMask": "選取遮擋框 ${index}",
 	"flashcardImageDrawingTools": "繪圖工具",
 	"flashcardImageLinkBlock": "連結區塊",
 	"flashcardImageUnlinkBlock": "取消連結",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "開啟後蓋住其他遮擋區域以免洩題，關閉後可查看這些區域作為線索",
 	"flashcardImageShowMasks": "查看圖片遮擋",
 	"flashcardImageSearchExplanation": "搜尋解析區塊",
-	"flashcardImageSelectTool": "選取",
+	"flashcardImageSelectTool": "框選",
 	"flashcardTopLevelTag": "頂層標籤",
 	"flashcardBuriedCardsTip": "評分後，排程預設可將其他同源卡片延後至隔日。可使用「取消埋藏」恢復複習",
 	"flashcardCurrentCardTags": "目前卡片標籤",

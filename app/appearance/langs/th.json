@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "กรอกคำตอบด้วย",
+	"flashcardSelectImageMask": "เลือกส่วนปิดบัง ${index}",
 	"flashcardImageDrawingTools": "เครื่องมือวาด",
 	"flashcardImageLinkBlock": "เชื่อมโยงบล็อก",
 	"flashcardImageUnlinkBlock": "ยกเลิกการเชื่อมโยงบล็อก",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "ปิดพื้นที่อื่นไว้เพื่อไม่ให้เห็นคำตอบ ปิดตัวเลือกนี้เพื่อแสดงพื้นที่เหล่านั้นเป็นคำใบ้",
 	"flashcardImageShowMasks": "แสดงพื้นที่บดบังบนภาพ",
 	"flashcardImageSearchExplanation": "ค้นหาบล็อกคำอธิบาย",
-	"flashcardImageSelectTool": "เลือก",
+	"flashcardImageSelectTool": "ลากกรอบเลือก",
 	"flashcardTopLevelTag": "แท็กระดับบนสุด",
 	"flashcardBuriedCardsTip": "เมื่อให้คะแนนการ์ด การตั้งค่ากำหนดการอาจซ่อนการ์ดอื่นจากแหล่งเดียวกันจนถึงวันพรุ่งนี้ ยกเลิกการซ่อนเพื่อทบทวนการ์ดอีกครั้ง",
 	"flashcardCurrentCardTags": "แท็กของการ์ดปัจจุบัน",

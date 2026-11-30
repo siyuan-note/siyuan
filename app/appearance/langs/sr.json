@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Попуни и одговоре",
+	"flashcardSelectImageMask": "Изабери маску ${index}",
 	"flashcardImageDrawingTools": "Алатке за цртање",
 	"flashcardImageLinkBlock": "Повежи блок",
 	"flashcardImageUnlinkBlock": "Уклони везу са блоком",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Прекрива остале маскиране области да не открију одговоре. Искључите ову опцију да бисте их видели као наговештаје",
 	"flashcardImageShowMasks": "Прикажи маске слике",
 	"flashcardImageSearchExplanation": "Пронађи блок са објашњењем",
-	"flashcardImageSelectTool": "Изабери",
+	"flashcardImageSelectTool": "Избор оквиром",
 	"flashcardTopLevelTag": "Ознака највишег нивоа",
 	"flashcardBuriedCardsTip": "После оцењивања, подешавање распореда може сакрити остале картице из истог извора до сутра. Откријте картицу да бисте је поново прегледали",
 	"flashcardCurrentCardTags": "Ознаке тренутне картице",

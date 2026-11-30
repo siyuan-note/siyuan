@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Також заповнити відповіді",
+	"flashcardSelectImageMask": "Вибрати маску ${index}",
 	"flashcardImageDrawingTools": "Інструменти малювання",
 	"flashcardImageLinkBlock": "Пов’язати блок",
 	"flashcardImageUnlinkBlock": "Відв’язати блок",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Закриває решту замаскованих ділянок, щоб не розкрити відповіді. Вимкніть, щоб бачити їх як підказки",
 	"flashcardImageShowMasks": "Показати маски зображення",
 	"flashcardImageSearchExplanation": "Знайти блок із поясненням",
-	"flashcardImageSelectTool": "Вибрати",
+	"flashcardImageSelectTool": "Вибір рамкою",
 	"flashcardTopLevelTag": "Тег верхнього рівня",
 	"flashcardBuriedCardsTip": "Після оцінювання інші картки з того самого джерела можуть бути приховані до завтра відповідно до налаштувань розкладу. Скасуйте приховування, щоб знову повторювати картку",
 	"flashcardCurrentCardTags": "Теги поточної картки",

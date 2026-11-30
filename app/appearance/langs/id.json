@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Isi juga jawaban",
+	"flashcardSelectImageMask": "Pilih penutup ${index}",
 	"flashcardImageDrawingTools": "Alat gambar",
 	"flashcardImageLinkBlock": "Tautkan blok",
 	"flashcardImageUnlinkBlock": "Lepaskan tautan blok",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Menutup area lain agar jawaban tidak terlihat. Nonaktifkan agar area itu terlihat sebagai petunjuk",
 	"flashcardImageShowMasks": "Tampilkan penutup pada gambar",
 	"flashcardImageSearchExplanation": "Cari blok penjelasan",
-	"flashcardImageSelectTool": "Pilih",
+	"flashcardImageSelectTool": "Seleksi kotak",
 	"flashcardTopLevelTag": "Tag tingkat atas",
 	"flashcardBuriedCardsTip": "Setelah kartu dinilai, prasetel penjadwalan dapat menyembunyikan kartu lain dari sumber yang sama hingga besok. Tampilkan kembali kartu agar dapat diulas",
 	"flashcardCurrentCardTags": "Tag kartu saat ini",

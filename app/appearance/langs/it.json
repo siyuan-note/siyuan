@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Compila anche le risposte",
+	"flashcardSelectImageMask": "Seleziona maschera ${index}",
 	"flashcardImageDrawingTools": "Strumenti di disegno",
 	"flashcardImageLinkBlock": "Collega blocco",
 	"flashcardImageUnlinkBlock": "Scollega blocco",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Copre le altre aree mascherate per non svelare le risposte. Disattiva l’opzione per mostrarle come indizi",
 	"flashcardImageShowMasks": "Mostra le maschere dell’immagine",
 	"flashcardImageSearchExplanation": "Cerca un blocco di spiegazione",
-	"flashcardImageSelectTool": "Seleziona",
+	"flashcardImageSelectTool": "Selezione a riquadro",
 	"flashcardTopLevelTag": "Tag di primo livello",
 	"flashcardBuriedCardsTip": "Dopo la valutazione, il preset di pianificazione può nascondere fino a domani le altre carte della stessa sorgente. Dissotterra una carta per ripassarla di nuovo",
 	"flashcardCurrentCardTags": "Tag della carta corrente",

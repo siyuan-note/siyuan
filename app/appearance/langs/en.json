@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Also fill answers",
+	"flashcardSelectImageMask": "Select mask ${index}",
 	"flashcardImageDrawingTools": "Drawing tools",
 	"flashcardImageLinkBlock": "Link block",
 	"flashcardImageUnlinkBlock": "Unlink block",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Cover other masked areas to avoid revealing answers. Turn this off to show them as clues",
 	"flashcardImageShowMasks": "Show image masks",
 	"flashcardImageSearchExplanation": "Find an explanation block",
-	"flashcardImageSelectTool": "Select",
+	"flashcardImageSelectTool": "Marquee select",
 	"flashcardTopLevelTag": "Top-level tag",
 	"flashcardBuriedCardsTip": "Reviewing a card can hide other cards from the same source until tomorrow, depending on the scheduling preset. Use Unbury to make a card available again",
 	"flashcardCurrentCardTags": "Current card tags",

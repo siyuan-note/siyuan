@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "typescript";
-import {extendFlashcardV2ImageRegion, flashcardV2ImageRegionContains} from "./flashcardV2ImageRegion";
+import {extendFlashcardV2ImageRegion, flashcardImageOCRRegions, flashcardV2ImageRegionContains} from "./flashcardV2ImageRegion";
 
 class Control {
     value = "";
@@ -49,8 +49,9 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
     front = {newSource: false, showOther: false, saved: undefined as string | undefined}) => {
     const draws: number[][] = [];
     const messages: string[] = [];
+    const fills: string[] = [];
     const context = {beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, ellipse() {},
-        rect: (...values: number[]) => draws.push(values), fill() {}, stroke() {}, arc() {},
+        fillStyle: "", rect: (...values: number[]) => draws.push(values), fill() { fills.push(this.fillStyle); }, stroke() {}, arc() {},
         setTransform() {}, clearRect() {}, strokeRect() {}, fillRect() {}, save() {}, restore() {}, setLineDash() {},
         strokeText() {}, fillText() {}};
     const image = Object.assign(new Control(), {clientWidth: 600, clientHeight: 300, naturalWidth: 600, naturalHeight: 300, style: {width: ""},
@@ -65,24 +66,27 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
             viewport.scrollLeft = point.left;
             viewport.scrollTop = point.top;
         }});
-    const textInput = () => Object.assign(new Control(), {matches: () => true});
+    const textInput = () => Object.assign(new Control(), {matches: (selector: string) => selector.startsWith("input:not")});
     const labelInput = textInput();
-    const answerInput = textInput();
+    const answerInput = Object.assign(textInput(), {maxLength: 2048});
     const explanationSearch = new Control();
     const explanationUnlink = new Control();
     const explanationSummary = new Control();
     const tools = ["edit", "rectangle", "ellipse", "polygon", "pan"].map(imageTool => Object.assign(new Control(), {dataset: {imageTool}}));
     const groupLocations = new Control();
     const selectionTools = Object.assign(new Control(), {offsetWidth: 150, offsetHeight: 30, style: {left: "", top: ""}});
+    const markers = new Set<Control>();
+    const maskControls = Object.assign(new Control(), {append: (...nodes: Control[]) => nodes.forEach(node => markers.add(node))});
     const imageDialog = new Control();
     const controls = new Map<string, Control>([["img", image], ["canvas", canvas], [".card__v2-image-viewport", viewport]]);
     for (const key of ["imageGroup", "imageFrontMode", "finishPolygon", "undoImageShape", "deleteImageShape",
-        "zoomImageIn", "zoomImageOut", "resetImageZoom", "selectImageShapes", "mergeImageShapes", "splitImageShapes",
-        "actualImageSize", "fullscreenImageEditor", "drawImageRegion", "resetImageRegion"]) {
+        "zoomImageIn", "zoomImageOut", "resetImageZoom", "mergeImageShapes", "splitImageShapes",
+        "actualImageSize", "fullscreenImageEditor", "drawImageRegion", "resetImageRegion", "recognizeImageMasks", "recognizeImageAnswers"]) {
         controls.set(`[data-type="${key}"]`, new Control());
     }
     controls.set('[data-type="imageGroupLocations"]', groupLocations);
     controls.set(".card__v2-image-selection-tools", selectionTools);
+    controls.set(".card__v2-image-mask-controls", maskControls);
     const fields = new Map([["input", labelInput], ['[data-type="imageMaskAnswer"]', answerInput],
         ['[data-type="searchImageExplanation"]', explanationSearch], ['[data-type="unlinkImageExplanation"]', explanationUnlink],
         ['[data-type="imageExplanationSummary"]', explanationSummary]]);
@@ -95,9 +99,12 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
         querySelector: (selector: string) => orderControls.get(selector),
     }));
     const window = Object.assign(new Control(), {devicePixelRatio: 2, innerHeight: 900,
-        siyuan: {languages: {flashcardImageRegionMustContainMasks: "Include every mask"},
+        siyuan: {languages: {flashcardImageRegionMustContainMasks: "Include every mask", flashcardSelectImageMask: "Select mask ${index}"},
             config: {flashcard: {showOtherImageMasks: front.showOther}}}});
-    const document = new Control();
+    const document = Object.assign(new Control(), {createElement: () => {
+        const node = Object.assign(new Control(), {style: {left: "", top: ""}, remove: () => { markers.delete(node); }});
+        return node;
+    }});
     let resize: () => void;
     let disconnected = false;
     let cancelled = false;
@@ -120,7 +127,13 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
         bindFlashcardV2Pinch: () => {}, escapeAttr: (value: string) => value, genUUID: () => `generated-${++id}`,
         openFlashcardImageExplanationSearch: (_source: string, select: (id: string, summary: string) => void) =>
             select("20261128123000-abcdefg", "Explanation"),
-        extendFlashcardV2ImageRegion, flashcardV2ImageRegionContains,
+        extendFlashcardV2ImageRegion, flashcardImageOCRRegions, flashcardV2ImageRegionContains,
+        fetchPost: (url: string, request: {localOnly: boolean}, callback: (value: object) => void) => {
+            assert.equal(url, "/api/asset/ocr");
+            assert.equal(request.localOnly, true);
+            callback({data: {ocrJSON: [{level: "5", page_num: "1", left: "300", top: "60", width: "120", height: "50", text: " Mercury "}]}});
+            return Promise.resolve();
+        },
         showMessage: (value: string) => messages.push(value),
         requestAnimationFrame: (callback: () => void) => { frame = callback; return 1; },
         cancelAnimationFrame: () => { cancelled = true; },
@@ -133,9 +146,9 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
             disconnect() { disconnected = true; }
         },
     });
-    return {editor, image, canvas, draws, window, document, viewport, labelInput, answerInput, explanationSearch, explanationUnlink,
+    return {editor, image, canvas, draws, fills, window, document, viewport, labelInput, answerInput, explanationSearch, explanationUnlink,
         explanationSummary, messages, orderControls,
-        groupLocations, selectionTools, imageDialog, tools,
+        groupLocations, selectionTools, imageDialog, tools, markers, maskControls,
         chooseTool: (tool: string) => tools.find(button => button.dataset.imageTool === tool).emit("click"),
         control: (key: string) => controls.get('[data-type="' + key + '"]'), frame: () => frame(), resize: () => resize(),
         disconnected: () => disconnected, cancelled: () => cancelled};
@@ -206,7 +219,6 @@ test("a group crop must cover its masks, grows when they move, and can be reset 
         state.canvas.emit("pointerup", pointer(endX, endY));
     };
     const region = () => state.editor.getConfig().groups[0].visibleRegion;
-    state.chooseTool("edit");
     drag(.25, .4, .25, .4);
     click("drawImageRegion");
     drag(.2, .25, .35, .5);
@@ -281,8 +293,10 @@ test("destroy removes global hooks and prevents pending resize or animation call
 test("editing keeps the existing shape and group IDs and deletion is undoable", () => {
     const state = setup();
     state.frame();
-    state.chooseTool("edit");
+    assert.equal(state.tools.find(tool => tool.dataset.imageTool === "rectangle").getAttribute("aria-pressed"), "true");
     const at = (x: number, y: number) => ({clientX: 20 + x * 480, clientY: 30 + y * 240, pointerId: 1, button: 0});
+    state.canvas.emit("pointerdown", at(.25, .4));
+    state.canvas.emit("pointerup", at(.25, .4));
     state.canvas.emit("pointerdown", at(.25, .4));
     state.canvas.emit("pointerup", at(.35, .5));
     const moved = state.editor.getConfig();
@@ -328,8 +342,6 @@ test("merging uses the active group ID and splitting assigns new IDs to the othe
     state.canvas.emit("pointerdown", at(.6, .2));
     state.canvas.emit("pointerup", at(.9, .5));
     const added = state.editor.getConfig().groups[1];
-    state.chooseTool("edit");
-    state.canvas.emit("pointerdown", at(.75, .35, true));
     state.canvas.emit("pointerdown", at(.2, .3, true));
     state.control("mergeImageShapes").emit("click");
     const merged = state.editor.getConfig();
@@ -346,7 +358,7 @@ test("merging uses the active group ID and splitting assigns new IDs to the othe
     state.editor.destroy();
 });
 
-test("canvas tools support immediate adjustment, marquee selection, and group location", () => {
+test("canvas tools support immediate adjustment, marquee selection from a mask, and group location", () => {
     const state = setup();
     state.frame();
     const key = (value: string) => {
@@ -372,7 +384,7 @@ test("canvas tools support immediate adjustment, marquee selection, and group lo
     assert.equal(state.editor.getConfig().shapes.length, 2);
     assert.ok(Math.abs(state.editor.getConfig().shapes[1].x - .65) < 1e-9);
     key("v");
-    drag(.05, .05, .95, .9);
+    drag(.15, .25, .95, .9);
     assert.equal(state.control("mergeImageShapes").disabled, false);
     state.control("mergeImageShapes").emit("click");
     const [group] = state.editor.getConfig().groups;
@@ -381,6 +393,52 @@ test("canvas tools support immediate adjustment, marquee selection, and group lo
     assert.equal(state.selectionTools.classList.contains("fn__none"), false);
     assert.notEqual(state.viewport.scrollLeft, 0);
     state.editor.destroy();
+});
+
+test("group badges stay visible and mask checkboxes and platform select-all extend the selection", () => {
+    const state = setup();
+    state.frame();
+    assert.match(state.fills[0], /, 0\.22\)$/);
+    const at = (x: number, y: number) => ({clientX: 20 + x * 480, clientY: 30 + y * 240, pointerId: 1, button: 0});
+    state.canvas.emit("pointerdown", at(.6, .2));
+    state.canvas.emit("pointerup", at(.8, .5));
+    const badges = () => [...state.markers].filter(marker => !marker.dataset.imageMask).map(marker => marker.textContent);
+    const boxes = [...state.markers].filter(marker => marker.dataset.imageMask);
+    assert.deepEqual(badges(), ["1", "2"]);
+    assert.deepEqual(boxes.map(box => box.classList.contains("fn__none")), [false, true]);
+    state.maskControls.emit("change", {target: boxes[0]});
+    assert.ok(boxes.every(box => box.checked && !box.classList.contains("fn__none")));
+    state.maskControls.emit("change", {target: boxes[1]});
+    assert.deepEqual(boxes.map(box => box.checked), [true, false]);
+    for (const modifier of ["ctrlKey", "metaKey"]) {
+        let prevented = false;
+        const shortcut = {key: "a", [modifier]: true, preventDefault: () => { prevented = true; }, stopPropagation() {}};
+        state.document.emit("keydown", {...shortcut, target: state.answerInput});
+        assert.equal(prevented, false);
+        state.document.emit("keydown", {...shortcut, target: state.canvas});
+        assert.equal(prevented, true);
+        assert.ok(boxes.every(box => box.checked));
+    }
+    state.control("mergeImageShapes").emit("click");
+    assert.deepEqual(badges(), ["1", "1"]);
+    state.editor.destroy();
+});
+
+test("local OCR fills answers only when requested and does not add duplicate boxes", async () => {
+    for (const fillAnswers of [false, true]) {
+        const state = setup();
+        state.frame();
+        state.control("recognizeImageAnswers").checked = fillAnswers;
+        state.control("recognizeImageMasks").emit("click");
+        await new Promise(resolve => setImmediate(resolve));
+        const shapes = state.editor.getConfig().shapes;
+        assert.equal(shapes.length, 2);
+        assert.equal(shapes[1].answer, fillAnswers ? "Mercury" : undefined);
+        assert.equal("text" in shapes[1], false);
+        state.control("recognizeImageMasks").emit("click");
+        assert.equal(state.editor.getConfig().shapes.length, 2);
+        state.editor.destroy();
+    }
 });
 
 test("new image sources use the remembered masking preference and existing sources use their own mode", () => {
@@ -397,7 +455,6 @@ for (const [type, pointCount] of [["rectangle", 4], ["ellipse", 32], ["polygon",
     test(`rotation preserves ${type} identity and metadata with only normalized polygon geometry`, () => {
         const state = setup(type);
         state.frame();
-        state.chooseTool("edit");
         const at = (x: number, y: number) => ({
             clientX: 20 + x * 480, clientY: 30 + y * 240, pointerId: 1, button: 0,
         });
@@ -480,10 +537,11 @@ test("editing and rotating reopened edge masks uses omitted zero origins", () =>
         const shape = () => state.editor.getConfig().shapes[0];
         assert.equal(shape().x, x);
         assert.equal(shape().y, y);
-        state.chooseTool("edit");
         const at = (x: number, y: number) => ({
             clientX: 20 + x * 480, clientY: 30 + y * 240, pointerId: 1, button: 0,
         });
+        state.canvas.emit("pointerdown", at(x + .15, y + .2));
+        state.canvas.emit("pointerup", at(x + .15, y + .2));
         state.canvas.emit("pointerdown", at(x + .15, y + .2));
         state.canvas.emit("pointerup", at(x + .20, y + .3));
         const moved = shape();

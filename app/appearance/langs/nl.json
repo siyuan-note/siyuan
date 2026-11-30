@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Ook antwoorden invullen",
+	"flashcardSelectImageMask": "Masker ${index} selecteren",
 	"flashcardImageDrawingTools": "Tekengereedschap",
 	"flashcardImageLinkBlock": "Blok koppelen",
 	"flashcardImageUnlinkBlock": "Blok ontkoppelen",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Bedekt andere gemaskeerde gebieden zodat antwoorden verborgen blijven. Zet dit uit om ze als aanwijzingen te zien",
 	"flashcardImageShowMasks": "Afbeeldingsmaskers tonen",
 	"flashcardImageSearchExplanation": "Een uitlegblok zoeken",
-	"flashcardImageSelectTool": "Selecteren",
+	"flashcardImageSelectTool": "Kaderselectie",
 	"flashcardTopLevelTag": "Tag op het hoogste niveau",
 	"flashcardBuriedCardsTip": "Na beoordeling kan de planningsvoorinstelling andere kaarten uit dezelfde bron tot morgen verbergen. Maak het verbergen ongedaan om een kaart weer te kunnen herhalen",
 	"flashcardCurrentCardTags": "Tags van de huidige kaart",

@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "答えも入力する",
+	"flashcardSelectImageMask": "マスク ${index} を選択",
 	"flashcardImageDrawingTools": "描画ツール",
 	"flashcardImageLinkBlock": "ブロックをリンク",
 	"flashcardImageUnlinkBlock": "ブロックのリンクを解除",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "オンにすると他のマスク領域を隠して答えが見えないようにします。オフにするとヒントとして表示します",
 	"flashcardImageShowMasks": "画像のマスクを表示",
 	"flashcardImageSearchExplanation": "解説ブロックを検索",
-	"flashcardImageSelectTool": "選択",
+	"flashcardImageSelectTool": "範囲選択",
 	"flashcardTopLevelTag": "最上位タグ",
 	"flashcardBuriedCardsTip": "評価すると、スケジュールのプリセットに従って同じソースの他のカードが翌日まで非表示になる場合があります。埋没を解除すると復習できます",
 	"flashcardCurrentCardTags": "現在のカードのタグ",

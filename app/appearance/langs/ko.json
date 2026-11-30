@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "답안도 채우기",
+	"flashcardSelectImageMask": "가리개 ${index} 선택",
 	"flashcardImageDrawingTools": "그리기 도구",
 	"flashcardImageLinkBlock": "블록 연결",
 	"flashcardImageUnlinkBlock": "블록 연결 해제",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "켜면 다른 가림 영역을 덮어 정답이 보이지 않게 합니다. 끄면 해당 영역을 단서로 볼 수 있습니다",
 	"flashcardImageShowMasks": "이미지 가림 영역 보기",
 	"flashcardImageSearchExplanation": "해설 블록 검색",
-	"flashcardImageSelectTool": "선택",
+	"flashcardImageSelectTool": "영역 선택",
 	"flashcardTopLevelTag": "최상위 태그",
 	"flashcardBuriedCardsTip": "카드를 평가하면 일정 프리셋에 따라 같은 출처의 다른 카드가 내일까지 숨겨질 수 있습니다. 숨김을 해제하면 다시 복습할 수 있습니다",
 	"flashcardCurrentCardTags": "현재 카드 태그",

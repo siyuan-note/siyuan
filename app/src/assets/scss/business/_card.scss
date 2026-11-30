@@ -561,14 +561,38 @@
       cursor: crosshair;
       touch-action: none;
 
-      &[data-mode="edit"] {
-        cursor: move;
-      }
-
       &[data-mode="pan"] {
         cursor: grab;
       }
     }
+  }
+
+  &__v2-image-mask-controls {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    > input {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      pointer-events: auto;
+    }
+  }
+
+  &__v2-image-mask-badge {
+    position: absolute;
+    box-sizing: border-box;
+    min-width: 18px;
+    padding-inline: 3px;
+    border: 1px solid var(--b3-border-color);
+    border-radius: var(--b3-border-radius);
+    color: var(--b3-theme-on-surface);
+    background-color: var(--b3-theme-surface);
+    font-size: .75rem;
+    line-height: 16px;
+    text-align: center;
   }
 
   &__v2-anki-cloze {
@@ -1803,6 +1827,13 @@
 .card__v2-image-zoom {
   grid-area: zoom;
   padding-inline-end: 5rem;
+}
+
+.card__v2-image-ocr,
+.card__v2-image-ocr > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .card__v2-image-options {

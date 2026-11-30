@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Yanıtları da doldur",
+	"flashcardSelectImageMask": "${index} numaralı maskeyi seç",
 	"flashcardImageDrawingTools": "Çizim araçları",
 	"flashcardImageLinkBlock": "Blok bağla",
 	"flashcardImageUnlinkBlock": "Blok bağlantısını kaldır",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Yanıtları açığa çıkarmamak için diğer maskeli alanları örter. Bunları ipucu olarak görmek için kapatın",
 	"flashcardImageShowMasks": "Görsel maskelerini göster",
 	"flashcardImageSearchExplanation": "Açıklama bloğunu bul",
-	"flashcardImageSelectTool": "Seç",
+	"flashcardImageSelectTool": "Çerçeveyle seç",
 	"flashcardTopLevelTag": "En üst düzey etiket",
 	"flashcardBuriedCardsTip": "Bir kart puanlandığında, zamanlama ön ayarı aynı kaynaktan gelen diğer kartları yarına kadar gizleyebilir. Kartı yeniden çalışmak için gizlemeyi kaldırın",
 	"flashcardCurrentCardTags": "Geçerli kartın etiketleri",

@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Uzupełnij też odpowiedzi",
+	"flashcardSelectImageMask": "Zaznacz maskę ${index}",
 	"flashcardImageDrawingTools": "Narzędzia rysowania",
 	"flashcardImageLinkBlock": "Powiąż blok",
 	"flashcardImageUnlinkBlock": "Usuń powiązanie z blokiem",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Zasłania pozostałe obszary, aby nie zdradzać odpowiedzi. Wyłącz tę opcję, aby zobaczyć je jako wskazówki",
 	"flashcardImageShowMasks": "Pokaż maski obrazu",
 	"flashcardImageSearchExplanation": "Znajdź blok objaśnienia",
-	"flashcardImageSelectTool": "Zaznacz",
+	"flashcardImageSelectTool": "Zaznaczanie ramką",
 	"flashcardTopLevelTag": "Tag najwyższego poziomu",
 	"flashcardBuriedCardsTip": "Po ocenie ustawienie harmonogramu może ukryć do jutra pozostałe karty z tego samego źródła. Cofnij ukrycie, aby znów powtarzać kartę",
 	"flashcardCurrentCardTags": "Tagi bieżącej karty",

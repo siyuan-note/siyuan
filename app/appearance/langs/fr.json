@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Remplir aussi les réponses",
+	"flashcardSelectImageMask": "Sélectionner le masque ${index}",
 	"flashcardImageDrawingTools": "Outils de dessin",
 	"flashcardImageLinkBlock": "Lier un bloc",
 	"flashcardImageUnlinkBlock": "Dissocier le bloc",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Recouvre les autres zones pour éviter de dévoiler les réponses. Désactivez cette option pour les voir comme indices",
 	"flashcardImageShowMasks": "Afficher les masques de l’image",
 	"flashcardImageSearchExplanation": "Rechercher un bloc d’explication",
-	"flashcardImageSelectTool": "Sélectionner",
+	"flashcardImageSelectTool": "Sélection par cadre",
 	"flashcardTopLevelTag": "Étiquette de premier niveau",
 	"flashcardBuriedCardsTip": "Après la notation, les autres cartes de la même source peuvent être masquées jusqu’au lendemain selon le préréglage de planification. Rétablissez une carte enterrée pour la réviser",
 	"flashcardCurrentCardTags": "Étiquettes de la carte actuelle",

@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Auch Antworten eintragen",
+	"flashcardSelectImageMask": "Maske ${index} auswählen",
 	"flashcardImageDrawingTools": "Zeichenwerkzeuge",
 	"flashcardImageLinkBlock": "Block verknüpfen",
 	"flashcardImageUnlinkBlock": "Blockverknüpfung entfernen",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Andere maskierte Bereiche abdecken, damit die Antworten verborgen bleiben. Ausgeschaltet dienen sie als Hinweise",
 	"flashcardImageShowMasks": "Bildmasken anzeigen",
 	"flashcardImageSearchExplanation": "Erklärungsblock suchen",
-	"flashcardImageSelectTool": "Auswählen",
+	"flashcardImageSelectTool": "Rahmenauswahl",
 	"flashcardTopLevelTag": "Oberste Ebene",
 	"flashcardBuriedCardsTip": "Nach der Bewertung können andere Karten derselben Quelle je nach Zeitplanvorgabe bis morgen ausgeblendet werden. Hebe das Ausblenden auf, um eine Karte wieder verfügbar zu machen",
 	"flashcardCurrentCardTags": "Tags der aktuellen Karte",

@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Vyplniť aj odpovede",
+	"flashcardSelectImageMask": "Vybrať masku ${index}",
 	"flashcardImageDrawingTools": "Nástroje na kreslenie",
 	"flashcardImageLinkBlock": "Prepojiť blok",
 	"flashcardImageUnlinkBlock": "Zrušiť prepojenie bloku",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Zakryje ďalšie maskované oblasti, aby neprezradili odpovede. Po vypnutí budú viditeľné ako pomôcky",
 	"flashcardImageShowMasks": "Zobraziť masky obrázka",
 	"flashcardImageSearchExplanation": "Nájsť blok s vysvetlením",
-	"flashcardImageSelectTool": "Vybrať",
+	"flashcardImageSelectTool": "Výber rámikom",
 	"flashcardTopLevelTag": "Značka najvyššej úrovne",
 	"flashcardBuriedCardsTip": "Po ohodnotení sa podľa nastavenia plánu môžu ostatné karty z rovnakého zdroja skryť do zajtra. Zrušte skrytie, aby ste si kartu mohli zopakovať",
 	"flashcardCurrentCardTags": "Značky aktuálnej karty",

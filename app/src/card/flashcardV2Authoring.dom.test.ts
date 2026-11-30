@@ -770,7 +770,8 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
     const searchModule = {};
     const outlineModule = {};
     const selected: string[] = [];
-    const replies: Record<string, (value: {blocks: object[]}) => void> = {};
+    const replies: Record<string, (value: {code: number, data: {blocks: object[]}}) => void> = {};
+    const requests: [string, object][] = [];
     const dependencies: Record<string, unknown> = {
         "../dialog": {Dialog: class {
             element = document.createElement("div");
@@ -784,10 +785,26 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
                 this.options.destroyCallback();
             }
         }},
-        "../protyle/hint/searchRef": {searchRef: ({k}: {k: string}) => new Promise(resolve => { replies[k] = resolve; })},
-        "../util/fetch": {fetchSyncPost: async (url: string) => ({code: 0, data: url.endsWith("getBlockInfo") ?
-            {rootID: "page", box: "plain", rootTitle: "Current document"} : url.endsWith("getFullHPathByID") ? "/Notebook/Page" :
-                {content: '<div data-type="NodeParagraph" data-node-id="block"><div contenteditable="true">Current block</div></div>'}})},
+        "../util/fetch": {fetchSyncPost: async (url: string, request: {id?: string, query?: string}) => {
+            requests.push([url, request]);
+            switch (url) {
+                case "/api/search/fullTextSearchBlock":
+                    return new Promise(resolve => { replies[request.query] = resolve; });
+                case "/api/block/getBlockInfo":
+                    return {code: 0, data: {rootID: "page", box: request.id === "encrypted" ? "encrypted" : "plain", rootTitle: "Current document"}};
+                case "/api/filetree/getFullHPathByID":
+                    return {code: 0, data: "/Notebook/<Page>"};
+                case "/api/filetree/getDoc":
+                    return {code: 0, data: {content: '<div data-type="NodeParagraph" data-node-id="block"><div contenteditable="true">Current block</div></div>'}};
+                case "/api/block/getBlockDOM":
+                    return {code: 0, data: {dom: '<div contenteditable="true">Saved <b>explanation</b></div>'}};
+            }
+        }},
+        "../util/escape": {escapeHtml: (value: string) => {
+            const text = document.createElement("span");
+            text.textContent = value;
+            return text.innerHTML;
+        }},
         "../util/pathName": {isEncryptedBox: (id: string) => id === "encrypted"},
     };
     Object.assign(window, {siyuan: {languages: {search: "Search", emptyContent: "Empty"}},
@@ -796,8 +813,8 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
         (path: string) => dependencies[path]);
     run(searchSource, searchModule);
     run(outlineSource, outlineModule);
-    (searchModule as typeof import("./flashcardV2ImageControls")).openFlashcardImageExplanationSearch(
-        "image-source", (id, summary) => selected.push(id, summary));
+    const {openFlashcardImageExplanationSearch, readFlashcardImageExplanationSummary} = searchModule as typeof import("./flashcardV2ImageControls");
+    openFlashcardImageExplanationSearch("image-source", (id, summary) => selected.push(id, summary));
     const input = dialog.querySelector("input");
     await new Promise(resolve => setTimeout(resolve, 0));
     const currentCandidates = [...dialog.querySelectorAll("button")].map(button => button.firstElementChild.textContent);
@@ -808,17 +825,24 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
     };
     await query("first");
     await query("last");
-    replies.last({blocks: [
+    replies.last({code: 0, data: {blocks: [
         {id: "encrypted", box: "encrypted", content: "private"},
-        {id: "public", box: "plain", content: "Pick <mark>this</mark>", hPath: "/Page"},
-    ]});
-    replies.first({blocks: [{id: "stale", box: "plain", content: "stale"}]});
+        null,
+        {id: "public", box: "plain", content: "Pick <mark>this</mark>", hPath: "/News &amp; Notes/<mark>Page</mark>"},
+    ]}});
+    replies.first({code: 0, data: {blocks: [{id: "stale", box: "plain", content: "stale"}]}});
     await new Promise(resolve => setTimeout(resolve, 0));
     const buttons = dialog.querySelectorAll("button");
     const highlight = dialog.querySelector("mark")?.textContent;
+    const resultPath = buttons[0]?.querySelector(".b3-list-item__meta")?.textContent;
+    const pathHighlight = buttons[0]?.querySelector(".b3-list-item__meta mark")?.textContent;
     input.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
     const focusedResult = document.activeElement === buttons[0];
     input.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));
+    const summaries = await Promise.all([readFlashcardImageExplanationSummary("public"),
+        readFlashcardImageExplanationSummary("page"), readFlashcardImageExplanationSummary("encrypted")]);
+    const searches = requests.filter(([route]) => route === "/api/search/fullTextSearchBlock").map(([, request]) => request);
+    const directReads = requests.filter(([route]) => route === "/api/block/getBlockDOM").map(([, request]) => request);
 
     const root = document.createElement("div");
     root.className = "protyle";
@@ -834,15 +858,18 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
     const drewOutline = pixels?.some((value, index) => index % 4 === 3 && value > 0) ?? false;
     const keptOutOfEditableDOM = !root.contains(outline);
     controller.abort();
-    return {count: buttons.length, currentCandidates, highlight, focusedResult, selected, drewOutline, keptOutOfEditableDOM,
+    return {count: buttons.length, currentCandidates, highlight, resultPath, pathHighlight, focusedResult, selected, summaries, searches, directReads, drewOutline, keptOutOfEditableDOM,
         cleared: !document.querySelector(".card__v2-image-outline")};
 };
 
-test("image mask explanations ignore stale and encrypted search results and outlines stay outside edited content", async () => {
+test("image explanations search by keyword and read summaries by ID while excluding encrypted results", async () => {
     const result = await runInAuthoringBrowser("(" + imageAuthoringAuxiliaryCase.toString() + ")(" +
         JSON.stringify(authoringSource("flashcardV2ImageControls.ts")) + "," +
         JSON.stringify(authoringSource("flashcardV2ImageOutline.ts")) + ");");
-    assert.deepEqual(result, {count: 1, currentCandidates: ["/Notebook/Page", "Current block"], highlight: "this", focusedResult: true,
-        selected: ["public", "Pick this"], drewOutline: true,
+    assert.deepEqual(result, {count: 1, currentCandidates: ["/Notebook/<Page>", "Current block"], highlight: "this",
+        resultPath: "/News & Notes/Page", pathHighlight: "Page", focusedResult: true,
+        selected: ["public", "Pick this"], summaries: ["Saved explanation", "Current document", null],
+        searches: ["first", "last"].map(query => ({query, method: 0, groupBy: 0, pageSize: 32})),
+        directReads: [{id: "public", notebook: "plain"}], drewOutline: true,
         keptOutOfEditableDOM: true, cleared: true});
 });

@@ -1,35 +1,49 @@
 import {Dialog} from "../dialog";
-import {searchRef} from "../protyle/hint/searchRef";
+import {escapeHtml} from "../util/escape";
 import {fetchSyncPost} from "../util/fetch";
 import {isEncryptedBox} from "../util/pathName";
 
 type TExplanationCandidate = {id: string, content: string, hPath: string};
 
-const searchExplanationBlocks = async (query: string, rootID?: string): Promise<TExplanationCandidate[]> => {
-    const result = await searchRef({k: query, rootID});
-    return (result?.blocks || []).filter(block => block.box && !isEncryptedBox(block.box))
-        .map(block => ({id: block.id, content: block.content || block.refText, hPath: block.hPath}));
+const searchExplanationBlocks = async (query: string): Promise<TExplanationCandidate[]> => {
+    const result = await fetchSyncPost("/api/search/fullTextSearchBlock", {query, method: 0, groupBy: 0, pageSize: 32});
+    if (result.code !== 0) { return []; }
+    return (result.data?.blocks || []).flatMap(block => block?.box && !isEncryptedBox(block.box) ?
+        [{id: block.id, content: block.content || block.refText, hPath: block.hPath}] : []);
 };
 
-const explanationText = (content: string, highlight = false) => window.DOMPurify.sanitize(content || "", {
-    ALLOWED_TAGS: highlight ? ["mark"] : [], ALLOWED_ATTR: [],
+const explanationText = (content: string) => window.DOMPurify.sanitize(content || "", {
+    ALLOWED_TAGS: ["mark"], ALLOWED_ATTR: [],
 });
 
-export const readFlashcardImageExplanationSummary = async (id: string) => {
-    const block = (await searchExplanationBlocks(id).catch((): TExplanationCandidate[] => [])).find(block => block.id === id);
-    if (block) {
+const readExplanationBlockInfo = async (id: string) => {
+    const {code, data} = await fetchSyncPost("/api/block/getBlockInfo", {id});
+    if (code === 0 && data && "rootID" in data && data.box && !isEncryptedBox(data.box)) { return data; }
+};
+
+const summarizeBlock = (node: ParentNode) =>
+    (node.querySelector<HTMLElement>("[contenteditable=true]") || node).textContent.trim().slice(0, 160);
+
+export const readFlashcardImageExplanationSummary = async (id: string): Promise<string | undefined> => {
+    try {
+        const info = await readExplanationBlockInfo(id);
+        if (!info) { return; }
+        if (id === info.rootID) { return info.rootTitle; }
+        const block = await fetchSyncPost("/api/block/getBlockDOM", {id, notebook: info.box});
+        if (block.code !== 0 || !block.data?.dom) { return; }
         const template = document.createElement("template");
-        template.innerHTML = explanationText(block.content);
-        return template.content.textContent.trim() || block.hPath;
+        template.innerHTML = block.data.dom;
+        return summarizeBlock(template.content) || info.rootTitle;
+    } catch {
+        return undefined;
     }
 };
 
 export const openFlashcardImageExplanationSearch = (sourceBlockID: string | undefined, onSelect: (id: string, summary: string) => void) => {
     const lang = window.siyuan.languages;
-    const source = sourceBlockID ? fetchSyncPost("/api/block/getBlockInfo", {id: sourceBlockID}).then(({code, data}) =>
-        code === 0 && data && "rootID" in data ? data : undefined).catch((): undefined => undefined) : Promise.resolve(undefined);
-    const initial = source.then(async (info): Promise<TExplanationCandidate[]> => {
-        if (!info || isEncryptedBox(info.box)) { return []; }
+    const loadInitial = async (): Promise<TExplanationCandidate[]> => {
+        const info = sourceBlockID ? await readExplanationBlockInfo(sourceBlockID) : undefined;
+        if (!info) { return []; }
         const [doc, path] = await Promise.all([
             fetchSyncPost("/api/filetree/getDoc", {id: info.rootID, mode: 0, size: 128, notebook: info.box}),
             fetchSyncPost("/api/filetree/getFullHPathByID", {id: info.rootID}).catch((): undefined => undefined),
@@ -37,11 +51,11 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
         if (doc.code !== 0 || !doc.data?.content) { return []; }
         const template = document.createElement("template");
         template.innerHTML = doc.data.content;
-        const hPath = path?.code === 0 && path.data ? path.data : `/${info.rootTitle}`;
+        const hPath = escapeHtml(path?.code === 0 && path.data ? path.data : `/${info.rootTitle}`);
         const blocks = [{id: info.rootID, content: "", hPath}];
         for (const node of template.content.querySelectorAll<HTMLElement>("[data-node-id][data-type^=Node]")) {
             if (node.parentElement?.closest('[data-type="NodeBlockQueryEmbed"]')) { continue; }
-            const content = (node.querySelector<HTMLElement>("[contenteditable=true]") || node).textContent.trim().slice(0, 160);
+            const content = summarizeBlock(node);
             if (content) {
                 const text = document.createElement("span");
                 text.textContent = content;
@@ -49,7 +63,8 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
             }
         }
         return blocks;
-    }).catch((): TExplanationCandidate[] => []);
+    };
+    const initial = loadInitial().catch((): TExplanationCandidate[] => []);
     let inputTimer: number;
     let revision = 0;
     const dialog = new Dialog({
@@ -75,11 +90,11 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
             button.className = "b3-list-item b3-list-item--two";
             const title = document.createElement("span");
             title.className = "b3-list-item__text";
-            title.innerHTML = explanationText(block.content, true);
-            if (!title.textContent.trim()) { title.textContent = block.hPath || block.id; }
+            title.innerHTML = explanationText(block.content);
             const path = document.createElement("span");
             path.className = "b3-list-item__meta";
-            path.textContent = block.hPath;
+            path.innerHTML = explanationText(block.hPath);
+            if (!title.textContent.trim()) { title.textContent = path.textContent || block.id; }
             button.append(title, path);
             button.addEventListener("click", () => {
                 if (dialog.element.dataset.dialogClosing === "true") { return; }
@@ -98,7 +113,7 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
         list.replaceChildren();
         status.textContent = lang.loading;
         const load = async () => {
-            const blocks = await (query ? source.then(info => searchExplanationBlocks(query, info?.rootID))
+            const blocks = await (query ? searchExplanationBlocks(query)
                 .catch((): TExplanationCandidate[] => []) : initial);
             if (revision === current && dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true") { render(blocks); }
         };

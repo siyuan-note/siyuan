@@ -35,13 +35,13 @@ export const extendFlashcardV2ImageRegion = (region: IFlashcardV2ImageRegion, bo
 };
 
 export const flashcardImageOCRRegions = (rows: Array<Record<string, string> | null>,
-    imageWidth: number, imageHeight: number): IFlashcardV2ImageRegion[] => {
+    imageWidth: number, imageHeight: number): (IFlashcardV2ImageRegion & {text: string})[] => {
     const page = rows.find(row => row?.level === "1" && row.page_num === "1");
     const width = Number(page?.width) || imageWidth;
     const height = Number(page?.height) || imageHeight;
     if (!(width > 0 && height > 0)) { return []; }
     const normalize = (value: number, size: number) => Math.max(0, Math.min(1, value / size));
-    const result: IFlashcardV2ImageRegion[] = [];
+    const result: (IFlashcardV2ImageRegion & {text: string})[] = [];
     for (const row of rows) {
         if (row?.level !== "5" || row.page_num !== "1" || !row.text?.trim()) { continue; }
         const left = Number(row.left);
@@ -51,7 +51,7 @@ export const flashcardImageOCRRegions = (rows: Array<Record<string, string> | nu
         const region = {x, y, width: normalize(left + Number(row.width), width) - x,
             height: normalize(top + Number(row.height), height) - y};
         if (isFlashcardV2ImageRegion(region)) {
-            result.push(region);
+            result.push({...region, text: row.text.trim()});
         }
     }
     return result;

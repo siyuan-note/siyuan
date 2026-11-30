@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "מילוי גם של התשובות",
+	"flashcardSelectImageMask": "בחירת כיסוי ${index}",
 	"flashcardImageDrawingTools": "כלי ציור",
 	"flashcardImageLinkBlock": "קישור בלוק",
 	"flashcardImageUnlinkBlock": "ניתוק קישור לבלוק",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "כיסוי אזורים אחרים כדי למנוע חשיפת תשובות. כבו את האפשרות כדי להציג אותם כרמזים",
 	"flashcardImageShowMasks": "הצגת מסכות בתמונה",
 	"flashcardImageSearchExplanation": "חיפוש בלוק הסבר",
-	"flashcardImageSelectTool": "בחירה",
+	"flashcardImageSelectTool": "בחירה באמצעות מסגרת",
 	"flashcardTopLevelTag": "תגית ברמה העליונה",
 	"flashcardBuriedCardsTip": "דירוג כרטיס עשוי להסתיר כרטיסים אחרים מאותו מקור עד מחר לפי הגדרות התזמון. בטלו את ההסתרה כדי לחזור על הכרטיס",
 	"flashcardCurrentCardTags": "תגיות הכרטיס הנוכחי",

@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Rellenar también las respuestas",
+	"flashcardSelectImageMask": "Seleccionar máscara ${index}",
 	"flashcardImageDrawingTools": "Herramientas de dibujo",
 	"flashcardImageLinkBlock": "Vincular bloque",
 	"flashcardImageUnlinkBlock": "Desvincular bloque",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Cubre las demás zonas para no revelar las respuestas. Desactiva esta opción para verlas como pistas",
 	"flashcardImageShowMasks": "Mostrar máscaras de la imagen",
 	"flashcardImageSearchExplanation": "Buscar un bloque de explicación",
-	"flashcardImageSelectTool": "Seleccionar",
+	"flashcardImageSelectTool": "Seleccionar con marco",
 	"flashcardTopLevelTag": "Etiqueta de nivel superior",
 	"flashcardBuriedCardsTip": "Tras calificar una tarjeta, el ajuste de programación puede ocultar las demás tarjetas de la misma fuente hasta mañana. Desentierra una tarjeta para volver a repasarla",
 	"flashcardCurrentCardTags": "Etiquetas de la tarjeta actual",

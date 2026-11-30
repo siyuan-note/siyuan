@@ -37,10 +37,17 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
     }
     const exports = {};
     const regionExports = {};
+    const preferences: unknown[] = [];
     new Function("exports", regionSource)(regionExports);
     new Function("exports", "require", source)(exports, (path: string) => {
         if (path.includes("adaptiveDialog")) {
             return {AdaptiveDialog: Dialog};
+        }
+        if (path.endsWith("constants")) {
+            return {Constants: {LOCAL_FLASHCARD: "local-flashcard"}};
+        }
+        if (path.endsWith("compatibility")) {
+            return {setStorageVal: (_key: string, value: unknown) => { preferences.push(value); }};
         }
         return path.includes("flashcardV2ImageRegion") ? regionExports : {escapeAttr: (value: string) => value};
     });
@@ -102,8 +109,31 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
     const liveClosed = !layer.parentElement.hasAttribute("data-image-preview-expanded") &&
         getComputedStyle(next.controls.querySelector('[data-zoom="close"]')).display === "none";
     next.destroy();
+
+    const target = {left: .2, top: .25, right: .35, bottom: .4};
+    const startReview = () => {
+        const surface = document.createElement("div");
+        surface.className = "card__v2-session";
+        surface.innerHTML = '<div class="card__block" style="width:400px;height:280px"></div>';
+        document.body.append(surface);
+        const clonedLayer = layer.cloneNode(true) as HTMLElement;
+        surface.firstElementChild.append(clonedLayer);
+        return {surface, view: bindFlashcardV2ImageViewport(clonedLayer, clonedLayer.querySelector("img"), target,
+            undefined, {setExpanded: () => {}})};
+    };
+    const firstReview = startReview();
+    const toggle = (entry: ReturnType<typeof startReview>) => entry.view.controls.querySelector<HTMLButtonElement>('[data-zoom="auto"]');
+    const firstDefault = toggle(firstReview).getAttribute("aria-pressed");
+    toggle(firstReview).click();
+    firstReview.view.destroy();
+    firstReview.surface.remove();
+    const secondReview = startReview();
+    const nextDefault = toggle(secondReview).getAttribute("aria-pressed");
+    toggle(secondReview).click();
+    secondReview.view.destroy();
+    secondReview.surface.remove();
     return {initialFit, autoFocused, maskedClone, originalStillMounted, closed, clip, inReview, enlarged, zoomed,
-        controlsVisible, liveMaskRetained, liveZoomed, liveKeyboardFocus, nextExpanded, liveClosed};
+        controlsVisible, liveMaskRetained, liveZoomed, liveKeyboardFocus, nextExpanded, liveClosed, firstDefault, nextDefault, preferences};
 };
 
 test("the enlarged review image preserves both masks and the group crop", async () => {
@@ -118,7 +148,7 @@ test("the enlarged review image preserves both masks and the group crop", async 
         const css = compile("src/assets/scss/business/_card.scss").css;
         const lang = {zoomIn: "Zoom in", zoomOut: "Zoom out", fitImage: "Fit image",
             flashcardFocusImageMask: "Focus current mask", flashcardImageOcclusion: "Image occlusion"};
-        const command = "const __name = value => value; window.siyuan={languages:" + JSON.stringify(lang) + "};(" + browserCase.toString() +
+        const command = "const __name = value => value; window.siyuan={storage:{'local-flashcard':{fullscreen:true}},languages:" + JSON.stringify(lang) + "};(" + browserCase.toString() +
             ")(" + [source, regionSource, css].map(value => JSON.stringify(value)).join(",") + ");";
         const script = join(path, "viewport.cjs");
         writeFileSync(script, "const {app,BrowserWindow}=require('electron');" +
@@ -150,6 +180,9 @@ test("the enlarged review image preserves both masks and the group crop", async 
         assert.equal(result.liveKeyboardFocus, true);
         assert.equal(result.nextExpanded, true);
         assert.equal(result.liveClosed, true);
+        assert.equal(result.firstDefault, "false");
+        assert.equal(result.nextDefault, "true");
+        assert.deepEqual(result.preferences, [{fullscreen: true, focusImageMask: true}, {fullscreen: true, focusImageMask: false}]);
     } finally {
         rmSync(path, {recursive: true, force: true});
     }

@@ -1,8 +1,10 @@
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
+import {Constants} from "../constants";
+import {setStorageVal} from "../protyle/util/compatibility";
 import {escapeAttr} from "../util/escape";
 import {isFlashcardV2ImageRegion, type IFlashcardV2ImageRegion} from "./flashcardV2ImageRegion";
 
-const focusedReviews = new WeakSet<Element>();
+const focusedPreviews = new WeakSet<Element>();
 
 export const bindFlashcardV2Pinch = (element: HTMLElement, cancelSingle: () => void,
     update: (scale: number, x: number, y: number, dx: number, dy: number) => void, active = () => true) => {
@@ -201,7 +203,8 @@ ${review ? `<button type="button" data-zoom="close" class="b3-button b3-button--
             }
             return;
         }
-        const focus = !!target && !!session && focusedReviews.has(session);
+        const focus = !!target && !!session && (review ? window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.focusImageMask === true :
+            focusedPreviews.has(session));
         const aspect = image.naturalWidth / image.naturalHeight;
         const zoomed = focus && height > 0 && aspect > 0 && inlineViewport.clientWidth > 0;
         inlineViewport.toggleAttribute("data-image-focused", !!zoomed);
@@ -253,10 +256,15 @@ ${review ? `<button type="button" data-zoom="close" class="b3-button b3-button--
     }
     image.addEventListener("load", fitInline);
     focusButton?.addEventListener("click", () => {
-        if (focusedReviews.has(session)) {
-            focusedReviews.delete(session);
+        if (review) {
+            const previous = window.siyuan.storage[Constants.LOCAL_FLASHCARD];
+            const preferences = {...previous, focusImageMask: previous?.focusImageMask !== true};
+            window.siyuan.storage[Constants.LOCAL_FLASHCARD] = preferences;
+            void setStorageVal(Constants.LOCAL_FLASHCARD, preferences);
+        } else if (focusedPreviews.has(session)) {
+            focusedPreviews.delete(session);
         } else {
-            focusedReviews.add(session);
+            focusedPreviews.add(session);
         }
         fitInline();
     });

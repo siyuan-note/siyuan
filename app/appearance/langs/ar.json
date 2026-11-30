@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "ملء الإجابات أيضًا",
+	"flashcardSelectImageMask": "تحديد القناع ${index}",
 	"flashcardImageDrawingTools": "أدوات الرسم",
 	"flashcardImageLinkBlock": "ربط كتلة",
 	"flashcardImageUnlinkBlock": "إلغاء ربط الكتلة",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "تغطية المناطق الأخرى لتجنب كشف الإجابات. عطّل الخيار لإظهارها كتلميحات",
 	"flashcardImageShowMasks": "إظهار مناطق الحجب في الصورة",
 	"flashcardImageSearchExplanation": "البحث عن كتلة شرح",
-	"flashcardImageSelectTool": "تحديد",
+	"flashcardImageSelectTool": "تحديد بإطار",
 	"flashcardTopLevelTag": "وسم من المستوى الأعلى",
 	"flashcardBuriedCardsTip": "قد يؤدي تقييم بطاقة إلى إخفاء البطاقات الأخرى من المصدر نفسه حتى الغد حسب إعداد الجدولة. ألغِ الإخفاء لتتمكن من مراجعة البطاقة مجددًا",
 	"flashcardCurrentCardTags": "وسوم البطاقة الحالية",

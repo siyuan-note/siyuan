@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Также заполнить ответы",
+	"flashcardSelectImageMask": "Выбрать маску ${index}",
 	"flashcardImageDrawingTools": "Инструменты рисования",
 	"flashcardImageLinkBlock": "Связать блок",
 	"flashcardImageUnlinkBlock": "Отвязать блок",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Закрывайте другие области, чтобы не выдавать ответы. Если отключить эту настройку, области будут видны как подсказки",
 	"flashcardImageShowMasks": "Показать маски изображения",
 	"flashcardImageSearchExplanation": "Найти блок с пояснением",
-	"flashcardImageSelectTool": "Выбрать",
+	"flashcardImageSelectTool": "Выделение рамкой",
 	"flashcardTopLevelTag": "Тег верхнего уровня",
 	"flashcardBuriedCardsTip": "После оценки другие карточки из того же источника могут быть скрыты до завтра согласно настройкам расписания. Отмените скрытие, чтобы снова увидеть карточку",
 	"flashcardCurrentCardTags": "Теги текущей карточки",

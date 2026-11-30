@@ -1,4 +1,6 @@
 {
+	"flashcardOCRFillAnswers": "Điền cả câu trả lời",
+	"flashcardSelectImageMask": "Chọn vùng che ${index}",
 	"flashcardImageDrawingTools": "Công cụ vẽ",
 	"flashcardImageLinkBlock": "Liên kết khối",
 	"flashcardImageUnlinkBlock": "Hủy liên kết khối",
@@ -11,7 +13,7 @@
 	"flashcardImageHideOtherMasksTip": "Che các vùng còn lại để tránh lộ đáp án. Tắt tùy chọn để xem chúng như gợi ý",
 	"flashcardImageShowMasks": "Hiện vùng che trên ảnh",
 	"flashcardImageSearchExplanation": "Tìm khối giải thích",
-	"flashcardImageSelectTool": "Chọn",
+	"flashcardImageSelectTool": "Chọn bằng khung",
 	"flashcardTopLevelTag": "Thẻ cấp cao nhất",
 	"flashcardBuriedCardsTip": "Sau khi chấm thẻ, thiết lập lịch có thể ẩn những thẻ khác cùng nguồn đến ngày mai. Bỏ ẩn để có thể ôn lại thẻ",
 	"flashcardCurrentCardTags": "Thẻ gắn cho phiếu hiện tại",

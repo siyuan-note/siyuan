@@ -1037,7 +1037,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Select a file to preview it, or select it again to close the preview. Use the delete button next to a file or Delete all at the top of the list, then confirm. On desktop, right-clicking the notebook opens the same menu."
+					"Data": ". Select a file to preview it, or select it again to close the preview. Use the copy button next to a file to copy its address for reuse in the same notebook. Use the delete button next to a file or Delete all at the top of the list, then confirm. On desktop, right-clicking the notebook opens the same menu."
 				}
 			]
 		},

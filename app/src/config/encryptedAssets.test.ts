@@ -148,7 +148,7 @@ const setup = (mobile = false) => {
 };
 
 for (const mobile of [false, true]) {
-    test(`${mobile ? "mobile" : "desktop"} cleanup toggles preview and confirms individual deletion`, async () => {
+    test(`${mobile ? "mobile" : "desktop"} cleanup previews, copies the resource address, and confirms individual deletion`, async () => {
         const state = setup(mobile);
         state.open();
         await state.settle();
@@ -169,7 +169,7 @@ for (const mobile of [false, true]) {
         assert.deepEqual(state.previews.at(-1), ["assets/c.png?box=secret"]);
         assert.equal(state.controls.list.rows[2].preview.attributes.get("aria-pressed"), "true");
         state.clickRow(2, "copy");
-        assert.deepEqual(state.clipboard, [fixtures[2].name]);
+        assert.deepEqual(state.clipboard, ["assets/c.png?box=secret"]);
         assert.equal(state.controls.list.rows[2].preview.attributes.get("aria-pressed"), "true");
         state.clickRow(2);
         assert.equal(state.controls.list.rows[2].preview.attributes.get("aria-pressed"), "false");

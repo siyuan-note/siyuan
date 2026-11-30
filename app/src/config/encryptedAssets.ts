@@ -153,7 +153,7 @@ export const openEncryptedAssetsCleanup = (notebook: string) => {
         const item = items[Number(row.dataset.index)];
         const action = target.closest<HTMLButtonElement>("button")?.dataset.type;
         if (action === "copy") {
-            writeText(item.name);
+            writeText(item.path);
             showMessage(lang.copied);
         } else if (action === "delete") {
             confirmRemoval(item);

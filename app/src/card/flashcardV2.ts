@@ -5806,6 +5806,21 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: str
                     });
                 }
                 if (writable) {
+                    items.unshift({label: lang.new, icon: "iconAdd", click: () => {
+                        void fetchPost("/api/flashcard/getRenderModel", {cardID: active[0].card.id}, ({data}) => {
+                            if (!anchor.isConnected || anchor.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId !== blockID ||
+                                window.siyuan.config.readonly) {
+                                return;
+                            }
+                            const sourceBlocks = [...new Set(data.references.filter(reference => reference.entityType === "block")
+                                .sort((left, right) => left.sort - right.sort).map(reference => reference.entityID))];
+                            if (sourceBlocks.length > 0) {
+                                openFlashcardV2AdvancedSourceEditor(sourceBlocks);
+                            } else {
+                                showMessage(lang.emptyContent);
+                            }
+                        });
+                    }});
                     if (sourceType === "qa") {
                         const directions = [
                             {direction: "forward", label: lang.flashcardDirectionForward},

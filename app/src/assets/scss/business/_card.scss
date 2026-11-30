@@ -348,6 +348,8 @@
 
       > [data-flashcard-undo] {
         align-self: stretch;
+        min-inline-size: 44px;
+        justify-content: center;
         margin-inline-start: 8px;
       }
 
@@ -371,6 +373,12 @@
         white-space: normal;
         word-break: normal;
         overflow-wrap: anywhere;
+      }
+
+      &[data-flashcard-action="reveal"] > [data-type="study-later"] {
+        flex: 0 1 auto;
+        inline-size: auto;
+        max-inline-size: 33.333%;
       }
     }
   }

@@ -158,10 +158,11 @@ for (const mobile of [false, true]) {
         const first = state.list.firstElementChild;
         const summary = first.querySelector(".b3-list-item__summary");
         assert.ok(summary.querySelector(".b3-list-item__graphic"));
-        assert.ok(summary.querySelector(".b3-list-item__meta"));
-        assert.equal(summary.nextElementSibling, first.querySelector(".search__mirror-result"));
-        assert.equal(first.querySelector('[data-type="search-mirrors"]').getAttribute("aria-expanded"), "false");
-        assert.ok(first.querySelector(".search__mirror-list").classList.contains("fn__none"));
+        const toggle = summary.querySelector('[data-type="search-mirrors"]');
+        assert.equal(toggle.nextElementSibling, summary.querySelector(".search__mirror-path"));
+        assert.equal(summary.nextElementSibling, first.querySelector(".search__mirror-list"));
+        assert.equal(toggle.getAttribute("aria-expanded"), "false");
+        assert.ok(summary.nextElementSibling.classList.contains("fn__none"));
         assert.equal(first.querySelector('[data-type="search-mirror"]').getAttribute("data-mirror-id"), "mirror");
         assert.deepEqual(state.observedRows, [["one0", "one1", "two0"]]);
     });

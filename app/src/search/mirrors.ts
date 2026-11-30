@@ -5,9 +5,9 @@ import {getNotebookName} from "../util/pathName";
 export const renderSearchResultContent = (item: Pick<IBlock, "content" | "type">) =>
     `<span class="b3-list-item__text${item.type === "NodeAttributeView" ? " search__av-content" : ""}">${item.content}</span>`;
 
-export const renderSearchMirrors = (item: Pick<IBlock, "type">, mirrors?: SearchDatabaseMirror[]) => {
+export const renderSearchMirrors = (item: Pick<IBlock, "type">, mirrors?: SearchDatabaseMirror[], compact = false) => {
     if (item.type !== "NodeAttributeView" || !mirrors?.length) {
-        return "";
+        return;
     }
     const links = mirrors.map(mirror => {
         const title = escapeHtmlTextAndAttr(getNotebookName(mirror.box) + mirror.hPath);
@@ -15,17 +15,18 @@ export const renderSearchMirrors = (item: Pick<IBlock, "type">, mirrors?: Search
     <span class="fn__ellipsis">${title}</span>
 </button>`;
     }).join("");
-    return `<div class="search__mirror-result">
-<button type="button" class="b3-button b3-button--text b3-button--focus-visible" data-type="search-mirrors" aria-expanded="false">
+    return {
+        toggle: `<button type="button" class="b3-button b3-button--text b3-button--focus-visible${compact ? " b3-button--small" : ""} search__mirror-toggle" data-type="search-mirrors" aria-expanded="false">
     <svg class="b3-list-item__arrow" aria-hidden="true"><use xlink:href="#iconRight"></use></svg>
-    ${window.siyuan.languages.searchOtherMirrors.replace("${x}", String(mirrors.length))}
-</button>
-<span class="search__mirror-list fn__none">${links}</span>
-</div>`;
+    <span class="fn__ellipsis">${window.siyuan.languages.searchOtherMirrors.replace("${x}", String(mirrors.length))}</span>
+</button>`,
+        list: `<div class="search__mirror-list fn__none">${links}</div>`,
+    };
 };
 
 export const toggleSearchMirrors = (target: HTMLElement) => {
-    const hidden = target.nextElementSibling.classList.toggle("fn__none");
+    const list = target.closest('[data-type="search-item"]').querySelector(".search__mirror-list");
+    const hidden = list.classList.toggle("fn__none");
     target.setAttribute("aria-expanded", String(!hidden));
     target.querySelector(".b3-list-item__arrow").classList.toggle("b3-list-item__arrow--open", !hidden);
 };

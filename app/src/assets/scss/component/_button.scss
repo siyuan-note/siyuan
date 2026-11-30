@@ -26,7 +26,8 @@
   }
 
   &:hover,
-  &:focus,
+  &:focus:not(.b3-button--focus-visible),
+  &.b3-button--focus-visible:focus-visible,
   &--progress {
     text-decoration: none;
     box-shadow: var(--b3-button-shadow);

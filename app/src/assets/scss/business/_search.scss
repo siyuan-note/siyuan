@@ -26,15 +26,20 @@
     min-width: 0;
   }
 
-  &__mirror-result {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+  &__mirror-toggle {
+    flex-shrink: 0;
     min-width: 0;
-    margin-block: 4px 6px;
-    margin-inline-start: 22px;
-    gap: 4px;
-    white-space: normal;
+    max-width: 42%;
+    margin-inline-start: 8px;
+  }
+
+  &__mirror-path {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  &__mirror-group .search__mirror-path {
+    max-width: 38%;
   }
 
   &__mirror-list {
@@ -42,7 +47,8 @@
     flex-direction: column;
     align-items: flex-start;
     min-width: 0;
-    max-width: 100%;
+    margin-block: 4px 6px;
+    margin-inline-start: 22px;
     gap: 4px;
     padding-inline-start: 16px;
   }

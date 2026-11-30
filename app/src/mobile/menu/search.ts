@@ -264,11 +264,12 @@ ${childItem.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis"
         ${renderSearchResultContent(item)}
         ${getAttr(item)}
     </div>
-    <div class="fn__flex">
+    <div class="fn__flex${mirrors ? " search__mirror-header" : ""}">
         ${item.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis">${item.tag.replace(/#/g, "")}</span><span class="fn__space"></span>` : ""}
-        <span class="b3-list-item__text b3-list-item__meta">${escapeHtml(title)}</span>
+        ${mirrors?.toggle ?? ""}
+        <span class="b3-list-item__text b3-list-item__meta${mirrors ? " search__mirror-path" : ""}">${escapeHtml(title)}</span>
     </div>
-    ${mirrors ? "</div>" + mirrors : ""}
+    ${mirrors ? "</div>" + mirrors.list : ""}
 </div>`;
         }
     });

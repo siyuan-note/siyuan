@@ -29,15 +29,15 @@ runInNewContext(outputText, {
 test("database mirror controls keep the representative highlight and identify each document", () => {
     const item = {content: "<mark>Giffgaff</mark>", type: "NodeAttributeView"};
     const entries = [{id: "other", rootID: "doc", box: "box", hPath: '/<Title & "quotes">'}];
-    const html = api.renderSearchMirrors(item, entries);
+    const {toggle, list} = api.renderSearchMirrors(item, entries);
     assert.match(api.renderSearchResultContent(item), /<mark>Giffgaff<\/mark>/);
-    assert.match(html, /data-type="search-mirrors" aria-expanded="false"/);
-    assert.match(html, /Other mirrors \(1\)/);
-    assert.match(html, /class="search__mirror-list fn__none"/);
-    assert.match(html, /data-mirror-id="other" data-root-id="doc" data-notebook-id="box"/);
-    assert.match(html, /Notebook\/&lt;Title &amp; &quot;quotes&quot;&gt;/);
-    assert.equal(api.renderSearchMirrors(item, []), "");
-    assert.equal(api.renderSearchMirrors({type: "NodeParagraph"}, entries), "");
+    assert.match(toggle, /data-type="search-mirrors" aria-expanded="false"/);
+    assert.match(toggle, /Other mirrors \(1\)/);
+    assert.match(list, /class="search__mirror-list fn__none"/);
+    assert.match(list, /data-mirror-id="other" data-root-id="doc" data-notebook-id="box"/);
+    assert.match(list, /Notebook\/&lt;Title &amp; &quot;quotes&quot;&gt;/);
+    assert.equal(api.renderSearchMirrors(item, []), undefined);
+    assert.equal(api.renderSearchMirrors({type: "NodeParagraph"}, entries), undefined);
 });
 
 test("mirror expansion updates the arrow and accessibility state", () => {
@@ -45,7 +45,13 @@ test("mirror expansion updates the arrow and accessibility state", () => {
     const classes = new Set<string>();
     const attributes = new Map<string, string>();
     const target = {
-        nextElementSibling: {classList: {toggle: () => hidden = !hidden}},
+        closest(selector: string) {
+            assert.equal(selector, '[data-type="search-item"]');
+            return {querySelector(list: string) {
+                assert.equal(list, ".search__mirror-list");
+                return {classList: {toggle: () => hidden = !hidden}};
+            }};
+        },
         querySelector: () => ({classList: {toggle(name: string, expanded: boolean) {
             return expanded ? classes.add(name) : classes.delete(name);
         }}}),

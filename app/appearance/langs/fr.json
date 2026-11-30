@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Sources de cartes mémoire dans ${count} blocs",
 	"flashcardStatisticsStudy": "Activité d’apprentissage",
 	"flashcardStatisticsCurve": "Courbe de l’oubli",
 	"flashcardStatisticsDurability": "Durabilité de la mémoire",

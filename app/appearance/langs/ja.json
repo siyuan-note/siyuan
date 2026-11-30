@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "${count} 個のブロックにあるフラッシュカードのソース",
 	"flashcardStatisticsStudy": "学習状況",
 	"flashcardStatisticsCurve": "忘却曲線",
 	"flashcardStatisticsDurability": "記憶の持続性",

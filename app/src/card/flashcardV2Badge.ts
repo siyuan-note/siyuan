@@ -3,36 +3,79 @@ import {isEncryptedBox} from "../util/pathName";
 
 const sourceSelector = `[data-node-id][${Constants.DATA_FLASHCARD_SOURCE}="true"]`;
 const badgeSelector = "[data-flashcard-badge]";
+const badgeSources = new WeakMap<HTMLButtonElement, ReadonlyMap<string, Element>>();
+
+const firstAlignedBlock = (block: Element) => {
+    if (block.matches('[data-type="NodeList"]')) {
+        const first = block.firstElementChild;
+        return first?.matches('[data-type="NodeListItem"]') ? first : undefined;
+    }
+    if (block.matches('[data-type="NodeListItem"]')) {
+        const first = Array.from(block.children).find(child => child.hasAttribute("data-node-id"));
+        return first?.matches('[data-type="NodeParagraph"]') ? first : undefined;
+    }
+};
+
+// 列表与首个列表项的标记对齐，列表项与其首段的标记也对齐。
+const alignedBadgeBlocks = (block: Element) => {
+    while (block.parentElement && firstAlignedBlock(block.parentElement) === block) {
+        block = block.parentElement;
+    }
+    const row: Element[] = [];
+    for (let member = block; member; member = firstAlignedBlock(member)) {
+        row.push(member);
+    }
+    return row;
+};
 
 export const renderFlashcardV2Badge = (block: Element) => {
     const editor = block.closest(".protyle");
-    const attrs = block.querySelector(":scope > .protyle-attr");
-    const current = attrs?.querySelector(badgeSelector);
-    if (!attrs || !block.matches(sourceSelector) || !editor || editor.getAttribute("data-protyle-lite") === "true" ||
-        window.siyuan.isPublish || isEncryptedBox(editor.getAttribute("data-notebook-id")) ||
-        block.closest(".protyle-wysiwyg__embed, .card__block")) {
-        current?.remove();
+    const slots = alignedBadgeBlocks(block).map((source) => {
+        const attrs = source.querySelector(":scope > .protyle-attr");
+        return {source, attrs, badge: attrs?.querySelector<HTMLButtonElement>(badgeSelector)};
+    });
+    const enabled = editor && editor.getAttribute("data-protyle-lite") !== "true" &&
+        !window.siyuan.isPublish && !isEncryptedBox(editor.getAttribute("data-notebook-id")) &&
+        !block.closest(".protyle-wysiwyg__embed, .card__block");
+    const marked = enabled ? slots.filter(slot => slot.attrs && slot.source.matches(sourceSelector)) : [];
+    const host = marked[0];
+    for (const slot of slots) {
+        if (slot !== host) {
+            slot.badge?.remove();
+        }
+    }
+    if (!host) {
         return;
     }
-    if (current) {
+    const sources = new Map(marked.map(({source}) => [source.getAttribute("data-node-id"), source]));
+    const badge = host.badge || document.createElement("button");
+    const previous = badgeSources.get(badge);
+    if (previous?.size === sources.size && Array.from(sources).every(([id, source]) => previous.get(id) === source)) {
         return;
     }
-    const badge = document.createElement("button");
-    badge.type = "button";
-    badge.className = "block__icon block__icon--show block__icon--tap ariaLabel";
-    badge.setAttribute("contenteditable", "false");
-    badge.setAttribute("aria-label", window.siyuan.languages.riffCard);
-    badge.setAttribute("aria-haspopup", "menu");
-    badge.setAttribute("data-flashcard-badge", "");
-    badge.innerHTML = '<svg aria-hidden="true"><use xlink:href="#iconRiffCard"></use></svg>';
-    attrs.appendChild(badge);
+    if (!host.badge) {
+        badge.type = "button";
+        badge.className = "block__icon block__icon--show block__icon--tap ariaLabel";
+        badge.setAttribute("contenteditable", "false");
+        badge.setAttribute("aria-haspopup", "menu");
+        badge.setAttribute("data-flashcard-badge", "");
+        host.attrs.appendChild(badge);
+    }
+    const lang = window.siyuan.languages;
+    const count = String(sources.size);
+    const combined = sources.size > 1;
+    badge.setAttribute("aria-label", combined ? lang.flashcardBadgeBlockCount.replace("${count}", count) : lang.riffCard);
+    badge.innerHTML = '<svg aria-hidden="true"><use xlink:href="#iconRiffCard"></use></svg>' +
+        (combined ? `<span class="fn__space"></span><span aria-hidden="true">${count}</span>` : "");
+    badgeSources.set(badge, sources);
 };
 
 export const renderFlashcardV2Badges = (element: Element) => {
     if (!element.closest(".protyle-wysiwyg") || !element.closest(".protyle") || window.siyuan.isPublish) {
         return;
     }
-    if (element.matches(sourceSelector) || element.querySelector(`:scope > .protyle-attr > ${badgeSelector}`)) {
+    if (element.matches(sourceSelector) || element.querySelector(`:scope > .protyle-attr > ${badgeSelector}`) ||
+        element.parentElement?.matches('[data-type="NodeList"], [data-type="NodeListItem"]')) {
         renderFlashcardV2Badge(element);
     }
     element.querySelectorAll(sourceSelector).forEach(renderFlashcardV2Badge);
@@ -48,17 +91,19 @@ export const markFlashcardV2SourceBlock = (blockID: string) => {
 
 export const handleFlashcardV2Badge = (event: MouseEvent, protyle: IProtyle) => {
     const badge = (event.target as Element).closest<HTMLButtonElement>(badgeSelector);
-    const block = badge?.closest<HTMLElement>(sourceSelector);
-    if (!badge || !block) {
+    const sources = badge && badgeSources.get(badge);
+    if (!sources) {
         return false;
     }
     event.preventDefault();
     event.stopPropagation();
     if (!window.siyuan.isPublish && !protyle.lite && !isEncryptedBox(protyle.notebookId)) {
-        const id = block.dataset.nodeId;
+        const isCurrent = () => badge.isConnected && badgeSources.get(badge) === sources &&
+            Array.from(sources).every(([id, source]) => source.isConnected && source.matches(sourceSelector) &&
+                source.getAttribute("data-node-id") === id);
         void import("./flashcardV2").then(({openFlashcardV2BadgeMenu}) => {
-            if (badge.isConnected && block.dataset.nodeId === id && block.matches(sourceSelector)) {
-                openFlashcardV2BadgeMenu(badge, id, !protyle.disabled && !window.siyuan.config.readonly);
+            if (isCurrent()) {
+                openFlashcardV2BadgeMenu(badge, sources, !protyle.disabled && !window.siyuan.config.readonly, isCurrent);
             }
         });
     }

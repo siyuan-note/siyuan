@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "${count} 个块的闪卡卡源",
 	"flashcardStatisticsStudy": "学习情况",
 	"flashcardStatisticsCurve": "遗忘曲线",
 	"flashcardStatisticsDurability": "记忆持久度",

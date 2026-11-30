@@ -5744,37 +5744,44 @@ export const openFlashcardV2ImageSource = (blockID: string, asset: string) => {
     });
 };
 
-export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: string, writable: boolean) => {
+export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blocks: ReadonlyMap<string, Element>,
+    writable: boolean, isCurrent: () => boolean) => {
     const lang = window.siyuan.languages;
     void toggleMenu({
         target: anchor,
         build: async (_menu, session) => {
-            const data = await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
-                query: {
-                    version: 1,
-                    root: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID},
-                },
-                options: {
-                    now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true,
-                    includePaused: true, limit: 1000,
-                },
-            });
-            if (!session.isCurrent() || !anchor.isConnected) {
+            const now = Date.now();
+            const results = await Promise.all(Array.from(blocks.keys(), async blockID => ({
+                blockID,
+                data: await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
+                    query: {
+                        version: 1,
+                        root: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID},
+                    },
+                    options: {
+                        now, includeInactive: true, includeSuspended: true, includeBuried: true,
+                        includePaused: true, limit: 1000,
+                    },
+                }),
+            })));
+            if (!session.isCurrent() || !isCurrent()) {
                 return;
             }
             const menu = new Menu();
             const showImageMasks = isMobile() || window.matchMedia("(any-pointer: coarse)").matches;
             const sources = new Map<string, IFlashcardSearchResult[]>();
-            for (const card of data?.cards || []) {
-                if (card.sourceBlockID !== blockID || card.sourceStatus !== "active" ||
-                    !["active", "disabledByTemplate"].includes(card.card.generationStatus)) {
-                    continue;
+            for (const {blockID, data} of results) {
+                for (const card of data?.cards || []) {
+                    if (card.sourceBlockID !== blockID || card.sourceStatus !== "active" ||
+                        !["active", "disabledByTemplate"].includes(card.card.generationStatus)) {
+                        continue;
+                    }
+                    const sourceID = card.card.sourceID;
+                    if (!sources.has(sourceID)) {
+                        sources.set(sourceID, []);
+                    }
+                    sources.get(sourceID).push(card);
                 }
-                const sourceID = card.card.sourceID;
-                if (!sources.has(sourceID)) {
-                    sources.set(sourceID, []);
-                }
-                sources.get(sourceID).push(card);
             }
             const typeLabels = flashcardV2SourceTypeLabels();
             let position = 0;
@@ -5795,8 +5802,11 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: str
                         icon: "iconImage",
                         click: () => {
                             void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {
+                                if (!isCurrent()) {
+                                    return;
+                                }
                                 const config = candidate?.edit.generationConfig;
-                                const image = Array.from(anchor.closest("[data-node-id]")?.querySelectorAll<HTMLImageElement>(
+                                const image = Array.from(blocks.get(cards[0].sourceBlockID)?.querySelectorAll<HTMLImageElement>(
                                     "img[data-src]") || []).find(item => item.getAttribute("data-src") === config?.assetID);
                                 if (image) {
                                     showFlashcardImageOutline(image, config.shapes || []);
@@ -5808,8 +5818,7 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: str
                 if (writable) {
                     items.unshift({label: lang.new, icon: "iconAdd", click: () => {
                         void fetchPost("/api/flashcard/getRenderModel", {cardID: active[0].card.id}, ({data}) => {
-                            if (!anchor.isConnected || anchor.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId !== blockID ||
-                                window.siyuan.config.readonly) {
+                            if (!isCurrent() || window.siyuan.config.readonly) {
                                 return;
                             }
                             const sourceBlocks = [...new Set(data.references.filter(reference => reference.entityType === "block")
@@ -5863,7 +5872,7 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: str
                     if (advancedSourceTypes.includes(sourceType)) {
                         items.push({label: lang.configGroupAdvanced, icon: "iconSettings", click: () => {
                             void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {
-                                if (!candidate?.edit.references.length || !anchor.isConnected) {
+                                if (!candidate?.edit.references.length || !isCurrent()) {
                                     return;
                                 }
                                 openFlashcardV2AdvancedSource(candidate.edit.references.map(reference => reference.entityID),
@@ -5878,8 +5887,10 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blockID: str
                     items.forEach(item => menu.addItem(item));
                 }
             }
-            if (!menu.element.querySelector(".b3-menu__item")) {
-                menu.addItem({label: data ? lang.emptyContent : lang.flashcardLoadFailed, disabled: true});
+            if (results.some(result => !result.data)) {
+                menu.addItem({label: lang.flashcardLoadFailed, disabled: true});
+            } else if (!menu.element.querySelector(".b3-menu__item")) {
+                menu.addItem({label: lang.emptyContent, disabled: true});
             }
             session.show(() => {
                 const rect = anchor.getBoundingClientRect();

@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Flashcard sources on ${count} blocks",
 	"flashcardStatisticsStudy": "Study activity",
 	"flashcardStatisticsCurve": "Forgetting curve",
 	"flashcardStatisticsDurability": "Memory durability",

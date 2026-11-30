@@ -120,8 +120,9 @@ test("source badge uses its own card source for review, management and new advan
     const items: IMenu[] = [];
     const opened: string[][] = [];
     const created: string[][] = [];
-    const anchor = {isConnected: true, closest: () => ({dataset: {nodeId: "origin"}}),
-        getBoundingClientRect: () => ({left: 5, bottom: 8})};
+    const anchor = {isConnected: true, getBoundingClientRect: () => ({left: 5, bottom: 8})};
+    const isCurrent = () => anchor.isConnected;
+    const requests: string[] = [];
     type Reference = {entityType: string, entityID: string, sort: number};
     let loaded: (response: {data: {references: Reference[]}}) => void;
     const changes: Array<{path: string, options: {direction?: string, sourceID?: string, action?: string, cardIDs?: string[]}}> = [];
@@ -130,7 +131,11 @@ test("source badge uses its own card source for review, management and new advan
         sourceBlockID, reviewState: {suspended: true},
     });
     const lang = {new: "New", flashcardPreview: "Preview", flashcardDirectionSettings: "Direction", flashcardDirectionForward: "Forward",
-        flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume"};
+        flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
+        flashcardLoadFailed: "Load failed"};
+    const list = result("list-card", "forward", "active", "list");
+    list.sourceType = "block";
+    list.card.sourceID = "list-source";
     const openMenu = runInNewContext(code, {
         window: {siyuan: {languages: lang, config: {readonly: false}}, matchMedia: () => ({matches: false})},
         toggleMenu: ({build}: {build: (menu: unknown, session: unknown) => Promise<void>}) => build(undefined,
@@ -140,9 +145,17 @@ test("source badge uses its own card source for review, management and new advan
             addItem(item: IMenu) { items.push(item); }
             open() {}
         },
-        fetchFlashcardV2Data: async () => ({cards: [result("f", "forward"), result("r", "reverse", "disabledByTemplate"),
-            result("unrelated", "forward", "active", "other")]}),
-        flashcardV2SourceTypeLabels: () => ({}), advancedSourceTypes: [], isMobile: () => false, genUUID: () => "operation",
+        fetchFlashcardV2Data: async (_url: string, {query}: {query: {root: {value: string}}}) => {
+            const blockID = query.root.value;
+            requests.push(blockID);
+            if (blockID === "unavailable") {
+                return;
+            }
+            return {cards: [list, result("f", "forward"), result("r", "reverse", "disabledByTemplate"),
+                result("unrelated", "forward", "active", "other")]};
+        },
+        flashcardV2SourceTypeLabels: () => ({block: "Block", qa: "QA"}), advancedSourceTypes: [], isMobile: () => false,
+        escapeHtml: (value: string) => value, genUUID: () => "operation",
         openFlashcardV2Preview: (ids: string[]) => opened.push(ids),
         openFlashcardV2AdvancedSourceEditor: (ids: string[]) => created.push(ids),
         fetchPost: (path: string, options: typeof changes[number]["options"] & {cardID?: string}, callback?: typeof loaded) => {
@@ -154,7 +167,8 @@ test("source badge uses its own card source for review, management and new advan
             }
         },
     });
-    openMenu(anchor, "origin", true);
+    const question = new Map([["origin", {}]]);
+    openMenu(anchor, question, true, isCurrent);
     await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(items.map(item => item.label), ["New", "Preview", "Direction", "Resume"]);
     items[1].click(null, null);
@@ -184,7 +198,18 @@ test("source badge uses its own card source for review, management and new advan
 
     anchor.isConnected = true;
     items.length = 0;
-    openMenu(anchor, "origin", false);
+    openMenu(anchor, question, false, isCurrent);
     await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(items.map(item => item.label), ["Preview"]);
+
+    items.length = 0;
+    requests.length = 0;
+    openMenu(anchor, new Map([["list", {}], ["origin", {}], ["unavailable", {}]]), true, isCurrent);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(requests, ["list", "origin", "unavailable"]);
+    assert.deepEqual(items.map(item => item.label), ["1. Block", "2. QA", "Load failed"]);
+    assert.equal(items[2].disabled, true);
+    items[0].submenu.find(item => item.label === "Preview").click(null, null);
+    items[1].submenu.find(item => item.label === "Preview").click(null, null);
+    assert.deepEqual(opened.slice(1).map(ids => [...ids]), [["list-card"], ["f"]]);
 });

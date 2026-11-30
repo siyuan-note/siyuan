@@ -467,7 +467,7 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     const uploadSources: string[] = [];
     const messages: string[] = [];
     const opened: string[] = [];
-    const menus: Array<[string, boolean]> = [];
+    const menus: Array<[string[], boolean]> = [];
     const undos: string[][] = [];
     const transactionSelections: Array<string | null> = [];
     const cancellations: Array<[string, string, string]> = [];
@@ -537,8 +537,8 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
         "../util/imageURL": {isBrowserRenderableImagePath: () => true},
         "../util/pathName": {isEncryptedBox: (box: string) => box === "encrypted"},
         "./flashcardV2ImageEntry": {createFlashcardFromImage: (image: HTMLImageElement) => opened.push(image.dataset.src)},
-        "./flashcardV2": {openFlashcardV2BadgeMenu: (_anchor: Element, id: string, writable: boolean) =>
-            menus.push([id, writable])},
+        "./flashcardV2": {openFlashcardV2BadgeMenu: (_anchor: Element, blocks: ReadonlyMap<string, Element>, writable: boolean) =>
+            menus.push([[...blocks.keys()], writable])},
     };
     const imageModule = {};
     const badgeModule = {};
@@ -666,13 +666,92 @@ test("image slash upload preserves surrounding text and its document, and the so
     assert.deepEqual(result, {
         uploads: 5, uploadSources: ["drop", "drop", "file-picker", "paste", "drop"], messages: ["image-only", "stale-target"],
         opened: ["assets/diagram.png", "assets/diagram.png", "assets/diagram.png"],
-        undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [["image-block", true]],
+        undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [[["image-block"], true]],
         badgeCount: 1, remainingBadges: 0, transactionSelections: [null, "unrelated", null], unrelatedSelectionPreserved: true,
         original: "Keep  the text", stale: "/image", image: "assets/diagram.png", blankImage: "assets/diagram.png",
         pastedImage: "assets/diagram.png", pastePrevented: true,
         cancellations: [["declined", "Keep/image text", "Keep text"], ["interrupted", "/image", ""]],
         emptyPickerRetainedCommand: true, cancelCaret: true, declinedHTML: '<span data-type="strong">Keep text</span>',
         protectedCommands: ["/image edited", "/image"],
+    });
+});
+
+const overlappingBadgeCase = async (badgeSource: string, css: string) => {
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.appendChild(style);
+    document.body.innerHTML = `<div class="protyle"><div class="protyle-wysiwyg" style="margin:60px;width:450px">
+<div class="list" data-node-id="list" data-type="NodeList" data-flashcard-source="true">
+    <div class="li" data-node-id="first-item" data-type="NodeListItem">
+        <div class="protyle-action"><svg></svg></div>
+        <div class="p" data-node-id="question" data-type="NodeParagraph" data-flashcard-source="true">
+            <div contenteditable="true" spellcheck="false">Question</div><div class="protyle-attr"></div>
+        </div>
+        <div class="protyle-attr"></div>
+    </div>
+    <div class="li" data-node-id="second-item" data-type="NodeListItem">
+        <div class="protyle-action"><svg></svg></div>
+        <div class="p" data-node-id="second" data-type="NodeParagraph" data-flashcard-source="true">
+            <div contenteditable="true" spellcheck="false">Second question</div><div class="protyle-attr"></div>
+        </div>
+        <div class="protyle-attr"></div>
+    </div>
+    <div class="protyle-attr"></div>
+</div></div></div>`;
+    const menus: string[][] = [];
+    const modules = {
+        "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source"}},
+        "../util/pathName": {isEncryptedBox: () => false},
+        "./flashcardV2": {openFlashcardV2BadgeMenu: (_anchor: Element, blocks: ReadonlyMap<string, Element>) =>
+            menus.push([...blocks.keys()])},
+    };
+    const exports = {};
+    new Function("exports", "require", badgeSource)(exports, (name: keyof typeof modules) => modules[name]);
+    const {handleFlashcardV2Badge, renderFlashcardV2Badges, markFlashcardV2SourceBlock} = exports as typeof import("./flashcardV2Badge");
+    const editor = document.querySelector<HTMLElement>(".protyle-wysiwyg");
+    const list = editor.querySelector<HTMLElement>('[data-node-id="list"]');
+    const first = editor.querySelector<HTMLElement>('[data-node-id="question"]');
+    const protyle = {notebookId: "regular"} as IProtyle;
+    editor.addEventListener("click", event => handleFlashcardV2Badge(event, protyle));
+    const badges = () => Array.from(editor.querySelectorAll<HTMLButtonElement>("[data-flashcard-badge]"))
+        .sort((left, right) => left.getBoundingClientRect().top - right.getBoundingClientRect().top);
+    const labels = () => badges().map(badge => [badge.getAttribute("aria-label"), badge.textContent]);
+    const clickFirst = async () => {
+        const badge = badges()[0];
+        const {x, y, width, height} = badge.getBoundingClientRect();
+        const hit = document.elementFromPoint(x + width / 2, y + height / 2).closest("button");
+        if (hit === badge) {
+            hit.click();
+            await new Promise(resolve => setTimeout(resolve, 0));
+        }
+        return hit === badge;
+    };
+    renderFlashcardV2Badges(editor);
+    renderFlashcardV2Badges(editor);
+    const merged = labels();
+    const combinedHit = await clickFirst();
+    list.dataset.flashcardSource = "false";
+    renderFlashcardV2Badges(list);
+    const split = labels();
+    const splitHit = await clickFirst();
+    markFlashcardV2SourceBlock("first-item");
+    const mergedWithItem = labels();
+    await clickFirst();
+    first.dataset.flashcardSource = "false";
+    renderFlashcardV2Badges(first);
+    return {merged, split, mergedWithItem, remaining: labels(), combinedHit, splitHit, menus};
+};
+
+test("overlapping list badges expose one hit target and keep other rows independent", async () => {
+    const css = ["src/assets/scss/protyle/_attr.scss", "src/assets/scss/protyle/_wysiwyg.scss",
+        "src/assets/scss/business/_block.scss"].map(path => compile(path).css).join("\n");
+    const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:" +
+        "{riffCard:'Cards',flashcardBadgeBlockCount:'Card sources on ${count} blocks'}};(" +
+        overlappingBadgeCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + "," + JSON.stringify(css) + ");");
+    assert.deepEqual(result, {
+        merged: [["Card sources on 2 blocks", "2"], ["Cards", ""]], split: [["Cards", ""], ["Cards", ""]],
+        mergedWithItem: [["Card sources on 2 blocks", "2"], ["Cards", ""]], remaining: [["Cards", ""], ["Cards", ""]],
+        combinedHit: true, splitHit: true, menus: [["list", "question"], ["question"], ["first-item", "question"]],
     });
 });
 

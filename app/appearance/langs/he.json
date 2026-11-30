@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "מקורות כרטיסיות ב־${count} בלוקים",
 	"flashcardStatisticsStudy": "פעילות למידה",
 	"flashcardStatisticsCurve": "עקומת השכחה",
 	"flashcardStatisticsDurability": "עמידות הזיכרון",

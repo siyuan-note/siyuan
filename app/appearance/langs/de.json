@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Karteikartenquellen in ${count} Blöcken",
 	"flashcardStatisticsStudy": "Lernaktivität",
 	"flashcardStatisticsCurve": "Vergessenskurve",
 	"flashcardStatisticsDurability": "Gedächtnisstabilität",

@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Джерела карток для запам’ятовування в блоках (${count})",
 	"flashcardStatisticsStudy": "Навчальна активність",
 	"flashcardStatisticsCurve": "Крива забування",
 	"flashcardStatisticsDurability": "Стійкість пам’яті",

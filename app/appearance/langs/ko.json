@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "블록 ${count}개의 플래시카드 소스",
 	"flashcardStatisticsStudy": "학습 활동",
 	"flashcardStatisticsCurve": "망각 곡선",
 	"flashcardStatisticsDurability": "기억 지속성",

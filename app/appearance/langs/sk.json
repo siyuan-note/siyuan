@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Zdroje kartičiek v ${count} blokoch",
 	"flashcardStatisticsStudy": "Aktivita učenia",
 	"flashcardStatisticsCurve": "Krivka zabúdania",
 	"flashcardStatisticsDurability": "Trvácnosť pamäti",

@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "แหล่งแฟลชการ์ดใน ${count} บล็อก",
 	"flashcardStatisticsStudy": "กิจกรรมการเรียน",
 	"flashcardStatisticsCurve": "เส้นโค้งการลืม",
 	"flashcardStatisticsDurability": "ความคงทนของความจำ",

@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Nguồn thẻ ghi nhớ trong ${count} khối",
 	"flashcardStatisticsStudy": "Hoạt động học",
 	"flashcardStatisticsCurve": "Đường cong quên",
 	"flashcardStatisticsDurability": "Độ bền trí nhớ",

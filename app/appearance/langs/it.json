@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Fonti delle schede di ripasso in ${count} blocchi",
 	"flashcardStatisticsStudy": "Attività di studio",
 	"flashcardStatisticsCurve": "Curva dell’oblio",
 	"flashcardStatisticsDurability": "Durata della memoria",

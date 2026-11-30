@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "مصادر بطاقات تعليمية في ${count} من الكتل",
 	"flashcardStatisticsStudy": "نشاط التعلّم",
 	"flashcardStatisticsCurve": "منحنى النسيان",
 	"flashcardStatisticsDurability": "استدامة الذاكرة",

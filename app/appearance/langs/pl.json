@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Źródła fiszek w ${count} blokach",
 	"flashcardStatisticsStudy": "Aktywność nauki",
 	"flashcardStatisticsCurve": "Krzywa zapominania",
 	"flashcardStatisticsDurability": "Trwałość pamięci",

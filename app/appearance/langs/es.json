@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Orígenes de tarjetas en ${count} bloques",
 	"flashcardStatisticsStudy": "Actividad de estudio",
 	"flashcardStatisticsCurve": "Curva del olvido",
 	"flashcardStatisticsDurability": "Duración de la memoria",

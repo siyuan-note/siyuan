@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "${count} blokta bulunan bilgi kartı kaynakları",
 	"flashcardStatisticsStudy": "Öğrenme etkinliği",
 	"flashcardStatisticsCurve": "Unutma eğrisi",
 	"flashcardStatisticsDurability": "Bellek kalıcılığı",

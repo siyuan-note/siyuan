@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Bronnen van flitskaarten in ${count} blokken",
 	"flashcardStatisticsStudy": "Leeractiviteit",
 	"flashcardStatisticsCurve": "Vergeetcurve",
 	"flashcardStatisticsDurability": "Geheugenduur",

@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Извори картица за учење у ${count} блокова",
 	"flashcardStatisticsStudy": "Активност учења",
 	"flashcardStatisticsCurve": "Крива заборављања",
 	"flashcardStatisticsDurability": "Трајност памћења",

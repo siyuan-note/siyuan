@@ -1,4 +1,5 @@
 {
+	"flashcardBadgeBlockCount": "Источники флеш-карточек в блоках (${count})",
 	"flashcardStatisticsStudy": "Учебная активность",
 	"flashcardStatisticsCurve": "Кривая забывания",
 	"flashcardStatisticsDurability": "Устойчивость памяти",

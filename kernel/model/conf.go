@@ -816,7 +816,7 @@ func closeKernel(ctx context.Context, force, setCurrentWorkspace bool, execInsta
 
 	// Close the user guide when exiting https://github.com/siyuan-note/siyuan/issues/10322
 	diagnostic.Stage("close user guide")
-	closeUserGuide()
+	removedUserGuide := closeUserGuide()
 
 	// Improve indexing completeness when exiting https://github.com/siyuan-note/siyuan/issues/12039
 	diagnostic.Stage("flush database index")
@@ -885,8 +885,8 @@ func closeKernel(ctx context.Context, force, setCurrentWorkspace bool, execInsta
 	util.ClearWorkspaceExitMarker()
 	util.UnlockWorkspace()
 
-	if closedEncryptedBoxes {
-		// 没有推送 closeBox 时前端无事件需要处理，直接返回退出结果。
+	if closedEncryptedBoxes || removedUserGuide {
+		// 给前端处理 closeBox 或 removeBox 并保存页签布局留出时间。
 		diagnostic.Stage("wait for frontend events")
 		time.Sleep(500 * time.Millisecond)
 	}
@@ -1422,7 +1422,7 @@ func clearWorkspaceTemp(preserveInstallPkgPath string) {
 	logging.LogInfof("cleared workspace temp")
 }
 
-func closeUserGuide() {
+func closeUserGuide() (removed bool) {
 	defer logging.Recover()
 
 	dirs, err := os.ReadDir(util.DataDir)
@@ -1486,6 +1486,7 @@ func closeUserGuide() {
 				"box": boxID,
 			}
 			util.PushEvent(evt)
+			removed = true
 		} else {
 			logging.LogErrorf("close user guide box [%s] failed: %s", boxID, removeErr)
 			util.PushClearMsg(msgId)
@@ -1495,6 +1496,7 @@ func closeUserGuide() {
 		util.PushClearMsg(msgId)
 		logging.LogInfof("closed user guide box [%s]", boxID)
 	}
+	return
 }
 
 // NotebookCryptoEnabled 返回加密笔记本功能是否处于可用的启用状态（线程安全）。

@@ -38,6 +38,9 @@ func TestMountUserGuideAfterDeletion(t *testing.T) {
 	prepareHPathRefreshTest(t)
 	// 使用最小内置指南副本，执行实际挂载、删除和再次挂载流程。
 	util.WorkingDir = t.TempDir()
+	if closeUserGuide() {
+		t.Fatal("no guide was mounted, so exit should not wait for a removal event")
+	}
 	for _, boxID := range userGuideIDs {
 		t.Run(boxID, func(t *testing.T) {
 			source := filepath.Join(util.WorkingDir, "guide", boxID)
@@ -60,11 +63,14 @@ func TestMountUserGuideAfterDeletion(t *testing.T) {
 			if err := filesys.CheckDocumentAddressing(boxID); err != nil {
 				t.Fatal(err)
 			}
-			if err := RemoveBox(boxID); err != nil {
-				t.Fatalf("delete guide: %v", err)
+			if !closeUserGuide() {
+				t.Fatal("exit must wait for the open guide's removal event")
 			}
 			if _, err := os.Stat(filepath.Join(util.DataDir, boxID)); !errors.Is(err, os.ErrNotExist) {
 				t.Fatalf("guide was not deleted: %v", err)
+			}
+			if closeUserGuide() {
+				t.Fatal("repeating guide cleanup should not emit a removal event")
 			}
 			if err := RemoveBox(boxID); err != nil {
 				t.Fatalf("repeat deletion of missing guide: %v", err)

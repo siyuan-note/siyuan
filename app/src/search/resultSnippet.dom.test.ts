@@ -107,12 +107,13 @@ const browserCases = async (source: string, css: string) => {
         mirrorResults.innerHTML = `<div class="b3-list-item b3-list-item--focus b3-list-item--split ${shape}">
             <div class="b3-list-item__summary${summaryLayout}">${summary}</div>
             <div class="search__mirror-list fn__none">
-                <button class="b3-button b3-button--text b3-button--focus-visible search__mirror-link">Notebook / Travel</button>
-                <button class="b3-button b3-button--text b3-button--focus-visible search__mirror-link">Notebook / Mobile</button>
+                <button class="b3-button b3-button--text b3-button--focus-visible search__mirror-link"><span class="fn__ellipsis">Notebook / Travel</span></button>
+                <button class="b3-button b3-button--text b3-button--focus-visible search__mirror-link"><span class="fn__ellipsis">Notebook / Mobile</span></button>
             </div></div>`;
         const row = mirrorResults.firstElementChild;
         const header = row.querySelector(".b3-list-item__summary");
         const icon = header.querySelector(".b3-list-item__graphic");
+        const snippet = header.querySelector(".search__av-content");
         const breadcrumb = header.querySelector(".b3-list-item__meta");
         const mirrors = row.querySelector(".search__mirror-list");
         const toggle = header.querySelector<HTMLElement>(".search__mirror-toggle");
@@ -135,10 +136,12 @@ const browserCases = async (source: string, css: string) => {
             mirrors.classList.remove("fn__none");
             check([icon, breadcrumb].every((element, index) => position(element).every((value, axis) => value === before[index][axis])),
                 "mirror expansion should preserve icon and path positions");
-            check(links[0].getBoundingClientRect().left > icon.getBoundingClientRect().left &&
-                links[0].getBoundingClientRect().top - header.getBoundingClientRect().bottom >= 4 &&
+            const summaryStart = snippet.getBoundingClientRect().left;
+            check(links.every(link => Math.abs(link.firstElementChild.getBoundingClientRect().left - summaryStart) < 1),
+                "mirror link text should align with the result summary");
+            check(links[0].getBoundingClientRect().top - header.getBoundingClientRect().bottom >= 4 &&
                 links[1].getBoundingClientRect().top - links[0].getBoundingClientRect().bottom >= 4,
-                "mirror links should be indented and individually spaced");
+                "mirror links should remain individually spaced");
             check(getComputedStyle(header).backgroundColor === "rgb(34, 45, 56)" &&
                 getComputedStyle(row).backgroundColor === "rgba(0, 0, 0, 0)",
                 "focused results should highlight the summary independently of the mirror controls");

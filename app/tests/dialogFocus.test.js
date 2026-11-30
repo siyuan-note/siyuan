@@ -250,7 +250,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
     window.siyuan = {dialogs: [], zIndex: 1, storage: {positions: {}}, config: {},
         menus: {menu: {element: document.createElement("div"), remove() {}}},
         languages: {flashcardNewCard: "New cards", flashcardReviewCard: "Review cards", flashcardSessionProgress: "Progress",
-            flashcardHideSessionCount: "Hide count", flashcardShowSessionCount: "Show count", ...sources.completionLanguages}};
+            flashcardHideSessionCount: "Hide count", flashcardShowSessionCount: "Show count", breadcrumb: "Breadcrumb",
+            cardShowAnswer: "Show answer", flashcardStudyLater: "Study later", ...sources.completionLanguages}};
     const load = (source, modules) => {
         const exports = {};
         new Function("require", "exports", source)(name => modules[name], exports);
@@ -272,8 +273,10 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         "../dialog/tooltip": {showTooltip() {}, hideTooltip() {}}, "../util/escape": escape,
         "../util/fetch": {}, "./flashcardV2Study": {reviewStateLabel: state => state}});
     const render = new Function("Dialog", "AdaptiveDialog", "Constants", "escapeHtml", "flashcardV2ReviewCounterHTML",
+        "flashcardV2DisclosureIcon",
         sources.session + "\nreturn {sessionContent, sessionCompletionContent, createSessionSurface, createMovableSessionSurface};")(
-        Dialog, AdaptiveDialog, Constants, escape.escapeHtml, counter.flashcardV2ReviewCounterHTML);
+        Dialog, AdaptiveDialog, Constants, escape.escapeHtml, counter.flashcardV2ReviewCounterHTML,
+        load(sources.form, {}).flashcardV2DisclosureIcon);
     const layoutCSS = sources.css + (mobile ? sources.mobileCSS : "");
     const style = document.createElement("style");
     style.textContent = layoutCSS;
@@ -292,7 +295,9 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const card = modal.querySelector(".card__v2-session-content");
         const button = toolbar.querySelector("[data-flashcard-counter]");
         const count = button.querySelector("[data-flashcard-count]");
-        const flag = toolbar.querySelector('[data-type="flag"]');
+        const mobileActions = modal.querySelector("[data-flashcard-mobile-actions]");
+        const footer = modal.querySelector(".card__v2-session-footer");
+        const flag = (mobile ? mobileActions : toolbar).querySelector('[data-type="flag"]');
         progress.update({total: 8, remaining: 6, completed: 2, new: 4, learning: 0, review: 2, relearning: 0,
             newCards: {position: 2, total: 5}, oldCards: {position: 1, total: 3}});
         assert.equal(count.textContent, "2 / 5 + 1 / 3");
@@ -311,19 +316,45 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const titleIcon = visibleTitle.querySelector("svg");
         for (const [theme, css] of sources.themes) {
             style.textContent = css + "\n" + layoutCSS;
-            assert.ok(Math.abs(center(titleIcon) - center(flag)) <= 2,
+            assert.ok(Math.abs(center(titleIcon) - center(button)) <= 2,
                 JSON.stringify({mobile, theme, title: center(titleIcon), flag: center(flag), count: center(button),
                     titleWidth: visibleTitle.offsetWidth, toolbarWidth: toolbar.offsetWidth,
                     controlWidths: Array.from(toolbar.children, control => control.offsetWidth)}));
-            assert.ok(Math.abs(center(button) - center(flag)) <= 2);
-            const contentTop = card.getBoundingClientRect().top;
+            if (mobile) {
+                assert.ok(!toolbar.contains(flag));
+                assert.equal(getComputedStyle(flag.querySelector("svg")).width, "20px");
+                assert.ok(mobileActions.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1);
+                assert.ok(mobileActions.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top + 1);
+                assert.equal(getComputedStyle(mobileActions).justifyContent, "flex-end");
+                assert.equal(breadcrumb.hidden, true);
+                breadcrumb.hidden = false;
+            } else {
+                assert.ok(Math.abs(center(button) - center(flag)) <= 2);
+            }
             assert.ok(breadcrumb.getBoundingClientRect().height > 0);
+            const contentTop = card.getBoundingClientRect().top;
             path.innerHTML = '<button class="protyle-breadcrumb__item"><span class="protyle-breadcrumb__text">Topic</span></button>'.repeat(30);
             assert.ok(breadcrumb.getBoundingClientRect().top >= toolbar.getBoundingClientRect().bottom - 1);
             assert.ok(breadcrumb.getBoundingClientRect().width > toolbar.getBoundingClientRect().width);
-            assert.ok(path.scrollWidth > path.clientWidth);
-            assert.equal(card.getBoundingClientRect().top, contentTop);
-            assert.equal(getComputedStyle(breadcrumb).backgroundColor, getComputedStyle(card).backgroundColor);
+            if (mobile) {
+                const summary = breadcrumb.querySelector("summary");
+                assert.equal(summary.textContent, "Breadcrumb");
+                assert.equal(breadcrumb.open, false);
+                assert.equal(path.checkVisibility(), false);
+                summary.click();
+                assert.equal(breadcrumb.open, true);
+                assert.equal(path.checkVisibility(), true);
+                assert.ok(path.scrollWidth <= path.clientWidth);
+                assert.ok(card.getBoundingClientRect().top > contentTop);
+                summary.click();
+                assert.equal(path.checkVisibility(), false);
+                assert.equal(card.getBoundingClientRect().top, contentTop);
+                breadcrumb.hidden = true;
+            } else {
+                assert.ok(path.scrollWidth > path.clientWidth);
+                assert.equal(card.getBoundingClientRect().top, contentTop);
+                assert.equal(getComputedStyle(breadcrumb).backgroundColor, getComputedStyle(card).backgroundColor);
+            }
             path.replaceChildren();
         }
         const undo = modal.querySelector("[data-flashcard-undo]");
@@ -333,7 +364,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
             const row = actions.getBoundingClientRect();
             const expected = mobile ? actions.querySelector("button").getBoundingClientRect() : row;
             const rect = undo.getBoundingClientRect();
-            assert.equal(rect.width, 24);
+            assert.ok(rect.width >= 44);
             assert.ok(rect.right <= row.left);
             assert.ok(Math.abs(rect.top - expected.top) <= 1);
             assert.ok(Math.abs(rect.bottom - expected.bottom) <= 1);
@@ -345,6 +376,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         };
         undo.classList.remove("fn__none");
         checkUndoArea(reveal);
+        assert.ok(reveal.querySelector('[data-type="show"]').offsetWidth >
+            reveal.querySelector('[data-type="study-later"]').offsetWidth);
         reveal.classList.add("fn__none");
         ratings.classList.remove("fn__none");
         checkUndoArea(ratings);
@@ -377,6 +410,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
             assert.ok(window.siyuan.storage.positions.card);
         }
         toolbar.classList.add("fn__none");
+        mobileActions?.classList.add("fn__none");
         assert.notEqual(getComputedStyle(visibleTitle).display, "none");
         breadcrumb.classList.add("fn__none");
         ratings.classList.add("fn__none");
@@ -787,10 +821,12 @@ if (process.versions.electron && process.type === "browser") {
                 JSON.parse(fs.readFileSync(path.join(__dirname, "../appearance/langs/zh-CN.json"), "utf8"));
             const reviewHeaderFixture = {dialog: source, move: compileSearch("dialog/moveResize.ts"),
                 escape: compileSearch("util/escape.ts"), counter: compileSearch("card/flashcardV2ReviewCounter.ts"),
+                form: compileSearch("card/flashcardV2Form.ts"),
                 bounds: {width: layoutOptions[1], height: layoutOptions[2]},
                 session: ts.transpileModule(reviewHeaderSource, {compilerOptions: {target: ts.ScriptTarget.ES2020}}).outputText,
-                css: dialogCSS + ["protyle/_protyle.scss", "business/_card.scss", "business/_block.scss", "component/_button.scss"].map(file =>
-                    require("sass").compile(path.join(__dirname, "../src/assets/scss", file)).css).join("\n"),
+                css: dialogCSS + ["src/assets/scss/protyle/_protyle.scss", "src/assets/scss/business/_card.scss",
+                    "src/assets/scss/business/_block.scss", "src/assets/scss/component/_button.scss"].map(file =>
+                    require("sass").compile(path.join(__dirname, "..", file)).css).join("\n"),
                 mobileCSS: require("sass").compile(path.join(__dirname, "../src/assets/scss/main/_mobile.scss")).css,
                 completionLanguages: {flashcardNoEligibleCards, flashcardNoEligibleCardsTip, flashcardPendingEdits, flashcardFinishSession},
                 themes: ["daylight", "midnight"].map(name => [name,

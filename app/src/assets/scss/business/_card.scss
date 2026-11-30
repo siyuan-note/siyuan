@@ -296,6 +296,12 @@
       gap: 8px;
       padding: 8px 16px;
       border-bottom: 1px solid var(--b3-border-color);
+
+      &--mobile {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        padding: 4px 8px;
+      }
     }
 
     &-breadcrumb {
@@ -304,6 +310,22 @@
       .protyle-breadcrumb__item {
         flex: 0 0 auto;
         max-width: 20em;
+      }
+    }
+
+    &-path {
+      flex: none;
+
+      > summary {
+        width: fit-content;
+      }
+
+      > .protyle-breadcrumb__bar {
+        max-block-size: min(30dvh, 10rem);
+      }
+
+      .protyle-breadcrumb__item {
+        max-inline-size: min(100%, 20em);
       }
     }
 

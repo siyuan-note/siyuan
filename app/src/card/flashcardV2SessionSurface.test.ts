@@ -168,7 +168,7 @@ test("practice replaces a mounted session without closing its tab or leaving abo
         "cleanup-second", "remove-surface"]);
 });
 
-test("mobile review uses an expanded drawer with title, progress and actions in its header", () => {
+test("mobile review keeps progress in the header and actions above the footer", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const flashcardSessionTitle =");
     const end = source.indexOf("const renderFlashcardV2Card =", start);
@@ -176,12 +176,17 @@ test("mobile review uses an expanded drawer with title, progress and actions in 
         ({mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {escapeHtml, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
-        window: {siyuan: {languages: {}}}});
+        flashcardV2DisclosureIcon: "<svg></svg>", window: {siyuan: {languages: {breadcrumb: "Breadcrumb"}}}});
     for (const markup of [render.mobile, render.desktop]) {
-        assert.match(markup, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count[\s\S]*data-type="flag"/);
+        assert.match(markup, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
         assert.match(markup, /data-flashcard-front[\s\S]*class="fn__none" data-flashcard-inline-editor/);
         assert.match(markup, /data-flashcard-inline-actions[^>]*fn__none[^>]*>\s*<button data-type="resume-review"/);
     }
+    assert.match(render.desktop, /data-flashcard-count[\s\S]*data-type="flag"[\s\S]*card__v2-session-body/);
+    assert.doesNotMatch(render.desktop, /data-flashcard-mobile-actions|<details/);
+    assert.match(render.mobile, /<details[^>]+hidden>\s*<summary[^>]*><svg><\/svg>Breadcrumb<\/summary>\s*<div data-flashcard-path class="protyle-breadcrumb__bar">/);
+    assert.doesNotMatch(render.mobile.slice(0, render.mobile.indexOf("card__v2-session-body")), /data-type="flag"/);
+    assert.match(render.mobile, /data-flashcard-mobile-actions[\s\S]*data-type="flag"[^>]*block__icon--touch block__icon--large[\s\S]*data-type="more"[\s\S]*card__v2-session-footer/);
 
     const sheet = {initiallyExpanded: true};
     const create = loadSurface({AdaptiveDialog: class {
@@ -200,7 +205,7 @@ test("review and preview use editor breadcrumbs and open visible entries before 
     const markup = source.slice(source.indexOf("const sessionContent ="), source.indexOf("const previewFlashcardV2Image ="));
     const preview = source.slice(source.indexOf("export const openFlashcardV2Preview ="), source.indexOf("export const openFlashcardV2SourceEditor ="));
     for (const surface of [markup, preview]) {
-        assert.match(surface, /<\/div>\s*<div class="protyle-breadcrumb card__v2-session-breadcrumb[^\n]*">\s*<div data-flashcard-path class="protyle-breadcrumb__bar protyle-breadcrumb__bar--nowrap"><\/div>\s*<\/div>/);
+        assert.match(surface, /<div class="protyle-breadcrumb card__v2-session-breadcrumb[^\n]*">\s*<div data-flashcard-path class="protyle-breadcrumb__bar protyle-breadcrumb__bar--nowrap"><\/div>\s*<\/div>/);
     }
     const script = transpileModule(`${source.slice(contextStart, contextEnd)}
         renderFlashcardV2Context(model, "source", [], ["Hidden answer"], {}, body, path, isCurrent);`, {
@@ -210,7 +215,8 @@ test("review and preview use editor breadcrumbs and open visible entries before 
     let breadcrumb: (response: {data: {id: string, name: string}[]}) => void;
     let writes = 0;
     let html = "";
-    const path = {get innerHTML() { return html; }, set innerHTML(value: string) { html = value; writes++; }};
+    const disclosure = {tagName: "DETAILS", hidden: true};
+    const path = {parentElement: disclosure, get innerHTML() { return html; }, set innerHTML(value: string) { html = value; writes++; }};
     const unlock = runInNewContext(script, {
         model: {source: {sourceType: "block"}, template: {contextPolicy: {type: "block"}}},
         body: {insertAdjacentHTML: () => assert.fail("breadcrumb must stay in its own row")},
@@ -222,16 +228,20 @@ test("review and preview use editor breadcrumbs and open visible entries before 
             breadcrumb = callback;
         },
     });
+    assert.equal(disclosure.hidden, true);
+    breadcrumb({data: [{id: "answer", name: "Hidden answer"}, {id: "source", name: "Question"}]});
+    assert.equal(disclosure.hidden, true, "a path consisting entirely of concealed text has no disclosure");
     breadcrumb({data: [{id: "doc", name: "Notebook"}, {id: "answer", name: "Hidden answer"},
         {id: "parent", name: " Topic "}, {id: "source", name: "Question"}]});
+    assert.equal(disclosure.hidden, false);
     assert.match(path.innerHTML, /data-id="doc"[^>]*>[\s\S]*Notebook[\s\S]*protyle-breadcrumb__arrow[\s\S]*data-id="parent"[^>]*>[\s\S]*Topic/);
     assert.doesNotMatch(path.innerHTML, /Hidden answer|data-popover-readonly/);
     unlock();
     assert.match(path.innerHTML, /Notebook[\s\S]*Hidden answer[\s\S]*Topic/);
     assert.doesNotMatch(path.innerHTML, /data-id="source"/);
-    assert.equal(writes, 2);
+    assert.equal(writes, 3);
     unlock();
-    assert.equal(writes, 2, "revealing the answer leaves an unchanged breadcrumb in place");
+    assert.equal(writes, 3, "revealing the answer leaves an unchanged breadcrumb in place");
     current = false;
     breadcrumb({data: [{id: "doc", name: "Obsolete"}]});
     assert.doesNotMatch(path.innerHTML, /Obsolete/);

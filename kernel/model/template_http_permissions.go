@@ -201,16 +201,23 @@ func resolveTemplateHTTPSource(locator string, record templateHTTPPermissionReco
 
 // ReadTemplateHTTPFile 的身份、摘要和执行内容来自同一次受限文件读取。
 func ReadTemplateHTTPFile(filename string) ([]byte, *TemplateHTTPSource, error) {
-	relative, err := filepath.Rel(filepath.Join(util.DataDir, "templates"), filepath.Clean(filename))
-	if err != nil {
-		return nil, nil, err
-	}
-	relative = filepath.ToSlash(relative)
 	root, err := openTemplateRoot()
 	if err != nil {
 		return nil, nil, err
 	}
 	defer root.Close()
+	relative, err := filepath.Rel(root.Name(), filename)
+	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
+		// 文档模板可能已解析工作区的目录链接，使用模板根目录的真实路径计算相对位置。
+		realRoot, resolveErr := util.ResolveRealPath(root.Name())
+		if resolveErr != nil {
+			return nil, nil, resolveErr
+		}
+		if relative, err = filepath.Rel(realRoot, filename); err != nil {
+			return nil, nil, err
+		}
+	}
+	relative = filepath.ToSlash(relative)
 	if err = checkTemplateFilePath(root, relative); err != nil {
 		return nil, nil, err
 	}

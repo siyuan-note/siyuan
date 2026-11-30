@@ -82,7 +82,18 @@ const animateFloatingBar = (element: HTMLElement, from: number, to: number, clos
     };
     if (panel) {
         // 原生过渡在反向播放时会缩短时长，复制其关键帧和时间轴以保持边缘贴合。
-        effects.frame = requestAnimationFrame(() => {
+        const placeholderAnimations = effects.animations;
+        effects.frame = requestAnimationFrame(async () => {
+            const pendingTransitions = panel.getAnimations().filter(animation =>
+                animation instanceof CSSTransition && animation.pending &&
+                (animation.transitionProperty === "transform" || animation.transitionProperty === "opacity"));
+            if (pendingTransitions.length) {
+                // Chromium 还未分配起始时间时，先等面板过渡就绪，避免停靠栏晚一帧启动。
+                await Promise.allSettled(pendingTransitions.map(animation => animation.ready));
+                if (floatingBarEffects.get(element) !== effects || effects.animations !== placeholderAnimations) {
+                    return;
+                }
+            }
             const offset = (element.id === "dockLeft" ? -1 : 1) * element.clientWidth;
             const panelStyle = getComputedStyle(panel);
             const sources = panel.getAnimations();

@@ -114,7 +114,8 @@ const click = (file, condition, context) => {
     };
     visit(tree);
     assert.ok(body, condition);
-    vm.runInNewContext(compile("do " + body + " while (false);"), {...context, event: {stopPropagation() {}, preventDefault() {}}});
+    vm.runInNewContext(compile("(() => { do " + body + " while (false); })();"),
+        {...context, event: {stopPropagation() {}, preventDefault() {}}});
 };
 
 for (const mobile of [false, true]) {
@@ -167,6 +168,66 @@ for (const mobile of [false, true]) {
         assert.deepEqual(state.observedRows, [["one0", "one1", "two0"]]);
     });
 }
+
+test("desktop replacement waits for refreshed results and keeps the selected match", () => {
+    const file = "src/search/util.ts";
+    const state = fixture(false, false, 0);
+    const selected = "two0";
+    state.render({currentId: selected});
+    const buttons = [{disabled: false}, {disabled: false}];
+    const loading = new Element();
+    const replaceHeader = new Element();
+    const replaceSpinner = new Element();
+    replaceSpinner.classList.add("fn__none");
+    const requests = [];
+    let pending;
+    const selectors = new Map([
+        ["#searchList", state.list],
+        ["#searchResult", new Element()],
+        ['[data-type="previous"]', new Element()],
+        ['[data-type="next"]', new Element()],
+        [".search__drag", new Element()],
+        [".fn__loading", loading],
+        ["svg.fn__rotate", replaceSpinner],
+        ["#replaceBtn", buttons[0]],
+        ["#replaceInput", {value: "new"}],
+        ["#searchInput", {value: "hit"}],
+    ]);
+    const element = {isConnected: true,
+        querySelector: selector => selector === "#searchList .b3-list-item--focus" ?
+            state.list.querySelector(".b3-list-item--focus") : selectors.get(selector),
+        querySelectorAll: selector => selector === "#replaceBtn, #replaceAllBtn" ? buttons : [new Element(), replaceHeader]};
+    const ctx = {
+        updateSearchMethodControls() {},
+        scheduleSearchRequest: task => { pending = task; },
+        saveKeyList() {},
+        fetchPost: (url, payload) => requests.push({url, payload}),
+        getKeyByLiElement: () => "hit",
+        Constants: {TIMEOUT_INPUT: 0},
+        window: state.window,
+    };
+    const inputEvent = load(file, "inputEvent", ctx);
+    const replace = load(file, "replace", ctx);
+    let focus;
+    click(file, 'target.id === "searchReplace" && !target.hasAttribute("disabled")', {
+        window: state.window, element, config: state.config, searchInputElement: selectors.get("#searchInput"),
+        edit: {protyle: {element: new Element()}},
+        inputEvent: (host, config, edit, clear, focusId) => {
+            focus = focusId;
+            inputEvent(host, config, edit, clear, focusId);
+        },
+    });
+    assert.ok(buttons.every(button => button.disabled));
+    assert.equal(focus.currentId, selected);
+    replace(element, state.config, {}, false);
+    assert.equal(requests.length, 0);
+    state.render(focus);
+    pending.onIdle();
+    assert.ok(buttons.every(button => !button.disabled));
+    replace(element, state.config, {}, false);
+    assert.equal(requests[0].url, "/api/search/findReplace");
+    assert.equal(requests[0].payload.ids.join(), selected);
+});
 
 test("the shared more submenu persists explicit preferences after confirmation and disables unavailable grouping", async () => {
     for (const [method, group, disabled] of [[0, 0, true], [0, 1, false], [2, 1, false], [4, 1, true]]) {

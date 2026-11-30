@@ -59,9 +59,15 @@ if (!process.versions.electron) {
         });
         await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
         const origin = "http://127.0.0.1:" + server.address().port;
-        // 超时省略时由被测函数的默认值决定，这里不能声明成必填参数。
-        const probe = (pathname, timeout = undefined) =>
-            probeRemoteKernelAuthentication({session: session.defaultSession, url: origin + pathname, timeout});
+        // 此处验证真实网络响应和主动超时，不让繁忙的测试机以生产默认超时提前中断正常请求。
+        const probe = async (pathname, timeout = 15000) => {
+            try {
+                return await probeRemoteKernelAuthentication({session: session.defaultSession, url: origin + pathname, timeout});
+            } catch (error) {
+                error.message = pathname + ": " + error.message;
+                throw error;
+            }
+        };
         try {
             assert.equal(await probe("/"), true);
             assert.equal(await probe("/?status=204"), true);

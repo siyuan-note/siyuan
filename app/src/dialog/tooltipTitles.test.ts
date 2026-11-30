@@ -41,7 +41,7 @@ const browserCases = async (sources: Record<string, string>) => {
     const treeModule = load("Tree") as unknown as {Tree: {prototype: object}};
     const tree = Object.create(treeModule.Tree.prototype);
     tree.titleTooltipPosition = "parentE";
-    const search = load("search") as {render: (config: {hPath: string}) => string, results: (title: string) => string[]};
+    const search = load("search") as {render: (config: {hPath: string}) => string, results: (title: string, mirrors: boolean) => string[]};
     load("config");
     const searchPath = load("path") as typeof import("../search/path");
     const unRef = load("unRef") as typeof import("../search/unRef");
@@ -58,7 +58,8 @@ const browserCases = async (sources: Record<string, string>) => {
             tree.genHTML([{id: "doc", type: "outline", depth: 0, name: hPath}]),
             tree.genBlockHTML([{id: "doc", depth: 0, content: hPath}], true, "outline"),
             search.render({hPath: title}),
-            ...search.results(hPath),
+            ...search.results(hPath, false),
+            ...search.results(hPath, true).filter(fragment => fragment.includes("search__mirror-path")),
         ];
         carrier.innerHTML = '<div id="searchUnRefResult"></div><div id="searchUnRefList"></div>' +
             '<div data-type="unRefPrevious"></div><div data-type="unRefNext"></div><div class="fn__loading"></div>';
@@ -109,8 +110,9 @@ test("document and heading tooltips preserve percent escapes and entities across
         /<span class="b3-list-item__(?:text|meta)[^\n]*aria-label="\$\{escapeHtmlTextAndAttr\(title\)}"[^\n]*<\/span>/g,
     )];
     assert.equal(resultTemplates.length, 2);
+    assert.equal(resultTemplates.filter(match => match[0].includes("search__mirror-path")).length, 1);
     sources.search = compile('const {escapeHtml, escapeHtmlTextAndAttr, escapeTooltipTextAttr} = require("escape"); exports.render = config => `' +
-        searchSource.slice(start, end) + "`; exports.results = title => [" +
+        searchSource.slice(start, end) + "`; exports.results = (title, mirrors) => [" +
         resultTemplates.map(match => "`" + match[0] + "`").join(",") + "];");
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-title-tooltip-test-"));
     const script = path.join(temporary, "run.cjs");

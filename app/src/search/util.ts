@@ -607,8 +607,9 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
                 element.querySelectorAll(".search__header")[1].classList.toggle("fn__none");
                 element.querySelector("#criteria .b3-chip--current")?.classList.remove("b3-chip--current");
                 if (config.method === 0 && config.group === 0 && searchInputElement.value) {
+                    const currentId = element.querySelector("#searchList .b3-list-item--focus")?.getAttribute("data-node-id");
                     config.page = 1;
-                    inputEvent(element, config, edit, true);
+                    inputEvent(element, config, edit, true, {currentId});
                 }
                 event.stopPropagation();
                 event.preventDefault();
@@ -1492,7 +1493,7 @@ export const replace = (element: Element, config: Config.IUILayoutTabSearchConfi
     const searchInputElement = element.querySelector("#searchInput") as HTMLTextAreaElement;
 
     const loadElement = element.querySelector("svg.fn__rotate");
-    if (!loadElement.classList.contains("fn__none")) {
+    if (!loadElement.classList.contains("fn__none") || (element.querySelector("#replaceBtn") as HTMLButtonElement).disabled) {
         return;
     }
     saveKeyList("replaceKeys", replaceInputElement.value, config);
@@ -1580,12 +1581,16 @@ export const inputEvent = (element: Element, config: Config.IUILayoutTabSearchCo
     }
     const loadingElement = element.querySelector(".fn__loading") as HTMLElement;
     loadingElement.classList.remove("fn__none");
+    const replaceButtons = element.querySelectorAll<HTMLButtonElement>("#replaceBtn, #replaceAllBtn");
+    // 搜索结果更新前不允许替换，避免选中的结果已经过期或尚未恢复。
+    replaceButtons.forEach(button => button.disabled = true);
     scheduleSearchRequest({
         element,
         delay: Constants.TIMEOUT_INPUT,
         onIdle: () => {
             if (element.isConnected) {
                 loadingElement.classList.add("fn__none");
+                replaceButtons.forEach(button => button.disabled = false);
             }
         },
         createTask(version) {

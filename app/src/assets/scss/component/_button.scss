@@ -97,7 +97,8 @@
     background-color: transparent;
 
     &:hover,
-    &:focus {
+    &:focus:not(.b3-button--focus-visible),
+    &.b3-button--focus-visible:focus-visible {
       background-color: var(--b3-theme-primary-lightest);
       box-shadow: none;
     }

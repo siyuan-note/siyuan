@@ -29,15 +29,15 @@ runInNewContext(outputText, {
 test("database mirror controls keep the representative highlight and identify each document", () => {
     const item = {content: "<mark>Giffgaff</mark>", type: "NodeAttributeView"};
     const entries = [{id: "other", rootID: "doc", box: "box", hPath: '/<Title & "quotes">'}];
-    const html = api.renderSearchResultContent(item, entries);
-    assert.match(html, /<mark>Giffgaff<\/mark>/);
+    const html = api.renderSearchMirrors(item, entries);
+    assert.match(api.renderSearchResultContent(item), /<mark>Giffgaff<\/mark>/);
     assert.match(html, /data-type="search-mirrors" aria-expanded="false"/);
     assert.match(html, /Other mirrors \(1\)/);
     assert.match(html, /class="search__mirror-list fn__none"/);
     assert.match(html, /data-mirror-id="other" data-root-id="doc" data-notebook-id="box"/);
     assert.match(html, /Notebook\/&lt;Title &amp; &quot;quotes&quot;&gt;/);
-    assert.doesNotMatch(api.renderSearchResultContent(item, []), /search-mirrors/);
-    assert.doesNotMatch(api.renderSearchResultContent({...item, type: "NodeParagraph"}, entries), /search-mirrors/);
+    assert.equal(api.renderSearchMirrors(item, []), "");
+    assert.equal(api.renderSearchMirrors({type: "NodeParagraph"}, entries), "");
 });
 
 test("mirror expansion updates the arrow and accessibility state", () => {

@@ -80,9 +80,15 @@
       border-radius: 0;
     }
 
-    &:hover:not(.b3-list-item--header):not(.b3-list-item--focus):not(.dragover):not(.dragover__current):not(.dragover__top):not(.dragover__bottom),
-    &--focus:not(.b3-list-item--header) {
+    &:hover:not(.b3-list-item--header):not(.b3-list-item--focus):not(.b3-list-item--split):not(.dragover):not(.dragover__current):not(.dragover__top):not(.dragover__bottom),
+    &--focus:not(.b3-list-item--header):not(.b3-list-item--split),
+    &--split > .b3-list-item__summary:hover,
+    &--split.b3-list-item--focus > .b3-list-item__summary {
       background-color: var(--b3-list-hover);
+    }
+
+    &--split > .b3-list-item__summary {
+      border-radius: var(--b3-border-radius);
     }
 
     &.dragover,

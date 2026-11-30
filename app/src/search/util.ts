@@ -63,7 +63,7 @@ import {getContenteditableElement} from "../protyle/wysiwyg/getBlock";
 import {IDatabaseItemOpenData, openDatabaseItem} from "../protyle/render/av/openDatabaseItem";
 import {scheduleSearchRequest} from "./request";
 import {observeSearchResultSnippets} from "./resultSnippet";
-import {getSearchResultCountText, renderSearchResultContent, toggleSearchMirrors} from "./mirrors";
+import {getSearchResultCountText, renderSearchMirrors, renderSearchResultContent, toggleSearchMirrors} from "./mirrors";
 import {
     buildSearchRequest,
     cloneSearchConfig,
@@ -1726,14 +1726,17 @@ ${countHTML}
             if (item.refCount) {
                 countHTML = `<span class="popover__block counter b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.ref}">${item.refCount}</span>`;
             }
-            resultHTML += `<div data-type="search-item" class="b3-list-item" data-node-id="${item.id}" data-root-id="${item.rootID}" data-node-type="${item.type || ""}">
+            const mirrors = renderSearchMirrors(item, databaseMirrors?.[item.id]);
+            resultHTML += `<div data-type="search-item" class="b3-list-item${mirrors ? " b3-list-item--split search__mirror-group" : ""}" data-node-id="${item.id}" data-root-id="${item.rootID}" data-node-type="${item.type || ""}">
+${mirrors ? '<div class="b3-list-item__summary search__mirror-header fn__flex">' : ""}
 <svg class="b3-list-item__graphic popover__block" data-id="${item.id}"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
 ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}
-${renderSearchResultContent(item, databaseMirrors?.[item.id])}
+${renderSearchResultContent(item)}
 ${getAttr(item)}
 ${item.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis">${item.tag.replace(/#/g, "")}</span>` : ""}
 <span class="b3-list-item__meta b3-list-item__meta--ellipsis ariaLabel" data-tooltip-encoding="none" aria-label="${escapeHtmlTextAndAttr(title)}">${title}</span>
 ${countHTML}
+${mirrors ? "</div>" + mirrors : ""}
 </div>`;
         }
     });

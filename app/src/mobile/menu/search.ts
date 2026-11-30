@@ -47,7 +47,7 @@ import {
 } from "../../search/toggleHistory";
 import {cancelSearchRequest, scheduleSearchRequest} from "../../search/request";
 import {observeSearchResultSnippets} from "../../search/resultSnippet";
-import {getSearchResultCountText, renderSearchResultContent, toggleSearchMirrors} from "../../search/mirrors";
+import {getSearchResultCountText, renderSearchMirrors, renderSearchResultContent, toggleSearchMirrors} from "../../search/mirrors";
 import {highlightMobileSearchResult} from "./searchHighlight";
 
 let searchOpenVersion = 0;
@@ -255,17 +255,20 @@ ${childItem.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis"
                     newData = item;
                 }
             }
-            resultHTML += `<div class="b3-list-item b3-list-item--two" data-type="search-item" data-node-id="${item.id}" data-notebook-id="${item.box}">
+            const mirrors = renderSearchMirrors(item, response?.data.databaseMirrors?.[item.id]);
+            resultHTML += `<div class="b3-list-item b3-list-item--two${mirrors ? " b3-list-item--split" : ""}" data-type="search-item" data-node-id="${item.id}" data-notebook-id="${item.box}">
+    ${mirrors ? '<div class="b3-list-item__summary">' : ""}
     <div class="b3-list-item__first">
         <svg class="b3-list-item__graphic"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
         ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}
-        ${renderSearchResultContent(item, response?.data.databaseMirrors?.[item.id])}
+        ${renderSearchResultContent(item)}
         ${getAttr(item)}
     </div>
     <div class="fn__flex">
         ${item.tag ? `<span class="b3-list-item__meta b3-list-item__meta--ellipsis">${item.tag.replace(/#/g, "")}</span><span class="fn__space"></span>` : ""}
         <span class="b3-list-item__text b3-list-item__meta">${escapeHtml(title)}</span>
     </div>
+    ${mirrors ? "</div>" + mirrors : ""}
 </div>`;
         }
     });

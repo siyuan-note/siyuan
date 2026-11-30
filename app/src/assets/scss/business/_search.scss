@@ -16,8 +16,24 @@
     overflow-wrap: anywhere;
   }
 
-  &__mirror-result {
+  &__mirror-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  &__mirror-header {
+    align-items: center;
     min-width: 0;
+  }
+
+  &__mirror-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    margin-block: 4px 6px;
+    margin-inline-start: 22px;
+    gap: 4px;
     white-space: normal;
   }
 
@@ -26,8 +42,9 @@
     flex-direction: column;
     align-items: flex-start;
     min-width: 0;
-    gap: 2px;
-    padding-inline-start: 12px;
+    max-width: 100%;
+    gap: 4px;
+    padding-inline-start: 16px;
   }
 
   &__mirror-link {

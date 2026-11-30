@@ -79,6 +79,7 @@ const fixture = (mobile, folded, group = 1) => {
             observedRows.push(element.querySelectorAll('[data-type="search-item"]').map(row => row.dataset.nodeId));
         }};
     context.renderSearchResultContent = load("src/search/mirrors.ts", "renderSearchResultContent", context);
+    context.renderSearchMirrors = load("src/search/mirrors.ts", "renderSearchMirrors", context);
     const onSearch = load(mobile ? "src/mobile/menu/search.ts" : "src/search/util.ts", mobile ? "onRecentBlocks" : "onSearch", context);
     const data = ["one", "two"].map((doc, index) => ({box: "box", hPath: doc, children:
         Array.from({length: index ? 1 : 2}, (_, i) => ({id: doc + i, rootID: doc, type: "NodeParagraph", ial: {}, content: "hit", box: "box", hPath: doc}))}));
@@ -155,6 +156,10 @@ for (const mobile of [false, true]) {
         state.render(undefined, {one0: [{id: "mirror", rootID: "two", box: "box", hPath: "/Two"}]});
         assert.equal(state.list.children.length, 3);
         const first = state.list.firstElementChild;
+        const summary = first.querySelector(".b3-list-item__summary");
+        assert.ok(summary.querySelector(".b3-list-item__graphic"));
+        assert.ok(summary.querySelector(".b3-list-item__meta"));
+        assert.equal(summary.nextElementSibling, first.querySelector(".search__mirror-result"));
         assert.equal(first.querySelector('[data-type="search-mirrors"]').getAttribute("aria-expanded"), "false");
         assert.ok(first.querySelector(".search__mirror-list").classList.contains("fn__none"));
         assert.equal(first.querySelector('[data-type="search-mirror"]').getAttribute("data-mirror-id"), "mirror");

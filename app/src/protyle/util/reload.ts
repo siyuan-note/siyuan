@@ -2,7 +2,7 @@ import {addLoading, removeLoading} from "../ui/initUI";
 import {fetchPost} from "../../util/fetch";
 import {getDocByScroll, saveScroll} from "../scroll/saveScroll";
 import {renderBacklink} from "../wysiwyg/renderBacklink";
-import {hasClosestByClassName} from "./hasClosest";
+import {hasClosestBlock, hasClosestByClassName} from "./hasClosest";
 import {preventScroll} from "../scroll/preventScroll";
 import {isSupportCSSHL, searchMarkRender} from "../render/searchMarkRender";
 /// #if MOBILE
@@ -14,21 +14,68 @@ import {updateBacklinkReferenceVisibility} from "../wysiwyg/backlinkReference";
 import {shouldReloadProtyle} from "./reloadState";
 import {setAutoDirection, setTitleAutoDirection} from "../render/autoDirection";
 import {preserveReloadScroll} from "./reloadScroll";
+import {getContenteditableElement} from "../wysiwyg/getBlock";
+import {createRangeByOffsets, focusByRange, getSelectionOffset} from "./selectionOffsets";
 
-export const reloadProtyle = (protyle: IProtyle, focus: boolean, updateReadonly?: boolean, callback?: () => void, onError?: () => void) => {
+const captureReloadSelection = (protyle: IProtyle) => {
+    const editor = protyle.wysiwyg.element;
+    const doc = editor.ownerDocument;
+    const active = doc.activeElement;
+    const selection = doc.getSelection();
+    if (!selection?.rangeCount || !active) {
+        return;
+    }
+    const range = selection.getRangeAt(0);
+    if (!active.contains(range.commonAncestorContainer)) {
+        return;
+    }
+    const title = protyle.title?.editElement;
+    const inTitle = title === active;
+    const block = inTitle ? undefined : hasClosestBlock(range.startContainer);
+    if (!inTitle && (!block || !editor.contains(block) || block.closest(".protyle-wysiwyg__embed") ||
+        getContenteditableElement(block) !== active)) {
+        return;
+    }
+    const id = block ? block.getAttribute("data-node-id") : undefined;
+    const {start, end} = getSelectionOffset(active, undefined, range);
+    return () => {
+        if (doc.activeElement !== active && doc.activeElement !== doc.body) {
+            return;
+        }
+        const updatedBlock = inTitle ? undefined : Array.from(editor.querySelectorAll(`[data-node-id="${CSS.escape(id)}"]`))
+            .find(candidate => !candidate.closest(".protyle-wysiwyg__embed"));
+        const target = inTitle ? protyle.title?.editElement : getContenteditableElement(updatedBlock);
+        if (target instanceof HTMLElement && target.isContentEditable) {
+            const newRange = createRangeByOffsets(target, start, end);
+            if (newRange) {
+                target.focus({preventScroll: true});
+                focusByRange(newRange);
+            }
+        }
+    };
+};
+
+export const reloadProtyle = (protyle: IProtyle, focus: boolean, updateReadonly?: boolean, callback?: () => void,
+                              onError?: () => void, canApplyPush?: () => boolean) => {
     if (!shouldReloadProtyle(protyle)) {
         callback?.();
         return;
     }
     updateBacklinkReferenceVisibility(protyle);
+    const previewing = !protyle.preview.element.classList.contains("fn__none");
+    const preserveEditing = canApplyPush && !focus && !previewing && !protyle.options.backlinkData;
     setAutoDirection(protyle.wysiwyg.element, window.siyuan.config.editor.autoDirection);
     setTitleAutoDirection(protyle.title?.editElement, window.siyuan.config.editor.autoDirection);
     protyle.wysiwyg.element.setAttribute("spellcheck", window.siyuan.config.editor.spellcheck.toString());
-    invalidateTrackedRanges(protyle);
+    if (!preserveEditing) {
+        invalidateTrackedRanges(protyle);
+    }
     /// #if MOBILE
-    hideKeyboardToolbar();
+    if (!preserveEditing) {
+        hideKeyboardToolbar();
+    }
     /// #endif
-    if (!protyle.preview.element.classList.contains("fn__none")) {
+    if (previewing) {
         protyle.preview.render(protyle, callback, onError);
         removeLoading(protyle);
         return;
@@ -45,7 +92,9 @@ export const reloadProtyle = (protyle: IProtyle, focus: boolean, updateReadonly?
         protyle.element.classList.remove("rtl");
     }
     if (protyle.title) {
-        protyle.title.element.removeAttribute("data-render");
+        if (!preserveEditing) {
+            protyle.title.element.removeAttribute("data-render");
+        }
         protyle.title.element.setAttribute("spellcheck", window.siyuan.config.editor.spellcheck.toString());
         if (window.siyuan.config.editor.displayBookmarkIcon) {
             protyle.title.element.classList.add("protyle-wysiwyg--attr");
@@ -57,7 +106,9 @@ export const reloadProtyle = (protyle: IProtyle, focus: boolean, updateReadonly?
     protyle.lute.SetSpellcheck(window.siyuan.config.editor.spellcheck);
     restoreLuteMarkdownSyntax(protyle);
     protyle.lute.SetGFMStrikethrough1(false);
-    addLoading(protyle);
+    if (!preserveEditing) {
+        addLoading(protyle);
+    }
     if (protyle.options.backlinkData) {
         const isMention = protyle.element.getAttribute("data-ismention") === "true";
         const tabElement = hasClosestByClassName(protyle.element, "sy__backlink");
@@ -99,17 +150,42 @@ export const reloadProtyle = (protyle: IProtyle, focus: boolean, updateReadonly?
             callback?.();
         }
     } else {
-        preventScroll(protyle);
+        if (!preserveEditing) {
+            preventScroll(protyle);
+        }
         const scrollAttr = saveScroll(protyle, true) as IScrollAttr;
         const reloadScroll = focus ? undefined :
             preserveReloadScroll(protyle, scrollAttr?.scrollTop ?? protyle.contentElement.scrollTop);
+        let restoreSelection: (() => void) | undefined;
+        let captured = false;
+        let rendered = false;
         getDocByScroll({
             protyle,
             focus,
             scrollAttr,
             updateReadonly,
-            isValid: reloadScroll?.isValid,
-            beforeAVRender: reloadScroll?.beforeAVRender,
+            isValid: preserveEditing ? () => {
+                if ((!rendered && !canApplyPush()) || !reloadScroll.isValid()) {
+                    return false;
+                }
+                if (!captured) {
+                    captured = true;
+                    // onGet 会重置滚动位置并替换正文，使用响应到达时的选区及滚动位置。
+                    restoreSelection = captureReloadSelection(protyle);
+                    const top = protyle.contentElement.scrollTop;
+                    if (scrollAttr) {
+                        scrollAttr.scrollTop = top;
+                    }
+                    reloadScroll.setScrollTop(top);
+                    preventScroll(protyle, top);
+                    protyle.title?.element.removeAttribute("data-render");
+                }
+                return true;
+            } : reloadScroll?.isValid,
+            beforeAVRender: preserveEditing ? () => {
+                rendered = true;
+                reloadScroll.beforeAVRender();
+            } : reloadScroll?.beforeAVRender,
             afterAVRender: async () => {
                 await reloadScroll?.afterAVRender();
                 callback?.();
@@ -120,6 +196,12 @@ export const reloadProtyle = (protyle: IProtyle, focus: boolean, updateReadonly?
             },
             fail: () => onError?.(),
             cb(keys) {
+                if (restoreSelection) {
+                    restoreSelection();
+                    if (scrollAttr) {
+                        protyle.contentElement.scrollTop = scrollAttr.scrollTop;
+                    }
+                }
                 if (protyle.query?.key) {
                     searchMarkRender(protyle, keys, protyle.highlight.rangeIndex);
                 }

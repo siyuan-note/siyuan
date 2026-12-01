@@ -1631,12 +1631,16 @@ export const imgMenu = (protyle: IProtyle, range: Range, assetElement: HTMLEleme
     window.siyuan.menus.menu.element.setAttribute("data-from", popoverElement ? popoverElement.dataset.level + "popover" : "app");
     if (!protyle.disabled) {
         const textElements = window.siyuan.menus.menu.element.querySelectorAll("textarea");
+        const initialValues = [textElements[0].value, textElements[1].value, textElements[2].value];
         if (textElements[0].value) {
             textElements[1].select();
         } else {
             textElements[0].select();
         }
         window.siyuan.menus.menu.removeCB = async () => {
+            if (initialValues.every((value, index) => value === textElements[index].value)) {
+                return;
+            }
             const newSrc = textElements[0].value;
             if (src !== newSrc && newSrc.startsWith("data:image/")) {
                 let base64Src: Array<string | undefined>;

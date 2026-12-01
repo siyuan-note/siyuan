@@ -4121,6 +4121,7 @@
 		"474": "Không thể tắt sổ tay mã hóa trong không gian làm việc được liên kết với đồng bộ, kể cả khi đang tạm dừng đồng bộ",
 		"475": "Không thể chia sẻ tệp đính kèm",
 		"476": "Đã lưu vào thư viện ảnh",
-		"477": "Không thể lưu vào thư viện ảnh"
+		"477": "Không thể lưu vào thư viện ảnh",
+		"478": "Trạng thái đồng bộ đám mây đã thay đổi. Vui lòng thử lại"
 	}
 }

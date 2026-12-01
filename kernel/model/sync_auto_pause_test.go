@@ -24,7 +24,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-func TestAutoSyncPauseExcludesCancellationPreparationRetryAndSourceDecisions(t *testing.T) {
+func TestAutoSyncPauseExcludesTransientSyncChangesAndSourceDecisions(t *testing.T) {
 	previous := autoSyncErrCount.Load()
 	t.Cleanup(func() { autoSyncErrCount.Store(previous) })
 	autoSyncErrCount.Store(7)
@@ -34,9 +34,10 @@ func TestAutoSyncPauseExcludesCancellationPreparationRetryAndSourceDecisions(t *
 		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", errSyncCheckoutBusy))
 		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", dejavu.ErrSyncSourceChanged))
 		recordAutoSyncFailure(dejavu.ErrSyncSourcePreviewChanged)
+		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", dejavu.ErrCloudSyncChanged))
 	}
 	if autoSyncErrCount.Load() != 7 {
-		t.Fatal("user cancellation or active editing triggered automatic backoff")
+		t.Fatal("a retryable sync interruption triggered automatic backoff")
 	}
 	recordAutoSyncFailure(errors.New("cloud unavailable"))
 	if autoSyncErrCount.Load() != 8 {

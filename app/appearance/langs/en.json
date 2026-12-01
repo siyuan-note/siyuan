@@ -4121,6 +4121,7 @@
 		"474": "Encrypted notebooks cannot be disabled in a workspace linked to sync, even while sync is paused",
 		"475": "Failed to share the attachment",
 		"476": "Saved to gallery",
-		"477": "Could not save to gallery"
+		"477": "Could not save to gallery",
+		"478": "The cloud sync state has changed. Please try again"
 	}
 }

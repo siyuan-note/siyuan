@@ -4121,6 +4121,7 @@
 		"474": "Buku catatan terenkripsi tidak dapat dinonaktifkan di ruang kerja yang terhubung ke sinkronisasi, meski sinkronisasi dijeda",
 		"475": "Gagal membagikan lampiran",
 		"476": "Disimpan ke galeri",
-		"477": "Tidak dapat menyimpan ke galeri"
+		"477": "Tidak dapat menyimpan ke galeri",
+		"478": "Status sinkronisasi cloud berubah. Silakan coba lagi"
 	}
 }

@@ -4121,6 +4121,7 @@
 		"474": "No se pueden desactivar los cuadernos cifrados en un espacio de trabajo vinculado a la sincronización, aunque esté en pausa",
 		"475": "No se pudo compartir el archivo adjunto",
 		"476": "Guardado en la galería",
-		"477": "No se pudo guardar en la galería"
+		"477": "No se pudo guardar en la galería",
+		"478": "El estado de la sincronización en la nube cambió. Vuelve a intentarlo"
 	}
 }

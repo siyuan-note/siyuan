@@ -4121,6 +4121,7 @@
 		"474": "Verschlüsselte Notizbücher können in einem mit der Synchronisierung verknüpften Arbeitsbereich auch bei pausierter Synchronisierung nicht deaktiviert werden",
 		"475": "Anhang konnte nicht geteilt werden",
 		"476": "In der Galerie gespeichert",
-		"477": "Speichern in der Galerie fehlgeschlagen"
+		"477": "Speichern in der Galerie fehlgeschlagen",
+		"478": "Der Synchronisierungsstand in der Cloud hat sich geändert. Bitte erneut versuchen"
 	}
 }

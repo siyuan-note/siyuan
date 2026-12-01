@@ -4121,6 +4121,7 @@
 		"474": "Não é possível desativar os cadernos criptografados em um espaço de trabalho vinculado à sincronização, mesmo quando ela está pausada",
 		"475": "Não foi possível compartilhar o anexo",
 		"476": "Salvo na galeria",
-		"477": "Não foi possível salvar na galeria"
+		"477": "Não foi possível salvar na galeria",
+		"478": "O estado da sincronização na nuvem mudou. Tente novamente"
 	}
 }

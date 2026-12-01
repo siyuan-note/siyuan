@@ -4121,6 +4121,7 @@
 		"474": "V pracovnom priestore prepojenom so synchronizáciou nemožno vypnúť šifrované zápisníky, ani keď je synchronizácia pozastavená",
 		"475": "Prílohu sa nepodarilo zdieľať",
 		"476": "Uložené v galérii",
-		"477": "Nepodarilo sa uložiť do galérie"
+		"477": "Nepodarilo sa uložiť do galérie",
+		"478": "Stav synchronizácie v cloude sa zmenil. Skúste to znova"
 	}
 }

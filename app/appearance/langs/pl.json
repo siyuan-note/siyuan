@@ -4121,6 +4121,7 @@
 		"474": "Nie można wyłączyć szyfrowanych notatników w obszarze roboczym powiązanym z synchronizacją, nawet gdy jest ona wstrzymana",
 		"475": "Nie udało się udostępnić załącznika",
 		"476": "Zapisano w galerii",
-		"477": "Nie udało się zapisać w galerii"
+		"477": "Nie udało się zapisać w galerii",
+		"478": "Stan synchronizacji w chmurze uległ zmianie. Spróbuj ponownie"
 	}
 }

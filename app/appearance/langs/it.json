@@ -4121,6 +4121,7 @@
 		"474": "Non è possibile disattivare i taccuini crittografati in uno spazio di lavoro collegato alla sincronizzazione, anche se è in pausa",
 		"475": "Impossibile condividere l’allegato",
 		"476": "Salvato nella galleria",
-		"477": "Impossibile salvare nella galleria"
+		"477": "Impossibile salvare nella galleria",
+		"478": "Lo stato della sincronizzazione nel cloud è cambiato. Riprova"
 	}
 }

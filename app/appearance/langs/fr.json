@@ -4121,6 +4121,7 @@
 		"474": "Les carnets chiffrés ne peuvent pas être désactivés dans un espace de travail lié à la synchronisation, même si celle-ci est en pause",
 		"475": "Impossible de partager la pièce jointe",
 		"476": "Enregistré dans la galerie",
-		"477": "Impossible d’enregistrer dans la galerie"
+		"477": "Impossible d’enregistrer dans la galerie",
+		"478": "L’état de la synchronisation dans le cloud a changé. Veuillez réessayer"
 	}
 }

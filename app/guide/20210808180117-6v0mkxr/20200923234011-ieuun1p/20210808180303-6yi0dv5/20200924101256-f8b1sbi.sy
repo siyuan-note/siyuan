@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101312-jj4e0v3",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-2skrjys",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-j5aiqzx",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -90,7 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " where you want the reference, followed by a distinctive phrase from the decision. Choose the paragraph containing the decision and press "
+					"Data": " where you want the reference, followed by a distinctive phrase from the decision. On a phone, tap the paragraph containing the decision in the results. With a keyboard, use the up and down arrows to select it and press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,7 +99,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to insert it."
 				}
 			]
 		},

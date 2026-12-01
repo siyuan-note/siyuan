@@ -6,7 +6,7 @@
 		"id": "20200924100808-j9sddk9",
 		"title": "Import and Export",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183747"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223639-oaxmz7d",
-				"updated": "20261128144607"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -225,7 +225,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511185726-nlnhhsh",
-				"updated": "20261128144607"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -253,12 +253,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220511185726-fsg9r0c",
-				"updated": "20260809232000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On both desktop and mobile, data can be imported and exported from "
+					"Data": "On desktop or mobile, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -276,30 +276,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This export copies and packages the complete "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " directory as a ZIP archive."
-				}
-			]
-		},
-		{
-			"ID": "20220511185726-02j5ggo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220511185726-02j5ggo",
-				"updated": "20220511185841"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -308,16 +294,39 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " function only supports processing the data archive exported in the above steps. The import is copied to the current "
+					"Data": " and select the ZIP archive created by SiYuan’s Data export."
+				}
+			]
+		},
+		{
+			"ID": "20220511185726-02j5ggo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220511185726-02j5ggo",
+				"updated": "20261201183747"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On the same settings page, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Export Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " packages the entire "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/"
+					"TextMarkTextContent": "data/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " folder according to the file path in the archive:"
+					"Data": " folder of the current workspace. If you already have a Data archive, check which files an import will change before confirming:"
 				}
 			]
 		},
@@ -455,6 +464,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "Overwrite replaces matching paths and retains destination-only files; it does not propagate deletions. Imported encrypted notebooks remain locked until you unlock them again."
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-6czzavm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-6czzavm",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After the interface reloads, open an imported document and one of its attachments to check the text and images. If you skipped conflicts, use the import results to see which notebooks kept their original contents."
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-hvqkuzj",
+			"Type": "NodeHeading",
+			"HeadingLevel": 4,
+			"Properties": {
+				"id": "20261201183337-hvqkuzj",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "What if a Data import is interrupted?"
 				}
 			]
 		},

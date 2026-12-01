@@ -6,7 +6,7 @@
 		"id": "20261122113000-bmoiyps",
 		"title": "Синтаксис запросов",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-saligvl",
-				"updated": "20261128162557"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,66 +29,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-hacv2ec",
-				"updated": "20261126150544"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выбрав «Синтаксис запросов» в глобальном поиске, можно комбинировать условия с помощью "
+					"Data": "В двух отдельных абзацах напишите «Протокол встречи согласован» и «Протокол встречи — черновик». В глобальном поиске выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Синтаксис запроса"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и введите "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
+					"TextMarkTextContent": "протокол NOT черновик"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "OR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "NOT"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Например, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo NOT bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ищет содержимое, включающее "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и не включающее "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": ". Из этих двух абзацев в результатах появится только первый. Во втором есть исключённое слово «черновик»."
 				}
 			]
 		},

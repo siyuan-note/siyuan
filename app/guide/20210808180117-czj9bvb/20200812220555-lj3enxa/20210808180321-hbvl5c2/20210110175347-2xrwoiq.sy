@@ -6,7 +6,7 @@
 		"id": "20210110175347-2xrwoiq",
 		"title": "日记",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613180438-q02mnqc",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613180438-ficw3e7",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -54,12 +54,44 @@
 			]
 		},
 		{
+			"ID": "20261128142011-5io348l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-5io348l",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "日记"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 打开今天的日记，写下一条待办。再从同一入口打开一次，检查是否回到刚才写的那一条。要调整日记的存放位置或初始内容，可在下方配置笔记本的存放路径和模板。"
+				}
+			]
+		},
+		{
 			"ID": "20260613180438-lbirm0p",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613180438-lbirm0p",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -163,53 +195,35 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260613180438-z1k8myy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613180438-z1k8myy",
-						"updated": "20261027135536"
-					},
-					"Children": [
-						{
-							"ID": "20260613180438-8dp3b89",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613180438-8dp3b89",
-								"updated": "20261027135536"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "打开规则"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：按钮和快捷键按当天的存放路径模板确定文档名称和位置，存在则打开，不存在则创建；不会按日记日期属性查找，因此原日记改名或移动后可能另建一篇"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
 		{
-			"ID": "20261128142011-5io348l",
-			"Type": "NodeParagraph",
+			"ID": "20260613180438-z1k8myy",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261128142011-5io348l",
-				"updated": "20261128142011"
+				"id": "20260613180438-z1k8myy",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先打开今天的日记，写下一条待办，再通过同一入口打开一次，确认回到这篇文档。需要改变保存位置或初始内容时，先设置下方的笔记本存放路径和模板。"
+					"Data": "为什么今天又新建了一篇日记？"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260613180438-8dp3b89",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613180438-8dp3b89",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源按所选笔记本当天的存放路径和文档名打开日记，找不到时就会新建。检查上次使用的笔记本，以及原日记是否被移动或改名。即使日记的日期属性没变，原路径也可能已经没有这篇文档。"
 				}
 			]
 		},
@@ -219,7 +233,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613180438-konhms4",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{

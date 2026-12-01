@@ -6,7 +6,7 @@
 		"id": "20220415232129-shpzg6r",
 		"title": "查詢語法",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415232130-xmz5ru1",
-				"updated": "20261128162557"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,66 +29,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415232130-5qj6u53",
-				"updated": "20261024161058"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在全域搜尋中選擇「查詢語法」，可以透過 "
+					"Data": "在兩個段落分別寫下「會議紀錄已確認」和「會議紀錄草稿」。在全域搜尋中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "查詢語法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
+					"TextMarkTextContent": "會議紀錄 NOT 草稿"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "OR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "NOT"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 組合條件。例如，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo NOT bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 用於尋找包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 且不包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 的內容。"
+					"Data": "。這兩段中，只有第一段會出現在結果裡，因為第二段含有要排除的詞「草稿」。"
 				}
 			]
 		},

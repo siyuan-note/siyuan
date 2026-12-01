@@ -7,7 +7,7 @@
 		"id": "20211226115227-r1rty9v",
 		"title": "常見問題",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -473,12 +473,95 @@
 			]
 		},
 		{
+			"ID": "20261201183337-7mzsl2y",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201183337-7mzsl2y",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "電腦上看得到圖片，為什麼手機打不開？"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-afwdmfm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-afwdmfm",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先在電腦上查看圖片連結。若以 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開頭，它指向電腦上的原始檔案。回到電腦上的筆記，依"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226123051-ddr3yub",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "插入圖片或文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中的步驟，把原圖複製為資源檔案並插入，再讓兩台裝置完成同步。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-uxk20q1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-uxk20q1",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若連結以 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開頭，先確認電腦已完成同步，手機也能看到最新內文。若手機啟用按需下載，請連上網路，再開啟含圖的筆記，讓思源下載圖片。加密筆記本須先解鎖。詳見"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260905184908-43b5is5",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資源檔案下載"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
 			"ID": "20260807094000-a1s2e3w",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260807094000-a1s2e3w",
-				"updated": "20261201155052"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{

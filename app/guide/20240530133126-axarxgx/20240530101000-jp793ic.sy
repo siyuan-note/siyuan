@@ -8,7 +8,7 @@
 		"id": "20240530101000-jp793ic",
 		"title": "よくある質問",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -533,12 +533,95 @@
 			]
 		},
 		{
+			"ID": "20261201183337-yb2nr3x",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201183337-yb2nr3x",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "パソコンで見える画像がスマートフォンで開けないのはなぜ？"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-nn3vxwi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-nn3vxwi",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "パソコンで画像のリンク先を確認します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で始まる場合は、パソコン内のファイルを参照しています。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-m11xu1w",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "画像やファイルの挿入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の手順で元画像をアセットとしてコピーして挿入し、両方の端末を同期してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-lqtkqtg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-lqtkqtg",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リンク先が "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で始まる場合は、パソコンで同期が完了し、スマートフォンにも最新の本文が表示されることを確認します。必要なときにダウンロードする設定なら、ネットワークに接続してノートを開き直すと画像が読み込まれます。暗号化されたノートブックは先にロックを解除してください。詳しくは「"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260905184908-ntlbfyd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "リソースファイルのダウンロード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」を参照してください。"
+				}
+			]
+		},
+		{
 			"ID": "20260807094000-a1s2e3j",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260807094000-a1s2e3j",
-				"updated": "20261201155052"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{

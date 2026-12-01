@@ -7,7 +7,7 @@
 		"id": "20240530101000-d31i9v5",
 		"title": "インポートとエクスポート",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183747"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-058gztf",
 				"id": "20240530101000-ouqp9ym",
-				"updated": "20261128144608"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -223,7 +223,7 @@
 			"Properties": {
 				"ID": "20240530101000-m3iop7z",
 				"id": "20240530101000-ya71y3y",
-				"updated": "20261128144608"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -252,12 +252,12 @@
 			"Properties": {
 				"ID": "20240530101000-jmu8i9e",
 				"id": "20240530101000-742re4h",
-				"updated": "20260809232000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップとモバイルのどちらでも、"
+					"Data": "デスクトップまたはモバイルで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -275,16 +275,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " からデータをインポートおよびエクスポートできます。このエクスポートでは、"
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "ワークスペース/data/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データ"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " フォルダー全体がコピーされ、ZIP アーカイブとして作成されます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "インポート Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、思源の Data エクスポートで作成した ZIP ファイルを選びます。"
 				}
 			]
 		},
@@ -294,30 +303,30 @@
 			"Properties": {
 				"ID": "20240530101000-leapim6",
 				"id": "20240530101000-57k5fbq",
-				"updated": "20240530101000"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "同じ設定画面の "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "インポート Data"
+					"TextMarkTextContent": "エクスポート Data"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 機能は、上記の方法でエクスポートされたアーカイブの処理のみをサポートします。インポートされたデータは、アーカイブ内のファイルパスに従って現在の "
+					"Data": " で、現在のワークスペースの "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/"
+					"TextMarkTextContent": "data/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ フォルダにコピーされます:"
+					"Data": " フォルダー全体を ZIP にまとめられます。すでに Data アーカイブがある場合は、確定前に次の範囲を確認してください："
 				}
 			]
 		},
@@ -448,6 +457,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "暗号化された内容のインポートには、互換性のあるマスターパスワードが必要です。パスワード変更前のバックアップは、互換性のある履歴キーを使用して読み取ることができ、現在のパスワードは元に戻りません。暗号化状態やデータキーが異なるノートブックは直接結合できません。上書きは同じパスのファイルを置き換え、取り込み先だけにあるファイルを保持し、削除を伝播しません。取り込まれた暗号化ノートブックはロックされたままなので、再度ロックを解除してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-627fddx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-627fddx",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画面の再読み込み後、取り込んだ文書とその添付ファイルを開き、本文と画像を確認します。競合をスキップした場合は、インポート結果と照らし合わせて、どのノートブックが元のままかを確認してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-86bhbeb",
+			"Type": "NodeHeading",
+			"HeadingLevel": 4,
+			"Properties": {
+				"id": "20261201183337-86bhbeb",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Data のインポートが中断されたら？"
 				}
 			]
 		},

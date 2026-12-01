@@ -6,7 +6,7 @@
 		"id": "20200813125307-pxsjela",
 		"title": "导入和导出",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183747"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201229120428-dgzkno8",
-				"updated": "20261128144607"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -225,7 +225,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511184340-6w8o7kg",
-				"updated": "20261128144607"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
@@ -253,12 +253,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220511184359-mea18d0",
-				"updated": "20260809232000"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端和移动端均可在 "
+					"Data": "在桌面端或移动端，打开 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -276,16 +276,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中进行数据导入和导出。该导出会完整复制 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空间/data/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 文件夹并打包为 ZIP 压缩包。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "导入 Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择由思源导出 Data 时生成的 ZIP 压缩包。"
 				}
 			]
 		},
@@ -294,26 +303,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220511184941-kxdmrtc",
-				"updated": "20220511185824"
+				"updated": "20261201183747"
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "在同一页可用 "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "导入 Data"
+					"TextMarkTextContent": "导出 Data"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 功能仅支持处理以上步骤导出的 Data 压缩包。导入按压缩包中的文件路径复制到当前 "
+					"Data": " 将当前工作空间的 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空间/data/"
+					"TextMarkTextContent": "data/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 文件夹："
+					"Data": " 文件夹完整打包。如果已经有思源导出的压缩包，确认前请核对覆盖范围："
 				}
 			]
 		},
@@ -437,6 +450,35 @@
 				{
 					"Type": "NodeText",
 					"Data": "导入加密内容需要输入兼容的主密码。改密前的备份可通过兼容的历史密钥读取，不会回退当前密码。加密状态或数据密钥不同的笔记本不能直接合并。覆盖只替换相同路径，保留目标独有的文件，不会传播删除；导入后的加密笔记本保持锁定，需要重新解锁。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-kfh9e1t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-kfh9e1t",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "界面重新加载后，打开一篇导入的文档和其中的附件，核对正文和图片。若选择了跳过冲突，再对照导入结果确认哪些笔记本保留了原有内容。"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-hcz8u6s",
+			"Type": "NodeHeading",
+			"HeadingLevel": 4,
+			"Properties": {
+				"id": "20261201183337-hcz8u6s",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Data 导入中断了怎么办？"
 				}
 			]
 		},

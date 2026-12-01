@@ -6,7 +6,7 @@
 		"id": "20260613211946-ods0v99",
 		"title": "コンテンツ統計",
 		"type": "doc",
-		"updated": "20261128091259"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -239,12 +239,35 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613212017-1aa4lai",
-				"updated": "20261128171300"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "統計項目の説明"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-19nun0s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-19nun0s",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と入力し、その部分を選択してステータスバーを見ます。文字数は5、単語数は3です。「思」と「源」はそれぞれ1語、PDF の英字3文字はまとめて1語と数えます。空白は数に含まれません。選択を解除すると文書全体の集計に戻ります。"
 				}
 			]
 		},

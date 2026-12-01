@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-405ue8g",
-				"updated": "20261128140431"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -24,6 +24,31 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261201183337-eitfyrx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-eitfyrx",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A database lets you filter or group the same entries and switch to a board view. If you just need a list of tasks and owners in one note, try a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091509-qr9enpx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "regular table"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
 		},
 		{
 			"ID": "20261128140431-z7tuv33",

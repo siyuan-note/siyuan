@@ -6,7 +6,7 @@
 		"id": "20210110181011-fbhoesf",
 		"title": "Daily notes",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613180619-15jwt8e",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613180619-njydei7",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -54,12 +54,44 @@
 			]
 		},
 		{
+			"ID": "20261128142011-c3b8z4r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-c3b8z4r",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open today’s note from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Main Menu"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Daily Note"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and write one task. Use the same menu again and check that your task is still there. To change where new daily notes go or what they start with, see the notebook path and template settings below."
+				}
+			]
+		},
+		{
 			"ID": "20260613180619-y24gzqt",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613180619-y24gzqt",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -163,53 +195,35 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260613180619-4cz2avf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613180619-4cz2avf",
-						"updated": "20261027135536"
-					},
-					"Children": [
-						{
-							"ID": "20260613180619-byb9lcr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613180619-byb9lcr",
-								"updated": "20261027135536"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Opening behavior"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": The button and shortcut open the document at the name and location resolved from today's save path template, or create it if missing. They do not search by the daily note date attribute, so renaming or moving the original can cause another daily note to be created"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
 		{
-			"ID": "20261128142011-c3b8z4r",
-			"Type": "NodeParagraph",
+			"ID": "20260613180619-4cz2avf",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261128142011-c3b8z4r",
-				"updated": "20261128142011"
+				"id": "20260613180619-4cz2avf",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open today's daily note and write one task. Open it again through the same entry point and check that you return to that document. To change its location or initial content, configure the notebook's save path and template below first."
+					"Data": "Why was a second note created for today?"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260613180619-byb9lcr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613180619-byb9lcr",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan looks for the name and path that today’s template gives the note in the selected notebook. If it finds no document there, it creates one. Check which notebook you last used and whether the original note was moved or renamed. Its date attribute can still be the same even when its path has changed."
 				}
 			]
 		},
@@ -219,7 +233,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613180619-9fh070b",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{

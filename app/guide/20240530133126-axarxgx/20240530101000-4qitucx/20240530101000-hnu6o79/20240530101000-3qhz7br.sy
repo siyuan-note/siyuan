@@ -9,7 +9,7 @@
 		"title": "書式要素",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -2976,12 +2976,37 @@
 			"Properties": {
 				"ID": "20240530101000-grqaq7u",
 				"id": "20240530101000-hen4g1y",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "テーブル"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-imgs0lr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-imgs0lr",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "議事録に作業と担当者を並べるだけなら、次の表で記録できます。担当者で絞り込んだり、状態別にグループ化したり、同じ作業をカンバンで見たりするには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128140431-yupl1kp",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "データベース"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使います。"
 				}
 			]
 		},

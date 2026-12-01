@@ -7,7 +7,7 @@
 		"id": "20261122113000-hhra6d7",
 		"title": "База данных",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-0w4lpmd",
-				"updated": "20261128140431"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -24,6 +24,31 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261201183337-0rsyabr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-0rsyabr",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В базе данных можно отбирать и группировать одни и те же записи или показывать их на доске. Если нужен только список задач и ответственных в одной заметке, подойдёт "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-lil7tcf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "обычная таблица"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
 		},
 		{
 			"ID": "20261128140431-ff6l4g6",

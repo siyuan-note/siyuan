@@ -6,7 +6,7 @@
 		"id": "20220415232231-pqcizol",
 		"title": "Query syntax",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415232239-abvrkg2",
-				"updated": "20261128162556"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -29,66 +29,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415232239-xvsiw7v",
-				"updated": "20261024161058"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose Query syntax in global search to combine conditions with "
+					"Data": "In two separate paragraphs, write “Meeting minutes approved” and “Meeting minutes draft”. In global search, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Query Syntax"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and enter "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "AND"
+					"TextMarkTextContent": "minutes NOT draft"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "OR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "NOT"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". For example, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo NOT bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " finds content containing "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "foo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " but not "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": ". Of these two paragraphs, only the first appears because the second contains the excluded word “draft”."
 				}
 			]
 		},

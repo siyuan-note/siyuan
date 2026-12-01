@@ -7,7 +7,7 @@
 		"id": "20261122113000-2zeo2e3",
 		"title": "Частые вопросы",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -469,12 +469,95 @@
 			]
 		},
 		{
+			"ID": "20261201183337-o4mvfwu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201183337-o4mvfwu",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Почему изображение видно на компьютере, а на телефоне оно не открывается?"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-ap8bguh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-ap8bguh",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Проверьте ссылку на изображение на компьютере. Если она начинается с "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", то ведёт к локальному файлу. Снова вставьте оригинал с копированием в ресурсы, как описано в разделе «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-4q67bom",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Вставка изображений или файлов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "», затем синхронизируйте оба устройства."
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-sdm51fu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-sdm51fu",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если ссылка начинается с "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", проверьте, что компьютер завершил синхронизацию и на телефоне виден свежий текст заметки. При загрузке ресурсов по запросу подключите телефон к сети и откройте заметку снова, чтобы загрузить изображение. Зашифрованный блокнот сначала нужно разблокировать. Подробнее в разделе «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-beiukhh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Загрузка ресурсов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "»."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-jt49h0l",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-jt49h0l",
-				"updated": "20261201155052"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{

@@ -6,7 +6,7 @@
 		"id": "20211226120247-63nd8y5",
 		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-x5qwass",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -57,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-9fltrh3",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -72,12 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-qflzhzm",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟專案計畫，在要插入引用的位置輸入 "
+					"Data": "在專案計畫中，把游標放在要插入引用的位置，輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -86,7 +86,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再輸入會議決議中容易辨認的幾個字。選取寫有該決議的段落，按 "
+					"Data": " 和會議決議中容易辨認的幾個字。在手機上，點選候選清單中寫有這項決議的段落。使用鍵盤時，可按上下方向鍵選取，再按 "
 				},
 				{
 					"Type": "NodeTextMark",

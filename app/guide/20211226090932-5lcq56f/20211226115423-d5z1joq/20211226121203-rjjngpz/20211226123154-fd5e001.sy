@@ -6,7 +6,7 @@
 		"id": "20211226123154-fd5e001",
 		"title": "日記",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613181022-74zgp84",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613181022-p6wso87",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -54,12 +54,44 @@
 			]
 		},
 		{
+			"ID": "20261128142011-c0w0zum",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142011-c0w0zum",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主菜單"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "日記"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開啟今天的日記，寫下一項待辦。再從同一入口開啟一次，看看是否回到剛寫下的那一項。要調整日記的存放位置或初始內容，可在下方設定筆記本的存放路徑和範本。"
+				}
+			]
+		},
+		{
 			"ID": "20260613181022-o9qpabe",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613181022-o9qpabe",
-				"updated": "20261027135536"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -163,53 +195,35 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20260613181022-8q0ayvo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613181022-8q0ayvo",
-						"updated": "20261027135536"
-					},
-					"Children": [
-						{
-							"ID": "20260613181022-2uvw34h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613181022-2uvw34h",
-								"updated": "20261027135536"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "打開規則"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：按鈕和快捷鍵依當天的存放路徑範本決定文件名稱和位置，存在則打開，不存在則建立；不會依日記日期屬性查找，因此原日記重新命名或移動後可能另建一篇"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
 		{
-			"ID": "20261128142011-c0w0zum",
-			"Type": "NodeParagraph",
+			"ID": "20260613181022-8q0ayvo",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261128142011-c0w0zum",
-				"updated": "20261128142011"
+				"id": "20260613181022-8q0ayvo",
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先開啟今天的日記，寫下一項待辦，再透過同一入口開啟一次，確認回到這篇文件。需要改變保存位置或初始內容時，先設定下方的筆記本存放路徑及範本。"
+					"Data": "為什麼今天又建立了一篇日記？"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260613181022-2uvw34h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613181022-2uvw34h",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源會依所選筆記本當天的存放路徑與文件名稱開啟日記，找不到時就會新建。請檢查上次使用的筆記本，以及原日記是否已移動或改名。即使日記的日期屬性沒變，原路徑也可能已經沒有這份文件。"
 				}
 			]
 		},
@@ -219,7 +233,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613181022-txx9v8s",
-				"updated": "20261128144607"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{

@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200817123136-in6y5m1",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-jmzh0ft",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -76,12 +76,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-zqubvif",
-				"updated": "20261201172039"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开项目计划，在要放引用的位置输入 "
+					"Data": "在项目计划里，把光标放在要插入引用的位置，输入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,7 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再输入会议决定里有辨识度的几个字。从候选项中选中写有这项决定的段落，按 "
+					"Data": " 和会议决定中有辨识度的几个字。在手机上，点按候选列表里写有这项决定的段落。使用键盘时，可按上下方向键选中它，再按 "
 				},
 				{
 					"Type": "NodeTextMark",

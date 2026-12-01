@@ -7,7 +7,7 @@
 		"id": "20240208113259-nykkvaq",
 		"title": "数据库",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-xmuv1jz",
-				"updated": "20261128140431"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{
@@ -24,6 +24,31 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261201183337-b4co3ol",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-b4co3ol",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用数据库时，同一批条目可以按不同条件筛选、分组，也能换成看板视图。如果只想在一篇笔记里列出任务和负责人，用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091228-1bq55o9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "普通表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "就够了。"
+				}
+			]
 		},
 		{
 			"ID": "20261128140431-g9x76fc",

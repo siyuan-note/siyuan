@@ -7,7 +7,7 @@
 		"id": "20200923234731-h3zkwm2",
 		"title": "FAQ",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201183337"
 	},
 	"Children": [
 		{
@@ -473,12 +473,95 @@
 			]
 		},
 		{
+			"ID": "20261201183337-fonjcdv",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201183337-fonjcdv",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Why can I see an image on my computer but not on my phone?"
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-zda3vv1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-zda3vv1",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On the computer, check the image link. If it starts with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", it points to a file on that computer. Reinsert the original image as a copied asset using the steps in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201210194734-v2rmiaq",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Insert picture or file"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", then sync both devices."
+				}
+			]
+		},
+		{
+			"ID": "20261201183337-ecud63d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183337-ecud63d",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the link begins with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", check that the computer has finished syncing and the phone shows the latest note text. If the phone downloads assets on demand, connect it to the network and reopen the note to load the image. Unlock the notebook first if it is encrypted. See "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260905184908-022q2es",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Asset downloads"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
 			"ID": "20260807094000-a1s2e3n",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260807094000-a1s2e3n",
-				"updated": "20261201155052"
+				"updated": "20261201183337"
 			},
 			"Children": [
 				{

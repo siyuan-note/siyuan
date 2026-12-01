@@ -1989,10 +1989,11 @@ func moveDocs(fromPaths []string, toBoxID, toPath string, callback any, placeByC
 	}
 
 	// 检查路径深度是否超过限制
+	destinationDepth := strings.Count(strings.TrimSuffix(toPath, "/"), "/") + 1
 	for _, fromPath := range fromPaths {
 		fromBox := pathsBoxes[fromPath]
 		childDepth := util.GetChildDocDepth(filepath.Join(util.DataDir, fromBox.ID, fromPath))
-		if depth := strings.Count(toPath, "/") + childDepth; 6 < depth && !Conf.FileTree.Load().AllowCreateDeeper {
+		if 7 < destinationDepth+childDepth && !Conf.FileTree.Load().AllowCreateDeeper {
 			err = errors.New(Conf.Language(118))
 			return
 		}

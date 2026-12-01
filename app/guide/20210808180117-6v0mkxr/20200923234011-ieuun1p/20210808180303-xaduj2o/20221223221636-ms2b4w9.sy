@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261201105926"
+		"updated": "20261201110352"
 	},
 	"Children": [
 		{
@@ -472,7 +472,7 @@
 			"HeadingLevel": 4,
 			"Properties": {
 				"id": "20261128033010-iplf6fd",
-				"updated": "20261128033010"
+				"updated": "20261201110352"
 			},
 			"Children": [
 				{
@@ -528,12 +528,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-6p25hfe",
-				"updated": "20261128033010"
+				"updated": "20261201110352"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A card's own scheduling preset comes first, followed by the card source's preset. When neither is set, a built-in card follows its primary block's current document, nearest parent document, notebook, and workspace default, in that order. Moving the block uses the new preset for future ratings without changing existing due dates or review history. Decks do not assign presets."
+					"Data": "A card's own scheduling preset comes first, followed by the card source's preset. When neither is set, a built-in card follows its primary block's current document, nearest parent document, notebook, and workspace default, in that order. Moving the block uses the new preset for future ratings without changing existing due dates or review history. Decks do not assign presets. Use the flashcard badge beside the source to change its scheduling preset."
 				}
 			]
 		},

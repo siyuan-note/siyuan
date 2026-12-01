@@ -1519,9 +1519,10 @@ export const openFlashcardV2ScopeSettings = (scopeType: "document" | "notebook",
     }));
 };
 
-const openFlashcardV2SourcePreset = (sourceID: string, effectiveSourcePresetID: string, presets: IFlashcardPreset[], callback: () => void) => {
+const openFlashcardV2SourcePreset = (sourceID: string, effectiveSourcePresetID: string, presets: IFlashcardPreset[],
+    callback?: () => void, isCurrent = () => true) => {
     fetchPost("/api/flashcard/getEntity", {entityType: "cardSource", entityID: sourceID}, (response) => {
-        if (!response.data.found) {
+        if (!isCurrent() || !response.data.found || response.data.revision.deleted) {
             return;
         }
         const revision = response.data.revision as IFlashcardEntityRevision<{
@@ -1564,7 +1565,7 @@ const openFlashcardV2SourcePreset = (sourceID: string, effectiveSourcePresetID: 
                 }],
             }, () => {
                 dialog.destroy();
-                callback();
+                callback?.();
             }).finally(() => buttons[1].disabled = false);
         });
     });
@@ -6044,6 +6045,21 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blocks: Read
                         };
                     });
                     items.push(...suspensionItems);
+                    items.push({
+                        label: lang.flashcardSourcePreset,
+                        icon: "iconSettings",
+                        click: () => {
+                            fetchPost("/api/flashcard/listEntities", {
+                                entityType: "schedulerPreset", options: {limit: 1000, offset: 0},
+                            }, (response) => {
+                                if (!isCurrent() || window.siyuan.config.readonly) { return; }
+                                const presets = response.data.entities.map(revision =>
+                                    readFlashcardV2Revision(revision, isFlashcardPreset).payload);
+                                openFlashcardV2SourcePreset(sourceID, cards[0].defaultPresetID, presets, undefined,
+                                    () => isCurrent() && !window.siyuan.config.readonly);
+                            });
+                        },
+                    });
                     if (advancedSourceTypes.includes(sourceType)) {
                         items.push({label: lang.configGroupAdvanced, icon: "iconSettings", click: () => {
                             void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {

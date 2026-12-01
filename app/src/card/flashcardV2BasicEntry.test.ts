@@ -120,19 +120,21 @@ test("source badge uses its own card source for review, management and new advan
     const items: IMenu[] = [];
     const opened: string[][] = [];
     const created: string[][] = [];
+    const presetsOpened: Array<[string, string, string]> = [];
     const anchor = {isConnected: true, getBoundingClientRect: () => ({left: 5, bottom: 8})};
     const isCurrent = () => anchor.isConnected;
     const requests: string[] = [];
     type Reference = {entityType: string, entityID: string, sort: number};
     let loaded: (response: {data: {references: Reference[]}}) => void;
+    let presetsLoaded: (response: {data: {entities: Array<{payload: {id: string}}>}}) => void;
     const changes: Array<{path: string, options: {direction?: string, sourceID?: string, action?: string, cardIDs?: string[]}}> = [];
     const result = (id: string, variantKey: string, generationStatus = "active", sourceBlockID = "origin") => ({
         card: {id, sourceID: "qa-source", variantKey, generationStatus}, sourceType: "qa", sourceStatus: "active",
-        sourceBlockID, reviewState: {suspended: true},
+        sourceBlockID, defaultPresetID: "default-preset", reviewState: {suspended: true},
     });
     const lang = {new: "New", flashcardPreview: "Preview", flashcardDirectionSettings: "Direction", flashcardDirectionForward: "Forward",
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
-        flashcardLoadFailed: "Load failed"};
+        flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset"};
     const list = result("list-card", "forward", "active", "list");
     list.sourceType = "block";
     list.card.sourceID = "list-source";
@@ -158,10 +160,17 @@ test("source badge uses its own card source for review, management and new advan
         escapeHtml: (value: string) => value, genUUID: () => "operation",
         openFlashcardV2Preview: (ids: string[]) => opened.push(ids),
         openFlashcardV2AdvancedSourceEditor: (ids: string[]) => created.push(ids),
-        fetchPost: (path: string, options: typeof changes[number]["options"] & {cardID?: string}, callback?: typeof loaded) => {
+        readFlashcardV2Revision: (revision: unknown) => revision, isFlashcardPreset: () => true,
+        openFlashcardV2SourcePreset: (source: string, inherited: string, presets: Array<{id: string}>) =>
+            presetsOpened.push([source, inherited, presets[0].id]),
+        fetchPost: (path: string, options: typeof changes[number]["options"] & {cardID?: string, entityType?: string},
+                    callback?: typeof loaded | typeof presetsLoaded) => {
             if (path === "/api/flashcard/getRenderModel") {
                 assert.equal(options.cardID, "f");
-                loaded = callback;
+                loaded = callback as typeof loaded;
+            } else if (path === "/api/flashcard/listEntities") {
+                assert.equal(options.entityType, "schedulerPreset");
+                presetsLoaded = callback as typeof presetsLoaded;
             } else {
                 changes.push({path, options});
             }
@@ -170,7 +179,7 @@ test("source badge uses its own card source for review, management and new advan
     const question = new Map([["origin", {}]]);
     openMenu(anchor, question, true, isCurrent);
     await new Promise(resolve => setImmediate(resolve));
-    assert.deepEqual(items.map(item => item.label), ["New", "Preview", "Direction", "Resume"]);
+    assert.deepEqual(items.map(item => item.label), ["New", "Preview", "Direction", "Resume", "Source preset"]);
     items[1].click(null, null);
     items[3].click(null, null);
     assert.deepEqual([...opened[0]], ["f"]);
@@ -181,6 +190,9 @@ test("source badge uses its own card source for review, management and new advan
     items[2].submenu[2].click(null, null);
     assert.equal(changes[1].options.sourceID, "qa-source");
     assert.equal(changes[1].options.direction, "bidirectional");
+    items[4].click(null, null);
+    presetsLoaded({data: {entities: [{payload: {id: "preset"}}]}});
+    assert.deepEqual(presetsOpened, [["qa-source", "default-preset", "preset"]]);
 
     const model = {data: {references: [
         {entityType: "block", entityID: "answer-list", sort: 2},
@@ -195,6 +207,8 @@ test("source badge uses its own card source for review, management and new advan
     anchor.isConnected = false;
     loaded(model);
     assert.equal(created.length, 1);
+    presetsLoaded({data: {entities: [{payload: {id: "late"}}]}});
+    assert.equal(presetsOpened.length, 1);
 
     anchor.isConnected = true;
     items.length = 0;

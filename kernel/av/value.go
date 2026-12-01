@@ -2229,7 +2229,7 @@ func formatNumber(content float64, format NumberFormat) string {
 		return p.Sprintf("CN¥%.2f", content)
 	case NumberFormatEUR, "euro":
 		p := message.NewPrinter(language.German)
-		return p.Sprintf("€%.2f", content)
+		return p.Sprintf("%.2f\u00a0€", content)
 	case NumberFormatGBP, "pound":
 		p := message.NewPrinter(language.English)
 		return p.Sprintf("£%.2f", content)
@@ -2238,7 +2238,7 @@ func formatNumber(content float64, format NumberFormat) string {
 		return p.Sprintf("¥%.0f", content)
 	case NumberFormatRUB, "ruble":
 		p := message.NewPrinter(language.Russian)
-		return p.Sprintf("₽%.2f", content)
+		return p.Sprintf("%.2f\u00a0₽", content)
 	case NumberFormatINR, "rupee":
 		p := message.NewPrinter(language.Hindi)
 		return p.Sprintf("₹%.2f", content)
@@ -2253,7 +2253,7 @@ func formatNumber(content float64, format NumberFormat) string {
 		return p.Sprintf("CA$%.2f", content)
 	case NumberFormatCHF, "franc":
 		p := message.NewPrinter(language.French)
-		return p.Sprintf("CHF%.2f", content)
+		return p.Sprintf("%.2f\u00a0CHF", content)
 	case NumberFormatTHB:
 		p := message.NewPrinter(language.Thai)
 		return p.Sprintf("฿%.2f", content)
@@ -2280,7 +2280,7 @@ func formatNumber(content float64, format NumberFormat) string {
 		return p.Sprintf("ILS₪%.2f", content)
 	case NumberFormatSKK:
 		p := message.NewPrinter(language.Slovak)
-		return p.Sprintf("SKK%.2f", content)
+		return p.Sprintf("%.2f\u00a0SKK", content)
 	default:
 		return strconv.FormatFloat(content, 'f', -1, 64)
 	}

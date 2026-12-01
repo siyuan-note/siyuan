@@ -48,7 +48,7 @@ export const attributeTypes: AttributeField["type"][] = ["text", "number", "date
     "url", "phone", "email", "location", "mAsset", "relation", "rollup", "template", "created", "updated"];
 
 const newDialog = (title: string) => {
-    const dialog = new AdaptiveDialog({title, width: "520px",
+    const dialog = new AdaptiveDialog({title, width: "520px", containerClassName: "global-attr-dialog",
         content: '<div class="b3-dialog__content global-attr-form" data-form></div><div class="b3-dialog__action global-attr-actions" data-actions></div>'});
     return {dialog, form: dialog.element.querySelector<HTMLElement>("[data-form]"),
         actions: dialog.element.querySelector<HTMLElement>("[data-actions]")};

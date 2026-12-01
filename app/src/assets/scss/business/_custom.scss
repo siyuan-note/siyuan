@@ -68,6 +68,10 @@
   }
 }
 
+.global-attr-dialog:not(.mobile-bottom-sheet) {
+  max-height: 80vh;
+}
+
 .global-attr-form,
 .global-attr-stack,
 .global-attr-label,

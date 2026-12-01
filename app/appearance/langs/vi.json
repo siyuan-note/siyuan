@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Số thẻ đang hiển thị: ${count}",
+	"flashcardManagementQA": "Câu hỏi và câu trả lời",
+	"flashcardStatsScope": "Phạm vi thống kê",
+	"flashcardStatsActive": "Chỉ thẻ đang hoạt động",
+	"flashcardStatsDeck": "Bộ thẻ hiện tại",
+	"flashcardStatsHistory": "Bao gồm lịch sử thẻ đã xóa",
+	"flashcardStatsCreated": "Thẻ đã tạo",
+	"flashcardStatsYoung": "Khoảng cách dưới 21 ngày",
+	"flashcardStatsMature": "Khoảng cách từ 21 ngày trở lên",
 	"onboardingAppearance": "Chọn giao diện",
 	"onboardingAppearanceTip": "Bạn có thể đổi sau trong Cài đặt - Giao diện",
 	"onboardingSkipAppearance": "Bỏ qua và bắt đầu viết",

@@ -396,7 +396,7 @@ test("the source preview ignores a superseded request and a response after the m
     };
     const open = runInNewContext(script, {
         sourcePreview: {classList: {remove: () => {}}, querySelector: () => ({textContent: ""})}, sourcePreviewBody: body,
-        sourceDetails: {innerHTML: ""}, lang: {}, escapeHtml, reviewStateLabel: () => "Review",
+        sourceDetails: {innerHTML: ""}, management: {dataset: {}}, lang: {}, escapeHtml, reviewStateLabel: () => "Review",
         deck: {querySelector: (): null => null}, loadFlashcardManagementText() {},
         listenerOptions: {signal: controller.signal},
         window: {siyuan: {languages: {loading: "Loading", emptyContent: "Empty"}},
@@ -453,7 +453,8 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     assert.match(grouped, /card__v2-managed-source" data-source-id="source-a"[\s\S]*data-type="sourceMore"[\s\S]*data-id="card-a"/);
     assert.doesNotMatch(ungrouped, /data-source-id=/);
     for (const rows of [grouped, ungrouped]) {
-        assert.match(rows, /data-card-parent[\s\S]*data-card-front[\s\S]*data-card-back/);
+        assert.doesNotMatch(rows, /data-card-parent/);
+        assert.match(rows, /data-management-cell="front"[\s\S]*data-card-front[\s\S]*data-card-back/);
         assert.match(rows, /data-management-cell="due">—<\/span>[\s\S]*data-management-cell="reps">2<\/span>[\s\S]*data-management-cell="interval">3<\/span>[\s\S]*data-management-cell="difficulty">4<\/span>[\s\S]*data-management-cell="stability">5<\/span>/);
         assert.match(rows, /data-management-cell="tags" title="Anatomy">Anatomy<\/span>/);
     }
@@ -461,7 +462,8 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     const columns = normalizeFlashcardManagementColumns(undefined);
     for (const header of [renderHeader(true, undefined, columns), renderHeader(false, sort, columns)]) {
         assert.match(header, /b3-list-item--header card__v2-managed-header/);
-        assert.match(header, /data-management-column="parent"[\s\S]*data-management-column="front"[\s\S]*data-management-column="back"/);
+        assert.match(header, /data-management-column="front"/);
+        assert.doesNotMatch(header, /data-management-column="(?:parent|back)"/);
         assert.match(header, /data-resize-column[^>]+aria-keyshortcuts=/);
     }
     assert.doesNotMatch(renderHeader(true, undefined, columns), /data-type="sortColumn"/);
@@ -479,13 +481,13 @@ test("management table and card grid share visible results and one incremental l
     assert.doesNotMatch(source, /data-type="page(?:Previous|Next)"/);
     assert.match(css, /grid-template-columns: var\(--flashcard-management-columns\)/);
     assert.match(css, /position: sticky;\s*inset-block-start: 0/);
-    assert.match(css, /\[data-card-layout="gallery"\][\s\S]*min-block-size: 192px/);
+    assert.match(css, /\[data-card-layout="gallery"\][\s\S]*min-block-size: 148px/);
 });
 
 test("column settings restore known keys, clamp widths, and retain new columns", () => {
     const columns = normalizeFlashcardManagementColumns([
         {key: "tags", width: 999}, {key: "flag", width: 1}, {key: "tags", width: 80},
-        {key: "foreign", width: 120}, {key: "front", width: "200"}, null,
+        {key: "parent", width: 135}, {key: "back", width: 120}, {key: "foreign", width: 120}, {key: "front", width: "200"}, null,
     ]);
     assert.deepEqual(columns.slice(0, 3), [{key: "tags", width: 640}, {key: "flag", width: 40},
         {key: "front", width: undefined}]);

@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Cartões exibidos: ${count}",
+	"flashcardManagementQA": "Pergunta e resposta",
+	"flashcardStatsScope": "Escopo das estatísticas",
+	"flashcardStatsActive": "Somente cartões ativos",
+	"flashcardStatsDeck": "Baralho atual",
+	"flashcardStatsHistory": "Incluir histórico de cartões excluídos",
+	"flashcardStatsCreated": "Cartões criados",
+	"flashcardStatsYoung": "Intervalo inferior a 21 dias",
+	"flashcardStatsMature": "Intervalo de 21 dias ou mais",
 	"onboardingAppearance": "Escolha a interface",
 	"onboardingAppearanceTip": "Você pode mudar essa opção depois em Configurações - Aparência",
 	"onboardingSkipAppearance": "Pular e começar a escrever",

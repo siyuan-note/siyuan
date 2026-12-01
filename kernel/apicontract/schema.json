@@ -36105,6 +36105,19 @@
         "consecutiveDays": {
           "type": "integer"
         },
+        "created": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FlashcardV2StatisticsDuePoint"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "durability": {
           "anyOf": [
             {
@@ -36120,6 +36133,29 @@
         },
         "pastDue": {
           "type": "integer"
+        },
+        "ratingsByStage": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "recall": {
           "anyOf": [
@@ -36167,8 +36203,10 @@
       "required": [
         "cardBuckets",
         "consecutiveDays",
+        "created",
         "durability",
         "pastDue",
+        "ratingsByStage",
         "recall",
         "retention",
         "studyDays",
@@ -36423,6 +36461,16 @@
     "FlashcardV2StatisticsRequestInput": {
       "type": "object",
       "properties": {
+        "activeOnly": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "bucket": {
           "anyOf": [
             {

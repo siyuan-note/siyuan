@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Показано карток: ${count}",
+	"flashcardManagementQA": "Запитання й відповідь",
+	"flashcardStatsScope": "Обсяг статистики",
+	"flashcardStatsActive": "Лише активні картки",
+	"flashcardStatsDeck": "Поточна колода",
+	"flashcardStatsHistory": "Включити історію видалених карток",
+	"flashcardStatsCreated": "Створені картки",
+	"flashcardStatsYoung": "Інтервал менше ніж 21 день",
+	"flashcardStatsMature": "Інтервал від 21 дня",
 	"onboardingAppearance": "Виберіть вигляд інтерфейсу",
 	"onboardingAppearanceTip": "Його можна змінити пізніше в розділі Налаштування - Вигляд",
 	"onboardingSkipAppearance": "Пропустити й почати писати",

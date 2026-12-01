@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Kartu yang ditampilkan: ${count}",
+	"flashcardManagementQA": "Pertanyaan dan jawaban",
+	"flashcardStatsScope": "Cakupan statistik",
+	"flashcardStatsActive": "Hanya kartu aktif",
+	"flashcardStatsDeck": "Dek saat ini",
+	"flashcardStatsHistory": "Sertakan riwayat kartu yang dihapus",
+	"flashcardStatsCreated": "Kartu yang dibuat",
+	"flashcardStatsYoung": "Interval kurang dari 21 hari",
+	"flashcardStatsMature": "Interval 21 hari atau lebih",
 	"onboardingAppearance": "Pilih tampilan antarmuka",
 	"onboardingAppearanceTip": "Anda dapat mengubahnya nanti di Pengaturan - Tampilan",
 	"onboardingSkipAppearance": "Lewati dan mulai menulis",

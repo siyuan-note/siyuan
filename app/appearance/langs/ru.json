@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Показано карточек: ${count}",
+	"flashcardManagementQA": "Вопрос и ответ",
+	"flashcardStatsScope": "Область статистики",
+	"flashcardStatsActive": "Только активные карточки",
+	"flashcardStatsDeck": "Текущая колода",
+	"flashcardStatsHistory": "Включать историю удалённых карточек",
+	"flashcardStatsCreated": "Созданные карточки",
+	"flashcardStatsYoung": "Интервал менее 21 дня",
+	"flashcardStatsMature": "Интервал от 21 дня",
 	"onboardingAppearance": "Выберите вид интерфейса",
 	"onboardingAppearanceTip": "Его можно изменить позже в разделе Настройки - Внешний вид",
 	"onboardingSkipAppearance": "Пропустить и начать писать",

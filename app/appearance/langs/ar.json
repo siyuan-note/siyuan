@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "البطاقات المعروضة: ${count}",
+	"flashcardManagementQA": "السؤال والإجابة",
+	"flashcardStatsScope": "نطاق الإحصاءات",
+	"flashcardStatsActive": "البطاقات النشطة فقط",
+	"flashcardStatsDeck": "الرزمة الحالية",
+	"flashcardStatsHistory": "تضمين سجل البطاقات المحذوفة",
+	"flashcardStatsCreated": "البطاقات المُنشأة",
+	"flashcardStatsYoung": "فاصل أقل من 21 يومًا",
+	"flashcardStatsMature": "فاصل 21 يومًا أو أكثر",
 	"onboardingAppearance": "اختر مظهر الواجهة",
 	"onboardingAppearanceTip": "يمكنك تغييره لاحقًا من الإعدادات - المظهر",
 	"onboardingSkipAppearance": "تخطَّ وابدأ الكتابة",

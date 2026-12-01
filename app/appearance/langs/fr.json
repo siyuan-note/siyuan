@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Cartes affichées : ${count}",
+	"flashcardManagementQA": "Question et réponse",
+	"flashcardStatsScope": "Portée des statistiques",
+	"flashcardStatsActive": "Cartes actives uniquement",
+	"flashcardStatsDeck": "Paquet actuel",
+	"flashcardStatsHistory": "Inclure l’historique des cartes supprimées",
+	"flashcardStatsCreated": "Cartes créées",
+	"flashcardStatsYoung": "Intervalle inférieur à 21 jours",
+	"flashcardStatsMature": "Intervalle d’au moins 21 jours",
 	"onboardingAppearance": "Choisissez votre interface",
 	"onboardingAppearanceTip": "Vous pourrez la modifier dans Paramètres - Apparence",
 	"onboardingSkipAppearance": "Passer et commencer à écrire",

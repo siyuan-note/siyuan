@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "บัตรที่แสดง: ${count}",
+	"flashcardManagementQA": "คำถามและคำตอบ",
+	"flashcardStatsScope": "ขอบเขตสถิติ",
+	"flashcardStatsActive": "เฉพาะบัตรที่ใช้งานอยู่",
+	"flashcardStatsDeck": "สำรับปัจจุบัน",
+	"flashcardStatsHistory": "รวมประวัติของบัตรที่ลบ",
+	"flashcardStatsCreated": "บัตรที่สร้าง",
+	"flashcardStatsYoung": "ช่วงห่างน้อยกว่า 21 วัน",
+	"flashcardStatsMature": "ช่วงห่างตั้งแต่ 21 วันขึ้นไป",
 	"onboardingAppearance": "เลือกรูปแบบอินเทอร์เฟซ",
 	"onboardingAppearanceTip": "เปลี่ยนภายหลังได้ที่ การตั้งค่า - รูปลักษณ์",
 	"onboardingSkipAppearance": "ข้ามและเริ่มเขียน",

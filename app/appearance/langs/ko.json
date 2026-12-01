@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "표시된 카드: ${count}",
+	"flashcardManagementQA": "질문과 답",
+	"flashcardStatsScope": "통계 범위",
+	"flashcardStatsActive": "활성 카드만",
+	"flashcardStatsDeck": "현재 덱",
+	"flashcardStatsHistory": "삭제한 카드의 기록 포함",
+	"flashcardStatsCreated": "생성한 카드",
+	"flashcardStatsYoung": "간격 21일 미만",
+	"flashcardStatsMature": "간격 21일 이상",
 	"onboardingAppearance": "인터페이스 선택",
 	"onboardingAppearanceTip": "나중에 설정 - 모양에서 변경할 수 있습니다",
 	"onboardingSkipAppearance": "건너뛰고 글쓰기 시작",

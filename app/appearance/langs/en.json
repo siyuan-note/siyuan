@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Cards shown: ${count}",
+	"flashcardManagementQA": "Prompt and answer",
+	"flashcardStatsScope": "Statistics scope",
+	"flashcardStatsActive": "Active cards only",
+	"flashcardStatsDeck": "Current deck",
+	"flashcardStatsHistory": "Include deleted card history",
+	"flashcardStatsCreated": "Cards created",
+	"flashcardStatsYoung": "Interval under 21 days",
+	"flashcardStatsMature": "Interval of 21 days or more",
 	"onboardingAppearance": "Choose your interface",
 	"onboardingAppearanceTip": "You can change this later in Settings - Appearance",
 	"onboardingSkipAppearance": "Skip and start writing",

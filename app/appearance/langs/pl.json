@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Wyświetlone karty: ${count}",
+	"flashcardManagementQA": "Pytanie i odpowiedź",
+	"flashcardStatsScope": "Zakres statystyk",
+	"flashcardStatsActive": "Tylko aktywne fiszki",
+	"flashcardStatsDeck": "Bieżąca talia",
+	"flashcardStatsHistory": "Uwzględnij historię usuniętych fiszek",
+	"flashcardStatsCreated": "Utworzone fiszki",
+	"flashcardStatsYoung": "Odstęp poniżej 21 dni",
+	"flashcardStatsMature": "Odstęp co najmniej 21 dni",
 	"onboardingAppearance": "Wybierz wygląd interfejsu",
 	"onboardingAppearanceTip": "Możesz go później zmienić w Ustawienia - Wygląd",
 	"onboardingSkipAppearance": "Pomiń i zacznij pisać",

@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "表示中のカード：${count}",
+	"flashcardManagementQA": "問題と解答",
+	"flashcardStatsScope": "統計の対象",
+	"flashcardStatsActive": "有効なカードのみ",
+	"flashcardStatsDeck": "現在のデッキ",
+	"flashcardStatsHistory": "削除したカードの履歴を含む",
+	"flashcardStatsCreated": "作成したカード",
+	"flashcardStatsYoung": "間隔が21日未満",
+	"flashcardStatsMature": "間隔が21日以上",
 	"onboardingAppearance": "インターフェースを選択",
 	"onboardingAppearanceTip": "後から設定 - 外観で変更できます",
 	"onboardingSkipAppearance": "スキップして書き始める",

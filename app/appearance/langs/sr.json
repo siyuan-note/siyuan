@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Приказане картице: ${count}",
+	"flashcardManagementQA": "Питање и одговор",
+	"flashcardStatsScope": "Обухват статистике",
+	"flashcardStatsActive": "Само активне картице",
+	"flashcardStatsDeck": "Тренутни шпил",
+	"flashcardStatsHistory": "Укључи историју обрисаних картица",
+	"flashcardStatsCreated": "Направљене картице",
+	"flashcardStatsYoung": "Размак краћи од 21 дана",
+	"flashcardStatsMature": "Размак од најмање 21 дана",
 	"onboardingAppearance": "Изаберите изглед интерфејса",
 	"onboardingAppearanceTip": "Касније га можете променити у Подешавања - Изглед",
 	"onboardingSkipAppearance": "Прескочи и почни да пишеш",

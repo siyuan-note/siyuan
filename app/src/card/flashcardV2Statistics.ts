@@ -1,4 +1,4 @@
-import {Dialog} from "../dialog";
+import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {bindDatePicker} from "../datePicker/binding";
 import {loadECharts} from "../protyle/util/echarts";
 import type {FlashcardV2StatisticsResult} from "../types/api";
@@ -22,6 +22,7 @@ export interface IFlashcardStatisticsTabData {
     reviewSetID: string;
     query?: IFlashcardQueryAST;
     range?: string;
+    scopeMode?: "active" | "deck" | "history";
     from?: string;
     to?: string;
     view?: IStatisticsViewOptions;
@@ -44,10 +45,13 @@ export const openFlashcardStatisticsDashboard = (reviewSetID: string, query: IFl
     const lang = window.siyuan.languages;
     const initialNow = new Date();
     const initialStart = new Date(initialNow);
-    initialStart.setDate(initialStart.getDate() - 29);
+    initialStart.setDate(initialStart.getDate() - 364);
+    const ranges = ["1", "7", "30", "90", "365", "all", "custom"];
+    let range = ranges.includes(initial?.range) ? initial.range : "365";
+    const scopeMode = initial?.scopeMode ?? (reviewSetID ? "deck" : "active");
     const lifetime = new AbortController();
     const options: IStatisticsViewOptions = {
-        section: "study", studyGranularity: "day", durabilityGranularity: "day", studyMode: "ratings",
+        section: "curve", studyGranularity: "week", durabilityGranularity: "day", studyMode: "ratings",
         forecastDays: 30, percentile: 100, ...initial?.view,
         today: initialNow.getTime(), offsetMinutes: -initialNow.getTimezoneOffset(),
     };
@@ -73,17 +77,20 @@ export const openFlashcardStatisticsDashboard = (reviewSetID: string, query: IFl
     };
     const contentHTML = `<div class="b3-dialog__content card__v2-statistics">
 <div class="card__stats-toolbar">
+<label><span>${escapeHtml(lang.flashcardStatsScope)}</span><select class="b3-select" data-type="statisticsScope">
+${([["active", lang.flashcardStatsActive], ["deck", lang.flashcardStatsDeck], ["history", lang.flashcardStatsHistory]] as const).map(([key, label]) =>
+        `<option value="${key}"${scopeMode === key ? " selected" : ""}>${escapeHtml(label)}</option>`).join("")}</select></label>
 <label><span>${escapeHtml(lang.flashcardReviewSet)}</span><select data-type="statisticsDeck" class="b3-select">
 <option value="">${escapeHtml(lang.all)}</option>${reviewSetID ?
         `<option value="${escapeAttr(reviewSetID)}" selected>${escapeHtml(lang.flashcardReviewSet)}</option>` : ""}</select></label>
-<label><span>${escapeHtml(lang.flashcardStatisticsRange)}</span><select data-type="statisticsRange" class="b3-select">
-${[1, 7, 30, 90, 365].map(days => `<option value="${days}"${days === 30 ? " selected" : ""}>${escapeHtml(statisticsDayLabel(days))}</option>`).join("")}
-<option value="all">${escapeHtml(lang.flashcardAllHistory)}</option><option value="custom">${escapeHtml(lang.custom)}</option></select></label>
+<div class="card__stats-range-row"><div class="card__stats-range" role="group" aria-label="${escapeAttr(lang.flashcardStatisticsRange)}">
+${ranges.map(key => `<button type="button" data-statistics-range="${key}" class="b3-button b3-button--text" aria-pressed="${range === key}">${escapeHtml(
+        key === "custom" ? lang.custom : key === "all" ? lang.all : statisticsDayLabel(Number(key)))}</button>`).join("")}</div>
+<button data-type="statisticsApply" type="button" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(lang.refresh)}"><svg aria-hidden="true"><use xlink:href="#iconRefresh"></use></svg></button></div>
 <label class="fn__none" data-custom-date><span>${escapeHtml(lang.startDate)}</span><input data-type="statisticsFrom" class="b3-text-field"
  type="date" value="${dateKey(initialStart.getTime(), -initialStart.getTimezoneOffset())}"></label>
 <label class="fn__none" data-custom-date><span>${escapeHtml(lang.endDate)}</span><input data-type="statisticsTo" class="b3-text-field"
  type="date" value="${dateKey(options.today, options.offsetMinutes)}"></label>
-<button data-type="statisticsApply" type="button" class="b3-button b3-button--outline">${escapeHtml(lang.refresh)}</button>
 ${openTab ? `<button data-type="statisticsOpenTab" type="button" class="b3-button b3-button--outline">${escapeHtml(lang.openInNewTab)}</button>` : ""}
 </div>
 <div class="card__stats-note ft__on-surface">${escapeHtml(lang.flashcardStatisticsScopeTip)}</div>
@@ -92,12 +99,14 @@ ${openTab ? `<button data-type="statisticsOpenTab" type="button" class="b3-butto
 <div data-statistics-overview></div>
 <div class="card__stats-section-bar">
 <div class="card__stats-tabs" role="group" aria-label="${escapeAttr(lang.flashcardStatistics)}">${tabs.map(tab =>
-        `<button type="button" class="b3-button b3-button--outline" data-statistics-tab="${tab}" aria-pressed="${tab === options.section}">
+        `<button type="button" class="b3-button b3-button--text" data-statistics-tab="${tab}" aria-pressed="${tab === options.section}">
 ${escapeHtml(lang[statisticsSections[tab]])}</button>`).join("")}</div>
 <div class="card__stats-options" data-statistics-options></div></div>
 <div data-statistics-content></div></div></div>`;
-    const dialog = mount ? undefined : new Dialog({
+    const dialog = mount ? undefined : new AdaptiveDialog({
+        mobileSheet: {initiallyExpanded: true},
         title: lang.flashcardStatistics,
+        containerClassName: "card__dashboard-dialog",
         width: "min(1180px, 96vw)",
         height: "min(880px, 90vh)",
         destroyCallback: destroy,
@@ -110,7 +119,7 @@ ${escapeHtml(lang[statisticsSections[tab]])}</button>`).join("")}</div>
     }
     const active = () => !lifetime.signal.aborted && root.isConnected && root.dataset.dialogClosing !== "true";
     const deck = root.querySelector<HTMLSelectElement>("[data-type=statisticsDeck]");
-    const range = root.querySelector<HTMLSelectElement>("[data-type=statisticsRange]");
+    const scope = root.querySelector<HTMLSelectElement>("[data-type=statisticsScope]");
     const from = root.querySelector<HTMLInputElement>("[data-type=statisticsFrom]");
     const to = root.querySelector<HTMLInputElement>("[data-type=statisticsTo]");
     const apply = root.querySelector<HTMLButtonElement>("[data-type=statisticsApply]");
@@ -122,10 +131,12 @@ ${escapeHtml(lang[statisticsSections[tab]])}</button>`).join("")}</div>
     const content = root.querySelector<HTMLElement>("[data-statistics-content]");
     bindDatePicker(from);
     bindDatePicker(to);
-    if (initial?.range && [...range.options].some(option => option.value === initial.range)) {
-        range.value = initial.range;
-        root.querySelectorAll("[data-custom-date]").forEach(element => element.classList.toggle("fn__none", range.value !== "custom"));
-    }
+    const updateRange = () => {
+        root.querySelectorAll("[data-statistics-range]").forEach(button =>
+            button.setAttribute("aria-pressed", String(button.getAttribute("data-statistics-range") === range)));
+        root.querySelectorAll("[data-custom-date]").forEach(element => element.classList.toggle("fn__none", range !== "custom"));
+    };
+    updateRange();
     if (initial?.from) { from.value = initial.from; }
     if (initial?.to) { to.value = initial.to; }
 
@@ -159,7 +170,7 @@ ${[100, 95, 90, 80].map(value => `<option value="${value}"${value === options.pe
         }
         if (!data) { return; }
         const {charts, details, note} = statisticsCharts(data, options);
-        content.innerHTML = `<div class="card__stats-panels">${charts.map(statisticsChartMarkup).join("")}${details ?? ""}</div>
+        content.innerHTML = `<div class="card__stats-panels" data-section="${options.section}">${options.section === "retention" ? details ?? "" : ""}${charts.map(statisticsChartMarkup).join("")}${options.section === "retention" ? "" : details ?? ""}</div>
 ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : ""}`;
         const elements = Array.from(content.querySelectorAll<HTMLElement>("[data-statistics-chart]"));
         if (!elements.length) { return; }
@@ -208,11 +219,11 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
         const request = new AbortController();
         activeRequest = request;
         const now = new Date();
-        const start = range.value === "custom" ? new Date(from.value + "T00:00:00") : new Date(now);
-        const end = range.value === "custom" ? new Date(to.value + "T00:00:00") : new Date(now);
-        if (range.value !== "custom") {
+        const start = range === "custom" ? new Date(from.value + "T00:00:00") : new Date(now);
+        const end = range === "custom" ? new Date(to.value + "T00:00:00") : new Date(now);
+        if (range !== "custom") {
             start.setHours(0, 0, 0, 0);
-            start.setDate(start.getDate() - (Number(range.value) || 1) + 1);
+            start.setDate(start.getDate() - (Number(range) || 1) + 1);
         }
         end.setHours(0, 0, 0, 0);
         end.setDate(end.getDate() + 1);
@@ -222,14 +233,14 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
             apply.disabled = false;
             return;
         }
-        const dateRange = range.value;
+        const dateRange = range;
         const offsetMinutes = -now.getTimezoneOffset();
         body.setAttribute("aria-busy", "true");
         apply.disabled = true;
         status.textContent = lang.loading;
         try {
             const response = await fetchSyncPost("/api/flashcard/getStatistics", {
-                reviewSetID: deck.value, query, from: dateRange === "all" ? 0 : start.getTime(), to: end.getTime(),
+                reviewSetID: deck.value, activeOnly: scope.value !== "history", query, from: dateRange === "all" ? 0 : start.getTime(), to: end.getTime(),
                 now: now.getTime(), timezoneOffsetMinutes: offsetMinutes, futureDays: 365,
                 bucket: dateRange === "all" || Number(dateRange) > 90 ? "month" : "day", dashboard: true,
             }, undefined, false, request.signal);
@@ -259,7 +270,19 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
 
     const listener = {signal: lifetime.signal};
     root.addEventListener("click", (event) => {
-        const button = (event.target as Element).closest<HTMLButtonElement>("[data-statistics-tab]");
+        const target = event.target as Element;
+        const rangeButton = target.closest<HTMLButtonElement>("[data-statistics-range]");
+        if (rangeButton) {
+            range = rangeButton.dataset.statisticsRange;
+            if (range !== "custom") {
+                options.studyGranularity = range === "all" ? "month" : Number(range) > 90 ? "week" : "day";
+            }
+            updateRange();
+            void render(true);
+            void load();
+            return;
+        }
+        const button = target.closest<HTMLButtonElement>("[data-statistics-tab]");
         if (!button) { return; }
         options.section = button.dataset.statisticsTab as TStatisticsSection;
         root.querySelectorAll("[data-statistics-tab]").forEach(tab => tab.setAttribute("aria-pressed", String(tab === button)));
@@ -278,18 +301,27 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
         }
         void render();
     }, listener);
-    range.addEventListener("change", () => {
-        root.querySelectorAll("[data-custom-date]").forEach(element => element.classList.toggle("fn__none", range.value !== "custom"));
+    deck.addEventListener("change", () => {
+        scope.value = deck.value ? "deck" : "active";
         void load();
     }, listener);
-    for (const input of [deck, from, to]) {
+    scope.addEventListener("change", () => {
+        if (scope.value === "deck") {
+            if (!deck.value) { deck.selectedIndex = Math.min(1, deck.options.length - 1); }
+            if (!deck.value) { scope.value = "active"; }
+        } else {
+            deck.value = "";
+        }
+        void load();
+    }, listener);
+    for (const input of [from, to]) {
         input.addEventListener("change", () => void load(), listener);
     }
     apply.addEventListener("click", () => void load(), listener);
     openTabButton?.addEventListener("click", async () => {
         openTabButton.disabled = true;
         try {
-            const opened = await openTab({reviewSetID: deck.value, query, range: range.value, from: from.value,
+            const opened = await openTab({reviewSetID: deck.value, query, range, scopeMode: scope.value as IFlashcardStatisticsTabData["scopeMode"], from: from.value,
                 to: to.value, view: {...options}});
             if (opened && active()) { dialog.destroy(); }
         } catch (error) {
@@ -310,6 +342,7 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
             deck.add(new Option(lang.flashcardReviewSet, selected));
         }
         deck.value = selected;
+        scope.querySelector<HTMLOptionElement>('[value="deck"]').disabled = deck.options.length < 2;
     }).catch(error => {
         if (active()) { console.error(error); }
     });

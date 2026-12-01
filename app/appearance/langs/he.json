@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "כרטיסים מוצגים: ${count}",
+	"flashcardManagementQA": "שאלה ותשובה",
+	"flashcardStatsScope": "היקף הסטטיסטיקה",
+	"flashcardStatsActive": "כרטיסים פעילים בלבד",
+	"flashcardStatsDeck": "החפיסה הנוכחית",
+	"flashcardStatsHistory": "כולל היסטוריה של כרטיסים שנמחקו",
+	"flashcardStatsCreated": "כרטיסים שנוצרו",
+	"flashcardStatsYoung": "מרווח קטן מ־21 ימים",
+	"flashcardStatsMature": "מרווח של 21 ימים ומעלה",
 	"onboardingAppearance": "בחירת מראה הממשק",
 	"onboardingAppearanceTip": "אפשר לשנות אותו בהמשך דרך הגדרות - מראה",
 	"onboardingSkipAppearance": "דילוג והתחלת כתיבה",

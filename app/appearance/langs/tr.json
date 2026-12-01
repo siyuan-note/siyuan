@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Gösterilen kartlar: ${count}",
+	"flashcardManagementQA": "Soru ve yanıt",
+	"flashcardStatsScope": "İstatistik kapsamı",
+	"flashcardStatsActive": "Yalnızca etkin kartlar",
+	"flashcardStatsDeck": "Geçerli deste",
+	"flashcardStatsHistory": "Silinen kartların geçmişini dahil et",
+	"flashcardStatsCreated": "Oluşturulan kartlar",
+	"flashcardStatsYoung": "21 günden kısa aralık",
+	"flashcardStatsMature": "21 gün veya daha uzun aralık",
 	"onboardingAppearance": "Arayüzünüzü seçin",
 	"onboardingAppearanceTip": "Bunu daha sonra Ayarlar - Görünüm bölümünden değiştirebilirsiniz",
 	"onboardingSkipAppearance": "Atla ve yazmaya başla",

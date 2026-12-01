@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Tarjetas mostradas: ${count}",
+	"flashcardManagementQA": "Pregunta y respuesta",
+	"flashcardStatsScope": "Alcance de las estadísticas",
+	"flashcardStatsActive": "Solo tarjetas activas",
+	"flashcardStatsDeck": "Mazo actual",
+	"flashcardStatsHistory": "Incluir historial de tarjetas eliminadas",
+	"flashcardStatsCreated": "Tarjetas creadas",
+	"flashcardStatsYoung": "Intervalo inferior a 21 días",
+	"flashcardStatsMature": "Intervalo de 21 días o más",
 	"onboardingAppearance": "Elige la interfaz",
 	"onboardingAppearanceTip": "Puedes cambiarla más adelante en Ajustes - Apariencia",
 	"onboardingSkipAppearance": "Omitir y empezar a escribir",

@@ -2102,7 +2102,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In flashcard statistics, choose a deck or view all cards. The date range filters the review calendar and retention. Learning trends and the forecast have their own time controls."
+					"Data": "In flashcard statistics, choose active cards, a deck, or the full review history including deleted cards. The added cards chart uses the date each card was created. The date range filters the review calendar and retention. Learning trends and the forecast have their own time controls."
 				}
 			]
 		},
@@ -2116,7 +2116,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On wide screens, the management list shows the parent block, prompt, answer, and review data. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
+					"Data": "The list shows the prompt and answer in one column. Open card details to see the parent block. On a narrow screen, tap a filter heading to expand it. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2143,7 +2143,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose a flashcard action."
+					"Data": " to choose a flashcard action. In the management sheet, scroll the list to load more cards or drag the handle down to close the sheet."
 				}
 			]
 		},

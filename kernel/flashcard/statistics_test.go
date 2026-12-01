@@ -62,6 +62,13 @@ func TestStatisticsKeepsDeletedGlobalHistoryAndExcludesUnknownDuration(t *testin
 	if encoded, marshalErr := json.Marshal(result); marshalErr != nil || !json.Valid(encoded) {
 		t.Fatalf("statistics result is not valid JSON: %s err=%v", encoded, marshalErr)
 	}
+	active, err := store.Projection().Statistics(ctx, StatisticsRequest{
+		ActiveOnly: true, From: now - 86400000, To: now + 1, Now: now, Bucket: StatisticsBucketDay,
+	})
+	if err != nil || active.History.Reviews != 1 || active.History.Ratings[string(ReviewGood)] != 1 ||
+		active.Overview.CurrentCards != 3 || active.Overview.DeletedCards != 0 {
+		t.Fatalf("active scope included unavailable cards or deleted history: %+v err=%v", active, err)
+	}
 }
 
 func TestStatisticsDashboardUsesRecordedReviewsAndKeepsSelectedHistory(t *testing.T) {
@@ -99,6 +106,35 @@ func TestStatisticsDashboardUsesRecordedReviewsAndKeepsSelectedHistory(t *testin
 	if last.Learned != 2 || last.Days30 != 1 || last.Days60 != 0 ||
 		len(dashboard.Recall) != 21 || dashboard.Recall[0].Rate != 1 || dashboard.Recall[20].Rate >= 1 {
 		t.Fatalf("unexpected stability or recall data: %+v %+v", last, dashboard.Recall)
+	}
+}
+
+func TestDashboardGroupsCreationDatesAndPreReviewStages(t *testing.T) {
+	now := time.Date(2026, 12, 1, 20, 0, 0, 0, time.UTC)
+	start := now.Add(-48 * time.Hour).UnixMilli()
+	created := now.Add(-time.Hour).UnixMilli()
+	request := StatisticsRequest{Now: now.UnixMilli(), From: start, To: now.UnixMilli() + 1,
+		Bucket: StatisticsBucketDay, TimezoneOffsetMinutes: 480}
+	cards := []CardSearchResult{{Card: Card{ID: "unreviewed", CreatedAt: created, GenerationStatus: GenerationActive}},
+		{Card: Card{ID: "older", CreatedAt: start - 1, GenerationStatus: GenerationActive}}}
+	reviews := []statisticsReview{
+		{Kind: "review", ReviewedAt: start, Rating: ReviewHard, Before: &ReviewStateSnapshot{State: "relearning", ScheduledDays: 30}},
+		{Kind: "review", ReviewedAt: start, Rating: ReviewGood, Before: &ReviewStateSnapshot{State: "review", ScheduledDays: 20}},
+		{Kind: "review", ReviewedAt: start, Rating: ReviewEasy, Before: &ReviewStateSnapshot{State: "review", ScheduledDays: 21}},
+		{Kind: "review", ReviewedAt: start, Rating: ReviewAgain},
+		{Kind: "review", ReviewedAt: request.To, Rating: ReviewGood, Before: &ReviewStateSnapshot{State: "review"}},
+	}
+	result := newStatisticsResult(request, "global")
+	result.Dashboard = &StatisticsDashboard{CardBuckets: map[string]int{}}
+	populateStatisticsDashboard(request, reviews, cards, &result)
+	points := result.Dashboard.Created
+	if len(points) != 1 || points[0].Cards != 1 || points[0].Start != time.Date(2026, 12, 1, 16, 0, 0, 0, time.UTC).UnixMilli() {
+		t.Fatalf("unexpected local creation dates: %+v", points)
+	}
+	stages := result.Dashboard.RatingsByStage
+	if len(stages["learning"]) != 1 || stages["learning"]["hard"] != 1 || len(stages["young"]) != 1 ||
+		stages["young"]["good"] != 1 || len(stages["mature"]) != 1 || stages["mature"]["easy"] != 1 {
+		t.Fatalf("unexpected ratings by recorded pre-review stage: %+v", stages)
 	}
 }
 

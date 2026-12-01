@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Zobrazené karty: ${count}",
+	"flashcardManagementQA": "Otázka a odpoveď",
+	"flashcardStatsScope": "Rozsah štatistík",
+	"flashcardStatsActive": "Iba aktívne karty",
+	"flashcardStatsDeck": "Aktuálny balík",
+	"flashcardStatsHistory": "Zahrnúť históriu odstránených kariet",
+	"flashcardStatsCreated": "Vytvorené karty",
+	"flashcardStatsYoung": "Interval kratší ako 21 dní",
+	"flashcardStatsMature": "Interval aspoň 21 dní",
 	"onboardingAppearance": "Vyberte si rozhranie",
 	"onboardingAppearanceTip": "Neskôr ho môžete zmeniť v Nastavenia - Vzhľad",
 	"onboardingSkipAppearance": "Preskočiť a začať písať",

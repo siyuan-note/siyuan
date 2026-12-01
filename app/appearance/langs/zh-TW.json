@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "已顯示 ${count} 張卡片",
+	"flashcardManagementQA": "題目與答案",
+	"flashcardStatsScope": "統計範圍",
+	"flashcardStatsActive": "僅啟用中的卡片",
+	"flashcardStatsDeck": "目前牌組",
+	"flashcardStatsHistory": "包含已刪除閃卡的歷史",
+	"flashcardStatsCreated": "新增閃卡",
+	"flashcardStatsYoung": "間隔未滿 21 天",
+	"flashcardStatsMature": "間隔至少 21 天",
 	"onboardingAppearance": "選擇介面方案",
 	"onboardingAppearanceTip": "之後可以在設定 - 外觀中切換",
 	"onboardingSkipAppearance": "跳過，開始使用",

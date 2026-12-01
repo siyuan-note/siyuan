@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "दिखाए गए कार्ड: ${count}",
+	"flashcardManagementQA": "प्रश्न और उत्तर",
+	"flashcardStatsScope": "आँकड़ों का दायरा",
+	"flashcardStatsActive": "केवल सक्रिय कार्ड",
+	"flashcardStatsDeck": "वर्तमान डेक",
+	"flashcardStatsHistory": "हटाए गए कार्ड का इतिहास शामिल करें",
+	"flashcardStatsCreated": "बनाए गए कार्ड",
+	"flashcardStatsYoung": "21 दिन से कम का अंतराल",
+	"flashcardStatsMature": "कम से कम 21 दिन का अंतराल",
 	"onboardingAppearance": "इंटरफ़ेस का रूप चुनें",
 	"onboardingAppearanceTip": "इसे बाद में सेटिंग्स - स्वरूप में बदल सकते हैं",
 	"onboardingSkipAppearance": "छोड़ें और लिखना शुरू करें",

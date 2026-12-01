@@ -1,4 +1,13 @@
 {
+	"flashcardCardsShown": "Getoonde kaarten: ${count}",
+	"flashcardManagementQA": "Vraag en antwoord",
+	"flashcardStatsScope": "Statistiekbereik",
+	"flashcardStatsActive": "Alleen actieve kaarten",
+	"flashcardStatsDeck": "Huidige stapel",
+	"flashcardStatsHistory": "Geschiedenis van verwijderde kaarten meenemen",
+	"flashcardStatsCreated": "Aangemaakte kaarten",
+	"flashcardStatsYoung": "Interval korter dan 21 dagen",
+	"flashcardStatsMature": "Interval van minimaal 21 dagen",
 	"onboardingAppearance": "Kies je interface",
 	"onboardingAppearanceTip": "Je kunt dit later wijzigen via Instellingen - Uiterlijk",
 	"onboardingSkipAppearance": "Overslaan en beginnen met schrijven",

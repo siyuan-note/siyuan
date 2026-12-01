@@ -1,18 +1,16 @@
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 export const flashcardManagementColumns = [
-    {key: "flag", label: "flashcardFlag", width: 42},
-    {key: "parent", label: "flashcardManagementParentBlock", width: 110},
-    {key: "front", label: "flashcardManagementPrompt", width: 150, flexible: true},
-    {key: "back", label: "flashcardManagementAnswer", width: 150, flexible: true},
-    {key: "status", label: "cardStatus", width: 88},
-    {key: "due", label: "flashcardDueCard", width: 86, sortable: true},
-    {key: "kind", label: "type", width: 72},
-    {key: "reps", label: "flashcardReviews", width: 58, sortable: true},
-    {key: "interval", label: "flashcardInterval", width: 58, sortable: true},
-    {key: "difficulty", label: "flashcardDifficulty", width: 65, sortable: true},
-    {key: "stability", label: "flashcardStability", width: 66, sortable: true},
-    {key: "tags", label: "tag", width: 120},
+    {key: "flag", label: "flashcardFlag", width: 42, min: 38},
+    {key: "front", label: "flashcardManagementQA", width: 220, min: 220, flexible: true},
+    {key: "status", label: "cardStatus", width: 88, min: 62},
+    {key: "due", label: "flashcardDueCard", width: 86, min: 60, sortable: true},
+    {key: "kind", label: "type", width: 72, min: 60},
+    {key: "reps", label: "flashcardReviews", width: 58, min: 50, sortable: true},
+    {key: "interval", label: "flashcardInterval", width: 58, min: 48, sortable: true},
+    {key: "difficulty", label: "flashcardDifficulty", width: 65, min: 50, sortable: true},
+    {key: "stability", label: "flashcardStability", width: 66, min: 54, sortable: true},
+    {key: "tags", label: "tag", width: 120, min: 78},
 ] as const;
 
 type TColumn = typeof flashcardManagementColumns[number];
@@ -43,22 +41,23 @@ export const normalizeFlashcardManagementColumns = (value: unknown): IFlashcardM
 };
 
 export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlashcardManagementColumnLayout[],
-    showAnswer: () => boolean, save: () => void, signal: AbortSignal) => {
+    save: () => void, signal: AbortSignal) => {
     const header = list.querySelector<HTMLElement>(".card__v2-managed-header");
     const definitions = new Map(flashcardManagementColumns.map(column => [column.key, column]));
     const refresh = () => {
-        let minWidth = 112;
-        const visible = columns.filter(column => column.key !== "back" || showAnswer());
-        list.style.setProperty("--flashcard-management-columns", ["28px", ...visible.map(({key, width}, index) => {
+        let minWidth = 110;
+        list.style.setProperty("--flashcard-management-columns", ["38px", ...columns.map(({key, width}, index) => {
             list.style.setProperty(`--flashcard-column-${key}`, String(index + 2));
             const definition = definitions.get(key);
-            minWidth += width ?? definition.width;
-            return width === undefined && "flexible" in definition ? `minmax(${definition.width}px, 1fr)` : `${width ?? definition.width}px`;
+            minWidth += width ?? definition.min;
+            if (width !== undefined) { return `${width}px`; }
+            return "flexible" in definition ? `minmax(${definition.min}px, 1fr)` :
+                `minmax(${definition.min}px, ${definition.width}px)`;
         }), "72px"].join(" "));
         list.style.setProperty("--flashcard-management-width", minWidth + "px");
     };
     refresh();
-    if (!header) { return refresh; }
+    if (!header) { return; }
     const options = {signal};
     const find = (target: EventTarget) => (target as HTMLElement).closest<HTMLElement>("[data-management-column]");
     const direction = () => getComputedStyle(header).direction === "rtl" ? -1 : 1;
@@ -123,10 +122,7 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
             if (!step) { return; }
             event.preventDefault();
             if (event.altKey) {
-                let sibling = step * direction() < 0 ? cell.previousElementSibling : cell.nextElementSibling;
-                if (!showAnswer() && sibling instanceof HTMLElement && sibling.dataset.managementColumn === "back") {
-                    sibling = step * direction() < 0 ? sibling.previousElementSibling : sibling.nextElementSibling;
-                }
+                const sibling = step * direction() < 0 ? cell.previousElementSibling : cell.nextElementSibling;
                 move(cell, sibling instanceof HTMLElement && sibling.hasAttribute("data-management-column") ? sibling : undefined);
                 handle.focus();
             } else {
@@ -136,7 +132,6 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
             }
         }, options);
     });
-    return refresh;
 };
 
 export const renderFlashcardManagementTagTree = (tags: {id: string; name: string; parentID?: string}[],

@@ -10,7 +10,7 @@ const textContent = (html: string) => {
 };
 
 export const loadFlashcardManagementText = async (cards: Array<{card: {id: string}, sourceBlockID?: string}>,
-    signal: AbortSignal, update: (cardID: string, text: {parent?: string, front?: string, back?: string}) => void) => {
+    signal: AbortSignal, update: (cardID: string, text: {parent?: string, front?: string, back?: string}) => void, includeParent = false) => {
     const request = (path: string, data: object) => fetchSyncPost(path, data, undefined, false, signal);
     const breadcrumbs = new Map<string, ReturnType<typeof request>>();
     let next = 0;
@@ -18,7 +18,7 @@ export const loadFlashcardManagementText = async (cards: Array<{card: {id: strin
         while (next < cards.length && !signal.aborted) {
             const card = cards[next++];
             try {
-                if (card.sourceBlockID && !breadcrumbs.has(card.sourceBlockID)) {
+                if (includeParent && card.sourceBlockID && !breadcrumbs.has(card.sourceBlockID)) {
                     breadcrumbs.set(card.sourceBlockID, request("/api/block/getBlockBreadcrumb", {id: card.sourceBlockID}));
                 }
                 const [response, breadcrumb] = await Promise.all([

@@ -1934,13 +1934,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             ...reviewActionTip(lang.skip, lang.flashcardReviewSkipTip),
                             click: () => (dialog.element.querySelector('[data-type="skip"]') as HTMLElement).click(),
                         });
-                        menu.addItem({
-                            id: "flashcardV2PendingEdits",
-                            icon: "iconEdit",
-                            label: lang.flashcardPendingEdits,
-                            ...reviewActionTip(lang.flashcardPendingEdits, lang.flashcardReviewPendingEditsTip),
-                            click: openPendingEditList,
-                        });
                         const buried = (current.reviewState.buriedUntil || 0) > Date.now();
                         const buryLabel = buried ? lang.flashcardUnbury : lang.flashcardBury;
                         menu.addItem({

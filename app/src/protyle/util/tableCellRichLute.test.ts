@@ -324,6 +324,7 @@ const browserCases = async (source: string, enterSource: string, hintSource: str
         isEmptyListItemBlock: () => false, shouldCreateListItemChildOnEnter: () => false,
         updateListOrder: () => {}, blockRender: () => {}, mathRender: () => {}, scrollCenter: () => {},
         activateTrackedRangeInsertion: () => {}, setStorageVal: () => {}, restoreFlashcardV2Badges: () => {},
+        renderImageActions: () => {},
         highlightRender: (element: Element) => {
             calls.rendered = element;
             focusByWbr(element, protyle.toolbar.range);

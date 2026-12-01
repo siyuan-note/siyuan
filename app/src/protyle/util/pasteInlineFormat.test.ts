@@ -56,6 +56,7 @@ const browserCases = async (sources: Record<string, string>, snippets: Record<st
         cleanListMindmapHTML: (html: string) => html, cleanHeadingNumberHTML: (html: string) => html,
         cleanTableCellRichHTML: (html: string) => html, cleanBlockSelectionModeHTML: (html: string) => html,
         restoreFlashcardV2Badges: () => {},
+        renderImageActions: () => {},
     };
     const evaluate = (source: string, names: string[]) => new Function(...Object.keys(deps), source +
         `\nreturn {${names.join(",")}};`)(...Object.values(deps));

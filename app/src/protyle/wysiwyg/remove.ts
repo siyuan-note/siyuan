@@ -56,6 +56,7 @@ import {fetchSyncPost} from "../../util/fetch";
 import {setFold} from "../util/blockFold";
 import {highlightRender} from "../render/highlightRender";
 import {processRender} from "../util/processCode";
+import {renderImageActions} from "../render/imageActions";
 import {avRender} from "../render/av/render";
 import {blockRender} from "../render/blockRender";
 import dayjs from "dayjs";
@@ -1831,6 +1832,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             data: previousLastElement.outerHTML,
             id: previousId,
         });
+        renderImageActions(previousLastElement);
     }
     if (undoFocusContext && undoOperations[0]) {
         undoOperations[0].context = undoFocusContext;

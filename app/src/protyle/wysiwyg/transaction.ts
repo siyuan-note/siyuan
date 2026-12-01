@@ -358,6 +358,7 @@ const promiseTransaction = (options: {
                     const replacementElement = item.nextElementSibling;
                     item.remove();
                     if (replacementElement) {
+                        restoreFlashcardV2Badges(item, [replacementElement]);
                         restoredSelectionModeElement = restoreBlockSelectionModeState(protyle.wysiwyg.element,
                             replacementElement, selectionModeState) || restoredSelectionModeElement;
                     }

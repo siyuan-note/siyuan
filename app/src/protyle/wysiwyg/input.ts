@@ -1,4 +1,5 @@
 import {restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
+import {renderImageActions} from "../render/imageActions";
 import {focusBlock, focusByOffset, focusByWbr, getEditorRange} from "../util/selection";
 import {getSelectionOffset} from "../util/selectionOffsets";
 import {Constants} from "../../constants";
@@ -266,6 +267,7 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
             });
             if (!editElement.classList.contains("tab-item-title")) {
                 html = blockElement.outerHTML;
+                renderImageActions(blockElement);
             }
         }
         focusByWbr(protyle.wysiwyg.element, range);
@@ -616,6 +618,7 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
             }
             // https://github.com/siyuan-note/siyuan/issues/14766
             html += itemHTML || realElement.outerHTML;
+            renderImageActions(realElement);
         });
     } else if (blockElement.getAttribute("data-type") === "NodeCodeBlock") {
         editElement.parentElement.removeAttribute("data-render");

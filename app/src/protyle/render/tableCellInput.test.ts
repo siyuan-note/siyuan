@@ -35,6 +35,7 @@ const browserCases = async (source: string, queueSource: string, editorSource: s
         Constants: {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing"},
         dayjs: () => ({format: () => "20260924120000"}), isMobile: () => mobile, isIOSDevice: () => mobile,
         normalizeSemanticInlineElements: noop, removeEmptySemanticInlineElement: noop, restoreFlashcardV2Badges: noop,
+        renderImageActions: noop,
         getSemanticMarkerPrefixLengthForNode: () => 0, getTextWithoutSemanticMarkers: (node: Node) => node.textContent,
         turnIntoTaskList: () => false, headingTurnIntoList: () => false, isProtyleListItemFirstParagraph: () => false,
         matchHotKey: (binding: {custom?: string}, event: KeyboardEvent) => !!binding?.custom &&

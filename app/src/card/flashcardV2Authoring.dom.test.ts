@@ -176,11 +176,15 @@ const removeParagraphAfterSource = async (removeSource: string, badgeSource: str
         "../util/pathName": {isEncryptedBox: () => false},
     }) as typeof import("./flashcardV2Badge");
     const operations: IOperation[] = [];
+    const renderedImages = new WeakSet<Element>();
     const previous = (block: Element) => block.previousElementSibling;
     const absent = (): undefined => undefined;
     const {removeBlock} = load(removeSource, {
         "../../constants": {Constants: constants},
         "../../card/flashcardV2Badge": badge,
+        "../render/imageActions": {renderImageActions: (block: Element) => {
+            block.querySelectorAll(".img img").forEach(image => renderedImages.add(image));
+        }},
         "../../util/checkBlockRef": {confirmBlockRef: () => true},
         "../render/mathRender": {mathRender: () => {}},
         "../scroll/preventScroll": {preventScroll: () => {}},
@@ -209,7 +213,7 @@ const removeParagraphAfterSource = async (removeSource: string, badgeSource: str
     const results = [];
     for (const marker of ["true", "false", null]) {
         operations.length = 0;
-        wysiwyg.innerHTML = lute.Md2BlockDOM("Question") +
+        wysiwyg.innerHTML = lute.Md2BlockDOM("Question ![diagram](assets/diagram.png)") +
             '<div data-node-id="20261129080000-empty00" data-type="NodeParagraph" class="p">' +
             '<div contenteditable="true"></div><div class="protyle-attr" contenteditable="false"></div></div>';
         const sourceID = wysiwyg.firstElementChild.getAttribute("data-node-id");
@@ -226,18 +230,19 @@ const removeParagraphAfterSource = async (removeSource: string, badgeSource: str
         const remaining = wysiwyg.firstElementChild;
         results.push({marker: remaining.getAttribute(sourceAttribute), blocks: wysiwyg.childElementCount,
             badges: remaining.querySelectorAll("[data-flashcard-badge]").length,
+            imageRendered: renderedImages.has(remaining.querySelector("img")),
             changed: operations.map(({action, id}) => [action, id === sourceID ? "source" : id])});
     }
     return results;
 };
 
-test("backspacing from an empty paragraph keeps the preceding flashcard badge and block ID", async () => {
+test("backspacing from an empty paragraph keeps the preceding flashcard badge and rebinds its image", async () => {
     const result = await runInAuthoringBrowser(readFileSync("stage/protyle/js/lute/lute.min.js", "utf8") +
         "\nwindow.siyuan={config:{editor:{markdown:{}}},languages:{riffCard:'Flashcards'}};(" +
         removeParagraphAfterSource.toString() + ")(" + JSON.stringify(authoringSource("../protyle/wysiwyg/remove.ts")) +
         "," + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
     assert.deepEqual(result, ["true", "false", null].map(marker => ({marker, blocks: 1, badges: marker === "true" ? 1 : 0,
-        changed: [["delete", "20261129080000-empty00"], ["update", "source"]]})));
+        imageRendered: true, changed: [["delete", "20261129080000-empty00"], ["update", "source"]]})));
 });
 
 const splitFlashcardSource = async (enterSource: string, badgeSource: string) => {
@@ -255,6 +260,7 @@ const splitFlashcardSource = async (enterSource: string, badgeSource: string) =>
     lute.SetProtyleWYSIWYG(true);
     lute.SetKramdownIAL(true);
     lute.SetSpin(true);
+    const renderedImages = new WeakSet<Element>();
     const {enter} = load(enterSource, {
         "../../constants": {Constants: constants},
         "../../card/flashcardV2Badge": badge,
@@ -274,6 +280,9 @@ const splitFlashcardSource = async (enterSource: string, badgeSource: string) =>
         "../util/inlineElementMarker": {getTextWithoutSemanticMarkers: (element: Element) => element.textContent},
         "../util/trackedRange": {activateTrackedRangeInsertion: noop},
         "../render/mathRender": {mathRender: noop},
+        "../render/imageActions": {renderImageActions: (block: Element) => {
+            block.querySelectorAll(".img img").forEach(image => renderedImages.add(image));
+        }},
         "./codeBlockEnter": {canEnterCodeBlock: () => false, hasCodeBlockFence: () => false},
         "./transaction": {transaction: noop},
         "../../util/highlightById": {scrollCenter: noop},
@@ -285,7 +294,7 @@ const splitFlashcardSource = async (enterSource: string, badgeSource: string) =>
     const root = editor.firstElementChild as HTMLElement;
     const results = [];
     for (const [markdown, offset, isSource] of [["## Question", 8, true], ["Question", 4, true], ["Question", 4, false]] as const) {
-        root.innerHTML = lute.Md2BlockDOM(markdown);
+        root.innerHTML = lute.Md2BlockDOM(markdown + " ![diagram](assets/diagram.png)");
         const original = root.firstElementChild as HTMLElement;
         const originalID = original.dataset.nodeId;
         if (isSource) {
@@ -300,19 +309,20 @@ const splitFlashcardSource = async (enterSource: string, badgeSource: string) =>
             original: block.getAttribute("data-node-id") === originalID,
             marker: block.getAttribute(marker),
             badges: block.querySelectorAll("[data-flashcard-badge]").length,
+            imageRendered: renderedImages.has(block.querySelector("img")),
         })));
     }
     return results;
 };
 
-test("splitting a flashcard source with Enter keeps the badge only on the original block", async () => {
+test("Enter keeps the original badge and rebinds the image moved to the new block", async () => {
     const result = await runInAuthoringBrowser(readFileSync("stage/protyle/js/lute/lute.min.js", "utf8") +
         "\nwindow.siyuan={config:{editor:{markdown:{}}},languages:{riffCard:'Flashcards'}};(" +
         splitFlashcardSource.toString() + ")(" + JSON.stringify(authoringSource("../protyle/wysiwyg/enter.ts")) +
         "," + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
     assert.deepEqual(result, [true, true, false].map(isSource => [
-        {original: true, marker: isSource ? "true" : null, badges: isSource ? 1 : 0},
-        {original: false, marker: null, badges: 0},
+        {original: true, marker: isSource ? "true" : null, badges: isSource ? 1 : 0, imageRendered: false},
+        {original: false, marker: null, badges: 0, imageRendered: true},
     ]));
 });
 

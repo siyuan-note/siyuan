@@ -31,6 +31,7 @@ import {isIPad, setStorageVal} from "../util/compatibility";
 import {mathRender} from "../render/mathRender";
 import {isMobile} from "../../util/functions";
 import {processRender} from "../util/processCode";
+import {renderImageActions} from "../render/imageActions";
 import {hasClosestByAttribute, hasClosestByClassName} from "../util/hasClosest";
 import {blockRender} from "../render/blockRender";
 import {canEnterCodeBlock, hasCodeBlockFence} from "./codeBlockEnter";
@@ -160,6 +161,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
             })),
             undoOperations: replacements.slice(1).map(element => ({action: "delete", id: element.dataset.nodeId})),
         } : undefined, {trackedRangeInsertion});
+        replacements.forEach(renderImageActions);
         return true;
     }
     // 代码块
@@ -452,6 +454,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
             restoreFlashcardV2Badges(source, [parentElement]);
             mathRender(protyle.wysiwyg.element);
             updateTransaction(protyle, parentElement, parentHTML, undefined, undefined, {trackedRangeInsertion});
+            renderImageActions(parentElement);
             focusByWbr(protyle.wysiwyg.element, range);
             scrollCenter(protyle);
             return true;
@@ -479,6 +482,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         undoOperation.splice(0, 0, ...sbOperations.undoOperations);
     }
     transaction(protyle, doOperation, undoOperation, {trackedRangeInsertion});
+    selectsElement.forEach(renderImageActions);
     focusByWbr(currentElement, range);
     scrollCenter(protyle);
     return true;

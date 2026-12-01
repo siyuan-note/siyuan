@@ -493,6 +493,19 @@ export class TableControl {
                     }
                 },
                 width: (event, cell, column) => this.startColumnResize(event, cell, column),
+                columnAtEdge: (cell, right) => {
+                    const table = cell.closest("table");
+                    const grid = this.gridCache.get(table).grid;
+                    const info = grid.cellInfos.find(item => item.cell === cell);
+                    if (!info) {
+                        return -1;
+                    }
+                    if (getComputedStyle(table).direction === "rtl") {
+                        const index = right ? info.col : info.col + info.colspan;
+                        return index < grid.columnCount ? index : -1;
+                    }
+                    return info.col + (right ? info.colspan : 0) - 1;
+                },
                 height: (event, cell, row) => this.startRowResize(event, cell, row),
                 menu: () => this.openMenu(0, 0),
                 selectAll: () => {
@@ -758,9 +771,10 @@ export class TableControl {
         event.stopPropagation();
         const oldHTML = node.outerHTML;
         const oldStyle = column.getAttribute("style");
-        const cells = buildTableGrid(table).cellInfos.filter(info => info.col === index)
+        const grid = buildTableGrid(table);
+        const cells = grid.cellInfos.filter(info => info.col === index)
             .map(info => ({cell: info.cell, style: info.cell.getAttribute("style")}));
-        const width = this.getColumnRect(table, buildTableGrid(table), index)?.width || TABLE_DEFAULT_COLUMN_WIDTH;
+        const width = this.getColumnRect(table, grid, index)?.width || TABLE_DEFAULT_COLUMN_WIDTH;
         const start = event.clientX;
         const pointerId = event instanceof PointerEvent ? event.pointerId : undefined;
         const scale = !this.touch && node.style.textAlign === "center" &&
@@ -808,7 +822,7 @@ export class TableControl {
             column.style.width = `${nextWidth}px`;
             column.style.removeProperty("min-width");
             cells.forEach(({cell: target}) => target.style.removeProperty("width"));
-            this.showDimensionFeedback({table, column: index}, Math.round(column.getBoundingClientRect().width),
+            this.showDimensionFeedback({table, column: index}, Math.round(this.getColumnRect(table, grid, index)?.width || nextWidth),
                 move.clientX, move.clientY);
         }, {signal: controller.signal, passive: false});
         const end = (up: MouseEvent) => {
@@ -3029,7 +3043,7 @@ export class TableControl {
                 return;
             }
             state.cleanup?.();
-            this.finishResize(upEvent);
+            this.finishResize(upEvent, type);
         };
         const cancel = (cancelEvent: PointerEvent) => {
             if (cancelEvent.pointerId !== state.pointerId) {
@@ -3057,7 +3071,8 @@ export class TableControl {
         }
         const deltaX = event.clientX - state.startX;
         const deltaY = event.clientY - state.startY;
-        if (!state.dragging && Math.hypot(deltaX, deltaY) < TABLE_RESIZE_DRAG_THRESHOLD) {
+        const threshold = this.touch && event.pointerType === "touch" ? 10 : TABLE_RESIZE_DRAG_THRESHOLD;
+        if (!state.dragging && Math.hypot(deltaX, deltaY) < threshold) {
             return;
         }
         event.preventDefault();
@@ -3087,7 +3102,7 @@ export class TableControl {
         this.scheduleRender();
     }
 
-    private finishResize(event: PointerEvent) {
+    private finishResize(event: PointerEvent, type: TableAddControlType) {
         const state = this.resizeState;
         if (!state) {
             return;
@@ -3095,6 +3110,9 @@ export class TableControl {
         state.cleanup?.();
         if (!state.dragging) {
             this.resizeState = undefined;
+            if (this.touch && !this.protyle.disabled && state.node.isConnected) {
+                this.addAtEnd(type);
+            }
             this.scheduleRender();
             return;
         }

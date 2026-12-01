@@ -35,6 +35,7 @@ interface ITableTouchActions {
     resize: (event: PointerEvent, cell: HTMLTableCellElement, type: "add-row" | "add-column" | "add-both") => void;
     add: (cell: HTMLTableCellElement, type: "add-row" | "add-column" | "add-both") => void;
     width: (event: PointerEvent, cell: HTMLTableCellElement, column: number) => void;
+    columnAtEdge: (cell: HTMLTableCellElement, right: boolean) => number;
     height: (event: PointerEvent, cell: HTMLTableCellElement, row: HTMLTableRowElement) => void;
     menu: () => void;
     selectAll: () => void;
@@ -58,7 +59,7 @@ export class TableTouchControl {
         cell: HTMLTableCellElement, identifier: number, clientX: number, clientY: number, timer: number, selected: boolean,
     };
     private longPressContextCell?: HTMLTableCellElement;
-    private columnBoundary?: {cell: HTMLTableCellElement, column: number};
+    private columnBoundary?: {cell: HTMLTableCellElement, column: number, side: "left" | "right"};
     private rowBoundary?: {cell: HTMLTableCellElement, row: HTMLTableRowElement};
 
     constructor(editor: HTMLElement, container: HTMLElement, private content: () => HTMLElement,
@@ -383,14 +384,12 @@ export class TableTouchControl {
     private activateColumnBoundary(event: MouseEvent, editor: HTMLElement) {
         const target = event.target as Element;
         const cell = target.closest<HTMLTableCellElement>("td, th");
-        const table = cell?.closest("table");
         if (event.defaultPrevented || !this.actions.enabled() || event.button !== 0 ||
             event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || target.closest(TABLE_TOUCH_INTERACTIVE_SELECTOR) ||
             !cell?.closest('[data-type="NodeTable"]') || cell.closest(".protyle-wysiwyg") !== editor ||
             cell.closest(`tr[${TABLE_VIRTUAL_ROWS}]`)) {
             return false;
         }
-        const columns = Array.from(table.querySelectorAll<HTMLTableColElement>(":scope > colgroup > col"));
         const rect = cell.getBoundingClientRect();
         // 窄单元格保留中间的文字点击区域，分隔线仍可进入列宽调整。
         const tolerance = Math.min(8, rect.width / 4);
@@ -398,11 +397,12 @@ export class TableTouchControl {
             return false;
         }
         // 点击可见的单元格分隔线后激活列宽调整，合并单元格内部没有分隔线的位置不响应。
-        const index = columns.findIndex(column => Math.abs(column.getBoundingClientRect().right - event.clientX) <= tolerance);
+        const right = Math.abs(rect.right - event.clientX) < Math.abs(rect.left - event.clientX);
+        const index = this.actions.columnAtEdge(cell, right);
         if (index < 0 || !this.actions.activate(cell)) {
             return false;
         }
-        this.columnBoundary = {cell, column: index};
+        this.columnBoundary = {cell, column: index, side: right ? "right" : "left"};
         this.actions.render();
         return true;
     }
@@ -412,12 +412,11 @@ export class TableTouchControl {
         if (!boundary?.cell.isConnected || boundary.cell.closest("table") !== state.table) {
             return;
         }
-        const {table, viewport} = state;
-        const column = table.querySelectorAll<HTMLTableColElement>(":scope > colgroup > col")[boundary.column];
-        const edge = column?.getBoundingClientRect().right;
+        const {viewport} = state;
+        const edge = boundary.cell.getBoundingClientRect()[boundary.side];
         const top = viewport.top;
         const bottom = viewport.bottom;
-        if (typeof edge !== "number" || edge <= viewport.left || edge > viewport.right + 1 || bottom <= top) {
+        if (edge <= viewport.left || edge > viewport.right + 1 || bottom <= top) {
             return;
         }
         const guide = document.createElement("div");
@@ -446,7 +445,7 @@ export class TableTouchControl {
             this.actions.width(event, boundary.cell, boundary.column);
             document.addEventListener("pointermove", move => {
                 if (move.pointerId === event.pointerId) {
-                    const left = `${column.getBoundingClientRect().right}px`;
+                    const left = `${boundary.cell.getBoundingClientRect()[boundary.side]}px`;
                     guide.style.left = left;
                     width.style.left = left;
                 }
@@ -520,12 +519,19 @@ export class TableTouchControl {
         button.style.width = `${width}px`;
         button.style.height = `${height}px`;
         button.addEventListener("pointerdown", event => {
+            if (event.button !== 0 || !event.isPrimary) {
+                return;
+            }
             event.preventDefault();
             button.classList.add("protyle-table-control__add--active");
             this.holdControls(event);
             this.actions.resize(event, cell, type);
         });
-        button.addEventListener("click", () => this.actions.add(cell, type));
+        button.addEventListener("click", event => {
+            if (event.detail === 0) {
+                this.actions.add(cell, type);
+            }
+        });
     }
 
     private holdControls(event: PointerEvent) {

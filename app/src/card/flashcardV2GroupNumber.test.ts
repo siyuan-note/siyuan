@@ -48,7 +48,7 @@ test("image groups share numbering while other card types require no lookup", as
 
 test("management loads group numbers into the current type and selection labels without replacing the prompt", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const start = source.indexOf("void loadFlashcardV2GroupNumbers(cards");
+    const start = source.indexOf("void loadFlashcardV2GroupNumbers(batch");
     const end = source.indexOf("owner.view.setRefresh", start);
     const snippet = source.slice(start, end);
     assert.ok(start > source.indexOf("owner.dialog = new Dialog"));

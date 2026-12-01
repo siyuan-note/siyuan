@@ -9,7 +9,7 @@ const source = readFileSync("src/card/flashcardV2.ts", "utf8");
 const escapeAttr = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 test("the leading flag is a named native menu button visible on mouse and touch layouts", () => {
-    const line = source.split("\n").find(item => item.includes('data-type="flag" data-menu="true"'));
+    const line = source.split("\n").find(item => item.includes('data-type="flag"') && item.includes('data-menu="true"'));
     const html = runInNewContext("`" + line + "`", {
         result: {card: {flag: 2}}, flagDefinitions: [], escapeAttr,
         flashcardV2FlagLabel: () => 'Study "later"', flashcardFlagStyle: () => "",

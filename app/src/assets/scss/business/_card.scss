@@ -1489,27 +1489,6 @@
 
   @media (min-width: 960px) and (pointer: fine) {
     @container flashcard-management-list (min-width: 680px) {
-      &__v2-managed-header {
-        display: flex;
-        position: sticky;
-        top: 0;
-        z-index: 1;
-        background: var(--b3-theme-surface);
-
-        .card__v2-managed-text > span {
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
-      }
-
-      &__v2-managed-header,
-      &__v2-managed-card {
-        > .card__v2-managed-leading {
-          inline-size: 43px;
-        }
-      }
-
       &__v2-managed-card.b3-list-item--hide-action {
         > [data-type="suspend"],
         > [data-type="more"] {
@@ -1533,48 +1512,6 @@
             pointer-events: auto;
           }
         }
-      }
-
-      &__v2-managed-header-actions {
-        flex: 0 0 78px;
-      }
-
-      &__v2-managed-metrics {
-        display: grid;
-        flex: 0 0 328px;
-        grid-template-columns: 86px 54px 58px 64px 66px;
-        align-items: center;
-        text-align: end;
-        font-variant-numeric: tabular-nums;
-
-        > span {
-          min-width: 0;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
-
-        .card__v2-managed-header & > button {
-          justify-content: end;
-          justify-self: stretch;
-          min-width: 0;
-          margin: 0;
-          padding-inline: 4px 0;
-          text-align: end;
-        }
-      }
-
-      &__v2-managed-text {
-        display: grid;
-        grid-template-columns: minmax(30px, .75fr) minmax(44px, 1fr) minmax(44px, 1fr);
-        gap: 8px;
-      }
-
-      &__v2-managed-summary {
-        display: block;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
       }
     }
   }

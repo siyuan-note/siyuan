@@ -142,7 +142,7 @@ test("dialog routing does not open a tab or notify the originating management", 
 test("successful tab opening closes only the still-connected originating management dialog", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf('if (type === "study")');
-    const end = source.indexOf('if (type === "pagePrevious"', start);
+    const end = source.indexOf('if (type === "managementLoadMore"', start);
     const script = compile(`(() => { ${source.slice(start, end)} })();`);
     for (const state of ["active", "detached", "closing", "replaced"]) {
         let callback: () => void;

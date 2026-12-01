@@ -6,8 +6,10 @@ export class FlashcardV2ManagementView {
     private listener: AbortController;
     public readonly selected = new Set<string>();
     private scrollTop = 0;
+    private scrollLeft = 0;
     private focusType = "";
     private focusID = "";
+    private focusKey = "";
     private restoreFocus = false;
     private searchSelection?: [number, number];
     private reload: () => void;
@@ -43,9 +45,12 @@ export class FlashcardV2ManagementView {
         this.restoreFocus = element.contains(active);
         this.focusType = this.restoreFocus ? active.dataset.type || "" : "";
         this.focusID = this.restoreFocus ? active.closest<HTMLElement>(".b3-list-item")?.dataset.id || "" : "";
+        this.focusKey = this.restoreFocus ? this.getFocusKey(active) : "";
         this.searchSelection = this.focusType === "managementSearch" && active instanceof HTMLInputElement ?
             [active.selectionStart, active.selectionEnd] : undefined;
-        this.scrollTop = preserve ? element.querySelector<HTMLElement>(".card__v2-management-list").scrollTop : 0;
+        const list = element.querySelector<HTMLElement>(".card__v2-management-list");
+        this.scrollTop = preserve ? list.scrollTop : 0;
+        this.scrollLeft = preserve ? list.scrollLeft : 0;
         if (!preserve) {
             this.selected.clear();
             this.focusID = "";
@@ -61,17 +66,25 @@ export class FlashcardV2ManagementView {
         });
     }
 
+    private getFocusKey(element: HTMLElement) {
+        const {tagId, deckId, flag, sortKey, filterKey, filterValue} = element.dataset;
+        return tagId ?? deckId ?? flag ?? sortKey ?? [filterKey, filterValue].join(":");
+    }
+
     public restore(element: HTMLElement) {
+        const list = element.querySelector<HTMLElement>(".card__v2-management-list");
         if (this.restoreFocus) {
             const target = [...element.querySelectorAll<HTMLElement>("[data-type]")].find(candidate =>
                 candidate.dataset.type === this.focusType && !candidate.matches(":disabled") &&
+                this.getFocusKey(candidate) === this.focusKey &&
                 (candidate.closest<HTMLElement>(".b3-list-item")?.dataset.id || "") === this.focusID);
-            (target || element.querySelector<HTMLElement>(".card__v2-management-list")).focus({preventScroll: true});
+            (target || list).focus({preventScroll: true});
             if (this.searchSelection && target instanceof HTMLInputElement) {
                 target.setSelectionRange(...this.searchSelection);
             }
         }
-        element.querySelector<HTMLElement>(".card__v2-management-list").scrollTop = this.scrollTop;
+        list.scrollTop = this.scrollTop;
+        list.scrollLeft = this.scrollLeft;
         this.restoreFocus = false;
     }
 }

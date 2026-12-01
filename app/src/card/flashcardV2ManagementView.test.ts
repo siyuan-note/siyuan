@@ -4,6 +4,7 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
+import {flashcardManagementColumns, normalizeFlashcardManagementColumns, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
 import {escapeHtml} from "../util/escape";
 
 const surface = (inside = true) => {
@@ -149,7 +150,7 @@ test("same-page refresh preserves surviving selections, scroll and the exact car
     assert.equal(ui.focused(), "suspend");
 });
 
-test("changing page or filter clears page selection and returns to the top", () => {
+test("changing filters clears selection and returns to the top", () => {
     const view = new FlashcardV2ManagementView();
     const ui = surface();
     view.selected.add("card-a");
@@ -168,47 +169,45 @@ test("refresh does not steal focus from another dialog", () => {
     assert.equal(ui.focused(), "");
 });
 
-test("review set pages stay scoped and use one card per source to load missing titles", () => {
+test("review set batches stay scoped, resolve one title per source, and advance by the query unit", async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const start = source.indexOf("        const cardsWithoutSource =");
-    const end = source.indexOf("export const openFlashcardV2Management =", start);
-    const script = transpileModule(`const open = () => {
-        const queryCards = (cardIDs?: string[], total?: number, resolvedCards?: unknown[]) => {
-        ${source.slice(start, end)}
-        open();`, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText;
-    const members = ["first", "second"].map((id) => ({card: {id, sourceID: "shared"}}));
+    const start = source.indexOf("const queryPage = async");
+    const end = source.indexOf("const renderCards =", start);
+    const script = transpileModule(source.slice(start, end) + "\nqueryPage;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    const members = ["first", "second"].map(id => ({card: {id, sourceID: "shared"}}));
     const summary = {sourceBlockID: "block", sourceTitle: "Title"};
     const listQuery = {version: 1, root: {operator: "predicate", field: "generationStatus", comparator: "notEqual", value: "deleted"}};
-    const pages: {total: number, cardIDs: string[] | null, cards?: typeof members}[] = [
-        {total: 0, cardIDs: null}, {total: 0, cardIDs: []},
-        {total: 2, cardIDs: ["first", "second"], cards: members},
-    ];
     for (const grouped of [false, true]) {
-        for (const page of pages) {
+        for (const empty of [true, false]) {
             const requests: string[] = [];
-            let rendered: unknown[];
-            runInNewContext(script, {
-                reviewSetID: "review-set", listQuery, now: 1000, grouped, offset: 0,
+            const page = {cardIDs: empty ? null : ["first", "second"],
+                cards: empty ? undefined : members, total: empty ? 50 : 53};
+            const queryPage = runInNewContext(script, {
+                reviewSetID: "review-set", listQuery, now: 1000, grouped,
                 flashcardV2ManagementPageSize: 50, sort: grouped ? undefined : {sortBy: "due", sortDescending: true},
-                renderCards: (cards: unknown[]) => { rendered = Array.from(cards); },
-                fetchPost: (route: string, payload: {query?: {root: {value: string[]}}, options: {sortBy?: string}},
-                    callback: (response: {data: unknown}) => void) => {
+                fetchSyncPost: async (route: string, payload: {reviewSetID?: string; query: {root: {value: string[]}};
+                    options: {offset: number; groupBySource?: boolean; sortBy?: string}}) => {
                     requests.push(route);
                     if (route === "/api/flashcard/previewReviewSet") {
+                        assert.equal(payload.reviewSetID, "review-set");
                         assert.equal(payload.query, listQuery);
+                        assert.equal(payload.options.groupBySource, grouped);
+                        assert.equal(payload.options.offset, 50);
                         assert.equal(payload.options.sortBy, grouped ? undefined : "due");
-                        callback({data: structuredClone(page)});
-                    } else {
-                        assert.equal(payload.options.sortBy, undefined);
-                        assert.deepEqual(Array.from(payload.query.root.value), ["second"]);
-                        callback({data: {cards: [{...members[1], ...summary}]}});
+                        return {code: 0, data: structuredClone(page)};
                     }
-                    return Promise.resolve();
+                    assert.equal(payload.options.sortBy, undefined);
+                    assert.deepEqual(Array.from(payload.query.root.value), ["second"]);
+                    return {code: 0, data: {cards: [{...members[1], ...summary}]}};
                 },
             });
-            assert.deepEqual(requests, page.cards ? ["/api/flashcard/previewReviewSet", "/api/flashcard/queryCards"] :
-                ["/api/flashcard/previewReviewSet"]);
-            assert.deepEqual(rendered, page.cards?.map((card) => ({...card, ...summary})) ?? []);
+            const result = await queryPage(50);
+            assert.deepEqual(requests, empty ? ["/api/flashcard/previewReviewSet"] :
+                ["/api/flashcard/previewReviewSet", "/api/flashcard/queryCards"]);
+            assert.deepEqual(Array.from(result.cards), empty ? [] : members.map(card => ({...card, ...summary})));
+            assert.equal(result.nextOffset, empty ? undefined : grouped ? 51 : 52);
         }
     }
 });
@@ -218,7 +217,7 @@ test("management reuses its dialog and keeps grouped actions behind the explicit
     const management = source.slice(source.indexOf("const openFlashcardV2ReviewSetCards ="),
         source.indexOf("export const openFlashcardV2Management ="));
     const studyStart = management.indexOf('if (type === "study")');
-    const studyEnd = management.indexOf('if (type === "pagePrevious"', studyStart);
+    const studyEnd = management.indexOf('if (type === "managementLoadMore"', studyStart);
     assert.ok(studyStart >= 0 && studyEnd > studyStart);
     const openTabStart = management.indexOf('if (type === "managementTab")');
     const openTabEnd = management.indexOf('if (type === "managementLayout")', openTabStart);
@@ -238,7 +237,7 @@ test("management reuses its dialog and keeps grouped actions behind the explicit
     assert.match(management, /if \(action === "reset"\) \{\s*confirmDialog\(\{\s*title: window\.siyuan\.languages\.reset,/);
 });
 
-test("batch reset waits for confirmation and only submits cards selected on the current page", () => {
+test("batch reset waits for confirmation and only submits selected cards in the loaded list", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf('if (type === "batchApply")');
     const end = source.indexOf("                if (!item)", start);
@@ -380,7 +379,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
 test("the source preview ignores a superseded request and a response after the management page closes", async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf("let sourcePreviewRequest = 0");
-    const end = source.indexOf("if (grouped) {", start);
+    const end = source.indexOf("const loadGroupNumbers =", start);
     const script = transpileModule(source.slice(start, end) + "\nshowSourcePreview;", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
@@ -398,7 +397,7 @@ test("the source preview ignores a superseded request and a response after the m
     const open = runInNewContext(script, {
         sourcePreview: {classList: {remove: () => {}}, querySelector: () => ({textContent: ""})}, sourcePreviewBody: body,
         sourceDetails: {innerHTML: ""}, lang: {}, escapeHtml, reviewStateLabel: () => "Review",
-        deck: {selectedOptions: []}, loadFlashcardManagementText() {},
+        deck: {querySelector: (): null => null}, loadFlashcardManagementText() {},
         listenerOptions: {signal: controller.signal},
         window: {siyuan: {languages: {loading: "Loading", emptyContent: "Empty"}},
             DOMPurify: {sanitize: (value: string) => { sanitized = value; return value; }}},
@@ -427,7 +426,7 @@ test("the source preview ignores a superseded request and a response after the m
 
 test("grouped and ungrouped management use the same columns with sorting in the ungrouped view", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const script = source.slice(source.indexOf("const flashcardManagementColumns ="),
+    const script = source.slice(source.indexOf("const managedCardMetrics ="),
         source.indexOf("const setFlashcardV2ReviewSetMembership ="));
     const [renderHeader, renderCards] = runInNewContext(transpileModule(script + "\n[managedCardHeader, renderManagedCards];", {
         compilerOptions: {target: ScriptTarget.ES2021},
@@ -435,6 +434,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
         window: {siyuan: {languages: JSON.parse(readFileSync("appearance/langs/en.json", "utf8"))}},
         escapeAttr: (value: string) => value,
         escapeHtml: (value: string) => value,
+        flashcardManagementColumns,
         flashcardV2SourceTypeLabels: () => ({qa: "Q&A"}),
         reviewStateLabel: () => "New",
         flashcardV2FlagLabel: () => "Red",
@@ -445,37 +445,62 @@ test("grouped and ungrouped management use the same columns with sorting in the 
         card: {id: "card-a", sourceID: "source-a", variantKey: "forward", flag: 1},
         sourceType: "qa", sourceTitle: "Source text", effectivePriority: "unset",
         reviewState: {due: 0, reps: 2, scheduledDays: 3, difficulty: 4, stability: 5},
+        cardTagIDs: ["tag-a"],
     };
-    const grouped = renderCards([result], true);
-    const ungrouped = renderCards([result], false);
+    const tagNames = new Map([["tag-a", "Anatomy"]]);
+    const grouped = renderCards([result], true, "", new Set(), [], tagNames);
+    const ungrouped = renderCards([result], false, "", new Set(), [], tagNames);
     assert.match(grouped, /card__v2-managed-source" data-source-id="source-a"[\s\S]*data-type="sourceMore"[\s\S]*data-id="card-a"/);
     assert.doesNotMatch(ungrouped, /data-source-id=/);
     for (const rows of [grouped, ungrouped]) {
         assert.match(rows, /data-card-parent[\s\S]*data-card-front[\s\S]*data-card-back/);
-        assert.match(rows, /card__v2-managed-metrics">\s*<span>—<\/span>\s*<span>2<\/span><span>3<\/span><span>4<\/span><span>5<\/span>/);
+        assert.match(rows, /data-management-cell="due">—<\/span>[\s\S]*data-management-cell="reps">2<\/span>[\s\S]*data-management-cell="interval">3<\/span>[\s\S]*data-management-cell="difficulty">4<\/span>[\s\S]*data-management-cell="stability">5<\/span>/);
+        assert.match(rows, /data-management-cell="tags" title="Anatomy">Anatomy<\/span>/);
     }
     const sort = {sortBy: "due", sortDescending: true};
-    for (const header of [renderHeader(true), renderHeader(false, sort)]) {
+    const columns = normalizeFlashcardManagementColumns(undefined);
+    for (const header of [renderHeader(true, undefined, columns), renderHeader(false, sort, columns)]) {
         assert.match(header, /b3-list-item--header card__v2-managed-header/);
-        assert.match(header, /<span>Parent block<\/span><span>Prompt<\/span><span>Answer<\/span>/);
+        assert.match(header, /data-management-column="parent"[\s\S]*data-management-column="front"[\s\S]*data-management-column="back"/);
+        assert.match(header, /data-resize-column[^>]+aria-keyshortcuts=/);
     }
-    assert.doesNotMatch(renderHeader(true), /data-type="sortColumn"/);
-    const sortableHeader = renderHeader(false, sort);
-    assert.match(sortableHeader, /data-sort-key="due"[^>]*title="([^"]+)"[^>]*aria-pressed="true"[^>]*><span>\1<\/span><svg aria-hidden="true"/);
+    assert.doesNotMatch(renderHeader(true, undefined, columns), /data-type="sortColumn"/);
+    const sortableHeader = renderHeader(false, sort, columns);
+    assert.match(sortableHeader, /data-sort-key="due"[^>]*aria-pressed="true"[^>]*>Due<svg aria-hidden="true"/);
     assert.doesNotMatch(sortableHeader, /b3-button--wrap/);
 });
 
-test("management sidebar and gallery share the list while the table columns stay aligned", () => {
+test("management table and card grid share visible results and one incremental loader", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const css = readFileSync("src/assets/scss/business/_card.scss", "utf8");
-    assert.match(source, /class="card__manage-statuses"[^>]+>\$\{managementStateShortcuts/);
-    assert.match(css, /\.card__v2-management\[data-card-layout="gallery"\]\s*\{\s*\.card__v2-management-list/);
-    assert.match(css, /\.card__manage-results\s*\{[\s\S]*?\{\s*justify-content: center;/);
-    assert.match(css, /container: flashcard-management-list \/ inline-size;/);
-    assert.match(css, /@container flashcard-management-list \(min-width: 680px\) \{\s*&__v2-managed-header \{/);
-    assert.match(css, /> \.card__v2-managed-leading,\s*> \.card__v2-managed-main \{\s*align-self: flex-start;/);
-    assert.match(css, /&__v2-managed-header,\s*&__v2-managed-card \{\s*> \.card__v2-managed-leading \{\s*inline-size: 43px;/);
-    assert.match(css, /&__v2-managed-card\.b3-list-item--hide-action \{\s*> \[data-type="suspend"\],\s*> \[data-type="more"\] \{\s*display: flex;\s*opacity: 0;/);
-    assert.match(css, /&:hover,\s*&:focus-within \{\s*> \[data-type="suspend"\],\s*> \[data-type="more"\] \{\s*opacity: 1;/);
-    assert.match(css, /\[data-type="previewFull"\],\s*> \[data-type="sourceMore"\] \{\s*display: flex;/);
+    const css = readFileSync("src/assets/scss/business/_flashcard-management.scss", "utf8");
+    assert.match(source, /renderFlashcardManagementTagTree\(managementOptions.tags/);
+    assert.match(source, /pageEnd\.before\(fragment.content\)/);
+    assert.match(source, /pageObserver\.observe\(pageEnd\)/);
+    assert.doesNotMatch(source, /data-type="page(?:Previous|Next)"/);
+    assert.match(css, /grid-template-columns: var\(--flashcard-management-columns\)/);
+    assert.match(css, /position: sticky;\s*inset-block-start: 0/);
+    assert.match(css, /\[data-card-layout="gallery"\][\s\S]*min-block-size: 192px/);
+});
+
+test("column settings restore known keys, clamp widths, and retain new columns", () => {
+    const columns = normalizeFlashcardManagementColumns([
+        {key: "tags", width: 999}, {key: "flag", width: 1}, {key: "tags", width: 80},
+        {key: "foreign", width: 120}, {key: "front", width: "200"}, null,
+    ]);
+    assert.deepEqual(columns.slice(0, 3), [{key: "tags", width: 640}, {key: "flag", width: 40},
+        {key: "front", width: undefined}]);
+    assert.deepEqual(new Set(columns.map(({key}) => key)), new Set(flashcardManagementColumns.map(({key}) => key)));
+});
+
+test("tag tree opens selected ancestors and includes orphaned or cyclic legacy tags once", () => {
+    const html = renderFlashcardManagementTagTree([
+        {id: "parent", name: "Parent"}, {id: "middle", name: "Middle", parentID: "parent"},
+        {id: "child", name: "Child", parentID: "middle"}, {id: "missing", name: "Detached", parentID: "absent"},
+        {id: "a", name: "A", parentID: "b"}, {id: "b", name: "B", parentID: "a"},
+    ], ["child"], new Set(), "Tags");
+    assert.match(html, /data-management-tag="parent" open[\s\S]*data-management-tag="middle" open/);
+    assert.match(html, /data-tag-id="child" aria-pressed="true"/);
+    for (const id of ["parent", "middle", "child", "missing", "a", "b"]) {
+        assert.equal(html.split('data-tag-id="' + id + '"').length, 2);
+    }
 });

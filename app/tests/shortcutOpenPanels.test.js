@@ -151,9 +151,10 @@ test("Ctrl+E and Alt+0 keep their dialogs open through the actual global keydown
         },
     });
     const source = sourceFile("boot/globalEvent/keydown.ts");
-    for (const [command, key, eventFlags] of [
-        ["recentDocs", "⌘E", {key: "e", keyCode: 69, ctrlKey: true}],
-        ["riffCard", "⌥0", {key: "0", keyCode: 48, altKey: true}],
+    for (const [command, key, eventFlags, dialogKey, isV2] of [
+        ["recentDocs", "⌘E", {key: "e", keyCode: 69, ctrlKey: true}, "recent", false],
+        ["riffCard", "⌥0", {key: "0", keyCode: 48, altKey: true}, "card", false],
+        ["riffCard", "⌥0", {key: "0", keyCode: 48, altKey: true}, "card", true],
     ]) {
         const branch = find(source, node => ts.isIfStatement(node) &&
             node.expression.getText(source).includes(`keymap.general.${command}, event`));
@@ -161,17 +162,17 @@ test("Ctrl+E and Alt+0 keep their dialogs open through the actual global keydown
         let blurs = 0;
         const pending = [];
         const window = {siyuan: {config: {keymap: {general: {[command]: {custom: key}}}},
-            dialogs: [{element: {getAttribute: () => command === "recentDocs" ? "recent" : "card"},
+            dialogs: [{element: {getAttribute: name => name === "data-key" ? dialogKey : null,
+                hasAttribute: name => isV2 && name === "data-flashcard-v2-review"},
                 destroy: () => closes++}]}};
         const recentSource = sourceFile("business/openRecentDocs.ts");
         const recent = prefix(recentSource, arrow(recentSource, "openRecentDocs"), "const sortBy", {
             window, Constants, hideElements: () => closes++,
         });
         const cardSource = sourceFile("card/openCard.ts");
-        const card = prefix(cardSource, arrow(cardSource, "openCardByData"), "let lastRange", {window, Constants});
-        const openCard = evaluate(`exports.openCard = ${arrow(cardSource, "openCard").getText(cardSource)};`, {
-            window, Constants, fetchPost: (_url, _data, callback) => callback({data: {state: "Legacy"}}),
-            openCardByData: (...args) => pending.push(card(...args)),
+        const openCard = evaluate(`const hasOpenFlashcardDialog = ${arrow(cardSource, "hasOpenFlashcardDialog").getText(cardSource)};
+            exports.openCard = ${arrow(cardSource, "openCard").getText(cardSource)};`, {
+            window, Constants, fetchPost: () => assert.fail("An existing flashcard review must not start another request"),
         }).openCard;
         const handler = evaluate(`exports.subject = function(event) {${branch.getText(source)}};`, {
             app: {}, window, Constants, isTabWindow: false, matchHotKey,
@@ -187,6 +188,10 @@ test("Ctrl+E and Alt+0 keep their dialogs open through the actual global keydown
             assert.equal(closes, 0);
             assert.equal(blurs, 0);
             assert.equal(window.siyuan.dialogs.length, 1);
+        }
+        if (isV2) {
+            window.siyuan.dialogs[0].element.getAttribute = () => null;
+            openCard({}, false, true);
         }
     }
 });

@@ -96,6 +96,7 @@ const rendererSource = () => {
         };
         const isMobile = () => false, fixAdjacentTags = () => {};
         const normalizeSemanticInlineElements = () => {}, removeEmptySemanticInlineElement = () => {};
+        const restoreFlashcardV2Badges = () => {};
         const normalizeInlineFontFamilyStyle = value => value, restoreInlineElementBoundaryHTML = value => value;
         const turnIntoTaskList = () => false, headingTurnIntoList = () => false;
         const getBlockquoteContext = () => undefined, isProtyleListItemFirstParagraph = () => false;

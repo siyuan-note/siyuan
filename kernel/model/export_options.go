@@ -25,6 +25,7 @@ func exportRenderOptions(opts *ExportOptions) ExportRenderOptions {
 type treeExportOptions struct {
 	Config                                         conf.Export
 	WYSIWYG, RichTableCells, KeepFold, AVHiddenCol bool
+	DOCX                                           bool
 	CustomTitle                                    string
 	ExcludeTitleImage                              bool
 	AddDocAnchorSpan                               bool

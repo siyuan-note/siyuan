@@ -1271,6 +1271,7 @@ func exportMarkdownHTML(id, savePath string, docx, merge bool, mergeHeadingOptio
 			RichTableCells:   true,
 			KeepFold:         false,
 			AVHiddenCol:      true,
+			DOCX:             docx,
 			CustomTitle:      "",
 			AddDocAnchorSpan: true,
 			References:       nil,
@@ -3919,6 +3920,11 @@ func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree
 		n.Unlink()
 	}
 	for _, emptyParagraph := range emptyParagraphs {
+		if exportOpts.DOCX {
+			// 空 span 让 Pandoc 保留段落，无需在 Word 正文中写入占位字符或换行。
+			emptyParagraph.AppendChild(&ast.Node{Type: ast.NodeInlineHTML, Tokens: []byte("<span></span>")})
+			continue
+		}
 		emptyParagraph.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(editor.Zwj)})
 	}
 

@@ -5,6 +5,7 @@ import {runInNewContext} from "node:vm";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
 import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
+import {removeHiddenFlashcardAnswers} from "./flashcardMode";
 
 const breadcrumbGlobals = {
     breadcrumbArrow: '<svg class="protyle-breadcrumb__arrow"></svg>',
@@ -28,6 +29,53 @@ const loadSurface = (globals: Record<string, unknown>, name = "createSessionSurf
     runInNewContext(compiled, {exports, queueMicrotask, ...globals});
     return exports.create;
 };
+
+test("manual speech stops on a second click and reads only revealed answers", () => {
+    class Utterance {
+        onend: () => void;
+        constructor(readonly text: string) {}
+    }
+    const spoken: Utterance[] = [];
+    let stopped = 0;
+    const playback = loadSurface({
+        flashcardV2SpeechText: loadSurface({removeHiddenFlashcardAnswers}, "flashcardV2SpeechText"),
+        SpeechSynthesisUtterance: Utterance,
+        window: {
+            siyuan: {config: {appearance: {lang: "en"}}},
+            speechSynthesis: {speak: (value: Utterance) => spoken.push(value), cancel: () => stopped++},
+        },
+    }, "prepareFlashcardV2Playback");
+    let reveal = false;
+    const surface = {classList: {contains: (name: string) => !reveal && name === "card__block--hidemark"}};
+    const front = {
+        cloneNode() {
+            let mark = " hidden mark";
+            let occlusion = " hidden occlusion";
+            return {
+                get textContent() { return "Question" + mark + occlusion; },
+                querySelectorAll(selector: string) {
+                    if (selector === 'span[data-type~="mark"]') { return [{remove: () => { mark = ""; }}]; }
+                    return selector.includes("[inert]") ? [{remove: () => { occlusion = ""; }}] : [];
+                },
+            };
+        },
+    };
+    const back = {cloneNode: () => ({textContent: "", querySelectorAll: (): Element[] => []})};
+    const controller = playback({template: {}}, surface, front, back, false);
+    controller.speak("front");
+    assert.equal(spoken[0].text, "Question");
+    const first = stopped;
+    controller.speak("front");
+    assert.equal(spoken.length, 1);
+    assert.equal(stopped, first + 1);
+    controller.speak("front");
+    spoken[0].onend();
+    controller.speak("front");
+    assert.equal(spoken.length, 2);
+    reveal = true;
+    controller.speak("back");
+    assert.equal(spoken[2].text, "Question hidden mark");
+});
 
 test("document flashcards include marked titles only when mark review is enabled", async () => {
     const blockID = "document";

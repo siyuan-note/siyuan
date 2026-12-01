@@ -30,6 +30,7 @@ import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
 import {
     hasFlashcardAnswer,
     hideFlashcardAnswer,
+    removeHiddenFlashcardAnswers,
     shouldShowFlashcardRatingsImmediately,
     showFlashcardAnswer,
 } from "./flashcardMode";
@@ -611,10 +612,11 @@ const bindFlashcardSourcePath = (app: App, surface: HTMLElement) => {
     });
 };
 
-const flashcardV2SpeechText = (element: Element, model: IFlashcardV2RenderModel,
+const flashcardV2SpeechText = (element: Element, surface: Element, model: IFlashcardV2RenderModel,
     spec?: IFlashcardV2RenderModel["template"]["frontSpec"]) => {
     const clone = element.cloneNode(true) as Element;
-    clone.querySelectorAll(".fn__none,.card__v2-multi-line-answer--hidden,input,button,script,style,svg")
+    removeHiddenFlashcardAnswers(clone, surface);
+    clone.querySelectorAll(".fn__none,.card__v2-multi-line-answer--hidden,[hidden],[inert],input,button,script,style,svg")
         .forEach((item) => item.remove());
     if (spec?.tts?.fieldIDs?.length) {
         const blockIDs = new Set(model.references.filter((reference) =>
@@ -628,17 +630,30 @@ const flashcardV2SpeechText = (element: Element, model: IFlashcardV2RenderModel,
     return clone.textContent?.replace(/\s+/g, " ").trim() || "";
 };
 
-const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, front: Element, back: Element,
+const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, surface: Element, front: Element, back: Element,
     specialFront: boolean): IFlashcardV2PlaybackController => {
     const root = (side: "front" | "back") => side === "front" || specialFront ? front : back;
     const spec = (side: "front" | "back") => side === "front" ? model.template.frontSpec : model.template.backSpec;
+    let active: SpeechSynthesisUtterance;
+    const stopSpeech = () => {
+        if (active) {
+            active = undefined;
+            window.speechSynthesis.cancel();
+        }
+    };
     const speak = (side: "front" | "back", automatic: boolean) => {
         const tts = spec(side)?.tts;
         if (typeof window.speechSynthesis === "undefined" || typeof SpeechSynthesisUtterance === "undefined" ||
             tts?.enabled === false || automatic && !tts?.autoPlay) {
             return;
         }
-        const text = flashcardV2SpeechText(root(side), model, spec(side));
+        if (!automatic && active) {
+            stopSpeech();
+            return;
+        }
+        const face = root(side);
+        const speech = (element: Element) => flashcardV2SpeechText(element, surface, model, spec(side));
+        const text = speech(face) || (face === back ? speech(front) : "");
         if (!text) {
             return;
         }
@@ -647,10 +662,19 @@ const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, front: Eleme
         utterance.lang = tts?.lang?.slice(0, 35) || window.siyuan.config.appearance.lang;
         utterance.rate = Math.min(2, Math.max(.5, tts?.rate || 1));
         utterance.pitch = Math.min(2, Math.max(.5, tts?.pitch || 1));
+        active = utterance;
+        const finish = () => {
+            if (active === utterance) {
+                active = undefined;
+            }
+        };
+        utterance.onend = finish;
+        utterance.onerror = finish;
         window.speechSynthesis.speak(utterance);
     };
     return {
         activate: (side) => {
+            stopSpeech();
             if (spec(side)?.mediaAutoplay) {
                 root(side).querySelectorAll<HTMLMediaElement>("audio,video").forEach((media) => {
                     void media.play().catch((): void => undefined);
@@ -660,7 +684,7 @@ const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, front: Eleme
         },
         speak: (side) => speak(side, false),
         cancel: () => {
-            window.speechSynthesis?.cancel();
+            stopSpeech();
             [front, back].forEach((element) => element.querySelectorAll<HTMLMediaElement>("audio,video")
                 .forEach((media) => media.pause()));
         },
@@ -942,7 +966,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
             if (!hasImageViewport) { imageReview?.setExpanded(false); }
             const typedAnswerController = prepareFlashcardV2TypedAnswers(frontElement, model, doms);
             const choiceController = prepareFlashcardV2Choice(frontElement, model);
-            const playbackController = prepareFlashcardV2Playback(model, frontElement, answerElement,
+            const playbackController = prepareFlashcardV2Playback(model, contentElement, frontElement, answerElement,
                 specialFront !== undefined);
             const flashcardConfig = window.siyuan.config.flashcard;
             // 文本遮挡控制器负责逐步显示标记，通用标记样式会遮住已经揭晓的步骤。

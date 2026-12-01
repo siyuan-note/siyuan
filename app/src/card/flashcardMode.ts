@@ -52,34 +52,33 @@ export const revealFlashcardAfterUnfold = (options: {
     return true;
 };
 
-const FLASHCARD_HIDE_CLASS_ENTRIES: Array<[keyof FlashcardCreationConfig, string]> = [
-    ["mark", "card__block--hidemark"],
-    ["list", "card__block--hideli"],
-    ["superBlock", "card__block--hidesb"],
-    ["blockquote", "card__block--hidebq"],
-    ["callout", "card__block--hidecallout"],
-    ["heading", "card__block--hideh"],
-];
-
-const FLASHCARD_HIDE_CLASSES = FLASHCARD_HIDE_CLASS_ENTRIES.map((entry) => entry[1]);
-
-const FLASHCARD_ANSWER_SELECTOR_ENTRIES: Array<[keyof FlashcardCreationConfig, string]> = [
-    ["mark", "span[data-type~=\"mark\"]"],
-    ["list", ".list[custom-riff-decks] .li > .list, .li[custom-riff-decks] > .list, " +
+const FLASHCARD_ANSWERS: Array<[keyof FlashcardCreationConfig, string, string]> = [
+    ["mark", "card__block--hidemark", "span[data-type~=\"mark\"]"],
+    ["list", "card__block--hideli", ".list[custom-riff-decks] .li > .list, .li[custom-riff-decks] > .list, " +
         "[data-flashcard-block-card] > .list .li > .list, [data-flashcard-block-card] > .li > .list"],
-    ["superBlock", ":scope > .sb[custom-riff-decks] > div:nth-of-type(n+2):not(.protyle-attr), " +
+    ["superBlock", "card__block--hidesb", ":scope > .sb[custom-riff-decks] > div:nth-of-type(n+2):not(.protyle-attr), " +
         ":scope > [data-flashcard-block-card] > .sb > div:nth-of-type(n+2):not(.protyle-attr)"],
-    ["blockquote", ":scope > .bq[custom-riff-decks] > [data-node-id] ~ [data-node-id], " +
+    ["blockquote", "card__block--hidebq", ":scope > .bq[custom-riff-decks] > [data-node-id] ~ [data-node-id], " +
         ":scope > [data-flashcard-block-card] > .bq > [data-node-id] ~ [data-node-id]"],
-    ["callout", ":scope > .callout[custom-riff-decks] > .callout-content > [data-node-id], " +
+    ["callout", "card__block--hidecallout", ":scope > .callout[custom-riff-decks] > .callout-content > [data-node-id], " +
         ":scope > [data-flashcard-block-card] > .callout > .callout-content > [data-node-id]"],
-    ["heading", ":scope > div[data-type=\"NodeHeading\"][custom-riff-decks] ~ div, " +
+    ["heading", "card__block--hideh", ":scope > div[data-type=\"NodeHeading\"][custom-riff-decks] ~ div, " +
         ":scope > [data-flashcard-block-card] > div[data-type=\"NodeHeading\"] ~ div"],
 ];
 
+const FLASHCARD_HIDE_CLASSES = FLASHCARD_ANSWERS.map(([, className]) => className);
+
 export const hasFlashcardAnswer = (wysiwygElement: Element, config: FlashcardCreationConfig) => {
-    return FLASHCARD_ANSWER_SELECTOR_ENTRIES.some(([key, selector]) => {
+    return FLASHCARD_ANSWERS.some(([key, , selector]) => {
         return config[key] && Boolean(wysiwygElement.querySelector(selector));
+    });
+};
+
+export const removeHiddenFlashcardAnswers = (copy: Element, surface: Element) => {
+    FLASHCARD_ANSWERS.forEach(([, className, selector]) => {
+        if (surface.classList.contains(className)) {
+            copy.querySelectorAll(selector).forEach(answer => answer.remove());
+        }
     });
 };
 
@@ -92,7 +91,7 @@ export const showFlashcardAnswer = (element: Element) => {
 
 export const hideFlashcardAnswer = (element: Element, config: FlashcardCreationConfig) => {
     showFlashcardAnswer(element);
-    FLASHCARD_HIDE_CLASS_ENTRIES.forEach(([key, className]) => {
+    FLASHCARD_ANSWERS.forEach(([key, className]) => {
         if (config[key]) {
             element.classList.add(className);
         }

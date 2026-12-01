@@ -1019,7 +1019,7 @@
 
     &:not(.av__richtext-editor--sheet) {
       position: absolute;
-      min-height: 240px;
+      box-sizing: border-box;
       border: 1px solid var(--b3-border-color);
       border-radius: var(--b3-border-radius-b);
       background: var(--b3-theme-background);
@@ -1046,6 +1046,27 @@
       box-sizing: border-box;
       outline: none;
       font-size: var(--b3-font-size-editor);
+    }
+  }
+
+  &__richtext-mask &__richtext-host {
+    display: flex;
+    flex-direction: column;
+
+    > .protyle {
+      height: auto;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .protyle-content {
+      height: auto;
+      min-height: 0;
+    }
+
+    .protyle-wysiwyg {
+      min-height: 0;
+      padding: 4px 8px;
     }
   }
 

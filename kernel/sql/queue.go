@@ -630,16 +630,20 @@ func execOp(op *dbQueueOperation, tx *sql.Tx, context map[string]any) (repair *i
 }
 
 func IndexNodeQueue(id string) {
-	dbQueueLock.Lock()
-	defer dbQueueLock.Unlock()
-
 	boxID := ""
 	if bt := treenode.GetBlockTree(id); bt != nil {
 		boxID = bt.BoxID
 	}
+	IndexNodeInBoxQueue(id, boxID)
+}
+
+func IndexNodeInBoxQueue(id, boxID string) {
+	dbQueueLock.Lock()
+	defer dbQueueLock.Unlock()
+
 	newOp := &dbQueueOperation{id: id, box: boxID, inQueueTime: time.Now(), action: "index_node"}
 	for i, op := range operationQueue {
-		if "index_node" == op.action && op.recoveryEntry == nil && op.id == id {
+		if "index_node" == op.action && op.recoveryEntry == nil && op.id == id && op.box == boxID {
 			replaceOperation(i, newOp)
 			return
 		}

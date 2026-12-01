@@ -54,10 +54,13 @@ func queueAttributeViewRefCarrierIndex(avID, avBoxID string, newDefIDs []string)
 		return
 	}
 	carrierBlockIDs := attributeViewRefCarrierBlockIDs(trees, avID)
-	oldDefIDs := sql.QueryAttributeViewRefDefIDsByBlockIDsInBox(carrierBlockIDs,
-		attributeViewRefQueryBoxID(avBoxID))
+	boxID := attributeViewRefQueryBoxID(avBoxID)
+	oldDefIDs := sql.QueryAttributeViewRefDefIDsByBlockIDsInBox(carrierBlockIDs, boxID)
 	for _, tree := range trees {
 		sql.UpdateRefsTreeQueue(tree)
+	}
+	for _, blockID := range carrierBlockIDs {
+		sql.IndexNodeInBoxQueue(blockID, boxID)
 	}
 	for _, defID := range changedAttributeViewRefDefIDs(oldDefIDs, newDefIDs) {
 		task.AppendAsyncTaskWithDelay(task.SetDefRefCount, util.SQLFlushInterval, refreshRefCount, defID)

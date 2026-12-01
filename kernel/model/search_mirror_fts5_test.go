@@ -20,6 +20,66 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 )
 
+func TestAttributeViewSearchRefreshesAfterPrimaryItemRemoval(t *testing.T) {
+	setupAttributeViewValidationTest(t)
+	fixture := setupStructureTransactionTest(t)
+	setupFoldTransactionDatabase(t, fixture)
+	Conf.Search.Store(conf.NewSearch())
+	view := av.NewAttributeView(ast.NewNodeID())
+	primary := view.GetBlockKeyValues()
+	for _, title := range []string{"activecover", "removedentry"} {
+		primary.Values = append(primary.Values, &av.Value{ID: ast.NewNodeID(), KeyID: primary.Key.ID,
+			BlockID: ast.NewNodeID(), Type: av.KeyTypeBlock, IsDetached: true, Block: &av.ValueBlock{Content: title}})
+	}
+	coverFieldID := ast.NewNodeID()
+	cover := &av.Value{ID: ast.NewNodeID(), KeyID: coverFieldID, BlockID: primary.Values[1].BlockID,
+		Type: av.KeyTypeMAsset, MAsset: []*av.ValueAsset{{Type: av.AssetTypeImage, Content: "assets/ghostcover.png"}}}
+	view.KeyValues = append(view.KeyValues, &av.KeyValues{
+		Key: &av.Key{ID: coverFieldID, Name: "Cover", Type: av.KeyTypeMAsset}, Values: []*av.Value{cover},
+	})
+	if err := av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	tree, err := LoadTreeByBlockID(fixture.sourceID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	carrier := &ast.Node{Type: ast.NodeAttributeView, ID: ast.NewNodeID(), AttributeViewID: view.ID}
+	carrier.SetIALAttr("id", carrier.ID)
+	tree.Root.AppendChild(carrier)
+	if _, err = filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(tree)
+	av.BatchUpsertBlockRel([]*ast.Node{carrier})
+	sql.IndexTreeQueue(tree)
+	sql.FlushQueue()
+
+	match := func(keyword string, want int) {
+		t.Helper()
+		blocks, count, _, _, _ := FullTextSearchBlock(BlockSearchOptions{Query: keyword, Page: 1, PageSize: 10,
+			Types: map[string]bool{"databaseBlock": true}})
+		if len(blocks) != want || count != want || want == 1 && blocks[0].ID != carrier.ID {
+			t.Fatalf("search %q: got %d blocks and count %d, want %d", keyword, len(blocks), count, want)
+		}
+	}
+	match("ghostcover", 1)
+	primary.Values = primary.Values[:1]
+	if err = av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	sql.FlushQueue()
+	match("ghostcover", 0)
+	match("activecover", 1)
+	reloaded, err := av.ParseAttributeView(view.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if field, err := reloaded.GetKeyValues(coverFieldID); err != nil || len(field.Values) != 1 || field.Values[0].BlockID != cover.BlockID {
+		t.Fatalf("missing persisted field for recovery: %+v, %v", field, err)
+	}
+}
+
 func TestKeywordSearchCollapsesDatabaseMirrorsBeforePaging(t *testing.T) {
 	setupAttributeViewValidationTest(t)
 	fixture := setupStructureTransactionTest(t)

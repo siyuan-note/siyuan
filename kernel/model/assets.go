@@ -2599,7 +2599,8 @@ func getAssetLinkDestsByNode(node *ast.Node, includeServePath bool, normalize ..
 	nodeCopy.Next = nil
 	nodeCopy.FirstChild = nil
 	nodeCopy.LastChild = nil
-	return getAssetsLinkDests(&nodeCopy, includeServePath, normalize...)
+	return getAssetsLinkDestsWithOptions(&nodeCopy, includeServePath, nil,
+		assetLinkScanOptions{resolveAttributeViews: true, activeAttributeViewValuesOnly: true}, normalize...)
 }
 
 func emojisInTree(tree *parse.Tree) (ret []string) {
@@ -2677,8 +2678,9 @@ func getAssetsLinkDestsWithAttributeViewItemFilter(
 }
 
 type assetLinkScanOptions struct {
-	resolveAttributeViews bool
-	expandAssetLists      bool
+	resolveAttributeViews         bool
+	expandAssetLists              bool
+	activeAttributeViewValuesOnly bool
 }
 
 // getAssetsLinkDestsWithOptions 控制数据库加载与资源列表展开；保守展开仅用于已有完整资源清单的扫描。
@@ -2748,7 +2750,13 @@ func getAssetsLinkDestsWithOptions(
 				return ast.WalkContinue
 			}
 
-			ret = append(ret, getAttributeViewAssetsLinkDests(attrView, includeServePath, itemFilter, normalize...)...)
+			if options.activeAttributeViewValuesOnly {
+				attrView.VisitActiveValues(func(value *av.Value) {
+					ret = append(ret, getAttributeViewValueAssetsLinkDests(value, includeServePath, normalize...)...)
+				})
+			} else {
+				ret = append(ret, getAttributeViewAssetsLinkDests(attrView, includeServePath, itemFilter, normalize...)...)
+			}
 		} else {
 			if ast.NodeWidget == n.Type {
 				dataAssets := n.IALAttr("custom-data-assets")

@@ -78,7 +78,19 @@ func (av *AttributeView) VisitPersistedValues(visit func(*Value)) {
 	av.visitPersistedValues(visit)
 }
 
+// VisitActiveValues 遍历有主键记录的条目字段及持久化的配置值。
+func (av *AttributeView) VisitActiveValues(visit func(*Value)) {
+	if av == nil || visit == nil {
+		return
+	}
+	av.visitPersistedValuesForItems(av.PrimaryItemIDs(), visit)
+}
+
 func (av *AttributeView) visitPersistedValues(visit func(*Value)) {
+	av.visitPersistedValuesForItems(nil, visit)
+}
+
+func (av *AttributeView) visitPersistedValuesForItems(itemIDs map[string]struct{}, visit func(*Value)) {
 	visited := map[*Value]struct{}{}
 	var visitValue func(value *Value)
 	visitValue = func(value *Value) {
@@ -108,6 +120,12 @@ func (av *AttributeView) visitPersistedValues(visit func(*Value)) {
 		}
 		visitKeyValues(keyValues.Key, visitValue)
 		for _, value := range keyValues.Values {
+			if value == nil {
+				continue
+			}
+			if _, included := itemIDs[value.BlockID]; itemIDs != nil && !included {
+				continue
+			}
 			visitValue(value)
 		}
 	}

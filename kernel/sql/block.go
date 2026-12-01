@@ -7,12 +7,14 @@ package sql
 import (
 	"bytes"
 	"database/sql"
+	"errors"
 	"fmt"
 	"maps"
 	"strings"
 
 	"github.com/88250/gulu"
 	"github.com/88250/lute/ast"
+	"github.com/88250/lute/editor"
 	"github.com/88250/lute/html"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/logging"
@@ -129,8 +131,14 @@ func updateBlockContent(tx *sql.Tx, block *Block) (err error) {
 	return
 }
 
+func normalizeBlockSearchText(text string) string {
+	// 零宽空格和标签末尾的连接符不参与索引匹配。
+	text = strings.ReplaceAll(text, editor.Zwsp, "")
+	return strings.ReplaceAll(text, string(gulu.ZWJ)+"#", "#")
+}
+
 func indexNode(tx *sql.Tx, id, boxID string) (err error) {
-	bt := treenode.GetBlockTreeInBox(id, boxID)
+	bt := treenode.GetBlockTreeInExactBox(id, boxID)
 	if nil == bt {
 		return
 	}
@@ -143,6 +151,31 @@ func indexNode(tx *sql.Tx, id, boxID string) (err error) {
 	node := treenode.GetNodeInTree(tree, id)
 	if nil == node {
 		return
+	}
+	if node.Type == ast.NodeAttributeView {
+		viewBoxID := ""
+		if IsEncryptedBoxFn != nil && IsEncryptedBoxFn(bt.BoxID) {
+			viewBoxID = bt.BoxID
+		}
+		text, readErr := readAttributeViewSearchContent(node.AttributeViewID, viewBoxID)
+		if errors.Is(readErr, av.ErrViewNotFound) {
+			return nil
+		}
+		if readErr != nil {
+			return readErr
+		}
+		rowID, rowErr := blockRowIDByBlockID(tx, id)
+		if errors.Is(rowErr, sql.ErrNoRows) {
+			return nil
+		}
+		if rowErr != nil {
+			return rowErr
+		}
+		if err = writeAttributeViewSearchContent(tx, rowID, text); err != nil {
+			return err
+		}
+		removeBlockCache(id)
+		return nil
 	}
 
 	block, _ := buildBlockFromNode(node, tree)

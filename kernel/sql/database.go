@@ -26,7 +26,6 @@ import (
 
 	"github.com/88250/gulu"
 	"github.com/88250/lute/ast"
-	"github.com/88250/lute/editor"
 	"github.com/88250/lute/html"
 	"github.com/88250/lute/parse"
 	"github.com/mattn/go-sqlite3"
@@ -139,6 +138,9 @@ func initDatabase(forceRebuild bool) {
 			}
 			if err := cleanupInvalidRefs(db); err != nil {
 				logging.LogErrorf("cleanup invalid refs failed: %s", err)
+			}
+			if err := migrateAttributeViewSearchContent(); err != nil {
+				logging.LogErrorf("refresh database entry search content failed: %s", err)
 			}
 			recoverIndexQueue()
 			return
@@ -1047,15 +1049,9 @@ func buildBlockFromNodeWithHeadingParent(n *ast.Node, tree *parse.Tree, headingP
 		length = utf8.RuneCountInString(content)
 	}
 
-	// 剔除零宽空格 Database index content/markdown values no longer contain zero-width spaces https://github.com/siyuan-note/siyuan/issues/15204
-	fcontent = strings.ReplaceAll(fcontent, editor.Zwsp, "")
-	content = strings.ReplaceAll(content, editor.Zwsp, "")
-	markdown = strings.ReplaceAll(markdown, editor.Zwsp, "")
-
-	// 剔除标签结尾处的零宽连字符 Improve search for emojis in tags https://github.com/siyuan-note/siyuan/issues/15391
-	fcontent = strings.ReplaceAll(fcontent, string(gulu.ZWJ)+"#", "#")
-	content = strings.ReplaceAll(content, string(gulu.ZWJ)+"#", "#")
-	markdown = strings.ReplaceAll(markdown, string(gulu.ZWJ)+"#", "#")
+	fcontent = normalizeBlockSearchText(fcontent)
+	content = normalizeBlockSearchText(content)
+	markdown = normalizeBlockSearchText(markdown)
 
 	block = &Block{
 		ID:       n.ID,

@@ -85,6 +85,7 @@ func compactAttributeViewSearchContentContext(ctx context.Context, attrView *av.
 		}
 		appendPart(view.Name, nil, nil, true)
 	}
+	itemIDs := attrView.PrimaryItemIDs()
 	for _, keyValues := range attrView.KeyValues {
 		if ctx.Err() != nil {
 			return fallback
@@ -97,7 +98,10 @@ func compactAttributeViewSearchContentContext(ctx context.Context, attrView *av.
 			if ctx.Err() != nil {
 				return fallback
 			}
-			if nil != value {
+			if value == nil {
+				continue
+			}
+			if _, included := itemIDs[value.BlockID]; included {
 				appendPart(value.String(true), keyValues.Key, value, false)
 			}
 		}

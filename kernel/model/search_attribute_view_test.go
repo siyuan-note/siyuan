@@ -246,6 +246,21 @@ func TestAttributeViewSearchCompactFallback(t *testing.T) {
 	}
 }
 
+func TestAttributeViewSearchContentOmitsFieldsWithoutPrimaryItem(t *testing.T) {
+	database := attributeViewSearchTestFixture()
+	database.KeyValues[1].Values = append(database.KeyValues[1].Values, &av.Value{
+		Type: av.KeyTypeText, BlockID: "removed-row", Text: &av.ValueText{Content: "orphan-value"},
+	})
+	if got := database.SearchContent(); got != "Contacts All people Title Project Apollo Project Borealis Status cat concatenate" {
+		t.Fatalf("unexpected index content: %q", got)
+	}
+	marked := strings.Replace(database.SearchContent(), "cat concatenate", "<mark>cat</mark> concatenate", 1)
+	got := compactAttributeViewSearchContent(database, marked)
+	if got == marked || !strings.Contains(got, "Project Apollo ·") || strings.Contains(got, "orphan-value") {
+		t.Fatalf("unexpected field match: %q", got)
+	}
+}
+
 func TestAttributeViewSearchFormattedIndexValues(t *testing.T) {
 	tests := []struct {
 		name, content string
@@ -260,12 +275,16 @@ func TestAttributeViewSearchFormattedIndexValues(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
+			test.value.BlockID = "row-a"
 			attrView := &av.AttributeView{
-				Name:      "  DB  ",
-				Views:     []*av.View{{Name: "First view"}, {Name: "Second view"}},
-				KeyValues: []*av.KeyValues{{Key: &av.Key{Name: "Field", Type: test.value.Type}, Values: []*av.Value{nil, test.value, nil}}},
+				Name:  "  DB  ",
+				Views: []*av.View{{Name: "First view"}, {Name: "Second view"}},
+				KeyValues: []*av.KeyValues{
+					attributeViewSearchTestPrimaryField(),
+					{Key: &av.Key{Name: "Field", Type: test.value.Type}, Values: []*av.Value{nil, test.value, nil}},
+				},
 			}
-			marked := "DB   First view Second view Field <mark>" + util.EscapeHTML(test.content) + "</mark>"
+			marked := "DB   First view Second view Title Project Field <mark>" + util.EscapeHTML(test.content) + "</mark>"
 			got := compactAttributeViewSearchContent(attrView, marked)
 			if got == marked || !strings.Contains(got, `<span class="fn__code">Field</span> <mark>`+util.EscapeHTML(test.content)+`</mark>`) {
 				t.Fatalf("formatted index value was not mapped: %q", got)
@@ -275,14 +294,16 @@ func TestAttributeViewSearchFormattedIndexValues(t *testing.T) {
 }
 
 func TestAttributeViewSearchEscapesUserContent(t *testing.T) {
+	value := attributeViewSearchTestText("before <mark>literal</mark> A&B <script>value</script> after")
+	value.BlockID = "row-a"
 	attrView := &av.AttributeView{
 		Name: "<img src=x onerror=alert(1)>",
-		KeyValues: []*av.KeyValues{{
-			Key:    &av.Key{Name: "<script>field</script>&", Type: av.KeyTypeText},
-			Values: []*av.Value{attributeViewSearchTestText("before <mark>literal</mark> A&B <script>value</script> after")},
-		}},
+		KeyValues: []*av.KeyValues{
+			attributeViewSearchTestPrimaryField(),
+			{Key: &av.Key{Name: "<script>field</script>&", Type: av.KeyTypeText}, Values: []*av.Value{value}},
+		},
 	}
-	source := attrView.Name + " " + attrView.KeyValues[0].Key.Name + " " + attrView.KeyValues[0].Values[0].String(true)
+	source := attrView.SearchContent()
 	marked := strings.Replace(util.EscapeHTML(source), "A&amp;B", "<mark>A&amp;B</mark>", 1)
 	got := compactAttributeViewSearchContent(attrView, marked)
 	if got == marked || !strings.Contains(got, "<mark>A&amp;B</mark>") {
@@ -324,11 +345,13 @@ func TestAttributeViewSearchPartHTMLBounds(t *testing.T) {
 }
 
 func TestAttributeViewSearchCompactFieldLimit(t *testing.T) {
-	attrView := &av.AttributeView{Name: "DB"}
+	attrView := &av.AttributeView{Name: "DB", KeyValues: []*av.KeyValues{attributeViewSearchTestPrimaryField()}}
 	var marked strings.Builder
-	marked.WriteString("DB")
+	marked.WriteString("DB Title Project")
 	for _, field := range []string{"one", "two", "three", "four", "five", "six", "seven", "eight"} {
-		attrView.KeyValues = append(attrView.KeyValues, &av.KeyValues{Key: &av.Key{Name: field, Type: av.KeyTypeText}, Values: []*av.Value{attributeViewSearchTestText("match")}})
+		value := attributeViewSearchTestText("match")
+		value.BlockID = "row-a"
+		attrView.KeyValues = append(attrView.KeyValues, &av.KeyValues{Key: &av.Key{Name: field, Type: av.KeyTypeText}, Values: []*av.Value{value}})
 		marked.WriteString(" ")
 		marked.WriteString(field)
 		marked.WriteString(" <mark>match</mark>")
@@ -337,6 +360,12 @@ func TestAttributeViewSearchCompactFieldLimit(t *testing.T) {
 	if strings.Count(got, `class="fn__code"`) != 6 || strings.Contains(got, "seven") || strings.Contains(got, "eight") {
 		t.Fatalf("unexpected field limit: %q", got)
 	}
+}
+
+func attributeViewSearchTestPrimaryField() *av.KeyValues {
+	return &av.KeyValues{Key: &av.Key{Name: "Title", Type: av.KeyTypeBlock}, Values: []*av.Value{
+		{Type: av.KeyTypeBlock, BlockID: "row-a", Block: &av.ValueBlock{Content: "Project"}},
+	}}
 }
 
 func attributeViewSearchTestFixture() *av.AttributeView {

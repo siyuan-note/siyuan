@@ -2211,6 +2211,10 @@ func (number *ValueNumber) FormatNumber() {
 }
 
 func formatNumber(content float64, format NumberFormat) string {
+	if 0 > content && NumberFormatNone != format && NumberFormatCommas != format && NumberFormatPercent != format {
+		// 负号放在货币符号之前，例如 -$42.50 而不是 $-42.50
+		return "-" + formatNumber(-content, format)
+	}
 	switch format {
 	case NumberFormatNone:
 		return strconv.FormatFloat(content, 'f', -1, 64)
@@ -2277,7 +2281,7 @@ func formatNumber(content float64, format NumberFormat) string {
 		return p.Sprintf("NZ$%.2f", content)
 	case NumberFormatILS:
 		p := message.NewPrinter(language.Hebrew)
-		return p.Sprintf("ILS₪%.2f", content)
+		return p.Sprintf("₪%.2f", content)
 	case NumberFormatSKK:
 		p := message.NewPrinter(language.Slovak)
 		return p.Sprintf("%.2f\u00a0SKK", content)

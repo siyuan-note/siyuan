@@ -52,17 +52,30 @@ test("native pointer activation completes before month editing changes the ancho
     }, sources, css, {width: 900, height: 700, interact: async win => {
         const run = (source: string) => win.webContents.executeJavaScript(source);
         const tick = (time = 60) => new Promise<void>(resolve => setTimeout(resolve, time));
-        const click = async (selector: string) => {
+        const click = async (selector: string, twice = false) => {
             const point = await run(`(()=>{const r=root.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()`);
             win.webContents.sendInputEvent({type: "mouseMove", ...point});
             win.webContents.sendInputEvent({type: "mouseDown", button: "left", clickCount: 1, ...point});
             await tick(200);
             win.webContents.sendInputEvent({type: "mouseUp", button: "left", clickCount: 1, ...point});
             await tick();
+            if (twice) {
+                if ((await run("inspect()")).resolutions !== 0) { throw new Error("First click must only select"); }
+                win.webContents.sendInputEvent({type: "mouseDown", button: "left", clickCount: 2, ...point});
+                win.webContents.sendInputEvent({type: "mouseUp", button: "left", clickCount: 2, ...point});
+                await tick();
+            }
         };
         const equal = (actual: unknown, expected: unknown, message: string) => {
             if (JSON.stringify(actual) !== JSON.stringify(expected)) { throw new Error(message + ": " + JSON.stringify({actual, expected})); }
         };
+        for (const date of ["2024-02-29", "2024-03-01"]) {
+            await run('openCase(40,"",false); root.querySelector(".date-picker__month-toggle").click()'); await tick();
+            await click(`[data-date="${date}"]`, true);
+            const state = await run("inspect()");
+            equal(state.result, {type: "confirm", value: date, changed: true}, "Double-click confirms the displayed date");
+            equal(state.resolutions, 1, "Double-click resolves once");
+        }
         for (const top of [40, 650]) {
             for (const draft of ["", "2030"]) {
                 await run(`openCase(${top},${JSON.stringify(draft)},true)`); await tick();

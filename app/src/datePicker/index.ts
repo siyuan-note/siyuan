@@ -125,6 +125,7 @@ export const openInternalDatePicker = (options: Omit<IDatePickerOptions, "ownerP
             stepBase: options.stepBase ?? initial,
             onStateChange: () => { if (resources.field) { apply.disabled = !resources.field.validate(); } },
             onSelect: () => { if (options.autoConfirm && options.type === "date" && !doc.getElementById("sidebar")) { confirm(); } },
+            onConfirmDay: () => confirm(),
         });
         const flexibleSpace = doc.createElement("span");
         flexibleSpace.className = "fn__flex-1";

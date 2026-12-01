@@ -9,6 +9,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     languages: Record<string, string>;
     onStateChange?: () => void;
     onSelect?: () => void;
+    onConfirmDay?: () => void;
     onChange?: (kind: "input" | "change" | "select" | "clear") => void;
     hideFields?: boolean;
     hideClear?: boolean;
@@ -177,19 +178,21 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     }
     const body = calendar.createTBody();
     const candidate = (date: ICivilDate) => candidateForDay(date, options, normalizeTimeDraft(timeInput?.value || "00:00"));
-    const selectDay = (date: ICivilDate) => {
+    const selectDay = (date: ICivilDate, confirm = false, keepMonth = false) => {
         if (disposed || composing.size || yearInput.isComposing()) { return; }
         const value = candidate(date);
         if (value === undefined) { return; }
         badInput = false;
         setValue(value);
         focusDate = date;
-        month = {...date, day: 1};
+        if (!keepMonth) { month = {...date, day: 1}; }
         render(true);
         notify();
         options.onChange?.("select");
-        options.onSelect?.();
+        if (confirm) { options.onConfirmDay(); }
+        else { options.onSelect?.(); }
     };
+    let lastClickedDay: string;
     const render = (focus = false, preserveYearDraft = false) => {
         if (!dateInput || disposed) { return; }
         months.value = String(month.month);
@@ -233,8 +236,19 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
                 button.tabIndex = -1;
                 if (value === formatDate(focusDate)) { tabStop = button; }
                 if (!fallback || selected) { fallback = button; }
-                button.addEventListener("click", () => selectDay(date));
+                button.addEventListener("click", event => {
+                    // 首次点击会重建日期格，用浏览器的连击次数和日期识别同一天的第二击。
+                    const confirm = !!options.onConfirmDay && event.detail === 2 && lastClickedDay === value;
+                    lastClickedDay = event.detail === 1 ? value : undefined;
+                    selectDay(date, confirm, !!options.onConfirmDay && event.detail > 0);
+                });
                 button.addEventListener("keydown", event => {
+                    if (event.key === "Enter" && options.onConfirmDay) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        if (!event.repeat && !event.isComposing && event.keyCode !== 229) { selectDay(date, true); }
+                        return;
+                    }
                     if (yearInput.isComposing() || composing.size) { return; }
                     let target: ICivilDate;
                     if (event.key === "ArrowLeft") { target = addDays(date, -1); }

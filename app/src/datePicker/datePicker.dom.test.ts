@@ -108,6 +108,17 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     constrainedRoot.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}));
     equal(await constrained.result, {type: "cancel", reason: "escape"}); await tick();
 
+    const keyboard = open({value: "2024-02-03", min: "2024-02-01", max: "2024-02-10", step: "2"});
+    const press = (key: string, options: KeyboardEventInit = {}) => document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", {key, bubbles: true, cancelable: true, ...options}));
+    press("ArrowRight"); press("Enter");
+    equal((document.activeElement as HTMLElement).dataset.date, "2024-02-04", "Unavailable day stays focused");
+    press("ArrowRight"); press("Enter", {isComposing: true}); press("Enter", {repeat: true});
+    equal(texts(current())[0].value, "2024-02-03", "IME and held Enter leave the draft untouched");
+    press("Enter");
+    equal(await keyboard.result, {type: "confirm", value: "2024-02-05", changed: true});
+    await tick();
+
     const stepped = open({value: "2024-02-03", min: "2024-02-01", max: "2024-02-10", step: "2"});
     const steppedRoot = current();
     document.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true, cancelable: true}));

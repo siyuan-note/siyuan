@@ -61,7 +61,23 @@ test("popup time drafts normalize on blur and commit while preserving constraint
         edit(host.querySelector<HTMLInputElement>('.date-picker__fields input[placeholder^="HH:mm"]'), "945");
         host.querySelector<HTMLButtonElement>('[data-date="2026-11-13"]').click();
         ok(calendar.commit() === "2026-11-13T09:45", "Selecting another date preserves numeric time instead of resetting it");
-        calendar.destroy(); host.remove();
+        calendar.destroy();
+        const paste = (input: HTMLInputElement, text: string) => {
+            const clipboardData = new DataTransfer();
+            clipboardData.setData("text/plain", text);
+            const event = new ClipboardEvent("paste", {bubbles: true, cancelable: true, clipboardData});
+            input.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        const pasted = modules.field.createDateField(host, {type: "datetime-local", value: "2026-11-12T10:00", step: "any", languages});
+        const [date, time] = Array.from(host.querySelectorAll<HTMLInputElement>(".date-picker__fields input"));
+        ok(date.type === "text" && time.type === "text", "Date and time keep the SiYuan text fields");
+        ok(paste(date, " 2026-12-31 14:30 ") && date.value === "2026-12-31" && time.value === "14:30", "A pasted timestamp fills both fields");
+        ok(host.querySelector('[aria-selected="true"] [data-date="2026-12-31"]') !== null, "Calendar follows the pasted date");
+        ok(paste(time, "0003-03-12T10:12:34.123") && pasted.commit() === "0003-03-12T10:12:34.123", "Pasting into the time field also sets the date");
+        ok(paste(date, "2026-02-31 14:30") && pasted.commit() === "0003-03-12T10:12:34.123", "An invalid paste keeps both values");
+        ok(!paste(date, "2026-03-01") && !paste(time, "14:30"), "Individual date and time values use ordinary text paste");
+        pasted.destroy(); host.remove();
         return "popup time cases passed";
     }, sources);
     assert.match(result, /popup time cases passed/);

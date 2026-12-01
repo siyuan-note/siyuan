@@ -39,3 +39,25 @@ func TestFormattedValueNumberPrecision(t *testing.T) {
 		})
 	}
 }
+
+func TestFormattedValueNumberCurrencySign(t *testing.T) {
+	for _, test := range []struct {
+		content float64
+		format  NumberFormat
+		want    string
+	}{
+		{-42.5, NumberFormatUSD, "-$42.50"},
+		{-1234.5, NumberFormatGBP, "-£1,234.50"},
+		{-1234, NumberFormatJPY, "-¥1,234"},
+		{-42.5, NumberFormatHKD, "-HK$42.50"},
+		{1234.5, NumberFormatILS, "₪1,234.50"},
+		{-42.5, NumberFormatILS, "-₪42.50"},
+		{-42.5, NumberFormatCommas, "-42.5"},
+		{-0.125, NumberFormatPercent, "-12.5%"},
+		{-42.5, NumberFormatNone, "-42.5"},
+	} {
+		if got := NewFormattedValueNumber(test.content, test.format).FormattedContent; got != test.want {
+			t.Errorf("format %q of %v = %q, want %q", test.format, test.content, got, test.want)
+		}
+	}
+}

@@ -18,11 +18,15 @@ const harness = (id: string) => {
     let queryData: {query: {root: {field: string, value: string}}};
     let message = "";
     const mutations: Array<{ids: string[], action: string}> = [];
+    const history: string[] = [];
     const current = {card: {id: "card", sourceID: "source"}};
     const state = {
         current, queue: [current], index: 0, sessionFinished: false, requestPending: false,
-        dialog: {element: {isConnected: true}},
-        window: {siyuan: {languages: {reset: "Reset", resetCardTip: "Reset ${x}",
+        dialog: {element: {isConnected: true, dataset: {}}},
+        lang: {flashcardReviewHistory: "Review history", removeCard: "Remove flashcard", selected: "Selected"},
+        escapeHtml: (value: string) => value,
+        openFlashcardV2CardHistory: (id: string) => history.push(id),
+        window: {siyuan: {config: {readonly: false}, languages: {reset: "Reset", resetCardTip: "Reset ${x}",
             flashcardSuspendSource: "Suspend source", flashcardSourceActionTip: "All cards from this source", riffCard: "Cards"}}},
         menu: {addItem: (value: typeof item) => { item = value; }},
         confirmDialog: (options: {text: string, confirm: () => void}) => {
@@ -35,7 +39,7 @@ const harness = (id: string) => {
         },
     };
     runInNewContext(script, state);
-    return {state, mutations, click: () => item.click(), confirm: () => confirm(), message: () => message,
+    return {state, mutations, history, click: () => item.click(), confirm: () => confirm(), message: () => message,
         query: (cards: string[]) => query({data: {cards: cards.map(id => ({card: {id}}))}}), queryData: () => queryData};
 };
 
@@ -54,6 +58,31 @@ test("review reset requires confirmation and refuses a stale card or ended sessi
     h.state.queue = [{card: {id: "another", sourceID: "source"}}];
     h.confirm();
     assert.equal(h.mutations.length, 0);
+});
+
+test("review history opens only the card that owns the current menu", () => {
+    const h = harness("flashcardV2ReviewHistory");
+    h.click();
+    assert.deepEqual(h.history, ["card"]);
+    h.state.queue = [{card: {id: "another", sourceID: "source"}}];
+    h.click();
+    assert.deepEqual(h.history, ["card"]);
+});
+
+test("removing a card requires confirmation and affects only that card", () => {
+    const h = harness("flashcardV2RemoveCard");
+    h.click();
+    assert.equal(h.message(), "Selected 1");
+    assert.equal(h.mutations.length, 0);
+    h.confirm();
+    assert.deepEqual(Array.from(h.mutations[0].ids), ["card"]);
+    assert.equal(h.mutations[0].action, "remove");
+
+    const stale = harness("flashcardV2RemoveCard");
+    stale.click();
+    stale.state.queue = [{card: {id: "another", sourceID: "source"}}];
+    stale.confirm();
+    assert.equal(stale.mutations.length, 0);
 });
 
 test("source suspension shows actual queried scope and waits for confirmation", () => {

@@ -17,15 +17,15 @@ test("only completed review mutations and session endings notify management", ()
         }
         assert.equal(calls, 0);
         for (const type of ["flashcard-review-rating-completed", "flashcard-review-undone",
-            "flashcard-review-session-ended"]) {
+            "flashcard-review-session-ended", "flashcard-review-card-removed"]) {
             notifyFlashcardV2ReviewChange(type);
         }
-        assert.equal(calls, 3);
+        assert.equal(calls, 4);
     } finally {
         controller.abort();
     }
     notifyFlashcardV2ReviewChange("flashcard-review-session-ended");
-    assert.equal(calls, 3);
+    assert.equal(calls, 4);
 });
 
 test("management refresh follows latest filters once per change and stops on close", () => {

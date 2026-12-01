@@ -6,6 +6,7 @@ import {flashcardV2DisclosureIcon} from "./flashcardV2Form";
 import {Dialog} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
+import {openFlashcardV2CardHistory} from "./flashcardV2CardHistory";
 import {confirmDialog} from "../dialog/confirmDialog";
 import {showMessage} from "../dialog/message";
 import {hideTooltip, showTooltip} from "../dialog/tooltip";
@@ -1806,6 +1807,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     ...values,
                 }, (response) => {
                     managed = true;
+                    if (action === "remove") { notifyFlashcardV2ReviewChange("flashcard-review-card-removed"); }
                     if (sessionFinished || !dialog.element.isConnected ||
                         dialog.element.dataset.dialogClosing === "true") { return; }
                     updateManagedQueueCards(response.data);
@@ -2011,6 +2013,40 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                                     if (!queried) {
                                         requestPending = false;
                                     }
+                                });
+                            },
+                        });
+                        menu.addItem({
+                            id: "flashcardV2ReviewHistory",
+                            icon: "iconHistory",
+                            label: lang.flashcardReviewHistory,
+                            click: () => {
+                                if (!sessionFinished && dialog.element.isConnected &&
+                                    queue[index]?.card.id === current.card.id) {
+                                    openFlashcardV2CardHistory(current.card.id);
+                                }
+                            },
+                        });
+                        menu.addItem({
+                            id: "flashcardV2RemoveCard",
+                            icon: "iconTrashcan",
+                            label: lang.removeCard,
+                            disabled: window.siyuan.config.readonly,
+                            click: () => {
+                                const canRemove = () => !window.siyuan.config.readonly && !sessionFinished && !requestPending &&
+                                    dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true" &&
+                                    queue[index]?.card.id === current.card.id;
+                                if (!canRemove()) { return; }
+                                confirmDialog({
+                                    title: lang.removeCard,
+                                    text: `${escapeHtml(lang.selected)} 1`,
+                                    confirmLabel: lang.removeCard,
+                                    isDelete: true,
+                                    confirm: () => {
+                                        if (canRemove()) {
+                                            manageAndSkip([current.card.id], "remove", {}, "userRemoved");
+                                        }
+                                    },
                                 });
                             },
                         });

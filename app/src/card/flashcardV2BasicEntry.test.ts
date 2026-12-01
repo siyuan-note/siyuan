@@ -121,6 +121,7 @@ test("source badge uses its own card source for review, management and new advan
     const opened: string[][] = [];
     const created: string[][] = [];
     const presetsOpened: Array<[string, string, string]> = [];
+    const removed: string[] = [];
     const anchor = {isConnected: true, getBoundingClientRect: () => ({left: 5, bottom: 8})};
     const isCurrent = () => anchor.isConnected;
     const requests: string[] = [];
@@ -134,7 +135,7 @@ test("source badge uses its own card source for review, management and new advan
     });
     const lang = {new: "New", flashcardPreview: "Preview", flashcardDirectionSettings: "Direction", flashcardDirectionForward: "Forward",
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
-        flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset"};
+        flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset", flashcardRemoveSource: "Remove source"};
     const list = result("list-card", "forward", "active", "list");
     list.sourceType = "block";
     list.card.sourceID = "list-source";
@@ -158,6 +159,9 @@ test("source badge uses its own card source for review, management and new advan
         },
         flashcardV2SourceTypeLabels: () => ({block: "Block", qa: "QA"}), advancedSourceTypes: [], isMobile: () => false,
         escapeHtml: (value: string) => value, genUUID: () => "operation",
+        confirmFlashcardSourceRemoval: async (source: string, _refresh: () => void, _signal: AbortSignal, current: () => boolean) => {
+            if (current()) { removed.push(source); }
+        },
         openFlashcardV2Preview: (ids: string[]) => opened.push(ids),
         openFlashcardV2AdvancedSourceEditor: (ids: string[]) => created.push(ids),
         readFlashcardV2Revision: (revision: unknown) => revision, isFlashcardPreset: () => true,
@@ -179,7 +183,7 @@ test("source badge uses its own card source for review, management and new advan
     const question = new Map([["origin", {}]]);
     openMenu(anchor, question, true, isCurrent);
     await new Promise(resolve => setImmediate(resolve));
-    assert.deepEqual(items.map(item => item.label), ["New", "Preview", "Direction", "Resume", "Source preset"]);
+    assert.deepEqual(items.map(item => item.label), ["New", "Preview", "Direction", "Resume", "Source preset", "Remove source"]);
     items[1].click(null, null);
     items[3].click(null, null);
     assert.deepEqual([...opened[0]], ["f"]);
@@ -209,6 +213,8 @@ test("source badge uses its own card source for review, management and new advan
     assert.equal(created.length, 1);
     presetsLoaded({data: {entities: [{payload: {id: "late"}}]}});
     assert.equal(presetsOpened.length, 1);
+    items[5].click(null, null);
+    assert.deepEqual(removed, []);
 
     anchor.isConnected = true;
     items.length = 0;
@@ -225,5 +231,7 @@ test("source badge uses its own card source for review, management and new advan
     assert.equal(items[2].disabled, true);
     items[0].submenu.find(item => item.label === "Preview").click(null, null);
     items[1].submenu.find(item => item.label === "Preview").click(null, null);
+    items[1].submenu.find(item => item.label === "Remove source").click(null, null);
+    assert.deepEqual(removed, ["qa-source"]);
     assert.deepEqual(opened.slice(1).map(ids => [...ids]), [["list-card"], ["f"]]);
 });

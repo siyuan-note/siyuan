@@ -1061,14 +1061,16 @@ const managedCardHeader = (grouped: boolean, sort?: IFlashcardManagementDialog["
         return `<button type="button" data-type="sortColumn" data-sort-key="${key}" class="b3-button b3-button--text" title="${escapeAttr(title)}" aria-pressed="${!!order}" aria-label="${escapeAttr(order ? title + " - " + window.siyuan.languages[order] : title)}"><span>${escapeHtml(title)}</span>${order ? `<svg aria-hidden="true"><use xlink:href="#icon${order === "asc" ? "Up" : "Down"}"></use></svg>` : ""}</button>`;
     }).join("")}</span><span class="card__v2-managed-header-actions"></span></li>`;
 
-const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: () => void, signal: AbortSignal) => {
+const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: () => void, signal?: AbortSignal,
+    canRemove = () => true) => {
+    if (!canRemove()) { return; }
     const lang = window.siyuan.languages;
     const response = await fetchSyncPost("/api/flashcard/queryCards", {
         query: {version: 1, root: {operator: "predicate", field: "sourceID", comparator: "equal", value: sourceID}},
         options: {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true,
             includePaused: true, includeConflicts: true},
     }, undefined, true, signal);
-    if (signal.aborted || response.code !== 0) { return; }
+    if (signal?.aborted || response.code !== 0 || !canRemove()) { return; }
     const cards = response.data.cards as IFlashcardSearchResult[];
     if (!cards.length || cards[0].sourceStatus === "deleted") { return; }
     const types = flashcardV2SourceTypeLabels();
@@ -1085,6 +1087,7 @@ const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: () => vo
         isDelete: true,
         confirmLabel: lang.remove,
         confirm: async () => {
+            if (!canRemove()) { return false; }
             const result = await fetchSyncPost("/api/flashcard/manageSourceLifecycle",
                 {operationID, sourceID, action: "delete", changedAt});
             if (result.code !== 0) { return false; }
@@ -5935,6 +5938,18 @@ export const openFlashcardV2ImageSource = (blockID: string, asset: string) => {
     });
 };
 
+const refreshFlashcardV2BadgeAfterRemoval = async (blockID: string) => {
+    const limit = 1000;
+    const result = await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
+        query: {version: 1, root: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID}},
+        options: {now: Date.now(), includeSuspended: true, includeBuried: true, includePaused: true,
+            includeConflicts: true, limit},
+    });
+    if (!result || result.cards.length >= limit) { return; }
+    markFlashcardV2SourceBlock(blockID, result.cards.some(card =>
+        card.sourceBlockID === blockID && card.sourceStatus === "active" && card.card.generationStatus === "active"));
+};
+
 export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blocks: ReadonlyMap<string, Element>,
     writable: boolean, isCurrent: () => boolean) => {
     const lang = window.siyuan.languages;
@@ -6086,6 +6101,12 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blocks: Read
                             });
                         }});
                     }
+                    items.push({label: lang.flashcardRemoveSource, icon: "iconTrashcan", click: () => {
+                        const blockID = cards[0].sourceBlockID;
+                        void confirmFlashcardSourceRemoval(sourceID, () => {
+                            void refreshFlashcardV2BadgeAfterRemoval(blockID);
+                        }, undefined, () => isCurrent() && !window.siyuan.config.readonly);
+                    }});
                 }
                 if (sources.size > 1) {
                     menu.addItem({label: `${++position}. ${escapeHtml(typeLabels[sourceType] || sourceType)}`, submenu: items});

@@ -1908,7 +1908,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The management view remembers its filters for each entry point. Use “Save current filters as a deck” in the More menu to name a reusable filter. Tags can match any or all selected values. Before removing a card source, check the affected cards and their review counts in the confirmation."
+					"Data": "The management view remembers its filters for each entry point. Use “Save current filters as a deck” in the More menu to name a reusable filter. Tags can match any or all selected values. To remove a card source, click the flashcard badge beside its source block and choose “Remove card source.” Before confirming, check the affected cards and their review counts in the confirmation."
 				}
 			]
 		},

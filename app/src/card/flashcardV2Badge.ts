@@ -81,10 +81,14 @@ export const renderFlashcardV2Badges = (element: Element) => {
     element.querySelectorAll(sourceSelector).forEach(renderFlashcardV2Badge);
 };
 
-export const markFlashcardV2SourceBlock = (blockID: string) => {
+export const markFlashcardV2SourceBlock = (blockID: string, marked = true) => {
     const block = `[data-node-id="${CSS.escape(blockID)}"]`;
     document.querySelectorAll(`.protyle-title${block}, .protyle-wysiwyg ${block}`).forEach(element => {
-        element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, "true");
+        if (marked || element.hasAttribute(Constants.CUSTOM_RIFF_DECKS)) {
+            element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, String(marked));
+        } else {
+            element.removeAttribute(Constants.DATA_FLASHCARD_SOURCE);
+        }
         renderFlashcardV2Badge(element);
     });
 };

@@ -22,6 +22,12 @@ func TestFormattedValueNumberPrecision(t *testing.T) {
 		{"commas", 1234.5, NumberFormatCommas, "1,234.5"},
 		{"percent", 0.12345678, NumberFormatPercent, "12.35%"},
 		{"currency", 1234.5678, NumberFormatUSD, "$1,234.57"},
+		{"currency euro", 1234.5678, NumberFormatEUR, "1.234,57\u00a0€"},
+		{"currency euro negative", -42.5, NumberFormatEUR, "-42,50\u00a0€"},
+		{"currency ruble", 1234.5678, NumberFormatRUB, "1\u00a0234,57\u00a0₽"},
+		{"currency franc", 1234.5678, NumberFormatCHF, "1\u00a0234,57\u00a0CHF"},
+		{"currency koruna", 1234.5678, NumberFormatSKK, "1\u00a0234,57\u00a0SKK"},
+		{"currency lira", 1234.5678, NumberFormatTRY, "₺1.234,57"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			result := NewFormattedValueNumber(test.content, test.format)

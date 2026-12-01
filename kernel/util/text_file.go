@@ -13,9 +13,12 @@ import (
 	"io"
 	"os"
 	"path"
+	"path/filepath"
 	"sort"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/siyuan-note/filelock"
 )
 
 const MaxTextFileBytes = 8 * 1024 * 1024
@@ -135,6 +138,9 @@ func openTextFileParent(root *os.Root, p string) (*os.Root, string, error) {
 }
 
 func readTextFileAt(parent *os.Root, name string) (string, os.FileInfo, error) {
+	filePath := filepath.Join(parent.Name(), name)
+	filelock.Lock(filePath)
+	defer filelock.Unlock(filePath)
 	return readRegularFileAt(parent, name, true)
 }
 

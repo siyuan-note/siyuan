@@ -12,41 +12,52 @@ import (
 
 func TestPrepareOnboardingForEmptyWorkspace(t *testing.T) {
 	tests := []struct {
-		name       string
-		onboarding *conf.Onboarding
-		readOnly   bool
-		notebooks  int
-		wantChange bool
-		want       *conf.Onboarding
+		name             string
+		onboarding       *conf.Onboarding
+		readOnly         bool
+		notebooks        int
+		chooseAppearance bool
+		wantChange       bool
+		want             *conf.Onboarding
 	}{
 		{
 			name: "empty workspace resets onboarding",
 			onboarding: &conf.Onboarding{
-				State:      conf.OnboardingCompleted,
-				Dismissed:  true,
-				NotebookID: "removed-notebook",
-				DocumentID: "removed-document",
+				ChooseAppearance: true,
+				State:            conf.OnboardingCompleted,
+				Dismissed:        true,
+				NotebookID:       "removed-notebook",
+				DocumentID:       "removed-document",
 			},
 			wantChange: true,
 			want:       &conf.Onboarding{State: conf.OnboardingPending, NewUser: true},
 		},
 		{
-			name:       "read-only workspace remains unchanged",
-			onboarding: &conf.Onboarding{State: conf.OnboardingCompleted, Dismissed: true},
-			readOnly:   true,
-			want:       &conf.Onboarding{State: conf.OnboardingCompleted, Dismissed: true},
+			name:             "new blank workspace offers an appearance choice",
+			onboarding:       &conf.Onboarding{State: conf.OnboardingCompleted},
+			chooseAppearance: true,
+			wantChange:       true,
+			want:             &conf.Onboarding{State: conf.OnboardingPending, NewUser: true, ChooseAppearance: true},
 		},
 		{
-			name:       "workspace with notebook remains unchanged",
-			onboarding: &conf.Onboarding{State: conf.OnboardingCompleted, Dismissed: true},
-			notebooks:  1,
-			want:       &conf.Onboarding{State: conf.OnboardingCompleted, Dismissed: true},
+			name:             "read-only workspace remains unchanged",
+			onboarding:       &conf.Onboarding{State: conf.OnboardingCompleted, Dismissed: true},
+			readOnly:         true,
+			chooseAppearance: true,
+			want:             &conf.Onboarding{State: conf.OnboardingCompleted, Dismissed: true},
+		},
+		{
+			name:             "workspace with notebook remains unchanged",
+			onboarding:       &conf.Onboarding{State: conf.OnboardingCompleted, Dismissed: true},
+			notebooks:        1,
+			chooseAppearance: true,
+			want:             &conf.Onboarding{State: conf.OnboardingCompleted, Dismissed: true},
 		},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			if got := prepareOnboardingForEmptyWorkspace(test.onboarding, test.readOnly, test.notebooks); got != test.wantChange {
+			if got := prepareOnboardingForEmptyWorkspace(test.onboarding, test.readOnly, test.notebooks, test.chooseAppearance); got != test.wantChange {
 				t.Fatalf("prepareOnboardingForEmptyWorkspace() = %v, want %v", got, test.wantChange)
 			}
 			if *test.onboarding != *test.want {

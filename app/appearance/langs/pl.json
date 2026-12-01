@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Wybierz wygląd interfejsu",
+	"onboardingAppearanceTip": "Możesz go później zmienić w Ustawienia - Wygląd",
+	"onboardingSkipAppearance": "Pomiń i zacznij pisać",
 	"flashcardResumePreviousReview": "Wznów ostatnią powtórkę",
 	"flashcardChooseDeck": "Wybierz talię",
 	"flashcardPreferredDeck": "Preferowana talia",

@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "اختر مظهر الواجهة",
+	"onboardingAppearanceTip": "يمكنك تغييره لاحقًا من الإعدادات - المظهر",
+	"onboardingSkipAppearance": "تخطَّ وابدأ الكتابة",
 	"flashcardResumePreviousReview": "متابعة المراجعة السابقة",
 	"flashcardChooseDeck": "اختيار رزمة بطاقات",
 	"flashcardPreferredDeck": "رزمة البطاقات المفضلة",

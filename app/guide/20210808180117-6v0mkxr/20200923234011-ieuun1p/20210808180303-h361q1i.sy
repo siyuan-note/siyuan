@@ -613,7 +613,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New workspaces use the Full profile by default. Full appears before Simple in the profile list. Existing workspaces keep their selected profile and saved visibility and order settings. Built-in profiles are read-only; duplicate one to customize it, then activate the saved profile. Profiles are stored on this device and are not synced across devices. New custom profiles based on Simple or Full follow future visibility defaults for entries you have not changed. An entry you toggle remains an explicit choice."
+					"Data": "When you first open a new, blank workspace, the welcome guide lets you choose Simple or Full, or skip and start writing with Full. Full appears before Simple in the profile list. Existing workspaces keep their selected profile and saved visibility and order settings. Built-in profiles are read-only; duplicate one to customize it, then activate the saved profile. Profiles are stored on this device and are not synced across devices. New custom profiles based on Simple or Full follow future visibility defaults for entries you have not changed. An entry you toggle remains an explicit choice."
 				}
 			]
 		},

@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "בחירת מראה הממשק",
+	"onboardingAppearanceTip": "אפשר לשנות אותו בהמשך דרך הגדרות - מראה",
+	"onboardingSkipAppearance": "דילוג והתחלת כתיבה",
 	"flashcardResumePreviousReview": "המשך הסקירה האחרונה",
 	"flashcardChooseDeck": "בחירת חפיסה",
 	"flashcardPreferredDeck": "חפיסה מועדפת",

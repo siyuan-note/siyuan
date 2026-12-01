@@ -51,11 +51,12 @@ const (
 )
 
 type Onboarding struct {
-	State      string `json:"state"`
-	NewUser    bool   `json:"newUser"`
-	Dismissed  bool   `json:"dismissed"`
-	NotebookID string `json:"notebookID"`
-	DocumentID string `json:"documentID"`
+	ChooseAppearance bool   `json:"chooseAppearance,omitempty"`
+	State            string `json:"state"`
+	NewUser          bool   `json:"newUser"`
+	Dismissed        bool   `json:"dismissed"`
+	NotebookID       string `json:"notebookID"`
+	DocumentID       string `json:"documentID"`
 }
 
 func NewSystem() *System {

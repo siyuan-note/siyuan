@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "इंटरफ़ेस का रूप चुनें",
+	"onboardingAppearanceTip": "इसे बाद में सेटिंग्स - स्वरूप में बदल सकते हैं",
+	"onboardingSkipAppearance": "छोड़ें और लिखना शुरू करें",
 	"flashcardResumePreviousReview": "पिछली पुनरावृत्ति जारी रखें",
 	"flashcardChooseDeck": "डेक चुनें",
 	"flashcardPreferredDeck": "पसंदीदा डेक",

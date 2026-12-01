@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "インターフェースを選択",
+	"onboardingAppearanceTip": "後から設定 - 外観で変更できます",
+	"onboardingSkipAppearance": "スキップして書き始める",
 	"flashcardResumePreviousReview": "前回の復習を再開",
 	"flashcardChooseDeck": "デッキを選択",
 	"flashcardPreferredDeck": "優先デッキ",

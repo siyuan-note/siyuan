@@ -497,7 +497,8 @@ func InitConf() {
 		Conf.Sync.Load().Perception = false
 	}
 	if boxes, listErr := ListNotebooks(); listErr == nil {
-		prepareOnboardingForEmptyWorkspace(Conf.Onboarding.Load(), util.ReadOnly, len(boxes))
+		onboarding := Conf.Onboarding.Load()
+		prepareOnboardingForEmptyWorkspace(onboarding, util.ReadOnly, len(boxes), !confFileExists || onboarding.ChooseAppearance)
 	}
 
 	if 0 < len(Conf.Repo.Load().Key) {

@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Виберіть вигляд інтерфейсу",
+	"onboardingAppearanceTip": "Його можна змінити пізніше в розділі Налаштування - Вигляд",
+	"onboardingSkipAppearance": "Пропустити й почати писати",
 	"flashcardResumePreviousReview": "Продовжити останнє повторення",
 	"flashcardChooseDeck": "Вибрати колоду",
 	"flashcardPreferredDeck": "Бажана колода",

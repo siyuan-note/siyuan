@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Choisissez votre interface",
+	"onboardingAppearanceTip": "Vous pourrez la modifier dans Paramètres - Apparence",
+	"onboardingSkipAppearance": "Passer et commencer à écrire",
 	"flashcardResumePreviousReview": "Reprendre la dernière révision",
 	"flashcardChooseDeck": "Choisir un paquet",
 	"flashcardPreferredDeck": "Paquet préféré",

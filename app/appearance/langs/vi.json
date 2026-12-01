@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Chọn giao diện",
+	"onboardingAppearanceTip": "Bạn có thể đổi sau trong Cài đặt - Giao diện",
+	"onboardingSkipAppearance": "Bỏ qua và bắt đầu viết",
 	"flashcardResumePreviousReview": "Tiếp tục phiên ôn tập trước",
 	"flashcardChooseDeck": "Chọn bộ thẻ",
 	"flashcardPreferredDeck": "Bộ thẻ ưu tiên",

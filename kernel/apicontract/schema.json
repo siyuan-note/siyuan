@@ -65630,6 +65630,9 @@
     "SystemOnboarding": {
       "type": "object",
       "properties": {
+        "chooseAppearance": {
+          "type": "boolean"
+        },
         "dismissed": {
           "type": "boolean"
         },

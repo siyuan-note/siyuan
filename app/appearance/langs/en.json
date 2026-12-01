@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Choose your interface",
+	"onboardingAppearanceTip": "You can change this later in Settings - Appearance",
+	"onboardingSkipAppearance": "Skip and start writing",
 	"flashcardResumePreviousReview": "Resume last review",
 	"flashcardChooseDeck": "Choose deck",
 	"flashcardPreferredDeck": "Preferred deck",

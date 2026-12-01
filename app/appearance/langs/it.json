@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Scegli l’interfaccia",
+	"onboardingAppearanceTip": "Puoi cambiarla in seguito in Impostazioni - Aspetto",
+	"onboardingSkipAppearance": "Salta e inizia a scrivere",
 	"flashcardResumePreviousReview": "Riprendi l’ultimo ripasso",
 	"flashcardChooseDeck": "Scegli mazzo",
 	"flashcardPreferredDeck": "Mazzo preferito",

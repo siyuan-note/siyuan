@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Vyberte si rozhranie",
+	"onboardingAppearanceTip": "Neskôr ho môžete zmeniť v Nastavenia - Vzhľad",
+	"onboardingSkipAppearance": "Preskočiť a začať písať",
 	"flashcardResumePreviousReview": "Pokračovať v poslednom opakovaní",
 	"flashcardChooseDeck": "Vybrať balíček",
 	"flashcardPreferredDeck": "Preferovaný balíček",

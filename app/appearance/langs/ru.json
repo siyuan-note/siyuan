@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Выберите вид интерфейса",
+	"onboardingAppearanceTip": "Его можно изменить позже в разделе Настройки - Внешний вид",
+	"onboardingSkipAppearance": "Пропустить и начать писать",
 	"flashcardResumePreviousReview": "Продолжить последнее повторение",
 	"flashcardChooseDeck": "Выбрать колоду",
 	"flashcardPreferredDeck": "Предпочтительная колода",

@@ -2940,7 +2940,7 @@ export type SystemOIDCStartRequestInput = { "flow"?: string | null; "rememberMe"
 
 export type SystemOIDCValidatePollData = { "status": "pending" | "completed"; };
 
-export type SystemOnboarding = { "dismissed": boolean; "documentID": string; "newUser": boolean; "notebookID": string; "state": string; };
+export type SystemOnboarding = { "chooseAppearance"?: boolean; "dismissed": boolean; "documentID": string; "newUser": boolean; "notebookID": string; "state": string; };
 
 export type SystemPathData = { "path": string; };
 

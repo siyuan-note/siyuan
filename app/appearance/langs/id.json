@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Pilih tampilan antarmuka",
+	"onboardingAppearanceTip": "Anda dapat mengubahnya nanti di Pengaturan - Tampilan",
+	"onboardingSkipAppearance": "Lewati dan mulai menulis",
 	"flashcardResumePreviousReview": "Lanjutkan ulasan terakhir",
 	"flashcardChooseDeck": "Pilih dek",
 	"flashcardPreferredDeck": "Dek pilihan",

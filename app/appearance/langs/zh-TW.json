@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "選擇介面方案",
+	"onboardingAppearanceTip": "之後可以在設定 - 外觀中切換",
+	"onboardingSkipAppearance": "跳過，開始使用",
 	"flashcardResumePreviousReview": "繼續上次複習",
 	"flashcardChooseDeck": "選擇卡包",
 	"flashcardPreferredDeck": "首選卡包",

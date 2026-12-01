@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Изаберите изглед интерфејса",
+	"onboardingAppearanceTip": "Касније га можете променити у Подешавања - Изглед",
+	"onboardingSkipAppearance": "Прескочи и почни да пишеш",
 	"flashcardResumePreviousReview": "Настави последње понављање",
 	"flashcardChooseDeck": "Изабери шпил",
 	"flashcardPreferredDeck": "Пожељни шпил",

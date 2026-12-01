@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Kies je interface",
+	"onboardingAppearanceTip": "Je kunt dit later wijzigen via Instellingen - Uiterlijk",
+	"onboardingSkipAppearance": "Overslaan en beginnen met schrijven",
 	"flashcardResumePreviousReview": "Laatste herhaling hervatten",
 	"flashcardChooseDeck": "Kies een stapel",
 	"flashcardPreferredDeck": "Voorkeursstapel",

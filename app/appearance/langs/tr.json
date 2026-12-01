@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Arayüzünüzü seçin",
+	"onboardingAppearanceTip": "Bunu daha sonra Ayarlar - Görünüm bölümünden değiştirebilirsiniz",
+	"onboardingSkipAppearance": "Atla ve yazmaya başla",
 	"flashcardResumePreviousReview": "Son tekrara devam et",
 	"flashcardChooseDeck": "Deste seç",
 	"flashcardPreferredDeck": "Tercih edilen deste",

@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "选择界面方案",
+	"onboardingAppearanceTip": "之后可以在设置 - 外观中切换",
+	"onboardingSkipAppearance": "跳过，开始使用",
 	"flashcardResumePreviousReview": "继续上次复习",
 	"flashcardChooseDeck": "选择卡包",
 	"flashcardPreferredDeck": "首选卡包",

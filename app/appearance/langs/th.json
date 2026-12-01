@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "เลือกรูปแบบอินเทอร์เฟซ",
+	"onboardingAppearanceTip": "เปลี่ยนภายหลังได้ที่ การตั้งค่า - รูปลักษณ์",
+	"onboardingSkipAppearance": "ข้ามและเริ่มเขียน",
 	"flashcardResumePreviousReview": "ทบทวนต่อจากครั้งล่าสุด",
 	"flashcardChooseDeck": "เลือกสำรับ",
 	"flashcardPreferredDeck": "สำรับที่ต้องการ",

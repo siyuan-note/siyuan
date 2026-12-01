@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "Oberfläche auswählen",
+	"onboardingAppearanceTip": "Du kannst die Auswahl später unter Einstellungen - Erscheinungsbild ändern",
+	"onboardingSkipAppearance": "Überspringen und losschreiben",
 	"flashcardResumePreviousReview": "Letzte Wiederholung fortsetzen",
 	"flashcardChooseDeck": "Kartenstapel wählen",
 	"flashcardPreferredDeck": "Bevorzugter Kartenstapel",

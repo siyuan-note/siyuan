@@ -1,4 +1,7 @@
 {
+	"onboardingAppearance": "인터페이스 선택",
+	"onboardingAppearanceTip": "나중에 설정 - 모양에서 변경할 수 있습니다",
+	"onboardingSkipAppearance": "건너뛰고 글쓰기 시작",
 	"flashcardResumePreviousReview": "지난 복습 이어서 하기",
 	"flashcardChooseDeck": "카드 묶음 선택",
 	"flashcardPreferredDeck": "선호 카드 묶음",

@@ -19,6 +19,13 @@
     position: absolute;
   }
 
+  &--appearance {
+    width: 360px;
+    max-width: calc(100% - 48px);
+    max-height: calc(100% - 48px);
+    overflow-y: auto;
+  }
+
   &__close {
     position: absolute;
     top: 8px;
@@ -48,9 +55,93 @@
     line-height: 1.6;
   }
 
-  .b3-button + .b3-button {
+  > .b3-button + .b3-button {
     margin-top: 8px;
   }
+}
+
+.onboarding__appearance {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+
+  > legend {
+    margin-bottom: 8px;
+    padding: 0;
+  }
+}
+
+.onboarding__profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.onboarding__profile {
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.onboarding__preview {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  height: 64px;
+  border: 1px solid var(--b3-border-color);
+  border-radius: var(--b3-border-radius);
+  color: var(--b3-theme-on-surface);
+  background: var(--b3-theme-surface);
+}
+
+.onboarding__preview-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding-top: 4px;
+  border-inline-end: 1px solid var(--b3-border-color);
+
+  svg {
+    width: 11px;
+    height: 11px;
+    margin: 0;
+  }
+}
+
+.onboarding__preview-editor {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding: 8px;
+
+  > span {
+    height: 4px;
+    border-radius: var(--b3-border-radius);
+    background: var(--b3-border-color);
+  }
+
+  > span:first-child {
+    width: 55%;
+    background: var(--b3-theme-primary);
+  }
+
+  > span:last-child {
+    width: 75%;
+  }
+}
+
+.onboarding__appearance-tip {
+  margin-top: 8px;
+  color: var(--b3-theme-on-surface);
+}
+
+.onboarding__appearance-error {
+  margin-top: 8px;
+  color: var(--b3-theme-error);
 }
 
 @media screen and (max-width: 750px) {
@@ -63,6 +154,11 @@
     padding: 20px max(20px, env(safe-area-inset-right)) max(20px, var(--mobile-bottom-bar-safe-area, env(safe-area-inset-bottom))) max(20px, env(safe-area-inset-left));
     border-width: 1px 0 0;
     border-radius: var(--b3-border-radius-b) var(--b3-border-radius-b) 0 0;
+  }
+
+  .onboarding--appearance {
+    max-width: none;
+    max-height: calc(100% - 24px);
   }
 }
 

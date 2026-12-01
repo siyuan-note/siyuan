@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261130192948"
+		"updated": "20261201105926"
 	},
 	"Children": [
 		{
@@ -167,7 +167,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-cejt9yo",
-				"updated": "20261130192948"
+				"updated": "20261201105926"
 			},
 			"Children": [
 				{
@@ -411,7 +411,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194307-v134td1",
-				"updated": "20260614194307"
+				"updated": "20261201105926"
 			},
 			"Children": [
 				{
@@ -434,7 +434,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". A yellow line appears beside the source block."
+					"Data": ". A yellow line appears beside the source block. When you turn an entire document into a block flashcard, its title appears above the content during review."
 				}
 			]
 		},

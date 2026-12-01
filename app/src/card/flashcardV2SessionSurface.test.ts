@@ -77,16 +77,13 @@ test("manual speech stops on a second click and reads only revealed answers", ()
     assert.equal(spoken[2].text, "Question hidden mark");
 });
 
-test("document flashcards include marked titles only when mark review is enabled", async () => {
+test("document flashcards prepend nonempty plain and rich titles without assigning them a block ID", async () => {
     const blockID = "document";
     const body = '<div data-node-id="paragraph">Body</div>';
     const title = '<div data-document-title="true" data-node-id="document"><span data-type="mark">Answer</span></div>';
-    const cases = [
-        {mark: true, title, lookup: true, include: true},
-        {mark: false, title, lookup: false, include: false},
-        {mark: true, title: title.replace(' data-type="mark"', ""), lookup: true, include: false},
-        {mark: true, title: undefined, lookup: true, include: false},
-    ];
+    const plain = '<div data-document-title="true" data-node-id="document">Plain title</div>';
+    const cases = [{title, format: "inline-ast"}, {title: plain, format: "plain"},
+        {title, format: "inline-ast", empty: true}, {title: undefined, format: "plain"}];
     for (const current of cases) {
         let requested = false;
         let rendered = "";
@@ -95,8 +92,6 @@ test("document flashcards include marked titles only when mark review is enabled
             content: {
                 querySelectorAll: () => [{dataset: {nodeId: "paragraph"}}],
                 querySelector: () => ({
-                    querySelector: (selector: string) =>
-                        selector === 'span[data-type~="mark"]' && template.innerHTML.includes('data-type="mark"'),
                     removeAttribute: (attribute: string) => {
                         assert.equal(attribute, "data-node-id");
                         template.innerHTML = template.innerHTML.replace(' data-node-id="document"', "");
@@ -107,7 +102,6 @@ test("document flashcards include marked titles only when mark review is enabled
         };
         const loadDOMs = loadSurface({
             document: {createElement: () => template},
-            window: {siyuan: {config: {flashcard: {mark: current.mark}}}},
             fetchPost: async (url: string, input: {ids: string[]}, loaded: (response: unknown) => void) => {
                 assert.equal(url, "/api/block/getBlockDOMs");
                 assert.equal(input.ids.join(), blockID);
@@ -117,14 +111,16 @@ test("document flashcards include marked titles only when mark review is enabled
                 assert.equal(url, "/api/block/getDocTitle");
                 assert.equal(input.id, blockID);
                 requested = true;
-                return current.title ? {code: 0, data: {format: "inline-ast", blockDOM: current.title}} : {code: -1};
+                return current.title ? {code: 0, data: {
+                    format: current.format, empty: current.empty, blockDOM: current.title,
+                }} : {code: -1};
             },
         }, "loadFlashcardV2DOMs");
         await loadDOMs({schema: {builtinType: "block-flashcard"}}, [{entityID: blockID}], (doms: Record<string, string>) => {
             rendered = doms[blockID];
         });
-        assert.equal(requested, current.lookup);
-        assert.equal(rendered, (current.include ? title.replace(' data-node-id="document"', "") : "") + body);
+        assert.equal(requested, true);
+        assert.equal(rendered, (current.title && !current.empty ? current.title.replace(' data-node-id="document"', "") : "") + body);
     }
 });
 

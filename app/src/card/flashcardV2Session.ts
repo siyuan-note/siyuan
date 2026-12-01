@@ -419,16 +419,16 @@ const loadFlashcardV2DOMs = (model: IFlashcardV2RenderModel, references: IFlashc
                 }, (headingResponse) => callback({[blockID]: headingResponse.data as string}));
                 return;
             }
-            if (!sourceElement && Object.hasOwn(doms, blockID) && window.siyuan.config.flashcard.mark) {
-                // 文档块的 DOM 只包含正文，富文本标题需要单独读取。
+            if (!sourceElement && Object.hasOwn(doms, blockID)) {
+                // 文档块的 DOM 只包含正文，标题需要单独读取。
                 supplementalRequest = fetchSyncPost("/api/block/getDocTitle", {id: blockID}, undefined, false)
                     .then(({code, data}) => {
-                        if (code !== 0 || data?.format !== "inline-ast") {
+                        if (code !== 0 || !data || data.empty) {
                             return;
                         }
                         template.innerHTML = data.blockDOM;
                         const title = template.content.querySelector("[data-document-title]");
-                        if (title?.querySelector('span[data-type~="mark"]')) {
+                        if (title) {
                             // 标题片段用于复习，点击时不能按正文块进入原地编辑。
                             title.removeAttribute("data-node-id");
                             doms[blockID] = title.outerHTML + doms[blockID];

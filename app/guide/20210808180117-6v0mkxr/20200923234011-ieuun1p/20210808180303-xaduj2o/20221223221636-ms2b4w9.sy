@@ -519,7 +519,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Flashcard tags are separate from note tags. Tag the source “Capital cities” and both cards inherit it. Tag only the reverse card “Easy to miss” and the forward card is unaffected. When filtering flashcards by tag, both inherited and directly added tags count."
+					"Data": "Flashcard tags are separate from note tags. Tag the source “Capital cities” and both cards inherit it. Tag only the reverse card “Easy to miss” and the forward card is unaffected. When filtering flashcards by tag, both inherited and directly added tags count. Open the flashcard badge beside the source block and choose “Card source tags”. You can also edit these tags in the advanced editor for an existing source, or in the source row’s More menu when cards are grouped by source."
 				}
 			]
 		},
@@ -1730,7 +1730,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the toolbar to flag or skip the current card. On mobile, these actions are above the answer and rating buttons on the right. Use the left arrow at the bottom to undo the last rating. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card or its source."
+					"Data": "Use the toolbar to flag or skip the current card. On mobile, these actions are above the answer and rating buttons on the right. Use the left arrow at the bottom to undo the last rating. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card."
 				}
 			]
 		},

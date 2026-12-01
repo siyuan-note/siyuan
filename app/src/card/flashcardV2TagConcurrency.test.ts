@@ -4,6 +4,44 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "typescript";
 
+test("source tag editing loads the selected source's direct tags and ignores a closed or read-only editor", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const script = source.slice(source.indexOf("const openFlashcardV2SourceTags ="), source.indexOf("const renderFlashcardInheritedTags ="));
+    const config = {readonly: false};
+    const requests: string[] = [];
+    const opened: unknown[][] = [];
+    let current = true;
+    let receive: (response: unknown) => void;
+    const open = runInNewContext(transpileModule(script + "\nopenFlashcardV2SourceTags;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {
+        window: {siyuan: {config}},
+        fetchPost: (url: string, body: {query: {root: {field: string, value: string}}}, callback: typeof receive) => {
+            assert.equal(url, "/api/flashcard/queryCards");
+            assert.equal(body.query.root.field, "sourceID");
+            requests.push(body.query.root.value);
+            receive = callback;
+        },
+        openFlashcardV2Tags: (...args: unknown[]) => opened.push(args),
+    });
+    const data = {cards: [{sourceStatus: "active", cardTagIDs: ["card-only"], sourceTagIDs: ["shared"]}]};
+    open("source-a", () => current);
+    receive({data});
+    assert.deepEqual(opened[0].slice(0, 3), ["source", "source-a", ["shared"]]);
+    const canOpen = opened[0][6] as () => boolean;
+    assert.equal(canOpen(), true);
+    open("source-b", () => current);
+    current = false;
+    receive({data});
+    assert.equal(canOpen(), false);
+    current = true;
+    config.readonly = true;
+    assert.equal(canOpen(), false);
+    open("source-c", () => current);
+    assert.deepEqual(requests, ["source-a", "source-b"]);
+    assert.equal(opened.length, 1);
+});
+
 test("review opens the shared tag editor for the current card, including an empty tag selection", async () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const queryCurrentCardTags =");
@@ -13,7 +51,7 @@ test("review opens the shared tag editor for the current card, including an empt
     const element = {isConnected: true, dataset: {}};
     const calls: unknown[][] = [];
     let receive: (value: unknown) => void;
-    runInNewContext(transpileModule(script + '\nqueryCurrentCardTags("card");', {
+    runInNewContext(transpileModule(script + "\nqueryCurrentCardTags();", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {
         queue: [{card}], index: 0, renderGeneration: 1, sessionFinished: false, dialog: {element},

@@ -28,6 +28,7 @@ import {Dialog} from "../dialog";
 import {FlashcardV2DraftPreview} from "./flashcardV2DraftPreview";
 import {flashcardImageBlockWritable, loadFlashcardImageGroupCards, openFlashcardImageReplacement, saveFlashcardImageGroupSuspensions, saveFlashcardImageSource} from "./flashcardV2ImageEdit";
 import {FlashcardV2TagSave} from "./flashcardV2TagSave";
+import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
 import {markFlashcardV2SourceBlock} from "./flashcardV2Badge";
 import {readFlashcardV2RenderModel} from "./flashcardV2Render";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
@@ -1183,7 +1184,7 @@ const renderManagedCards = (cards: IFlashcardSearchResult[], grouped: boolean, r
 <span class="b3-list-item__meta">${sourceCards.length}</span>
 <span data-type="sourceHistory" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardSourceHistory}"><svg><use xlink:href="#iconHistory"></use></svg></span>
 ${editable && !deleted ? `<span data-type="editSource" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></span>` : ""}
-<span data-type="sourceTags" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.tag}"><svg><use xlink:href="#iconTag"></use></svg></span>
+<span data-type="sourceTags" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardSourceTags}"><svg><use xlink:href="#iconTag"></use></svg></span>
 <span data-type="sourcePreset" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardSourcePreset}"><svg><use xlink:href="#iconSettings"></use></svg></span>
 <span data-type="documentPolicy" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardDocumentSettings}"><svg><use xlink:href="#iconFile"></use></svg></span>
 <span data-type="notebookPolicy" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardNotebookSettings}"><svg><use xlink:href="#iconFilesRoot"></use></svg></span>
@@ -1622,6 +1623,22 @@ const openFlashcardV2TagEditor = (revision: IFlashcardEntityRevision<IFlashcardT
             }, undefined, undefined, undefined, 30000);
             return saved;
         });
+    });
+};
+
+const openFlashcardV2SourceTags = (sourceID: string, isCurrent: () => boolean) => {
+    const canOpen = () => isCurrent() && !window.siyuan.config.readonly;
+    if (!canOpen()) { return; }
+    fetchPost("/api/flashcard/queryCards", {
+        query: {version: 1, root: {operator: "predicate", field: "sourceID", comparator: "equal", value: sourceID}},
+        options: {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true,
+            includePaused: true, includeConflicts: true, limit: 1},
+    }, ({data}) => {
+        const card = data.cards?.[0];
+        if (card && card.sourceStatus !== "deleted" && canOpen()) {
+            openFlashcardV2Tags("source", sourceID, card.sourceTagIDs || [],
+                () => notifyFlashcardV2ReviewChange("flashcard-review-tags-changed"), undefined, undefined, canOpen);
+        }
     });
 };
 
@@ -5688,7 +5705,8 @@ ${typedFuzzyEnabled ? `<div class="b3-label__text ft__on-surface">${window.siyua
                     },
                     destroyCallback: () => imageEditor?.destroy(),
                     content: `<div class="b3-dialog__content card__v2-advanced">
-${edit ? `<div class="ft__on-surface">${window.siyuan.languages.flashcardSourceActionTip}</div>` : ""}
+${edit ? `<div class="ft__on-surface">${window.siyuan.languages.flashcardSourceActionTip}</div>
+<div class="card__v2-advanced-section-action"><button type="button" data-type="sourceTags" class="b3-button b3-button--outline"><svg><use xlink:href="#iconTag"></use></svg>${window.siyuan.languages.flashcardSourceTags}</button></div>` : ""}
 <label class="b3-label b3-label--inner card__v2-advanced-field">
     <div class="b3-label__text">${window.siyuan.languages.type}</div>
     <select data-type="mode" class="b3-select fn__block">
@@ -5721,6 +5739,9 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
 </div>`,
                 });
                 const sourceID = edit?.sourceID || genUUID();
+                dialog.element.querySelector('[data-type="sourceTags"]')?.addEventListener("click", () => {
+                    openFlashcardV2SourceTags(sourceID, () => dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true");
+                });
                 const operationFor = createFlashcardV2Operation();
                 const reviewSets = dialog.element.querySelector<HTMLSelectElement>('[data-type="reviewSets"]');
                 if (reviewSets) {
@@ -6310,6 +6331,8 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blocks: Read
                             });
                         }});
                     }
+                    items.push({label: lang.flashcardSourceTags, icon: "iconTag",
+                        click: () => openFlashcardV2SourceTags(sourceID, isCurrent)});
                     items.push({label: lang.flashcardRemoveSource, icon: "iconTrashcan", click: () => {
                         const blockID = cards[0].sourceBlockID;
                         void confirmFlashcardSourceRemoval(sourceID, () => {

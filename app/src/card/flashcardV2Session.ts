@@ -1963,7 +1963,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     },
                 });
             };
-            const queryCurrentCardTags = (targetType: "source" | "card") => {
+            const queryCurrentCardTags = () => {
                 const current = queue[index];
                 const generation = renderGeneration;
                 const canOpen = () => !sessionFinished && dialog.element.isConnected &&
@@ -1982,15 +1982,13 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     if (!result || !canOpen()) {
                         return;
                     }
-                    const cardTarget = targetType === "card";
                     void import("./flashcardV2").then(({openFlashcardV2Tags}) => {
                         if (!canOpen()) {
                             return;
                         }
-                        openFlashcardV2Tags(targetType, cardTarget ? current.card.id : current.card.sourceID,
-                            (cardTarget ? result.cardTagIDs : result.sourceTagIDs) || [],
+                        openFlashcardV2Tags("card", current.card.id, result.cardTagIDs || [],
                             () => notifyFlashcardV2ReviewChange("flashcard-review-tags-changed"), undefined,
-                            cardTarget ? result.sourceTagIDs || [] : undefined, canOpen);
+                            result.sourceTagIDs || [], canOpen);
                     });
                 });
             };
@@ -2187,13 +2185,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             id: "flashcardV2CardTags",
                             icon: "iconTag",
                             label: window.siyuan.languages.flashcardCurrentCardTags,
-                            click: () => queryCurrentCardTags("card"),
-                        });
-                        menu.addItem({
-                            id: "flashcardV2SourceTags",
-                            icon: "iconTag",
-                            label: window.siyuan.languages.flashcardSourceTags,
-                            click: () => queryCurrentCardTags("source"),
+                            click: queryCurrentCardTags,
                         });
                         if (isMobile()) {
                             session.show(() => menu.fullscreen());

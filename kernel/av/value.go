@@ -2621,6 +2621,58 @@ type ValueRollup struct {
 type RollupRenderContext struct {
 	FurtherCollection Collection
 	EligibleItemIDs   map[string]bool
+
+	// 目标值索引，首次使用时构建，避免每个关联项都线性扫描目标数据库。
+	destIndex *rollupDestIndex
+}
+
+type rollupDestIndex struct {
+	attrView *AttributeView
+	keyID    string
+	viaColl  bool
+	size     int
+	values   map[string]*Value
+}
+
+// destValue 返回目标字段在指定条目上的值，结果与线性查找一致（同一条目 ID 取第一个）。
+func (context *RollupRenderContext) destValue(attrView *AttributeView, destKey *Key, blockID string, viaCollection bool) *Value {
+	var size int
+	if viaCollection {
+		size = context.FurtherCollection.CountItems()
+	}
+	idx := context.destIndex
+	if nil == idx || idx.attrView != attrView || idx.keyID != destKey.ID || idx.viaColl != viaCollection || idx.size != size {
+		idx = &rollupDestIndex{attrView: attrView, keyID: destKey.ID, viaColl: viaCollection, size: size, values: map[string]*Value{}}
+		if viaCollection {
+			seen := map[string]bool{}
+			for _, item := range context.FurtherCollection.GetItems() {
+				id := item.GetID()
+				if seen[id] {
+					continue
+				}
+				seen[id] = true
+				for _, v := range item.GetValues() {
+					if nil != v && v.KeyID == destKey.ID {
+						idx.values[id] = v
+						break
+					}
+				}
+			}
+		} else {
+			for _, kv := range attrView.KeyValues {
+				if kv.Key.ID != destKey.ID {
+					continue
+				}
+				for _, v := range kv.Values {
+					if _, ok := idx.values[v.BlockID]; !ok {
+						idx.values[v.BlockID] = v
+					}
+				}
+			}
+		}
+		context.destIndex = idx
+	}
+	return idx.values[blockID]
 }
 
 func (r *ValueRollup) BuildContents(attrView *AttributeView, destKey *Key, relationVal *Value, calc *RollupCalc,
@@ -2638,10 +2690,14 @@ func (r *ValueRollup) BuildContents(attrView *AttributeView, destKey *Key, relat
 			continue
 		}
 
-		destVal := GetValue(attrView.KeyValues, destKey.ID, blockID)
+		var destVal *Value
 		if nil != context && nil != context.FurtherCollection &&
 			(HasKeyGroup(destKey.Type, KeyGroupNoFilterDefault)) {
-			destVal = context.FurtherCollection.GetValue(blockID, destKey.ID)
+			destVal = context.destValue(attrView, destKey, blockID, true)
+		} else if nil != context {
+			destVal = context.destValue(attrView, destKey, blockID, false)
+		} else {
+			destVal = GetValue(attrView.KeyValues, destKey.ID, blockID)
 		}
 
 		if nil == destVal {

@@ -220,7 +220,7 @@ func ExportAv2CSV(avID, blockID string) (zipPath string, err error) {
 		writer := csv.NewWriter(f)
 		var header []string
 		for _, col := range table.Columns {
-			header = append(header, col.Name)
+			header = append(header, escapeCSVFormula(col.Name))
 		}
 		if err = writer.Write(header); err != nil {
 			f.Close()
@@ -338,6 +338,9 @@ func ExportAv2CSV(avID, blockID string) (zipPath string, err error) {
 					}
 				}
 
+				if nil == cell.Value || av.KeyTypeNumber != cell.Value.Type {
+					val = escapeCSVFormula(val)
+				}
 				rowVal = append(rowVal, val)
 			}
 			if err = writer.Write(rowVal); err != nil {
@@ -5339,4 +5342,15 @@ func adjustHeadingLevel(bt *treenode.BlockTree, tree *parse.Tree, addTitle bool)
 			}
 		}
 	}
+}
+
+// escapeCSVFormula 在可能被电子表格当作公式执行的值前加单引号（CSV 注入），纯数字保持不变。
+func escapeCSVFormula(val string) string {
+	if "" == val || !strings.ContainsRune("=+-@\t\r", rune(val[0])) {
+		return val
+	}
+	if _, err := strconv.ParseFloat(val, 64); nil == err {
+		return val
+	}
+	return "'" + val
 }

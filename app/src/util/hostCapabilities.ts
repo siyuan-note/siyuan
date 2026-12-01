@@ -81,6 +81,12 @@ export const appendRemoteQuery = (url: URL) => {
     return url;
 };
 
+// 脚本协议链接（如数据库 URL 字段中的 javascript:）不允许打开
+export const isScriptURL = (url: string) => {
+    const normalized = Array.from(url || "").filter((character) => character.charCodeAt(0) > 0x20).join("").toLowerCase();
+    return normalized.startsWith("javascript:") || normalized.startsWith("vbscript:");
+};
+
 export const isExternalURLAllowed = (
     url: string,
     remoteKernel: boolean,

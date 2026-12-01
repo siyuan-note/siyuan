@@ -17,6 +17,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -1027,7 +1028,7 @@ func (filter *attributeViewPublishAccessFilter) filterBaseValue(attrView *av.Att
 
 func (filter *attributeViewPublishAccessFilter) checkRenderTemplateDependencies(attrView *av.AttributeView,
 	key *av.Key, itemID string) bool {
-	if nil == attrView || nil == key || "" == strings.TrimSpace(key.RenderTemplate) {
+	if nil == attrView || nil == key || "" == strings.TrimSpace(key.RenderTemplate) || templateUsesQueryFuncs(key.RenderTemplate) {
 		return false
 	}
 	dependencies := sql.GetTemplateKeyRelevantKeys(attrView, key)
@@ -1051,6 +1052,11 @@ func (filter *attributeViewPublishAccessFilter) filterValue(attrView *av.Attribu
 		return filter.filterRelationValue(key, value)
 	case av.KeyTypeRollup:
 		return filter.filterRollupValue(attrView, key, value, itemID)
+	case av.KeyTypeTemplate:
+		if nil != key && templateUsesQueryFuncs(key.Template) {
+			return clearAttributeViewSensitiveValue(value), true
+		}
+		return value, false
 	default:
 		return value, false
 	}
@@ -1209,6 +1215,9 @@ func (filter *attributeViewPublishAccessFilter) checkKeyDependencies(attrView *a
 			}
 		}
 	case av.KeyTypeTemplate:
+		if templateUsesQueryFuncs(key.Template) {
+			return false
+		}
 		for _, dependency := range sql.GetTemplateKeyRelevantKeys(attrView, key) {
 			if dependency.ID == key.ID {
 				continue
@@ -1284,8 +1293,17 @@ func clearAttributeViewSensitiveValue(value *av.Value) *av.Value {
 		ret.Relation = &av.ValueRelation{}
 	case av.KeyTypeRollup:
 		ret.Rollup = &av.ValueRollup{}
+	case av.KeyTypeTemplate:
+		ret.Template = &av.ValueTemplate{}
 	}
 	return ret
+}
+
+// templateQueryFuncPattern 匹配可读取任意块内容的模板函数，发布访问时它们不受文档访问控制约束。
+var templateQueryFuncPattern = regexp.MustCompile(`\b(?:querySQL|queryBlocks|querySpans|getBlock)\b`)
+
+func templateUsesQueryFuncs(content string) bool {
+	return templateQueryFuncPattern.MatchString(content)
 }
 
 func checkAttributeViewItemAccessableByPublishAccess(c *gin.Context, publishAccess PublishAccess, item av.Item) bool {

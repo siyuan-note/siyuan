@@ -20,7 +20,7 @@ import {
 } from "./assetOpen";
 import {emitOpenAsset, emitOpenLink, resolveOpenLinkEvent} from "./openLinkEvent";
 import {resolvePdfAssetLink} from "./pdfAssetLink";
-import {canOpenExternalURL, getHostCapabilities} from "../util/hostCapabilities";
+import {canOpenExternalURL, getHostCapabilities, isScriptURL} from "../util/hostCapabilities";
 /// #if !MOBILE
 import {openAssetNewWindow} from "../window/openNewWindow";
 /// #endif
@@ -86,6 +86,9 @@ export const openAssetByAction = (
 
 export const openLink = (app: App, aLink: string, event?: MouseEvent, ctrlIsPressed = false) => {
     let linkAddress = Lute.UnEscapeHTMLStr(aLink);
+    if (isScriptURL(linkAddress)) {
+        return;
+    }
     const originalLinkAddress = linkAddress;
     const isAsset = linkAddress.startsWith("assets/");
     let pdfParams;

@@ -11,7 +11,7 @@ import {
     hasAVRenderTemplateResult,
 } from "./cellValue";
 import {getAVColorStyle} from "./color";
-import {getHostCapabilities} from "../../../util/hostCapabilities";
+import {getHostCapabilities, isScriptURL} from "../../../util/hostCapabilities";
 import {getAVRichTextPreviewHTML, getAVTextSource} from "./richText";
 import {getAVLocationDisplayText} from "./locationValue";
 import {getAVPrimaryPreviewHTML} from "./primaryRich";
@@ -100,7 +100,7 @@ const genAVRollupHTML = (value: IAVCellValue) => {
             html = escapeHtml(getAVLocationDisplayText(value.location));
             break;
         case "number":
-            html = value.number.formattedContent || value.number.content.toString();
+            html = escapeHtml(value.number.formattedContent || value.number.content.toString());
             break;
         case "date":
         case "updated":
@@ -120,7 +120,7 @@ const genAVRollupHTML = (value: IAVCellValue) => {
             }
             break;
         case "url":
-            html = value.url.content ? `<a class="fn__a" href="${escapeAttr(value.url.content)}" target="_blank">${escapeHtml(value.url.content)}</a>` : "";
+            html = value.url.content ? `<a class="fn__a"${isScriptURL(value.url.content) ? "" : ` href="${escapeAttr(value.url.content)}"`} target="_blank">${escapeHtml(value.url.content)}</a>` : "";
             break;
         case "phone":
             html = value.phone.content ? `<a class="fn__a" href="tel:${escapeAttr(value.phone.content)}" target="_blank">${escapeHtml(value.phone.content)}</a>` : "";

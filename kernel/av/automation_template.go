@@ -55,7 +55,7 @@ func automationTemplate(context AutomationTemplateContext, source string) (*temp
 	}
 	functions := template.FuncMap{}
 	all := sprig.TxtFuncMap()
-	for _, name := range []string{"add", "add1", "sub", "mul", "div", "mod", "max", "min", "addf", "subf", "mulf", "divf", "maxf", "minf", "floor", "ceil", "round", "trim", "trimPrefix", "trimSuffix", "upper", "lower", "contains", "hasPrefix", "hasSuffix", "default", "empty", "coalesce", "ternary"} {
+	for _, name := range []string{"int", "add", "add1", "sub", "mul", "div", "mod", "max", "min", "addf", "subf", "mulf", "divf", "maxf", "minf", "floor", "ceil", "round", "trim", "trimPrefix", "trimSuffix", "upper", "lower", "contains", "hasPrefix", "hasSuffix", "default", "empty", "coalesce", "ternary"} {
 		functions[name] = all[name]
 	}
 	functions["now"] = func() time.Time { return context.Time.In(zone) }

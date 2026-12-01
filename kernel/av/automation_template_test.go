@@ -131,6 +131,35 @@ func TestAutomationTemplateSourceAndTime(t *testing.T) {
 	}
 }
 
+func TestAutomationTemplateIntegerDateOffset(t *testing.T) {
+	start := time.Date(2026, 1, 28, 0, 0, 0, 0, time.UTC)
+	const intervalID = "20261016000000-abcdefg"
+	const dateID = "20261016000001-abcdefg"
+	source := &AttributeView{KeyValues: []*KeyValues{
+		{Key: &Key{ID: intervalID, Type: KeyTypeNumber}, Values: []*Value{
+			{Type: KeyTypeNumber, BlockID: "row", Number: &ValueNumber{Content: 7.5, IsNotEmpty: true}},
+		}},
+		{Key: &Key{ID: dateID, Type: KeyTypeDate}, Values: []*Value{
+			{Type: KeyTypeDate, BlockID: "row", Date: &ValueDate{Content: start.UnixMilli(), IsNotEmpty: true}},
+		}},
+	}}
+	context := AutomationTemplateContext{Source: source, ItemID: "row", Time: start, TimeZone: "UTC"}
+	key := &Key{Type: KeyTypeDate}
+	for _, template := range []string{
+		`.action{((now).AddDate 0 0 (int (add 7.5 0))).Format "2006-01-02"}`,
+		fmt.Sprintf(`.action{toJson (dateAdd 0 0 (int (field %q)) (value %q))}`, intervalID, dateID),
+	} {
+		value, err := EvaluateAutomationTemplate(context, key, template)
+		if err != nil {
+			t.Errorf("%s: %v", template, err)
+			continue
+		}
+		if got := time.UnixMilli(value.Date.Content).UTC(); !got.Equal(start.AddDate(0, 0, 7)) {
+			t.Errorf("%s: unexpected date %v", template, got)
+		}
+	}
+}
+
 func TestAutomationTemplateSandbox(t *testing.T) {
 	for _, source := range []string{
 		`.action{env "HOME"}`, `.action{sql "select 1"}`, `.action{readFile "x"}`, `.action{getHostByName "example.com"}`,

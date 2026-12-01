@@ -7,7 +7,7 @@
 		"id": "20240208171522-y7dxcno",
 		"title": "資料庫",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261201212918"
 	},
 	"Children": [
 		{
@@ -4490,7 +4490,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261002224707-f9wjtlr",
-				"updated": "20261201155052"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4698,7 +4698,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-7ehaqdc",
-				"updated": "20261128174235"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4777,7 +4777,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016165601-zvjhh4u",
-				"updated": "20261016202635"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4819,11 +4819,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"欄位ID\"))}"
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"間隔欄位ID\")) (value \"欄位ID\"))}"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可同時順延日期範圍的起訖時間，並保留純日期或具體時間設定。"
+					"Data": " 可同時順延日期範圍的起訖時間，並保留純日期或具體時間設定。天數取自數字欄位，轉換時會捨去小數部分，例如 7.5 表示順延 7 天。"
 				}
 			]
 		},

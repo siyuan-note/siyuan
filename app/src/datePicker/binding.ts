@@ -1,5 +1,4 @@
 import {IDatePickerHandle, openInternalDatePicker, TDatePickerResult} from "./index";
-import {isDatePickerOpenKey, pasteDateValue} from "./field";
 import {isDatePickerType} from "./model";
 
 interface IDatePickerBindingOptions {
@@ -109,10 +108,9 @@ export const bindDatePicker = (input: HTMLInputElement, options: IDatePickerBind
     };
     const key = (event: KeyboardEvent) => {
         if (!isDatePickerType(input.type) || input.matches(":disabled") || input.readOnly || event.isComposing || event.keyCode === 229 ||
-            event.repeat || !isDatePickerOpenKey(event)) { return; }
+            event.repeat || (event.key !== " " && !(event.altKey && event.key === "ArrowDown"))) { return; }
         event.preventDefault(); event.stopPropagation(); open();
     };
-    const paste = (event: ClipboardEvent) => pasteDateValue(input, event);
     const destroy = () => {
         if (disposed) { return; }
         disposed = true;
@@ -121,7 +119,6 @@ export const bindDatePicker = (input: HTMLInputElement, options: IDatePickerBind
         input.removeEventListener("pointerdown", pointer);
         input.removeEventListener("click", click);
         input.removeEventListener("keydown", key);
-        input.removeEventListener("paste", paste);
         picker?.destroy();
         picker = undefined;
         if (!hadClass) { input.classList.remove("date-picker-input"); }
@@ -149,7 +146,6 @@ export const bindDatePicker = (input: HTMLInputElement, options: IDatePickerBind
     input.addEventListener("pointerdown", pointer);
     input.addEventListener("click", click);
     input.addEventListener("keydown", key);
-    input.addEventListener("paste", paste);
     view.addEventListener("pagehide", destroy, {once: true});
     return handle;
 };

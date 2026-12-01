@@ -21,7 +21,7 @@ const functions = [
     extract("cell.ts", ["genCellValueByElement", "genCellValue",
         "createCellInputTarget", "captureAVCellInput", "updateCellsValue"]),
     extract("openMenuPanel.ts", ["openMenuPanel"]),
-    extract("date.ts", ["bindDateEvent"]),
+    extract("date.ts", ["normalizeDateDraft", "bindDateEvent", "getFullYearTime"]),
     extract("lunarDate.ts", ["bindLunarDateEvent"]),
     extract("panels/date.ts", ["datePanel"]),
     extract("select.ts", ["bindSelectEvent", "removeCellOption", "addColOptionOrCell", "setColOption"]),
@@ -35,7 +35,7 @@ const load = name => {
     if (!modules.has(name)) {
         const exports = {};
         runInNewContext(compile(readFileSync(path.join(directory, `${name}.ts`), "utf8")), {
-            exports, require: dependency => load(dependency.startsWith(".") ? path.posix.join(path.posix.dirname(name), dependency) : dependency),
+            exports, require: dependency => load(dependency.replace(/^\.\//, "")),
         });
         modules.set(name, exports);
     }
@@ -83,9 +83,19 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
     const transactions = [];
     const dateBindings = [];
     const datePositionBindings = [];
+    const getInlineDateType = input => input.dataset.datePickerType || input.type;
+    const getInlineDateValue = input => getInlineDateType(input) === "datetime-local" ? input.value.replace(" ", "T") : input.value;
+    const setInlineDateValue = (input, value) => {
+        const type = getInlineDateType(input);
+        const normalized = type === "datetime-local" ? value.replace(" ", "T") : value;
+        input.value = type === "datetime-local" && load("../../../datePicker/model").validateDateValue(normalized, {type, step: "any"}) === "valid" ?
+            normalized.replace("T", " ") : value;
+    };
     const validateInlineDateInput = input => {
-        return !input.validity.badInput && load("../../../datePicker/model").validateDateValue(input.value, {
-            type: input.type, min: input.min, max: input.max, step: input.step, required: input.required,
+        const type = getInlineDateType(input);
+        const value = type === "datetime-local" ? input.value.replace(" ", "T") : input.value;
+        return load("../../../datePicker/model").validateDateValue(value, {
+            type, min: input.min, max: input.max, step: input.step, required: input.required,
             stepBase: input.defaultValue || "",
         }) === "valid";
     };
@@ -190,10 +200,7 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
             fullscreen() {}
         },
         getSelectHTML: () => "", setSelectMenuPosition() {},
-        getDateInputType: load("../../../datePicker/field").getDateInputType,
-        getDateInputValue: load("../../../datePicker/field").getDateInputValue,
-        setDateInputValue: load("../../../datePicker/field").setDateInputValue,
-        validateInlineDateInput,
+        getInlineDateType, getInlineDateValue, setInlineDateValue, validateInlineDateInput,
         // 几何/ResizeObserver 在 datePosition.dom.test.ts 验证；这里保留宿主绑定与释放契约。
         bindDatePanelPosition: (menuElement, getAnchor) => {
             assert.ok(menuElement);
@@ -202,11 +209,15 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
             datePositionBindings.push(binding);
             return () => {binding.destroyed = true;};
         },
-        bindInlineDatePicker: (host, inputs) => {
+        bindInlineDatePicker: (host, inputs, options) => {
             assert.ok(host);
             assert.equal(inputs.length, 2);
-            const binding = {host, inputs, active: undefined, destroyed: false};
+            const binding = {host, inputs, options, active: undefined, destroyed: false};
             dateBindings.push(binding);
+            inputs.forEach(input => {
+                input.dataset.datePickerType = input.type;
+                input.type = "text";
+            });
             return {
                 activate: input => {assert.ok(inputs.includes(input)); binding.active = input;},
                 validate: () => !binding.destroyed && inputs.every(validateInlineDateInput),
@@ -258,7 +269,7 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
         inputs[1].defaultValue = "";
         inputs[0].value = value;
         inputs[1].value = "";
-        inputs.slice(0, 2).forEach(input => {input.type = "date"; input.validity = {badInput: false}; input.dataset.value = input.value;});
+        inputs.slice(0, 2).forEach(input => {input.type = "date"; input.dataset.value = input.value;});
         Object.assign(inputs[0], constraints);
         inputs[2].checked = false;
         inputs[3].checked = false;
@@ -276,12 +287,12 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
         assert.equal(binding.host, host);
         assert.deepEqual(Array.from(binding.inputs), inputs.slice(0, 2));
         assert.equal(binding.active, inputs[0]);
-        assert.equal(inputs[0].type, "date");
-        assert.equal(inputs[1].type, "date");
+        assert.equal(inputs[0].type, "text");
+        assert.equal(inputs[1].type, "text");
         assert.equal(transactions.length, transactionCount, "mount and activation cannot write the date prefill");
         if (dirty) {
             if (change === "select") {
-                inputs[0].dispatchEvent(new Event("change"));
+                binding.options.onChange(inputs[0], {value, draft: value, valid: validateInlineDateInput(inputs[0]), kind: "select"});
             } else {
                 inputs[0].dispatchEvent(new Event(change));
             }

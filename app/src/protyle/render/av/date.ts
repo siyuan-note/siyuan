@@ -3,8 +3,8 @@ import {genCellValueByElement, updateCellsValue} from "./cell";
 import {getFieldsByData} from "./view";
 import {shouldSubmitDateEdit} from "./dateSubmit";
 import {bindLunarDateEvent, getLunarDateHTML} from "./lunarDate";
-import {bindInlineDatePicker, validateInlineDateInput} from "../../../datePicker/inline";
-import {getDateInputType, getDateInputValue, setDateInputValue} from "../../../datePicker/field";
+import {bindInlineDatePicker, getInlineDateType, getInlineDateValue, setInlineDateValue, validateInlineDateInput} from "../../../datePicker/inline";
+import {addDays, addMonths, formatDate, parseDate} from "../../../datePicker/model";
 
 export const getDateHTML = (cellElements: HTMLElement[], format?: TAVDateFormat) => {
     const cellValue = genCellValueByElement("date", cellElements[0]).date;
@@ -64,6 +64,67 @@ export const getDateHTML = (cellElements: HTMLElement[], format?: TAVDateFormat)
 </div>`;
 };
 
+const normalizeDateDraft = (value: string) => {
+    const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value) ||
+        /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(value) ||
+        /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(value) ||
+        /^(\d{4})年(\d{1,2})月(\d{1,2})日$/.exec(value) ||
+        /^(\d{4})(\d{2})(\d{2})$/.exec(value);
+    if (!match) { return value; }
+    const [, year, month, day] = match;
+    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+};
+
+const editDateSegment = (input: HTMLInputElement, event: KeyboardEvent) => {
+    if (input.type !== "text" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        !/^(?:Arrow(?:Up|Down|Left|Right)|\d)$/.test(event.key)) { return; }
+    const match = /^(\d{1,4})-(\d{1,2})-(\d{1,2})$/.exec(input.value);
+    if (!match) { return; }
+    const parts = match.slice(1);
+    const starts = [0, parts[0].length + 1, parts[0].length + parts[1].length + 2];
+    const index = input.selectionStart >= starts[2] ? 2 : input.selectionStart >= starts[1] ? 1 : 0;
+    const start = starts[index];
+    const end = start + parts[index].length;
+    if (input.selectionEnd > end) { return; }
+    const selected = input.selectionStart === start && input.selectionEnd === end;
+    const select = (part: number) => input.setSelectionRange(starts[part], starts[part] + parts[part].length);
+    if (selected && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+        const next = index + (event.key === "ArrowLeft" ? -1 : 1);
+        if (next >= 0 && next < parts.length) {
+            event.preventDefault();
+            select(next);
+        }
+        return;
+    }
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+        const date = parseDate(normalizeDateDraft(input.value));
+        if (!date) { return; }
+        event.preventDefault();
+        const step = event.key === "ArrowUp" ? 1 : -1;
+        const next = index === 2 ? addDays(date, step) : addMonths(date, step * (index === 0 ? 12 : 1));
+        if (next.year > 9999) { return; }
+        input.value = formatDate(next);
+        const offset = [0, 5, 8][index];
+        input.setSelectionRange(offset, offset + (index === 0 ? 4 : 2));
+    } else {
+        const width = index === 0 ? 4 : 2;
+        const appending = parts[index].length < width && input.selectionStart === end;
+        if (!/^\d$/.test(event.key) || !(selected || appending)) { return; }
+        event.preventDefault();
+        const draft = (selected ? "" : parts[index]) + event.key;
+        const complete = draft.length === width || index === 1 && Number(draft) >= 2;
+        parts[index] = complete ? draft.padStart(width, "0") : draft;
+        input.value = parts.join("-");
+        const cursor = start + parts[index].length;
+        if (complete && index < parts.length - 1) {
+            input.setSelectionRange(cursor + 1, cursor + 1 + parts[index + 1].length);
+        } else {
+            input.setSelectionRange(cursor, cursor);
+        }
+    }
+    input.dispatchEvent(new Event("input", {bubbles: true}));
+};
+
 export const bindDateEvent = (options: {
     protyle: IProtyle,
     data: IAV,
@@ -77,34 +138,35 @@ export const bindDateEvent = (options: {
         return bindLunarDateEvent(options);
     }
     const inputElements: NodeListOf<HTMLInputElement> = options.menuElement.querySelectorAll("input");
-    const dateInputs = [inputElements[0], inputElements[1]];
     let dirty = false;
     let submitted = false;
     const timeEdited = [false, false];
-    const lastTimes = dateInputs.map(input => getDateInputValue(input).split("T")[1]);
 
-    dateInputs.forEach((input, index) => input.addEventListener("input", (event: InputEvent) => {
-        dirty = true;
-        if (input.validity.badInput || input.type === "text" && !input.validity.valid) { return; }
-        const time = getDateInputValue(input).split("T")[1];
-        if (time && (time !== lastTimes[index] || event.inputType === "insertFromPaste" && /[T \t]\d{1,2}:/.test(event.data))) {
-            timeEdited[index] = true;
-        }
-        lastTimes[index] = time;
-    }));
-    const picker = bindInlineDatePicker(options.menuElement.querySelector("[data-date-inline]"), dateInputs);
+    [inputElements[0], inputElements[1]].forEach(input => input.addEventListener("input", () => { dirty = true; }));
+    const picker = bindInlineDatePicker(options.menuElement.querySelector("[data-date-inline]"),
+        [inputElements[0], inputElements[1]], {
+            normalizeDateDraft,
+            onChange: (input, state) => {
+                if (state.part === "time") { timeEdited[input === inputElements[0] ? 0 : 1] = true; }
+                if (!state.valid || state.kind === "input") { return; }
+                dirty = true;
+            },
+        });
     picker.activate(inputElements[0]);
-    const validate = () => picker.validate() && dateInputs.every(input => validateInlineDateInput(input));
+    const validate = () => picker.validate() &&
+        [inputElements[0], inputElements[1]].every(input => validateInlineDateInput(input));
 
     const buildDateStr = (index: number): string => {
-        const input = inputElements[index];
-        const value = getDateInputValue(input);
-        return value && (getDateInputType(input) === "date" ? value + "T00:00" : value);
+        const inputVal = getInlineDateValue(inputElements[index]);
+        if (inputVal) {
+            return inputVal.length > 10 ? inputVal : inputVal + " 00:00";
+        }
+        return "";
     };
 
     const timestamp = (index: number) => {
         const value = buildDateStr(index);
-        const parsed = new Date(value).getTime() || 0;
+        const parsed = getFullYearTime(value) || 0;
         const original = Number(inputElements[index].dataset.originalTimestamp);
         if (!parsed || !original || timeEdited[index] || !inputElements[3].checked ||
             value.substring(11) !== dayjs(original).format("HH:mm")) { return parsed; }
@@ -129,7 +191,7 @@ export const bindDateEvent = (options: {
         }, options.cellElements, getFieldsByData(options.data));
     };
 
-    inputElements.forEach(item => {
+    inputElements.forEach((item, index) => {
         item.addEventListener("keydown", (event) => {
             if (event.key !== "Escape") {
                 event.stopPropagation();
@@ -137,31 +199,31 @@ export const bindDateEvent = (options: {
             if (event.defaultPrevented || event.isComposing || event.keyCode === 229) {
                 return;
             }
+            if (index < 2) { editDateSegment(item, event); }
             if (event.key === "Enter") {
                 dirty = true;
-                if (!validate()) {
-                    dateInputs.find(input => input.willValidate && !input.validity.valid &&
-                        !input.classList.contains("fn__none"))?.reportValidity();
-                    return;
-                }
+                if (!validate()) { return; }
                 submit();
                 document.querySelector(".av__panel")?.dispatchEvent(new CustomEvent("click", {detail: "close"}));
             }
         });
     });
-    dateInputs.forEach((input, index) => input.addEventListener("change", () => {
+    inputElements[0].addEventListener("change", () => {
         dirty = true;
-        if (!input.validity.badInput && (input.type !== "text" || input.validity.valid)) { input.dataset.value = buildDateStr(index); }
-    }));
+        inputElements[0].dataset.value = buildDateStr(0);
+    });
+    inputElements[1].addEventListener("change", () => {
+        dirty = true;
+        inputElements[1].dataset.value = buildDateStr(1);
+    });
     inputElements[2].addEventListener("change", () => {
         dirty = true;
         if (inputElements[2].checked) {
             const start = inputElements[0];
             const end = inputElements[1];
-            if (!getDateInputValue(end) && !end.validity.badInput && validateInlineDateInput(start)) {
-                const startValue = getDateInputValue(start);
-                setDateInputValue(end, startValue);
-                lastTimes[1] = lastTimes[0];
+            if (!getInlineDateValue(end) && validateInlineDateInput(start)) {
+                const startValue = getInlineDateValue(start);
+                setInlineDateValue(end, startValue);
                 const useCachedTime = !inputElements[3].checked && startValue && start.dataset.value.slice(0, 10) === startValue;
                 end.dataset.value = useCachedTime ? start.dataset.value : buildDateStr(1);
                 end.dataset.originalTimestamp = useCachedTime ? start.dataset.originalTimestamp : String(timestamp(0));
@@ -180,20 +242,42 @@ export const bindDateEvent = (options: {
             return;
         }
         dirty = true;
-        dateInputs.forEach((input, index) => {
-            const value = getDateInputValue(input);
-            if (getDateInputType(input) === "datetime-local" || value !== input.dataset.value.substring(0, 10)) {
-                input.dataset.value = buildDateStr(index);
+        [inputElements[0], inputElements[1]].forEach(input => {
+            const value = getInlineDateValue(input);
+            if (getInlineDateType(input) === "datetime-local" || value !== input.dataset.value.substring(0, 10)) {
+                input.dataset.value = value ? value.length > 10 ? value : value + " 00:00" : "";
             }
-            const withTime = inputElements[3].checked;
-            input.max = withTime ? "9999-12-31T23:59" : "9999-12-31";
-            setDateInputValue(input, withTime ? input.dataset.value : input.dataset.value.substring(0, 10), withTime ? "datetime-local" : "date");
-            lastTimes[index] = getDateInputValue(input).split("T")[1];
         });
+        if (inputElements[3].checked) {
+            inputElements[0].dataset.datePickerType = "datetime-local";
+            inputElements[1].dataset.datePickerType = "datetime-local";
+            inputElements[0].setAttribute("max", "9999-12-31 23:59");
+            inputElements[1].setAttribute("max", "9999-12-31 23:59");
+            setInlineDateValue(inputElements[0], inputElements[0].dataset.value);
+            setInlineDateValue(inputElements[1], inputElements[1].dataset.value);
+        } else {
+            inputElements[0].dataset.datePickerType = "date";
+            inputElements[1].dataset.datePickerType = "date";
+            inputElements[0].setAttribute("max", "9999-12-31");
+            inputElements[1].setAttribute("max", "9999-12-31");
+            inputElements[0].value = inputElements[0].dataset.value.substring(0, 10);
+            inputElements[1].value = inputElements[1].dataset.value.substring(0, 10);
+        }
         picker.update();
     });
     return () => {
         submit();
         picker.destroy();
     };
+};
+
+const getFullYearTime = (dateStr: string) => {
+    const year = dateStr.split("-")[0];
+    const date = new Date(dateStr);
+    if (year.startsWith("00") || year.startsWith("000") || year.length < 3) {
+        date.setFullYear(parseInt(year));
+        return date.getTime();
+    } else {
+        return date.getTime();
+    }
 };

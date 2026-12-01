@@ -1,7 +1,6 @@
 import {toggleMenu} from "./menuToggle";
 import {getKeymapBindings} from "../util/keymapBindings";
-import {bindInlineDatePicker} from "../datePicker/inline";
-import {getDateInputValue} from "../datePicker/field";
+import {bindInlineDatePicker, getInlineDateValue} from "../datePicker/inline";
 import type {BlockQueryRequestInput} from "../types/api";
 import {confirmDialog} from "../dialog/confirmDialog";
 import {isMobile, isValidCustomAttrName} from "../util/functions";
@@ -136,8 +135,8 @@ export const openWechatNotify = (nodeElement: Element) => {
         });
     });
     btnsElement[2].addEventListener("click", () => {
-        if (!datePicker.validate()) { dateInput.reportValidity(); return; }
-        const date = getDateInputValue(dateInput);
+        if (!datePicker.validate()) { return; }
+        const date = getInlineDateValue(dateInput);
         if (date) {
             if (new Date(date) <= new Date()) {
                 showMessage(window.siyuan.languages.reminderTip);
@@ -222,8 +221,8 @@ export const openFileWechatNotify = (id: string, notebookId: string) => {
             });
         });
         btnsElement[2].addEventListener("click", () => {
-            if (!datePicker.validate()) { dateInput.reportValidity(); return; }
-            const date = getDateInputValue(dateInput);
+            if (!datePicker.validate()) { return; }
+            const date = getInlineDateValue(dateInput);
             if (date) {
                 if (new Date(date) <= new Date()) {
                     showMessage(window.siyuan.languages.reminderTip);

@@ -3,7 +3,6 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {ScriptTarget} from "typescript";
 import {loadModule} from "../../../testSupport/loadModule";
-import * as dateField from "../../../datePicker/field";
 import {getStoredCellValueByElement} from "./cellValue";
 
 const mountDate = (requireExplicitChange = false) => {
@@ -12,9 +11,8 @@ const mountDate = (requireExplicitChange = false) => {
         const classes = new Set<string>();
         return {
             type: index < 2 ? "date" : "checkbox", value: index === 0 ? "2026-02-28" : "",
-            validity: {badInput: false, valid: true}, willValidate: true,
             closest: (): null => null,
-            checked: false, dataset: {value: index === 0 ? "2026-02-28T14:25" : ""},
+            checked: false, dataset: {value: index === 0 ? "2026-02-28 14:25" : ""},
             classList: {add: (name: string) => classes.add(name), remove: (name: string) => classes.delete(name)},
             setAttribute(name: string, value: string) { this[name] = value; },
             addEventListener(type: string, listener: (event: unknown) => void) {
@@ -40,12 +38,14 @@ const mountDate = (requireExplicitChange = false) => {
             "./dateSubmit": {shouldSubmitDateEdit: (dirty: boolean, explicit: boolean) => dirty || !explicit},
             "./cell": {updateCellsValue: (_protyle: unknown, _block: unknown, value: IAVCellDateValue) => updates.push(value)},
             "./view": {getFieldsByData: (): IAVColumn[] => []},
-            "../../../datePicker/field": dateField,
             "../../../datePicker/inline": {validateInlineDateInput: () => valid,
-                bindInlineDatePicker: (_host: unknown, bound: typeof inputs) => {
+                getInlineDateValue: (input: typeof inputs[number]) => input.value.replace(" ", "T"),
+                setInlineDateValue: (input: typeof inputs[number], value: string) => { input.value = value.replace("T", " "); },
+                getInlineDateType: (input: typeof inputs[number]) => (input.dataset as Record<string, string>).datePickerType || input.type, bindInlineDatePicker: (_host: unknown, bound: typeof inputs,
+                options: {onChange: (input: typeof inputs[number], state: {valid: boolean; kind: string}) => void}) => {
                 bound.forEach(input => {
                     input.addEventListener("focus", () => { pickerActive = true; });
-                    pickers.push({input, select: () => input.fire("change")});
+                    pickers.push({input, select: () => options.onChange(input, {valid: true, kind: "select"})});
                 });
                 return {activate() {}, validate: () => valid, isActive: () => pickerActive, update() {}, destroy() {}};
             }},
@@ -141,22 +141,22 @@ test("time and end switches preserve their cached values through repeated toggle
     const editor = mountDate();
     editor.inputs[3].checked = true;
     editor.inputs[3].fire("change");
-    assert.equal(editor.inputs[0].type, "datetime-local");
-    assert.equal(editor.inputs[0].value, "2026-02-28T14:25");
+    assert.equal((editor.inputs[0].dataset as Record<string, string>).datePickerType, "datetime-local");
+    assert.equal(editor.inputs[0].value, "2026-02-28 14:25");
     editor.inputs[3].checked = false;
     editor.inputs[3].fire("change");
-    assert.equal(editor.inputs[0].type, "date");
+    assert.equal((editor.inputs[0].dataset as Record<string, string>).datePickerType, "date");
     assert.equal(editor.inputs[0].value, "2026-02-28");
     editor.inputs[3].checked = true;
     editor.inputs[3].fire("change");
-    assert.equal(editor.inputs[0].value, "2026-02-28T14:25");
-    editor.inputs[1].value = "2026-03-01T15:45";
+    assert.equal(editor.inputs[0].value, "2026-02-28 14:25");
+    editor.inputs[1].value = "2026-03-01 15:45";
     editor.inputs[1].fire("change");
     editor.inputs[2].checked = false;
     editor.inputs[2].fire("change");
     editor.inputs[2].checked = true;
     editor.inputs[2].fire("change");
-    assert.equal(editor.inputs[1].value, "2026-03-01T15:45");
+    assert.equal(editor.inputs[1].value, "2026-03-01 15:45");
     editor.close();
     assert.equal(editor.updates[0].content2, new Date("2026-03-01T15:45:00").getTime());
     assert.equal(editor.updates[0].hasEndDate, true);

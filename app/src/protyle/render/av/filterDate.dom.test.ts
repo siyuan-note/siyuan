@@ -142,24 +142,25 @@ test("filter date dropdowns preserve endpoint semantics and isolate editor roots
         const {root, data} = make("date");
         const start = root.querySelector<HTMLInputElement>('[data-type="absDate"]');
         const end = root.querySelector<HTMLInputElement>('[data-type="absDate2"]');
-        equal(start.type, "date", "the first-render input has native date segments");
-        equal(end.type, "date", "the second endpoint also has date segments before focus");
+        equal(start.type, "text", "the first-render input cannot open a native date picker");
+        equal(end.type, "text", "the second endpoint is also text before focus");
+        equal(start.dataset.datePickerType, "date", "date semantics are explicit before binding");
         equal(root.querySelectorAll(".date-picker--inline").length, 0, "the calendar remains lazy");
         start.min = "2026-11-11";
         start.max = "2026-11-30";
         start.step = "2";
         const beforeAutofill = transactions.length;
-        fire(start, "2026-11-10");
+        fire(start, "2026-11-");
         equal(transactions.length, beforeAutofill, "a change without prior focus validates before saving");
-        equal(start.value, "2026-11-10", "binding does not erase an out-of-range draft");
+        equal(start.value, "2026-11-", "binding does not erase an incomplete draft");
         equal(root.querySelectorAll(".date-picker--inline").length, 0, "validation does not force the calendar open");
         start.focus();
         equal(root.querySelectorAll(".date-picker--inline").length, 0, "focus does not expand the condition");
         await open(start);
         equal(root.contains(popup()), false, "the popup is outside the condition flow");
-        equal(transactions.length, beforeAutofill, "opening does not save an out-of-range draft");
+        equal(transactions.length, beforeAutofill, "opening does not save an incomplete draft");
         popup().querySelector<HTMLButtonElement>('[data-action="cancel"]').click(); await tick();
-        equal(start.value, "2026-11-10", "cancel preserves the original draft");
+        equal(start.value, "2026-11-", "cancel preserves the original draft");
         equal(transactions.length, beforeAutofill, "cancel never persists the draft");
         await open(start);
         if (source.frontend === "mobile") {
@@ -169,7 +170,7 @@ test("filter date dropdowns preserve endpoint semantics and isolate editor roots
         }
         await new Promise<void>(resolve => setTimeout(resolve, 400));
         equal(!!popup(), false, "Back or Escape closes only the date popup");
-        equal(start.value, "2026-11-10", "Back or Escape preserves the draft");
+        equal(start.value, "2026-11-", "Back or Escape preserves the draft");
         equal(transactions.length, beforeAutofill, "Back or Escape never saves");
         fire(start, "2026-11-11");
         fire(end, "2026-11-15");
@@ -181,14 +182,10 @@ test("filter date dropdowns preserve endpoint semantics and isolate editor roots
         equal((data.view.filters[0].value as any).date.isNotTime, true, "absolute filters are date-only");
         equal(transactions.at(-1).action, "setAttrViewFilters", "ordinary view uses its transaction");
         const beforeInvalid = transactions.length;
-        for (const value of ["2026-11-12", "2026-12-01"]) {
+        for (const value of ["2026-11-12", "2026-12-01", "2026-11-", "not a date"]) {
             fire(start, value);
-            equal(transactions.length, beforeInvalid, "step and range constraints cannot overwrite conditions");
+            equal(transactions.length, beforeInvalid, "step, range and incomplete dates cannot overwrite conditions");
         }
-        const clipboard = new DataTransfer();
-        clipboard.setData("text/plain", "2026-02-30");
-        start.dispatchEvent(new ClipboardEvent("paste", {clipboardData: clipboard, bubbles: true, cancelable: true}));
-        equal(transactions.length, beforeInvalid, "an invalid paste cannot overwrite conditions");
         fire(start, "");
         equal((data.view.filters[0].value as any).date.isNotEmpty, false, "explicitly clearing the date saves an empty endpoint");
         fire(start, "2026-11-11");

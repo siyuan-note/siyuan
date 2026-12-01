@@ -55,6 +55,39 @@
     gap: 8px;
   }
 
+  &__split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 auto;
+
+    > span,
+    > label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    [data-frontend="mobile"] & input,
+    [data-frontend="browser-mobile"] & input {
+      min-height: 44px;
+    }
+  }
+
+  &__split-date,
+  &__split-time {
+    flex: 1 1 calc(10ch + 16px);
+  }
+
   &__endpoint {
     margin-bottom: 8px;
     padding-inline: 8px;
@@ -220,19 +253,13 @@
     display: block;
   }
 
-  input {
-    width: 100%;
-    min-width: 0;
+  .date-picker__split {
     margin-top: 4px;
   }
 
   [data-frontend="mobile"] &,
   [data-frontend="browser-mobile"] & {
     width: 320px;
-
-    input {
-      min-height: 44px;
-    }
   }
 }
 

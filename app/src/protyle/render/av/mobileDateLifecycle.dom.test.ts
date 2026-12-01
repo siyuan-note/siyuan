@@ -164,24 +164,41 @@ test("mobile date panels settle after opening, preserve editing and release obse
         selected.click();
         equal(inputs[1].value, selected.dataset.date, "Calendar selection changes the active endpoint");
         const expectedDate = "2027-11-22";
-        const clipboardData = new DataTransfer();
-        clipboardData.setData("text/plain", "20271122");
-        inputs[1].dispatchEvent(new ClipboardEvent("paste", {clipboardData, bubbles: true, cancelable: true}));
+        inputs[1].value = "20271122";
+        inputs[1].dispatchEvent(new InputEvent("input", {bubbles: true, inputType: "insertFromPaste"}));
         equal(panel.menu.querySelector<HTMLButtonElement>('[aria-selected="true"] button[data-date]')?.dataset.date, expectedDate,
             "A pasted compact date immediately selects the end day in the mobile calendar");
         inputs[3].click();
         await settle("Enable time");
-        equal(inputs[0].type, "datetime-local", "Include time uses one native datetime field per endpoint");
-        equal(panel.menu.querySelectorAll('input[type="datetime-local"]').length, 2, "Both mobile endpoints use the combined field");
-        const initialDate = inputs[0].value.split("T")[0];
-        inputs[0].value = initialDate + "T12:34";
-        inputs[0].dispatchEvent(new Event("input", {bubbles: true}));
-        inputs[0].dispatchEvent(new Event("change", {bubbles: true}));
+        equal(inputs[0].dataset.datePickerType, "datetime-local", "Include time preserves datetime semantics");
+        equal(panel.menu.querySelectorAll(".date-picker__split").length, 2, "Time mode adds exactly one split per endpoint");
+        const time = panel.menu.querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
+        const split = inputs[0].closest(".date-picker__split");
+        inputs[0].classList.add("fn__none");
+        await settle("Hide datetime input");
+        equal(split.classList.contains("fn__none"), true, "Input hiding propagates to its split wrapper");
+        inputs[0].classList.remove("fn__none");
+        await settle("Restore datetime input");
+        equal(split.classList.contains("fn__none"), false, "Removing input hiding restores its split wrapper without an explicit update");
+        inputs[0].disabled = true;
+        await settle("Disable datetime input");
+        equal(time.disabled, true, "Disabled state reaches the split time input");
+        inputs[0].disabled = false;
+        inputs[0].readOnly = true;
+        await settle("Readonly datetime input");
+        equal(time.disabled, false, "Clearing disabled restores the split time input");
+        equal(time.readOnly, true, "Readonly state reaches the split time input");
+        inputs[0].readOnly = false;
+        await settle("Restore editable datetime input");
+        equal(time.readOnly, false, "Clearing readonly restores editing");
+        time.value = "12:34";
+        time.dispatchEvent(new Event("input", {bubbles: true}));
+        time.dispatchEvent(new Event("change", {bubbles: true}));
         await settle("Edit time");
-        equal(inputs[0].value, initialDate + "T12:34", "Editing time keeps it in the same input");
+        equal(modules.inline.getInlineDateValue(inputs[0]).endsWith("T12:34"), true, "Time draft remains connected to the original input");
         inputs[3].click();
         await settle("Disable time");
-        equal(inputs[0].type, "date", "Date-only mode restores native date segments");
+        equal(panel.menu.querySelectorAll(".date-picker__split").length, 0, "Date-only mode removes split controls");
         equal(inputs[1].value, expectedDate, "Time toggling preserves the selected end date");
         inputs[2].click();
         await settle("Disable end date");
@@ -205,7 +222,10 @@ test("mobile date panels settle after opening, preserve editing and release obse
         date.max = "9999-12-31";
         await settle("Restore date constraints");
         equal(date.getAttribute("aria-invalid"), "false", "Restored constraints clear invalid state");
-        equal(date.type, "date", "Changed constraints retain the installed native editor");
+        date.type = "date";
+        await settle("Restore raw native type");
+        equal(date.type, "text", "Native type mutations are rebound to internal text input");
+        equal(date.dataset.datePickerType, "date", "Rebinding retains native date semantics");
         date.closest(".date-picker__endpoint").setAttribute("hidden", "");
         await settle("Hide date ancestor");
         equal(constrained.menu.querySelectorAll(".date-picker__calendar").length, 0, "Hidden ancestors remove the unavailable calendar");
@@ -300,7 +320,9 @@ for (const viewport of [
             inputs[3].click();
             await settle();
             const withTime = [height(inputs[0]), height(inputs[1])];
+            const times = Array.from(current.menu.querySelectorAll<HTMLInputElement>('[data-date-picker-part="time"]')).map(height);
             measurements.withTime = withTime;
+            measurements.times = times;
             inputs[3].click();
             await settle();
             const restored = [height(inputs[0]), height(inputs[1])];
@@ -340,11 +362,11 @@ for (const viewport of [
             for (const index of [0, 1]) {
                 equal(withTime[index], dateOnly[index], `Time toggle keeps endpoint ${index} height; ${JSON.stringify(measurements)}`);
                 equal(restored[index], dateOnly[index], "Turning time off restores the same input height");
+                equal(times[index], dateOnly[index], "Date and time inputs have matching heights");
                 equal(lunarTimes[index], 28, "Lunar time keeps its existing input height");
-                equal(staticHeights[index], index === 0 ? 30 : 28, "Standalone inputs keep their shared native date or text field sizing");
+                equal(staticHeights[index], 28, "Standalone date and time inputs keep their existing heights");
+                equal(popupInputs[index], dateOnly[index], "Popup date and time fields follow the same sizing");
             }
-            equal(popupInputs.length, 1, "The popup has one combined input");
-            equal(popupInputs[0], dateOnly[0], "The popup datetime field follows the same sizing");
             if (mobile) { equal(dateOnly.every(value => value >= 44), true, "Mobile date inputs retain touch-sized controls"); }
             return "date input height cases passed " + JSON.stringify(measurements);
         }, sources, readFileSync("appearance/themes/daylight/theme.css", "utf8") +

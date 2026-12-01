@@ -24,7 +24,7 @@ import {
 } from "./list";
 import {highlightRender} from "../render/highlightRender";
 import {Constants} from "../../constants";
-import {renderFlashcardV2Badge} from "../../card/flashcardV2Badge";
+import {restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
 import {scrollCenter} from "../../util/highlightById";
 import {hideElements} from "../ui/hideElements";
 import {isIPad, setStorageVal} from "../util/compatibility";
@@ -128,6 +128,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         // 软换行前的正文保留为段落，渲染和光标定位使用实际生成的代码块。
         const codeElement = template.content.querySelector("wbr")?.closest<HTMLElement>('[data-type="NodeCodeBlock"]');
         blockElement.replaceWith(template.content);
+        restoreFlashcardV2Badges(blockElement, replacements);
         blockElement = codeElement || replacements[0];
         const languageElement = blockElement.querySelector(".protyle-action__language");
         if (languageElement) {
@@ -371,7 +372,6 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
     // 图片后的零宽空格前回车 https://github.com/siyuan-note/siyuan/issues/5690
     const enterElement = document.createElement("div");
     enterElement.innerHTML = protyle.lute.SpinBlockDOM(editableElement.parentElement.outerHTML);
-    const flashcardSource = blockElement.getAttribute(Constants.DATA_FLASHCARD_SOURCE);
     const doOperation: IOperation[] = [];
     const undoOperation: IOperation[] = [];
     let currentElement = blockElement;
@@ -381,10 +381,7 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         if (item.dataset.nodeId === id) {
             blockElement.before(item);
             blockElement.remove();
-            if (flashcardSource !== null) {
-                item.setAttribute(Constants.DATA_FLASHCARD_SOURCE, flashcardSource);
-                renderFlashcardV2Badge(item);
-            }
+            restoreFlashcardV2Badges(blockElement, [item]);
             item.setAttribute(Constants.ATTRIBUTE_EDITING, "true");
             doOperation.push({
                 action: "update",
@@ -448,9 +445,11 @@ export const enter = async (blockElement: HTMLElement, range: Range, protyle: IP
         currentElement.previousElementSibling.textContent.startsWith("[!") && parentHTML) {
         const calloutHTML = protyle.lute.SpinBlockDOM(parentElement.outerHTML);
         if (calloutHTML.indexOf('data-type="NodeCallout"') > -1) {
-            parentElement.insertAdjacentHTML("afterend", calloutHTML);
-            parentElement = parentElement.nextElementSibling as HTMLElement;
-            parentElement.previousElementSibling.remove();
+            const source = parentElement;
+            source.insertAdjacentHTML("afterend", calloutHTML);
+            parentElement = source.nextElementSibling as HTMLElement;
+            source.remove();
+            restoreFlashcardV2Badges(source, [parentElement]);
             mathRender(protyle.wysiwyg.element);
             updateTransaction(protyle, parentElement, parentHTML, undefined, undefined, {trackedRangeInsertion});
             focusByWbr(protyle.wysiwyg.element, range);
@@ -718,7 +717,12 @@ const listEnter = async (protyle: IProtyle, blockElement: HTMLElement, range: Ra
     // https://github.com/siyuan-note/siyuan/issues/3850
     // https://github.com/siyuan-note/siyuan/issues/6018
     // img 后有文字，在 img 后换行
-    editableElement.parentElement.outerHTML = protyle.lute.SpinBlockDOM(editableElement.parentElement.outerHTML);
+    const source = editableElement.parentElement;
+    const replacement = document.createElement("template");
+    replacement.innerHTML = protyle.lute.SpinBlockDOM(source.outerHTML);
+    const blocks = Array.from(replacement.content.children);
+    source.replaceWith(replacement.content);
+    restoreFlashcardV2Badges(source, blocks);
     blockRender(protyle, listItemElement);
     mathRender(listItemElement);
     processRender(listItemElement);

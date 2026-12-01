@@ -81,6 +81,28 @@ export const renderFlashcardV2Badges = (element: Element) => {
     element.querySelectorAll(sourceSelector).forEach(renderFlashcardV2Badge);
 };
 
+// 旧块与替换后的块仅按 ID 对应，拆分产生的新块不继承卡源标记。
+export const restoreFlashcardV2Badges = (source: Element, replacements: readonly Element[], acceptIncoming = false) => {
+    const attribute = Constants.DATA_FLASHCARD_SOURCE;
+    const marked = `[data-node-id][${attribute}]`;
+    const previous = new Map([source, ...source.querySelectorAll(marked)].filter(block => block.hasAttribute(attribute))
+        .map(block => [block.getAttribute("data-node-id"), block.getAttribute(attribute)]));
+    for (const replacement of replacements) {
+        const blocks = [replacement, ...replacement.querySelectorAll(previous.size ? "[data-node-id]" : marked)];
+        for (const block of blocks) {
+            const id = block.getAttribute("data-node-id");
+            if (!id || (acceptIncoming && block.hasAttribute(attribute))) { continue; }
+            if (previous.has(id)) {
+                block.setAttribute(attribute, previous.get(id));
+            } else if (block.hasAttribute(attribute) && (source.getAttribute("data-node-id") === id ||
+                source.querySelector(`[data-node-id="${CSS.escape(id)}"]`))) {
+                block.removeAttribute(attribute);
+            }
+        }
+    }
+    replacements.forEach(renderFlashcardV2Badges);
+};
+
 export const markFlashcardV2SourceBlock = (blockID: string, marked = true) => {
     const block = `[data-node-id="${CSS.escape(blockID)}"]`;
     document.querySelectorAll(`.protyle-title${block}, .protyle-wysiwyg ${block}`).forEach(element => {

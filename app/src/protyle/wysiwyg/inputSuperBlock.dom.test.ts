@@ -22,7 +22,7 @@ const browserCases = async (source: string) => {
         transaction: (_protyle: unknown, doOperations: IOperation[], undoOperations: IOperation[]) => {
             batches.push({doOperations, undoOperations});
         },
-        mathRender: noop, highlightRender: noop, hideElements: noop, blockRender: noop,
+        mathRender: noop, highlightRender: noop, hideElements: noop, blockRender: noop, restoreFlashcardV2Badges: noop,
         turnIntoTaskList: () => false, headingTurnIntoList: () => false,
         getBlockquoteContext: noop, isProtyleListItemFirstParagraph: () => false,
         normalizeSemanticInlineElements: noop,

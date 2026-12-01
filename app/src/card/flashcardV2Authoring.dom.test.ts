@@ -707,7 +707,8 @@ const overlappingBadgeCase = async (badgeSource: string, css: string) => {
     };
     const exports = {};
     new Function("exports", "require", badgeSource)(exports, (name: keyof typeof modules) => modules[name]);
-    const {handleFlashcardV2Badge, renderFlashcardV2Badges, markFlashcardV2SourceBlock} = exports as typeof import("./flashcardV2Badge");
+    const {handleFlashcardV2Badge, renderFlashcardV2Badges, markFlashcardV2SourceBlock, restoreFlashcardV2Badges} =
+        exports as typeof import("./flashcardV2Badge");
     const editor = document.querySelector<HTMLElement>(".protyle-wysiwyg");
     const list = editor.querySelector<HTMLElement>('[data-node-id="list"]');
     const first = editor.querySelector<HTMLElement>('[data-node-id="question"]');
@@ -739,7 +740,28 @@ const overlappingBadgeCase = async (badgeSource: string, css: string) => {
     await clickFirst();
     first.dataset.flashcardSource = "false";
     renderFlashcardV2Badges(first);
-    return {merged, split, mergedWithItem, remaining: labels(), combinedHit, splitHit, menus};
+    const remaining = labels();
+    const oldList = list;
+    const replacement = oldList.cloneNode(true) as HTMLElement;
+    replacement.querySelectorAll("[data-flashcard-source]").forEach(block => block.removeAttribute("data-flashcard-source"));
+    replacement.querySelectorAll("[data-flashcard-badge]").forEach(button => button.remove());
+    const firstItem = replacement.querySelector('[data-node-id="first-item"]');
+    const newParagraph = first.cloneNode(true) as HTMLElement;
+    newParagraph.dataset.nodeId = "new-paragraph";
+    newParagraph.removeAttribute("data-flashcard-source");
+    firstItem.appendChild(newParagraph);
+    oldList.replaceWith(replacement);
+    restoreFlashcardV2Badges(oldList, [replacement], true);
+    const restored = [firstItem.getAttribute("data-flashcard-source"),
+        newParagraph.getAttribute("data-flashcard-source"), ...labels().map(label => label[0])];
+
+    const current = replacement.querySelector('[data-node-id="question"]');
+    const oldSnapshot = current.cloneNode(true) as HTMLElement;
+    oldSnapshot.dataset.flashcardSource = "true";
+    current.replaceWith(oldSnapshot);
+    restoreFlashcardV2Badges(current, [oldSnapshot]);
+    const staleUndo = [oldSnapshot.dataset.flashcardSource, ...labels().map(label => label[0])];
+    return {merged, split, mergedWithItem, remaining, combinedHit, splitHit, menus, restored, staleUndo};
 };
 
 test("overlapping list badges expose one hit target and keep other rows independent", async () => {
@@ -752,6 +774,7 @@ test("overlapping list badges expose one hit target and keep other rows independ
         merged: [["Card sources on 2 blocks", "2"], ["Cards", ""]], split: [["Cards", ""], ["Cards", ""]],
         mergedWithItem: [["Card sources on 2 blocks", "2"], ["Cards", ""]], remaining: [["Cards", ""], ["Cards", ""]],
         combinedHit: true, splitHit: true, menus: [["list", "question"], ["question"], ["first-item", "question"]],
+        restored: ["true", null, "Cards", "Cards"], staleUndo: ["false", "Cards", "Cards"],
     });
 });
 

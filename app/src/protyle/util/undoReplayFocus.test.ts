@@ -41,6 +41,7 @@ const browserCases = async (source: string) => {
         restoreBlockSelectionModeState: noop,
         focusRestoredBlockSelectionMode: noop,
         processRender: noop,
+        restoreFlashcardV2Badges: noop,
         avRender: noop,
         blockRender: noop,
         highlightRender: (element: Element) => {

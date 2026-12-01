@@ -55,6 +55,7 @@ const browserCases = async (sources: Record<string, string>, snippets: Record<st
             protyle.transactions.push({doOperations, undoOperations}),
         cleanListMindmapHTML: (html: string) => html, cleanHeadingNumberHTML: (html: string) => html,
         cleanTableCellRichHTML: (html: string) => html, cleanBlockSelectionModeHTML: (html: string) => html,
+        restoreFlashcardV2Badges: () => {},
     };
     const evaluate = (source: string, names: string[]) => new Function(...Object.keys(deps), source +
         `\nreturn {${names.join(",")}};`)(...Object.values(deps));

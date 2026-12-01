@@ -573,7 +573,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     const inputTransactions: {forward: IOperation[], backward: IOperation[]}[] = [];
     const inputAPI = new Function("Constants", "dayjs", "transaction", "hideElements", "mathRender", "highlightRender",
         "normalizeInlineFontFamilyStyle", "getBlockquoteContext", "revealTabsForTarget",
-        "updateTransaction", "isMac", "isInIOS", "isOnlyMeta", "isNotCtrl", "isMobile", inputSource +
+        "updateTransaction", "isMac", "isInIOS", "isOnlyMeta", "isNotCtrl", "isMobile", "restoreFlashcardV2Badges", inputSource +
         "; return {input, configureListItemInput, listShortcut, ListHint};")(
         {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing", KEYCODELIST: {76: "L", 74: "J"}}, () => ({format: () => "20260922120000"}),
         (_protyle: IProtyle, forward: IOperation[], backward: IOperation[]) => inputTransactions.push({forward, backward}),
@@ -582,7 +582,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
             inputTransactions.push({forward: [{action: "update", id: block.dataset.nodeId, data: block.outerHTML}],
                 backward: [{action: "update", id: block.dataset.nodeId, data: before}]});
         }, () => false, () => false, (event: KeyboardEvent) => event.ctrlKey && !event.metaKey,
-        (event: KeyboardEvent) => !event.ctrlKey && !event.metaKey, () => false);
+        (event: KeyboardEvent) => !event.ctrlKey && !event.metaKey, () => false, () => {});
     window.siyuan = {config: {editor: {markdown: {}}, keymap: {editor: {insert: {
         list: {custom: "⌘J"}, "ordered-list": {custom: "⇧⌘J"}, check: {custom: "⌘L"}, quote: {custom: ""},
     }}}}, storage: {}} as unknown as typeof window.siyuan;

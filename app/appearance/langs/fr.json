@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Choisir un paquet",
+	"flashcardPreferredDeck": "Paquet préféré",
+	"flashcardReviewAll": "Réviser toutes les cartes",
 	"flashcardReplaceImage": "Remplacer l’image",
 	"flashcardImageAspectChanged": "Les proportions ont changé. Vérifiez la position des masques",
 	"flashcardReplaceImageShared": "Plusieurs sources de cartes utilisent cette image",

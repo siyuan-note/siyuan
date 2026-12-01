@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Выбрать колоду",
+	"flashcardPreferredDeck": "Предпочтительная колода",
+	"flashcardReviewAll": "Повторить все карточки",
 	"flashcardReplaceImage": "Заменить изображение",
 	"flashcardImageAspectChanged": "Пропорции изображения изменились. Проверьте расположение масок",
 	"flashcardReplaceImageShared": "Это изображение используется несколькими источниками карточек",

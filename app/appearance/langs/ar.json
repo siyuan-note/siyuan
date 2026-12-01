@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "اختيار رزمة بطاقات",
+	"flashcardPreferredDeck": "رزمة البطاقات المفضلة",
+	"flashcardReviewAll": "مراجعة جميع البطاقات",
 	"flashcardReplaceImage": "استبدال الصورة",
 	"flashcardImageAspectChanged": "تغيرت نسبة أبعاد الصورة؛ راجع مواضع الأقنعة",
 	"flashcardReplaceImageShared": "تستخدم عدة مصادر بطاقات هذه الصورة",

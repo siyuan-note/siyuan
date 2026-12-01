@@ -862,7 +862,7 @@ export const openCard = (app: App, selectReviewSet = false, openOnly = false) =>
             return;
         }
         if (selectReviewSet) {
-            openFlashcardV2ReviewPicker(app);
+            openFlashcardV2ReviewPicker(app, true);
         } else {
             openFlashcardV2ReviewSession(app, "", window.siyuan.languages.riffCard, {reviewMode: "normal"});
         }

@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Kies een stapel",
+	"flashcardPreferredDeck": "Voorkeursstapel",
+	"flashcardReviewAll": "Alle kaarten herhalen",
 	"flashcardReplaceImage": "Afbeelding vervangen",
 	"flashcardImageAspectChanged": "De beeldverhouding is gewijzigd. Controleer de posities van de maskers",
 	"flashcardReplaceImageShared": "Meerdere kaartbronnen gebruiken deze afbeelding",

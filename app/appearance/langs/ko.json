@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "카드 묶음 선택",
+	"flashcardPreferredDeck": "선호 카드 묶음",
+	"flashcardReviewAll": "모든 카드 복습",
 	"flashcardReplaceImage": "이미지 교체",
 	"flashcardImageAspectChanged": "이미지 비율이 바뀌었습니다. 가리개 위치를 확인하세요",
 	"flashcardReplaceImageShared": "여러 카드 원본에서 이 이미지를 사용합니다",

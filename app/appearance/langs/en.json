@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Choose deck",
+	"flashcardPreferredDeck": "Preferred deck",
+	"flashcardReviewAll": "Review all cards",
 	"flashcardReplaceImage": "Replace image",
 	"flashcardImageAspectChanged": "The aspect ratio changed. Check the mask positions",
 	"flashcardReplaceImageShared": "Several card sources use this image",

@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Pilih dek",
+	"flashcardPreferredDeck": "Dek pilihan",
+	"flashcardReviewAll": "Ulangi semua kartu",
 	"flashcardReplaceImage": "Ganti gambar",
 	"flashcardImageAspectChanged": "Rasio aspek berubah. Periksa posisi penutup",
 	"flashcardReplaceImageShared": "Beberapa sumber kartu memakai gambar ini",

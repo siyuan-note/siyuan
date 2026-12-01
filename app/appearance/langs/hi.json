@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "डेक चुनें",
+	"flashcardPreferredDeck": "पसंदीदा डेक",
+	"flashcardReviewAll": "सभी कार्ड दोहराएँ",
 	"flashcardReplaceImage": "छवि बदलें",
 	"flashcardImageAspectChanged": "छवि का अनुपात बदल गया है। मास्क की जगह जाँचें",
 	"flashcardReplaceImageShared": "इस छवि का उपयोग कई कार्ड स्रोतों में है",

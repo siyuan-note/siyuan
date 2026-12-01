@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Chọn bộ thẻ",
+	"flashcardPreferredDeck": "Bộ thẻ ưu tiên",
+	"flashcardReviewAll": "Ôn tất cả thẻ",
 	"flashcardReplaceImage": "Thay ảnh",
 	"flashcardImageAspectChanged": "Tỉ lệ ảnh đã thay đổi. Hãy kiểm tra vị trí các vùng che",
 	"flashcardReplaceImageShared": "Nhiều nguồn thẻ đang dùng ảnh này",

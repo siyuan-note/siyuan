@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "בחירת חפיסה",
+	"flashcardPreferredDeck": "חפיסה מועדפת",
+	"flashcardReviewAll": "סקירת כל הכרטיסיות",
 	"flashcardReplaceImage": "החלפת תמונה",
 	"flashcardImageAspectChanged": "יחס הממדים השתנה. יש לבדוק את מיקומי הכיסויים",
 	"flashcardReplaceImageShared": "כמה מקורות כרטיסים משתמשים בתמונה זו",

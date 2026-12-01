@@ -1843,7 +1843,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. On desktop, Open in New Tab keeps card management or statistics open while you switch documents. In a wide management view, use Save to save the current filters as a deck and Detect invalid flashcards to scan for invalid flashcards. In a narrow view, these actions are in More."
+					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. On desktop, right-click the flashcard icon on the toolbar to review all cards, choose decks, or open cards marked Edit later. Use Preferred deck in the same menu to choose the deck started by a left-click. A left-click opens the deck picker when no preferred deck is available. Open in New Tab keeps card management or statistics open while you switch documents. In a wide management view, use Save to save the current filters as a deck and Detect invalid flashcards to scan for invalid flashcards. In a narrow view, these actions are in More."
 				}
 			]
 		},

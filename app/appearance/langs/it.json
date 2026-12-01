@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Scegli mazzo",
+	"flashcardPreferredDeck": "Mazzo preferito",
+	"flashcardReviewAll": "Ripassa tutte le schede",
 	"flashcardReplaceImage": "Sostituisci immagine",
 	"flashcardImageAspectChanged": "Le proporzioni sono cambiate. Controlla la posizione delle maschere",
 	"flashcardReplaceImageShared": "Più sorgenti di schede usano questa immagine",

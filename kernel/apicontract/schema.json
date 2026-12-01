@@ -53679,6 +53679,16 @@
             }
           ]
         },
+        "preferredReviewSetID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "requestRetention": {
           "anyOf": [
             {
@@ -59524,6 +59534,9 @@
         "openMode": {
           "type": "integer"
         },
+        "preferredReviewSetID": {
+          "type": "string"
+        },
         "requestRetention": {
           "type": "number"
         },
@@ -59556,6 +59569,7 @@
         "maximumInterval",
         "newCardLimit",
         "openMode",
+        "preferredReviewSetID",
         "requestRetention",
         "reviewCardLimit",
         "reviewMode",
@@ -59682,6 +59696,16 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preferredReviewSetID": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"

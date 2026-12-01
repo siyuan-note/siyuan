@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Kartenstapel wählen",
+	"flashcardPreferredDeck": "Bevorzugter Kartenstapel",
+	"flashcardReviewAll": "Alle Karten wiederholen",
 	"flashcardReplaceImage": "Bild ersetzen",
 	"flashcardImageAspectChanged": "Das Seitenverhältnis hat sich geändert. Prüfe die Position der Masken",
 	"flashcardReplaceImageShared": "Mehrere Kartenquellen verwenden dieses Bild",

@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Escolher baralho",
+	"flashcardPreferredDeck": "Baralho preferido",
+	"flashcardReviewAll": "Revisar todos os cartões",
 	"flashcardReplaceImage": "Substituir imagem",
 	"flashcardImageAspectChanged": "A proporção da imagem mudou. Confira a posição das máscaras",
 	"flashcardReplaceImageShared": "Várias fontes de cartões usam esta imagem",

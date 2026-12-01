@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Vybrať balíček",
+	"flashcardPreferredDeck": "Preferovaný balíček",
+	"flashcardReviewAll": "Zopakovať všetky kartičky",
 	"flashcardReplaceImage": "Nahradiť obrázok",
 	"flashcardImageAspectChanged": "Pomer strán sa zmenil. Skontrolujte polohu masiek",
 	"flashcardReplaceImageShared": "Tento obrázok používa viacero zdrojov kariet",

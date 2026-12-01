@@ -1135,6 +1135,8 @@ declare namespace Config {
         ankiConnectNotebook: string;
         /** 新建图片遮挡卡复习时是否显示其他遮挡区域，默认为 false。 */
         showOtherImageMasks: boolean;
+        /** 顶栏左键直接复习的卡包 ID，空值时打开卡包选择器。 */
+        preferredReviewSetID?: string;
         /** 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
         openMode: number;
         /**

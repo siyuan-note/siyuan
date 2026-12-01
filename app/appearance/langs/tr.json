@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Deste seç",
+	"flashcardPreferredDeck": "Tercih edilen deste",
+	"flashcardReviewAll": "Tüm kartları tekrar et",
 	"flashcardReplaceImage": "Görseli değiştir",
 	"flashcardImageAspectChanged": "En boy oranı değişti. Maske konumlarını kontrol edin",
 	"flashcardReplaceImageShared": "Bu görseli birden fazla kart kaynağı kullanıyor",

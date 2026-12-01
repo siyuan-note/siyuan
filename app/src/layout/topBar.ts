@@ -29,6 +29,7 @@ import {commandPanel} from "../boot/globalEvent/command/panel";
 import {openTopBarMenu} from "../plugin/openTopBarMenu";
 import {newDailyNote} from "../util/mount";
 import {openCard} from "../card/openCard";
+import {openFlashcardV2ToolbarMenu} from "../card/flashcardV2";
 import {getWorkspaceName, setTitle} from "../util/processTitle";
 import {bindTopBarDrag} from "./topBarDrag";
 import {
@@ -323,6 +324,14 @@ ${isInMobileApp() ? `<div id="barExit" data-topbar-entry="barExit" class="ft__er
                 break;
             }
             target = target.parentElement;
+        }
+    });
+    toolbarElement.addEventListener("contextmenu", event => {
+        const anchor = (event.target as HTMLElement).closest<HTMLElement>("#barRiffCard");
+        if (anchor) {
+            event.preventDefault();
+            event.stopPropagation();
+            openFlashcardV2ToolbarMenu(app, anchor);
         }
     });
     const barSyncElement = toolbarElement.querySelector("#barSync");

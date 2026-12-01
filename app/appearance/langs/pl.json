@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Wybierz talię",
+	"flashcardPreferredDeck": "Preferowana talia",
+	"flashcardReviewAll": "Powtórz wszystkie fiszki",
 	"flashcardReplaceImage": "Zastąp obraz",
 	"flashcardImageAspectChanged": "Proporcje obrazu się zmieniły. Sprawdź położenie masek",
 	"flashcardReplaceImageShared": "Kilka źródeł fiszek używa tego obrazu",

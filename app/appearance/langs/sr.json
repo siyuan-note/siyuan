@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Изабери шпил",
+	"flashcardPreferredDeck": "Пожељни шпил",
+	"flashcardReviewAll": "Понови све картице",
 	"flashcardReplaceImage": "Замени слику",
 	"flashcardImageAspectChanged": "Однос страница се променио. Провери положај маски",
 	"flashcardReplaceImageShared": "Ову слику користи више извора картица",

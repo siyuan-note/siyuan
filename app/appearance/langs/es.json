@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "Elegir mazo",
+	"flashcardPreferredDeck": "Mazo preferido",
+	"flashcardReviewAll": "Repasar todas las tarjetas",
 	"flashcardReplaceImage": "Reemplazar imagen",
 	"flashcardImageAspectChanged": "Cambió la relación de aspecto. Revisa la posición de las máscaras",
 	"flashcardReplaceImageShared": "Varias fuentes de tarjetas usan esta imagen",

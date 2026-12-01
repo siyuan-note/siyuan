@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "เลือกสำรับ",
+	"flashcardPreferredDeck": "สำรับที่ต้องการ",
+	"flashcardReviewAll": "ทบทวนบัตรทั้งหมด",
 	"flashcardReplaceImage": "แทนที่รูปภาพ",
 	"flashcardImageAspectChanged": "สัดส่วนภาพเปลี่ยนไป โปรดตรวจสอบตำแหน่งส่วนปิดบัง",
 	"flashcardReplaceImageShared": "แหล่งที่มาของบัตรคำหลายแห่งใช้รูปภาพนี้",

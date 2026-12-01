@@ -1,4 +1,7 @@
 {
+	"flashcardChooseDeck": "选择卡包",
+	"flashcardPreferredDeck": "首选卡包",
+	"flashcardReviewAll": "全部复习",
 	"flashcardReplaceImage": "替换图片",
 	"flashcardImageAspectChanged": "图片宽高比已变化，请检查遮挡框位置",
 	"flashcardReplaceImageShared": "这张图片关联了多个卡源，暂时无法替换",

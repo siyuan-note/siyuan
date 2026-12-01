@@ -170,7 +170,7 @@ test("draft renderer consumes its snapshot without model, block, context, or ses
     const previewFlashcardV2Image = () => {};
     const node = () => ({
         innerHTML: "", className: "", textContent: "",
-        classList: {add() {}, remove() {}},
+        classList: {add() {}, remove() {}, toggle(_className: string, force: boolean) { return force; }},
         querySelector: (): {focus: () => void} => node(),
         querySelectorAll: () => [] as never[],
         appendChild() {}, insertAdjacentHTML() {}, remove() {}, replaceChildren() {}, focus() {},

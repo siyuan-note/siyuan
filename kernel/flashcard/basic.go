@@ -248,7 +248,11 @@ func (store *Store) UpdateBasicSourceDirection(ctx context.Context,
 			if !stateFound || stateRevision.Deleted {
 				return BasicSourceResult{}, fmt.Errorf("flashcard [%s] has no active review state", cardID)
 			}
-			if card.GenerationStatus == desiredStatus {
+			removed, err := store.projection.cardRemovedByUser(ctx, card)
+			if err != nil {
+				return BasicSourceResult{}, err
+			}
+			if removed || card.GenerationStatus == desiredStatus {
 				result.Cards.Unchanged = append(result.Cards.Unchanged, cardID)
 				continue
 			}

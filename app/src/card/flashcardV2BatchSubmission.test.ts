@@ -17,7 +17,7 @@ const harness = () => {
     let errors = 0;
     const requests: Array<{payload: Record<string, unknown>, complete: (saved: boolean, msg?: string) => void}> = [];
     const messages: string[] = [];
-    const confirms: Array<{accept: () => void, cancel: () => void}> = [];
+    const confirms: Array<{accept: () => void, cancel: () => void; title?: string; text?: string; isDelete?: boolean}> = [];
     const owner: {batchPending?: symbol, refreshBatch?: () => void} = {};
     const element = {isConnected: true, dataset: {dialogClosing: "false"}};
     const signal = {aborted: false};
@@ -26,10 +26,12 @@ const harness = () => {
         owner, dialog: {element}, listenerOptions: {signal}, selectedCardIDs,
         cards: [{card: {id: "a"}}, {card: {id: "b"}}], batchAction: "setFlag:2", type: "batchApply",
         genUUID: () => `operation-${++serial}`, Date, Symbol, escapeHtml,
-        window: {siyuan: {languages: {reset: "reset", resetCardTip: "Reset ${x}", flashcardSaveFailed: "failed"}}},
+        window: {siyuan: {languages: {reset: "reset", resetCardTip: "Reset ${x}", flashcardSaveFailed: "failed",
+            removeCard: "Remove flashcard", selected: "Selected"}}},
         reloadPage: () => { refreshed++; }, showMessage: (message: string) => { errors++; messages.push(message); },
-        confirmDialog: ({confirm, cancel}: {confirm: () => void, cancel: () => void}) => {
-            confirms.push({accept: confirm, cancel});
+        confirmDialog: ({confirm, cancel, title, text, isDelete}: {confirm: () => void; cancel: () => void;
+            title?: string; text?: string; isDelete?: boolean}) => {
+            confirms.push({accept: confirm, cancel, title, text, isDelete});
         },
         withFetchTimeout: (request: () => Promise<unknown>, _signal: unknown, timeout: number) => {
             assert.equal(timeout, 30000);
@@ -201,4 +203,24 @@ test("server failure displays its specific message once and escapes markup", asy
     await tick();
     assert.deepEqual(h.messages, [escapeHtml("Invalid <preset>")]);
     assert.equal(h.owner.batchPending, undefined);
+});
+
+test("removing cards asks for confirmation and only submits the checked card IDs", async () => {
+    const h = harness();
+    h.context.batchAction = "remove";
+    h.selectedCardIDs.delete("b");
+    h.apply();
+    assert.equal(h.requests.length, 0);
+    assert.equal(h.confirms[0].title, "Remove flashcard");
+    assert.equal(h.confirms[0].text, "Selected 1");
+    assert.equal(h.confirms[0].isDelete, true);
+    h.confirms[0].cancel();
+    assert.equal(h.requests.length, 0);
+    h.apply();
+    h.confirms[1].accept();
+    assert.equal(h.requests[0].payload.action, "remove");
+    assert.deepEqual(Array.from(h.requests[0].payload.cardIDs as string[]), ["a"]);
+    h.requests[0].complete(true);
+    await tick();
+    assert.equal(h.refreshed(), 1);
 });

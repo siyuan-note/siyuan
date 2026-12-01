@@ -212,3 +212,77 @@ func TestDeleteReviewSetPreservesCardsAndCompletedSessionHistory(t *testing.T) {
 		t.Fatalf("review set deletion removed completed session history: found=%v err=%v", found, err)
 	}
 }
+
+func TestManageCardsRemovesOnlySelectedCardsAndKeepsReviewData(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	source := testGenerationSource("source-batch-remove", "schema-batch-remove", "qa", json.RawMessage("{}"))
+	source.DefaultPresetID = "preset-batch-remove"
+	templates := []string{"first-template", "second-template", "third-template"}
+	applyGenerationEntities(t, ctx, store, "setup-batch-remove", 100,
+		testGenerationSchema(source.SchemaID, templates),
+		testGenerationTemplate(templates[0], source.SchemaID, GenerationStatic, "forward", true),
+		testGenerationTemplate(templates[1], source.SchemaID, GenerationStatic, "reverse", true),
+		testGenerationTemplate(templates[2], source.SchemaID, GenerationStatic, "other", true), source,
+		testSchedulerPreset(source.DefaultPresetID, false, false))
+	if _, err := store.ReconcileSourceCards(ctx, "generate-batch-remove", source.ID, 100); err != nil {
+		t.Fatal(err)
+	}
+	first := GeneratedCardID(source.ID, templates[0], "forward")
+	second := GeneratedCardID(source.ID, templates[1], "reverse")
+	sibling := GeneratedCardID(source.ID, templates[2], "other")
+	readRevision := func(entityType EntityType, id string) EntityRevision {
+		t.Helper()
+		revision, found, err := store.Projection().CurrentEntity(ctx, entityType, id)
+		if err != nil || !found {
+			t.Fatalf("missing %s %s: %v", entityType, id, err)
+		}
+		return revision
+	}
+	setReviewStateForTest(t, ctx, store, "prepare-remove", first, 110, 1000, 3)
+	beforeReview := readRevision(EntityReviewState, first)
+	beforeSibling := readRevision(EntityCard, sibling)
+	beforeSource := readRevision(EntityCardSource, source.ID)
+	flag := CardManagementRequest{OperationID: "flag-before-remove", CardIDs: []string{first},
+		Action: CardActionSetFlag, ChangedAt: 120, Flag: 2}
+	if _, err := store.ManageCards(ctx, flag); err != nil {
+		t.Fatal(err)
+	}
+	remove := CardManagementRequest{OperationID: "remove-selected", CardIDs: []string{first, second},
+		Action: CardActionRemove, ChangedAt: 130}
+	result, err := store.ManageCards(ctx, remove)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(result.Cards) != 2 || len(result.States) != 0 || len(result.Events) != 2 {
+		t.Fatalf("unexpected batch removal result: %#v", result)
+	}
+	retry, err := store.ManageCards(ctx, remove)
+	if err != nil || retry.Batch.BatchID != result.Batch.BatchID {
+		t.Fatalf("removal retry changed the batch: %#v, %v", retry, err)
+	}
+	if _, err = store.ReconcileSourceCards(ctx, "regenerate-after-remove", source.ID, 140); err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range remove.CardIDs {
+		var card Card
+		revision := readRevision(EntityCard, id)
+		if err = decodeStrictJSON(revision.Payload, &card); err != nil || card.GenerationStatus != GenerationDeleted {
+			t.Fatalf("removed card returned after regeneration: %#v, %v", card, err)
+		}
+	}
+	if readRevision(EntityCard, sibling).RevisionID != beforeSibling.RevisionID ||
+		readRevision(EntityCardSource, source.ID).RevisionID != beforeSource.RevisionID ||
+		readRevision(EntityReviewState, first).RevisionID != beforeReview.RevisionID {
+		t.Fatal("removal changed the sibling, source or review state")
+	}
+	cards, err := store.Projection().SearchCards(ctx, nil, CardSearchOptions{Now: 140})
+	if err != nil || len(cards) != 1 || cards[0].Card.ID != sibling {
+		t.Fatalf("default search did not keep exactly the unchecked card: %#v, %v", cards, err)
+	}
+	history, err := store.Projection().CardHistory(ctx, first, 0, 0)
+	if err != nil || len(history) != 2 {
+		t.Fatalf("the existing card history and new removal event were not both retained: %#v, %v", history, err)
+	}
+}

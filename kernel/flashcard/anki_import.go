@@ -589,6 +589,13 @@ func (store *Store) importAnkiNote(ctx context.Context, request AnkiImportReques
 			card.PresetOverrideID = preserved.PresetOverrideID
 			card.PriorityOverride = preserved.PriorityOverride
 			card.EditLater = preserved.EditLater
+			removed, err := store.projection.cardRemovedByUser(ctx, preserved)
+			if err != nil {
+				return false, 0, 0, err
+			}
+			if removed {
+				card.GenerationStatus = GenerationDeleted
+			}
 			if !sameEntityPayload(preserved, card) {
 				card.UpdatedAt = request.ImportedAt
 			}

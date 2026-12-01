@@ -448,6 +448,13 @@ func (store *Store) reconcileSourceChanges(ctx context.Context, operationID stri
 			card.PresetOverrideID = current.PresetOverrideID
 			card.PriorityOverride = current.PriorityOverride
 			card.EditLater = current.EditLater
+			removed, err := store.projection.cardRemovedByUser(ctx, current)
+			if err != nil {
+				return nil, ReconcileResult{}, err
+			}
+			if removed {
+				card.GenerationStatus = GenerationDeleted
+			}
 			stateRevision, stateFound, stateErr := store.projection.CurrentEntity(ctx, EntityReviewState, card.ID)
 			if stateErr != nil {
 				return nil, ReconcileResult{}, stateErr
@@ -527,7 +534,13 @@ func (store *Store) reconcileSourceChanges(ctx context.Context, operationID stri
 		}
 		status := GenerationDeleted
 		if _, disabled := disabledTemplates[card.TemplateID]; disabled {
-			status = GenerationDisabledByTemplate
+			removed, err := store.projection.cardRemovedByUser(ctx, card)
+			if err != nil {
+				return nil, ReconcileResult{}, err
+			}
+			if !removed {
+				status = GenerationDisabledByTemplate
+			}
 		}
 		if card.GenerationStatus == status {
 			result.Unchanged = append(result.Unchanged, card.ID)

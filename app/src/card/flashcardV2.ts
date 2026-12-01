@@ -2744,6 +2744,9 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         ...managementOptions.presets.map(preset => option("setPreset:" + preset.id, preset.name))]});
                     menu.addItem({label: lang.flashcardPriority, submenu: ["", "exam", "learning", "retaining", "paused"]
                         .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
+                    if (!window.siyuan.config.readonly) {
+                        menu.addItem({...option("remove", lang.removeCard), icon: "iconTrashcan"});
+                    }
                     menu.addSeparator();
                     menu.addItem({label: lang.cancel, click: () => {
                         selectedCardIDs.clear();
@@ -3167,6 +3170,15 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         confirmDialog({
                             title: window.siyuan.languages.reset,
                             text: window.siyuan.languages.resetCardTip.replace("${x}", selected.length.toString()),
+                            confirm: () => { void execute(); },
+                            cancel: release,
+                        });
+                    } else if (action === "remove") {
+                        confirmDialog({
+                            title: window.siyuan.languages.removeCard,
+                            text: `${escapeHtml(window.siyuan.languages.selected)} ${selected.length}`,
+                            confirmLabel: window.siyuan.languages.removeCard,
+                            isDelete: true,
                             confirm: () => { void execute(); },
                             cancel: release,
                         });

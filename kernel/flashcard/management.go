@@ -24,6 +24,7 @@ const (
 	CardActionSetPreset   = "setPreset"
 	CardActionSetPriority = "setPriority"
 	CardActionEditLater   = "editLater"
+	CardActionRemove      = "remove"
 )
 
 // CardManagementRequest 描述一个可以批量、安全重试的单卡管理操作。
@@ -59,7 +60,7 @@ type CardManagementResult struct {
 	Events []Event                `json:"events"`
 }
 
-// ManageCards 原子执行暂停、埋藏、重置、改期、旗标、预设、优先级或稍后编辑操作。
+// ManageCards 原子执行选定的闪卡管理操作。
 func (store *Store) ManageCards(ctx context.Context, request CardManagementRequest) (CardManagementResult, error) {
 	store.mu.Lock()
 	defer store.mu.Unlock()
@@ -192,7 +193,7 @@ func (request *CardManagementRequest) validate() error {
 		seen[cardID] = struct{}{}
 	}
 	switch request.Action {
-	case CardActionSuspend, CardActionResume, CardActionUnbury, CardActionReset, CardActionEditLater:
+	case CardActionSuspend, CardActionResume, CardActionUnbury, CardActionReset, CardActionEditLater, CardActionRemove:
 	case CardActionBury:
 		if request.BuriedUntil <= request.ChangedAt || strings.TrimSpace(request.Reason) == "" {
 			return errors.New("burying a flashcard requires a future time and reason")
@@ -271,6 +272,12 @@ func applyCardManagementAction(card *Card, state *ReviewState, request CardManag
 	case CardActionSetPriority:
 		card.PriorityOverride = request.Priority
 		return true, false, nil
+	case CardActionRemove:
+		if card.GenerationStatus == GenerationDeleted {
+			return false, false, nil
+		}
+		card.GenerationStatus = GenerationDeleted
+		return true, false, nil
 	case CardActionEditLater:
 		if card.EditLater != nil {
 			return false, false, nil
@@ -280,6 +287,18 @@ func applyCardManagementAction(card *Card, state *ReviewState, request CardManag
 	default:
 		return false, false, fmt.Errorf("unsupported flashcard management action [%s]", request.Action)
 	}
+}
+
+func (projection *Projection) cardRemovedByUser(ctx context.Context, card Card) (bool, error) {
+	if card.GenerationStatus != GenerationDeleted {
+		return false, nil
+	}
+	var removed bool
+	err := projection.db.QueryRowContext(ctx, `SELECT EXISTS (
+		SELECT 1 FROM events
+		WHERE entity_id = ? AND event_type = ? AND json_extract(payload, '$.action') = ?
+	)`, card.ID, EventCardStateChanged, CardActionRemove).Scan(&removed)
+	return removed, err
 }
 
 func cardManagementResultFromBatch(batch OperationBatch,

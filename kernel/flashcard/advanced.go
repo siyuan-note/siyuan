@@ -406,6 +406,13 @@ func (store *Store) advancedCardMutations(ctx context.Context, request AdvancedS
 			card.ID, card.CreatedAt, card.Flag = current.ID, current.CreatedAt, current.Flag
 			card.PresetOverrideID, card.PriorityOverride = current.PresetOverrideID, current.PriorityOverride
 			card.EditLater = current.EditLater
+			removed, err := store.projection.cardRemovedByUser(ctx, current)
+			if err != nil {
+				return nil, ReconcileResult{}, err
+			}
+			if removed {
+				card.GenerationStatus = GenerationDeleted
+			}
 			state, stateFound, stateErr := store.projection.CurrentEntity(ctx, EntityReviewState, card.ID)
 			if stateErr != nil || !stateFound || state.Deleted {
 				if stateErr != nil {

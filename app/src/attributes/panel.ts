@@ -5,10 +5,19 @@ import {makeButton, openAttributeLibrary, labeledControl, selectControl, textCon
 import {fetchSyncPost} from "../util/fetch";
 import {transaction} from "../protyle/wysiwyg/transaction";
 import {getCellValueText} from "../protyle/render/av/cell";
-import {getAVRichTextBlockDOM, serializeAVRichTextBlockDOM} from "../protyle/render/av/richText";
+import {getAVRichTextBlockDOM, getAVRichTextLute, serializeAVRichTextBlockDOM} from "../protyle/render/av/richText";
 import {createAVRichTextValue} from "../protyle/render/av/richTextValue";
 import {showMessage} from "../dialog/message";
 import {escapeHtmlTextAndAttr} from "../util/escape";
+
+const editableMarkdown = (source: string) => {
+    const markdown = getAVRichTextLute().BlockDOM2StdMd(getAVRichTextBlockDOM(source)).trimEnd();
+    // 普通 Markdown 能完整还原原有标记时才用于编辑，保留行内备注、样式等扩展语法。
+    if (markdown === source || serializeAVRichTextBlockDOM(getAVRichTextBlockDOM(markdown)).markdown === source) {
+        return markdown;
+    }
+    return source;
+};
 
 export const valueEditor = (parent: HTMLElement, field: AttributeField, raw: string): (() => string) => {
     const lang = window.siyuan.languages;
@@ -20,9 +29,11 @@ export const valueEditor = (parent: HTMLElement, field: AttributeField, raw: str
         rich.checked = Boolean(data?.rich);
         const input = document.createElement("textarea");
         input.className = "b3-text-field fn__block";
-        input.value = data?.rich?.content ?? data?.content ?? "";
+        const initialValue = data?.rich?.content ? editableMarkdown(data.rich.content) : data?.content ?? "";
+        input.value = initialValue;
         parent.append(input);
         return () => {
+            if (rich.checked === Boolean(data?.rich) && input.value === initialValue) return raw;
             if (!input.value) return "";
             if (!rich.checked) return JSON.stringify({content: input.value});
             const {markdown, plainText} = serializeAVRichTextBlockDOM(getAVRichTextBlockDOM(input.value));

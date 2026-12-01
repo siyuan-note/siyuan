@@ -37,6 +37,26 @@ const runCases = (sources) => {
         return dependencies[name];
     };
     const richText = load("./richText");
+    dependencies["../protyle/render/av/richText"] = richText;
+    dependencies["../protyle/render/av/richTextValue"] = load("./richTextValue");
+    const {valueEditor} = load("./panel");
+    for (const [source, editable] of [
+        ["**bold**", "**bold**"],
+        ['<span data-type="inline-memo" data-inline-memo-content="remember">note</span>', undefined],
+    ]) {
+        const {markdown, plainText} = richText.serializeAVRichTextBlockDOM(richText.getAVRichTextBlockDOM(source));
+        const raw = JSON.stringify({content: plainText, rich: {spec: 1, format: "kramdown", content: markdown}});
+        const parent = document.createElement("div");
+        const read = valueEditor(parent, {type: "text"}, raw);
+        const input = parent.querySelector("textarea");
+        if (editable) check.equal(input.value, editable);
+        check.equal(read(), raw);
+        input.value += "!";
+        const saved = JSON.parse(read());
+        check.equal(saved.content, plainText + "!");
+        check.ok(saved.rich.content.includes(markdown), saved.rich.content);
+        if (!editable) check.match(saved.rich.content, /remember/);
+    }
     for (const [source, starts] of [
         ["2. second\n3. third", [2]],
         ["0. zero\n1. first", [0]],
@@ -77,8 +97,10 @@ const runElectron = async () => {
         const ts = require("typescript");
         const {parse} = require("ifdef-loader/preprocessor");
         for (const mobile of [false, true]) {
-            const sources = Object.fromEntries(["richText", "richTextValue"].map(name => ["./" + name,
-                ts.transpileModule(parse(readFileSync(path.join(__dirname, `../src/protyle/render/av/${name}.ts`), "utf8"),
+            const modules = {"./richText": "protyle/render/av/richText", "./richTextValue": "protyle/render/av/richTextValue",
+                "./panel": "attributes/panel", "./library": "attributes/library"};
+            const sources = Object.fromEntries(Object.entries(modules).map(([name, file]) => [name,
+                ts.transpileModule(parse(readFileSync(path.join(__dirname, `../src/${file}.ts`), "utf8"),
                     {MOBILE: mobile, BROWSER: true}, false, true), {
                     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
                 }).outputText]));
@@ -107,7 +129,7 @@ if (process.versions.electron && process.type === "browser") {
         require("electron").app.exit(1);
     });
 } else {
-    require("node:test").it("preserves database rich text list starts on desktop and mobile", {
+    require("node:test").it("preserves database rich text list starts and global field Markdown on desktop and mobile", {
         skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
         timeout: 45000,
     }, async () => {

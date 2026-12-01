@@ -1536,12 +1536,34 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
 
         // 闪卡长按 Esc 光标定位到闪卡按钮上 https://github.com/siyuan-note/siyuan/issues/12989
         // https://github.com/siyuan-note/siyuan/issues/14730
-        if (event.repeat && document.activeElement && hasClosestByClassName(document.activeElement, "card__action")) {
+        if (event.repeat && document.activeElement &&
+            (hasClosestByClassName(document.activeElement, "card__action") ||
+                document.activeElement.matches('.card__v2-session [data-type="review-fullscreen"]'))) {
             return;
         }
 
-        if (window.siyuan.dialogs.length > 0) {
-            window.siyuan.dialogs[window.siyuan.dialogs.length - 1].destroy();
+        const topDialog = window.siyuan.dialogs[window.siyuan.dialogs.length - 1];
+        const fullscreenReview = (topDialog?.element || document).querySelector(".card__v2-session.fullscreen");
+        if (fullscreenReview && !fullscreenReview.closest(".fn__none, [hidden]") &&
+            !fullscreenReview.classList.contains("card__v2-session--editing")) {
+            const toggle = fullscreenReview.querySelector<HTMLButtonElement>('[data-type="review-fullscreen"]');
+            if (toggle) {
+                if (!event.repeat) {
+                    const panel = [...window.siyuan.blockPanels].reverse().find(item => item.targetElement &&
+                        fullscreenReview.contains(item.targetElement) && item.element.getAttribute("data-pin") === "false");
+                    if (panel) {
+                        panel.destroy();
+                    } else {
+                        toggle.click();
+                        toggle.focus({preventScroll: true});
+                    }
+                }
+                event.preventDefault();
+                return;
+            }
+        }
+        if (topDialog) {
+            topDialog.destroy();
             return;
         }
 

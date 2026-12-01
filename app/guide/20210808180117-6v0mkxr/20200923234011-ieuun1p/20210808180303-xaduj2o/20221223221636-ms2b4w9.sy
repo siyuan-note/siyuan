@@ -1994,7 +1994,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "During image review, choose “Uncover other areas” to uncover other groups. The current group stays covered until you reveal it. Use the zoom controls or hold Ctrl (Command on Mac) while scrolling to zoom in place, then drag to pan. On desktop, click the fitted image to enter full screen and press Esc to exit. Use Space to reveal and the number keys to rate. Auto-focus remembers your last choice on this device."
+					"Data": "During image review, choose “Uncover other areas” to uncover other groups. The current group stays covered until you reveal it. Use the zoom controls or hold Ctrl (Command on Mac) while scrolling to zoom in place, then drag to pan. On desktop, click the fitted image to enter full screen and press Esc to exit and reset manual zoom. A thin outline marks the area you just revealed. Use Space to reveal and the number keys to rate. Auto-focus remembers your last choice on this device."
 				}
 			]
 		},

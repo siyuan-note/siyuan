@@ -467,12 +467,22 @@
     &--revealed {
       background-color: transparent;
       border-color: transparent;
-      animation: flashcard-reveal-target 1.4s ease-out both;
-
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
     }
+
+    &--located {
+      border: 1px dashed var(--b3-theme-primary);
+    }
+  }
+
+  &__v2-image-outline-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--b3-theme-primary);
+    stroke-dasharray: 3 2;
+    pointer-events: none;
   }
 
   &__v2-image-mask-label {
@@ -492,7 +502,6 @@
     display: block;
     position: relative;
     overflow: hidden;
-    margin: 0 auto;
 
     > .card__v2-image-occlusion {
       position: absolute;
@@ -505,38 +514,38 @@
     }
   }
 
+  &__v2-image-review-frame {
+    display: block;
+    container: flashcard-image-review / inline-size;
+    min-width: 0;
+  }
+
+  &__v2-image-review-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
   &__v2-image-review-controls {
     display: flex;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 8px 0;
-
-    &[data-image-review-controls] {
-      gap: 4px;
-      justify-content: flex-end;
-    }
-  }
-
-  @container flashcard-review (min-width: 640px) {
-    .card__v2-image-review-frame {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: start;
-      gap: 8px;
-    }
+    gap: 4px;
+    line-height: normal;
   }
 
   &__v2-image-review-scroll {
-    display: block;
+    display: flex;
+    flex-direction: column;
     position: relative;
     max-width: 100%;
     overflow: auto;
 
+    height: var(--card-image-height, 48dvh);
+
     &[data-image-focused],
     &[data-image-review-live] {
-      height: var(--card-image-height);
-
       > .card__v2-image-occlusion {
         max-width: none;
 
@@ -555,10 +564,12 @@
         touch-action: none;
       }
 
-      > .card__v2-image-occlusion {
-        display: table;
-        margin: 0 auto;
-      }
+    }
+
+    > .card__v2-image-occlusion,
+    > .card__v2-image-review-region {
+      flex: none;
+      margin: auto;
     }
   }
 
@@ -567,9 +578,21 @@
     flex-direction: column;
     min-height: 0;
     flex: 1;
+
+    > .card__v2-image-review-frame {
+      flex: 1;
+      min-height: 0;
+
+      > .card__v2-image-review-layout {
+        height: 100%;
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
+    }
   }
 
   &__v2-image-preview-scroll {
+    display: flex;
+    flex-direction: column;
     position: relative;
     flex: 1;
     min-height: 0;
@@ -577,9 +600,10 @@
     overscroll-behavior: contain;
     touch-action: none;
 
-    > .card__v2-image-occlusion {
-      display: table;
-      margin: 0 auto;
+    > .card__v2-image-occlusion,
+    > .card__v2-image-review-region {
+      flex: none;
+      margin: auto;
       max-width: none;
 
       > img {
@@ -1867,15 +1891,17 @@
   color: var(--b3-theme-primary);
 }
 
-@keyframes flashcard-reveal-target {
-  0%, 30% {
-    background-color: var(--b3-theme-primary-lightest);
-    border-color: var(--b3-theme-primary);
-  }
+.protyle-wysiwyg.card__v2-image-review-face {
+  padding: 0;
+}
 
-  100% {
-    background-color: transparent;
-    border-color: transparent;
+@container flashcard-image-review (min-width: 640px) {
+  .card__v2-image-review-layout:not([data-image-review-mobile]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    > .card__v2-image-review-controls {
+      flex-direction: column;
+      align-self: center;
+    }
   }
 }
 

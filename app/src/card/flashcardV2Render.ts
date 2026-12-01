@@ -1056,7 +1056,7 @@ const prepareImageOcclusions = (element: Element, model: IFlashcardV2RenderModel
     if (steps.length > 1) {
         hint.setAttribute("aria-live", "polite");
     }
-    wrapper.insertAdjacentElement("afterend", hint);
+    (image.closest(".img") || wrapper).insertAdjacentElement("afterend", hint);
     const numbered = new Set(steps.filter(ids => ids.length > 1 &&
         ids.some(id => overlays.get(id).shape.answer || overlays.get(id).shape.explanationBlockID)).flat());
     const reviewFields = new Map<string, { row: HTMLElement, input?: HTMLInputElement }>();
@@ -1129,11 +1129,13 @@ const prepareImageOcclusions = (element: Element, model: IFlashcardV2RenderModel
     };
     const initialTarget = highlightStep();
     const display = bindViewport?.(wrapper, image, initialTarget, group.visibleRegion);
+    if (display) { element.classList.add("card__v2-image-review-face"); }
     const otherShapes = Array.from(overlays.values(), ({element}) => element)
         .filter(shape => !targetShapeIDs.has(shape.dataset.shapeId));
     const toggle = document.createElement("button");
     toggle.type = "button";
-    toggle.className = "block__icon block__icon--show ariaLabel";
+    toggle.className = "block__icon block__icon--show ariaLabel" +
+        (window.siyuan.mobile ? " block__icon--touch block__icon--large" : "");
     toggle.dataset.imageOtherMasks = "";
     if (otherShapes.length && display) {
         let uncovered = false;
@@ -1152,6 +1154,7 @@ const prepareImageOcclusions = (element: Element, model: IFlashcardV2RenderModel
     }
     const checkedAnswers: IFlashcardV2AnswerCheckResult[] = [];
     const targetShapes = targets.map(id => overlays.get(id).shape);
+    const polygonOutlines: SVGSVGElement[] = [];
     return {
         destroy: display?.destroy,
         checkedAnswers,
@@ -1162,6 +1165,8 @@ const prepareImageOcclusions = (element: Element, model: IFlashcardV2RenderModel
         revealNext: () => {
             if (step >= steps.length) { return true; }
             maskLabels.splice(0).forEach(label => label.remove());
+            polygonOutlines.splice(0).forEach(outline => outline.remove());
+            overlays.forEach(({element}) => element.classList.remove("card__v2-image-shape--located"));
             for (const id of steps[step++]) {
                 const {element, shape} = overlays.get(id);
                 const reviewField = reviewFields.get(id);
@@ -1182,6 +1187,22 @@ const prepareImageOcclusions = (element: Element, model: IFlashcardV2RenderModel
                 }
                 element.classList.remove("card__v2-image-shape--target");
                 element.classList.add("card__v2-image-shape--revealed");
+                if (shape.type === "polygon") {
+                    const namespace = "http://www.w3.org/2000/svg";
+                    const outline = document.createElementNS(namespace, "svg");
+                    const polygon = document.createElementNS(namespace, "polygon");
+                    outline.classList.add("card__v2-image-outline-shape");
+                    outline.setAttribute("viewBox", "0 0 100 100");
+                    outline.setAttribute("preserveAspectRatio", "none");
+                    outline.setAttribute("aria-hidden", "true");
+                    polygon.setAttribute("vector-effect", "non-scaling-stroke");
+                    polygon.setAttribute("points", shape.points.map(({x, y}) => (x * 100) + "," + (y * 100)).join(" "));
+                    outline.appendChild(polygon);
+                    wrapper.appendChild(outline);
+                    polygonOutlines.push(outline);
+                } else {
+                    element.classList.add("card__v2-image-shape--located");
+                }
                 element.removeAttribute("role");
                 element.removeAttribute("aria-label");
                 element.setAttribute("aria-hidden", "true");

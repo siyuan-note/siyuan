@@ -5,6 +5,9 @@ import {escapeAttr} from "../util/escape";
 import {isFlashcardV2ImageRegion, type IFlashcardV2ImageRegion} from "./flashcardV2ImageRegion";
 
 const focusedPreviews = new WeakSet<Element>();
+const liveImageViewports = new WeakMap<Element, () => void>();
+
+export const resetFlashcardV2ImageViewport = (session: Element) => liveImageViewports.get(session)?.();
 
 export const bindFlashcardV2Pinch = (element: HTMLElement, cancelSingle: () => void,
     update: (scale: number, x: number, y: number, dx: number, dy: number) => void, active = () => true) => {
@@ -69,7 +72,8 @@ const mountImageRegion = (layer: HTMLElement, image: HTMLImageElement, region: I
     frame.appendChild(layer);
     return {
         frame,
-        fitWidth: (maxWidth: number, maxHeight: number) => Math.min(image.naturalWidth * region.width, maxWidth,
+        fraction: region.width,
+        fitWidth: (maxWidth: number, maxHeight: number, scale = 1) => Math.min(image.naturalWidth * region.width * scale, maxWidth,
             maxHeight * image.naturalWidth / image.naturalHeight * region.width / region.height),
         layout: (width: number) => {
             const imageWidth = width / region.width;
@@ -89,23 +93,30 @@ export interface IFlashcardV2ImageReview {
 }
 
 const bindImageZoom = (viewport: HTMLElement, content: HTMLElement, image: HTMLImageElement, controls: HTMLElement,
-    region?: ReturnType<typeof mountImageRegion>) => {
+    region: ReturnType<typeof mountImageRegion> | undefined, isFullscreen: () => boolean) => {
     const zoomIn = controls.querySelector<HTMLButtonElement>('[data-zoom="in"]');
     const zoomOut = controls.querySelector<HTMLButtonElement>('[data-zoom="out"]');
     let zoom = 1;
     let drag: {pointer: number, x: number, y: number, left: number, top: number} | undefined;
     let dragged = false;
+    const fitWidth = () => {
+        const scale = isFullscreen() ? 3 : 1;
+        return region ? region.fitWidth(viewport.clientWidth, viewport.clientHeight, scale) :
+            Math.min(image.naturalWidth * scale, viewport.clientWidth, viewport.clientHeight * image.naturalWidth / image.naturalHeight);
+    };
+    const maxZoom = (fit: number) => isFullscreen() && fit > 0 ?
+        Math.max(1, Math.min(8, image.naturalWidth * (region?.fraction || 1) * 3 / fit)) : 8;
     const layout = () => {
-        const aspect = image.naturalWidth / image.naturalHeight;
-        if (Number.isFinite(aspect) && aspect > 0) {
+        const fit = fitWidth();
+        if (Number.isFinite(fit) && fit > 0) {
+            zoom = Math.min(zoom, maxZoom(fit));
             if (region) {
-                region.layout(region.fitWidth(viewport.clientWidth, viewport.clientHeight) * zoom);
+                region.layout(fit * zoom);
             } else {
-                const width = Math.min(image.naturalWidth, viewport.clientWidth, viewport.clientHeight * aspect);
-                image.style.width = `${Math.floor(width * zoom)}px`;
+                image.style.width = `${Math.floor(fit * zoom)}px`;
             }
         }
-        zoomIn.disabled = zoom >= 8;
+        zoomIn.disabled = zoom >= maxZoom(fit);
         zoomOut.disabled = zoom <= 1;
         viewport.toggleAttribute("data-image-zoomed", zoom > 1);
     };
@@ -165,8 +176,10 @@ const bindImageZoom = (viewport: HTMLElement, content: HTMLElement, image: HTMLI
         isAtFit: () => zoom === 1 && !dragged,
         focus: (target?: {left: number, top: number, right: number, bottom: number}) => {
             const {clientWidth, clientHeight} = viewport;
-            const fit = Math.min(image.naturalWidth, clientWidth, clientHeight * image.naturalWidth / image.naturalHeight);
-            zoom = target && fit > 0 ? Math.max(1, Math.min(2.5, image.naturalWidth / fit,
+            const fit = fitWidth();
+            const focusLimit = isFullscreen() ? maxZoom(fit) : image.naturalWidth / fit;
+            dragged = false;
+            zoom = target && fit > 0 ? Math.max(1, Math.min(2.5, focusLimit,
                 clientWidth * .65 / (fit * Math.max(.08, target.right - target.left)),
                 clientHeight * .65 * image.naturalWidth / (fit * image.naturalHeight * Math.max(.08, target.bottom - target.top)))) : 1;
             layout();
@@ -187,7 +200,7 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
     const region = isFlashcardV2ImageRegion(visibleRegion) ? visibleRegion : undefined;
     const session = wrapper.closest<HTMLElement>(".card__v2-session");
     const card = wrapper.closest<HTMLElement>(".card__block");
-    const face = wrapper.closest<HTMLElement>("[data-flashcard-face]");
+    const face = wrapper.closest<HTMLElement>("[data-flashcard-face], [data-flashcard-front]");
     const inlineViewport = document.createElement("span");
     inlineViewport.className = "card__v2-image-review-scroll";
     if (review) {
@@ -195,30 +208,54 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
         inlineViewport.dataset.imageReviewLive = "";
         image.draggable = false;
     }
-    wrapper.insertAdjacentElement("beforebegin", inlineViewport);
+    const imageGroup = wrapper.closest(".img");
+    const anchor = imageGroup?.querySelectorAll("img").length === 1 ? imageGroup : wrapper;
+    const frame = document.createElement("span");
+    frame.className = "card__v2-image-review-frame";
+    const layout = document.createElement("span");
+    layout.className = "card__v2-image-review-layout";
+    layout.toggleAttribute("data-image-review-mobile", !!window.siyuan.mobile);
+    anchor.before(frame);
+    frame.appendChild(layout);
+    layout.appendChild(inlineViewport);
     inlineViewport.appendChild(wrapper);
+    for (const property of ["width", "height", "max-width", "max-height"]) {
+        image.style.removeProperty(property);
+    }
+    image.removeAttribute("width");
+    image.removeAttribute("height");
+    if (anchor === imageGroup) {
+        const caption = imageGroup.querySelector(".protyle-action__title");
+        if (caption?.textContent.trim()) {
+            if (caption.classList.contains("protyle-image-title--above")) {
+                frame.prepend(caption);
+            } else {
+                frame.append(caption);
+            }
+        }
+        imageGroup.remove();
+        for (const sibling of [frame.previousSibling, frame.nextSibling]) {
+            if (sibling?.nodeType === Node.TEXT_NODE && !sibling.textContent.replaceAll(Constants.ZWSP, "").trim()) {
+                sibling.remove();
+            }
+        }
+    }
     const inlineRegion = region && mountImageRegion(wrapper, image, region);
     const controls = document.createElement("div");
     controls.className = "card__v2-image-review-controls";
+    const actionClasses = window.siyuan.mobile ? " block__icon--touch block__icon--large" : "";
     const iconButton = (action: string, label: string, icon: string, toggle = false) =>
-        `<button type="button" data-zoom="${action}" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(label)}"${toggle ? ' aria-pressed="false"' : ""}><svg aria-hidden="true"><use xlink:href="#icon${icon}"></use></svg></button>`;
+        `<button type="button" data-zoom="${action}" class="block__icon block__icon--show ariaLabel${actionClasses}" aria-label="${escapeAttr(label)}"${toggle ? ' aria-pressed="false"' : ""}><svg aria-hidden="true"><use xlink:href="#icon${icon}"></use></svg></button>`;
     controls.innerHTML = (review ?
         iconButton("out", lang.zoomOut, "ZoomOut") + iconButton("fit", lang.fitImage, "FullscreenExit") +
         iconButton("in", lang.zoomIn, "ZoomIn") : iconButton("open", lang.zoomIn, "ZoomIn")) +
         (target && session && !region ? iconButton("auto", lang.flashcardFocusImageMask, "Focus", true) : "");
     controls.toggleAttribute("data-image-review-controls", !!review);
-    inlineViewport.insertAdjacentElement("afterend", controls);
-    if (review) {
-        const frame = document.createElement("div");
-        frame.className = "card__v2-image-review-frame";
-        inlineViewport.before(frame);
-        frame.append(inlineViewport, controls);
-    }
+    layout.appendChild(controls);
     const openButton = controls.querySelector<HTMLButtonElement>('[data-zoom="open"]');
     const focusButton = controls.querySelector<HTMLButtonElement>('[data-zoom="auto"]');
-    const liveZoom = review && bindImageZoom(inlineViewport, inlineRegion?.frame || wrapper, image, controls, inlineRegion);
-    const originalWidth = image.style.width;
-    const originalHeight = image.style.height;
+    const isFullscreen = () => !!session?.classList.contains("fullscreen");
+    const liveZoom = review && bindImageZoom(inlineViewport, inlineRegion?.frame || wrapper, image, controls, inlineRegion, isFullscreen);
     const fitInline = () => {
         const padding = card && getComputedStyle(card);
         const extraHeight = face ? face.offsetHeight - inlineViewport.offsetHeight : controls.offsetHeight;
@@ -247,12 +284,12 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
             return;
         }
         if (!zoomed) {
-            image.style.width = originalWidth;
-            image.style.height = originalHeight;
+            image.style.removeProperty("width");
+            image.style.removeProperty("height");
             return;
         }
         const width = inlineViewport.clientWidth;
-        const fit = Math.min(width, height * aspect);
+        const fit = Math.min(image.naturalWidth, width, height * aspect);
         const desired = Math.min(width * .8 / Math.max(.08, target.right - target.left),
             height * aspect * .8 / Math.max(.08, target.bottom - target.top));
         image.style.width = `${Math.max(fit, Math.min(image.naturalWidth, desired))}px`;
@@ -264,8 +301,8 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
     inlineSize.observe(card || inlineViewport);
     if (face) { inlineSize.observe(face); }
     const followTarget = (reset = false) => {
-        if (liveZoom && !region) {
-            if (window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.focusImageMask) {
+        if (liveZoom) {
+            if (!region && window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.focusImageMask) {
                 liveZoom.focus(target);
             } else if (reset) {
                 liveZoom.focus();
@@ -273,6 +310,8 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
         }
     };
     const fitOnLoad = () => { fitInline(); followTarget(); };
+    const reset = () => { fitInline(); followTarget(true); };
+    if (liveZoom && session) { liveImageViewports.set(session, reset); }
     image.addEventListener("load", fitOnLoad);
     focusButton?.addEventListener("click", () => {
         if (review) {
@@ -308,12 +347,14 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
             height: "100dvh",
             mobileSheet: {initiallyExpanded: true},
             content: `<div class="b3-dialog__content card__v2-image-preview">
-<div class="card__v2-image-review-controls">
-    <button type="button" data-zoom="out" class="b3-button b3-button--outline" aria-label="${escapeAttr(lang.zoomOut)}"><svg aria-hidden="true"><use xlink:href="#iconZoomOut"></use></svg></button>
-    <button type="button" data-zoom="fit" class="b3-button b3-button--outline">${lang.fitImage}</button>
-    <button type="button" data-zoom="in" class="b3-button b3-button--outline" aria-label="${escapeAttr(lang.zoomIn)}"><svg aria-hidden="true"><use xlink:href="#iconZoomIn"></use></svg></button>
-</div>
+<div class="card__v2-image-review-frame">
+<div class="card__v2-image-review-layout"${window.siyuan.mobile ? " data-image-review-mobile" : ""}>
 <div class="card__v2-image-preview-scroll" tabindex="0"></div>
+<div class="card__v2-image-review-controls">
+    ${iconButton("out", lang.zoomOut, "ZoomOut")}${iconButton("fit", lang.fitImage, "FullscreenExit")}${iconButton("in", lang.zoomIn, "ZoomIn")}
+</div>
+</div>
+</div>
 </div>`,
             destroyCallback: () => {
                 size.disconnect();
@@ -330,7 +371,7 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
         viewport.appendChild(clone);
         const previewRegion = region && mountImageRegion(clone, previewImage, region);
         const previewContent = previewRegion?.frame || clone;
-        const zoom = bindImageZoom(viewport, previewContent, previewImage, dialog.element, previewRegion);
+        const zoom = bindImageZoom(viewport, previewContent, previewImage, dialog.element, previewRegion, () => !window.siyuan.mobile);
         previewImage.addEventListener("load", zoom.layout, {once: true});
         size.observe(viewport);
         zoom.layout();
@@ -349,6 +390,7 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
             fitOnLoad();
         },
         destroy: () => {
+            if (session && liveImageViewports.get(session) === reset) { liveImageViewports.delete(session); }
             inlineSize.disconnect();
             image.removeEventListener("load", fitOnLoad);
             image.removeEventListener("click", openImage, true);

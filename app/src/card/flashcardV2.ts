@@ -4640,6 +4640,7 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         const visible = boxRight > left && box.x * width < right && boxBottom > top && box.y * height < bottom;
         selectionTools.style.visibility = visible ? "" : "hidden";
         const inset = 4;
+        selectionTools.style.setProperty("--card-image-tools-width", `${Math.max(0, viewport.clientWidth - inset * 2)}px`);
         const above = box.y * height - selectionTools.offsetHeight - 6;
         selectionTools.style.left = `${Math.max(left + inset, Math.min(right - inset - selectionTools.offsetWidth, box.x * width))}px`;
         selectionTools.style.top = `${Math.max(top + inset,
@@ -4744,6 +4745,8 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
         drawRegionButton.disabled = !groupID;
         drawRegionButton.classList.toggle("fn__none", selectedIDs.size !== 1);
         drawRegionButton.setAttribute("aria-pressed", String(!!drawRegionFor));
+        drawRegionButton.classList.toggle("b3-button--primary", !!drawRegionFor);
+        drawRegionButton.classList.toggle("b3-button--outline", !drawRegionFor);
         resetRegionButton.disabled = !regions.has(groupID);
         resetRegionButton.classList.toggle("fn__none", selectedIDs.size !== 1 || resetRegionButton.disabled);
         canvas.dataset.mode = drawRegionFor ? "region" : activeTool;
@@ -5637,13 +5640,13 @@ ${newInlineTargets.length > 0 ? `<div class="card__v2-advanced-section-action"><
         <img src="${escapeAttr(imageSource.assetID)}" alt=""><canvas tabindex="0" aria-label="${escapeAttr(window.siyuan.languages.flashcardImageOcclusion)}"></canvas>
         <div class="card__v2-image-mask-controls"></div>
         <div class="card__v2-image-selection-tools fn__none">
-            <button type="button" data-type="drawImageRegion" class="b3-button b3-button--outline" aria-pressed="false" disabled>${window.siyuan.languages.flashcardDrawImageRegion}</button>
-            <button type="button" data-type="resetImageRegion" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.flashcardResetImageRegion}</button>
-            <button type="button" data-type="mergeImageShapes" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.merge}</button>
-            <button type="button" data-type="splitImageShapes" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.flashcardImageSplitGroups}</button>
-            <button type="button" data-type="deleteImageShape" class="b3-button b3-button--outline" disabled>${window.siyuan.languages.delete}</button>
-            <button type="button" data-type="pauseImageGroups" class="b3-button b3-button--outline fn__none" disabled>${window.siyuan.languages.flashcardSuspendUntilResumed}</button>
-            <button type="button" data-type="resumeImageGroups" class="b3-button b3-button--outline fn__none" disabled>${window.siyuan.languages.flashcardResumeReview}</button>
+            <button type="button" data-type="drawImageRegion" class="b3-button b3-button--outline b3-button--overlay b3-button--wrap" aria-pressed="false" disabled>${window.siyuan.languages.flashcardDrawImageRegion}</button>
+            <button type="button" data-type="resetImageRegion" class="b3-button b3-button--outline b3-button--overlay b3-button--wrap" disabled>${window.siyuan.languages.flashcardResetImageRegion}</button>
+            <button type="button" data-type="mergeImageShapes" class="b3-button b3-button--outline b3-button--overlay b3-button--wrap" disabled>${window.siyuan.languages.merge}</button>
+            <button type="button" data-type="splitImageShapes" class="b3-button b3-button--outline b3-button--overlay b3-button--wrap" disabled>${window.siyuan.languages.flashcardImageSplitGroups}</button>
+            <button type="button" data-type="deleteImageShape" class="b3-button b3-button--remove b3-button--overlay b3-button--wrap" disabled>${window.siyuan.languages.delete}</button>
+            <button type="button" data-type="pauseImageGroups" class="b3-button b3-button--outline b3-button--overlay b3-button--wrap fn__none" title="${escapeAttr(window.siyuan.languages.flashcardSuspendUntilResumed)}" disabled>${window.siyuan.languages.flashcardPauseImageGroups}</button>
+            <button type="button" data-type="resumeImageGroups" class="b3-button b3-button--outline b3-button--overlay b3-button--wrap fn__none" disabled>${window.siyuan.languages.flashcardResumeReview}</button>
         </div>
     </div>
 </div>
@@ -5665,7 +5668,7 @@ ${newInlineTargets.length > 0 ? `<div class="card__v2-advanced-section-action"><
             <div data-type="imageExplanationSummary" class="b3-label__text"></div>
             <button type="button" data-type="unlinkImageExplanation" class="b3-button b3-button--outline fn__none">${window.siyuan.languages.flashcardImageUnlinkBlock}</button>
         </div>
-        <button type="button" data-type="searchImageExplanation" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardImageLinkBlock}</button>
+        <button type="button" data-type="searchImageExplanation" class="b3-button b3-button--outline" title="${escapeAttr(window.siyuan.languages.flashcardImageLinkBlockTip)}">${window.siyuan.languages.flashcardImageLinkBlock}</button>
     </div>
 </div>
 <div data-type="imageStepOrder" class="card__v2-advanced-image-toolbar card__v2-image-step-order fn__none">

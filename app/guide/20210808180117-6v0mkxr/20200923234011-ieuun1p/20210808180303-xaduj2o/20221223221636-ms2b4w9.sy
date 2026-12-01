@@ -1792,7 +1792,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose an explanation from this document or search regular notebooks. Use the arrow keys and Enter to select a block. The button on the right removes the link. Revealing a mask lets you check your answer, see the explanation, and open its source. Rate the card after revealing its last mask."
+					"Data": " to choose an explanation from this document or search regular notebooks. Use the arrow keys to highlight a result while the search field stays focused, then press Enter to link it. On desktop, hover over a block icon to preview its content. The button on the right removes the link. Revealing a mask lets you check your answer, see the explanation, and open its source. Rate the card after revealing its last mask."
 				}
 			]
 		},

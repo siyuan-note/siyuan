@@ -834,6 +834,17 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
         const optionBounds = options.getBoundingClientRect();
         const backgroundInset = optionBounds.left >= dialog.getBoundingClientRect().left + 8 &&
             optionBounds.right <= dialog.getBoundingClientRect().right - 8;
+        const selectionTools = doc.querySelector<HTMLElement>(".card__v2-image-selection-tools");
+        selectionTools.classList.remove("fn__none");
+        selectionTools.style.setProperty("--card-image-tools-width", `${view.clientWidth - 8}px`);
+        const pause = selectionTools.querySelector<HTMLButtonElement>('[data-type="pauseImageGroups"]');
+        pause.classList.remove("fn__none");
+        const floatingButtons = [...selectionTools.querySelectorAll("button")].filter(button => !button.classList.contains("fn__none"));
+        const floatingFits = selectionTools.offsetWidth <= view.clientWidth - 8;
+        const floatingRows = new Set(floatingButtons.map(button => button.offsetTop)).size;
+        const bareToolbar = win.getComputedStyle(selectionTools).backgroundColor === "rgba(0, 0, 0, 0)";
+        const opaqueButtons = floatingButtons.every(button => win.getComputedStyle(button).backgroundColor !== "rgba(0, 0, 0, 0)");
+        const pauseLabelAndTip = [pause.textContent, pause.title];
         dialog.setAttribute("data-image-expanded", "");
         const inAppFullWidth = Math.abs(dialog.getBoundingClientRect().width - width) < 1;
 
@@ -851,7 +862,7 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
         const macInset = parseFloat(win.getComputedStyle(header).paddingLeft);
         frame.remove();
         return {imagePositionStable, docked, inAppFullWidth, rightAligned, windowsInset, detachedInset, macInset, drawingTools, toolsAligned,
-            backgroundInset,
+            backgroundInset, floatingFits, floatingWraps: floatingRows > 1, bareToolbar, opaqueButtons, pauseLabelAndTip,
             ...(!imagePositionStable ? {before, after, layout} : {})};
     };
     return [await render(1100), await render(390)];
@@ -860,8 +871,9 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
 test("image editor keeps the canvas stationary and fullscreen toolbars reserve window controls", async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const imageEditorHTML = source.slice(source.indexOf("const imageEditorHTML ="), source.indexOf("const choiceEditorHTML ="));
+    const english = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
     const dialogHTML = new Function("window", "imageSource", "escapeAttr", "flashcardV2DisclosureIcon", imageEditorHTML +
-        "return imageEditorHTML;")({innerWidth: 0, siyuan: {languages: new Proxy({}, {get: (_target, key) => String(key)})}},
+        "return imageEditorHTML;")({innerWidth: 0, siyuan: {languages: english}},
         {assetID: "assets/test.png"}, (text: string) => text, "");
     const css = ["component/_dialog.scss", "component/_button.scss", "util/_reset.scss", "main/_main.scss",
         "protyle/_protyle.scss", "business/_block.scss", "business/_card.scss"]
@@ -874,21 +886,30 @@ test("image editor keeps the canvas stationary and fullscreen toolbars reserve w
         JSON.stringify(css) + "," + JSON.stringify(fixture) + ");");
     assert.deepEqual(result, [true, false].map(docked => ({imagePositionStable: true, docked, inAppFullWidth: true,
         rightAligned: true, windowsInset: 136.5, detachedInset: 168, macInset: 72, toolsAligned: true, backgroundInset: true,
+        floatingFits: true, floatingWraps: !docked, bareToolbar: true, opaqueButtons: true,
+        pauseLabelAndTip: ["Suspend", "Suspend until manually resumed"],
         drawingTools: docked ? ["rectangle", "ellipse", "polygon"] : ["imageDrawingTools"]})));
 });
 
-const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: string) => {
+const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: string, keySource: string, css: string) => {
     let dialog: HTMLElement;
     const searchModule = {};
     const outlineModule = {};
+    const keyModule = {};
+    new Function("exports", keySource)(keyModule);
+    const style = document.createElement("style");
+    style.textContent = css + "\n:root{--b3-list-hover:rgb(20,30,40)}";
+    document.head.append(style);
     const selected: string[] = [];
+    let closedPreviews = 0;
     const replies: Record<string, (value: {code: number, data: {blocks: object[]}}) => void> = {};
     const requests: [string, object][] = [];
     const dependencies: Record<string, unknown> = {
         "../dialog": {Dialog: class {
             element = document.createElement("div");
-            constructor(private options: {content: string, destroyCallback: () => void}) {
-                this.element.innerHTML = options.content;
+            constructor(private options: {content: string, destroyCallback: () => void, width: string, containerClassName: string}) {
+                this.element.innerHTML = `<div class="b3-dialog b3-dialog--open"><div class="b3-dialog__container ${options.containerClassName}" style="width:${options.width}">
+                    <div class="b3-dialog__header">Link</div><div class="b3-dialog__body">${options.content}</div></div></div>`;
                 dialog = this.element;
                 document.body.append(dialog);
             }
@@ -897,6 +918,10 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
                 this.options.destroyCallback();
             }
         }},
+        "../block/panelOwnership": {destroyDialogBlockPanels: () => { closedPreviews++; }},
+        "../editor/getIcon": {getIconByType: (type: string) => type === "NodeParagraph" ? "iconParagraph" : "iconFile"},
+        "../util/genID": {genUUID: () => "test"},
+        "../util/upDownHint": keyModule,
         "../util/fetch": {fetchSyncPost: async (url: string, request: {id?: string, query?: string}) => {
             requests.push([url, request]);
             switch (url) {
@@ -912,7 +937,7 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
                     return {code: 0, data: {dom: '<div contenteditable="true">Saved <b>explanation</b></div>'}};
             }
         }},
-        "../util/escape": {escapeHtml: (value: string) => {
+        "../util/escape": {escapeAttr: (value: string) => value, escapeHtml: (value: string) => {
             const text = document.createElement("span");
             text.textContent = value;
             return text.innerHTML;
@@ -929,7 +954,7 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
     openFlashcardImageExplanationSearch("image-source", (id, summary) => selected.push(id, summary));
     const input = dialog.querySelector("input");
     await new Promise(resolve => setTimeout(resolve, 0));
-    const currentCandidates = [...dialog.querySelectorAll("button")].map(button => button.firstElementChild.textContent);
+    const currentCandidates = [...dialog.querySelectorAll("button")].map(button => button.querySelector(".b3-list-item__text").textContent);
     const query = async (value: string) => {
         input.value = value;
         input.dispatchEvent(new Event("input"));
@@ -940,16 +965,36 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
     replies.last({code: 0, data: {blocks: [
         {id: "encrypted", box: "encrypted", content: "private"},
         null,
-        {id: "public", box: "plain", content: "Pick <mark>this</mark>", hPath: "/News &amp; Notes/<mark>Page</mark>"},
+        ...Array.from({length: 25}, (_, index) => ({id: `other-${index}`, box: "plain", content: "long".repeat(300),
+            hPath: "/long".repeat(300), type: "NodeParagraph"})),
+        {id: "public", box: "plain", content: "Pick <mark>this</mark>", hPath: "/News &amp; Notes/<mark>Page</mark>", type: "NodeParagraph"},
     ]}});
     replies.first({code: 0, data: {blocks: [{id: "stale", box: "plain", content: "stale"}]}});
     await new Promise(resolve => setTimeout(resolve, 0));
     const buttons = dialog.querySelectorAll("button");
+    const result = buttons[buttons.length - 1];
+    const icon = result.querySelector(".popover__block");
+    const preview = [icon.getAttribute("data-id"), icon.getAttribute("data-popover-readonly"), icon.firstElementChild.getAttribute("xlink:href")];
     const highlight = dialog.querySelector("mark")?.textContent;
-    const resultPath = buttons[0]?.querySelector(".b3-list-item__meta")?.textContent;
-    const pathHighlight = buttons[0]?.querySelector(".b3-list-item__meta mark")?.textContent;
+    const resultPath = result.querySelector(".b3-list-item__meta").textContent;
+    const pathHighlight = result.querySelector(".b3-list-item__meta mark").textContent;
+    const statusHidden = getComputedStyle(dialog.querySelector("[role=status]")).display === "none";
+    const container = dialog.querySelector<HTMLElement>(".b3-dialog__container");
+    const body = dialog.querySelector(".b3-dialog__body");
+    const content = dialog.querySelector(".b3-dialog__content");
+    const list = dialog.querySelector("[role=listbox]");
+    const layoutFits = () => [body, content, list].every(node => node.scrollWidth === node.clientWidth) &&
+        body.scrollHeight === body.clientHeight && content.scrollHeight === content.clientHeight && list.scrollHeight > list.clientHeight;
+    const roomierDesktop = container.clientWidth > 520 && layoutFits();
+    container.style.width = "300px";
+    const narrowFits = layoutFits();
     input.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
-    const focusedResult = document.activeElement === buttons[0];
+    const nextHighlighted = input.getAttribute("aria-activedescendant") === buttons[1].id;
+    input.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowUp", bubbles: true}));
+    input.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowUp", bubbles: true}));
+    const focusedResult = document.activeElement === input && input.getAttribute("aria-activedescendant") === result.id &&
+        result.getAttribute("aria-selected") === "true" && result.classList.contains("b3-list-item--focus") &&
+        getComputedStyle(result).backgroundColor === "rgb(20, 30, 40)" && list.scrollTop > 0;
     input.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));
     const summaries = await Promise.all([readFlashcardImageExplanationSummary("public"),
         readFlashcardImageExplanationSummary("page"), readFlashcardImageExplanationSummary("encrypted")]);
@@ -971,15 +1016,23 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
     const keptOutOfEditableDOM = !root.contains(outline);
     controller.abort();
     return {count: buttons.length, currentCandidates, highlight, resultPath, pathHighlight, focusedResult, selected, summaries, searches, directReads, drewOutline, keptOutOfEditableDOM,
+        preview, closedPreviews, statusHidden, roomierDesktop, narrowFits, nextHighlighted, placeholder: input.placeholder,
         cleared: !document.querySelector(".card__v2-image-outline")};
 };
 
 test("image explanations search by keyword and read summaries by ID while excluding encrypted results", async () => {
+    const css = ["component/_dialog.scss", "component/_list.scss", "util/_reset.scss", "business/_card.scss"]
+        .map(file => compile("src/assets/scss/" + file, {quietDeps: true}).css).join("\n");
+    const keySource = transpileModule(readFileSync("src/util/upDownHint.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
     const result = await runInAuthoringBrowser("(" + imageAuthoringAuxiliaryCase.toString() + ")(" +
         JSON.stringify(authoringSource("flashcardV2ImageControls.ts")) + "," +
-        JSON.stringify(authoringSource("flashcardV2ImageOutline.ts")) + ");");
-    assert.deepEqual(result, {count: 1, currentCandidates: ["/Notebook/<Page>", "Current block"], highlight: "this",
+        JSON.stringify(authoringSource("flashcardV2ImageOutline.ts")) + "," + JSON.stringify(keySource) + "," + JSON.stringify(css) + ");");
+    assert.deepEqual(result, {count: 26, currentCandidates: ["/Notebook/<Page>", "Current block"], highlight: "this",
         resultPath: "/News & Notes/Page", pathHighlight: "Page", focusedResult: true,
+        preview: ["public", "true", "#iconParagraph"], closedPreviews: 3, statusHidden: true,
+        roomierDesktop: true, narrowFits: true, nextHighlighted: true, placeholder: "Search",
         selected: ["public", "Pick this"], summaries: ["Saved explanation", "Current document", null],
         searches: ["first", "last"].map(query => ({query, method: 0, groupBy: 0, pageSize: 32})),
         directReads: [{id: "public", notebook: "plain"}], drewOutline: true,

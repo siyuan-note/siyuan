@@ -74,7 +74,8 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
     const explanationSummary = new Control();
     const tools = ["edit", "rectangle", "ellipse", "polygon", "pan"].map(imageTool => Object.assign(new Control(), {dataset: {imageTool}}));
     const groupLocations = new Control();
-    const selectionTools = Object.assign(new Control(), {offsetWidth: 150, offsetHeight: 30, style: {left: "", top: ""}});
+    const selectionTools = Object.assign(new Control(), {offsetWidth: 150, offsetHeight: 30,
+        style: {left: "", top: "", setProperty() {}}});
     const markers = new Set<Control>();
     const maskControls = Object.assign(new Control(), {append: (...nodes: Control[]) => nodes.forEach(node => markers.add(node))});
     const imageDialog = new Control();
@@ -476,8 +477,10 @@ test("clicking blank canvas clears selection and Escape consumes only the neares
         assert.equal(control("fullscreenImageEditor").getAttribute("aria-pressed"), "true");
         click(.25, .4);
         control("drawImageRegion").emit("click");
+        assert.equal(control("drawImageRegion").classList.contains("b3-button--primary"), true);
         assert.equal(escape(), true);
         assert.equal(control("drawImageRegion").getAttribute("aria-pressed"), "false");
+        assert.equal(control("drawImageRegion").classList.contains("b3-button--outline"), true);
         assert.equal(state.selectionTools.classList.contains("fn__none"), false);
         assert.equal(escape(), true);
         assert.equal(state.selectionTools.classList.contains("fn__none"), true);

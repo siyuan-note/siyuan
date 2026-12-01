@@ -59,6 +59,11 @@ func LogoutAuth(c *gin.Context, request apicontract.EmptyRequest) (ret apicontra
 func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret apicontract.Response[apicontract.Null]) {
 	ret = apicontract.Success(apicontract.Null{})
 
+	throttleKey := "login-auth:" + c.ClientIP()
+	if retryAfter := util.AuthThrottleCheck(throttleKey); retryAfter > 0 {
+		return loginAuthThrottled(c, retryAfter)
+	}
+
 	session := util.GetSession(c)
 	workspaceSession := util.GetWorkspaceSession(session)
 	if util.NeedCaptcha() {
@@ -96,13 +101,18 @@ func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret 
 	authCode = util.RemoveInvalid(authCode)
 	authCode = strings.TrimSpace(authCode)
 
-	if Conf.AccessAuthCode == "" || !util.AuthCodeEquals(Conf.AccessAuthCode, authCode) {
+	matched, retryAfter := util.AuthThrottleVerify(throttleKey, func() bool {
+		return Conf.AccessAuthCode != "" && util.AuthCodeEquals(Conf.AccessAuthCode, authCode)
+	})
+	if retryAfter > 0 {
+		return loginAuthThrottled(c, retryAfter)
+	}
+	if !matched {
 		code := -1
 		logging.LogWarnf("invalid auth code [ip=%s]", util.GetRemoteAddr(c.Request))
 
-		util.WrongAuthCount++
 		workspaceSession.CaptchaID = ""
-		if util.NeedCaptcha() {
+		if util.RecordWrongAccessCode() {
 			code = 1 // 需要渲染验证码
 		}
 
@@ -118,8 +128,7 @@ func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret 
 	SetAccessCodeSession(workspaceSession, authCode)
 	workspaceSession.OIDCSessionVersion = ""
 	BindDesktopSession(c, workspaceSession, request.RememberMe)
-	util.WrongAuthCount = 0
-	util.AuthThrottleReset(c.ClientIP())
+	util.ResetWrongAccessCode()
 	workspaceSession.CaptchaID = ""
 
 	maxAge := 0 // Default session expiration (browser session)
@@ -148,6 +157,11 @@ func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret 
 
 	util.BroadcastByType("auth", "loginAuth", 0, "", nil)
 	return
+}
+
+func loginAuthThrottled(c *gin.Context, retryAfter int) apicontract.Response[apicontract.Null] {
+	c.Header("Retry-After", strconv.Itoa(retryAfter))
+	return apicontract.Failure[apicontract.Null](-1, Conf.Language(354))
 }
 
 func GetCaptcha(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.BinaryContent] {

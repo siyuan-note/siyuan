@@ -371,7 +371,7 @@ var getFile = contractHandler(apicontract.GetFile, func(c *gin.Context, request 
 			if contentType == "" {
 				contentType = mimetype.Detect(data).String()
 			}
-			return apicontract.SuccessBinary(contentType, data)
+			return rawFileResponse(c, contentType, data)
 		}
 	}
 
@@ -460,8 +460,15 @@ var getFile = contractHandler(apicontract.GetFile, func(c *gin.Context, request 
 	if "" == contentType {
 		contentType = "application/octet-stream"
 	}
-	return apicontract.SuccessBinary(contentType, data)
+	return rawFileResponse(c, contentType, data)
 })
+
+func rawFileResponse(c *gin.Context, contentType string, data []byte) apicontract.Response[apicontract.BinaryContent] {
+	c.Header("Content-Disposition", "attachment")
+	c.Header("Content-Security-Policy", "sandbox; default-src 'none'; frame-ancestors 'none'")
+	c.Header("X-Content-Type-Options", "nosniff")
+	return apicontract.SuccessBinary(contentType, data)
+}
 
 // refuseToAccess 判定该路径不可访问，返回 nil 表示允许。
 // 敏感文件与无发布访问权限的文件均以 HTTP 403 拒绝。

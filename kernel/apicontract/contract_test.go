@@ -40,6 +40,20 @@ func TestContractTopLevelJSONErrorCompatibility(t *testing.T) {
 	}
 }
 
+func TestContractRejectsTrailingJSONData(t *testing.T) {
+	for _, mode := range []BodyMode{JSONBody, StructJSONBody, LegacyOptionalBody} {
+		endpoint := Endpoint[struct{}, Null]{definition: Definition{Path: "/test", Body: mode}}
+		if _, err := endpoint.Decode(strings.NewReader("{} \t\r\n")); err != nil {
+			t.Fatalf("%s rejected trailing whitespace: %v", mode, err)
+		}
+		for _, body := range []string{"{} 1", "{} {}", "{} invalid"} {
+			if _, err := endpoint.Decode(strings.NewReader(body)); err == nil {
+				t.Errorf("%s accepted trailing data in %q", mode, body)
+			}
+		}
+	}
+}
+
 func TestRequestCompatibility(t *testing.T) {
 	for _, body := range []string{"", "null", "{}", "[]", "invalid", `{"flashcard":`, `{"flashcard":null}`} {
 		request, err := ListNotebooks.Decode(strings.NewReader(body))

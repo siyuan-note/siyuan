@@ -955,7 +955,7 @@ func authenticateOIDCSession(c *gin.Context, rememberMe bool) error {
 	workspaceSession := util.GetWorkspaceSession(session)
 	workspaceSession.AccessAuthCodeVersion = ""
 	applyAuthenticatedSession(c, workspaceSession, rememberMe)
-	util.WrongAuthCount = 0
+	util.ResetWrongAccessCode()
 	util.AuthThrottleReset(c.ClientIP())
 	if err := session.Save(c); err != nil {
 		logging.LogErrorf("save OIDC session failed: %s", err)

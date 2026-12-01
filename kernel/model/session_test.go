@@ -600,7 +600,9 @@ func newLoginAuthTestEngine(t *testing.T) (engine *gin.Engine, store ginSessions
 		354: "too many attempts",
 	}}
 	clientIP = "192.0.2.70"
+	util.AuthThrottleReset("login-auth:" + clientIP)
 	t.Cleanup(func() {
+		util.AuthThrottleReset("login-auth:" + clientIP)
 		Conf, util.WorkspaceDir, util.WrongAuthCount, util.Langs = originalConf, originalWorkspaceDir, originalWrongAuthCount, originalLangs
 	})
 
@@ -623,6 +625,21 @@ func newLoginAuthTestEngine(t *testing.T) (engine *gin.Engine, store ginSessions
 		c.Status(http.StatusNoContent)
 	})
 	return
+}
+
+func TestLoginAuthHonorsLockedSource(t *testing.T) {
+	engine, _, clientIP := newLoginAuthTestEngine(t)
+	for i := 0; i < 6; i++ {
+		util.AuthThrottleFail("login-auth:" + clientIP)
+	}
+	body := map[string]string{"authCode": loginAuthTestAccessCode}
+	recorder, session := loginTestRequest(t, engine, clientIP, http.MethodPost, "/api/system/loginAuth", body, nil)
+	if recorder.Header().Get("Retry-After") == "" || !strings.Contains(recorder.Body.String(), "too many attempts") || session != nil {
+		t.Fatalf("locked source received a login response without throttling: %s", recorder.Body.String())
+	}
+	if code, msg, cookie := loginTestLogin(t, engine, "192.0.2.71", loginAuthTestAccessCode, "", nil); code != 0 || cookie == nil {
+		t.Fatalf("independent source could not sign in: %d %q", code, msg)
+	}
 }
 
 // loginTestRequest 发送一次带会话 Cookie 的请求，返回响应和响应中签发的会话 Cookie。

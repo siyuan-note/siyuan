@@ -280,12 +280,38 @@ func cleanRenderNode(node *ast.Node, visibleOnly bool) *ast.Node {
 	return nodes[0]
 }
 
-func renderCleanBlockDOM(node *ast.Node, luteEngine *lute.Lute, visibleOnly, forPublish bool) string {
-	node = cleanRenderNode(node, visibleOnly)
-	if forPublish {
-		clearPublishDOMMemos(node)
+func (access *BlockDOMPublishAccess) filterRenderNodes(nodes []*ast.Node) []*ast.Node {
+	if access == nil {
+		return nodes
 	}
-	return luteEngine.RenderNodeBlockDOM(node)
+	ret := nodes[:0]
+	for _, node := range nodes {
+		if !access.allowsID(node.ID) {
+			continue
+		}
+		var denied []*ast.Node
+		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+			if entering && n.IsBlock() && !access.allowsID(n.ID) {
+				denied = append(denied, n)
+				return ast.WalkSkipChildren
+			}
+			return ast.WalkContinue
+		})
+		for _, n := range denied {
+			n.Unlink()
+		}
+		ret = append(ret, node)
+	}
+	clearPublishDOMMemos(ret...)
+	return ret
+}
+
+func renderCleanBlockDOM(node *ast.Node, luteEngine *lute.Lute, visibleOnly bool, access *BlockDOMPublishAccess) string {
+	nodes := access.filterRenderNodes(cleanRenderNodes([]*ast.Node{node}, visibleOnly))
+	if len(nodes) == 0 {
+		return ""
+	}
+	return luteEngine.RenderNodeBlockDOM(nodes[0])
 }
 
 func renderVisibleBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) string {

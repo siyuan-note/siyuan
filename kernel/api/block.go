@@ -820,21 +820,7 @@ var getBlockDOM = contractHandler(apicontract.GetBlockDOM, func(c *gin.Context, 
 	if err != nil {
 		return apicontract.Failure[apicontract.BlockDOMData](-1, err.Error())
 	}
-	dom := model.GetBlockDOMInBox(id, boxID, model.IsReadOnlyRoleContext(c))
-
-	if model.IsReadOnlyRoleContext(c) {
-		publishAccess := model.GetPublishAccess()
-		publishIgnore := model.GetDisablePublishAccess(publishAccess)
-		bt := treenode.GetBlockTreeInBox(id, boxID)
-		if nil == bt {
-			dom = ""
-		} else {
-			passwordID, password := model.GetPathPasswordByPublishAccess(bt.BoxID, bt.Path, publishAccess)
-			if (password != "" && !model.CheckPublishAuthCookie(c, passwordID, password)) || !model.CheckPathAccessableByPublishIgnore(bt.BoxID, bt.Path, publishIgnore) {
-				dom = ""
-			}
-		}
-	}
+	dom := model.GetBlockDOMInBox(id, boxID, model.NewBlockDOMPublishAccess(c, boxID))
 
 	return apicontract.Success(apicontract.BlockDOMData{ID: id, DOM: dom})
 })
@@ -866,13 +852,7 @@ var getBlockDOMs = contractHandler(apicontract.GetBlockDOMs, func(c *gin.Context
 	if err != nil {
 		return apicontract.Failure[map[string]string](-1, err.Error())
 	}
-	doms := model.GetBlockDOMsInBox(ids, boxID, model.IsReadOnlyRoleContext(c))
-
-	if model.IsReadOnlyRoleContext(c) {
-		publishAccess := model.GetPublishAccess()
-		publishIgnore := model.GetDisablePublishAccess(publishAccess)
-		filterBlocksByPublishAccess(c, doms, ids, boxID, publishAccess, publishIgnore)
-	}
+	doms := model.GetBlockDOMsInBox(ids, boxID, model.NewBlockDOMPublishAccess(c, boxID))
 
 	return apicontract.Success(doms)
 })
@@ -887,29 +867,7 @@ var getBlockDOMWithEmbed = contractHandler(apicontract.GetBlockDOMWithEmbed, fun
 	if err != nil {
 		return apicontract.Failure[apicontract.BlockDOMData](-1, err.Error())
 	}
-	isReadOnlyRole := model.IsReadOnlyRoleContext(c)
-	var publishAccess model.PublishAccess
-	var accessChecker model.EmbedBlockAccessChecker
-	if isReadOnlyRole {
-		publishAccess = model.GetPublishAccess()
-		accessChecker = func(blockID string) bool {
-			return model.CheckBlockIdAccessableByPublishAccessInBox(c, publishAccess, blockID, boxID)
-		}
-	}
-	dom := model.GetBlockDOMWithEmbedInBoxWithAccessChecker(id, boxID, accessChecker, model.IsReadOnlyRoleContext(c))
-
-	if isReadOnlyRole {
-		publishIgnore := model.GetDisablePublishAccess(publishAccess)
-		bt := treenode.GetBlockTreeInBox(id, boxID)
-		if nil == bt {
-			dom = ""
-		} else {
-			passwordID, password := model.GetPathPasswordByPublishAccess(bt.BoxID, bt.Path, publishAccess)
-			if (password != "" && !model.CheckPublishAuthCookie(c, passwordID, password)) || !model.CheckPathAccessableByPublishIgnore(bt.BoxID, bt.Path, publishIgnore) {
-				dom = ""
-			}
-		}
-	}
+	dom := model.GetBlockDOMWithEmbedInBox(id, boxID, model.NewBlockDOMPublishAccess(c, boxID))
 
 	return apicontract.Success(apicontract.BlockDOMData{ID: id, DOM: dom})
 })
@@ -925,21 +883,7 @@ var getBlockDOMsWithEmbed = contractHandler(apicontract.GetBlockDOMsWithEmbed, f
 	if err != nil {
 		return apicontract.Failure[map[string]string](-1, err.Error())
 	}
-	isReadOnlyRole := model.IsReadOnlyRoleContext(c)
-	var publishAccess model.PublishAccess
-	var accessChecker model.EmbedBlockAccessChecker
-	if isReadOnlyRole {
-		publishAccess = model.GetPublishAccess()
-		accessChecker = func(blockID string) bool {
-			return model.CheckBlockIdAccessableByPublishAccessInBox(c, publishAccess, blockID, boxID)
-		}
-	}
-	doms := model.GetBlockDOMsWithEmbedInBoxWithAccessChecker(ids, boxID, accessChecker, model.IsReadOnlyRoleContext(c))
-
-	if isReadOnlyRole {
-		publishIgnore := model.GetDisablePublishAccess(publishAccess)
-		filterBlocksByPublishAccess(c, doms, ids, boxID, publishAccess, publishIgnore)
-	}
+	doms := model.GetBlockDOMsWithEmbedInBox(ids, boxID, model.NewBlockDOMPublishAccess(c, boxID))
 
 	return apicontract.Success(doms)
 })

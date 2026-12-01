@@ -27,14 +27,12 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-// TestReaderBookmarkAndOutlineWithoutInlineMemo 校验读者书签与大纲响应不输出行级备注内容，
-// 同时保留可见文字；管理员响应继续保留备注，避免影响编辑器。
-func TestReaderBookmarkAndOutlineWithoutInlineMemo(t *testing.T) {
+func TestReaderPublishBlockProjections(t *testing.T) {
 	const helper = "SIYUAN_TEST_READER_MEMO_FREE_CONTENT"
 	if os.Getenv(helper) != "1" {
 		ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 		defer cancel()
-		command := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestReaderBookmarkAndOutlineWithoutInlineMemo$", "-test.v")
+		command := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestReaderPublishBlockProjections$", "-test.v")
 		command.Env = append(os.Environ(), helper+"=1")
 		if output, err := command.CombinedOutput(); err != nil {
 			t.Fatalf("reader memo subprocess failed: %v\n%s", err, output)
@@ -74,16 +72,19 @@ func TestReaderBookmarkAndOutlineWithoutInlineMemo(t *testing.T) {
 	defer sql.CloseDatabase()
 
 	const (
-		boxID       = "20261122000000-boxbmk1"
-		docID       = "20261122000001-docbmk1"
-		headingID   = "20261122000002-hdgbmk1"
-		blockID     = "20261122000003-blkbmk1"
-		hiddenID    = "20261122000004-hdgbmk2"
-		hiddenText  = "RESTRICTED_HEADING_MARKER"
-		headingText = "HEADING_TEXT_MARKER"
-		visibleText = "BOOKMARK_BODY_MARKER"
-		memoLabel   = "annotated label"
-		memoCanary  = "PRIVATE_INLINE_MEMO_CANARY_8d3e41"
+		boxID            = "20261122000000-boxbmk1"
+		docID            = "20261122000001-docbmk1"
+		headingID        = "20261122000002-hdgbmk1"
+		blockID          = "20261122000003-blkbmk1"
+		hiddenID         = "20261122000004-hdgbmk2"
+		hiddenText       = "RESTRICTED_HEADING_MARKER"
+		headingText      = "HEADING_TEXT_MARKER"
+		visibleText      = "BOOKMARK_BODY_MARKER"
+		memoLabel        = "annotated label"
+		memoCanary       = "PRIVATE_INLINE_MEMO_CANARY_8d3e41"
+		privateParentID  = "20261122000005-blkbmk2"
+		privateChildID   = "20261122000006-blkbmk3"
+		privateChildText = "RESTRICTED_CHILD_MARKER"
 	)
 
 	box := &model.Box{ID: boxID}
@@ -115,6 +116,13 @@ func TestReaderBookmarkAndOutlineWithoutInlineMemo(t *testing.T) {
 	tree.Root.AppendChild(heading)
 	tree.Root.AppendChild(hiddenHeading)
 	tree.Root.AppendChild(paragraph)
+	privateParent := &ast.Node{Type: ast.NodeBlockquote, ID: privateParentID}
+	privateParent.SetIALAttr("id", privateParentID)
+	privateParent.AppendChild(&ast.Node{Type: ast.NodeBlockquoteMarker, Tokens: []byte(">")})
+	privateChild := treenode.NewParagraph(privateChildID)
+	privateChild.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(privateChildText)})
+	privateParent.AppendChild(privateChild)
+	tree.Root.AppendChild(privateParent)
 	if _, err := filesys.WriteTree(tree); err != nil {
 		t.Fatalf("write tree: %v", err)
 	}
@@ -122,7 +130,9 @@ func TestReaderBookmarkAndOutlineWithoutInlineMemo(t *testing.T) {
 	sql.IndexTreeQueue(tree)
 	sql.FlushQueue()
 
-	if err := model.SetPublishAccess(model.PublishAccess{{ID: docID, Visible: true}, {ID: hiddenID, Disable: true}}); err != nil {
+	if err := model.SetPublishAccess(model.PublishAccess{
+		{ID: docID, Visible: true}, {ID: hiddenID, Disable: true}, {ID: privateParentID, Disable: true},
+	}); err != nil {
 		t.Fatalf("set publish access: %v", err)
 	}
 
@@ -134,7 +144,11 @@ func TestReaderBookmarkAndOutlineWithoutInlineMemo(t *testing.T) {
 			c.Set(model.RoleContextKey, role)
 			c.Next()
 		})
-		engine.POST(path, handler)
+		if handler == nil {
+			registerBlockRoutes(engine)
+		} else {
+			engine.POST(path, handler)
+		}
 		recorder := httptest.NewRecorder()
 		request := httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))
 		request.Header.Set("Content-Type", "application/json")
@@ -199,6 +213,24 @@ func TestReaderBookmarkAndOutlineWithoutInlineMemo(t *testing.T) {
 	}
 
 	outlineRequest := fmt.Sprintf(`{"id":%q}`, docID)
+	for _, test := range []struct{ name, request string }{
+		{"getBlockDOM", outlineRequest},
+		{"getBlockDOMWithEmbed", outlineRequest},
+		{"getBlockDOMs", fmt.Sprintf(`{"ids":[%q,%q]}`, docID, privateChildID)},
+		{"getBlockDOMsWithEmbed", fmt.Sprintf(`{"ids":[%q,%q]}`, docID, privateChildID)},
+	} {
+		path := "/api/block/" + test.name
+		reader := post(model.RoleReader, path, test.request, nil)
+		if !strings.Contains(reader, visibleText) || strings.Contains(reader, hiddenText) ||
+			strings.Contains(reader, hiddenID) || strings.Contains(reader, privateChildText) ||
+			strings.Contains(reader, privateChildID) || strings.Contains(reader, memoCanary) {
+			t.Fatalf("%s reader projection did not honor publish access: %s", path, reader)
+		}
+		admin := post(model.RoleAdministrator, path, test.request, nil)
+		if !strings.Contains(admin, hiddenText) || !strings.Contains(admin, privateChildText) || !strings.Contains(admin, memoCanary) {
+			t.Fatalf("%s administrator projection dropped document content: %s", path, admin)
+		}
+	}
 	readerOutline := post(model.RoleReader, "/api/outline/getDocOutline", outlineRequest, getDocOutline)
 	if strings.Contains(readerOutline, hiddenText) || strings.Contains(readerOutline, hiddenID) {
 		t.Fatalf("reader outline includes a disabled heading: %s", readerOutline)

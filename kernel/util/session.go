@@ -18,10 +18,28 @@ import (
 	"github.com/siyuan-note/logging"
 )
 
-var WrongAuthCount int
+var (
+	WrongAuthCount int
+	wrongAuthLock  sync.Mutex
+)
 
 func NeedCaptcha() bool {
+	wrongAuthLock.Lock()
+	defer wrongAuthLock.Unlock()
 	return 3 < WrongAuthCount
+}
+
+func RecordWrongAccessCode() bool {
+	wrongAuthLock.Lock()
+	defer wrongAuthLock.Unlock()
+	WrongAuthCount++
+	return 3 < WrongAuthCount
+}
+
+func ResetWrongAccessCode() {
+	wrongAuthLock.Lock()
+	defer wrongAuthLock.Unlock()
+	WrongAuthCount = 0
 }
 
 // AuthCodeEquals 恒定时间比较认证码，避免通过响应时间差异猜测秘密。
@@ -35,7 +53,7 @@ var (
 	authThrottleLastSweep = time.Time{}
 )
 
-// authThrottle 记录认证失败次数与锁定状态，用于防止无验证码的认证路径（如 Basic Auth）被暴力破解。
+// authThrottle 记录认证失败次数与锁定状态。
 type authThrottle struct {
 	FailCount int
 	LockUntil time.Time
@@ -73,21 +91,24 @@ func authThrottleSweepLocked(now time.Time) {
 func AuthThrottleCheck(key string) (retryAfter int) {
 	authThrottleLock.Lock()
 	defer authThrottleLock.Unlock()
+	return authThrottleCheckLocked(key, time.Now())
+}
 
-	authThrottleSweepLocked(time.Now())
+func authThrottleCheckLocked(key string, now time.Time) int {
+	authThrottleSweepLocked(now)
 	throttle := authThrottles[key]
 	if nil == throttle {
 		return 0
 	}
-	if time.Now().Before(throttle.LockUntil) {
-		return int(time.Until(throttle.LockUntil)/time.Second) + 1
+	if now.Before(throttle.LockUntil) {
+		return int(throttle.LockUntil.Sub(now)/time.Second) + 1
 	}
 	if !throttle.LockUntil.IsZero() {
 		// 锁定已过期，清除失败计数
 		delete(authThrottles, key)
 		return 0
 	}
-	if authThrottleWindowSec*time.Second <= time.Since(throttle.LastFail) {
+	if authThrottleWindowSec*time.Second <= now.Sub(throttle.LastFail) {
 		// 超过窗口期未再失败，清除计数避免误锁
 		delete(authThrottles, key)
 	}
@@ -98,8 +119,10 @@ func AuthThrottleCheck(key string) (retryAfter int) {
 func AuthThrottleFail(key string) {
 	authThrottleLock.Lock()
 	defer authThrottleLock.Unlock()
+	authThrottleFailLocked(key, time.Now())
+}
 
-	now := time.Now()
+func authThrottleFailLocked(key string, now time.Time) {
 	authThrottleSweepLocked(now)
 	throttle := authThrottles[key]
 	if nil == throttle {
@@ -131,6 +154,26 @@ func AuthThrottleFail(key string) {
 		lockSec *= 2
 	}
 	throttle.LockUntil = now.Add(time.Duration(lockSec) * time.Second)
+}
+
+// AuthThrottleVerify 在同一临界区校验限额、比较凭据并更新失败次数。
+func AuthThrottleVerify(key string, matches func() bool) (authenticated bool, retryAfter int) {
+	authThrottleLock.Lock()
+	defer authThrottleLock.Unlock()
+
+	now := time.Now()
+	if retryAfter = authThrottleCheckLocked(key, now); retryAfter > 0 {
+		return false, retryAfter
+	}
+	if authThrottles[key] == nil && len(authThrottles) >= authThrottleMaxEntries {
+		return false, authThrottleLockBaseSec
+	}
+	if matches() {
+		delete(authThrottles, key)
+		return true, 0
+	}
+	authThrottleFailLocked(key, now)
+	return false, 0
 }
 
 // AuthThrottleReset 认证成功后清除失败计数。

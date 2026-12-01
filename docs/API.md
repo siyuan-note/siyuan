@@ -1736,7 +1736,7 @@ Without a live interactive window, `httpGet` returns `interaction_required` and 
     * `path`: the file path under the workspace path
 * Return value
 
-    * Response status code `200`: File content
+    * Response status code `200`: File content with the original media type and an attachment disposition
     * Response status code `202`: Exception information
 
       ```json

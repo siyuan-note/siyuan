@@ -49,6 +49,7 @@ func TestAPIContractGetFileTransport(t *testing.T) {
 	for _, entry := range []struct{ name, content, media string }{
 		{"file.txt", "plain text", "text/plain"},
 		{"file.json", `{"nested":[1,true,null]}`, "application/json"},
+		{"file.html", "<p>sample</p>", "text/html"},
 		{"file.bin", "\x00\xff\x01\x02", "application/octet-stream"},
 	} {
 		if err := os.WriteFile(filepath.Join(util.WorkspaceDir, entry.name), []byte(entry.content), 0644); err != nil {
@@ -60,12 +61,18 @@ func TestAPIContractGetFileTransport(t *testing.T) {
 		if recorder.Code != 200 || recorder.Body.String() != entry.content || !strings.HasPrefix(recorder.Header().Get("Content-Type"), entry.media) {
 			t.Fatalf("raw response changed: %d %v %q", recorder.Code, recorder.Header(), recorder.Body.String())
 		}
+		headers := recorder.Header()
+		if headers.Get("Content-Disposition") != "attachment" || headers.Get("X-Content-Type-Options") != "nosniff" ||
+			headers.Get("Content-Security-Policy") != "sandbox; default-src 'none'; frame-ancestors 'none'" {
+			t.Fatalf("unsafe raw file response headers: %v", headers)
+		}
 	}
 	for _, entry := range []struct {
 		body string
 		code int
 	}{
 		{"{", -1}, {`{}`, -1}, {`{"path":null}`, -1}, {`{"path":false}`, -1},
+		{`{"path":"file.txt"} {}`, -1},
 		{`{"path":"missing.txt"}`, 404}, {`{"path":"."}`, 409},
 	} {
 		recorder := httptest.NewRecorder()

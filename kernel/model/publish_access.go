@@ -637,7 +637,7 @@ func newPublishAccessItemFilter(c *gin.Context, publishAccess PublishAccess) *at
 	itemAccessCache := map[*av.AttributeView]map[string]bool{}
 	nestedBlockAccessCache := map[string]bool{}
 	return &attributeViewItemFilter{
-		block: newPublishAssetBlockFilter(c, publishAccess),
+		block: newPublishBlockContentFilter(c, publishAccess),
 		item: func(attrView *av.AttributeView, itemID string) bool {
 			itemAccess := itemAccessCache[attrView]
 			if nil == itemAccess {
@@ -668,7 +668,22 @@ func newPublishAccessItemFilter(c *gin.Context, publishAccess PublishAccess) *at
 	}
 }
 
-func newPublishAssetBlockFilter(c *gin.Context, publishAccess PublishAccess) func(string) bool {
+func NewBlockDOMPublishAccess(c *gin.Context, boxID string) *BlockDOMPublishAccess {
+	if !IsReadOnlyRoleContext(c) {
+		return nil
+	}
+	publishAccess := GetPublishAccess()
+	disabled := filterDisablePublishAccess(publishAccess)
+	return &BlockDOMPublishAccess{
+		allowsRoot: func(id string) bool {
+			bt := treenode.GetBlockTreeInBox(id, boxID)
+			return getBlockTreePublishAccessStatus(c, publishAccess, disabled, bt) == PublishAccessAllowed
+		},
+		allowsID: newPublishBlockContentFilter(c, publishAccess),
+	}
+}
+
+func newPublishBlockContentFilter(c *gin.Context, publishAccess PublishAccess) func(string) bool {
 	denied := make(map[string]bool, len(publishAccess))
 	for _, item := range publishAccess {
 		if item.Disable || (item.Password != "" && !CheckPublishAuthCookie(c, item.ID, item.Password)) {
@@ -1918,7 +1933,7 @@ func DocAssetsForPublishAccess(c *gin.Context, publishAccess PublishAccess, root
 }
 
 func DocImageAssetsForPublishAccess(c *gin.Context, publishAccess PublishAccess, rootID string) ([]string, error) {
-	return docImageAssets(rootID, newPublishAssetBlockFilter(c, publishAccess))
+	return docImageAssets(rootID, newPublishBlockContentFilter(c, publishAccess))
 }
 
 func FilterAssetContentByPublishAccess(c *gin.Context, publishAccess PublishAccess, assetContent []*AssetContent) (ret []*AssetContent) {

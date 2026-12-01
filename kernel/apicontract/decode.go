@@ -26,14 +26,15 @@ func (e Endpoint[Request, Data]) Decode(reader io.Reader) (request Request, err 
 		return e.decodeRequest(reader)
 	}
 	if e.definition.Body == StructJSONBody {
-		err = json.NewDecoder(reader).Decode(&request)
+		err = decodeSingleJSON(reader, &request)
 		if err != nil {
 			err = fmt.Errorf("Parses request [%s] failed: %s", e.definition.Path, err)
 		}
 		return
 	}
 	var fields map[string]json.RawMessage
-	err = json.NewDecoder(reader).Decode(&fields)
+	decoder := json.NewDecoder(reader)
+	err = decoder.Decode(&fields)
 	if err != nil {
 		if e.definition.Body == LegacyOptionalBody {
 			return request, nil
@@ -44,12 +45,30 @@ func (e Endpoint[Request, Data]) Decode(reader io.Reader) (request Request, err 
 		err = legacyJSONObjectError(err)
 		return request, fmt.Errorf("Parses request [%s] failed: %s", e.definition.Path, err)
 	}
+	if err = requireJSONEnd(decoder); err != nil {
+		return request, fmt.Errorf("Parses request [%s] failed: %s", e.definition.Path, err)
+	}
 	value := reflect.ValueOf(&request).Elem()
 	if value.Kind() != reflect.Struct {
 		return request, fmt.Errorf("request contract must be a struct")
 	}
 	err = decodeRequestFields(value, fields)
 	return request, err
+}
+
+func decodeSingleJSON(reader io.Reader, value any) error {
+	decoder := json.NewDecoder(reader)
+	if err := decoder.Decode(value); err != nil {
+		return err
+	}
+	return requireJSONEnd(decoder)
+}
+
+func requireJSONEnd(decoder *json.Decoder) error {
+	if _, err := decoder.Token(); err != io.EOF {
+		return errors.New("unexpected data after the JSON value")
+	}
+	return nil
 }
 
 // 原始字段映射的类型错误沿用历史解析目标，避免内部原始值类型进入接口文案。

@@ -1135,6 +1135,9 @@ func serveAssets(ginServer *gin.Engine) {
 	ginServer.POST("/upload", model.CheckAuth, model.CheckAdminRole, model.CheckReadonly, model.Upload)
 
 	ginServer.GET("/assets/*path", model.CheckAuth, func(context *gin.Context) {
+		if !model.IsAdminRoleContext(context) {
+			context.Header("Cache-Control", "private, no-store")
+		}
 		requestPath := context.Param("path")
 		if "/" == requestPath || "" == requestPath {
 			// 禁止访问根目录 Disable HTTP access to the /assets/ path https://github.com/siyuan-note/siyuan/issues/15257

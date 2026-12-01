@@ -7,7 +7,7 @@
 		"id": "20240530101000-5gi76ax",
 		"title": "ウィジェット",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -114,7 +114,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-4niknmp",
-				"updated": "20261128154110"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -144,19 +144,23 @@
 			"Properties": {
 				"ID": "20240530101000-0cc63jw",
 				"id": "20240530101000-67e53xx",
-				"updated": "20261128154408"
+				"updated": "20261201155052"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ウィジェットはノート内で操作する小さなツールとして、文書と一緒に表示されます。アプリにメニュー項目やサイドパネルを追加する方法は「"
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-8m2dowc",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "プラグイン"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "と比較してウィジェットは一種のコンテンツブロックであり、ブロックのインデックスとレンダリングのルールに従います。ウィジェットは主にコンテンツブロックの拡張を対象としており、プログラム機能の拡張は対象としていません。"
+					"Data": "」をご覧ください。"
 				}
 			]
 		},

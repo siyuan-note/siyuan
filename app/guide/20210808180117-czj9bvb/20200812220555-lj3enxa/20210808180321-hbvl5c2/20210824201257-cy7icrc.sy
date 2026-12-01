@@ -6,7 +6,7 @@
 		"id": "20210824201257-cy7icrc",
 		"title": "挂件",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -113,7 +113,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-5h86j2d",
-				"updated": "20261128154110"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -142,23 +142,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230512170809-69w37zm",
-				"updated": "20261128154408"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "相较于"
+					"Data": "挂件随所在文档显示，适合在笔记里放一个交互工具。要给思源添加菜单命令或侧栏面板，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230506210010-houyyvy",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "插件"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "而言，挂件是一种内容块，遵循块的索引和渲染规则，挂件主要面向内容块扩展，不面向程序功能扩展。"
+					"Data": "。"
 				}
 			]
 		},

@@ -7,7 +7,7 @@
 		"id": "20240530101000-hq9sn3k",
 		"title": "アイコン",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-opc5fld",
 				"id": "20240530101000-zxczszi",
-				"updated": "20261128154408"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -32,12 +32,23 @@
 			"Properties": {
 				"ID": "20240530101000-umjkbir",
 				"id": "20240530101000-opr6teb",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "アイコンパックをコミュニティマーケットプレイスからダウンロードするか手動でインストールできます。"
+					"Data": "アイコンパックを使うと、ツールバー、パネル、メニューのアイコンを変更できます。画面の配色やデザインを変える方法は「"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-bpj42r0",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "テーマ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」をご覧ください。"
 				}
 			]
 		},

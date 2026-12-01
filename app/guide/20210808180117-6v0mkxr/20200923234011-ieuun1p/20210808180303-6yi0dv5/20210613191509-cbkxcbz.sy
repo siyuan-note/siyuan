@@ -6,7 +6,7 @@
 		"id": "20210613191509-cbkxcbz",
 		"title": "Content block attributes",
 		"type": "doc",
-		"updated": "20261128153026"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210613191548-b394bll",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210613191548-o34mmas",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Attributes store additional information about a block as key-value pairs. Use them to name, organize, and query blocks. Attributes can be built-in or custom."
+					"Data": "Use attributes to name a block, give it an alias, or track progress. Each attribute has a name and a value. For example, a progress attribute might have the value 30. You can use the built-in attributes below or add your own."
 				}
 			]
 		},

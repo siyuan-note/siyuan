@@ -6,7 +6,7 @@
 		"id": "20261122113000-w6iicxw",
 		"title": "Таблицы индексов SQL",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -98,6 +98,47 @@
 				{
 					"Type": "NodeText",
 					"Data": ". Ниже приведена структура таблицы blocks."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-shzswkb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-shzswkb",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Например, чтобы найти пять последних отредактированных документов, выберите SQL в глобальном поиске и введите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT * FROM blocks WHERE type = 'd' ORDER BY updated DESC LIMIT 5"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Условие "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "type = 'd'"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " отбирает документы, а "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "updated"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " — время изменения, указанное в таблице ниже."
 				}
 			]
 		},

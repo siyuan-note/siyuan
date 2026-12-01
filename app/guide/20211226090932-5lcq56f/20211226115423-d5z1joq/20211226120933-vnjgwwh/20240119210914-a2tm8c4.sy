@@ -6,7 +6,7 @@
 		"id": "20240119210914-a2tm8c4",
 		"title": "忽略索引",
 		"type": "doc",
-		"updated": "20241001010916"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119210951-u0m4t2c",
-				"updated": "20240119210951"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119210951-4i7z99o",
-				"updated": "20240119210952"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "忽略索引指的是不將文件資料編入資料庫，這樣資料將完全無法搜尋到，並且減少資料庫大小。"
+					"Data": "如果有些文件要保留，但不需要搜尋，可以將它們排除在索引之外。文件仍保存在筆記本中。若只想隱藏部分搜尋結果，可參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119212000-qkldbjm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "忽略搜尋"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -44,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119210951-1kvqt8q",
-				"updated": "20241001010916"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -192,12 +203,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105413-xsnd9kd",
-				"updated": "20241001010916"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定文件修改儲存後需要手動重建索引。"
+					"Data": "儲存設定檔後，開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "應用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "維護"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重建索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。要讓文件重新參與搜尋，請移除對應規則，儲存檔案，再重建一次索引。"
 				}
 			]
 		}

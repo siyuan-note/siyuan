@@ -7,7 +7,7 @@
 		"id": "20261126135802-quhjq75",
 		"title": "外部连接",
 		"type": "doc",
-		"updated": "20261128193057"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -45,7 +45,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-sddtxvt",
-				"updated": "20261126140707"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -69,16 +69,72 @@
 			]
 		},
 		{
-			"ID": "20261126135802-aj23vqm",
+			"ID": "20261201155052-krrz5k9",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261126135802-aj23vqm",
-				"updated": "20261126140707"
+				"id": "20261201155052-krrz5k9",
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "GitHub repo: siyuan-note/siyuan-workbuddy-connector"
+					"Data": "可在思源的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鉴权"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登录与令牌"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API token"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 查看令牌。请只在信任的连接器中填写。连接后，可以先搜索一篇已知标题的文档，核对是否连到了预期的工作空间。"
+				}
+			]
+		},
+		{
+			"ID": "20261126135802-aj23vqm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261126135802-aj23vqm",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "项目仓库："
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan-workbuddy-connector",
+					"TextMarkTextContent": "siyuan-note/siyuan-workbuddy-connector"
 				}
 			]
 		},
@@ -88,7 +144,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-d4wd5kg",
-				"updated": "20261126140921"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -116,12 +172,18 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-bsi0erf",
-				"updated": "20261126140707"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "GitHub repo: siyuan-note/siyuan-doubao-plugin"
+					"Data": "项目仓库："
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan-doubao-plugin",
+					"TextMarkTextContent": "siyuan-note/siyuan-doubao-plugin"
 				}
 			]
 		},
@@ -131,7 +193,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-m45ekdi",
-				"updated": "20261126140707"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -159,12 +221,18 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-v5gkhjb",
-				"updated": "20261126140707"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "GitHub repo: siyuan-note/siyuan-openai-plugin"
+					"Data": "项目仓库："
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan-openai-plugin",
+					"TextMarkTextContent": "siyuan-note/siyuan-openai-plugin"
 				}
 			]
 		},
@@ -174,7 +242,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128193057-1cr97i8",
-				"updated": "20261128193057"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -229,12 +297,18 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128193057-l5encj1",
-				"updated": "20261128193057"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "GitHub repo: siyuan-note/siyuan-qwenwork-connector"
+					"Data": "项目仓库："
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan-qwenwork-connector",
+					"TextMarkTextContent": "siyuan-note/siyuan-qwenwork-connector"
 				}
 			]
 		}

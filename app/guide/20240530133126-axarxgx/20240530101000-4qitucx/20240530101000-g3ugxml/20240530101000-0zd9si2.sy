@@ -7,7 +7,7 @@
 		"id": "20240530101000-0zd9si2",
 		"title": "仮想参照",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -48,7 +48,7 @@
 			"Properties": {
 				"ID": "20240530101000-ex5n5l4",
 				"id": "20240530101000-vm3i8g2",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -105,6 +105,31 @@
 				{
 					"Type": "NodeText",
 					"Data": " を有効にします。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-wffavya",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-wffavya",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "破線の下線が付いた語句を探します。デスクトップではポインターを合わせると候補をプレビューでき、モバイルではタップすると該当するブロックが開きます。ノートにリンクを残すには「"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-uxno1yp",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "コンテンツブロックの参照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」の手順で参照を挿入してください。"
 				}
 			]
 		},

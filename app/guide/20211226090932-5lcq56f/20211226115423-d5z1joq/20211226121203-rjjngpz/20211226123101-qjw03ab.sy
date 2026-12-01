@@ -6,7 +6,7 @@
 		"id": "20211226123101-qjw03ab",
 		"title": "小工具",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -113,7 +113,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-iz1jqhg",
-				"updated": "20261128154110"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -142,23 +142,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230512195228-movvk6h",
-				"updated": "20261128154408"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "相較於"
+					"Data": "小工具會隨所在文件顯示，適合在筆記裡放一個互動工具。若要替思源新增選單指令或側欄面板，請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230506211210-1roopyo",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "插件"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "而言，小工具是一種內容區塊，遵循區塊的索引和渲染規則，小工具主要面向內容區塊擴展，不面向程序功能擴展。"
+					"Data": "。"
 				}
 			]
 		},

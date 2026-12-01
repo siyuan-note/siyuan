@@ -6,7 +6,7 @@
 		"id": "20211226120147-ib6yy3i",
 		"title": "內容區塊類型",
 		"type": "doc",
-		"updated": "20261128153026"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -1503,7 +1503,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120227-esm6f20",
-				"updated": "20261128153037"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2885,7 +2885,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-7tg2ytf",
-				"updated": "20260730184353"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2903,7 +2903,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20211226120227-v86rn3p",
-				"updated": "20211225225659"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2915,12 +2915,21 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20211226120227-ujfxv1r",
-						"updated": "20260730184353"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "注意不是內容區塊引用，而是引述區塊（Blockquote）。"
+							"Data": "若要摘錄一段原話，在空段落開頭輸入 "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": ">"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " 和一個空格，再寫入引文。"
 						}
 					]
 				}

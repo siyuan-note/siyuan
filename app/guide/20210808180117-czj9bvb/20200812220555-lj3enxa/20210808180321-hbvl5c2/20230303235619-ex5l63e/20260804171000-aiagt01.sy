@@ -6,7 +6,7 @@
 		"id": "20260804171000-aiagt01",
 		"title": "AI 智能体",
 		"type": "doc",
-		"updated": "20261128151918"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -1555,7 +1555,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-y2pf92q",
-				"updated": "20261128151918"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2177,7 +2177,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-9b5a9ev",
-				"updated": "20261128151227"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2192,12 +2192,53 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261026182118-hsjdn1t",
-				"updated": "20261128151248"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外部 MCP 工具按需加载。智能体默认只接收服务清单，在需要时加载指定服务的工具定义，从下一轮模型请求开始可用；你也可以在消息中点明要使用的服务。加载状态仅保留在当前用户请求及其工具执行轮次中，发送下一条消息时重新开始；可同时加载多个服务，不设固定数量上限，模型可卸载不再需要的服务以节省上下文。已禁用的工具不会被加载，执行确认策略仍然生效。在智能体能力设置中禁用内置 mcp 工具可恢复全量发送外部工具定义，重新启用则恢复按需加载。调用 mcp 发现工具时，应使用精确的服务 ID，而非显示名称。使用 action=list 且不传 server 可列出可用服务的 ID；失败提示会区分服务名称、未知 ID、服务禁用、连接或工具可用性问题以及能力策略限制。"
+					"Data": "智能体会按任务需要加载外部 MCP 服务的工具。想指定某个服务，可以直接在消息中点名。每条新消息都会重新选择所需工具；已禁用的工具不能使用，需要确认的操作仍会询问。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-e77l3qb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-e77l3qb",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "排查连接时，可用内置 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 工具执行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "action=list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 并省略 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，查看服务 ID。后续查询使用列表中的 ID。若要每次都向模型发送完整工具清单，可在智能体能力设置中禁用这个内置工具。"
 				}
 			]
 		},

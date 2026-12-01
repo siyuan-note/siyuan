@@ -6,7 +6,7 @@
 		"id": "20201222100339-i5hzcph",
 		"title": "SQL index tables",
 		"type": "doc",
-		"updated": "20261024163828"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -98,6 +98,47 @@
 				{
 					"Type": "NodeText",
 					"Data": ". The blocks schema is listed below; the other tables can be queried through the same SQL interface."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-klise54",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-klise54",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, choose SQL in global search and enter "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT * FROM blocks WHERE type = 'd' ORDER BY updated DESC LIMIT 5"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to find the five most recently edited documents. The condition "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "type = 'd'"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " selects documents, and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "updated"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is the modification time listed below."
 				}
 			]
 		},

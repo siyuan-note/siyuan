@@ -9,7 +9,7 @@
 		"title": "書式要素",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261128155719"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -17,12 +17,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128155719-7oh9uno",
-				"updated": "20261128155719"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "この章は、表示例を見ながら書式を選ぶための一覧です。まず見出しから日常的な要素を探してください。マインドマップはその後に、コードで描く図表は末尾の構文リファレンスにまとめています。すべての設定を順に読む必要はありません。"
+					"Data": "このページでは、ノートにさまざまな書式を使った例を確認できます。下のリンクから文字の装飾、表、マインドマップに移動できます。コードで図を描く例は章末にあります。"
 				}
 			]
 		},
@@ -2259,7 +2259,7 @@
 			"Properties": {
 				"ID": "20240530101000-2k3sk89",
 				"id": "20240530101000-qg4hn8x",
-				"updated": "20251209213443"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2274,7 +2274,7 @@
 			"Properties": {
 				"ID": "20240530101000-78fv7al",
 				"id": "20240530101000-jf3juor",
-				"updated": "20251209213426"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2286,12 +2286,23 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20240530101000-5cczm4i",
-						"updated": "20240530101000"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "これはコンテンツのブロック参照ではなく、HTML のブロック引用 (Blockquote) であることに注意してください。"
+							"Data": "引用した文章を引用ブロックに入れると、自分の文章と見分けやすくなります。ノート内の既存の文章にリンクする方法は「"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-uxno1yp",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "コンテンツブロックの参照"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "」をご覧ください。"
 						}
 					]
 				}

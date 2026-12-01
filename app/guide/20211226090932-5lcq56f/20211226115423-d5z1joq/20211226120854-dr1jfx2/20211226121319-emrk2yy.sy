@@ -8,7 +8,7 @@
 		"title": "排版元素",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261128155719"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128155719-3njqvws",
-				"updated": "20261128155719"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本章是可觀察效果的排版範例。先按下面的標題找常用元素；心智圖放在常用排版之後，程式化圖表放在最後作為語法參考。需要操作時再閱讀相應小節，不必從頭讀完。"
+					"Data": "這裡可以看到同一篇筆記中各種排版的實際效果。點選下方連結查看文字樣式、表格或心智圖，也可以到章末查看用程式碼繪製圖表的範例。"
 				}
 			]
 		},
@@ -2135,7 +2135,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-81ngeqd",
-				"updated": "20260730184353"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2149,7 +2149,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20211226122008-gdx4vn9",
-				"updated": "20251209211653"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2161,12 +2161,23 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20211226122008-f15cb8m",
-						"updated": "20260730184353"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "注意不是内容區塊引用，而是引述區塊（Blockquote）。"
+							"Data": "把摘錄的原話放在引述區塊裡，方便和自己的筆記區分。若要連到筆記中已有的一段文字，請參閱"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20211226120247-63nd8y5",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "引用內容區塊"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "。"
 						}
 					]
 				}

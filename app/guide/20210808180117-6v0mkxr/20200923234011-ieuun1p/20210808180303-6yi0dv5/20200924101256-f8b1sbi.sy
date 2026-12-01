@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101312-jj4e0v3",
-				"updated": "20261128144607"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -33,12 +33,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623200920-67ob14v",
-				"updated": "20261024163828"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Block references link to existing content so that the same note can be used in different contexts. A reference appears as clickable anchor text; hovering over it previews the referenced block. When following a block reference or a block link in the editor, a folded heading, a folded list item, or its still-visible first paragraph is located in the full document, preserving its context. Targets hidden by a folded ancestor open in focus mode."
+					"Data": "Reference a decision from your meeting notes in a project plan, and you can jump back to the original passage whenever you need it. The clickable words are the anchor text. Hover over them on desktop to preview the source."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-4mt6tvs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-4mt6tvs",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Clicking a reference to a folded heading, a folded list item, or its visible first paragraph takes you to that position in the document. If a folded parent hides the target, SiYuan opens the target in a focused view."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20240119212048-0huuevw",
 		"title": "Ignore search",
 		"type": "doc",
-		"updated": "20261024162311"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212104-j7ffhxi",
-				"updated": "20240119212104"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212104-hl35w6g",
-				"updated": "20240119212104"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ignoring searches refers to filtering out certain unwanted results when searching."
+					"Data": "For example, you can hide a notebook from global search and still find its blocks when inserting a reference. The two searches use separate filter rules. The documents remain indexed."
 				}
 			]
 		},

@@ -7,7 +7,7 @@
 		"id": "20230405155631-leo4vc6",
 		"title": "性能优化",
 		"type": "doc",
-		"updated": "20261128160510"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -288,7 +288,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405171407-ltaakx8",
-				"updated": "20261128160511"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -317,7 +317,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405171539-llfg8mm",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -329,7 +329,7 @@
 					},
 					"Properties": {
 						"id": "20230405170725-q5rqhcg",
-						"updated": "20230406155719"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -337,12 +337,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405170725-tys4mfj",
-								"updated": "20230406155719"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "避免使用过多软换行，虽然不使用软换行会增加块数，但是少使用软换行可以减小段落块大小避免编辑器卡顿"
+									"Data": "长段落编辑起来卡顿时，在话题转换处按 Enter 另起一段。Shift+Enter 只在原段内换行，整段仍作为一个块处理"
 								}
 							]
 						}

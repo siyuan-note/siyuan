@@ -6,7 +6,7 @@
 		"id": "20210615213222-vs5tzbd",
 		"title": "Data history",
 		"type": "doc",
-		"updated": "20261128141055"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -2651,7 +2651,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110190000-e77fae5",
-				"updated": "20261110190000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2666,9 +2666,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110190000-4350115",
-				"updated": "20261110190000"
+				"updated": "20261201155052"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open "
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -2694,7 +2698,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ": Switch to Plugin snapshots within the existing snapshot panel. Select an installed plugin, filter the dropdown by its display or package name, or enter the exact package name of an uninstalled plugin. The list shows program and standard data file counts with readable size units. Open data and Open program show only their respective directories, with file previews in the same panel. Restoring automatically disables the plugin and creates a backup snapshot, then replaces both data/plugins/<package>/ and data/storage/petal/<package>/ from the same snapshot, removing files absent from it. Close other clients before restoring, and enable the plugin manually afterwards. Other directories and shared settings are excluded."
+					"Data": " and find the plugin by display name or package name. For an uninstalled plugin, enter its full package name. Select a snapshot to inspect and preview its program and data files separately."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-dlqkr78",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-dlqkr78",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Close other clients before restoring. SiYuan disables the plugin, backs up its current state, then replaces the plugin program and standard data directories with the selected snapshot. Files absent from the snapshot are removed from those two directories. Other directories and shared settings are outside the restore. Check the result, then enable the plugin again."
 				}
 			]
 		}

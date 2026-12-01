@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261128174233"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -4535,7 +4535,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261002224707-n5wvv5s",
-				"updated": "20261128174235"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -5601,7 +5601,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261015141042-fm4qoja",
-				"updated": "20261106090000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -5840,7 +5840,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-jv7dnxb",
-				"updated": "20261106090000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -5967,12 +5967,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102195537-zlurrk5",
-				"updated": "20261106090000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deleting body block references, or tags from the body, document tags, or the tag panel, checks whether automatically collected entries no longer match any enabled collection rule. If entries are affected, one dialog lists the databases and entry counts, even when tags and references are deleted together. Affected databases are selected by default. Confirming with Also remove selected entries deletes the tags or references and removes the selected entries and their field values. Deselect a database to keep its entries and fields. Depending on the deleted content, Delete tags only, Delete references only, or Delete tags and references only keeps all database entries and fields. Canceling abandons the deletion. The source content is kept; undo restores the tags or references, original entries, and field values together. Manually added entries and entries still matching through another reference to the same target or another enabled rule are kept. Renaming a tag or changing only reference anchor text does not open this dialog."
+					"Data": "Deleting a tag or a block reference in the text may leave automatically collected entries outside the collection rules. SiYuan lists the affected databases and entry counts, with those databases selected by default. Manually added entries and entries that still match a rule are kept."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-zytqyyl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-zytqyyl",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To keep all entries and field values, choose to delete only the tags or references. To remove entries too, clear any databases whose entries you want to keep, then confirm removal of the selected entries. Their field values are removed with them, while the original notes remain. Cancel dismisses the entire operation. Undo restores the tags or references, entries, and field values together."
 				}
 			]
 		},
@@ -6426,7 +6440,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110155812-vnwu8jk",
-				"updated": "20261110155812"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -6441,12 +6455,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110155812-jqq7g2f",
-				"updated": "20261110155812"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Primary keys share the text field block editor, supporting paragraphs, headings, lists, blockquotes, code and math blocks while retaining text styles, links, images, inline formulas and block references. In desktop table and list views, creating a blank entry selects its primary cell. Start typing in a selected text or primary-key cell to open its editor. When using an input method, the editor opens with the confirmed text. On desktop, double-click an inline image while editing a primary key or text field to preview it and browse the other images in that field. Enter creates paragraphs or list items; Shift+Enter inserts an inline line break. When editing one text cell in a table or list, press Ctrl+Enter (Cmd+Enter on macOS) to save and close its editor. During range entry, use Ctrl+Enter (Cmd+Enter on macOS) or the mobile Confirm button to save and continue. Table, list, gallery, kanban, calendar, entry details, relations and rollups display the complete source. Filtering, sorting, search and plain-text copying use the text projection; existing Markdown-looking primary keys remain literal."
+					"Data": "Primary keys and text fields can hold formatted content, including paragraphs, headings, lists, quotations, code, formulas, images, and block references. Views, entry details, relations, and rollups display the formatting. Search, filters, sorting, and plain-text copying use the text itself."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-et2zg1h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-et2zg1h",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In a desktop table or list, select a primary key or text cell and start typing. Enter starts a paragraph or list item. Shift+Enter inserts a line break. Press Ctrl+Enter (Cmd+Enter on macOS) to save and close, or to move to the next cell when entering a range. Double-click an image in the field to preview it and browse the other images in that field."
 				}
 			]
 		},
@@ -6469,12 +6497,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110155812-zuuix8w",
-				"updated": "20261110155812"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Newly saved rich primary keys use the same Kramdown source structure as text fields and upgrade that database to format 16. Existing format 15 inline sources remain readable; unedited databases are not upgraded by this feature. Older clients without format 16 support cannot open an upgraded database. Rolling back requires restoring a complete pre-upgrade snapshot; automatic downgrading is not supported. Images and references follow the database notebook access boundary. Back up the workspace before upgrading or switching clients. Text fields also accept pasted inline images. Saving the first inline image in a text field upgrades the database to format 17. Use a client that supports format 17 to open it."
+					"Data": "Before using these features across devices, back up the workspace and check that every device supports the required database format. Saving a rich primary key upgrades that database to format 16. Saving an inline image in a text field for the first time upgrades it to format 17. Opening an existing database alone does not trigger either upgrade."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-a4z61oy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-a4z61oy",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Older clients cannot open formats beyond those they support. To go back, restore a complete snapshot from before the upgrade. Images and references in fields are subject to the access rules of their notebook."
 				}
 			]
 		}

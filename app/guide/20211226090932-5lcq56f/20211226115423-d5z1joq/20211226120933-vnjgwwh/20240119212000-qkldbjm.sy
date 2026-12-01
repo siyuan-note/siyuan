@@ -6,7 +6,7 @@
 		"id": "20240119212000-qkldbjm",
 		"title": "忽略搜尋",
 		"type": "doc",
-		"updated": "20261024162311"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212033-qqfglhx",
-				"updated": "20240119212033"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212033-ryqu9u6",
-				"updated": "20240119212033"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "忽略搜尋指的是搜尋時過濾掉某些不需要的結果。"
+					"Data": "例如，可以在全域搜尋中隱藏某個筆記本的內容，同時保留插入區塊引用時的搜尋結果。兩種搜尋各有自己的篩選規則，文件仍會編入索引。"
 				}
 			]
 		},

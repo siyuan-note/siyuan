@@ -7,7 +7,7 @@
 		"id": "20211226115423-d5z1joq",
 		"title": "請從這裡開始",
 		"type": "doc",
-		"updated": "20261129084508"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -496,7 +496,7 @@
 			"Properties": {
 				"bookmark": "✨",
 				"id": "20211226115745-mwqouic",
-				"updated": "20260729215152"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -510,9 +510,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226115745-bygtonj",
-				"updated": "20260730184353"
+				"updated": "20261201155052"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在"
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
@@ -522,7 +526,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "以內容區塊為基本組織單元。段落、標題、列表等內容都可以獨立編輯、引用和組織，便於在區塊級粒度上整理知識，也適合長文閱讀和輸出。"
+					"Data": "裡，一個段落、一個標題或一份清單都是內容區塊。例如，你可以把會議紀錄中的一段話移到文件開頭，也可以從專案計畫直接引用這段話。"
 				}
 			]
 		},
@@ -532,7 +536,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-342c7rz",
-				"updated": "20260729215152"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -606,7 +610,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-5sf2rt4",
-						"updated": "20260729215152"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -614,7 +618,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508002554-90qcjw0",
-								"updated": "20260730184353"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -622,7 +626,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226120247-63nd8y5",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "引用内容區塊"
+									"TextMarkTextContent": "引用內容區塊"
 								}
 							]
 						}
@@ -699,7 +703,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-2f12yeu",
-						"updated": "20260729215152"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -707,7 +711,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508002606-8054fr5",
-								"updated": "20260730184353"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -715,7 +719,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226120802-77aj0is",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "内容區塊屬性"
+									"TextMarkTextContent": "內容區塊屬性"
 								}
 							]
 						}

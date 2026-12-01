@@ -6,7 +6,7 @@
 		"id": "20260907120000-cryen01",
 		"title": "Encrypted Notebook",
 		"type": "doc",
-		"updated": "20261128145745"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -2020,7 +2020,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-td7wcmn",
-				"updated": "20261128145745"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2035,7 +2035,7 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128145745-r5br1d1",
-				"updated": "20261128145745"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2047,7 +2047,7 @@
 					},
 					"Properties": {
 						"id": "20260908150000-enrev07",
-						"updated": "20261128145920"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -2055,12 +2055,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260908150000-enrev08",
-								"updated": "20261128145920"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Master-password derivation usually takes about one second, and unlocking also rebuilds dedicated indexes, so large notebooks may take longer; uploading large assets uses more memory, and every request to view an asset requires decryption"
+									"Data": "After you unlock a notebook, SiYuan prepares its search index. A notebook with many notes may take longer to open. Attachments are decrypted when opened, and uploading large files uses more memory"
 								}
 							]
 						}

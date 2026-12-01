@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261201113544"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -1531,7 +1531,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261130191518"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -1546,7 +1546,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-a2zcnv4",
-				"updated": "20261128142554"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -1607,12 +1607,54 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-f6bofzp",
-				"updated": "20261128142554"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Adjust a new mask immediately by dragging it or its handles. With Marquee select active, drag from anywhere on the canvas to select multiple masks. In a drawing mode, select a mask to show checkboxes for the other masks. Shift-click adds or removes a mask. With the canvas focused, Ctrl+A (Command+A on Mac) selects every mask. The badge on each mask shows its group number. Use the toolbar next to the selection to merge, split, delete, or adjust the review area. In Settings, click a group number to jump to it. With the canvas focused, press V for Marquee select, R for Rectangle, O for Ellipse, P for Polygon, or hold Space to pan. When revealing a group step by step, rate it after the last reveal. With local OCR configured, recognized text boxes can become masks. Check “Also fill answers” to use the recognized text as the mask’s typed answer. The editor opens with Rectangle selected. While editing, masks use translucent fill so you can see the underlying text. Click an existing mask to select it. Hold Alt (Option on Mac) to start a new mask over an existing one. Wide windows show the three shape buttons, while narrow windows group them under “Drawing tools”. Click blank space with Rectangle or Ellipse active to clear the selection. Esc cancels the current drawing or selection and exits full screen before closing the editor. For an existing image source, “Replace image” accepts a file or a pasted image and preserves masks and review history when saved. Dashed outlines mark suspended groups. Use the toolbar by the selection or the group controls in Settings to suspend or resume groups, then save."
+					"Data": "Draw over the part you want to hide. The default shape is a rectangle. You can also draw an ellipse or polygon. Drag a mask to move it or drag its handles to resize it. Hold Alt (Option on macOS) to start drawing inside an existing mask."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-t6jkabu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-t6jkabu",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To work on several masks, drag across them with the selection tool, tick their checkboxes, or Shift-click them. Use the toolbar beside a mask to merge, split, delete, or set the review area. The number on a mask identifies its group. A group revealed in sequence gets one rating after the last step. A dashed outline marks a suspended group. Resume it from the toolbar or settings, then save."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-6syztjq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-6syztjq",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With the canvas focused, press V to select, R for rectangles, O for ellipses, or P for polygons. Hold Space to pan. Ctrl+A (Command+A on macOS) selects all masks. Esc first cancels the drawing or selection."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-n3dobd7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-n3dobd7",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If local OCR is configured, you can generate masks from recognized text and use that text as the answer. To update the underlying image, use Replace image and save. Your masks and review history are kept."
 				}
 			]
 		},
@@ -1931,7 +1973,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-oqprs3i",
-				"updated": "20261201112218"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -1946,12 +1988,40 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-5lf4q4q",
-				"updated": "20261201112218"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In card management, Select all selects the cards loaded so far. Loading more keeps the current selection. Refreshing keeps selected cards that still match the list. Changing filters or sorting clears the selection. After selecting cards, use Manage in the toolbar to choose a batch action, then click Confirm. For actions that need configuration, click Next, configure the action, and then confirm. Resetting requires an additional confirmation. Suspending a card excludes it from reviews until you resume it manually. Suspending cards from the same source applies to all cards generated from that source, not just those visible in the current list. Batch actions apply to the selected cards. Burying postpones a card until the next day; unburying removes that postponement. These actions do not delete the note or review history. In the review menu, Review history opens the current card’s history. Remove flashcard removes the current card from the workspace and continues the review. Confirm before removing or resetting the card. Suspending all cards from a source first shows the number of affected cards for confirmation. On desktop, right-click a selected card to open the batch menu. Choose Edit later and confirm to mark the selected cards while keeping any existing notes. Choose “Remove flashcard” to remove only the selected cards from the workspace. Cards from the same source that were left unchecked, the source itself, and review history are retained."
+					"Data": "In card management, tick the cards you want to change. Select all covers only the cards already loaded. Loading more keeps your selection, while changing the filter or sort clears it. Choose an action under Manage and confirm. On desktop you can also right-click the selection."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-aoy16s7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-aoy16s7",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Bury a card to put it aside until tomorrow. Suspend it to stop reviewing it until you resume it yourself. Suspending siblings affects every card generated by the source, including cards outside the list. Check the count before confirming. Mark cards for later editing to keep track of changes you want to make. Existing notes are kept."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-62yhzuv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-62yhzuv",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Resetting cards requires a second confirmation. During review, open More to see the current card’s history or remove it and continue reviewing."
 				}
 			]
 		},

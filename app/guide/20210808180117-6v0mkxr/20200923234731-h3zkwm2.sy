@@ -7,7 +7,7 @@
 		"id": "20200923234731-h3zkwm2",
 		"title": "FAQ",
 		"type": "doc",
-		"updated": "20261128162031"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -478,7 +478,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260807094000-a1s2e3n",
-				"updated": "20261128162557"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -506,12 +506,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260807094000-faqen02",
-				"updated": "20261128162557"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Determining whether an asset is completely unused requires scanning the entire workspace. Performing this check every time a reference is deleted would affect editing performance. Automatically deleting assets would also make undo and multi-device synchronization unreliable and could cause accidental data loss."
+					"Data": "For example, if two notes use the same image, removing it from the first note still leaves the second one using the file. Keeping the attachment also allows undo and sync to work. To reclaim space, check for unused assets across the workspace."
 				}
 			]
 		},

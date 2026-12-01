@@ -6,7 +6,7 @@
 		"id": "20201227173504-847cs1q",
 		"title": "Docker 伺服",
 		"type": "doc",
-		"updated": "20261128145848"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220518213304-k4jos4j",
-				"updated": "20261128145920"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220521230037-88non27",
-				"updated": "20220521230037"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在服务器上伺服思源最简单的方案是通过 Docker 部署。"
+					"Data": "用 Docker 在服务器上运行思源后，可以从浏览器打开同一个工作空间。启动容器前，先准备好服务器上的工作空间目录和访问密码。"
 				}
 			]
 		},

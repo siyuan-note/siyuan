@@ -6,7 +6,7 @@
 		"id": "20200924101106-19z4kaa",
 		"title": "What is a Content Block",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -48,7 +48,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091535-aqraylz",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -66,12 +66,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-6ark8fi",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Paragraphs are the most common block type and hold the body of your text. Each paragraph is a separate block that you can move, assign attributes to, or reference from elsewhere."
+					"Data": "When writing body text, starting a new paragraph creates a paragraph block. In meeting notes, for example, you can give each topic its own paragraph."
 				}
 			]
 		},
@@ -80,12 +80,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-vhbubwx",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Headings, lists, tables, and blockquotes express different structures. Headings divide content into sections, unordered lists group related items, and ordered lists present steps or a sequence. Choosing a suitable type makes both the layout and the meaning clearer."
+					"Data": "Use headings for sections, bullet lists for related points, and numbered lists for steps. Use a table to compare values or a blockquote to set off a quotation."
 				}
 			]
 		},
@@ -120,7 +120,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091535-sbufc1h",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -138,12 +138,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-2ybzqz1",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A document is made up of content blocks. Types that can contain other blocks, such as lists and blockquotes, are called container blocks."
+					"Data": "A container block holds other blocks. For example, a blockquote can hold several quoted paragraphs, and a list holds list items."
 				}
 			]
 		},

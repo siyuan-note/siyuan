@@ -6,7 +6,7 @@
 		"id": "20211010211311-ffz0wbu",
 		"title": "虚拟引用",
 		"type": "doc",
-		"updated": "20261024163013"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211010211443-fekufvk",
-				"updated": "20261016111305"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -100,6 +100,31 @@
 				{
 					"Type": "NodeText",
 					"Data": " 开关即可。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-hmiclsq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-hmiclsq",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在笔记里找到带虚线下划线的文字。桌面端将鼠标移上去可预览匹配的块，移动端点按可打开匹配的块。要在笔记里留下固定的链接，请按"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200813013559-sgbzl5k",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "引用内容块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中的步骤插入引用。"
 				}
 			]
 		},

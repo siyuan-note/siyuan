@@ -6,7 +6,7 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261128092802"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -315,7 +315,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-77frbcy",
-				"updated": "20261128173117"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -471,7 +471,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-4pvea6y",
-				"updated": "20261103163507"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -660,34 +660,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020231029-lr7z60a",
-				"updated": "20261101195843"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Automatic sync and ordinary manual upload or download normally run in the background without opening a panel. Click the sync icon to view the current file, written bytes, speed, and estimated remaining time. While restoring indexes after files are written, the panel shows the current indexing status with an animated progress bar. The collapsed panel shows an expand button when more information is available. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Hide details"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " hides the details; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sync"
-				},
+					"Data": "Sync usually runs in the background. Click the rotating sync icon to see the current file, transfer speed, and estimated time remaining. The panel may still be updating the index after file transfer finishes."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-fm1y55t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-fm1y55t",
+				"updated": "20261201155052"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " reopens them."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " The sync icon retains the last completed result: a check mark means success, an error mark means failure or automatic sync paused, and a plain cloud means the result is unknown. The result is retained after restarting and changes after the next completed sync. While syncing, the icon keeps rotating; disabling sync shows the disabled icon. On desktop, hover over the sync icon to see the last recorded successful sync time. Failed attempts leave that time unchanged."
+					"Data": "A check mark means the last sync succeeded. An error mark means it failed or automatic sync is paused. A plain cloud means the result is unknown. On desktop, hover over the icon to see the time of the last successful sync."
 				}
 			]
 		},

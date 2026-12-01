@@ -6,7 +6,7 @@
 		"id": "20221016213639-1nag9jj",
 		"title": "標題與列表混合排版",
 		"type": "doc",
-		"updated": "20261016202635"
+		"updated": "20261201155337"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221016213731-b4xqpls",
-				"updated": "20221016213735"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "這是通過融合標題和列表進行概述的示例。"
+					"Data": "一個清單項目可以包含標題、段落和子清單。下方的大綱示範了這種排版：同一層的項目並列顯示，縮排的項目隸屬於上一層。"
 				}
 			]
 		},
@@ -29,7 +29,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20221016213731-lwnbkm2",
-				"updated": "20261016202635"
+				"updated": "20261201155337"
 			},
 			"Children": [
 				{
@@ -41,7 +41,7 @@
 					},
 					"Properties": {
 						"id": "20221016213731-vhzvy0v",
-						"updated": "20261016202635"
+						"updated": "20261201155337"
 					},
 					"Children": [
 						{
@@ -49,12 +49,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20221016213731-hyjsue6",
-								"updated": "20221016213741"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "列表項 1"
+									"Data": "程式設計小組第一次聚會"
 								}
 							]
 						},
@@ -64,12 +64,12 @@
 							"HeadingLevel": 2,
 							"Properties": {
 								"id": "20221016213731-79ptkiv",
-								"updated": "20261016202635"
+								"updated": "20261201155337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "標題 2"
+									"Data": "課前準備"
 								}
 							]
 						},
@@ -78,12 +78,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20221016213731-3vckhsb",
-								"updated": "20261016202635"
+								"updated": "20261201155337"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "一個簡單的段落"
+									"Data": "每個人先準備一台能執行範例的電腦"
 								}
 							]
 						},
@@ -92,7 +92,7 @@
 							"Type": "NodeBlockquote",
 							"Properties": {
 								"id": "20221016213731-g21xkl1",
-								"updated": "20221016213832"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -104,12 +104,12 @@
 									"Type": "NodeParagraph",
 									"Properties": {
 										"id": "20221016213731-aycv3lh",
-										"updated": "20221016213819"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "引述"
+											"Data": "老師給小組的建議："
 										}
 									]
 								},
@@ -119,7 +119,7 @@
 									"ListData": {},
 									"Properties": {
 										"id": "20221016213731-vqhoxjh",
-										"updated": "20221016213832"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -131,7 +131,7 @@
 											},
 											"Properties": {
 												"id": "20221016213731-ne6chqc",
-												"updated": "20221016213832"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
@@ -139,12 +139,12 @@
 													"Type": "NodeParagraph",
 													"Properties": {
 														"id": "20221016213731-tyvj3dh",
-														"updated": "20221016213825"
+														"updated": "20261201155052"
 													},
 													"Children": [
 														{
 															"Type": "NodeText",
-															"Data": "引述中的列表項"
+															"Data": "兩人合作時輪流完成兩件事"
 														}
 													]
 												},
@@ -154,7 +154,7 @@
 													"ListData": {},
 													"Properties": {
 														"id": "20221016213731-zuztjnt",
-														"updated": "20221016213832"
+														"updated": "20261201155052"
 													},
 													"Children": [
 														{
@@ -166,7 +166,7 @@
 															},
 															"Properties": {
 																"id": "20221016213731-u1qy66n",
-																"updated": "20221016213830"
+																"updated": "20261201155052"
 															},
 															"Children": [
 																{
@@ -174,12 +174,12 @@
 																	"Type": "NodeParagraph",
 																	"Properties": {
 																		"id": "20221016213731-to432zr",
-																		"updated": "20221016213830"
+																		"updated": "20261201155052"
 																	},
 																	"Children": [
 																		{
 																			"Type": "NodeText",
-																			"Data": "子列表項 1"
+																			"Data": "一人輸入範例程式碼"
 																		}
 																	]
 																}
@@ -194,7 +194,7 @@
 															},
 															"Properties": {
 																"id": "20221016213731-msjotnx",
-																"updated": "20221016213832"
+																"updated": "20261201155052"
 															},
 															"Children": [
 																{
@@ -202,12 +202,12 @@
 																	"Type": "NodeParagraph",
 																	"Properties": {
 																		"id": "20221016213731-swgylgz",
-																		"updated": "20221016213832"
+																		"updated": "20261201155052"
 																	},
 																	"Children": [
 																		{
 																			"Type": "NodeText",
-																			"Data": "子列表項 2"
+																			"Data": "另一人查看執行結果"
 																		}
 																	]
 																}
@@ -227,7 +227,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20221016213731-nmgc9ac",
-								"updated": "20221016213836"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -239,7 +239,7 @@
 									},
 									"Properties": {
 										"id": "20221016213731-nif2u8v",
-										"updated": "20221016213834"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -247,12 +247,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20221016213731-acrkfjc",
-												"updated": "20221016213834"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "子列表項 1"
+													"Data": "確認電腦能開啟編輯器"
 												}
 											]
 										}
@@ -267,7 +267,7 @@
 									},
 									"Properties": {
 										"id": "20221016213731-bnh4981",
-										"updated": "20221016213836"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -275,12 +275,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20221016213731-c6xjb63",
-												"updated": "20221016213836"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "子列表項 2"
+													"Data": "建立存放練習的資料夾"
 												}
 											]
 										}
@@ -299,7 +299,7 @@
 					},
 					"Properties": {
 						"id": "20221016213731-epe7yqw",
-						"updated": "20221016213751"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -308,12 +308,12 @@
 							"HeadingLevel": 2,
 							"Properties": {
 								"id": "20221016213731-58sjoqb",
-								"updated": "20221016213751"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "列表項 2"
+									"Data": "執行第一個程式"
 								}
 							]
 						},
@@ -325,7 +325,7 @@
 							},
 							"Properties": {
 								"id": "20221016213731-upcqc9u",
-								"updated": "20221016213846"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
@@ -339,7 +339,7 @@
 									},
 									"Properties": {
 										"id": "20221016213731-vmm0dwt",
-										"updated": "20221016213843"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -347,12 +347,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20221016213731-204b1vf",
-												"updated": "20221016213843"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "有序列表項 1"
+													"Data": "輸入下方的範例程式碼"
 												}
 											]
 										},
@@ -396,7 +396,7 @@
 									},
 									"Properties": {
 										"id": "20221016213731-b2ryut2",
-										"updated": "20221016213846"
+										"updated": "20261201155052"
 									},
 									"Children": [
 										{
@@ -404,12 +404,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20221016213731-qq5m79w",
-												"updated": "20221016213846"
+												"updated": "20261201155052"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "有序列表項 2"
+													"Data": "執行程式，看看畫面上出現什麼"
 												}
 											]
 										}

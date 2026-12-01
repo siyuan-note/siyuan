@@ -6,7 +6,7 @@
 		"id": "20200924100808-j9sddk9",
 		"title": "Import and Export",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -534,7 +534,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223639-0fnf9vp",
-				"updated": "20261128144607"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -563,7 +563,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220317223639-g5061h8",
-				"updated": "20250115151427"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -577,30 +577,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223639-hrd8l6o",
-				"updated": "20250115151031"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After selecting the content, use the copy shortcut "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "C"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​, and the clipboard is standard Markdown text."
+					"Data": "Select the passage and press Ctrl+C (Cmd+C on macOS). Pasting into a plain-text editor usually gives you Markdown. A rich-text destination can keep the formatting."
 				}
 			]
 		},
@@ -609,30 +591,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223639-w6wj4mq",
-				"updated": "20250115151427"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to copy HTML content, please switch to "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Export Preview"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ from "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Toogle Mode"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ in the "
+					"Data": "To copy the exported layout, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -641,7 +605,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ menu in the upper right corner of the editor tab before copying."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Toggle Mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Export Preview"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " at the top right of the editor. Select and copy the passage in the preview."
 				}
 			]
 		},

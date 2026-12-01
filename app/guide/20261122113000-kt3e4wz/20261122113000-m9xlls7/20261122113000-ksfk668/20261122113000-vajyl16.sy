@@ -8,7 +8,7 @@
 		"title": "Элементы форматирования",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261128155719"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128155719-f90rwbq",
-				"updated": "20261128155719"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В этой главе собраны наглядные примеры оформления. Найдите обычный элемент по заголовку; после повседневных примеров расположены ментальные карты, а в конце — справочник диаграмм, создаваемых кодом. Открывайте нужный раздел по мере необходимости, а не читайте все настройки подряд."
+					"Data": "На этой странице показано, как выглядит разное оформление в заметке. По ссылкам ниже можно перейти к оформлению текста, таблицам и ментальным картам. Примеры диаграмм, построенных по коду, находятся в конце главы."
 				}
 			]
 		},
@@ -2190,7 +2190,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ypxk4cx",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2204,7 +2204,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-ewaorey",
-				"updated": "20261122113000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2216,12 +2216,23 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-vnl06fz",
-						"updated": "20261122113000"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Обратите внимание: это не ссылка на блок контента, а блок цитаты (Blockquote)."
+							"Data": "Поместите цитату в блок цитаты, чтобы отделить её от собственных заметок. Если нужно сослаться на уже записанный фрагмент, см. «"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-369mcst",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "Цитирование блоков контента"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "»."
 						}
 					]
 				}

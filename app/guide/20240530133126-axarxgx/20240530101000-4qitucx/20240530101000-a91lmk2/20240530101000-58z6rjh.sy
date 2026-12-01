@@ -7,7 +7,7 @@
 		"id": "20240530101000-58z6rjh",
 		"title": "SQL インデックステーブル",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -100,6 +100,47 @@
 				{
 					"Type": "NodeText",
 					"Data": " があります。以下に blocks テーブルの構造を示します。その他のテーブルも同じ SQL クエリインターフェースから使用できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-3ymhpw4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-3ymhpw4",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "たとえば最近編集した文書を 5 件探すには、グローバル検索で SQL を選び、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT * FROM blocks WHERE type = 'd' ORDER BY updated DESC LIMIT 5"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と入力します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "type = 'd'"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は文書だけを選ぶ条件で、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "updated"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は下表にある更新日時です。"
 				}
 			]
 		},

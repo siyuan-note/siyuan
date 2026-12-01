@@ -6,7 +6,7 @@
 		"id": "20211226123302-akitvb1",
 		"title": "導入和導出",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -498,7 +498,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223850-ar008cn",
-				"updated": "20261128144607"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -527,7 +527,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220317223850-0vrngm6",
-				"updated": "20250115151217"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -541,30 +541,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223850-j82n6m0",
-				"updated": "20250115151023"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選擇內容後使用複制快捷鍵 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "C"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 即可，剪切板中是標準 Markdown 文字。"
+					"Data": "選取內文後按 Ctrl+C（macOS 為 Cmd+C）。貼到純文字編輯器時，通常會得到 Markdown；貼到支援富文字的應用程式時，可以保留文字格式。"
 				}
 			]
 		},
@@ -573,12 +555,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223850-eh0bi4u",
-				"updated": "20250115151217"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你需要複製 HTML 內容，請在編輯器分頁右上角的 "
+					"Data": "需要複製匯出後的排版時，開啟編輯器右上角的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -587,7 +569,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 菜單中的 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -596,16 +578,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 切換到 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "導出預覽"
+					"TextMarkTextContent": "匯出預覽"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 後再進行複制。"
+					"Data": "，在預覽中選取所需內容再複製。"
 				}
 			]
 		},

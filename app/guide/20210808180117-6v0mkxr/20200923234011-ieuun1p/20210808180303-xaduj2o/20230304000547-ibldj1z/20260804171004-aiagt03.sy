@@ -6,7 +6,7 @@
 		"id": "20260804171004-aiagt03",
 		"title": "AI Agent",
 		"type": "doc",
-		"updated": "20261128151227"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -1597,7 +1597,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-14y965o",
-				"updated": "20261128151227"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2261,7 +2261,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-bqdwx06",
-				"updated": "20261128151227"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2276,12 +2276,53 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261026182137-wjxw9c7",
-				"updated": "20261128151248"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "External MCP tools load on demand. The agent initially receives only a service list and loads a service's tool definitions when needed; those tools become available in the next model request. You can name the service you want to use in your message. Loading lasts only for the current user request and its tool rounds; the next user message starts unloaded. Multiple services can be loaded without a fixed count limit, and the model can unload services it no longer needs to save context. Disabled tools stay unavailable and execution approval policies still apply. Disable the built-in mcp tool in agent capability settings to send all external tool definitions again; re-enable it to restore on-demand loading. Use the exact service ID, rather than its display name, when calling the mcp discovery tool. Calling it with action=list and no server lists available service IDs; failure messages distinguish a service name, an unknown ID, a disabled service, connection or tool availability issues, and capability policy restrictions."
+					"Data": "The agent loads tools from external MCP services as a task needs them. Name a service in your message to request it. Tool selection starts afresh with each message. Disabled tools stay unavailable, and actions that require confirmation still prompt you."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-fcparax",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-fcparax",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To troubleshoot a connection, call the built-in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " tool with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "action=list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and omit "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Use a service ID from the result in subsequent queries. To send the full tool list to the model every time, disable this built-in tool in the agent’s capability settings."
 				}
 			]
 		},

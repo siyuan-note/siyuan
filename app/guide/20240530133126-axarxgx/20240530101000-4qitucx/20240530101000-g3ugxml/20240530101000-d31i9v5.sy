@@ -7,7 +7,7 @@
 		"id": "20240530101000-d31i9v5",
 		"title": "インポートとエクスポート",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -524,7 +524,7 @@
 			"Properties": {
 				"ID": "20240530101000-muh0lww",
 				"id": "20240530101000-jiji166",
-				"updated": "20261128144608"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -554,7 +554,7 @@
 			"Properties": {
 				"ID": "20240530101000-j0qj7jj",
 				"id": "20240530101000-76aygoj",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -568,30 +568,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-9rwwmuv",
-				"updated": "20250115150934"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "コンテンツを選択してショートカット "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "C"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ を使用すると、クリップボードに標準的な Markdown テキストがコピーされます。"
+					"Data": "本文を選んで Ctrl+C（macOS は Cmd+C）を押します。プレーンテキストのエディターに貼り付けると、通常は Markdown になります。書式付きテキストに対応するアプリでは書式も貼り付けられます。"
 				}
 			]
 		},
@@ -601,12 +583,12 @@
 			"Properties": {
 				"ID": "20240530101000-v8rvgoz",
 				"id": "20240530101000-lft59vs",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTML コンテンツをコピーする必要がある場合は、エディタ右上の "
+					"Data": "エクスポート時のレイアウトをコピーするには、エディター右上の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -615,7 +597,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ メニューから "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -633,7 +615,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選んでからコピーしてください。"
+					"Data": " を開き、プレビュー内で必要な範囲を選んでコピーします。"
 				}
 			]
 		},

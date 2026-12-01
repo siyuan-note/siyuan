@@ -6,7 +6,7 @@
 		"id": "20201227201128-m1wrouw",
 		"title": "Docker hosting",
 		"type": "doc",
-		"updated": "20261128145848"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220518213259-b7t9g2c",
-				"updated": "20261128145920"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220521230127-u9wc56q",
-				"updated": "20220521230134"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The easiest way to serve SiYuan on a server is to deploy it through Docker."
+					"Data": "Run SiYuan in Docker to open a workspace on your server from a browser. Before starting the container, prepare a workspace directory on the host and choose an access password."
 				}
 			]
 		},

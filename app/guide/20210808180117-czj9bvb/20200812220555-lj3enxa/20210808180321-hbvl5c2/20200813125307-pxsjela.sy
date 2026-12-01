@@ -6,7 +6,7 @@
 		"id": "20200813125307-pxsjela",
 		"title": "导入和导出",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -498,7 +498,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201229120428-9k34lga",
-				"updated": "20261128144607"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -531,7 +531,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210120154937-u6g9q4l",
-				"updated": "20250115151439"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -549,30 +549,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20201229120428-uk4lxtt",
-				"updated": "20250115151037"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "选择内容后使用复制快捷键 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "C"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 即可，剪切板中是标准 Markdown 文本。"
+					"Data": "选中正文后按 Ctrl+C（macOS 为 Cmd+C）。粘贴到纯文本编辑器时，通常会得到 Markdown；粘贴到支持富文本的应用时，目标应用可以保留文字格式。"
 				}
 			]
 		},
@@ -581,12 +563,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223052-qrqe13g",
-				"updated": "20250115151439"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果你需要复制 HTML 内容，请在编辑器页签右上角的 "
+					"Data": "需要复制导出后的排版时，打开编辑器右上角的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -595,7 +577,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 菜单中的 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -604,7 +586,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 切换到 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -613,7 +595,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 后再进行复制。"
+					"Data": "，在预览中选中所需内容并复制。"
 				}
 			]
 		},

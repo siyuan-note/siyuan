@@ -7,7 +7,7 @@
 		"id": "20210117211155-56n4odu",
 		"title": "数据安全",
 		"type": "doc",
-		"updated": "20261122184916"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -418,7 +418,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220626205507-zakjqo5",
-				"updated": "20220626205745"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -797,12 +797,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220626213039-vc4f1ts",
-				"updated": "20220626213102"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正常示例"
+					"Data": "云端文件或网络流量被他人读取时"
 				}
 			]
 		},
@@ -811,12 +811,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220626211621-yw8d4zb",
-				"updated": "20220626211919"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "基于上述假设和保证，下面是攻击者能够达成的目标示例。"
+					"Data": "即使密钥保存在自己手里，云端存储和网络仍可能暴露一些信息。例如，别人可能看出传输了多少数据，却无法由此读出笔记正文。"
 				}
 			]
 		},
@@ -1015,12 +1015,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220626211209-ok2rvht",
-				"updated": "20220626213125"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "异常示例"
+					"Data": "设备被控制或云端副本被删除时"
 				}
 			]
 		},
@@ -1029,12 +1029,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220626213125-y4dolh0",
-				"updated": "20220626213144"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果违反了上述假设或保证，下面是攻击者能够达成的目标和示例。"
+					"Data": "还要保护存放原文和密钥的设备，并保留独立备份。如果设备落入他人控制，或云端副本被删除，单靠加密无法找回数据。"
 				}
 			]
 		},

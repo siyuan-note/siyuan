@@ -6,7 +6,7 @@
 		"id": "20230802114825-2jkkct7",
 		"title": "Inbox",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230802114900-1zcvrjv",
-				"updated": "20230802115327"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230802114900-tff1e21",
-				"updated": "20230802115024"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "We can collect external data through the cloud inbox, and then obtain these data from the cloud through the inbox panel in SiYuan and send them to the notebook for further sorting."
+					"Data": "Save material you want to sort later to your cloud inbox. Back in SiYuan, choose a destination notebook or parent document for each item."
 				}
 			]
 		},

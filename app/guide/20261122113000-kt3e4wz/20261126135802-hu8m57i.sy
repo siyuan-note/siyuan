@@ -7,7 +7,7 @@
 		"id": "20261126135802-hu8m57i",
 		"title": "Внешние подключения",
 		"type": "doc",
-		"updated": "20261128193057"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -45,7 +45,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-ab14j2i",
-				"updated": "20261126150544"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -69,16 +69,72 @@
 			]
 		},
 		{
-			"ID": "20261126135802-qo0i7u3",
+			"ID": "20261201155052-pxnn27u",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261126135802-qo0i7u3",
-				"updated": "20261126150544"
+				"id": "20261201155052-pxnn27u",
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Репозиторий на GitHub: siyuan-note/siyuan-workbuddy-connector"
+					"Data": "Токен находится в SiYuan в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Аутентификация"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вход и токены"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API токен"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Вводите его только в коннекторе, которому доверяете. После подключения найдите документ со знакомым названием, чтобы убедиться, что выбрано нужное рабочее пространство."
+				}
+			]
+		},
+		{
+			"ID": "20261126135802-qo0i7u3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261126135802-qo0i7u3",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Репозиторий на GitHub: "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan-workbuddy-connector",
+					"TextMarkTextContent": "siyuan-note/siyuan-workbuddy-connector"
 				}
 			]
 		},
@@ -88,7 +144,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-95b3i47",
-				"updated": "20261126150544"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -116,12 +172,18 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-einq07x",
-				"updated": "20261126150544"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Репозиторий на GitHub: siyuan-note/siyuan-doubao-plugin"
+					"Data": "Репозиторий на GitHub: "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan-doubao-plugin",
+					"TextMarkTextContent": "siyuan-note/siyuan-doubao-plugin"
 				}
 			]
 		},
@@ -131,7 +193,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-46ph3d1",
-				"updated": "20261126150544"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -159,12 +221,18 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-7c2sr4d",
-				"updated": "20261126150544"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Репозиторий на GitHub: siyuan-note/siyuan-openai-plugin"
+					"Data": "Репозиторий на GitHub: "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan-openai-plugin",
+					"TextMarkTextContent": "siyuan-note/siyuan-openai-plugin"
 				}
 			]
 		},
@@ -174,7 +242,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128193057-ff1her2",
-				"updated": "20261128193057"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -229,12 +297,18 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128193057-z4k0m0y",
-				"updated": "20261128193057"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "GitHub repo: siyuan-note/siyuan-qwenwork-connector"
+					"Data": "Репозиторий на GitHub: "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan-qwenwork-connector",
+					"TextMarkTextContent": "siyuan-note/siyuan-qwenwork-connector"
 				}
 			]
 		}

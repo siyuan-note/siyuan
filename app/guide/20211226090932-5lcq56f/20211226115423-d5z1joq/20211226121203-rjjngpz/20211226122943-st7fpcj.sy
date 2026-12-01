@@ -6,7 +6,7 @@
 		"id": "20211226122943-st7fpcj",
 		"title": "PDF 標注",
 		"type": "doc",
-		"updated": "20261027103930"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112630-wl3an62",
-				"updated": "20261027103930"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112630-3ty572v",
-				"updated": "20260614112630"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源支援 PDF 檔案預覽和標註，可在 PDF 中對文字或區域進行標記，並將標註引用複製到文件中，實現文獻閱讀與筆記寫作的雙向聯動。"
+					"Data": "閱讀 PDF 時，可以標出一句話或框選一張圖，再把標註引用放進閱讀筆記。日後點選筆記裡的引用，就能回到 PDF 中的標註位置。"
 				}
 			]
 		},
@@ -143,7 +143,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112630-7jfunno",
-				"updated": "20260614112630"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -157,12 +157,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112630-fbwk3p4",
-				"updated": "20260614112630"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 PDF 預覽中可對文字或區域進行標註，並將標註引用複製到文件中，實現文獻閱讀與筆記寫作的聯動。"
+					"Data": "可以選取文字加上醒目提示。遇到圖表、掃描頁或其他無法選取的文字時，可改用區域標註。"
 				}
 			]
 		},

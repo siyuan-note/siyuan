@@ -6,7 +6,7 @@
 		"id": "20261122113000-opvetg2",
 		"title": "Виджеты",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -113,7 +113,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-mc7qi5e",
-				"updated": "20261128154110"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -142,23 +142,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-rnm459j",
-				"updated": "20261128154408"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "По сравнению с "
+					"Data": "Виджет отображается внутри документа и подходит для интерактивного инструмента в заметке. О том, как добавить команду в меню приложения или панель на боковую ленту, см. «"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-maoruzg",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "плагинами"
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Плагины"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", виджет является блоком содержимого, подчиняется правилам индексации и рендеринга блоков и ориентирован в основном на расширение блоков содержимого, а не функциональности самой программы."
+					"Data": "»."
 				}
 			]
 		},

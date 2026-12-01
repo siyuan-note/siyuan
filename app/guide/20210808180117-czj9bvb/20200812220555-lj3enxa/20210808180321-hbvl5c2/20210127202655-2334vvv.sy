@@ -6,7 +6,7 @@
 		"id": "20210127202655-2334vvv",
 		"title": "PDF 标注",
 		"type": "doc",
-		"updated": "20261027103930"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112525-7f8cngf",
-				"updated": "20261027103930"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112525-y03qfjw",
-				"updated": "20260614112525"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源支持 PDF 文件预览和标注，可在 PDF 中对文字或区域进行标记，并将标注引用复制到文档中，实现文献阅读与笔记写作的双向联动。"
+					"Data": "阅读 PDF 时，可以标出一句话或框选一张图，把标注引用放进读书笔记。以后点击笔记里的引用，就能回到 PDF 中的标注位置。"
 				}
 			]
 		},
@@ -143,7 +143,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112525-fpf9pcz",
-				"updated": "20260614112525"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -157,12 +157,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112525-yggq0m6",
-				"updated": "20260614112525"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 PDF 预览中可对文本或区域进行标注，并将标注引用复制到文档中，实现文献阅读与笔记写作的联动。"
+					"Data": "可以选中文字做高亮。PDF 里有图表、扫描页或其他无法选取的文字时，可以改用区域标注。"
 				}
 			]
 		},

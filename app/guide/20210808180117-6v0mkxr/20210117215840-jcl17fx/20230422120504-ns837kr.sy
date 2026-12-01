@@ -6,7 +6,7 @@
 		"id": "20230422120504-ns837kr",
 		"title": "Data Availability Guarantee",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -91,7 +91,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120505-6clcdod",
-				"updated": "20261024161440"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -284,12 +284,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120505-p4nj9au",
-				"updated": "20230422120505"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Through these efforts, we have tried our best to ensure the availability of data on the local device. But please note that the premise of these guarantees is that the device disk is free from failures and accidents."
+					"Data": "A disk failure can take out your notes and the history and snapshots stored on the same disk. Keep a backup on another device or storage medium."
 				}
 			]
 		},
@@ -299,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120505-kest28r",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -313,20 +313,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120505-put393c",
-				"updated": "20230422122519"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "It is not enough to improve the availability of data on the local device, because the "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "cloud"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
+					"Data": "If "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -337,15 +329,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " is one of the rigid requirements. "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Data synchronization"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " will affect local device data, so we should try our best to ensure the availability of data after synchronization:"
+					"Data": " leaves your notes in an unexpected state, use the following options to inspect and recover an earlier version:"
 				}
 			]
 		},
@@ -571,7 +555,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422120505-nki8wlu",
-				"updated": "20261128144607"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -613,12 +597,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230422120505-8v46db1",
-				"updated": "20230422120505"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Welcome to give us more feedback and suggestions, data availability is the top priority, and we look forward to continuously improving it with everyone's efforts."
+					"Data": "Periodically try recovering a document and one of its attachments from a backup. Restore to a separate location so you can check the copy while keeping your current notes intact."
 				}
 			]
 		}

@@ -7,7 +7,7 @@
 		"id": "20240530101000-35bbvcx",
 		"title": "コンテンツブロックの種類",
 		"type": "doc",
-		"updated": "20261128153026"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -1564,7 +1564,7 @@
 			"Properties": {
 				"ID": "20240530101000-rjjxxn8",
 				"id": "20240530101000-p035stn",
-				"updated": "20261128153038"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -3094,7 +3094,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-op92isk",
-				"updated": "20251209213141"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -3113,7 +3113,7 @@
 			"Properties": {
 				"ID": "20240530101000-jzpai4x",
 				"id": "20240530101000-u12auvt",
-				"updated": "20240530101000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -3129,12 +3129,21 @@
 					"Properties": {
 						"ID": "20240530101000-xbny290",
 						"id": "20240530101000-bohuj7t",
-						"updated": "20240530101000"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "これはコンテンツのブロック参照ではなく、HTML のブロック引用 (Blockquote) であることに注意してください。"
+							"Data": "文章を引用するには、空の段落の先頭で "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": ">"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " と半角スペースを入力してから、引用文を書きます。"
 						}
 					]
 				}

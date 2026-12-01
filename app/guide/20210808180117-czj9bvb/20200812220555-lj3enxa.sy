@@ -7,7 +7,7 @@
 		"id": "20200812220555-lj3enxa",
 		"title": "请从这里开始",
 		"type": "doc",
-		"updated": "20261129084508"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -496,7 +496,7 @@
 			"Properties": {
 				"bookmark": "✨",
 				"id": "20210428212840-859h45j",
-				"updated": "20260729213849"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -510,9 +510,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210428212840-8rqwn5o",
-				"updated": "20260729213849"
+				"updated": "20261201155052"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在"
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
@@ -522,7 +526,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "以内容块为基本组织单元。段落、标题、列表等内容都可以独立编辑、引用和组织，便于在块级粒度上整理知识，也适合长文阅读和输出。"
+					"Data": "里，一个段落、一个标题或一份列表都是内容块。比如，可以把会议记录里的一段话移到文档开头，也可以从项目计划中直接引用这段话。"
 				}
 			]
 		},

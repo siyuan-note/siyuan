@@ -6,7 +6,7 @@
 		"id": "20200905090211-2vixtlf",
 		"title": "内容块类型",
 		"type": "doc",
-		"updated": "20261128153026"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -1507,7 +1507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090624-9qgquxh",
-				"updated": "20261128153037"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2949,7 +2949,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-37f19ny",
-				"updated": "20260425180505"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2962,7 +2962,8 @@
 			"ID": "20210104090624-dqp8efw",
 			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20210104090624-dqp8efw"
+				"id": "20210104090624-dqp8efw",
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2973,12 +2974,22 @@
 					"ID": "20210104090624-o0wtf6v",
 					"Type": "NodeParagraph",
 					"Properties": {
-						"id": "20210104090624-o0wtf6v"
+						"id": "20210104090624-o0wtf6v",
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "注意不是内容块引用，而是引述块（Blockquote）。"
+							"Data": "要摘录一段原话，在空段落开头输入 "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "code",
+							"TextMarkTextContent": ">"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " 和一个空格，然后写入引文。"
 						}
 					]
 				}

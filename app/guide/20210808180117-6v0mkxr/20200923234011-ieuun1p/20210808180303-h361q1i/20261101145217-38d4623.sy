@@ -6,7 +6,7 @@
 		"id": "20261101145217-38d4623",
 		"title": "Standalone Markdown editor",
 		"type": "doc",
-		"updated": "20261128091613"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -507,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-94c2a68",
-				"updated": "20261128171300"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -553,12 +553,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-02a0d08",
-				"updated": "20261128171300"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose "
+					"Data": "If a local image is missing from the preview, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -576,7 +576,30 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to review the real folders containing referenced local images. On desktop, unavailable local images trigger a batch confirmation listing full folder paths. All are selected by default; uncheck any folder you do not want to authorize. Cancelling grants no access. Authorization lasts only for the current editing session, without permanent trust. New unauthorized image paths prompt again; use this menu to retry skipped folders. Folders are not combined into broader ancestor folders. Missing, unsupported, or oversized images are not included and keep their original references. HTTP and HTTPS images do not require this authorization. Temporary preview addresses are never written into the document. On Android, select the Markdown document’s direct parent folder. Supported images in that folder and its subfolders can be displayed; parent-directory references containing .. are unavailable."
+					"Data": ". On desktop, select only the listed folders you want to allow for this editing session. You can return here to allow a folder you skipped."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-ir89upb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-ir89upb",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On Android, select the folder that directly contains the Markdown file. The preview can display supported images from that folder and its subfolders. Images reached through a parent-folder reference such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " cannot be previewed."
 				}
 			]
 		},
@@ -600,7 +623,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-881e5bd",
-				"updated": "20261103213209"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -660,12 +683,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-945689a",
-				"updated": "20261103203708"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Files up to 8 MiB of UTF-8 data can be opened and saved. Above 256 KiB, the editor automatically uses source editing with preview disabled; rich modes become available again after reducing the content below that threshold. Automatic fallback affects only the current document and does not change the preferred editing mode; only explicit mode selections are remembered. The file budget includes BOM and encoded newlines. Recovery content has a separate 16 MiB limit per draft, with 256 MiB and 1024 records in total. A recovery draft above the file limit remains available for copying or reducing, but cannot be written back until it fits. Reaching a limit reports a failure without deleting unrecovered drafts; they do not expire automatically."
+					"Data": "The standalone editor can open and save UTF-8 files up to 8 MiB. Files over 256 KiB open in source mode without a preview. Reduce the file to 256 KiB or less to use rich-text mode again."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-9qwv731",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-9qwv731",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Recovery drafts have separate limits of 16 MiB per draft, 256 MiB in total, and 1,024 drafts. If a draft exceeds the file limit, copy its contents elsewhere or shorten it to 8 MiB or less before saving it back. Reaching a draft limit shows an error. Existing drafts are kept and do not expire."
 				}
 			]
 		},

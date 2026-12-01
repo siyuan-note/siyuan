@@ -7,7 +7,7 @@
 		"id": "20230405172131-yb16aax",
 		"title": "性能最佳化",
 		"type": "doc",
-		"updated": "20261128160510"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -289,7 +289,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172204-kitngfu",
-				"updated": "20261128160511"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -318,7 +318,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172204-ncmh788",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -330,7 +330,7 @@
 					},
 					"Properties": {
 						"id": "20230405172204-xnp4cms",
-						"updated": "20230406155740"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -338,12 +338,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172204-hniz9rz",
-								"updated": "20260730184353"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "避免使用過多軟換行，雖然不使用軟換行會增加區塊數，但是少使用軟換行可以減小段落區塊大小避免編輯器卡頓"
+									"Data": "編輯很長的段落時若出現卡頓，可在話題轉換處按 Enter 另起一段。Shift+Enter 只在原段內換行，整段仍屬於同一個區塊"
 								}
 							]
 						}

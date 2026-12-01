@@ -7,9 +7,45 @@
 		"id": "20211226115825-mhcslw2",
 		"title": "內容區塊",
 		"type": "doc",
-		"updated": "20260730184353"
+		"updated": "20261201155337"
 	},
 	"Children": [
+		{
+			"ID": "20261201155337-12bootx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155337-12bootx",
+				"updated": "20261201155337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要從另一篇筆記跳回某段原文，請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120247-63nd8y5",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "引用內容區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。要集中查看不同文件中的任務或摘錄，請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120508-yzh70eh",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "嵌入內容區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。也可以從下方依主題查閱。"
+				}
+			]
+		},
 		{
 			"ID": "20240508002615-rrw1hp6",
 			"Type": "NodeParagraph",
@@ -49,7 +85,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508002615-ko8mxy7",
-				"updated": "20260730184353"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -57,7 +93,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226120247-63nd8y5",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "引用内容區塊"
+					"TextMarkTextContent": "引用內容區塊"
 				}
 			]
 		},
@@ -66,7 +102,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508002615-chkzlm4",
-				"updated": "20260730184353"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -74,7 +110,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226120349-rbkmozu",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "在内容區塊中遨遊"
+					"TextMarkTextContent": "在內容區塊中遨遊"
 				}
 			]
 		},
@@ -117,7 +153,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508002615-xr86o0l",
-				"updated": "20260730184353"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -125,7 +161,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226120802-77aj0is",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "内容區塊屬性"
+					"TextMarkTextContent": "內容區塊屬性"
 				}
 			]
 		},

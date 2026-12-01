@@ -7,7 +7,7 @@
 		"id": "20230405172236-pg3l9eu",
 		"title": "Performance Optimization",
 		"type": "doc",
-		"updated": "20261128160510"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -289,7 +289,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172238-v4hbjbe",
-				"updated": "20261128160511"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -318,7 +318,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172238-udux4az",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -330,7 +330,7 @@
 					},
 					"Properties": {
 						"id": "20230405172238-tknvcie",
-						"updated": "20230406155736"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -338,12 +338,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172238-1ahwph8",
-								"updated": "20230406155736"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Avoid using too many soft line breaks, although not using soft line breaks will increase the number of blocks, but using less soft line breaks can reduce the size of paragraph blocks and avoid editor lag"
+									"Data": "If typing in a long paragraph feels slow, press Enter at a natural break to start a new paragraph. Shift+Enter adds a line break within the same block"
 								}
 							]
 						}

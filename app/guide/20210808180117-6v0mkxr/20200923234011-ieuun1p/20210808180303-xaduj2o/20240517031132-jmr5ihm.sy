@@ -6,7 +6,7 @@
 		"id": "20240517031132-jmr5ihm",
 		"title": "Publish service",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -103,7 +103,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613195415-pbh6hjr",
-				"updated": "20261016191345"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -117,12 +117,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613195415-80h81pg",
-				"updated": "20260613195415"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Set access levels for notebooks and documents when publishing, enabling granular permission management. Access control and Basic auth are two independent mechanisms: Basic auth is a global lock — when enabled, all visitors must enter a unified password; access control is set per notebook/document and can be used alone or combined."
+					"Data": "Set up Basic authentication to require one shared password for the whole published site. To control which notes visitors can open, set the access levels below for notebooks or documents. You can use both together: visitors sign in to the site first, then the notebook and document rules apply."
 				}
 			]
 		},

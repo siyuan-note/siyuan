@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226120802-77aj0is",
-		"title": "内容區塊屬性",
+		"title": "內容區塊屬性",
 		"type": "doc",
-		"updated": "20261128153026"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120833-vqd5cic",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120833-clw47h2",
-				"updated": "20261024160716"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "屬性以鍵值對（key-value）的形式儲存內容區塊的附加資訊，便於命名、分類和查詢。屬性分為內建屬性和自訂屬性。"
+					"Data": "可以用屬性替區塊命名、加上別名，或記錄進度。每項屬性都有名稱和值，例如「進度」的值可以是 30。下方列出內建屬性，也說明如何新增自己的屬性。"
 				}
 			]
 		},

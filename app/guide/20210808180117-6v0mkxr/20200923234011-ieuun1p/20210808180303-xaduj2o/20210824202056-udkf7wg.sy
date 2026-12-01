@@ -6,7 +6,7 @@
 		"id": "20210824202056-udkf7wg",
 		"title": "Widgets",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -113,7 +113,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-ibyt07a",
-				"updated": "20261128154110"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -142,23 +142,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230512195321-tin4qpv",
-				"updated": "20261128154408"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Compared with "
+					"Data": "A widget lives in a document and is useful for an interactive tool inside a note. To add an application menu command or a sidebar panel, see "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230506205948-yah52eb",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "plugins"
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Plugins"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", a widget is a kind of content block, which follows the indexing and rendering rules of the block. The widget is mainly oriented to content block extension, not to program function extension."
+					"Data": "."
 				}
 			]
 		},

@@ -8,9 +8,45 @@
 		"id": "20240530101000-gvtksyj",
 		"title": "コンテンツブロック",
 		"type": "doc",
-		"updated": "20240530101000"
+		"updated": "20261201155337"
 	},
 	"Children": [
+		{
+			"ID": "20261201155337-45vobvf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155337-45vobvf",
+				"updated": "20261201155337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "別のノートから特定の段落へ移動するには「"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-uxno1yp",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "コンテンツブロックの参照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」、複数の文書のタスクや抜粋を一か所で見るには「"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-1vvnhju",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "埋め込みコンテンツブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」をご覧ください。以下から各項目に進めます。"
+				}
+			]
+		},
 		{
 			"ID": "20240530101000-7marwgc",
 			"Type": "NodeParagraph",

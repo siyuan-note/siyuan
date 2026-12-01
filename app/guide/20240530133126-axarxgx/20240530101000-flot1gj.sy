@@ -8,7 +8,7 @@
 		"id": "20240530101000-flot1gj",
 		"title": "パフォーマンスの最適化",
 		"type": "doc",
-		"updated": "20261128160510"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -313,7 +313,7 @@
 			"Properties": {
 				"ID": "20240530101000-utjkzhs",
 				"id": "20240530101000-9doivgv",
-				"updated": "20261128160511"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -344,7 +344,7 @@
 			"Properties": {
 				"ID": "20240530101000-a31p89i",
 				"id": "20240530101000-1jefsa2",
-				"updated": "20261024163429"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -357,7 +357,7 @@
 					"Properties": {
 						"ID": "20240530101000-hc7uin5",
 						"id": "20240530101000-1bhwsgl",
-						"updated": "20250115145306"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
@@ -365,45 +365,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-vtehvyh",
-								"updated": "20250115145306"
+								"updated": "20261201155052"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ソフト改行 ("
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd strong",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "+"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd strong",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": ") を多用しない"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": ソフト改行は段落ブロックのサイズを大きくし、エディタの動作を遅くする可能性があります"
+									"Data": "長い段落で入力が遅くなったら、話題の切れ目で Enter を押して段落を分けてください。Shift+Enter は同じ段落内の改行なので、ブロックは分かれません"
 								}
 							]
 						}

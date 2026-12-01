@@ -6,7 +6,7 @@
 		"id": "20201204184532-3qm9l8n",
 		"title": "Template snippet",
 		"type": "doc",
-		"updated": "20261128144715"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -574,7 +574,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091444-jy56z0p",
-				"updated": "20261128144007"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2297,7 +2297,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261030003500-nv4y9r3",
-				"updated": "20261030043635"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2427,12 +2427,40 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103231923-go0qtln",
-				"updated": "20261107230000"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Denying a database template field denies subsequent requests from that field version for all rows in the current execution, without saving a permanent denial. During automatic updates, successful row results are reused when the template and its referenced inputs are unchanged. Editing unrelated fields, adding rows, or binding the primary key does not recalculate existing rows unless their template inputs change. Manual refresh or reopening evaluates templates again. Dynamic access to an entire row uses the whole row as its dependency; templates reading other blocks or SQL results recalculate conservatively. Results are held only in a bounded memory cache and are cleared when a notebook locks or permission is revoked; evicted results are recalculated. There is no scheduled refresh. On first opening, the database structure and available stored rows appear before HTTP queries finish, with loading indicators for templates. Views depending on template results for filtering, grouping, calculations, calendars, or nested rows show the structure first and display accurate rows after evaluation. When only sorting depends on templates, rows appear first and their order is finalized after evaluation. Sorting and database search reuse the current successful snapshot, including external-query templates, while changed row inputs and explicit refresh still trigger evaluation. Opening a template cell editor only reads its source; closing before the source loads does not save the displayed query result as the column template."
+					"Data": "If you deny network access for a database template field, the other rows of that field also skip network requests during this run. You can choose again on a later run."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-vac1qtr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-vac1qtr",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Template fields do not refresh on a timer. Changing an input, refreshing manually, or reopening the database recalculates their values. Editing an unrelated field usually keeps the previous result. Templates that read an entire row, other blocks, or a SQL query may need to run again."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-37fvm4u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-37fvm4u",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A template field may still be loading when the database opens. If you filter, group, calculate totals, or sort by its value, wait for it to finish before checking the results."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20260804171002-aiagt02",
 		"title": "AI 智能體",
 		"type": "doc",
-		"updated": "20261128151918"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -1555,7 +1555,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-urd0q5n",
-				"updated": "20261128151918"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2177,7 +2177,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-xs61dyc",
-				"updated": "20261128151227"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2192,12 +2192,53 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261026182118-ra8a1vy",
-				"updated": "20261128151248"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外部 MCP 工具按需載入。智能體預設只接收服務清單，需要時載入指定服務的工具定義，從下一輪模型請求開始可用；你也可以在訊息中指明要使用的服務。載入狀態僅保留在目前使用者請求及其工具執行輪次中，傳送下一則訊息時重新開始；可同時載入多個服務，不設固定數量上限，模型可卸載不再需要的服務以節省上下文。已停用的工具不會被載入，執行確認策略仍然生效。在智能體能力設定中停用內建 mcp 工具可恢復傳送全部外部工具定義，重新啟用則恢復按需載入。呼叫 mcp 探索工具時，應使用精確的服務 ID，而非顯示名稱。使用 action=list 且不傳 server 可列出可用服務的 ID；失敗提示會區分服務名稱、未知 ID、服務停用、連線或工具可用性問題以及能力策略限制。"
+					"Data": "智能體會依任務需要載入外部 MCP 服務的工具。想指定某個服務，可以直接在訊息中點名。每則新訊息都會重新選擇所需工具；已停用的工具無法使用，需要確認的操作仍會詢問。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-zgkngo1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-zgkngo1",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "排查連線時，可用內建 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 工具執行 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "action=list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 並省略 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，查看服務 ID。後續查詢使用清單中的 ID。若要每次都向模型傳送完整工具清單，可在智能體能力設定中停用這個內建工具。"
 				}
 			]
 		},

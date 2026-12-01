@@ -7,7 +7,7 @@
 		"id": "20200924100950-9op5xi1",
 		"title": "Shortcuts",
 		"type": "doc",
-		"updated": "20261128162543"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -4467,7 +4467,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210106154056-koo4wdj",
-				"updated": "20261128162556"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -11995,7 +11995,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210106154319-6lhdzmm",
-				"updated": "20261024163013"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -12668,12 +12668,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924173802-6zzgsf2",
-				"updated": "20260926131843"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a list or one or more list items, then use the heading shortcuts above or choose "
+					"Data": "To turn list items into headings, select the list or the items you want and use a heading shortcut from the table above. On desktop or mobile you can also choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12700,7 +12700,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (or another heading level) to remove the selected items’ bullets or checkboxes and turn their first blocks into independent headings. Later paragraphs and nested lists stay in order, and unselected items remain lists. Selecting a whole list affects its immediate items only. To turn the first blocks into ordinary paragraphs, use the paragraph shortcut or choose "
+					"Data": " or another heading level. Each selected item’s opening paragraph or heading becomes a separate heading outside the list. Later paragraphs and nested lists stay in order."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-spw9si7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-spw9si7",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For a plain paragraph, use the paragraph shortcut or "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12727,11 +12741,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This also removes existing heading formatting. Block IDs, database bindings, and field values are preserved. Items whose first block is neither a paragraph nor a heading are skipped. Mobile uses the same block menu. With only a caret inside a paragraph or heading, the shortcut changes that block without removing its surrounding list."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " To remove only the list structure while keeping headings and other content block types, choose "
+					"Data": ". To remove just the list markers and keep the original block types, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -12758,7 +12768,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This works for a whole list or selected list items, preserves nested lists and content block IDs, database bindings, and field values, and is also available on mobile."
+					"Data": ". Block IDs, database bindings, and field values are retained."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-9jg7wha",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-9jg7wha",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With an entire list selected, conversion to headings or paragraphs affects only its direct items. Items starting with another block type are skipped. With just the cursor inside a paragraph or heading, the shortcut converts that block and keeps the surrounding list."
 				}
 			]
 		},

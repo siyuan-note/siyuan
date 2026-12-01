@@ -8,7 +8,7 @@
 		"title": "Formatting elements",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261128155719"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128155719-vo76vls",
-				"updated": "20261128155719"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This chapter is a catalogue of visible formatting examples. Find a common element by its heading; mindmaps follow the everyday examples, and programmatic diagrams are grouped at the end as syntax reference. Read the relevant section when you need it rather than working through every option."
+					"Data": "This page shows how different formats look in a note. Use the links below to jump to text styles, tables, or mind maps. Examples of diagrams drawn from code are at the end."
 				}
 			]
 		},
@@ -2135,7 +2135,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210604230145-zsjeri5",
-				"updated": "20251209212851"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2149,7 +2149,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20210604230152-vpxtzjj",
-				"updated": "20251209212850"
+				"updated": "20261201155052"
 			},
 			"Children": [
 				{
@@ -2161,12 +2161,23 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20210604230153-s8x7oko",
-						"updated": "20210604230216"
+						"updated": "20261201155052"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Note that it is not a content block ref, but a block quote (Blockquote)."
+							"Data": "Use a blockquote to set a quotation apart from your own notes. To link to a passage that already exists in your notebook, see "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "Reference content blocks"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "."
 						}
 					]
 				}

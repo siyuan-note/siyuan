@@ -7,7 +7,7 @@
 		"id": "20240530101000-dytmky4",
 		"title": "カーネル API",
 		"type": "doc",
-		"updated": "20261024163429"
+		"updated": "20261201155052"
 	},
 	"Children": [
 		{
@@ -21,6 +21,38 @@
 				{
 					"Type": "NodeText",
 					"Data": "カーネル API は、HTTP 経由でドキュメント、ブロック、アセットなどを操作するためのインターフェースです。スクリプトや外部ツールとの連携に使えます。呼び出す前に SiYuan カーネルを起動し、必要な API トークンを指定してください。パラメータと例は、以下の API ドキュメントを参照してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-pge1n0c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-pge1n0c",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "接続先のバージョンを確認するには、SiYuan を起動した状態で、サーバーのアドレスの末尾に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/api/system/version"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を付けてブラウザーで開きます。応答の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " がカーネルのバージョンです。ほかのエンドポイントの権限やパラメーターは API ドキュメントで確認してください。"
 				}
 			]
 		},

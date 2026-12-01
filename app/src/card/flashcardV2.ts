@@ -1,4 +1,5 @@
 import {openFlashcardV2CardHistory} from "./flashcardV2CardHistory";
+import {availableFlashcardV2ReviewResume, clearFlashcardV2ReviewResume} from "./flashcardV2Resume";
 import {
     type IFlashcardStatisticsMount, type IFlashcardStatisticsTabData, openFlashcardStatisticsDashboard,
 } from "./flashcardV2Statistics";
@@ -52,7 +53,7 @@ import {escapeAttr, escapeHtml} from "../util/escape";
 import {genUUID} from "../util/genID";
 import {openFlashcardV2DocumentHistory, openFlashcardV2SourceHistory} from "./flashcardV2SourceHistory";
 import {openFlashcardV2Cleanup} from "./flashcardV2Cleanup";
-import {openFlashcardV2Preview, openFlashcardV2ReviewSession, openFlashcardV2SourceEditor} from "./flashcardV2Session";
+import {abandonFlashcardV2ReviewResume, openFlashcardV2Preview, openFlashcardV2ReviewSession, openFlashcardV2SourceEditor} from "./flashcardV2Session";
 import {
     createFlashcardV2Operation,
     enhanceFlashcardV2MultiSelect,
@@ -2336,6 +2337,7 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
 <div class="card__v2-management-toolbar">
 <div class="card__v2-management-tools">
 <button data-type="study" class="b3-button b3-button--text"${filters.editLater === "true" ? " disabled" : ""}>${window.siyuan.languages.flashcardStudy}</button>
+${filters.editLater !== "true" && availableFlashcardV2ReviewResume() ? `<button type="button" data-type="managementResume" class="b3-button b3-button--outline">${escapeHtml(lang.flashcardResumePreviousReview)}</button>` : ""}
 <button data-type="filter" class="b3-button b3-button--outline">${window.siyuan.languages.filter}${filterCount === 0 ? "" : ` (${filterCount})`}</button>
 <button data-type="conflicts" class="fn__none b3-button b3-button--outline">${window.siyuan.languages.conflict}</button>
 <button data-type="statistics" class="b3-button b3-button--outline">${window.siyuan.languages.statistics}</button>
@@ -2805,6 +2807,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     target.setAttribute("aria-pressed", String(owner.showAnswer));
                     refreshColumns();
                     saveLayout({managementShowAnswer: owner.showAnswer});
+                    return;
+                }
+                if (type === "managementResume") {
+                    resumePreviousFlashcardReview(window.siyuan.ws.app);
                     return;
                 }
                 if (type === "managementRefresh") {
@@ -3622,6 +3628,14 @@ export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review"
     });
 };
 
+const resumePreviousFlashcardReview = (app: App) => {
+    const saved = availableFlashcardV2ReviewResume();
+    if (saved) {
+        openFlashcardV2ReviewSession(app, saved.reviewSetID, saved.name,
+            {...saved.options, resumeSessionID: saved.sessionID});
+    }
+};
+
 let flashcardReviewPickerPending = false;
 let flashcardReviewPicker: Dialog | undefined;
 
@@ -3642,6 +3656,9 @@ export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
                     void flashcardConfigApi.patch("preferredReviewSetID", id).catch(error => showMessage(error.message));
                 }
             };
+            if (availableFlashcardV2ReviewResume()) {
+                menu.addItem({icon: "iconPlay", label: lang.flashcardResumePreviousReview, click: () => resumePreviousFlashcardReview(app)});
+            }
             menu.addItem({icon: "iconRiffCard", label: lang.flashcardReviewAll, click: () =>
                 openFlashcardV2ReviewSession(app, "", lang.riffCard, {reviewMode: "normal"})});
             menu.addItem({icon: "iconList", label: lang.flashcardChooseDeck, click: () => openFlashcardV2ReviewPicker(app)});
@@ -3687,6 +3704,7 @@ export const openFlashcardV2ReviewPicker = (app: App, usePreferredDeck = false) 
                 options: {limit: 1000, offset: 0},
             }, (response) => {
                 const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
+                const resumable = availableFlashcardV2ReviewResume();
                 let multiple = false;
                 let next: (() => void) | undefined;
                 const dialog = flashcardReviewPicker = new Dialog({
@@ -3701,6 +3719,7 @@ export const openFlashcardV2ReviewPicker = (app: App, usePreferredDeck = false) 
                     },
                     content: `<div class="b3-dialog__content card__v2-panel card__v2-review-picker">
 <div class="b3-list b3-list--background card__v2-panel-list">
+${resumable ? `<button type="button" data-type="resume" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconPlay"></use></svg><span class="b3-list-item__text">${escapeHtml(window.siyuan.languages.flashcardResumePreviousReview)}</span><span class="b3-list-item__meta">${escapeHtml(resumable.name)}</span></button>` : ""}
 <button data-type="all" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.all}</span></button>
 ${revisions.map((revision, index) => {
     const name = getFlashcardDeckDisplayName(revision.payload);
@@ -3759,7 +3778,9 @@ ${flashcardV2ReviewOptionsHTML()}
                         updateSelection();
                         return;
                     }
-                    if (target.dataset.type === "pendingEdits") {
+                    if (target.dataset.type === "resume") {
+                        next = () => resumePreviousFlashcardReview(app);
+                    } else if (target.dataset.type === "pendingEdits") {
                         next = openFlashcardV2PendingEdits;
                     } else if (target.dataset.type === "manage") {
                         next = () => openFlashcardV2ReviewSets(app);
@@ -3874,13 +3895,23 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                         confirmDialog({
                             title: window.siyuan.languages.deleteOpConfirm,
                             text: window.siyuan.languages.confirmDelete,
-                            confirm: () => {
-                                fetchPost("/api/flashcard/deleteReviewSet", {
+                            confirm: async () => {
+                                const resume = availableFlashcardV2ReviewResume();
+                                if (resume?.reviewSetID === item.dataset.id) {
+                                    if (!await abandonFlashcardV2ReviewResume(app, resume)) { return false; }
+                                    clearFlashcardV2ReviewResume(resume.sessionID);
+                                }
+                                let removed = false;
+                                await fetchPost("/api/flashcard/deleteReviewSet", {
                                     operationID: genUUID(),
                                     reviewSetID: item.dataset.id,
                                     expectedRevisionID: item.dataset.revision,
                                     deletedAt: Date.now(),
-                                }, () => item.remove());
+                                }, () => {
+                                    item.remove();
+                                    removed = true;
+                                });
+                                return removed;
                             },
                             isDelete: true,
                         });

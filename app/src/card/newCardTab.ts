@@ -18,6 +18,9 @@ export const newCardModel = (options: {
     data: IFlashcardTabData,
 }) => {
     const controller = new AbortController();
+    const resumeSessionID = options.data.review?.resumeSessionID;
+    const review = options.data.review && {...options.data.review};
+    if (review) { delete review.resumeSessionID; }
     const customObj = new Custom({
         app: options.app,
         type: "siyuan-card",
@@ -27,7 +30,7 @@ export const newCardModel = (options: {
             id: options.data.id,
             title: options.data.title,
             reviewSetID: options.data.reviewSetID,
-            review: options.data.review,
+            review,
         },
         init() {
             this.element.classList.add("fn__flex-column");
@@ -63,7 +66,7 @@ export const newCardModel = (options: {
                     }
                     this.data = normalizeFlashcardTabData(this.data, reviewSetID);
                     openFlashcardV2ReviewSession(options.app, this.data.reviewSetID || "", this.data.title || window.siyuan.languages.riffCard,
-                        this.data.review, mount);
+                        resumeSessionID ? {...this.data.review, resumeSessionID} : this.data.review, mount);
                 };
                 if (!this.data.review && this.data.cardType === "all" && this.data.id) {
                     const loadDeck = (offset: number) => {

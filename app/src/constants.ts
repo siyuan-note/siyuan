@@ -230,6 +230,7 @@ export abstract class Constants {
     public static readonly LOCAL_WINDOW_WORKSPACE = "local-window-workspace-";
     public static readonly LOCAL_PLUGINTOPUNPIN = "local-plugintopunpin";
     public static readonly LOCAL_FLASHCARD = "local-flashcard";
+    public static readonly LOCAL_FLASHCARD_RESUME = "local-flashcard-resume";
     public static readonly LOCAL_FILEPOSITION = "local-fileposition";
     public static readonly LOCAL_FILESPATHS = "local-filespaths";
     public static readonly LOCAL_PINNED_DOC_TREE_STATE = "local-pinned-doc-tree-state";

@@ -27,6 +27,7 @@ const launcher = (preferredReviewSetID?: string) => {
         readFlashcardV2Revision: (value: unknown) => value,
         getFlashcardDeckDisplayName: (payload: {name: string}) => payload.name,
         isFlashcardReviewSet: () => true,
+        availableFlashcardV2ReviewResume: (): undefined => undefined,
         flashcardV2ReviewOptionsHTML: () => "",
         bindFlashcardV2ReviewOptions: () => () => ({}),
         fetchSyncPost: async (url: string, payload: {entityID?: string}) => {

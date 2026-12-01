@@ -17,15 +17,15 @@ test("only completed review mutations and session endings notify management", ()
         }
         assert.equal(calls, 0);
         for (const type of ["flashcard-review-rating-completed", "flashcard-review-undone",
-            "flashcard-review-session-ended", "flashcard-review-card-removed"]) {
+            "flashcard-review-session-ended", "flashcard-review-card-removed", "flashcard-review-paused"]) {
             notifyFlashcardV2ReviewChange(type);
         }
-        assert.equal(calls, 4);
+        assert.equal(calls, 5);
     } finally {
         controller.abort();
     }
     notifyFlashcardV2ReviewChange("flashcard-review-session-ended");
-    assert.equal(calls, 4);
+    assert.equal(calls, 5);
 });
 
 test("management refresh follows latest filters once per change and stops on close", () => {
@@ -53,8 +53,8 @@ test("management refresh follows latest filters once per change and stops on clo
 
 test("real session lifecycle notifies management even with no plugins installed", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
-    const snippet = source.slice(source.indexOf("const emitFlashcardV2Lifecycle ="),
-        source.indexOf("const isFlashcardV2Flag"));
+    const start = source.indexOf("const emitFlashcardV2Lifecycle =");
+    const snippet = source.slice(start, source.indexOf("\n};", start) + "\n};".length);
     const view = new FlashcardV2ManagementView();
     let calls = 0;
     view.setRefresh(() => calls++);

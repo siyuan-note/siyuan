@@ -150,6 +150,7 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
         preserveRelatedAVViews(element);
         let html = "";
         const tables = Array.isArray(response.data) ? response.data : [];
+        const globalFields = new Set<string>();
         tables.forEach((table) => {
             // 条目 ID 仅用于读取行数据，编辑菜单和更新时间使用真实数据库载体块。
             const blockID = row ? row.databaseBlockID : id;
@@ -166,6 +167,10 @@ export const renderAVAttribute = (element: HTMLElement, id: string, protyle: IPr
     <span data-type="remove" data-row-id="${primaryValue?.blockID || ""}" class="block__icon block__icon--warning block__icon--show b3-tooltips__w b3-tooltips" aria-label="${window.siyuan.languages.removeAV}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>
 </div>`;
             table.keyValues?.forEach(item => {
+                if (!row && item.key.globalID) {
+                    if (globalFields.has(item.key.globalID)) return;
+                    globalFields.add(item.key.globalID);
+                }
                 const value = Object.assign(
                     createEmptyAVValue(item.key.id, item.key.type, primaryValue?.blockID),
                     item.values?.[0] || {}

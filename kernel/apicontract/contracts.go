@@ -203,10 +203,16 @@ func Definitions() []Definition { return append([]Definition(nil), definitions..
 var (
 	Version = define[EmptyRequest, string]("version", "/api/system/version", PublicAccess, NoBody, ResponseOptions{}, "GET", "POST")
 	// custom-sy-tag-created 存在时为内核维护的 JSON 字符串，键为完整标签名，值为关联创建时的 Unix 毫秒数；缺失表示时间未知。
-	GetBlockAttrs = define[BlockIDRequest, map[string]string]("getBlockAttrs", "/api/attr/getBlockAttrs", AuthenticatedAccess, JSONBody, ResponseOptions{NonNullable: true}, "POST")
-	SetBlockAttrs = define[SetBlockAttrsRequest, Null]("setBlockAttrs", "/api/attr/setBlockAttrs", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
-	SearchTag     = define[SearchTagRequest, SearchTagData]("searchTag", "/api/search/searchTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
-	ListNotebooks = define[ListNotebooksRequest, *ListNotebooksData]("lsNotebooks", "/api/notebook/lsNotebooks", AuthenticatedAccess, LegacyOptionalBody, ResponseOptions{}, "POST")
+	// GetGlobalAttributeCatalog 读取普通工作空间或当前加密笔记本的字段和类型定义。
+	GetGlobalAttributeCatalog          = define[GlobalAttributeScope, GlobalAttributeCatalog]("getGlobalAttributeCatalog", "/api/attr/getGlobalAttributeCatalog", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+	GetGlobalAttributeBindingConflicts = define[GlobalAttributeBindingRequest, []GlobalAttributeConflict]("getGlobalAttributeBindingConflicts", "/api/attr/getGlobalAttributeBindingConflicts", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+	GetGlobalAttributeUsage            = define[GlobalAttributeUsageRequest, GlobalAttributeUsage]("getGlobalAttributeUsage", "/api/attr/getGlobalAttributeUsage", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+	// SetGlobalAttributeCatalog 按 revision 原子替换字段和类型定义，版本冲突时保留当前定义。
+	SetGlobalAttributeCatalog = define[SetGlobalAttributeCatalogRequest, GlobalAttributeCatalog]("setGlobalAttributeCatalog", "/api/attr/setGlobalAttributeCatalog", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+	GetBlockAttrs             = define[BlockIDRequest, map[string]string]("getBlockAttrs", "/api/attr/getBlockAttrs", AuthenticatedAccess, JSONBody, ResponseOptions{NonNullable: true}, "POST")
+	SetBlockAttrs             = define[SetBlockAttrsRequest, Null]("setBlockAttrs", "/api/attr/setBlockAttrs", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+	SearchTag                 = define[SearchTagRequest, SearchTagData]("searchTag", "/api/search/searchTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+	ListNotebooks             = define[ListNotebooksRequest, *ListNotebooksData]("lsNotebooks", "/api/notebook/lsNotebooks", AuthenticatedAccess, LegacyOptionalBody, ResponseOptions{}, "POST")
 	// SearchHistory 按时间分组分页；itemCounts 为当前筛选条件下各时间分组的文件条数，totalCount 为分组总数。
 	SearchHistory = define[SearchHistoryRequest, SearchHistoryData]("searchHistory", "/api/history/searchHistory", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 	GetBlockInfo  = define[BlockInfoRequest, BlockInfoData]("getBlockInfo", "/api/block/getBlockInfo", AuthenticatedAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{3}, Text: true}, "POST")

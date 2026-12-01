@@ -3073,6 +3073,10 @@ func exportSYZipWithConfig(boxID, rootDirPath, baseFolderName string, docPaths [
 		}
 	}
 
+	if err := exportGlobalAttributeCatalog(box.ID, exportDir, trees); err != nil {
+		util.PushErrMsg(err.Error(), 7000)
+		return
+	}
 	if !IsEncryptedBox(box.ID) {
 		// 导出闪卡 Export related flashcard data when exporting .sy.zip https://github.com/siyuan-note/siyuan/issues/9372
 		exportStorageRiffDir := filepath.Join(exportDir, "storage", "riff")

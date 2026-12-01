@@ -532,6 +532,10 @@ func registerRefRoutes(ginServer *gin.Engine) {
 
 // registerAttrRoutes 注册本域的契约路由。
 func registerAttrRoutes(ginServer *gin.Engine) {
+	ginServer.Handle("POST", "/api/attr/getGlobalAttributeCatalog", contractRouteHandlers(apicontract.GetGlobalAttributeCatalog, getGlobalAttributeCatalog)...)
+	ginServer.Handle("POST", "/api/attr/getGlobalAttributeBindingConflicts", contractRouteHandlers(apicontract.GetGlobalAttributeBindingConflicts, getGlobalAttributeBindingConflicts)...)
+	ginServer.Handle("POST", "/api/attr/getGlobalAttributeUsage", contractRouteHandlers(apicontract.GetGlobalAttributeUsage, getGlobalAttributeUsage)...)
+	ginServer.Handle("POST", "/api/attr/setGlobalAttributeCatalog", contractRouteHandlers(apicontract.SetGlobalAttributeCatalog, setGlobalAttributeCatalog)...)
 	ginServer.Handle("POST", "/api/attr/getBookmarkLabels", contractRouteHandlers(apicontract.GetBookmarkLabels, getBookmarkLabels)...)
 	ginServer.Handle("POST", "/api/attr/setBlockAttrs", contractRouteHandlers(apicontract.SetBlockAttrs, setBlockAttrs)...)
 	ginServer.Handle("POST", "/api/attr/batchSetBlockAttrs", contractRouteHandlers(apicontract.BatchSetBlockAttrs, batchSetBlockAttrs)...)

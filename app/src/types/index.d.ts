@@ -1455,6 +1455,7 @@ interface IAVSort {
 }
 
 interface IAVColumn {
+    globalID?: string;
     attributePanelVisibility?: "" | "always" | "hide-empty" | "hide",
     width?: string,
     align?: TAVAlign,

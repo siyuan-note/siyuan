@@ -86,6 +86,76 @@
 			]
 		},
 		{
+			"ID": "20261201200823-14x57nt",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201200823-14x57nt",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "全局属性"
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-xqgedc0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-xqgedc0",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在块标菜单中打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "全局"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "添加"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。选择已有字段或新建字段，然后在块上填写值。给数据库添加列时可以引用同一个字段，在任一处编辑都会更新绑定块的值。将未绑定行绑定到块时，如果同一字段两侧都有值且不同，可以逐项选择保留哪个值。要让 CSS 或插件读取新字段的值，可以在字段设置中开启 DOM 显示。"
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-x1wlny6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-x1wlny6",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "类型可以组合多个字段，也可以继承多个父类型。将类型应用到块后即可填写继承的字段，移除类型会保留已经填写的值。模板和汇总在相应数据库中显示结果。加密笔记本有各自独立的字段和类型定义。"
+				}
+			]
+		},
+		{
 			"ID": "20210613004117-1jnl9m0",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

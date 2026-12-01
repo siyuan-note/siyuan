@@ -196,6 +196,7 @@ func (r *assetRelinker) tree(tree *parse.Tree, location apicontract.AssetReferen
 		if loc.BlockID == "" {
 			loc.BlockID = assetLinkDestBlockID(n)
 		}
+		av.VisitGlobalAttributeLinks(n, func(path string) string { return r.reference(path, "attribute", loc) })
 		for _, kv := range n.KramdownIAL {
 			if len(kv) != 2 {
 				continue

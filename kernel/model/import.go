@@ -743,6 +743,10 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 	// 将关联的数据库文件移动到 data/storage/av/ 下
 	storage := filepath.Join(unzipRootPath, "storage")
 	storageAvDir := filepath.Join(storage, "av")
+	portableCatalog, err := readImportedGlobalAttributes(storage)
+	if err != nil {
+		return createdBoxID, err
+	}
 	avIDs := map[string]string{}
 	var avIdentityMappings map[string]map[string]string
 	renameAvPaths := map[string]string{}
@@ -790,6 +794,9 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 		var remappedData map[string][]byte
 		remappedData, avIdentityMappings, err = remapImportedSubItemsDatabases(importedData, avIDs, blockIDs)
 		if err != nil {
+			return
+		}
+		if err = importGlobalAttributeCatalog(portableCatalog, boxID, avIDs, avIdentityMappings, trees); err != nil {
 			return
 		}
 
@@ -961,6 +968,11 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 		}
 	}
 
+	if len(avIDs) == 0 {
+		if err = importGlobalAttributeCatalog(portableCatalog, boxID, avIDs, nil, trees); err != nil {
+			return
+		}
+	}
 	// storage 文件夹已在上方处理，所以这里删除源 storage 文件夹，避免后面被拷贝到导入目录下 targetDir
 	// 加密笔记本已在上面完成 notebook 级 AV 拷贝，安全删除
 

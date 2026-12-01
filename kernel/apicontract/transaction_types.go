@@ -60,6 +60,8 @@ func (value TransactionOperationData) MarshalJSON() ([]byte, error) {
 }
 
 type TransactionOperationFields struct {
+	// globalID 在 addAttrViewCol 中引用当前边界的全局定义，id 应等于 globalID。
+	GlobalID string `json:"globalID,omitempty" api:"optional"`
 	// 关联明细中的目标单元格修改必须携带上下文；内核重新校验条目仍属于该关系。
 	RelationContext *AVRelationContext `json:"relationContext,omitempty" api:"optional,nullable"`
 	Action          string             `json:"action" api:"optional,nullable"`

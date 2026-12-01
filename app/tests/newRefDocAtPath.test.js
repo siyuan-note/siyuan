@@ -227,6 +227,7 @@ const databaseFixture = (view = "table", isDetached = true) => {
     const operations = [];
     const animations = [];
     Object.assign(f.deps, load("protyle/render/av/binding", f.deps, f.window, f.Lute),
+        load("protyle/render/av/confirmBinding", f.deps, f.window, f.Lute),
         load("protyle/render/av/bindCreatedDocument", f.deps, f.window, f.Lute),
         load("protyle/render/av/viewType", f.deps, f.window, f.Lute), {
         hasClosestByClassName: (node, name) => {
@@ -259,6 +260,12 @@ test("database creation binds only after success and preserves item identity and
             assert.equal(f.requests[0].data.parentID, "20260927110000-parent1");
             f.requests[0].cb({code: 0, data: {id: "20260927120000-newdoc1", document: {}}});
             await new Promise(resolve => setImmediate(resolve));
+            if (isDetached) {
+                assert.equal(f.requests[1].url, "/api/attr/getGlobalAttributeBindingConflicts");
+                assert.equal(f.operations.length, 0);
+                f.requests[1].cb({code: 0, data: []});
+                await new Promise(resolve => setImmediate(resolve));
+            }
             assert.equal(f.operations.length, 1);
             const {doOperations, undoOperations} = f.operations[0];
             assert.equal(doOperations[0].previousID, "original-item");

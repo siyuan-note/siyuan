@@ -34,7 +34,7 @@ import {scrollCenter} from "../../util/highlightById";
 import {updateAttrViewCellAnimation, updateAVName} from "../render/av/action";
 import {getDefaultDateFormat} from "../render/av/dateFormat";
 import {genCellValue, genCellValueByElement, updateCellsValue} from "../render/av/cell";
-import {getAVBindingOperations} from "../render/av/binding";
+import {submitAVBinding} from "../render/av/confirmBinding";
 import {input} from "../wysiwyg/input";
 import {updateListOrder} from "../wysiwyg/list";
 import {fetchPost, fetchSyncPost} from "../../util/fetch";
@@ -775,14 +775,13 @@ const processAV = (range: Range, html: string, protyle: IProtyle, blockElement: 
             if (selectCellElement) {
                 const sourceId = contenteditableElement.firstElementChild.getAttribute("data-id");
                 const previousID = getFieldIdByCellElement(selectCellElement, blockElement.getAttribute("data-av-type") as TAVView);
-                const operations = getAVBindingOperations(avID, previousID, sourceId, blockElement.dataset.nodeId,
-                    genCellValueByElement("block", selectCellElement), {protyleID: protyle.id});
-                transaction(protyle, operations.doOperations, operations.undoOperations);
-                updateAttrViewCellAnimation(selectCellElement, {
+                const content = contenteditableElement.firstElementChild.textContent;
+                void submitAVBinding(protyle, avID, previousID, sourceId, blockElement.dataset.nodeId,
+                    genCellValueByElement("block", selectCellElement)).then(saved => saved && updateAttrViewCellAnimation(selectCellElement, {
                     type: "block",
                     isDetached: false,
-                    block: {content: contenteditableElement.firstElementChild.textContent, id: sourceId}
-                });
+                    block: {content, id: sourceId}
+                }));
                 return;
             }
         }

@@ -47,6 +47,7 @@ Encrypted notebooks are maintained as a released feature.
 | .sy files | Plaintext JSON on disk | AES-256-GCM ciphertext on disk, transparently decrypted on read |
 | assets files | Plaintext binary, original filename | AES-256-GCM ciphertext, filename desensitized, original name encrypted |
 | database files | Global `storage/av/<avID>.json` (plaintext) | Notebook-level `<boxID>/storage/av/<avID>.json` (DEK-encrypted) |
+| Global attribute definitions and types | `storage/global-attributes.json` | `<boxID>/storage/global-attributes.json`, authenticated with a DEK-derived `siyuan/global-attributes/v1` key and `siyuan:global-attributes:v1:<boxID>` AAD. Block values follow the document through snapshots, backup and recovery. Unknown catalog versions and failed authentication prevent replacement. |
 | content SQLite database | Written to global siyuan.db (plaintext) | Written to independent siyuan-encrypted-`<boxID>`.db (SQLCipher) |
 | blocktree SQLite database | Written to global blocktree.db (plaintext) | Written to independent siyuan-encrypted-`<boxID>`-blocktree.db (SQLCipher) |
 | Global search | Participates (FTS hits) | Does not participate (data not in global SQLite database) |

@@ -2194,6 +2194,7 @@ func (tx *Transaction) doUpdate(operation *Operation) (ret *TxErr) {
 	if err = tx.validateBlockWriteIDs(updatedNode, tree, oldNode); err != nil {
 		return &TxErr{code: TxErrCodePushMsg, msg: err.Error(), id: id}
 	}
+	preserveGlobalAttributes(oldNode, updatedNode)
 	if ast.NodeTable == oldNode.Type && ast.NodeTable == updatedNode.Type &&
 		(treenode.HasTableCellRich(oldNode) || "1" == oldNode.IALAttr(treenode.TableCellRichTableAttribute)) &&
 		"1" != updatedNode.IALAttr(treenode.TableCellRichTableAttribute) {
@@ -2673,6 +2674,25 @@ func (tx *Transaction) doSetAttrs(operation *Operation) (ret *TxErr) {
 		return &TxErr{code: TxErrCodeBlockNotFound, id: id}
 	}
 
+	if operation.GlobalID != "" {
+		if err = validateGlobalFieldTarget(operation.GlobalID, attrs, node, tree.Box); err != nil {
+			return &TxErr{code: TxErrCodePushMsg, id: id, msg: err.Error()}
+		}
+	}
+	if raw, ok := operation.Context["expectedGlobalAttrs"].(string); ok {
+		var expected map[string]string
+		if err = gulu.JSON.UnmarshalJSON([]byte(raw), &expected); err != nil || len(expected) != len(attrs) {
+			return &TxErr{code: TxErrCodePushMsg, id: id, msg: "invalid expected attribute values"}
+		}
+		for name := range attrs {
+			if previous, exists := expected[name]; !exists || previous != node.IALAttr(name) {
+				return &TxErr{code: TxErrCodePushMsg, id: id, msg: "block attributes changed since editing"}
+			}
+		}
+		if err = tx.rememberAttributeViewMutationTree(id); err != nil {
+			return &TxErr{code: TxErrCodePushMsg, id: id, msg: err.Error()}
+		}
+	}
 	if IsBoxDoc(tree.Box, tree.ID) {
 		attrs[DocHiddenAttr] = "true"
 		if icon, ok := attrs["icon"]; ok {
@@ -2688,6 +2708,7 @@ func (tx *Transaction) doSetAttrs(operation *Operation) (ret *TxErr) {
 	}
 	tx.writeTree(tree)
 	cache.PutBlockIALInBox(id, tree.Box, parse.IAL2Map(node.KramdownIAL))
+	refreshGlobalAttributeViews(attrs, node)
 	return
 }
 
@@ -2755,6 +2776,7 @@ func (tx *Transaction) normalizeListItemFolds() (ret *TxErr) {
 }
 
 type Operation struct {
+	GlobalID                 string `json:"globalID,omitempty"`
 	relationDetailConfig     *attributeViewRelationDetailSnapshot
 	relationDetailConfigUndo bool
 	relationDetailContext    *AttributeViewRelationContext

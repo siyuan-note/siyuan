@@ -25,7 +25,6 @@ import {
     popTextCell,
     renderCell,
     renderCellAttr,
-    updateCellsValue,
     updateHeaderCell
 } from "./cell";
 import {addCol, getColIconByType, getColNameByType, showColMenu} from "./col";
@@ -141,41 +140,10 @@ const unbindDatabaseRows = async (protyle: IProtyle, blockElement: HTMLElement, 
         if (primaryInfo.isDetached) {
             continue;
         }
-        if (primaryInfo.cellElement) {
-            const operations = await updateCellsValue(protyle, blockElement, {content: primaryInfo.content},
-                [primaryInfo.cellElement], undefined, undefined, true);
-            doOperations.push(...operations.doOperations);
-            undoOperations.push(...operations.undoOperations);
-            continue;
-        }
-        if (!primaryInfo.fieldID || !primaryInfo.valueID) {
-            continue;
-        }
-        const value: IAVCellValue = {
-            type: "block",
-            id: primaryInfo.valueID,
-            isDetached: true,
-            block: {
-                content: primaryInfo.content,
-                icon: primaryInfo.value.block.icon || "",
-            },
-        };
-        doOperations.push({
-            action: "updateAttrViewCell",
-            id: primaryInfo.valueID,
-            avID: blockElement.dataset.avId,
-            keyID: primaryInfo.fieldID,
-            rowID: row.rowID,
-            data: value,
-        });
-        undoOperations.push({
-            action: "updateAttrViewCell",
-            id: primaryInfo.valueID,
-            avID: blockElement.dataset.avId,
-            keyID: primaryInfo.fieldID,
-            rowID: row.rowID,
-            data: primaryInfo.value,
-        });
+        const operation = {action: "replaceAttrViewBlock" as const, avID: blockElement.dataset.avId,
+            blockID: blockElement.dataset.nodeId, previousID: row.rowID};
+        doOperations.push({...operation, isDetached: true, nextID: ""});
+        undoOperations.push({...operation, isDetached: false, nextID: primaryInfo.blockID});
     }
     if (doOperations.length === 0) {
         return;

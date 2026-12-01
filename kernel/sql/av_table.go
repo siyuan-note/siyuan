@@ -47,6 +47,7 @@ func renderAttributeViewTable(attrView *av.AttributeView, view *av.View, query s
 
 		ret.Columns = append(ret.Columns, &av.TableColumn{
 			BaseInstanceField: &av.BaseInstanceField{
+				GlobalID:       key.GlobalID,
 				ID:             key.ID,
 				Name:           key.Name,
 				Type:           key.Type,

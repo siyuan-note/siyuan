@@ -33,6 +33,7 @@ import (
 	"github.com/jinzhu/copier"
 	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
+	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/search"
@@ -1816,6 +1817,20 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 			blocks, matchedBlockCount, matchedRootCount = fullTextSearchByFTSInBox(ctx, ftsColumns+":("+query+")", boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderByClause, beforeLen, page, pageSize, boxID)
 		}
 	case 2: // SQL
+		if expression, ok := strings.CutPrefix(query, globalAttributeQueryPrefix); ok {
+			scope := ""
+			if boxID != "" && IsEncryptedBox(boxID) {
+				scope = boxID
+			}
+			catalog, err := av.ReadGlobalAttributeCatalog(scope)
+			if err != nil {
+				return
+			}
+			query, err = globalAttributeSearchSQL(expression, &catalog)
+			if err != nil {
+				return
+			}
+		}
 		blocks, matchedBlockCount, matchedRootCount = searchBySQLInBoxContext(ctx, query, beforeLen, page, pageSize, boxID)
 		if ctx.Err() != nil {
 			return

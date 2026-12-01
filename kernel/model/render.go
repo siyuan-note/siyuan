@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"maps"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -264,6 +265,9 @@ func clearPublishDOMMemos(nodes ...*ast.Node) {
 				return ast.WalkContinue
 			}
 			n.RemoveIALAttr("memo")
+			n.KramdownIAL = slices.DeleteFunc(n.KramdownIAL, func(p []string) bool {
+				return len(p) == 2 && strings.HasPrefix(p[0], av.GlobalAttributePrefix)
+			})
 			if n.IsTextMarkType("inline-memo") {
 				n.TextMarkInlineMemoContent = ""
 			}
@@ -311,6 +315,7 @@ func renderCleanBlockDOM(node *ast.Node, luteEngine *lute.Lute, visibleOnly bool
 	if len(nodes) == 0 {
 		return ""
 	}
+	defer hideGlobalAttributeDOM("", access != nil, nodes...)()
 	return luteEngine.RenderNodeBlockDOM(nodes[0])
 }
 
@@ -319,6 +324,7 @@ func renderVisibleBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) stri
 }
 
 func renderBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) string {
+	defer hideGlobalAttributeDOM("", false, nodes...)()
 	tree := &parse.Tree{Root: &ast.Node{Type: ast.NodeDocument}, Context: &parse.Context{ParseOption: luteEngine.ParseOptions}}
 	blockRenderer := render.NewProtyleRenderer(tree, luteEngine.RenderOptions, luteEngine.ParseOptions)
 	for _, node := range nodes {

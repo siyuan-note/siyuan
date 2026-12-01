@@ -646,6 +646,7 @@ func toContractAVKey(value *av.Key) *apicontract.AVKey {
 		return nil
 	}
 	return &apicontract.AVKey{
+		GlobalID:                 value.GlobalID,
 		AttributePanelVisibility: value.AttributePanelVisibility,
 		ID:                       value.ID,
 		Name:                     value.Name,
@@ -789,6 +790,7 @@ func toContractAVBaseInstanceField(value *av.BaseInstanceField) *apicontract.AVB
 		return nil
 	}
 	return &apicontract.AVBaseInstanceField{
+		GlobalID:       value.GlobalID,
 		ID:             value.ID,
 		Name:           value.Name,
 		Type:           string(value.Type),

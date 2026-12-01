@@ -1,0 +1,221 @@
+import dayjs from "dayjs";
+import {Constants} from "../constants";
+import {getCatalog, attributeName, pinnedAttribute, inheritedFields, AttributeField} from "./catalog";
+import {makeButton, openAttributeLibrary, labeledControl, selectControl, textControl} from "./library";
+import {fetchSyncPost} from "../util/fetch";
+import {transaction} from "../protyle/wysiwyg/transaction";
+import {getCellValueText} from "../protyle/render/av/cell";
+import {getAVRichTextBlockDOM, serializeAVRichTextBlockDOM} from "../protyle/render/av/richText";
+import {createAVRichTextValue} from "../protyle/render/av/richTextValue";
+import {showMessage} from "../dialog/message";
+import {escapeHtmlTextAndAttr} from "../util/escape";
+
+export const valueEditor = (parent: HTMLElement, field: AttributeField, raw: string): (() => string) => {
+    const lang = window.siyuan.languages;
+    const data = raw && !field.attribute ? JSON.parse(raw) : undefined;
+    const label = (text: string, input: HTMLInputElement) => labeledControl(parent, text, input);
+    if (field.type === "text" && !field.attribute) {
+        const rich = label("Markdown", textControl("", "checkbox"));
+        rich.className = "b3-switch";
+        rich.checked = Boolean(data?.rich);
+        const input = document.createElement("textarea");
+        input.className = "b3-text-field fn__block";
+        input.value = data?.rich?.content ?? data?.content ?? "";
+        parent.append(input);
+        return () => {
+            if (!input.value) return "";
+            if (!rich.checked) return JSON.stringify({content: input.value});
+            const {markdown, plainText} = serializeAVRichTextBlockDOM(getAVRichTextBlockDOM(input.value));
+            return JSON.stringify(createAVRichTextValue(markdown, plainText).text);
+        };
+    }
+    if (field.type === "select" || field.type === "mSelect") {
+        const select = selectControl([{id: "", name: ""}, ...field.options || []], data || [], field.type === "mSelect");
+        parent.append(select);
+        return () => {
+            const ids = Array.from(select.selectedOptions, option => option.value).filter(Boolean);
+            return ids.length ? JSON.stringify(ids) : "";
+        };
+    }
+    if (field.type === "checkbox") {
+        const checkbox = textControl("", "checkbox");
+        checkbox.className = "b3-switch";
+        checkbox.checked = data?.checked || false;
+        parent.append(checkbox);
+        return () => JSON.stringify({checked: checkbox.checked});
+    }
+    if (field.type === "location") {
+        const name = label(lang.locationName, textControl(data?.name));
+        const lat = label(lang.latitude, textControl(data?.latitude?.toString(), "number"));
+        const lon = label(lang.longitude, textControl(data?.longitude?.toString(), "number"));
+        lat.step = lon.step = "any";
+        lat.min = "-90";
+        lat.max = "90";
+        lon.min = "-180";
+        lon.max = "180";
+        return () => {
+            if (Boolean(lat.value) !== Boolean(lon.value) || !lat.reportValidity() || !lon.reportValidity()) {
+                throw new Error(lang.location);
+            }
+            if (!lat.value && !name.value.trim()) return "";
+            return JSON.stringify({name: name.value.trim(), latitude: lat.value ? lat.valueAsNumber : null,
+                longitude: lon.value ? lon.valueAsNumber : null});
+        };
+    }
+    if (field.type === "date") {
+        const format = (value: number, set: boolean) => set ? dayjs(value).format("YYYY-MM-DDTHH:mm") : "";
+        const start = label(lang.date, textControl(format(data?.content, data?.isNotEmpty), "datetime-local"));
+        const end = label(lang.endDate, textControl(format(data?.content2, data?.isNotEmpty2), "datetime-local"));
+        return () => start.value ? JSON.stringify({...data, content: dayjs(start.value).valueOf(), isNotEmpty: true,
+            content2: end.value ? dayjs(end.value).valueOf() : 0, isNotEmpty2: Boolean(end.value), hasEndDate: Boolean(end.value),
+            isNotTime: false}) : "";
+    }
+    if (field.type === "relation" || field.type === "mAsset") {
+        const input = document.createElement("textarea");
+        input.className = "b3-text-field fn__block";
+        input.value = field.type === "relation" ? (data?.blockIDs || []).join("\n") :
+            (data || []).map((asset: {content: string}) => asset.content).join("\n");
+        input.placeholder = field.type === "relation" ? lang.globalRelatedItemIDs : lang.globalAssetPaths;
+        parent.append(input);
+        return () => {
+            const lines = [...new Set(input.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean))];
+            if (!lines.length) return "";
+            if (field.type === "relation") {
+                if (lines.some(id => !/^\d{14}-[a-z0-9]{7}$/.test(id))) throw new Error(lang.globalRelatedItemIDs);
+                return JSON.stringify({blockIDs: lines});
+            }
+            return JSON.stringify(lines.map(path => (data || []).find((asset: {content: string}) => asset.content === path) ||
+                {type: /\.(png|jpe?g|gif|webp|avif|svg)$/i.test(path) ? "image" : "file", name: path.split("/").pop(), content: path}));
+        };
+    }
+    const number = field.type === "number";
+    const control = textControl(field.attribute ? raw : data?.content?.toString(), number ? "number" :
+        field.type === "email" ? "email" : field.type === "phone" ? "tel" : "text");
+    if (number) control.step = "any";
+    parent.append(control);
+    return () => {
+        if (!control.reportValidity()) throw new Error(field.name);
+        if (!control.value || field.attribute) return control.value;
+        if (number) return JSON.stringify({content: control.valueAsNumber, isNotEmpty: true});
+        if (control.value === data?.content) return raw;
+        return JSON.stringify({content: control.value});
+    };
+};
+
+export const setGlobalBlockAttrs = async (protyle: IProtyle, changes: {id: string, before: Record<string, string>, after: Record<string, string>}[], fieldID?: string) => {
+    if (!changes.length) return;
+    const ops = (key: "before" | "after"): IOperation[] => changes.map(change => ({
+        action: "setAttrs", id: change.id, globalID: fieldID, data: JSON.stringify(change[key]),
+        context: {expectedGlobalAttrs: JSON.stringify(change[key === "before" ? "after" : "before"])},
+    }));
+    if (!protyle) {
+        const result = await fetchSyncPost("/api/transactions", {reqId: Date.now(), app: Constants.SIYUAN_APPID,
+            session: Constants.SIYUAN_APPID, transactions: [{doOperations: ops("after"), undoOperations: ops("before")}]});
+        if (result.code !== 0) throw new Error(result.msg);
+        return;
+    }
+    await transaction(protyle, ops("after"), ops("before"), {awaitResponse: true});
+};
+
+export const renderGlobalPanel = async (element: HTMLElement, blockID: string, protyle: IProtyle, readonly: boolean) => {
+    const lang = window.siyuan.languages;
+    try {
+        const [catalog, result] = await Promise.all([getCatalog(blockID), fetchSyncPost("/api/attr/getBlockAttrs", {id: blockID})]);
+        if (result.code !== 0 || !element.isConnected) return;
+        const attrs = result.data;
+        const dbResult = attrs["custom-avs"] ? await fetchSyncPost("/api/av/getAttributeViewKeys", {id: blockID}) : undefined;
+        const databases = dbResult?.code === 0 && Array.isArray(dbResult.data) ? dbResult.data : [];
+        if (!element.isConnected) return;
+        const chosen = (attrs[Constants.CUSTOM_SY_GLOBAL_TYPES] || "").split(",").filter(id => catalog.types.some(type => type.id === id));
+        const inherited = inheritedFields(catalog, chosen);
+        const reload = () => renderGlobalPanel(element, blockID, protyle, readonly);
+        const change = async (updated: Record<string, string>, fieldID?: string) => {
+            const before = Object.fromEntries(Object.keys(updated).map(name => [name, attrs[name] || ""]));
+            try {
+                await setGlobalBlockAttrs(protyle, [{id: blockID, before, after: updated}], fieldID);
+                await reload();
+            } catch (error) {
+                showMessage(escapeHtmlTextAndAttr(String(error)));
+            }
+        };
+        element.replaceChildren();
+        const types = document.createElement("div");
+        types.className = "global-attr-panel__types";
+        chosen.forEach(id => {
+            const type = catalog.types.find(t => t.id === id);
+            if (!type) return;
+            const button = makeButton(type.name, () => void change({[Constants.CUSTOM_SY_GLOBAL_TYPES]: chosen.filter(item => item !== id).join(",")}));
+            button.disabled = readonly;
+            button.title = lang.remove;
+            types.append(button);
+        });
+        if (types.childElementCount) element.append(types);
+        for (const field of catalog.fields) {
+            const name = attributeName(field);
+            const sources = databases.filter(db => db.keyValues?.some(kv => kv.key?.globalID === field.id));
+            if (!attrs[pinnedAttribute(field.id)] && !attrs[name] && !inherited.has(field.id) && !sources.length) continue;
+            const row = document.createElement("div");
+            row.className = "global-attr-panel__row";
+            const heading = document.createElement("div");
+            heading.className = "global-attr-panel__heading";
+            const title = document.createElement("strong");
+            title.textContent = field.name;
+            heading.append(title);
+            const origins = document.createElement("div");
+            origins.className = "global-attr-panel__sources";
+            const sourceNames = (inherited.get(field.id) || []).map(id => catalog.types.find(type => type.id === id)?.name).filter(Boolean);
+            for (const sourceName of sourceNames) {
+                const origin = document.createElement("span");
+                origin.textContent = sourceName;
+                origins.append(origin);
+            }
+            for (const source of sources) {
+                if (!source.blockIDs?.[0]) continue;
+                const link = document.createElement("a");
+                link.href = "siyuan://blocks/" + encodeURIComponent(source.blockIDs[0]);
+                link.textContent = source.avName || lang.database;
+                origins.append(link);
+            }
+            if (origins.childElementCount) heading.append(origins);
+            const controls = document.createElement("fieldset");
+            controls.className = "global-attr-stack";
+            controls.setAttribute("aria-label", field.name);
+            controls.disabled = readonly;
+            const actions = document.createElement("div");
+            actions.className = "global-attr-actions";
+            row.append(heading, controls);
+            if (field.type === "created" || field.type === "updated") {
+                const stamp = field.type === "created" ? blockID.slice(0, 14) : attrs.updated;
+                controls.textContent = stamp ? dayjs(stamp).format("YYYY-MM-DD HH:mm:ss") : "";
+            } else if (field.type === "template" || field.type === "rollup") {
+                const kv = sources[0]?.keyValues?.find(kv => kv.key?.globalID === field.id);
+                controls.textContent = kv?.values?.[0] ? getCellValueText(kv.values[0] as IAVCellValue) : lang.globalRequiresDatabase;
+            } else {
+                try {
+                    const read = valueEditor(controls, field, attrs[name] || "");
+                    if (!readonly) actions.append(makeButton(lang.save, async () => {
+                        try {
+                            await change({[name]: read()}, field.id);
+                        } catch (error) {
+                            showMessage(escapeHtmlTextAndAttr(String(error)));
+                        }
+                    }));
+                } catch (error) {
+                    controls.textContent = String(error);
+                }
+            }
+            if (!readonly && attrs[pinnedAttribute(field.id)]) {
+                actions.prepend(makeButton(lang.remove, () => void change({[pinnedAttribute(field.id)]: ""})));
+            }
+            if (actions.childElementCount) controls.append(actions);
+            element.append(row);
+        }
+        if (!readonly) {
+            element.append(makeButton(lang.addAttr, () => void openAttributeLibrary(blockID,
+                field => void change({[pinnedAttribute(field.id)]: "1"}),
+                type => void change({[Constants.CUSTOM_SY_GLOBAL_TYPES]: [...new Set([...chosen, type.id])].join(",")}), reload)));
+        }
+    } catch (error) {
+        element.textContent = String(error);
+    }
+};

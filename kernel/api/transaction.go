@@ -39,12 +39,16 @@ var performTransactions = contractHandler(apicontract.PerformTransactions, func(
 	convertList := false
 	setDocTitle := false
 	collectionRemoval := false
+	globalEdit := false
 	for _, transaction := range transactions {
 		if transaction == nil {
 			continue
 		}
 		collectionRemoval = collectionRemoval || len(transaction.CollectionRemovalSourceVersions) > 0
 		for _, operation := range transaction.DoOperations {
+			if operation != nil && (operation.GlobalID != "" || operation.Context["expectedGlobalAttrs"] != nil || operation.Context["globalBinding"] != nil) {
+				globalEdit = true
+			}
 			if operation != nil && operation.Action == "setDocTitle" {
 				setDocTitle = true
 			}
@@ -111,7 +115,18 @@ var performTransactions = contractHandler(apicontract.PerformTransactions, func(
 			return apicontract.Failure[[]*apicontract.Transaction](-1, util.EscapeHTML(err.Error()))
 		}
 	} else {
-		model.PerformTransactions(&transactions)
+		if globalEdit {
+			for i, tx := range transactions {
+				if err = model.PerformTransactionSync(tx); err != nil {
+					if i > 0 {
+						pushTransactions(request.App, request.Session, transactions[:i])
+					}
+					return apicontract.Failure[[]*apicontract.Transaction](-1, util.EscapeHTML(err.Error()))
+				}
+			}
+		} else {
+			model.PerformTransactions(&transactions)
+		}
 	}
 
 	pushTransactions(request.App, request.Session, transactions)

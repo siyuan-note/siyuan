@@ -675,6 +675,12 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 		}
 	}
 	filterContext, contextErr := resolveAttributeViewFilterContext(attrView, view, nodeID)
+	if attrView.HasGlobalAttributes() && !options.historicalSource && options.ScopeFilter == nil {
+		if err = projectGlobalAttributes(attrView, !ignoreRows, ""); err != nil {
+			return nil, err
+		}
+		writable = false
+	}
 	if nil != contextErr {
 		err = contextErr
 		return
@@ -710,7 +716,7 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 	}
 	defer renderContext.PushTemplateErrors()
 	var orderReuse *attributeViewOrderReuse
-	if options.HTTPPreview == nil && options.ScopeFilter == nil && !ignoreRows && strings.TrimSpace(query) == "" && filterContext == nil && target == nil && targetGroupID == "" && options.RelationContext == nil {
+	if !attrView.HasGlobalAttributes() && options.HTTPPreview == nil && options.ScopeFilter == nil && !ignoreRows && strings.TrimSpace(query) == "" && filterContext == nil && target == nil && targetGroupID == "" && options.RelationContext == nil {
 		orderReuse = planAttributeViewOrderReuse(attrView, view, nodeID, writable)
 		if reused, found := orderReuse.renderPage(attrView, view, page, pageSize, renderContext); found {
 			timing.Count("order_cache_hit", 1)
@@ -838,7 +844,7 @@ func renderAttributeViewGroups(viewable av.Viewable, attrView *av.AttributeView,
 
 	// 如果是按模板分组则需要重新生成分组。
 	// ignoreRows 时跳过重新生成（需要行数据），沿用已保存的分组。
-	if !ignoreRows && isGroupByTemplate(attrView, view) {
+	if !ignoreRows && (isGroupByTemplate(attrView, view) || groupKey.GlobalID != "") {
 		genAttrViewGroupsFromRenderSource(view, attrView, groupRenderSource, query)
 		if writable {
 			if err = av.SaveAttributeView(attrView); err != nil {

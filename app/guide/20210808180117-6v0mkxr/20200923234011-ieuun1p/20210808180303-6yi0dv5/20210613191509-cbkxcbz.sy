@@ -86,6 +86,76 @@
 			]
 		},
 		{
+			"ID": "20261201200823-2rbfdlg",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201200823-2rbfdlg",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Global attributes"
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-ph86gtt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-ph86gtt",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the block menu, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Attributes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Global"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Choose an existing field or create one, then enter a value on the block. In a database, choose the same field when adding a column. Editing the value in either place updates the bound block. When a detached row and its target block contain different values, choose which value to keep for each field. To expose a new field to CSS or plugins, enable its DOM option in the field settings."
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-n43te34",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-n43te34",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A type groups fields and can inherit from several parent types. Apply the type to a block to see the inherited fields. Removing the type preserves values already entered. Templates and rollups display results in their database context. Encrypted notebooks have their own field and type definitions."
+				}
+			]
+		},
+		{
 			"ID": "20210613191548-65gd8yo",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

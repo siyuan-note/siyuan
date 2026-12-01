@@ -76,7 +76,8 @@ import {isInAndroid, isNotCtrl, isOnlyMeta} from "../util/compatibility";
 import {avRender} from "../render/av/render";
 import {genIconHTML} from "../render/util";
 import {updateAttrViewCellAnimation} from "../render/av/action";
-import {getAVBindingCell, getAVBindingOperations} from "../render/av/binding";
+import {getAVBindingCell} from "../render/av/binding";
+import {submitAVBinding} from "../render/av/confirmBinding";
 import {bindCreatedAVDocument} from "../render/av/bindCreatedDocument";
 import {isRangeInEditor} from "../../util/newFileSelection";
 import {genCellValueByElement} from "../render/av/cell";
@@ -1315,10 +1316,7 @@ ${genHintItemHTML(item)}
                 // 候选已按静态锚文本推导引用类型，预览沿用该值，避免绑定事务返回前闪成另一种类型。
                 const refSubtype = tempElement.getAttribute("data-subtype") === "s" ? "s" : "d";
                 const sourceId = tempElement.getAttribute("data-id");
-                const operations = getAVBindingOperations(avID, previousID, sourceId, nodeElement.dataset.nodeId,
-                    previousValue, {protyleID: protyle.id});
-                transaction(protyle, operations.doOperations, operations.undoOperations);
-                updatePreview({
+                void submitAVBinding(protyle, avID, previousID, sourceId, nodeElement.dataset.nodeId, previousValue).then(saved => saved && updatePreview({
                     type: "block",
                     isDetached: false,
                     block: {
@@ -1326,7 +1324,7 @@ ${genHintItemHTML(item)}
                         id: sourceId,
                         refSubtype
                     }
-                });
+                }));
             }
             return;
         }

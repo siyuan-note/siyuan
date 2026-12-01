@@ -89,6 +89,76 @@
 			]
 		},
 		{
+			"ID": "20261201200823-xfknoza",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201200823-xfknoza",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "グローバル属性"
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-8lpdp7j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-8lpdp7j",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロックのメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "グローバル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "追加"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開きます。既存のフィールドを選ぶか新規作成し、ブロックに値を入力します。データベースに列を追加するときに同じフィールドを参照すると、どちらで編集してもバインド先のブロックに反映されます。未連結の行をブロックに結び付ける際、同じフィールドの値が異なる場合は、どちらの値を保持するかを選べます。CSS やプラグインから新しいフィールドの値を参照するには、フィールド設定で DOM 表示を有効にします。"
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-tyunvoo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-tyunvoo",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タイプには複数のフィールドをまとめることができ、複数の親タイプから継承できます。タイプをブロックに適用すると継承したフィールドが表示されます。タイプを外しても入力済みの値は保持されます。テンプレートとロールアップの結果は対応するデータベースで確認できます。暗号化ノートブックの定義はノートブックごとに独立しています。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-41pnskz",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

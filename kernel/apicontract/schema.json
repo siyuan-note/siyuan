@@ -9735,6 +9735,9 @@
             "fullRow": {
               "type": "boolean"
             },
+            "globalID": {
+              "type": "string"
+            },
             "hidden": {
               "type": "boolean"
             },
@@ -10525,6 +10528,9 @@
             "fullRow": {
               "type": "boolean"
             },
+            "globalID": {
+              "type": "string"
+            },
             "hidden": {
               "type": "boolean"
             },
@@ -10709,6 +10715,9 @@
           ]
         },
         "desc": {
+          "type": "string"
+        },
+        "globalID": {
           "type": "string"
         },
         "icon": {
@@ -13543,6 +13552,9 @@
               ]
             },
             "desc": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "hidden": {
@@ -38800,6 +38812,426 @@
       ],
       "additionalProperties": false
     },
+    "GlobalAttributeBindingRequestInput": {
+      "type": "object",
+      "properties": {
+        "avID": {
+          "type": "string"
+        },
+        "blockID": {
+          "type": "string"
+        },
+        "itemID": {
+          "type": "string"
+        },
+        "nextID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "avID",
+        "blockID",
+        "itemID",
+        "nextID"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeCatalog": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/GlobalAttributeField"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "type": "string"
+        },
+        "spec": {
+          "type": "integer"
+        },
+        "types": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/GlobalAttributeType"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "fields",
+        "revision",
+        "spec",
+        "types"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeCatalogInput": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GlobalAttributeFieldInput"
+          }
+        },
+        "revision": {
+          "type": "string"
+        },
+        "spec": {
+          "type": "integer"
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GlobalAttributeTypeInput"
+          }
+        }
+      },
+      "required": [
+        "fields",
+        "revision",
+        "spec",
+        "types"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeConflict": {
+      "type": "object",
+      "properties": {
+        "blockValue": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rowValue": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "blockValue",
+        "name",
+        "rowValue",
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeField": {
+      "type": "object",
+      "properties": {
+        "archived": {
+          "type": "boolean"
+        },
+        "attribute": {
+          "type": "string"
+        },
+        "calculation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GlobalAttributeOption"
+          }
+        },
+        "relationFieldID": {
+          "type": "string"
+        },
+        "showInDOM": {
+          "type": "boolean"
+        },
+        "targetAVID": {
+          "type": "string"
+        },
+        "targetKeyID": {
+          "type": "string"
+        },
+        "template": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "number",
+            "date",
+            "select",
+            "mSelect",
+            "url",
+            "email",
+            "phone",
+            "location",
+            "mAsset",
+            "template",
+            "created",
+            "updated",
+            "checkbox",
+            "relation",
+            "rollup"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeFieldInput": {
+      "type": "object",
+      "properties": {
+        "archived": {
+          "type": "boolean"
+        },
+        "attribute": {
+          "type": "string"
+        },
+        "calculation": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GlobalAttributeOptionInput"
+          }
+        },
+        "relationFieldID": {
+          "type": "string"
+        },
+        "showInDOM": {
+          "type": "boolean"
+        },
+        "targetAVID": {
+          "type": "string"
+        },
+        "targetKeyID": {
+          "type": "string"
+        },
+        "template": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "number",
+            "date",
+            "select",
+            "mSelect",
+            "url",
+            "email",
+            "phone",
+            "location",
+            "mAsset",
+            "template",
+            "created",
+            "updated",
+            "checkbox",
+            "relation",
+            "rollup"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeOption": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeOptionInput": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeScopeInput": {
+      "type": "object",
+      "properties": {
+        "blockID": {
+          "type": "string"
+        },
+        "box": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GlobalAttributeType": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parents": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "fields",
+        "id",
+        "name",
+        "parents"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeTypeInput": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "fields",
+        "id",
+        "name",
+        "parents"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeUsage": {
+      "type": "object",
+      "properties": {
+        "blocks": {
+          "type": "integer"
+        },
+        "databases": {
+          "type": "integer"
+        },
+        "types": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "blocks",
+        "databases",
+        "types"
+      ],
+      "additionalProperties": false
+    },
+    "GlobalAttributeUsageRequestInput": {
+      "type": "object",
+      "properties": {
+        "blockID": {
+          "type": "string"
+        },
+        "box": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
     "GlobalBacklinkContextData": {
       "type": "object",
       "properties": {
@@ -53752,6 +54184,24 @@
       },
       "additionalProperties": false
     },
+    "SetGlobalAttributeCatalogRequestInput": {
+      "type": "object",
+      "properties": {
+        "blockID": {
+          "type": "string"
+        },
+        "box": {
+          "type": "string"
+        },
+        "catalog": {
+          "$ref": "#/$defs/GlobalAttributeCatalogInput"
+        }
+      },
+      "required": [
+        "catalog"
+      ],
+      "additionalProperties": false
+    },
     "SetGraphConfRequestInput": {
       "type": "object",
       "properties": {
@@ -67676,6 +68126,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -67897,6 +68350,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -68102,6 +68558,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -68311,6 +68770,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -68516,6 +68978,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -68730,6 +69195,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -68959,6 +69427,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -69184,6 +69655,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -69413,6 +69887,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -69625,6 +70102,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -69851,6 +70331,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -70063,6 +70546,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -70292,6 +70778,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -70504,6 +70993,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -70733,6 +71225,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -70951,6 +71446,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -71180,6 +71678,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -71405,6 +71906,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -71634,6 +72138,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -71841,6 +72348,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -72046,6 +72556,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -72262,6 +72775,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -72474,6 +72990,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -72690,6 +73209,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -72904,6 +73426,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -73109,6 +73634,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -73318,6 +73846,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -73523,6 +74054,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -73746,6 +74280,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -73960,6 +74497,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -74172,6 +74712,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -74398,6 +74941,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -74622,6 +75168,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -74827,6 +75376,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -75053,6 +75605,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -75267,6 +75822,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -75479,6 +76037,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -75705,6 +76266,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -75929,6 +76493,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -76143,6 +76710,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -76355,6 +76925,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -76574,6 +77147,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -76786,6 +77362,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -77002,6 +77581,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -77214,6 +77796,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -77430,6 +78015,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -77642,6 +78230,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -77858,6 +78449,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -78072,6 +78666,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -78277,6 +78874,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -78493,6 +79093,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -78707,6 +79310,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -78914,6 +79520,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -79119,6 +79728,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -79335,6 +79947,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -79540,6 +80155,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -79749,6 +80367,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -79954,6 +80575,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -80170,6 +80794,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -80375,6 +81002,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -80601,6 +81231,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -80813,6 +81446,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -81029,6 +81665,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -81241,6 +81880,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -81481,6 +82123,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -81695,6 +82340,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -81900,6 +82548,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -82109,6 +82760,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -82314,6 +82968,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -82537,6 +83194,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -82744,6 +83404,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -82949,6 +83612,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -83172,6 +83838,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -83384,6 +84053,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -83600,6 +84272,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -83807,6 +84482,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -84012,6 +84690,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -84228,6 +84909,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -84433,6 +85117,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -84649,6 +85336,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -84861,6 +85551,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -85077,6 +85770,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -85289,6 +85985,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -85505,6 +86204,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -85719,6 +86421,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -85924,6 +86629,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -86140,6 +86848,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -86345,6 +87056,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -86561,6 +87275,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -86773,6 +87490,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -86989,6 +87709,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -87201,6 +87924,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -87417,6 +88143,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -87629,6 +88358,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -87845,6 +88577,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -88057,6 +88792,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -88273,6 +89011,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -88485,6 +89226,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -88701,6 +89445,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -88913,6 +89660,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -89129,6 +89879,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -89334,6 +90087,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -89543,6 +90299,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -89748,6 +90507,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -89964,6 +90726,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -90176,6 +90941,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -90392,6 +91160,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -90604,6 +91375,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -90820,6 +91594,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -91032,6 +91809,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -91251,6 +92031,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -91456,6 +92239,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -91665,6 +92451,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -91872,6 +92661,9 @@
             "format": {
               "type": "string"
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "type": "string"
             },
@@ -92074,6 +92866,9 @@
               "type": "string"
             },
             "format": {
+              "type": "string"
+            },
+            "globalID": {
               "type": "string"
             },
             "groupID": {
@@ -92343,6 +93138,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -92718,6 +93516,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -93078,6 +93879,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -93440,6 +94244,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -93800,6 +94607,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -94168,6 +94978,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -94550,6 +95363,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -94930,6 +95746,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -95312,6 +96131,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -95679,6 +96501,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -96057,6 +96882,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -96426,6 +97254,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -96807,6 +97638,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -97174,6 +98008,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -97556,6 +98393,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -97929,6 +98769,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -98311,6 +99154,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -98691,6 +99537,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -99073,6 +99922,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -99434,6 +100286,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -99794,6 +100649,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -100163,6 +101021,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -100530,6 +101391,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -100899,6 +101763,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -101267,6 +102134,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -101627,6 +102497,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -101989,6 +102862,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -102349,6 +103225,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -102725,6 +103604,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -103093,6 +103975,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -103460,6 +104345,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -103839,6 +104727,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -104217,6 +105108,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -104577,6 +105471,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -104956,6 +105853,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -105324,6 +106224,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -105691,6 +106594,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -106070,6 +106976,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -106448,6 +107357,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -106816,6 +107728,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -107183,6 +108098,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -107555,6 +108473,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -107922,6 +108843,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -108291,6 +109215,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -108658,6 +109585,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -109027,6 +109957,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -109394,6 +110327,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -109763,6 +110699,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -110131,6 +111070,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -110491,6 +111433,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -110860,6 +111805,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -111228,6 +112176,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -111589,6 +112540,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -111949,6 +112903,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -112318,6 +113275,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -112678,6 +113638,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -113040,6 +114003,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -113400,6 +114366,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -113769,6 +114738,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -114129,6 +115101,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -114508,6 +115483,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -114875,6 +115853,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -115244,6 +116225,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -115611,6 +116595,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -116004,6 +116991,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -116372,6 +117362,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -116732,6 +117725,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -117094,6 +118090,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -117454,6 +118453,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -117830,6 +118832,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -118191,6 +119196,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -118551,6 +119559,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -118927,6 +119938,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -119294,6 +120308,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -119663,6 +120680,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -120024,6 +121044,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -120384,6 +121407,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -120753,6 +121779,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -121113,6 +122142,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -121482,6 +122514,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -121849,6 +122884,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -122218,6 +123256,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -122585,6 +123626,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -122954,6 +123998,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -123322,6 +124369,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -123682,6 +124732,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -124051,6 +125104,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -124411,6 +125467,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -124780,6 +125839,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -125147,6 +126209,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -125516,6 +126581,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -125883,6 +126951,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -126252,6 +127323,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -126619,6 +127693,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -126988,6 +128065,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -127355,6 +128435,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -127724,6 +128807,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -128091,6 +129177,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -128460,6 +129549,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -128827,6 +129919,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -129196,6 +130291,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -129556,6 +130654,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -129918,6 +131019,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -130278,6 +131382,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -130647,6 +131754,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -131014,6 +132124,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -131383,6 +132496,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -131750,6 +132866,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -132119,6 +133238,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -132486,6 +133608,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -132858,6 +133983,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -133218,6 +134346,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -133580,6 +134711,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -133941,6 +135075,9 @@
                 }
               ]
             },
+            "globalID": {
+              "type": "string"
+            },
             "groupID": {
               "anyOf": [
                 {
@@ -134298,6 +135435,9 @@
                   "type": "null"
                 }
               ]
+            },
+            "globalID": {
+              "type": "string"
             },
             "groupID": {
               "anyOf": [
@@ -149390,6 +150530,253 @@
     },
     {
       "method": "POST",
+      "path": "/api/attr/getGlobalAttributeBindingConflicts",
+      "handler": "getGlobalAttributeBindingConflicts",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/GlobalAttributeBindingRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/GlobalAttributeConflict"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/attr/getGlobalAttributeCatalog",
+      "handler": "getGlobalAttributeCatalog",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/GlobalAttributeScopeInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/GlobalAttributeCatalog"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/attr/getGlobalAttributeUsage",
+      "handler": "getGlobalAttributeUsage",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/GlobalAttributeUsageRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/GlobalAttributeUsage"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
       "path": "/api/attr/setBlockAttrs",
       "handler": "setBlockAttrs",
       "authorization": [
@@ -149414,6 +150801,86 @@
               },
               "data": {
                 "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/attr/setGlobalAttributeCatalog",
+      "handler": "setGlobalAttributeCatalog",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/SetGlobalAttributeCatalogRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/GlobalAttributeCatalog"
               },
               "msg": {
                 "type": "string"

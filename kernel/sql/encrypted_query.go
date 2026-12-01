@@ -20,6 +20,18 @@ import (
 // 本文件提供加密笔记本的 box-scoped 读查询。每个函数接收 boxID，路由到加密 db（已打开）或全局 db。
 // 调用方（model 层）在加密笔记本上下文里改用这些 InBox 版；全局功能继续用原函数。
 
+// CountGlobalAttributeBlocks 在对应存储边界内统计直接使用字段或继承类型的块。
+func CountGlobalAttributeBlocks(boxID, valueName, pinName, typesName, typeIDs string) (count int, err error) {
+	row := queryRowForBox(boxID, `SELECT count(DISTINCT block_id) FROM attributes WHERE type = 'b'
+		AND (name IN (?, ?) OR (name = ? AND EXISTS
+		(SELECT 1 FROM json_each(?) t WHERE instr(',' || attributes.value || ',', ',' || t.value || ',') > 0)))`, valueName, pinName, typesName, typeIDs)
+	if row == nil {
+		return 0, errors.New("notebook index is unavailable")
+	}
+	err = row.Scan(&count)
+	return
+}
+
 // QueryDailyNoteRootIDsInBox 按日记属性查询文档，限定笔记本并保留数据库错误。
 func QueryDailyNoteRootIDsInBox(boxID, name, date string) (ids []string, err error) {
 	rows, err := queryForBox(boxID, "SELECT DISTINCT block_id FROM attributes WHERE box = ? AND name = ? AND value = ? AND block_id = root_id ORDER BY block_id", boxID, name, date)

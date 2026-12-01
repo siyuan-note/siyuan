@@ -11,12 +11,14 @@ import (
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 // 换绑快照保留主键值和继承到目标块的图标，条目 ID 和其他字段值始终保持不变。
 type attributeViewBindingSnapshot struct {
+	globalChanges              []globalAttributeBindingChange
 	avID, blockID, boxID       string
 	before, after              *av.Value
 	duplicateItemID            string
@@ -104,7 +106,7 @@ func (tx *Transaction) replaceAttributeViewBinding(op *Operation) error {
 		state.duplicateItemID = existing.BlockID
 	}
 	if state.duplicateItemID == "" {
-		if err = tx.applyAttributeViewBinding(current, value, desired, state, false); err != nil {
+		if err = tx.applyAttributeViewBinding(current, value, desired, state, false, op.Context); err != nil {
 			return err
 		}
 	} else if err = tx.rememberAttributeViewMutationTree(blockID); err != nil {
@@ -124,7 +126,7 @@ func (tx *Transaction) replaceAttributeViewBinding(op *Operation) error {
 }
 
 func (tx *Transaction) applyAttributeViewBinding(current *av.AttributeView, value, desired *av.Value,
-	state *attributeViewBindingSnapshot, undo bool) error {
+	state *attributeViewBindingSnapshot, undo bool, choices ...map[string]any) error {
 	if !desired.IsDetached {
 		if existing := current.GetBlockValueByBoundID(desired.Block.ID); existing != nil && existing.BlockID != value.BlockID {
 			return fmt.Errorf("database block [%s] is already bound", desired.Block.ID)
@@ -171,6 +173,23 @@ func (tx *Transaction) applyAttributeViewBinding(current *av.AttributeView, valu
 		}
 		tx.attributeViewRollback.views[key] = original
 	}
+	if !tx.isReplay {
+		changes, err := planGlobalAttributeBinding(current, value, desired, nodes, func(conflict apicontract.GlobalAttributeConflict) string {
+			if len(choices) > 0 {
+				choice, _ := choices[0][conflict.Token].(string)
+				return choice
+			}
+			return ""
+		})
+		if err != nil {
+			return err
+		}
+		state.globalChanges = changes
+	}
+	writes, err := applyGlobalBindingChanges(current, value.BlockID, nodes, state.globalChanges, undo)
+	if err != nil {
+		return err
+	}
 	for _, id := range ids {
 		bound := !desired.IsDetached && id == desired.Block.ID
 		avIDs := strings.Split(nodes[id].IALAttr(av.NodeAttrNameAvs), ",")
@@ -181,6 +200,9 @@ func (tx *Transaction) applyAttributeViewBinding(current *av.AttributeView, valu
 		avs := strings.Join(avIDs, ",")
 		attrs := map[string]string{
 			av.NodeAttrNameAvs: avs, av.NodeAttrViewNames: getAvNames(avs),
+		}
+		for name, raw := range writes[id] {
+			attrs[name] = raw
 		}
 		if !tx.isReplay && bound {
 			if icon := attributeViewInheritedBlockIcon(nodes[id], desired.Block.Icon); icon != "" {
@@ -199,6 +221,9 @@ func (tx *Transaction) applyAttributeViewBinding(current *av.AttributeView, valu
 		}
 		if err := setNodeAttrsWithTx(tx, nodes[id], trees[id], attrs); err != nil {
 			return err
+		}
+		if len(writes[id]) > 0 {
+			refreshGlobalAttributeViews(writes[id], nodes[id])
 		}
 	}
 	block := desired.Clone().Block

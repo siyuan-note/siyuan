@@ -175,8 +175,9 @@ for (const scenario of ["database shortcut", "database mobile toolbar", "tag sea
 }
 
 for (const subtype of ["s", "d"] as const) {
-    test(`selecting a database ${subtype === "s" ? "static" : "dynamic"} binding candidate previews its reference subtype`, () => {
+    test(`selecting a database ${subtype === "s" ? "static" : "dynamic"} binding candidate previews its reference subtype after saving`, async () => {
         let operations: IOperation[];
+        let complete: (saved: boolean) => void;
         let preview: IAVCellValue | undefined;
         const cell = {isConnected: true, hasAttribute: () => false};
         const row = {dataset: {id: "item"}};
@@ -188,12 +189,15 @@ for (const subtype of ["s", "d"] as const) {
             window: {siyuan: {}}, hideElements() {}, isProtyleListItemFragment: () => false,
             hasClosestBlock: () => block, getAVBindingCell: () => cell,
             isTableLikeView: () => true, hasClosestByClassName: () => row,
-            genCellValueByElement: () => previousValue, getAVBindingOperations,
+            genCellValueByElement: () => previousValue,
+            submitAVBinding: (_protyle: IProtyle, avID: string, itemID: string, nextID: string, blockID: string, previous: IAVCellValue) => {
+                operations = getAVBindingOperations(avID, itemID, nextID, blockID, previous).doOperations;
+                return new Promise<boolean>(resolve => { complete = resolve; });
+            },
             document: {createElement: () => ({innerHTML: "", firstElementChild: {
                 getAttribute: (name: string) => name === "data-id" ? "target-block" : subtype, textContent: "Target",
             }})},
             getEditorRange: () => { throw new Error("binding candidate replaced its saved field range"); },
-            transaction: (_protyle: unknown, doOperations: IOperation[]) => { operations = doOperations; },
             updateAttrViewCellAnimation: (_element: unknown, value: IAVCellValue) => { preview = value; },
         });
         Object.assign(hint, {source: "av", splitChar: "/", lastIndex: -1});
@@ -204,6 +208,9 @@ for (const subtype of ["s", "d"] as const) {
         assert.equal(operations[0].action, "replaceAttrViewBlock");
         assert.equal(operations[0].previousID, "item");
         assert.equal(operations[0].nextID, "target-block");
-        assert.equal(preview?.block?.refSubtype, subtype, "the preview keeps the candidate subtype until the kernel returns");
+        assert.equal(Boolean(preview), false);
+        complete(true);
+        await Promise.resolve();
+        assert.equal(preview?.block?.refSubtype, subtype, "the saved preview keeps the candidate subtype");
     });
 }

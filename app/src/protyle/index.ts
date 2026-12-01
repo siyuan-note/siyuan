@@ -272,6 +272,13 @@ export class Protyle {
                                 /// #endif
                             }
                             break;
+                        case "globalAttributeCatalogChanged":
+                            this.protyle.wysiwyg.element.querySelectorAll<HTMLElement>(".av[data-av-id]").forEach(item => {
+                                item.removeAttribute("data-render");
+                                avRender(item, this.protyle, undefined, true, undefined, true);
+                            });
+                            this.protyle.databaseAttributePanel?.refresh(true);
+                            break;
                         case "refreshAttributeView":
                             Array.from(this.protyle.wysiwyg.element.querySelectorAll(`.av[data-av-id="${data.data.id}"]`)).forEach((item: HTMLElement) => {
                                 item.removeAttribute("data-render");

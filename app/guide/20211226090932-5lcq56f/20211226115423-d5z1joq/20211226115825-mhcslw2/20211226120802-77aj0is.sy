@@ -86,6 +86,76 @@
 			]
 		},
 		{
+			"ID": "20261201200823-2b7juvf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261201200823-2b7juvf",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "全域屬性"
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-wt3oye8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-wt3oye8",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在區塊圖示選單中開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "屬性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "全域"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新增"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。選取現有欄位或新增欄位，再於區塊上填值。新增資料庫欄位時可以引用同一欄位，在任一處編輯都會更新已綁定區塊的值。將未繫結的資料列繫結到區塊時，若同一欄位兩側的值不同，可以逐項選取要保留的值。若要讓 CSS 或外掛程式讀取新欄位的值，可以在欄位設定中開啟 DOM 顯示。"
+				}
+			]
+		},
+		{
+			"ID": "20261201200823-e1d570r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201200823-e1d570r",
+				"updated": "20261201200823"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "類型可以組合多個欄位，也可以繼承多個父類型。將類型套用至區塊後即可填寫繼承的欄位，移除類型會保留已填寫的值。樣板和彙總會在對應的資料庫中顯示結果。加密筆記本各自有獨立的欄位與類型定義。"
+				}
+			]
+		},
+		{
 			"ID": "20211226120833-347kbz5",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

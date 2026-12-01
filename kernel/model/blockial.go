@@ -287,6 +287,7 @@ func setNodeAttrs(node *ast.Node, tree *parse.Tree, nameValues map[string]string
 	}
 
 	pushBlockAttrs(oldAttrs, node)
+	refreshGlobalAttributeViews(nameValues, node)
 	pushDocSortModeChanged(oldAttrs, node, tree)
 
 	if ("true" == oldAttrs[DocHiddenAttr]) != ("true" == nameValues[DocHiddenAttr]) {
@@ -388,6 +389,9 @@ func setNodeAttrs0(node *ast.Node, nameValues map[string]string, boxID string) (
 }
 
 func setNodeAttrsData(node *ast.Node, nameValues map[string]string, boxID string) (oldAttrs map[string]string, err error) {
+	if err = validateGlobalBlockAttrs(nameValues, boxID); err != nil {
+		return
+	}
 	if node.DocumentTitle != nil {
 		for name, value := range nameValues {
 			if strings.EqualFold(name, "title") && value != treenode.ReadDocumentTitle(node).Text ||
@@ -620,6 +624,8 @@ func normalizeIconValue(value string) string {
 func blockAttrsOperation(oldAttrs map[string]string, node *ast.Node) *Operation {
 	// 推送的 new 由前端直接写入块元素，事件处理器属性名在推送前过滤，覆盖 .sy 导入与历史数据中已存在的属性
 	newAttrs := FilterHandlerIALAttrs(parse.IAL2Map(node.KramdownIAL))
+	newAttrs = globalAttributeDOMMap(newAttrs, "", node.ID)
+	oldAttrs = globalAttributeDOMMap(oldAttrs, "", node.ID)
 	data := map[string]any{"old": oldAttrs, "new": newAttrs}
 	if "" != node.AttributeViewType {
 		data["data-av-type"] = node.AttributeViewType

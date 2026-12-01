@@ -129,19 +129,26 @@ describe("database list view", () => {
         assert.equal(selected.cell.id, "tag-value");
     });
 
-    it("creates every property type in the active list view when the database has another primary view", () => {
+    it("creates local properties and references shared fields in the active list view when another view is primary", async () => {
         const source = readFileSync(join(__dirname, "col.ts"), "utf8");
         const compiled = ts.transpileModule(source.slice(source.indexOf("export const addCol ="),
             source.indexOf("const genColDataByType =")), {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
         }).outputText;
-        const items: Array<{click: () => void}> = [];
+        const items: Array<{click: () => void | Promise<void>}> = [];
         const operations: IOperation[] = [];
         const exports: {addCol?: typeof import("./col").addCol} = {};
         runInNewContext(compiled, {
             exports,
+            require: (name: string) => {
+                assert.equal(name, "../../../attributes/library");
+                return {openAttributeLibrary: (blockID: string, select: (field: {id: string, name: string, type: string}) => void) => {
+                    assert.equal(blockID, "carrier");
+                    select({id: "shared-field", name: "Weight", type: "number"});
+                }};
+            },
             Menu: class {
-                addItem(item: {click: () => void}) {
+                addItem(item: {click: () => void | Promise<void>}) {
                     items.push(item);
                 }
             },
@@ -162,8 +169,9 @@ describe("database list view", () => {
             setAttribute: () => {},
         } as unknown as Element;
         exports.addCol({} as IProtyle, block, "title");
-        items.forEach(item => item.click());
+        for (const item of items) await item.click();
         const columns = operations.filter(operation => operation.action === "addAttrViewCol");
+        assert.equal(columns.find(column => column.globalID)?.id, "shared-field");
         assert.equal(columns.length, items.length);
         assert.ok(columns.length > 0);
         columns.forEach(operation => {

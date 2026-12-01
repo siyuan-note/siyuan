@@ -61,6 +61,7 @@ func renderAttributeViewGallery(attrView *av.AttributeView, view *av.View, query
 
 		ret.Fields = append(ret.Fields, &av.GalleryField{
 			BaseInstanceField: &av.BaseInstanceField{
+				GlobalID:       key.GlobalID,
 				ID:             key.ID,
 				Name:           key.Name,
 				Type:           key.Type,

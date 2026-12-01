@@ -160,6 +160,7 @@ func rewriteTreeAssetReferences(tree *parse.Tree, options assetReferenceRewriteO
 		}
 
 		if node.IsBlock() {
+			av.VisitGlobalAttributeLinks(node, func(path string) string { return rewriteAssetReference(path, options) })
 			var assetAttrKeys []string
 			for _, kv := range node.KramdownIAL {
 				if strings.HasPrefix(kv[0], "custom-data-assets") || kv[0] == "data-assets" {

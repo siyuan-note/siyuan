@@ -12,14 +12,14 @@ const createHarness = (icon = "1f600", code = 0, invalidateDuringSave = false) =
     const api = loadModule<typeof import("./bindCreatedDocument")>(join(__dirname, "bindCreatedDocument.ts"), {
         window: {siyuan},
         require: (name: string) => ({
-            "./binding": binding,
+            "./confirmBinding": {submitAVBinding: (_p: IProtyle, av: string, item: string, next: string, block: string, value: IAVCellValue) => {
+                events.push({path: "transaction", data: binding.getAVBindingOperations(av, item, next, block, value).doOperations});
+                return true;
+            }},
             "../../../util/fetch": {fetchSyncPost: async (path: string, data: unknown) => {
                 events.push({path, data});
                 valid = !invalidateDuringSave;
                 return {code};
-            }},
-            "../../wysiwyg/transaction": {transaction: (_protyle: unknown, data: unknown) => {
-                events.push({path: "transaction", data});
             }},
         })[name] || {},
     }, ScriptTarget.ES2022);

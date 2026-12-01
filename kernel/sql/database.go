@@ -32,6 +32,7 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 	"github.com/siyuan-note/eventbus"
 	"github.com/siyuan-note/logging"
+	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/search"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -796,12 +797,21 @@ func buildAttributeFromNode(n *ast.Node, rootID, boxID, p string) (attributes []
 }
 
 func isAttr(name string) bool {
-	return strings.HasPrefix(name, "custom-") || "name" == name || "alias" == name || "memo" == name || "bookmark" == name || "fold" == name || "heading-fold" == name || "style" == name
+	return strings.HasPrefix(name, "custom-") || "name" == name || "alias" == name || "memo" == name || "title-img" == name || "bookmark" == name || "fold" == name || "heading-fold" == name || "style" == name
 }
 
 func buildSpanFromNode(n *ast.Node, tree *parse.Tree, rootID, boxID, p string, buildBlock indexBlockBuilder) (blocks []*Block, spans []*Span, assets []*Asset, attributes []*Attribute, walkStatus ast.WalkStatus) {
 	boxLocalPath := filepath.Join(util.DataDir, boxID)
 	docDirLocalPath := filepath.Join(boxLocalPath, p)
+	av.VisitGlobalAttributeLinks(n, func(link string) string {
+		dest, _, _ := strings.Cut(link, "?")
+		if util.IsAssetLinkDest([]byte(dest), false) {
+			name, _ := util.LastID(dest)
+			assets = append(assets, &Asset{ID: ast.NewNodeID(), BlockID: n.ID, RootID: rootID, Box: boxID, DocPath: p,
+				Path: dest, Name: name, Hash: assetHashByLocalPath(dest, boxLocalPath, docDirLocalPath)})
+		}
+		return link
+	})
 	switch n.Type {
 	case ast.NodeImage:
 		text := n.Text()

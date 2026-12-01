@@ -906,7 +906,11 @@ func remapCopiedSubItemsDatabase(source *av.AttributeView, databaseID ...string)
 func newAttributeViewIdentityMap(source *av.AttributeView) map[string]string {
 	ids := map[string]string{}
 	for _, kv := range source.KeyValues {
-		ids[kv.Key.ID] = ast.NewNodeID()
+		if kv.Key.GlobalID != "" {
+			ids[kv.Key.ID] = kv.Key.GlobalID
+		} else {
+			ids[kv.Key.ID] = ast.NewNodeID()
+		}
 		for _, value := range kv.Values {
 			ids[value.ID] = ast.NewNodeID()
 			if value.BlockID != "" {

@@ -300,12 +300,12 @@ export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmar
         }
     });
     const dialog = new Dialog({
-        width: isMobile() ? "100vw" : "50vw",
-        containerClassName: "b3-dialog__container--theme" + (isMobile() ? " mobile-attributes-sheet" : ""),
+        width: isMobile() ? "100vw" : "min(92vw, max(50vw, 440px))",
+        containerClassName: "b3-dialog__container--theme block-attr-dialog" + (isMobile() ? " mobile-attributes-sheet" : ""),
         hideCloseIcon: isMobile(),
-        height: isMobile() ? undefined : "80vh",
+        height: isMobile() ? undefined : "var(--block-attr-height, 80vh)",
         content: `<div class="fn__flex-column">
-    <div class="layout-tab-bar fn__flex" style="flex-shrink:0;border-radius: var(--b3-border-radius-b) var(--b3-border-radius-b) 0 0">
+    <div class="layout-tab-bar global-attr-tabs fn__flex" style="flex-shrink:0;border-radius: var(--b3-border-radius-b) var(--b3-border-radius-b) 0 0">
         <div class="item item--full item--focus" data-type="attr">
             <span class="fn__flex-1"></span>
             <span class="item__text">${window.siyuan.languages.builtIn}</span>
@@ -319,6 +319,11 @@ export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmar
         <div class="item item--full" data-type="custom">
             <span class="fn__flex-1"></span>
             <span class="item__text">${window.siyuan.languages.custom}</span>
+            <span class="fn__flex-1"></span>
+        </div>
+        <div class="item item--full${window.siyuan.isPublish ? " fn__none" : ""}" data-type="global">
+            <span class="fn__flex-1"></span>
+            <span class="item__text">${window.siyuan.languages.globalAttributeTab}</span>
             <span class="fn__flex-1"></span>
         </div>
     </div>
@@ -358,6 +363,7 @@ export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmar
                </button>
            </div>
         </div>
+        <div data-type="global" class="fn__none custom-attr global-attr-panel"></div>
     </div>
 </div>`,
         destroyCallback() {
@@ -435,10 +441,15 @@ export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmar
             if (target.classList.contains("item--full")) {
                 target.parentElement.querySelector(".item--focus").classList.remove("item--focus");
                 target.classList.add("item--focus");
+                dialog.element.dataset.attributeTab = target.dataset.type;
                 dialog.element.querySelectorAll(".custom-attr").forEach((item: HTMLElement) => {
                     if (item.dataset.type === target.dataset.type) {
                         if (item.dataset.type === "NodeAttributeView" && item.innerHTML === "") {
                             renderAVAttribute(item, attrs.id, protyle || ghostProtyle.protyle);
+                        }
+                        if (item.dataset.type === "global") {
+                            void import("../attributes/panel").then(({renderGlobalPanel}) =>
+                                renderGlobalPanel(item, attrs.id, protyle || ghostProtyle.protyle, readonly));
                         }
                         item.classList.remove("fn__none");
                     } else {

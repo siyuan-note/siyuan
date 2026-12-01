@@ -831,7 +831,7 @@ func checkAttributeViewBlockTreesAccessableByPublishAccess(c *gin.Context, publi
 func FilterBlockAttrsByPublishAccess(c *gin.Context, publishAccess PublishAccess, attrs map[string]string) map[string]string {
 	ret := make(map[string]string, len(attrs))
 	for name, value := range attrs {
-		if "memo" == name {
+		if "memo" == name || strings.HasPrefix(name, av.GlobalAttributePrefix) {
 			continue
 		}
 		ret[name] = value
@@ -857,7 +857,7 @@ func FilterBlockIALByPublishAccess(c *gin.Context, publishAccess PublishAccess, 
 			ret = append(ret, attr)
 			continue
 		}
-		if "memo" == attr[0] {
+		if "memo" == attr[0] || strings.HasPrefix(attr[0], av.GlobalAttributePrefix) {
 			continue
 		}
 		if av.NodeAttrNameAvs != attr[0] {
@@ -1384,6 +1384,9 @@ func FilterBlockAttributeViewKeysByPublishAccess(c *gin.Context, publishAccess P
 
 		keyValues := []*av.KeyValues{}
 		for _, sourceKeyValues := range blockAttributeViewKey.KeyValues {
+			if sourceKeyValues.Key != nil && sourceKeyValues.Key.GlobalID != "" {
+				continue
+			}
 			itemKeyValues := &av.KeyValues{Key: sourceKeyValues.Key}
 			for _, value := range sourceKeyValues.Values {
 				if !filter.isItemAccessable(attrView, value.BlockID) {

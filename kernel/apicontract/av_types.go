@@ -246,6 +246,7 @@ type AVGroupRange struct {
 }
 
 type AVKey struct {
+	GlobalID string `json:"globalID,omitempty" api:"optional"`
 	// 属性面板字段可见性：空值沿用全局设置，always 始终显示，hide-empty 空白时隐藏，hide 始终隐藏。
 	AttributePanelVisibility string            `json:"attributePanelVisibility,omitempty" api:"optional,nullable,enum=|always|hide-empty|hide"`
 	ID                       string            `json:"id" api:"optional,nullable"`
@@ -333,6 +334,7 @@ type AVTableColumn struct {
 }
 
 type AVBaseInstanceField struct {
+	GlobalID     string            `json:"globalID,omitempty" api:"optional"`
 	ID           string            `json:"id" api:"optional,nullable"`
 	Name         string            `json:"name" api:"optional,nullable"`
 	Type         string            `json:"type" api:"optional,nullable,enum=block|text|number|date|select|mSelect|url|email|phone|location|mAsset|template|created|updated|checkbox|relation|rollup|lineNumber"`

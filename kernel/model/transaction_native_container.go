@@ -13,12 +13,14 @@ import (
 )
 
 func (tx *Transaction) renderInsertBlockDOM(tree *parse.Tree) string {
+	defer hideGlobalAttributeDOM(tree.Box, false, tree.Root)()
 	return renderInsertFragment(tree.Root, func() string {
 		return tx.luteEngine.Tree2BlockDOM(tree, tx.luteEngine.RenderOptions, tx.luteEngine.ParseOptions)
 	})
 }
 
 func (tx *Transaction) renderInsertNodeBlockDOM(node *ast.Node) string {
+	defer hideGlobalAttributeDOM("", false, node)()
 	return renderInsertFragment(node, func() string {
 		return tx.luteEngine.RenderNodeBlockDOM(node)
 	})

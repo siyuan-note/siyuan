@@ -726,11 +726,11 @@ const promiseTransaction = (options: {
                     if (operation.action === "setAttrs") {
                         syncBlockAttrs(protyle.wysiwyg.element, operation, protyle);
                     }
-                    // 冻结范围依赖列的 DOM 分组，新增列事务落盘后使用完整数据重建分组。
-                    if (operation.action === "addAttrViewCol" &&
+                    // 共享字段的已有块值和冻结列的分组都需要落盘后的完整视图。
+                    if (operation.action === "addAttrViewCol" && (operation.globalID ||
                         protyle.wysiwyg.element.querySelector(
                             `.av[data-av-id="${operation.avID}"] [data-freeze="true"]`
-                        )) {
+                        ))) {
                         refreshAV(protyle, operation);
                     }
                 });

@@ -543,6 +543,14 @@ export const moreMenu = async (config: Config.IUILayoutTabSearchConfig,
     }
     window.siyuan.menus.menu.remove();
     window.siyuan.menus.menu.element.setAttribute("data-name", Constants.MENU_SEARCH_MORE);
+    if (!window.siyuan.isPublish && !window.siyuan.config?.readonly) {
+        window.siyuan.menus.menu.append(new MenuItem({icon: "iconFilter", label: window.siyuan.languages.globalAttributes,
+            click: async () => { const {searchGlobalAttributes} = await import("../attributes/search");
+                await searchGlobalAttributes(config, element, cb); }}).element);
+        window.siyuan.menus.menu.append(new MenuItem({icon: "iconEdit", label: window.siyuan.languages.globalBulkEdit,
+            click: async () => { const {bulkGlobalAttributes} = await import("../attributes/search");
+                await bulkGlobalAttributes(element); }}).element);
+    }
     const updateSearch = () => {
         cb();
         window.siyuan.storage[Constants.LOCAL_SEARCHDATA] = resolvePersistedSearchConfig(

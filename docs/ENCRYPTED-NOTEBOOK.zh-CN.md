@@ -47,6 +47,7 @@
 | .sy 文件 | 明文 JSON 落盘 | AES-256-GCM 密文落盘，读时透明解密 |
 | assets 文件 | 明文二进制，原始文件名 | AES-256-GCM 密文，文件名脱敏，原始名加密存储 |
 | 数据库文件 | 全局 `storage/av/<avID>.json`（明文） | 笔记本级 `<boxID>/storage/av/<avID>.json`（DEK 加密） |
+| 全局字段与类型定义 | `storage/global-attributes.json` | `<boxID>/storage/global-attributes.json`，使用从 DEK 派生的 `siyuan/global-attributes/v1` 密钥和 `siyuan:global-attributes:v1:<boxID>` 附加认证数据。块上的值随文档快照、备份和恢复。遇到未知目录版本或认证失败时拒绝覆盖。 |
 | content SQLite 数据库 | 写入全局 siyuan.db（明文） | 写入独立 siyuan-encrypted-`<boxID>`.db（SQLCipher 加密） |
 | blocktree SQLite 数据库 | 写入全局 blocktree.db（明文） | 写入独立 siyuan-encrypted-`<boxID>`-blocktree.db（SQLCipher 加密） |
 | 全局搜索 | 参与（FTS 命中） | 不参与（数据不在全局 SQLite 数据库） |

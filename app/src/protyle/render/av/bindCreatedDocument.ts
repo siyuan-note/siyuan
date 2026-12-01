@@ -1,6 +1,5 @@
 import {fetchSyncPost} from "../../../util/fetch";
-import {transaction} from "../../wysiwyg/transaction";
-import {getAVBindingOperations} from "./binding";
+import {submitAVBinding} from "./confirmBinding";
 
 // 在绑定前为本次新建的文档设置条目图标，未设置图标时保留文档创建流程的默认值。
 export const bindCreatedAVDocument = async (protyle: IProtyle, options: {
@@ -23,8 +22,6 @@ export const bindCreatedAVDocument = async (protyle: IProtyle, options: {
             return false;
         }
     }
-    const operations = getAVBindingOperations(options.avID, options.itemID, options.documentID,
-        options.blockID, options.previousValue, {protyleID: protyle.id});
-    transaction(protyle, operations.doOperations, operations.undoOperations);
-    return true;
+    return submitAVBinding(protyle, options.avID, options.itemID, options.documentID,
+        options.blockID, options.previousValue, canBind);
 };

@@ -150,14 +150,18 @@ export const getEditHTML = (options: {
         <div class="fn__hr--small"></div>
     </div>
 </button>
-<button class="b3-menu__item" data-type="goUpdateColType" ${colData.type === "block" || protectedSubItem ? "disabled" : ""}>
+<button class="b3-menu__item" data-type="goUpdateColType" ${colData.type === "block" || colData.globalID || protectedSubItem ? "disabled" : ""}>
     <span class="b3-menu__label">${window.siyuan.languages.type}</span>
     <span class="fn__space"></span>
     <svg class="b3-menu__icon"><use xlink:href="#${getColIconByType(colData.type)}"></use></svg>
     <span class="b3-menu__accelerator" style="margin-left: 0">${getColNameByType(colData.type)}</span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
 </button>`;
-    if (isAVSelectType(colData.type)) {
+    if (colData.globalID) {
+        html += `<button class="b3-menu__item" data-type="editGlobalAttribute"><svg class="b3-menu__icon"><use xlink:href="#iconEdit"></use></svg>
+<span class="b3-menu__label">${window.siyuan.languages.globalAttributes}</span></button>`;
+    }
+    if (isAVSelectType(colData.type) && !colData.globalID) {
         html += `<button class="b3-menu__separator" data-id="separator_2"></button>
 <button class="b3-menu__item" data-type="nobg">
     <svg class="b3-menu__icon"><use xlink:href="#iconAdd"></use></svg>
@@ -176,12 +180,12 @@ export const getEditHTML = (options: {
     <span class="b3-menu__label">${window.siyuan.languages.format}</span>
     <span class="b3-menu__accelerator">${getLabelByNumberFormat(colData.numberFormat)}</span>
 </button>`;
-    } else if (colData.type === "template") {
+    } else if (colData.type === "template" && !colData.globalID) {
         html += `<button class="b3-menu__separator" data-id="separator_2"></button>
 <button class="b3-menu__item" data-type="nobg">
     <textarea spellcheck="false" rows="${Math.min(colData.template.split("\n").length, 8)}" placeholder="${window.siyuan.languages.template}" data-type="updateTemplate" style="margin: 4px 0" rows="1" class="fn__block b3-text-field">${escapeHtml(colData.template)}</textarea>
 </button>${templateHTTPPermissionHTML("template")}`;
-    } else if (colData.type === "relation") {
+    } else if (colData.type === "relation" && !colData.globalID) {
         const isSelf = colData.relation?.avID === options.data.id;
         html += `<button class="b3-menu__separator" data-id="separator_2"></button>
 <button class="b3-menu__item" data-type="goSearchAV" ${protectedSubItem ? "disabled" : ""} data-av-id="${colData.relation?.avID || ""}" data-old-value='${JSON.stringify(colData.relation || {})}'>
@@ -205,7 +209,7 @@ export const getEditHTML = (options: {
 <div class="b3-menu__item fn__flex-column fn__none" data-type="nobg">
     <button style="margin: 4px 0 8px;" class="b3-button fn__block" data-type="updateRelation">${window.siyuan.languages.confirm}</button>
     </div>${getRelatedViewConfigHTML(colData, options.protyle)}`;
-    } else if (colData.type === "rollup") {
+    } else if (colData.type === "rollup" && !colData.globalID) {
         html += '<button class="b3-menu__separator" data-id="separator_2"></button>' +
             getRollupHTML({data: options.data, colData});
     } else if (colData.type === "date") {
@@ -319,8 +323,12 @@ export const bindEditEvent = (options: {
     const avID = options.data.id;
     const colId = options.menuElement.querySelector(".b3-menu__item").getAttribute("data-col-id");
     const colData = getFieldsByData(options.data).find((item: IAVColumn) => item.id === colId);
+    options.menuElement.querySelector('[data-type="editGlobalAttribute"]')?.addEventListener("click", async () => {
+        const {editGlobalAttribute} = await import("../../../attributes/library");
+        await editGlobalAttribute(options.blockID, colData.globalID);
+    });
     bindFieldMenus(options.protyle, avID, colData, options.menuElement);
-    if (colData.type === "relation") {
+    if (colData.type === "relation" && !colData.globalID) {
         void bindRelatedViewConfig(options.protyle, avID, colData, options.menuElement, options.blockID);
     }
     (["template", "renderTemplate"] as const).forEach(slot => {
@@ -1738,6 +1746,20 @@ export const addCol = (protyle: IProtyle, blockElement: Element, previousID?: st
         previousID = Array.from(blockElement.querySelectorAll(".av__row--header .av__cell")).pop().getAttribute("data-col-id");
     }
     const blockId = blockElement.getAttribute("data-node-id");
+    menu.addItem({
+        id: "globalAttribute",
+        icon: "iconDatabase",
+        label: window.siyuan.languages.globalAttributes,
+        click: async () => {
+            const {openAttributeLibrary} = await import("../../../attributes/library");
+            await openAttributeLibrary(blockId, field => {
+                void transaction(protyle, [{action: "addAttrViewCol", globalID: field.id, id: field.id, avID,
+                    blockID: blockId, viewID: blockElement.getAttribute(Constants.CUSTOM_SY_AV_VIEW) || "",
+                    type: field.type, name: field.name, previousID}],
+                [{action: "removeAttrViewCol", id: field.id, avID, blockID: blockId}]);
+            });
+        }
+    });
     menu.addItem({
         id: "text",
         icon: "iconAlignLeft",

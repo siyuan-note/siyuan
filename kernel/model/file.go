@@ -1094,6 +1094,7 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 	if publishRefAccess != nil {
 		clearPublishDOMMemos(subTree.Root)
 	}
+	defer hideGlobalAttributeDOM(boxIDOut, publishRefAccess != nil, subTree.Root)()
 	dom = luteEngine.Tree2BlockDOM(subTree, luteEngine.RenderOptions, luteEngine.ParseOptions)
 
 	if 1 > len(keywords) {

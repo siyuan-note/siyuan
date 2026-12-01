@@ -3967,11 +3967,15 @@ func GetAttributeViewItemKeys(avID, itemID, valueID string, executions ...*templ
 			}
 		}
 	}
-	if nil == attrView.GetBlockValue(itemID) {
+	item := attrView.GetBlockValue(itemID)
+	if item == nil || item.Block == nil {
 		return
 	}
-
-	view, err := getRenderAttributeViewView(attrView, "", "", "", true)
+	if err = projectGlobalAttributes(attrView, !item.IsDetached, item.Block.ID); err != nil {
+		return
+	}
+	writable := !attrView.HasGlobalAttributes()
+	view, err := getRenderAttributeViewView(attrView, "", "", "", writable)
 	if nil != err {
 		return
 	}
@@ -3982,7 +3986,7 @@ func GetAttributeViewItemKeys(avID, itemID, valueID string, executions ...*templ
 	}
 	keyValues := getAttributeViewItemKeyValues(attrView, collection, itemID, false)
 
-	refreshAttrViewKeyIDs(attrView, true)
+	refreshAttrViewKeyIDs(attrView, writable)
 	sorts := map[string]int{}
 	for i, keyID := range attrView.KeyIDs {
 		sorts[keyID] = i
@@ -4039,7 +4043,11 @@ func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execut
 		}
 
 		itemID := blockVal.BlockID
-		view, err := getRenderAttributeViewView(attrView, "", "", nodeID, true)
+		if err := projectGlobalAttributes(attrView, true, nodeID); err != nil {
+			continue
+		}
+		writable := !attrView.HasGlobalAttributes()
+		view, err := getRenderAttributeViewView(attrView, "", "", nodeID, writable)
 		if nil != err {
 			continue
 		}
@@ -4052,7 +4060,7 @@ func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execut
 		keyValues := getAttributeViewItemKeyValues(attrView, collection, itemID, true)
 
 		// 字段排序
-		refreshAttrViewKeyIDs(attrView, true)
+		refreshAttrViewKeyIDs(attrView, writable)
 		sorts := map[string]int{}
 		for i, k := range attrView.KeyIDs {
 			sorts[k] = i
@@ -7861,6 +7869,12 @@ func (tx *Transaction) doAddAttrViewColumn(operation *Operation) (ret *TxErr) {
 		return
 	}
 	var icon string
+	if operation.GlobalID != "" {
+		if err := tx.addGlobalAttributeColumn(operation); err != nil {
+			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error(), cause: err}
+		}
+		return nil
+	}
 	if nil != operation.Data {
 		icon = operation.Data.(string)
 	}
@@ -8161,6 +8175,9 @@ func updateAttributeViewColumn(operation *Operation) (err error) {
 	if av.IsKnownKeyType(colType) {
 		for _, keyValues := range attrView.KeyValues {
 			if keyValues.Key.ID == operation.ID {
+				if keyValues.Key.GlobalID != "" && keyValues.Key.Type != colType {
+					return errors.New("a shared database field cannot change type")
+				}
 				isPrimaryKey := av.KeyTypeBlock == keyValues.Key.Type
 				if isPrimaryKey != (av.KeyTypeBlock == colType) {
 					if isPrimaryKey {
@@ -8312,6 +8329,13 @@ func replaceAttributeViewBlock0(attrView *av.AttributeView, oldBlockID, newNodeI
 		}
 
 		if av.KeyTypeBlock == blockVal.Type {
+			if attrView.HasGlobalAttributes() {
+				desired := blockVal.Clone()
+				desired.IsDetached, desired.Block.ID = isDetached, newNodeID
+				if err = transferGlobalBindingValues(tx, attrView, blockVal, desired); err != nil {
+					return
+				}
+			}
 			if !isDetached {
 				if err = inheritAttributeViewBlockIcon(tx, node, tree, blockVal.Block.Icon); err != nil {
 					return
@@ -8349,6 +8373,19 @@ func BatchReplaceAttributeViewBlocks(avID string, isDetached bool, oldNew []map[
 	attrView, err := av.ParseAttributeView(avID)
 	if err != nil {
 		return
+	}
+	if attrView.HasGlobalAttributes() {
+		tx := &Transaction{}
+		for _, replacements := range oldNew {
+			for itemID, target := range replacements {
+				tx.DoOperations = append(tx.DoOperations, &Operation{Action: "replaceAttrViewBlock", AvID: avID,
+					PreviousID: itemID, NextID: target, IsDetached: isDetached})
+			}
+		}
+		if len(tx.DoOperations) == 0 {
+			return nil
+		}
+		return PerformTransactionSync(tx)
 	}
 	if !isDetached {
 		for _, replacements := range oldNew {
@@ -8621,6 +8658,9 @@ func updateAttributeViewValue0(tx *Transaction, attrView *av.AttributeView, keyI
 		err = av.ErrItemNotFound
 		return
 	}
+	if keyValues.Key.GlobalID != "" && !blockVal.IsDetached && blockVal.Block != nil {
+		return tx.writeGlobalAttributeCell(attrView, keyValues.Key, blockVal, valueData)
+	}
 
 	now := time.Now().UnixMilli()
 	oldIsDetached := blockVal.IsDetached
@@ -8683,6 +8723,11 @@ func updateAttributeViewValue0(tx *Transaction, attrView *av.AttributeView, keyI
 	updatedVal.BlockID = itemID
 	updatedVal.Type = valueType
 	updatedVal.CreatedAt = valueCreatedAt
+	if valueType == av.KeyTypeBlock && updatedVal.Block != nil && attrView.HasGlobalAttributes() {
+		if err = transferGlobalBindingValues(tx, attrView, blockVal, updatedVal); err != nil {
+			return nil, err
+		}
+	}
 	if av.KeyTypeBlock == valueType && updatedVal.Block != nil {
 		updatedVal.Block.CollectionRuleID = ""
 		if !updatedVal.IsDetached && !oldIsDetached && updatedVal.Block.ID == oldBoundBlockID {

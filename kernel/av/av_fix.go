@@ -17,10 +17,11 @@ import (
 )
 
 const (
-	CurrentSpec   = 17
-	TextImageSpec = 17
-	PlainTextSpec = 8
-	RichTextSpec  = 9
+	CurrentSpec         = 18
+	GlobalAttributeSpec = 18
+	TextImageSpec       = 17
+	PlainTextSpec       = 8
+	RichTextSpec        = 9
 	// 单一 WGS84 位置使用独立版本，防止其他格式的内核重写坐标含义。
 	LocationSpec = 13
 )
@@ -42,6 +43,9 @@ func UpgradeSpec(av *AttributeView) {
 	upgradeSpec8(av)
 	upgradeSpec9(av)
 	upgradeSpec10(av)
+	if av.HasGlobalAttributes() && av.Spec < GlobalAttributeSpec {
+		av.Spec = GlobalAttributeSpec
+	}
 	if av.Spec < LocationSpec && av.HasLocation() {
 		av.Spec = LocationSpec
 	}
@@ -78,6 +82,9 @@ func upgradeSpec10(av *AttributeView) {
 }
 
 func CheckSpec(av *AttributeView) (err error) {
+	if av.HasGlobalAttributes() && av.Spec < GlobalAttributeSpec {
+		return fmt.Errorf("global attributes require format %d", GlobalAttributeSpec)
+	}
 	if av.HasPrimaryBlockRich() && av.Spec < PrimaryBlockRichSpec {
 		return fmt.Errorf("primary block rich text requires format %d", PrimaryBlockRichSpec)
 	}

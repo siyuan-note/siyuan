@@ -2694,6 +2694,13 @@ func getAssetsLinkDestsWithOptions(
 			return ast.WalkSkipChildren
 		}
 		if entering {
+			av.VisitGlobalAttributeLinks(n, func(link string) string {
+				dest := normalizeScannedAsset(link, normalize)
+				if util.IsAssetLinkDest([]byte(dest), includeServePath) {
+					ret = append(ret, strings.TrimSpace(dest))
+				}
+				return link
+			})
 			if dest := normalizeScannedAsset(treenode.ImageLivePhotoVideo(n), normalize); dest != "" && util.IsAssetLinkDest([]byte(dest), includeServePath) {
 				ret = append(ret, dest)
 			}
@@ -2955,6 +2962,12 @@ func getAssetsLinkDestsInTree(tree *parse.Tree, includeServePath bool) (nodes []
 }
 
 func setAssetsLinkDest(node *ast.Node, oldDest, dest string) {
+	av.VisitGlobalAttributeLinks(node, func(path string) string {
+		if path == oldDest {
+			return dest
+		}
+		return path
+	})
 	if ast.NodeImage == node.Type {
 		if video := treenode.ImageLivePhotoVideo(node); video != "" {
 			treenode.SetImageLivePhotoVideo(node, strings.ReplaceAll(video, oldDest, dest))

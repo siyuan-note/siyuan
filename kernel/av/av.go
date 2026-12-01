@@ -186,6 +186,7 @@ const (
 
 // Key 描述了属性视图属性字段的基础结构。
 type Key struct {
+	GlobalID                 string  `json:"globalID,omitempty"`                 // 引用的全局字段 ID
 	ID                       string  `json:"id"`                                 // 字段 ID
 	Name                     string  `json:"name"`                               // 字段名
 	Type                     KeyType `json:"type"`                               // 字段类型
@@ -1459,6 +1460,9 @@ func (av *AttributeView) Clone() (ret *AttributeView) {
 	for _, kv := range ret.KeyValues {
 		oldKeyID := kv.Key.ID
 		newID := ast.NewNodeID()
+		if kv.Key.GlobalID != "" {
+			newID = kv.Key.GlobalID
+		}
 		keyIDMap[kv.Key.ID] = newID
 		keyTypeMap[kv.Key.ID] = kv.Key.Type
 		oldKeyIDs = append(oldKeyIDs, kv.Key.ID)

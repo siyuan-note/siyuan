@@ -956,14 +956,9 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                 makeFlashcardV2ContentReadOnly(frontElement);
                 makeFlashcardV2ContentReadOnly(answerElement);
             }
-            let hasImageViewport = false;
             const revealController = pluginResult?.revealController || prepareFlashcardV2Reveal(frontElement, model,
-                (wrapper, image, target, region) => {
-                    hasImageViewport = true;
-                    return bindFlashcardV2ImageViewport(wrapper, image, target, region, imageReview);
-                },
+                (wrapper, image, target, region) => bindFlashcardV2ImageViewport(wrapper, image, target, region, imageReview),
                 (blockID, target) => showFlashcardV2ImageExplanation(blockID, target, isCurrent, draft?.doms));
-            if (!hasImageViewport) { imageReview?.setExpanded(false); }
             const typedAnswerController = prepareFlashcardV2TypedAnswers(frontElement, model, doms);
             const choiceController = prepareFlashcardV2Choice(frontElement, model);
             const playbackController = prepareFlashcardV2Playback(model, contentElement, frontElement, answerElement,
@@ -1403,27 +1398,23 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 if (fullscreen) {
                     setFullscreen(surface, enabled, fullscreen);
                     fullscreen.setAttribute("aria-pressed", String(enabled));
+                    fullscreen.setAttribute("aria-label", window.siyuan.languages[enabled ? "exitFullscreen" : "fullscreen"]);
                     restoreFullscreen = enabled ? () => changeFullscreen(false) : undefined;
                 }
             };
-            let wasFullscreen = false;
             const imageReview: IFlashcardV2ImageReview = {
-                setExpanded: (enabled) => {
-                    if (surface.hasAttribute("data-image-review-expanded") === enabled) { return; }
-                    surface.toggleAttribute("data-image-review-expanded", enabled);
-                    if (enabled) { wasFullscreen = surface.classList.contains("fullscreen"); }
-                    changeFullscreen(enabled || wasFullscreen);
+                openFullscreen: () => {
+                    if (!fullscreen || surface.classList.contains("fullscreen")) { return false; }
+                    changeFullscreen(true);
+                    return true;
                 },
             };
-            fullscreen?.addEventListener("click", () => {
-                if (surface.hasAttribute("data-image-review-expanded")) { imageReview.setExpanded(false); }
-                else { changeFullscreen(!surface.classList.contains("fullscreen")); }
-            });
+            fullscreen?.addEventListener("click", () => changeFullscreen(!surface.classList.contains("fullscreen")));
             dialog.element.addEventListener("keydown", (event: KeyboardEvent) => {
                 if (event.key === "Escape" && !event.repeat && !event.isComposing && !event.defaultPrevented &&
-                    !inlineEditing() && surface.hasAttribute("data-image-review-expanded")) {
-                    imageReview.setExpanded(false);
-                    dialog.element.focus({preventScroll: true});
+                    fullscreen && !inlineEditing() && surface.classList.contains("fullscreen")) {
+                    changeFullscreen(false);
+                    fullscreen.focus({preventScroll: true});
                     event.preventDefault();
                     event.stopPropagation();
                 }
@@ -1476,7 +1467,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 answerResult = undefined;
                 renderPending = false;
                 setReviewActionsEnabled(dialog, true);
-                surface.querySelector<HTMLElement>("[data-image-preview-expanded]")?.focus({preventScroll: true});
                 emitFlashcardV2Lifecycle(app, "flashcard-review-card-shown", {
                     cardID: rendered.model.card.id,
                     sourceID: rendered.model.card.sourceID,
@@ -1513,10 +1503,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 completedPending = false;
                 reviewCounter.update(reviewProgress(index));
                 const generation = ++renderGeneration;
-                if (surface.hasAttribute("data-image-review-expanded") &&
-                    (document.activeElement === document.body || dialog.element.contains(document.activeElement))) {
-                    dialog.element.focus({preventScroll: true});
-                }
                 outline.update();
                 setFlashcardLocateBlockID(dialog.element);
                 renderPending = true;
@@ -1584,7 +1570,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 renderPending = false;
                 completedPending = true;
                 revealController?.destroy?.();
-                imageReview.setExpanded(false);
                 setReviewActionsEnabled(dialog, true);
                 reviewCounter.update(reviewProgress());
                 const contentElement = dialog.element.querySelector(".card__block");
@@ -1730,9 +1715,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
                 outline.reveal(complete);
                 setActionsVisible(dialog, complete);
-                if (complete) {
-                    surface.querySelector<HTMLElement>("[data-image-preview-expanded]")?.focus({preventScroll: true});
-                }
                 return complete;
             };
             const updateManagedQueueCards = (data: {

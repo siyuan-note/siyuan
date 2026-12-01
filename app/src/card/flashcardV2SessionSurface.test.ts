@@ -369,37 +369,42 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     }
 });
 
-test("image zoom Escape restores the previous review fullscreen setting without closing the session", () => {
+test("image clicks use the review fullscreen state and Escape exits it once", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const setup = source.slice(source.indexOf("const fullscreen = surface.querySelector"), source.indexOf("let outlineSourceOpen ="));
     const script = transpileModule(setup + "\nimageReview;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     for (const [desktop, alreadyFullscreen] of [[true, false], [true, true], [false, false]]) {
         let fullscreen = alreadyFullscreen;
-        let expanded = false;
         let escape: (event: object) => void;
-        let intercepted = false;
+        let intercepted = 0;
+        let inlineEditing = false;
         const review = runInNewContext(script, {
             surface: {
-                querySelector: () => desktop ? {setAttribute() {}, addEventListener() {}} : undefined,
+                querySelector: () => desktop ? {setAttribute() {}, addEventListener() {}, focus() {}} : undefined,
                 classList: {contains: () => fullscreen},
-                hasAttribute: () => expanded,
-                toggleAttribute: (_name: string, enabled: boolean) => { expanded = enabled; },
             },
+            window: {siyuan: {languages: {fullscreen: "Fullscreen", exitFullscreen: "Exit fullscreen"}}},
             restoreFullscreen: undefined,
             setFullscreen: (_element: object, enabled: boolean) => { fullscreen = enabled; },
-            inlineEditing: () => false,
-            dialog: {element: {focus() {}, addEventListener: (_type: string, handler: typeof escape, capture: boolean) => {
+            inlineEditing: () => inlineEditing,
+            dialog: {element: {addEventListener: (_type: string, handler: typeof escape, capture: boolean) => {
                 assert.ok(capture);
                 escape = handler;
             }}},
         });
-        review.setExpanded(true);
-        assert.equal(expanded, true);
+        assert.equal(review.openFullscreen(), desktop && !alreadyFullscreen);
         assert.equal(fullscreen, desktop);
-        escape({key: "Escape", preventDefault: () => { intercepted = true; }, stopPropagation() {}});
-        assert.equal(intercepted, true);
-        assert.equal(expanded, false);
-        assert.equal(fullscreen, alreadyFullscreen);
+        assert.equal(review.openFullscreen(), false);
+        const event = {key: "Escape", preventDefault: () => { intercepted++; }, stopPropagation() {}};
+        inlineEditing = true;
+        escape(event);
+        assert.equal(intercepted, 0);
+        assert.equal(fullscreen, desktop);
+        inlineEditing = false;
+        escape(event);
+        escape(event);
+        assert.equal(intercepted, desktop ? 1 : 0);
+        assert.equal(fullscreen, false);
     }
 });
 

@@ -198,6 +198,19 @@ const browserCases = async (source: string, keyboardSource: string) => {
     await Promise.resolve();
     check.match(tooltip, /OCR text:<br>&lt;script> &amp; text<br>second line$/);
     check.match(tooltip, /2 MiB/);
+    const imageContainer = image.parentElement;
+    for (const selector of ["data-flashcard-face", "card__v2-preview", "card__v2-image-preview-scroll"]) {
+        const card = document.createElement("div");
+        if (selector.startsWith("data-")) { card.setAttribute(selector, ""); }
+        else { card.className = selector; }
+        imageContainer.before(card);
+        card.appendChild(imageContainer);
+        image.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+        check.equal(tooltip, "");
+        check.equal(assetRequests.length, 1);
+        check.equal(ocrRequests.length, 1);
+        card.replaceWith(imageContainer);
+    }
     image.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
     document.body.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
     check.equal(assetRequests[1].signal.aborted, true);

@@ -197,6 +197,10 @@ export const initBlockPopover = (app: App) => {
             return;
         }
         const image = event.target instanceof HTMLImageElement && event.target.closest(".img") ? event.target : null;
+        if (image?.closest("[data-flashcard-face], .card__v2-preview, .card__v2-image-preview-scroll")) {
+            hideTooltip();
+            return;
+        }
         const aElement = image || (isListItemAction && listItemActionElement) ||
             hasClosestByAttribute(event.target, "data-type", "a", true) ||
             hasClosestByClassName(event.target, "ariaLabel") ||

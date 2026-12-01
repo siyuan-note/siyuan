@@ -504,6 +504,20 @@
     flex-wrap: wrap;
     gap: 8px;
     margin: 8px 0;
+
+    &[data-image-review-controls] {
+      gap: 4px;
+      justify-content: flex-end;
+    }
+  }
+
+  @container flashcard-review (min-width: 640px) {
+    .card__v2-image-review-frame {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 8px;
+    }
   }
 
   &__v2-image-review-scroll {
@@ -513,7 +527,7 @@
     overflow: auto;
 
     &[data-image-focused],
-    &[data-image-preview-expanded] {
+    &[data-image-review-live] {
       height: var(--card-image-height);
 
       > .card__v2-image-occlusion {
@@ -526,9 +540,13 @@
       }
     }
 
-    &[data-image-preview-expanded] {
+    &[data-image-review-live] {
       overscroll-behavior: contain;
-      touch-action: none;
+      touch-action: pan-y;
+
+      &[data-image-zoomed] {
+        touch-action: none;
+      }
 
       > .card__v2-image-occlusion {
         display: table;

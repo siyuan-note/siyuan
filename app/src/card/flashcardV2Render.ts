@@ -1133,16 +1133,21 @@ const prepareImageOcclusions = (element: Element, model: IFlashcardV2RenderModel
         .filter(shape => !targetShapeIDs.has(shape.dataset.shapeId));
     const toggle = document.createElement("button");
     toggle.type = "button";
-    toggle.className = "b3-button b3-button--outline";
+    toggle.className = "block__icon block__icon--show ariaLabel";
     toggle.dataset.imageOtherMasks = "";
-    toggle.textContent = window.siyuan.languages.flashcardPeekOtherMasks;
     if (otherShapes.length && display) {
         let uncovered = false;
+        const updateToggle = () => {
+            toggle.setAttribute("aria-pressed", String(uncovered));
+            toggle.setAttribute("aria-label", window.siyuan.languages[uncovered ? "flashcardCoverOtherMasks" : "flashcardPeekOtherMasks"]);
+            toggle.innerHTML = `<svg aria-hidden="true"><use xlink:href="#icon${uncovered ? "Eyeoff" : "Eye"}"></use></svg>`;
+        };
+        updateToggle();
         display.controls.appendChild(toggle);
         toggle.addEventListener("click", () => {
             uncovered = !uncovered;
             otherShapes.forEach(shape => shape.classList.toggle("fn__none", uncovered));
-            toggle.textContent = window.siyuan.languages[uncovered ? "flashcardCoverOtherMasks" : "flashcardPeekOtherMasks"];
+            updateToggle();
         });
     }
     const checkedAnswers: IFlashcardV2AnswerCheckResult[] = [];

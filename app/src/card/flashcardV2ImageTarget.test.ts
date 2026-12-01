@@ -103,9 +103,11 @@ test("all-hidden mode marks every current shape accessibly and keeps other group
     assert.equal(label.textContent, "Region <A>");
     const toggle = controls.children[0];
     assert.doesNotMatch(toggle.className, /fn__none/);
-    assert.equal(toggle.textContent, "Uncover other areas");
+    assert.equal(toggle.attributes["aria-label"], "Uncover other areas");
+    assert.equal(toggle.attributes["aria-pressed"], "false");
     toggle.listeners.get("click")();
-    assert.equal(toggle.textContent, "Cover other areas");
+    assert.equal(toggle.attributes["aria-label"], "Cover other areas");
+    assert.equal(toggle.attributes["aria-pressed"], "true");
     assert.match(shapes[3].className, /fn__none/);
     assert.ok(shapes.slice(0, 3).every(shape => !shape.className.includes("fn__none")));
     toggle.listeners.get("click")();

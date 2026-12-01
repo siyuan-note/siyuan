@@ -7,7 +7,7 @@
 		"id": "20240530101000-uxno1yp",
 		"title": "コンテンツブロックの参照",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-3mutq27",
 				"id": "20240530101000-ggy8jav",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -60,7 +60,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-8mhlmac",
-				"updated": "20261128144608"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -75,12 +75,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-rxliabj",
-				"updated": "20261024163828"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタで "
+					"Data": "プロジェクト計画を開き、参照を挿入する位置で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -89,16 +89,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を入力し、キーワードでブロックを検索します。上下の矢印キーで候補を選び、"
+					"Data": " に続けて、決定事項に含まれる特徴的な語句を入力します。候補から決定事項の段落を選び、"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で参照を挿入します。"
+					"Data": " を押します。"
 				}
 			]
 		},

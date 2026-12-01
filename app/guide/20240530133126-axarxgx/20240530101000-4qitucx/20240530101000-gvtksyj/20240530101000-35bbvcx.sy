@@ -7,7 +7,7 @@
 		"id": "20240530101000-35bbvcx",
 		"title": "コンテンツブロックの種類",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201173238"
 	},
 	"Children": [
 		{
@@ -1564,7 +1564,7 @@
 			"Properties": {
 				"ID": "20240530101000-rjjxxn8",
 				"id": "20240530101000-p035stn",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1829,7 +1829,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-riwihza",
-				"updated": "20261128153038"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1840,113 +1840,73 @@
 		},
 		{
 			"ID": "20240530101000-u4j4agr",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
+			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-tli0yir",
-				"colgroup": "|",
 				"id": "20240530101000-u4j4agr",
-				"updated": "20240530101000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeTableHead",
-					"Data": "thead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Data": "tr",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "列 1"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Data": "th",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "列 2"
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "段落で "
 				},
 				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行 1 列 1"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行 1 列 2"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
 				},
 				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行 2 列 1"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行 2 列 2"
-								},
-								{
-									"Type": "NodeBr",
-									"Data": "br"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " を入力し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "テーブル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと表を挿入できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-o54m3p5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-o54m3p5",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-hen4g1y",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "会議の分担表の例"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-9x0xqew",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表のショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-4wzkd56",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表のサイズと表示"
 				}
 			]
 		},
@@ -2042,7 +2002,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-me0hnn9",
-				"updated": "20261128153026"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2051,6 +2011,123 @@
 				}
 			],
 			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261201172039-q1d5wow",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-q1d5wow",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "セルに文章を書く"
+				}
+			]
+		},
+		{
+			"ID": "20260909090723-b3zszao",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260909090723-b3zszao",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "セルは手動で変換せずに段落、見出し、リスト、引用、コード、数式を編集できます。既存の文字列に含まれる Markdown 記号はそのまま保持されます。--- などの水平線の記号を単独で入力すると、文字列として保持されます。スラッシュメニューまたはプラスメニューから、画像の挿入、文書の新規作成と参照、インラインスタイルの設定ができます。"
+				}
+			]
+		},
+		{
+			"ID": "20260909090723-or0hf4r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260909090723-or0hf4r",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "セルをクリックすると編集できます。テーブルの作成直後は、再度クリックせずに入力できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は通常のエディタと同じ規則で、新しい段落の作成、リスト項目の追加、コードブロック内の改行を行います。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は段落内にソフト改行を挿入します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でセルを切り替えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-u91d11k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-u91d11k",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リストとコードブロックでは、インデントとアウトデントの操作が維持されます。候補を閉じてから "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Escape"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すか、セルの外をクリックすると編集が終了し、内容が自動保存されます。テーブルをテキストとしてコピーすると、セル内の段落間の空行が保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-2g89sqb",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-2g89sqb",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "セルの選択と行・列の調整"
+				}
+			]
 		},
 		{
 			"ID": "20261017142635-kll3m6b",
@@ -2109,27 +2186,45 @@
 			]
 		},
 		{
-			"ID": "20261128153026-o54m3p5",
-			"Type": "NodeParagraph",
+			"ID": "20261201172039-gsooq7j",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
 			"Properties": {
-				"id": "20261128153026-o54m3p5",
-				"updated": "20261128153026"
+				"id": "20261201172039-gsooq7j",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261128153026-4wzkd56",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "表の参考：寸法と表示"
-				},
+					"Data": "貼り付け・コピー・エクスポート"
+				}
+			]
+		},
+		{
+			"ID": "20260909090723-xl7wtk2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260909090723-xl7wtk2",
+				"updated": "20261201172039"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "内部の段落とリスト項目に独立したブロック ID はありません。既存のブロックへの参照、画像、既存のインライン書式に対応しています。入れ子のテーブル、データベース、スーパーブロック、タブ、コールアウト、クエリ埋め込み、区切り線、実行可能な図表、音声、動画、ウィジェット、HTML、カスタムブロックには対応していません。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-x7mkec8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-x7mkec8",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "貼り付ける内容に未対応のブロックが含まれる場合は、貼り付け全体を拒否して未対応の種類を通知し、既存の内容を維持します。標準 Markdown では読みやすいインライン内容としてエクスポートされ、HTML、PDF、Word ではリッチテキストのレイアウトが保持されます。"
 				}
 			]
 		},
@@ -4213,7 +4308,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-4wzkd56",
-				"updated": "20261128153026"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -4311,6 +4406,29 @@
 				{
 					"Type": "NodeText",
 					"Data": " で既定の配置に戻すと、通常の表は内容に合わせて広がり、固定見出しの表は既定のスクロール高さを使います。元に戻す・やり直しに対応します。"
+				}
+			]
+		},
+		{
+			"ID": "20261022190543-t2a8r2z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022190543-t2a8r2z",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "行の下端をドラッグすると最小の高さを設定でき、内容が増えれば行は広がります。モバイルではセルの水平境界をタップしてからハンドルをドラッグします。行を選択して "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行の高さを自動調整"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使うと自動の高さに戻ります。高さは文書とともに保存されますが、標準 Markdown へのエクスポートでは保持されるとは限りません。行や列のサイズ変更でセルの選択は解除されます。"
 				}
 			]
 		},

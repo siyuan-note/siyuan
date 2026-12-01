@@ -8,7 +8,7 @@
 		"title": "排版元素",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -2807,7 +2807,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091228-1bq55o9",
-				"updated": "20261128160200"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2817,112 +2817,34 @@
 			]
 		},
 		{
-			"ID": "20260908091355-rch0004",
+			"ID": "20261201172039-yepbykm",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260908091355-rch0004",
-				"updated": "20261106130000"
+				"id": "20261201172039-yepbykm",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "单元格默认支持编辑段落、标题、列表、引述、代码和公式，无需手动转换。已有文字中的 Markdown 标记保持原样，原有加粗、链接等格式也会保留。单独输入 --- 等分隔线标记时，标记会作为文字保留。可通过斜杠菜单或加号菜单插入图片、新建文档并引用，以及设置行级样式。"
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0005",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0005",
-				"updated": "20261008221006"
-			},
-			"Children": [
+					"Data": "要记下会后分工，可以把行动项放在第一列、负责人放在第二列。在自己的会议笔记中输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "点击单元格即可编辑；新建表格后可直接输入，无需再次点击。"
+					"Data": "，选择 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkTextContent": "表格"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 按正文编辑规则创建新段落、继续列表项或在代码块内换行。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 在段落内插入软换行。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 切换单元格；列表和代码块保留对应的缩进与取消缩进操作。关闭提示后按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Escape"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或点击单元格外结束编辑，内容自动保存。将表格复制为文本时，会保留单元格内段落之间的空行。"
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0006",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0006",
-				"updated": "20260909090723"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "内部段落和列表项没有独立块 ID，支持引用已有块。图片及原有行级格式可以保留。不支持嵌套表格、数据库、超级块、页签、提示块、查询嵌入、分隔线、可执行图表、音视频、挂件、HTML 和自定义块。粘贴内容包含不支持的块时，会拒绝整次粘贴并提示不支持的类型，原有内容不变。标准 Markdown 导出为可读的行级内容，HTML、PDF 和 Word 导出保留富文本排版。"
-				}
-			]
-		},
-		{
-			"ID": "20261022190543-t8zgv8r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022190543-t8zgv8r",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "拖动行的下边界调整最小行高，内容增加时会自动撑开；移动端先点按单元格水平边界，再拖动手柄。选中行后用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自适应行高"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 恢复自动高度。行高随文档保存，标准 Markdown 导出不保证保留；调整行列尺寸会清除单元格选区。"
+					"Data": "，照下面的例子填两列。下次换人时，只需修改对应的姓名。"
 				}
 			]
 		},
@@ -2935,7 +2857,7 @@
 			],
 			"Properties": {
 				"id": "20210104091228-eem86ni",
-				"updated": "20210104091228"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2952,7 +2874,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "header 1"
+											"Data": "行动项"
 										}
 									]
 								},
@@ -2962,7 +2884,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "header 2"
+											"Data": "负责人"
 										}
 									]
 								}
@@ -2980,7 +2902,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 1"
+									"Data": "核对会议决定"
 								}
 							]
 						},
@@ -2990,7 +2912,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 2"
+									"Data": "小林"
 								}
 							]
 						}
@@ -3006,7 +2928,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 3"
+									"Data": "更新项目计划"
 								}
 							]
 						},
@@ -3016,7 +2938,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 4"
+									"Data": "小陈"
 								}
 							]
 						}
@@ -3032,7 +2954,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 5"
+									"Data": "发送会议纪要"
 								}
 							]
 						},
@@ -3042,11 +2964,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 6"
+									"Data": "小周"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-djsyel1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-djsyel1",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-cosvme9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "编辑表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201227133317-xpgtzbg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表格快捷键"
 				}
 			]
 		},

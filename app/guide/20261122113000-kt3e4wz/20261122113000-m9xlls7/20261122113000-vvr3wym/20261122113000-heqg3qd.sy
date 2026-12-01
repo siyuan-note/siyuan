@@ -6,7 +6,7 @@
 		"id": "20261122113000-heqg3qd",
 		"title": "Типы блоков контента",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201173238"
 	},
 	"Children": [
 		{
@@ -1471,7 +1471,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-1ap78zo",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1748,7 +1748,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-d0dfajy",
-				"updated": "20261128153038"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1759,98 +1759,73 @@
 		},
 		{
 			"ID": "20261122113000-ew84800",
-			"Type": "NodeTable",
+			"Type": "NodeParagraph",
 			"Data": "| Столбец 1     | Столбец 2     |\n| ---------- | ---------- |\n| Строка 1, столбец 1 | Строка 1, столбец 2 |\n| Строка 2, столбец 1 | Строка 2, столбец 2 |",
-			"TableAligns": [
-				0,
-				0
-			],
 			"Properties": {
 				"id": "20261122113000-ew84800",
-				"updated": "20261122113000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeTableHead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Столбец 1"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Столбец 2"
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Чтобы вставить таблицу, введите "
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Строка 1, столбец 1"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Строка 1, столбец 2"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Строка 2, столбец 1"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Строка 2, столбец 2"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " в абзаце и выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Таблица"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-c53kcr8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-c53kcr8",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-lil7tcf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Пример таблицы с поручениями"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-psfkddo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Горячие клавиши для таблиц"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-d99p7ou",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Размеры и отображение таблицы"
 				}
 			]
 		},
@@ -1946,7 +1921,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-if9n14v",
-				"updated": "20261128153026"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1955,6 +1930,109 @@
 				}
 			],
 			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261201172039-t0joz1g",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-t0joz1g",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Текст внутри ячейки"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-0m76ana",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-0m76ana",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ячейки по умолчанию поддерживают редактирование абзацев, заголовков, списков, цитат, кода и формул без ручного преобразования. Существующая разметка Markdown в тексте остаётся без изменений, а исходное форматирование (жирный шрифт, ссылки и т. д.) сохраняется. При вводе отдельно стоящего разделителя вроде --- он сохраняется как обычный текст. Через меню «/» или меню «+» можно вставлять изображения, создавать и ссылаться на новые документы, а также задавать строчные стили."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-hhdkyd7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-hhdkyd7",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Нажмите на ячейку для редактирования; после создания таблицы можно сразу вводить текст."
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " создаёт новый абзац, продолжает элемент списка или переносит строку в блоке кода."
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " вставляет мягкий перенос строки внутри абзаца."
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " переключает ячейки; в списках и блоках кода сохраняются отступы. После закрытия подсказки нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Escape"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или нажмите вне ячейки для завершения редактирования; содержимое сохраняется автоматически."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-9rdshdd",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-9rdshdd",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Выделение ячеек и настройка строк и столбцов"
+				}
+			]
 		},
 		{
 			"ID": "20261122113000-4sylnko",
@@ -2013,27 +2091,35 @@
 			]
 		},
 		{
-			"ID": "20261128153026-c53kcr8",
-			"Type": "NodeParagraph",
+			"ID": "20261201172039-rogbqwe",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
 			"Properties": {
-				"id": "20261128153026-c53kcr8",
-				"updated": "20261128153026"
+				"id": "20261201172039-rogbqwe",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " "
-				},
+					"Data": "Вставка, копирование и экспорт"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-mkson1c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-mkson1c",
+				"updated": "20261201172039"
+			},
+			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261128153026-d99p7ou",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Справка по таблице: размеры и отображение"
+					"Type": "NodeText",
+					"Data": "Внутренние абзацы и элементы списков не имеют отдельных ID блоков, поддерживается цитирование существующих блоков. Вложенные таблицы, базы данных, суперблоки, вкладки и некоторые другие сложные блоки не поддерживаются."
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " Если вставляемый фрагмент содержит неподдерживаемый блок, отклоняется вся вставка с указанием типа; существующее содержимое не меняется. При экспорте в стандартный Markdown используется читаемое строчное представление, а HTML, PDF и Word сохраняют богатое оформление."
 				}
 			]
 		},
@@ -3927,7 +4013,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-d99p7ou",
-				"updated": "20261128153026"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -4025,6 +4111,29 @@
 				{
 					"Type": "NodeText",
 					"Data": " восстанавливает исходную компоновку: обычная таблица растёт по содержимому, закреплённая шапка использует стандартную высоту прокрутки. Изменение можно отменить и повторить."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-pfuqsdb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-pfuqsdb",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перетащите нижнюю границу строки, чтобы задать минимальную высоту; при добавлении содержимого строка может стать выше. На мобильном устройстве сначала коснитесь горизонтальной границы ячеек, затем перетащите маркер. Выберите строку и нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Автоподбор высоты строки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы вернуть автоматическую высоту. Высота сохраняется в документе, но не гарантируется при экспорте в стандартный Markdown. Изменение размеров строк и столбцов снимает выделение ячеек."
 				}
 			]
 		},

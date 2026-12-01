@@ -6,7 +6,7 @@
 		"id": "20200924101225-k254i8g",
 		"title": "Content Block Type",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201173238"
 	},
 	"Children": [
 		{
@@ -1474,7 +1474,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091538-a55chyw",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1746,7 +1746,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-38bsz5r",
-				"updated": "20261128153037"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1757,97 +1757,73 @@
 		},
 		{
 			"ID": "20210104091538-pbqg66x",
-			"Type": "NodeTable",
+			"Type": "NodeParagraph",
 			"Data": "| Column 1           | Column 2           |\n| -------------------- | -------------------- |\n| Row One Column One | Row One Column Two |\n| Row Two Column One | Row Two Column Two |",
-			"TableAligns": [
-				0,
-				0
-			],
 			"Properties": {
-				"id": "20210104091538-pbqg66x"
+				"id": "20210104091538-pbqg66x",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeTableHead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Column 1"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Column 2"
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Type "
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Row One Column One"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Row One Column Two"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Row Two Column One"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Row Two Column Two"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " in a paragraph and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Table"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to insert a table."
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-1cwdhkv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-1cwdhkv",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091509-qr9enpx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Example meeting action list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210106154319-jeh8w1g",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Table shortcuts"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-723tdyr",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Table dimensions and display"
 				}
 			]
 		},
@@ -1943,7 +1919,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-wq0dl71",
-				"updated": "20261128153026"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1952,6 +1928,123 @@
 				}
 			],
 			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261201172039-9anjf5d",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-9anjf5d",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Writing in a cell"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0007",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0007",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Table cells support paragraphs, headings, lists, blockquotes, code, and math without manual conversion. Existing Markdown-looking text stays literal, and existing bold text, links, and other inline formatting are preserved. Standalone divider markers such as --- stay as text. Use the slash or plus menu to insert images, create a document and reference it, or apply inline styles."
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0008",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0008",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Click a cell to edit it. After creating a table, type directly without clicking again. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " creates a new paragraph, continues a list item, or inserts a line break in code according to the normal editor rules. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " inserts a soft line break within a paragraph. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " switch cells; lists and code blocks retain their indentation and outdent behavior."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-etaou6w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-etaou6w",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Close suggestions, then press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Escape"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or click outside the cell to finish editing and save automatically. Copying a table as plain text preserves blank lines between paragraphs within a cell."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-yoiiu2r",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-yoiiu2r",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Selecting cells and resizing rows and columns"
+				}
+			]
 		},
 		{
 			"ID": "20261017142635-7s38p0k",
@@ -2010,27 +2103,45 @@
 			]
 		},
 		{
-			"ID": "20261128153026-1cwdhkv",
-			"Type": "NodeParagraph",
+			"ID": "20261201172039-dplgymu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
 			"Properties": {
-				"id": "20261128153026-1cwdhkv",
-				"updated": "20261128153026"
+				"id": "20261201172039-dplgymu",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261128153026-723tdyr",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Table reference: dimensions and display"
-				},
+					"Data": "Paste, copy, and export"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0009",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0009",
+				"updated": "20261201172039"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": "Internal paragraphs and list items have no independent block IDs. References to existing blocks, images, and existing inline formatting are supported. Nested tables, databases, super blocks, tabs, callouts, query embeds, thematic breaks, executable diagrams, audio, video, widgets, HTML, and custom blocks are not supported."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-4j6syup",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-4j6syup",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If pasted content contains an unsupported block, the entire paste is rejected with a message listing the unsupported types; existing content stays unchanged. Standard Markdown exports readable inline content, while HTML, PDF, and Word preserve rich text layout."
 				}
 			]
 		},
@@ -3859,7 +3970,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-723tdyr",
-				"updated": "20261128153026"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -3957,6 +4068,29 @@
 				{
 					"Type": "NodeText",
 					"Data": " to restore the default layout: ordinary tables expand with content, while pinned-header tables use the default scroll height. Undo and redo are supported."
+				}
+			]
+		},
+		{
+			"ID": "20261022190543-c7n71wx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022190543-c7n71wx",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Drag a row's lower edge to set its minimum height; additional content can make it taller. On mobile, tap a horizontal cell boundary before dragging the handle. Select the row and use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Auto-fit row height"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to restore automatic height. Height is saved with the document but is not guaranteed in standard Markdown export. Resizing rows or columns clears the cell selection."
 				}
 			]
 		},

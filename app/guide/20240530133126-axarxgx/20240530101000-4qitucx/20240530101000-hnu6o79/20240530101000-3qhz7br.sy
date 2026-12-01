@@ -9,7 +9,7 @@
 		"title": "書式要素",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -2976,7 +2976,7 @@
 			"Properties": {
 				"ID": "20240530101000-grqaq7u",
 				"id": "20240530101000-hen4g1y",
-				"updated": "20261128160201"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2986,140 +2986,34 @@
 			]
 		},
 		{
-			"ID": "20260909090723-b3zszao",
+			"ID": "20261201172039-lousbiu",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260909090723-b3zszao",
-				"updated": "20261106130000"
+				"id": "20261201172039-lousbiu",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "セルは手動で変換せずに段落、見出し、リスト、引用、コード、数式を編集できます。既存の文字列に含まれる Markdown 記号はそのまま保持されます。--- などの水平線の記号を単独で入力すると、文字列として保持されます。スラッシュメニューまたはプラスメニューから、画像の挿入、文書の新規作成と参照、インラインスタイルの設定ができます。"
-				}
-			]
-		},
-		{
-			"ID": "20260909090723-or0hf4r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260909090723-or0hf4r",
-				"updated": "20261024164212"
-			},
-			"Children": [
+					"Data": "会議後の分担は、左の列に作業、右の列に担当者を書くと見返しやすくなります。自分の議事録で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "セルをクリックすると編集できます。テーブルの作成直後は、再度クリックせずに入力できます。"
+					"Data": " を入力し、"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkTextContent": "テーブル"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " は通常のエディタと同じ規則で、新しい段落の作成、リスト項目の追加、コードブロック内の改行を行います。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は段落内にソフト改行を挿入します。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " でセルを切り替えます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-u91d11k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-u91d11k",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リストとコードブロックでは、インデントとアウトデントの操作が維持されます。候補を閉じてから "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Escape"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押すか、セルの外をクリックすると編集が終了し、内容が自動保存されます。テーブルをテキストとしてコピーすると、セル内の段落間の空行が保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260909090723-xl7wtk2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260909090723-xl7wtk2",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "内部の段落とリスト項目に独立したブロック ID はありません。既存のブロックへの参照、画像、既存のインライン書式に対応しています。入れ子のテーブル、データベース、スーパーブロック、タブ、コールアウト、クエリ埋め込み、区切り線、実行可能な図表、音声、動画、ウィジェット、HTML、カスタムブロックには対応していません。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-x7mkec8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-x7mkec8",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "貼り付ける内容に未対応のブロックが含まれる場合は、貼り付け全体を拒否して未対応の種類を通知し、既存の内容を維持します。標準 Markdown では読みやすいインライン内容としてエクスポートされ、HTML、PDF、Word ではリッチテキストのレイアウトが保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261022190543-t2a8r2z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022190543-t2a8r2z",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "行の下端をドラッグすると最小の高さを設定でき、内容が増えれば行は広がります。モバイルではセルの水平境界をタップしてからハンドルをドラッグします。行を選択して "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "行の高さを自動調整"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を使うと自動の高さに戻ります。高さは文書とともに保存されますが、標準 Markdown へのエクスポートでは保持されるとは限りません。行や列のサイズ変更でセルの選択は解除されます。"
+					"Data": " を選んで、下の例のように2列に記入します。担当が変わったら該当する名前を書き換えます。"
 				}
 			]
 		},
@@ -3134,7 +3028,7 @@
 				"ID": "20240530101000-sv2wddg",
 				"colgroup": "|",
 				"id": "20240530101000-ljffdgf",
-				"updated": "20240530101000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -3151,7 +3045,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "ヘッダー 1"
+											"Data": "作業"
 										}
 									]
 								},
@@ -3161,7 +3055,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "ヘッダー 2"
+											"Data": "担当者"
 										}
 									]
 								}
@@ -3179,7 +3073,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "セル 1"
+									"Data": "会議の決定事項を確認する"
 								}
 							]
 						},
@@ -3189,7 +3083,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "セル 2"
+									"Data": "林"
 								}
 							]
 						}
@@ -3205,7 +3099,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "セル 3"
+									"Data": "プロジェクト計画を更新する"
 								}
 							]
 						},
@@ -3215,7 +3109,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "セル 4"
+									"Data": "田中"
 								}
 							]
 						}
@@ -3231,7 +3125,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "セル 5"
+									"Data": "議事録を送る"
 								}
 							]
 						},
@@ -3241,11 +3135,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "セル 6"
+									"Data": "山本"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-o3hm5q0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-o3hm5q0",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-me0hnn9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表を編集する"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-9x0xqew",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表のショートカット"
 				}
 			]
 		},

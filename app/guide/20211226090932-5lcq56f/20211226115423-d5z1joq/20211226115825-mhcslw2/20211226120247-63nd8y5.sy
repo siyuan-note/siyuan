@@ -6,7 +6,7 @@
 		"id": "20211226120247-63nd8y5",
 		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-x5qwass",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -57,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-9fltrh3",
-				"updated": "20261128144607"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -72,12 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-qflzhzm",
-				"updated": "20261024163828"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在編輯器中輸入 "
+					"Data": "開啟專案計畫，在要插入引用的位置輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -86,16 +86,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，繼續輸入關鍵字搜尋內容區塊。使用上下方向鍵選擇候選項，按 "
+					"Data": "，再輸入會議決議中容易辨認的幾個字。選取寫有該決議的段落，按 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 插入引用。"
+					"Data": " 插入。"
 				}
 			]
 		},

@@ -7,7 +7,7 @@
 		"id": "20261122113000-448rhte",
 		"title": "Горячие клавиши",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -4528,7 +4528,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-v175h3e",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -14437,7 +14437,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-psfkddo",
-				"updated": "20261122113000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -14497,7 +14497,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-tmonqol",
-				"updated": "20261122113000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -15073,103 +15073,6 @@
 				},
 				{
 					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переместить курсор к предыдущему элементу"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧⇥"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переместить курсор к следующему элементу"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇥"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
 					"Children": [
 						{
 							"Type": "NodeTableCell",
@@ -15224,7 +15127,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Обычное содержимое ячейки: переключение ячейки; список или код: увеличение или уменьшение отступа"
+									"Data": "В обычной ячейке перейти к следующей или предыдущей. В списке или коде увеличить или уменьшить отступ"
 								}
 							]
 						},
@@ -15263,6 +15166,34 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-90vqjzx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-90vqjzx",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-if9n14v",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Редактирование таблицы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-lil7tcf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Пример таблицы с поручениями"
 				}
 			]
 		},

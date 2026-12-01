@@ -8,7 +8,7 @@
 		"title": "Formatting elements",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -2830,7 +2830,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091509-qr9enpx",
-				"updated": "20261128160200"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2840,140 +2840,34 @@
 			]
 		},
 		{
-			"ID": "20260908091355-rch0007",
+			"ID": "20261201172039-t8di4mc",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260908091355-rch0007",
-				"updated": "20261106130000"
+				"id": "20261201172039-t8di4mc",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Table cells support paragraphs, headings, lists, blockquotes, code, and math without manual conversion. Existing Markdown-looking text stays literal, and existing bold text, links, and other inline formatting are preserved. Standalone divider markers such as --- stay as text. Use the slash or plus menu to insert images, create a document and reference it, or apply inline styles."
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0008",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0008",
-				"updated": "20261024164212"
-			},
-			"Children": [
+					"Data": "To record who will do what after a meeting, put each action in the first column and its owner in the second. In your own meeting note, type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Click a cell to edit it. After creating a table, type directly without clicking again. "
+					"Data": ", choose "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkTextContent": "Table"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " creates a new paragraph, continues a list item, or inserts a line break in code according to the normal editor rules. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " inserts a soft line break within a paragraph. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " switch cells; lists and code blocks retain their indentation and outdent behavior."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-etaou6w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-etaou6w",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Close suggestions, then press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Escape"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or click outside the cell to finish editing and save automatically. Copying a table as plain text preserves blank lines between paragraphs within a cell."
-				}
-			]
-		},
-		{
-			"ID": "20260908091355-rch0009",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908091355-rch0009",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Internal paragraphs and list items have no independent block IDs. References to existing blocks, images, and existing inline formatting are supported. Nested tables, databases, super blocks, tabs, callouts, query embeds, thematic breaks, executable diagrams, audio, video, widgets, HTML, and custom blocks are not supported."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-4j6syup",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-4j6syup",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If pasted content contains an unsupported block, the entire paste is rejected with a message listing the unsupported types; existing content stays unchanged. Standard Markdown exports readable inline content, while HTML, PDF, and Word preserve rich text layout."
-				}
-			]
-		},
-		{
-			"ID": "20261022190543-c7n71wx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022190543-c7n71wx",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Drag a row's lower edge to set its minimum height; additional content can make it taller. On mobile, tap a horizontal cell boundary before dragging the handle. Select the row and use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Auto-fit row height"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to restore automatic height. Height is saved with the document but is not guaranteed in standard Markdown export. Resizing rows or columns clears the cell selection."
+					"Data": ", and fill in two columns as shown below. When an owner changes, edit that name."
 				}
 			]
 		},
@@ -2986,7 +2880,7 @@
 			],
 			"Properties": {
 				"id": "20210104091509-kjhoeyo",
-				"updated": "20210104091509"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -3003,7 +2897,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "header 1"
+											"Data": "Action item"
 										}
 									]
 								},
@@ -3013,7 +2907,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "header 2"
+											"Data": "Owner"
 										}
 									]
 								}
@@ -3031,7 +2925,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 1"
+									"Data": "Check the meeting decision"
 								}
 							]
 						},
@@ -3041,7 +2935,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 2"
+									"Data": "Alex"
 								}
 							]
 						}
@@ -3057,7 +2951,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 3"
+									"Data": "Update the project plan"
 								}
 							]
 						},
@@ -3067,7 +2961,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 4"
+									"Data": "Sam"
 								}
 							]
 						}
@@ -3083,7 +2977,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 5"
+									"Data": "Send the meeting notes"
 								}
 							]
 						},
@@ -3093,11 +2987,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 6"
+									"Data": "Jo"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-t6l8t48",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-t6l8t48",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-wq0dl71",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Edit a table"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210106154319-jeh8w1g",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Table shortcuts"
 				}
 			]
 		},

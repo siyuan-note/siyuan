@@ -7,7 +7,7 @@
 		"id": "20200812220555-lj3enxa",
 		"title": "请从这里开始",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -276,7 +276,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-5wi5wi0",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -291,9 +291,102 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-kr6rg0c",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
+				{
+					"ID": "20261201172039-w1bczeu",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-w1bczeu",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-fih4am4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-fih4am4",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-zqubvif",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "在项目计划里引用一条会议决定"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-65rjt1s",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-65rjt1s",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-e62etzv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-e62etzv",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-9l0hjbx",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "找回昨天删掉的一段文字"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-ggq0ryp",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-ggq0ryp",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-48jzc4k",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-48jzc4k",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-3ey9pwy",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "只暂停一张闪卡"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20201225220955-04ymi2j",
 					"Type": "NodeListItem",

@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200817123136-in6y5m1",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-jmzh0ft",
-				"updated": "20261128144607"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -76,12 +76,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-zqubvif",
-				"updated": "20261024163828"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在编辑器中输入 "
+					"Data": "打开项目计划，在要放引用的位置输入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,16 +90,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，继续输入关键词搜索内容块。使用上下方向键选择候选项，按 "
+					"Data": "，再输入会议决定里有辨识度的几个字。从候选项中选中写有这项决定的段落，按 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 插入引用。"
+					"Data": " 插入。"
 				}
 			]
 		},

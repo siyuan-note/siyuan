@@ -8,7 +8,7 @@
 		"id": "20240530101000-4qitucx",
 		"title": "スタートガイド",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -279,7 +279,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-paoocox",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -294,9 +294,102 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-9fto48q",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
+				{
+					"ID": "20261201172039-efdeir7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-efdeir7",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-f1v7qjt",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-f1v7qjt",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-rxliabj",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "プロジェクト計画から会議の決定事項を参照する"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-nsmyt2w",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-nsmyt2w",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-7vpyq86",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-7vpyq86",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-b6493wo",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "昨日削除した段落を取り戻す"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-cur20k6",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-cur20k6",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-r82sqc6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-r82sqc6",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-1acrff4",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "カードを1枚だけ一時停止する"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20240530101000-8v1heve",
 					"Type": "NodeListItem",

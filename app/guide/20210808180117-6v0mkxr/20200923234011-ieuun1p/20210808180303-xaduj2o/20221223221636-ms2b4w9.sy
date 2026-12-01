@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201173238"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-9kjmef3",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -40,11 +40,115 @@
 			]
 		},
 		{
+			"ID": "20261201172039-foxj6ue",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261201172039-foxj6ue",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"ID": "20261201172039-895qw57",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-895qw57",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-8f1mvf3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-8f1mvf3",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128115453-k7aeopi",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How do I hide an answer on an image?"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-16w9a0t",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-16w9a0t",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-rv5lleg",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-rv5lleg",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-aoy16s7",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How do I set a card aside for today?"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-4ufwquw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-4ufwquw",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-s8ojk0u",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-s8ojk0u",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128141000-ewxvj31",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How do I correct an answer and keep my progress?"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-vvoa7v8",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-vvoa7v8",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -137,12 +241,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-a99xlz4",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "This exercise uses your note content directly. For two-way questions, cloze cards, or image occlusion, continue with card sources and card types. Editing a source, editing the original note, and changing one card’s state are different operations."
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128033010-iplf6fd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Blocks, card sources, and flashcards"
 				}
 			]
 		},
@@ -152,7 +259,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-zktvfds",
-				"updated": "20261130192948"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -167,7 +274,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-cejt9yo",
-				"updated": "20261201105926"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -443,12 +550,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128115453-k7aeopi",
-				"updated": "20261128115453"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Type / in a paragraph and choose “Image occlusion”. Choose, drop, or paste an image in the dialog to insert it and open the mask editor. Select a mask to enter an optional typed answer. Choose “Link block” to select an explanation from the current document or search regular notebooks. Use the arrow keys and Enter to select a result. The linked block’s summary appears with an unlink button. Revealing the mask checks your answer and shows the linked explanation. You can jump to the original block. Rate the card after revealing its last mask."
+					"Data": "Type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in an empty paragraph, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Image occlusion"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", then select, drop, or paste an image. Draw a box over a label you want to remember and save. During review, try to recall the label before revealing it."
 				}
 			]
 		},
@@ -543,7 +668,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20261201113312"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1154,12 +1279,44 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141000-ewxvj31",
-				"updated": "20261201113312"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop or mobile, click or tap the text of a card that displays a single original block, or of a single-paragraph cloze or ordered cloze card, to edit the original block in place once all hidden answers are revealed. Select Continue Review to save and return to the same card. Answer fields and choices are used to answer the card. For a card made from note blocks, click Edit (the pencil icon) to edit the original note. If the source references multiple blocks, use the buttons above the editor to switch between the question and answer blocks. For a card with a single source block, Edit opens the block reference popover on desktop or the reference drawer on mobile. Use the breadcrumb to open the source document or a parent block in the same popover or drawer. During mobile review, tap Breadcrumb under the header to expand the path. On desktop, click the review surface outside the pencil editor to save and close the popup."
+					"Data": "During review, use the pencil button ( "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") to correct the answer in the original note and save it. The same card will show the new answer and keep its review history. The answer field on the card is for your response to this review."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-sjii2f0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-sjii2f0",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For a block card displaying a single original block, or a single-paragraph cloze (including ordered cloze), you can also reveal all answers, click the text, edit it, and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Continue Review"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to save. With the pencil editor, use the buttons at the top to switch between question and answer blocks. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. Tap the breadcrumb below the title on mobile to expand it. On desktop, click the review area outside the popover to save and close it."
 				}
 			]
 		},
@@ -1531,7 +1688,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261201155052"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -1546,7 +1703,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-a2zcnv4",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1613,6 +1770,29 @@
 				{
 					"Type": "NodeText",
 					"Data": "Draw over the part you want to hide. The default shape is a rectangle. You can also draw an ellipse or polygon. Drag a mask to move it or drag its handles to resize it. Hold Alt (Option on macOS) to start drawing inside an existing mask."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-2bk2vpb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-2bk2vpb",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select a mask to add an optional answer. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Link block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose an explanation from this document or search regular notebooks. Use the arrow keys and Enter to select a block. The button on the right removes the link. Revealing a mask lets you check your answer, see the explanation, and open its source. Rate the card after revealing its last mask."
 				}
 			]
 		},
@@ -1973,7 +2153,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-oqprs3i",
-				"updated": "20261201155052"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -2002,12 +2182,185 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-aoy16s7",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Bury a card to put it aside until tomorrow. Suspend it to stop reviewing it until you resume it yourself. Suspending siblings affects every card generated by the source, including cards outside the list. Check the count before confirming. Mark cards for later editing to keep track of changes you want to make. Existing notes are kept."
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " during review. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bury card"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to set this card aside for today. It becomes eligible for normal review tomorrow. To choose when it returns, select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Suspend until manually resumed"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Only this card is paused. The note, other cards, and past reviews are preserved."
+				}
+			]
+		},
+		{
+			"ID": "20261201173238-iiddyrc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201173238-iiddyrc",
+				"updated": "20261201173238"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the card is not due yet, find it under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Main Menu"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Select only that card, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review state"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose the suspend action, and confirm."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-nc5mjmg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-nc5mjmg",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To resume the card, filter by "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Suspended cards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in card management, select just that card, and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review state"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Resume reviewing"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Confirm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to apply the change. It will disappear from the suspended list."
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-ag7298d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-ag7298d",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Suspend cards from this source"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " affects every card generated by that source, including cards outside the list. Check the count before confirming. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Edit later"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to flag a card for revision and keep any existing comments."
 				}
 			]
 		},

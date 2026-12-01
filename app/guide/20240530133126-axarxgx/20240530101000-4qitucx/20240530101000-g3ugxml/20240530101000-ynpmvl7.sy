@@ -8,7 +8,7 @@
 		"id": "20240530101000-ynpmvl7",
 		"title": "フラッシュカード",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201173238"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194342-abyxmop",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -41,11 +41,115 @@
 			]
 		},
 		{
+			"ID": "20261201172039-4wm55t4",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261201172039-4wm55t4",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"ID": "20261201172039-slpffdj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-slpffdj",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-h7aldoy",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-h7aldoy",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128115453-a146arr",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "画像の答えを隠すには？"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-tkbq75o",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-tkbq75o",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-8en6h1f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-8en6h1f",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-1acrff4",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "今日だけカードを復習から外すには？"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-a21j4ve",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-a21j4ve",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-7mvci0b",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-7mvci0b",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128141000-onzanr6",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "復習の記録を残したまま答えを直すには？"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-y7vq5d9",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-y7vq5d9",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -138,12 +242,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-gbzelqr",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "この練習はノートの内容を直接利用します。双方向の問題、穴埋め、画像マスクを使う場合は、カードソースと種類の説明へ進んでください。ソースの編集、元のノートの編集、1枚のカードの状態変更は別の操作です。"
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128033010-5jnxyh1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ブロック、カードソース、フラッシュカード"
 				}
 			]
 		},
@@ -153,7 +260,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194342-wa0impz",
-				"updated": "20261130192948"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -168,7 +275,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194342-ubj6k3j",
-				"updated": "20261201105926"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -448,12 +555,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128115453-a146arr",
-				"updated": "20261128115453"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "段落で / を入力し、「画像オクルージョン」を選択します。ダイアログで画像を選択、ドロップ、または貼り付けると、画像が挿入され、マスクエディターが開きます。マスクを選択して入力式の答えを設定できます。「ブロックをリンク」から現在のドキュメント内の解説ブロックを選ぶか、通常のノートブックを検索できます。矢印キーと Enter で選択できます。リンクするとブロックの概要と、右側にリンク解除ボタンが表示されます。そのマスクを開くと答えが照合され、解説が表示されます。元のブロックへ移動することもできます。最後のマスクを開いた後でカードを評価します。"
+					"Data": "空の段落で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を入力し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "画像オクルージョン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選んで画像を挿入します。画像はドラッグや貼り付けでも追加できます。覚えたい名称を枠で囲んで保存し、復習時は枠を開く前に答えを思い出してみましょう。"
 				}
 			]
 		},
@@ -548,7 +673,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194342-fwtjfyw",
-				"updated": "20261201113312"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1159,12 +1284,44 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141000-onzanr6",
-				"updated": "20261201113312"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップでもモバイルでも、元のブロックを 1 つだけ表示するカードや、1 段落の穴埋めカード（順序付きの穴埋めを含む）は、隠された解答をすべて表示した後、本文をクリックまたはタップすると元のブロックをその場で編集できます。「復習を続ける」を選ぶと変更を保存し、同じカードに戻ります。解答欄や選択肢は解答にのみ使います。ノートのブロックから作成したカードの内容を変更するには、鉛筆アイコンの「編集」から元のノートを編集します。複数のブロックを参照するカードソースでは、エディター上部のボタンで問題と解答のブロックを切り替えられます。カードソースが 1 つのブロックだけを参照する場合、デスクトップではブロック参照のポップオーバー、モバイルでは参照ドロワーで編集できます。パンくずリストから、同じポップオーバーやドロワーで元のドキュメントや親ブロックを開けます。モバイルで復習する場合は、ヘッダーの下にある「パンくずリスト」をタップしてパスを展開します。デスクトップでは、鉛筆アイコンで開いたウィンドウの外側にある復習画面をクリックすると、編集内容を保存してウィンドウを閉じます。"
+					"Data": "復習中に答えの誤りに気づいたら、鉛筆ボタン（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）で元のノートを開き、訂正して保存します。同じカードに新しい答えが表示され、これまでの復習記録も残ります。カードの解答欄は、その回の自分の答えを入力する場所です。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-arh7pdq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-arh7pdq",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "元のブロックを1つだけ表示するブロックカードや、1段落の穴埋めカード（順序付きも含む）は、すべての答えを開いて本文を直接編集し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習を続ける"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で保存することもできます。鉛筆ボタンで複数のブロックを編集するときは、上部のボタンで問題と解答を切り替えます。参照元が1つのときは、デスクトップではポップアップ、モバイルではドロワーが開きます。パンくずリストから元の文書や親ブロックを開けます。モバイルではタイトルの下をタップするとパスが展開されます。デスクトップではポップアップ外の復習画面をクリックすると保存して閉じます。"
 				}
 			]
 		},
@@ -1528,7 +1685,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-scofm4k",
-				"updated": "20261201155052"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -1543,7 +1700,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-8cd3v5j",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1610,6 +1767,29 @@
 				{
 					"Type": "NodeText",
 					"Data": "隠したい部分にマスクを描きます。最初は長方形が選ばれています。楕円や多角形も使えます。マスクをドラッグすると移動し、ハンドルをドラッグするとサイズが変わります。既存のマスクの内側から描き始めるには、Alt（macOS は Option）を押します。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-cmk2sjs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-cmk2sjs",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "マスクを選ぶと、自己採点用の答えを追加できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックをリンク"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で現在の文書から解説を選ぶか、通常のノートブックを検索します。矢印キーと Enter で選択でき、右側のボタンでリンクを解除できます。マスクを開くと答えを照合し、解説の表示や参照元への移動ができます。最後のマスクを開いてからカードを評価します。"
 				}
 			]
 		},
@@ -1970,7 +2150,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-6rxbdm2",
-				"updated": "20261201155052"
+				"updated": "20261201173238"
 			},
 			"Children": [
 				{
@@ -1999,12 +2179,185 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-1acrff4",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "今日だけ復習から外したいカードは翌日まで延期します。手動で再開するまで外したい場合は一時停止します。同じソースのカードをまとめて一時停止すると、一覧に出ていないカードも対象になります。確定前に件数を確認してください。修正したいカードには後で編集する印を付けられます。既存のメモは残ります。"
+					"Data": "復習中に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開きます。今日だけ休みたい場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カードを埋める"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、翌日から通常の復習の対象に戻ります。自分で再開する日を決めたい場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "手動で再開するまで復習を停止"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。一時停止するのは表示中のカードだけで、元のノートや他のカード、これまでの復習記録は残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261201173238-b1nthh7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201173238-b1nthh7",
+				"updated": "20261201173238"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "まだ復習の期日が来ていないカードも、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "メインメニュー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカードを管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から探せます。その1枚だけにチェックを付け、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習状態"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で一時停止を選んで確定します。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-oktkeiq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-oktkeiq",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "再開するときは、カード管理で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "保留中のカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に絞り込み、その1枚だけにチェックを付け、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習状態"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習を再開"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。最後に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "確認"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。一時停止中の一覧からそのカードが消えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-jo9w14y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-jo9w14y",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同じソースのカードを一時停止"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は一覧に表示されていないカードも含め、同じソースから作成されたすべてのカードに適用されます。確定前に枚数を確認してください。修正したいカードには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "後で編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を設定できます。既存のコメントは残ります。"
 				}
 			]
 		},

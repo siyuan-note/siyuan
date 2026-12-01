@@ -7,7 +7,7 @@
 		"id": "20211226115423-d5z1joq",
 		"title": "請從這裡開始",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -276,7 +276,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-6ki0aoj",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -291,9 +291,102 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-o04f8fa",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
+				{
+					"ID": "20261201172039-kxezynz",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-kxezynz",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-fqif40r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-fqif40r",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-qflzhzm",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "在專案計畫裡引用一項會議決議"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-3qs7p2d",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-3qs7p2d",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-yfn9owi",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-yfn9owi",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-asj3k7z",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "找回昨天刪掉的一段文字"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-c8wxcca",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-c8wxcca",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-8zmkfxp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-8zmkfxp",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-z7a3hk5",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "只暫停一張閃卡"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20211226115745-3umt133",
 					"Type": "NodeListItem",

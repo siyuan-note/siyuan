@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101312-jj4e0v3",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-2skrjys",
-				"updated": "20261128144607"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -76,12 +76,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-j5aiqzx",
-				"updated": "20261024163828"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Type "
+					"Data": "In the project plan, type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,16 +90,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the editor, then enter keywords to find a block. Use the up and down arrow keys to select a result and press "
+					"Data": " where you want the reference, followed by a distinctive phrase from the decision. Choose the paragraph containing the decision and press "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to insert the reference."
+					"Data": "."
 				}
 			]
 		},

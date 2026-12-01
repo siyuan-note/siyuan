@@ -8,7 +8,7 @@
 		"title": "Элементы форматирования",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -2865,7 +2865,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-lil7tcf",
-				"updated": "20261128160201"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2875,116 +2875,34 @@
 			]
 		},
 		{
-			"ID": "20261122113000-0m76ana",
+			"ID": "20261201172039-ruqj8q4",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-0m76ana",
-				"updated": "20261122113000"
+				"id": "20261201172039-ruqj8q4",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ячейки по умолчанию поддерживают редактирование абзацев, заголовков, списков, цитат, кода и формул без ручного преобразования. Существующая разметка Markdown в тексте остаётся без изменений, а исходное форматирование (жирный шрифт, ссылки и т. д.) сохраняется. При вводе отдельно стоящего разделителя вроде --- он сохраняется как обычный текст. Через меню «/» или меню «+» можно вставлять изображения, создавать и ссылаться на новые документы, а также задавать строчные стили."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-hhdkyd7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-hhdkyd7",
-				"updated": "20261122113000"
-			},
-			"Children": [
+					"Data": "Чтобы записать договорённости после встречи, укажите задачи в первом столбце, а ответственных во втором. В своей заметке о встрече введите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Нажмите на ячейку для редактирования; после создания таблицы можно сразу вводить текст."
+					"Data": ", выберите "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkTextContent": "Таблица"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " создаёт новый абзац, продолжает элемент списка или переносит строку в блоке кода."
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " вставляет мягкий перенос строки внутри абзаца."
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift+Tab"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " переключает ячейки; в списках и блоках кода сохраняются отступы. После закрытия подсказки нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Escape"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " или нажмите вне ячейки для завершения редактирования; содержимое сохраняется автоматически."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-mkson1c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-mkson1c",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Внутренние абзацы и элементы списков не имеют отдельных ID блоков, поддерживается цитирование существующих блоков. Вложенные таблицы, базы данных, суперблоки, вкладки и некоторые другие сложные блоки не поддерживаются."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Если вставляемый фрагмент содержит неподдерживаемый блок, отклоняется вся вставка с указанием типа; существующее содержимое не меняется. При экспорте в стандартный Markdown используется читаемое строчное представление, а HTML, PDF и Word сохраняют богатое оформление."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-pfuqsdb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-pfuqsdb",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Перетащите нижнюю границу строки, чтобы задать минимальную высоту; при добавлении содержимого строка может стать выше. На мобильном устройстве сначала коснитесь горизонтальной границы ячеек, затем перетащите маркер. Выберите строку и нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Автоподбор высоты строки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы вернуть автоматическую высоту. Высота сохраняется в документе, но не гарантируется при экспорте в стандартный Markdown. Изменение размеров строк и столбцов снимает выделение ячеек."
+					"Data": " и заполните два столбца по образцу ниже. При смене ответственного достаточно исправить имя."
 				}
 			]
 		},
@@ -2997,7 +2915,7 @@
 			],
 			"Properties": {
 				"id": "20261122113000-exnqsb8",
-				"updated": "20261122113000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -3014,7 +2932,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "header 1"
+											"Data": "Задача"
 										}
 									]
 								},
@@ -3024,7 +2942,7 @@
 									"Children": [
 										{
 											"Type": "NodeText",
-											"Data": "header 2"
+											"Data": "Ответственный"
 										}
 									]
 								}
@@ -3042,7 +2960,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 1"
+									"Data": "Сверить решение встречи"
 								}
 							]
 						},
@@ -3052,7 +2970,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 2"
+									"Data": "Анна"
 								}
 							]
 						}
@@ -3068,7 +2986,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 3"
+									"Data": "Обновить план проекта"
 								}
 							]
 						},
@@ -3078,7 +2996,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 4"
+									"Data": "Иван"
 								}
 							]
 						}
@@ -3094,7 +3012,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 5"
+									"Data": "Разослать протокол"
 								}
 							]
 						},
@@ -3104,11 +3022,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "cell 6"
+									"Data": "Ольга"
 								}
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-nebktpj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-nebktpj",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-if9n14v",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Редактирование таблицы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-psfkddo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Горячие клавиши для таблиц"
 				}
 			]
 		},

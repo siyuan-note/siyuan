@@ -7,7 +7,7 @@
 		"id": "20261122113000-m9xlls7",
 		"title": "Начните здесь",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -276,7 +276,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-mr2qqsl",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -291,9 +291,102 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-khhfwur",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
+				{
+					"ID": "20261201172039-g1g36q3",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-g1g36q3",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-zm8y69l",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-zm8y69l",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-ci1etnu",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Сослаться на решение встречи в плане проекта"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-1afpyk5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-1afpyk5",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-jh1snm0",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-jh1snm0",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-rjq1aau",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Вернуть удалённый вчера абзац"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-dgeadpb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-dgeadpb",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-kti7mue",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-kti7mue",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-ldxdqpc",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Приостановить повторение одной карточки"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20261122113000-j4nz6xp",
 					"Type": "NodeListItem",

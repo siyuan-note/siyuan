@@ -6,7 +6,7 @@
 		"id": "20261122113000-36a05no",
 		"title": "История данных",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201174003"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-9t1vdm6",
-				"updated": "20261128140431"
+				"updated": "20261201174003"
 			},
 			"Children": [
 				{
@@ -25,16 +25,307 @@
 			"HeadingLevel": 2
 		},
 		{
+			"ID": "20261201172039-dombnge",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20261201172039-dombnge",
+				"updated": "20261201174003"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Что нужно вернуть"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "С чего начать"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Что изменится"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Фрагмент текста"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-rjq1aau",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Скопировать из предпросмотра истории"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Текст добавится там, куда вы его вставите"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Один документ или вложение"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-6hdj7yl",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Откатить файл"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Выбранная версия заменит этот файл"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Данные на определённый момент"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-h9jdyuc",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Восстановить локальный снимок"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Все данные в области действия снимка восстановятся вместе"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Данные, которые остались только в облачной копии"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-48l5kun",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Скачать снимок с меткой"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Снимок станет доступен для просмотра на устройстве. Текущие заметки сохранятся без изменений"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Файлы или данные одного плагина"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-fdf7iux",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Восстановить снимок плагина"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Замена программы плагина и его стандартного каталога данных"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Удалённый зашифрованный блокнот"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-s6pt5yr",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Проверить мастер-пароль и резервные копии ключей"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Восстанавливается исходный блокнот и его зашифрованное содержимое"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-rjq1aau",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-rjq1aau",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы вернуть отдельный документ или ресурс, откройте "
+					"Data": "Откройте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -52,7 +343,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", найдите запись за нужное время и просмотрите доступное содержимое. Откат перезаписывает соответствующий текущий файл. Перед подтверждением сохраните новые данные, которые хотите оставить."
+					"Data": " и найдите по названию документа вчерашнюю или более раннюю запись. Убедитесь, что в предпросмотре есть нужный абзац. Выделите и скопируйте только его текст, вставьте в текущий документ и проверьте, что сегодняшние правки сохранились."
 				}
 			]
 		},
@@ -61,21 +352,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-xesfygf",
-				"updated": "20261128141055"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы восстановить состояние данных рабочего пространства, просмотрите файлы и содержимое в "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Снимок данных"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и проверьте состав снимка. Откат заменяет текущие данные данными снимка; сначала отдельно сохраните новые материалы, которые нужно оставить. История файлов восстанавливает соответствующие файлы, а снимок — данные в пределах своего охвата. Копирование отдельного файла хранилища в data не является восстановлением снимка."
+					"Data": "Если текста в предпросмотре нет, посмотрите более раннюю версию. Перед восстановлением целого документа или снимка отдельно сохраните новые правки, которые хотите оставить."
 				}
 			]
 		},
@@ -238,7 +520,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-lz910jw",
-				"updated": "20261126150544"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -750,7 +1032,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-6hdj7yl",
-				"updated": "20261126150544"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -764,9 +1046,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-51gizzo",
-				"updated": "20261126150544"
+				"updated": "20261201172039"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Прежде чем подтвердить откат, проверьте имя файла и дату версии. Отдельно сохраните более поздние правки, которые вам нужны."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
 				{
 					"Type": "NodeText",
 					"Data": "После нажатия кнопки отката справа от записи истории и подтверждения существующие файлы будут перезаписаны данными из истории файлов. Сначала просмотрите записи, для которых доступен предпросмотр. При просмотре или откате зашифрованных документов исходный зашифрованный блокнот должен существовать и быть разблокирован. Восстановление удалённого зашифрованного блокнота — это отдельный путь восстановления, требующий также соответствующего блокнота, резервной копии глобального ключа и мастер-пароля, подробнее см. "
@@ -1238,7 +1528,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-n08nhqf",
-				"updated": "20261126150544"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2011,7 +2301,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-h9jdyuc",
-				"updated": "20261126150544"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2025,12 +2315,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-skwplfq",
-				"updated": "20261122113000"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Справа от каждой записи в списке снимков есть кнопка отката; при нажатии появится диалог подтверждения, и после подтверждения текущие данные будут полностью заменены данными из снимка."
+					"Data": "Выберите локальный снимок, откройте список файлов и сверьте дату и содержимое. Прежде чем нажать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Откат"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и подтвердить действие, отдельно сохраните нужные новые правки. Текущие данные в области снимка будут заменены сохранённой версией. Восстанавливайте снимок средствами SiYuan. Отдельные файлы из репозитория нельзя просто скопировать в каталог "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

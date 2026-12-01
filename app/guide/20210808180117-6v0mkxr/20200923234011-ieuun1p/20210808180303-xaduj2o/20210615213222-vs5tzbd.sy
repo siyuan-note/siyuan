@@ -6,7 +6,7 @@
 		"id": "20210615213222-vs5tzbd",
 		"title": "Data history",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201174003"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ywhppg3",
-				"updated": "20261128140431"
+				"updated": "20261201174003"
 			},
 			"Children": [
 				{
@@ -25,16 +25,307 @@
 			"HeadingLevel": 2
 		},
 		{
+			"ID": "20261201172039-iwrhvsz",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20261201172039-iwrhvsz",
+				"updated": "20261201174003"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What do you need?"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Where to start"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What changes?"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "A passage of text"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-ceheg3j",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Copy from a history preview"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Text is added only where you paste it"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "A document or attachment"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210104091559-kgrtuyh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Roll back one file"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "The selected version replaces that file"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Data from a point in time"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220615120602-cikdh3o",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Roll back a local snapshot"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "All data in the snapshot’s scope is restored together"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Content kept only in a cloud backup"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220708103921-xy155ga",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Download the tagged snapshot"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "It becomes available locally for inspection. Current notes stay as they are"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "One plugin’s files or data"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261110190000-e77fae5",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Restore a plugin snapshot"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Replaces the plugin program and its standard data folder"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "A deleted encrypted notebook"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260907120000-en00031",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Check the master password and key backups"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Restores the original notebook and its encrypted contents"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20261128140431-ceheg3j",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-ceheg3j",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To recover one document or asset, open "
+					"Data": "Open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -52,7 +343,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", find a record from the required time, and preview it where possible. Rolling back overwrites the corresponding existing file. Save any newer content you still need before confirming."
+					"Data": " and find a version of the document from yesterday or earlier. Preview it and check that it contains the missing text. Select and copy just that text, paste it into the current document, and check that today’s edits are still there."
 				}
 			]
 		},
@@ -61,21 +352,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-d0ee4ky",
-				"updated": "20261128141055"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To recover a workspace data state, inspect the files and content in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Data snapshot"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and confirm what the snapshot contains. Rolling back replaces current data with the snapshot data; first save any newer content you still need separately. File history restores the corresponding files, while a snapshot restores data within its scope. Copying an individual repository file into data is not snapshot recovery."
+					"Data": "If the passage is missing from the preview, try an earlier version. Before restoring a whole document or snapshot, save a separate copy of newer work you want to keep."
 				}
 			]
 		},
@@ -238,7 +520,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120326-oxyzckb",
-				"updated": "20261024163429"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -769,7 +1051,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091559-kgrtuyh",
-				"updated": "20261024163429"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -783,9 +1065,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220501133808-qv8l0rm",
-				"updated": "20261016111431"
+				"updated": "20261201172039"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before confirming, check the filename and version date and save a separate copy of any newer work you need."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " "
+				},
 				{
 					"Type": "NodeText",
 					"Data": "Use the rollback button beside a history record and confirm to overwrite the existing file. Preview the record first where available. Viewing or rolling back an encrypted document requires its original notebook to be present and unlocked. Restoring a deleted encrypted notebook is a separate recovery path and also needs matching notebook/global key backups and the master password; see "
@@ -1257,7 +1547,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120602-drz9hwc",
-				"updated": "20261024203645"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2044,7 +2334,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-cikdh3o",
-				"updated": "20220615120602"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -2058,12 +2348,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615120602-zusc5xs",
-				"updated": "20220615120602"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "There is a rollback button on the right side of the snapshot time list entry. After clicking, a confirmation dialog box will pop up. If the rollback is confirmed, the existing data will be completely replaced with the snapshot data."
+					"Data": "Find the local snapshot, open its file list, and check the date and contents. Before choosing "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rollback"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and confirming, save a separate copy of newer work you want to keep. Restoring replaces the current data in scope with the snapshot version. Restore through SiYuan. Individual repository files cannot be copied into "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for use."
 				}
 			]
 		},

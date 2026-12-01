@@ -6,7 +6,7 @@
 		"id": "20200905090211-2vixtlf",
 		"title": "内容块类型",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201173223"
 	},
 	"Children": [
 		{
@@ -1507,7 +1507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090624-9qgquxh",
-				"updated": "20261201155052"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1782,7 +1782,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-erf17it",
-				"updated": "20261128153037"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1797,97 +1797,73 @@
 		},
 		{
 			"ID": "20210104090624-3oeepct",
-			"Type": "NodeTable",
+			"Type": "NodeParagraph",
 			"Data": "| 列一     | 列二     |\n| ---------- | ---------- |\n| 行一列一 | 行一列二 |\n| 行二列一 | 行二列二 |",
-			"TableAligns": [
-				0,
-				0
-			],
 			"Properties": {
-				"id": "20210104090624-3oeepct"
+				"id": "20210104090624-3oeepct",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
-					"Type": "NodeTableHead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "列一"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "列二"
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "在段落中输入 "
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行一列一"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行一列二"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
 				},
 				{
-					"Type": "NodeTableRow",
-					"TableAligns": [
-						0,
-						0
-					],
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行二列一"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行二列二"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "表格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 插入表格。"
+				}
+			]
+		},
+		{
+			"ID": "20261128153026-4hti5xz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128153026-4hti5xz",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091228-1bq55o9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "会议分工示例"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201227133317-xpgtzbg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "表格快捷键"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " · "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128153026-pgq6ot4",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "调整表格尺寸与显示"
 				}
 			]
 		},
@@ -1983,7 +1959,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-cosvme9",
-				"updated": "20261128153026"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -1992,6 +1968,109 @@
 				}
 			],
 			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261201172039-5u62gvg",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-5u62gvg",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在单元格中写作"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0004",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0004",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "单元格默认支持编辑段落、标题、列表、引述、代码和公式，无需手动转换。已有文字中的 Markdown 标记保持原样，原有加粗、链接等格式也会保留。单独输入 --- 等分隔线标记时，标记会作为文字保留。可通过斜杠菜单或加号菜单插入图片、新建文档并引用，以及设置行级样式。"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0005",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0005",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "点击单元格即可编辑；新建表格后可直接输入，无需再次点击。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 按正文编辑规则创建新段落、继续列表项或在代码块内换行。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 在段落内插入软换行。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 切换单元格；列表和代码块保留对应的缩进与取消缩进操作。关闭提示后按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Escape"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或点击单元格外结束编辑，内容自动保存。将表格复制为文本时，会保留单元格内段落之间的空行。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-fpdi3j2",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
+			"Properties": {
+				"id": "20261201172039-fpdi3j2",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择单元格和调整行列"
+				}
+			]
 		},
 		{
 			"ID": "20261017142635-4dbby6c",
@@ -2050,27 +2129,31 @@
 			]
 		},
 		{
-			"ID": "20261128153026-4hti5xz",
-			"Type": "NodeParagraph",
+			"ID": "20261201172039-shbz546",
+			"Type": "NodeHeading",
+			"HeadingLevel": 5,
 			"Properties": {
-				"id": "20261128153026-4hti5xz",
-				"updated": "20261128153026"
+				"id": "20261201172039-shbz546",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261128153026-pgq6ot4",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "表格参考：尺寸与显示"
-				},
+					"Data": "粘贴、复制与导出"
+				}
+			]
+		},
+		{
+			"ID": "20260908091355-rch0006",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908091355-rch0006",
+				"updated": "20261201172039"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "内部段落和列表项没有独立块 ID，支持引用已有块。图片及原有行级格式可以保留。不支持嵌套表格、数据库、超级块、页签、提示块、查询嵌入、分隔线、可执行图表、音视频、挂件、HTML 和自定义块。粘贴内容包含不支持的块时，会拒绝整次粘贴并提示不支持的类型，原有内容不变。标准 Markdown 导出为可读的行级内容，HTML、PDF 和 Word 导出保留富文本排版。"
 				}
 			]
 		},
@@ -3969,7 +4052,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-pgq6ot4",
-				"updated": "20261128153026"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -4067,6 +4150,29 @@
 				{
 					"Type": "NodeText",
 					"Data": " 可恢复默认布局，普通表格随内容展开，固定标题行的表格使用默认滚动高度。支持撤销和重做。"
+				}
+			]
+		},
+		{
+			"ID": "20261022190543-t8zgv8r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022190543-t8zgv8r",
+				"updated": "20261201172039"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖动行的下边界调整最小行高，内容增加时会自动撑开；移动端先点按单元格水平边界，再拖动手柄。选中行后用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自适应行高"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 恢复自动高度。行高随文档保存，标准 Markdown 导出不保证保留；调整行列尺寸会清除单元格选区。"
 				}
 			]
 		},

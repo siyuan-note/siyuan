@@ -7,7 +7,7 @@
 		"id": "20200923234011-ieuun1p",
 		"title": "Please Start Here",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261201172039"
 	},
 	"Children": [
 		{
@@ -276,7 +276,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-29jo7lv",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
@@ -291,9 +291,102 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-i9np2aq",
-				"updated": "20261128140431"
+				"updated": "20261201172039"
 			},
 			"Children": [
+				{
+					"ID": "20261201172039-y1cnt0g",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-y1cnt0g",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-t0r4zgr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-t0r4zgr",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-j5aiqzx",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Refer to a meeting decision in a project plan"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-rbbqj27",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-rbbqj27",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-p1i7kg4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-p1i7kg4",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-ceheg3j",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Recover a paragraph deleted yesterday"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-3cyhfic",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-3cyhfic",
+						"updated": "20261201172039"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-yzlowil",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-yzlowil",
+								"updated": "20261201172039"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261201155052-aoy16s7",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Pause just one flashcard"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20201225220954-875yybt",
 					"Type": "NodeListItem",

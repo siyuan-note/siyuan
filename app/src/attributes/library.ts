@@ -38,6 +38,7 @@ export const selectControl = (items: {id: string, name: string}[], selected: str
     const input = document.createElement("select");
     input.className = "b3-select fn__block";
     input.multiple = multiple;
+    if (multiple) input.size = Math.max(1, Math.min(items.length, 4));
     items.forEach(item => input.add(new Option(item.name, item.id, false, selected.includes(item.id))));
     return input;
 };

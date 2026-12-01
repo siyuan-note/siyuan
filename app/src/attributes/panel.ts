@@ -41,7 +41,9 @@ export const valueEditor = (parent: HTMLElement, field: AttributeField, raw: str
         };
     }
     if (field.type === "select" || field.type === "mSelect") {
-        const select = selectControl([{id: "", name: ""}, ...field.options || []], data || [], field.type === "mSelect");
+        const multiple = field.type === "mSelect";
+        const options = field.options || [];
+        const select = selectControl(multiple ? options : [{id: "", name: lang.empty}, ...options], data || [], multiple);
         parent.append(select);
         return () => {
             const ids = Array.from(select.selectedOptions, option => option.value).filter(Boolean);

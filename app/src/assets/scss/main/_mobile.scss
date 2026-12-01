@@ -2319,6 +2319,22 @@ body.mobile-topbar--merged {
   }
 }
 
+.global-attr-form,
+.global-attr-panel {
+  .b3-select[multiple] {
+    height: auto;
+    overflow-y: auto;
+    background-image: none;
+    padding-inline-end: 8px;
+
+    > option {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding-block: 4px;
+    }
+  }
+}
+
 .mobile-attributes-sheet .b3-dialog__body > .fn__flex-column {
   flex: 1;
   min-height: 0;

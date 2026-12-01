@@ -1392,7 +1392,9 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             const surface = dialog.element.querySelector<HTMLElement>(".card__v2-session");
             const inlineEditing = () => surface.classList.contains("card__v2-session--editing");
             const enableInlineSource = () => {
-                if (inlineSource && !window.siyuan.config.readonly) {
+                const occlusion = ".card__v2-occlusion";
+                if (inlineSource && !window.siyuan.config.readonly &&
+                    !inlineSource.matches(occlusion) && !inlineSource.querySelector(occlusion)) {
                     inlineSource.dataset.flashcardInlineSource = "";
                     inlineSource.tabIndex = 0;
                 }

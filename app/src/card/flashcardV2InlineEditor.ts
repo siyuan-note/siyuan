@@ -21,7 +21,8 @@ export const flashcardV2InlineSource = (model: IFlashcardV2RenderModel, frontRef
     const source = Array.from(front.querySelectorAll<HTMLElement>("[data-node-id]"))
         .find(block => block.dataset.nodeId === sourceID);
     const isBlockCard = model.source.sourceType === "block" && model.schema?.builtinType === "block-flashcard";
-    const isParagraphCloze = model.source.sourceType === "cloze" && frontReferences[0].role === "content" &&
+    const isParagraphCloze = (model.source.sourceType === "cloze" || model.source.sourceType === "ordered") &&
+        (frontReferences[0].role === "content" || frontReferences[0].role.startsWith("occlusion:")) &&
         source?.dataset.type === "NodeParagraph";
     if (isBlockCard || isParagraphCloze) {
         return source;

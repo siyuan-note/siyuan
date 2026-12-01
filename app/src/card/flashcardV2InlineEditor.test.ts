@@ -116,7 +116,7 @@ const createFixture = () => {
     };
 };
 
-test("review inline editing only uses one original block or one inline cloze paragraph", () => {
+test("inline editing only accepts one original block or one cloze paragraph", () => {
     const {moduleExports} = createFixture();
     const front = new ElementFixture();
     const sourceBlock = new ElementFixture();
@@ -130,16 +130,37 @@ test("review inline editing only uses one original block or one inline cloze par
     assert.equal(target({sourceType: "block"}), sourceBlock);
     assert.equal(target({sourceType: "cloze"}, [ref, ref]), sourceBlock);
     const whole = {...ref, role: "occlusion:whole"};
-    assert.equal(target({sourceType: "cloze"}, [whole], [whole]), undefined);
+    assert.equal(target({sourceType: "cloze"}, [whole], [whole]), sourceBlock);
+    assert.equal(target({sourceType: "ordered"}), sourceBlock);
+    assert.equal(target({sourceType: "ordered"}, [whole], [whole]), sourceBlock);
+    assert.equal(target({sourceType: "ordered"}, [ref, {...ref, entityID: "different"}]), undefined);
     assert.equal(target({sourceType: "block"}, [ref, {...ref, entityID: "other"}]), undefined);
     assert.equal(target({sourceType: "block", pluginNamespace: "plugin"}), undefined);
-    for (const sourceType of ["image-occlusion", "ordered", "qa"]) {
+    for (const sourceType of ["image-occlusion", "typed-answer", "qa"]) {
         assert.equal(target({sourceType}), undefined);
     }
     sourceBlock.dataset.type = "NodeHeading";
     assert.equal(target({sourceType: "cloze"}), undefined);
     sourceBlock.dataset.nodeId = "different";
     assert.equal(target({sourceType: "block"}), undefined);
+});
+
+test("inline editing remains unavailable while a later ordered answer is concealed", () => {
+    const session = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = session.indexOf("const enableInlineSource =");
+    const end = session.indexOf("const fullscreen =", start);
+    const enableSource = transpileModule(session.slice(start, end) + "\nenableInlineSource();", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const obstruction of ["self", "descendant", "readonly", "none"]) {
+        const inlineSource = {
+            dataset: {}, tabIndex: -1, matches: () => obstruction === "self",
+            querySelector: (): object | null => obstruction === "descendant" ? {} : null,
+        };
+        runInNewContext(enableSource, {inlineSource, window: {siyuan: {config: {readonly: obstruction === "readonly"}}}});
+        assert.equal(inlineSource.tabIndex, obstruction === "none" ? 0 : -1);
+        assert.equal("flashcardInlineSource" in inlineSource.dataset, obstruction === "none");
+    }
 });
 
 test("inline edit leaves links, media, form controls and text selections to their existing handlers", () => {

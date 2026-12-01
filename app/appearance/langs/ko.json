@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "이미지 교체",
+	"flashcardImageAspectChanged": "이미지 비율이 바뀌었습니다. 가리개 위치를 확인하세요",
+	"flashcardReplaceImageShared": "여러 카드 원본에서 이 이미지를 사용합니다",
+	"flashcardSuspendAllImageGroups": "모든 그룹 일시 중지",
+	"flashcardResumeAllImageGroups": "모든 그룹 다시 시작",
 	"flashcardBadgeBlockCount": "블록 ${count}개의 플래시카드 소스",
 	"flashcardStatisticsStudy": "학습 활동",
 	"flashcardStatisticsCurve": "망각 곡선",

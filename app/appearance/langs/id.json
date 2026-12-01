@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Ganti gambar",
+	"flashcardImageAspectChanged": "Rasio aspek berubah. Periksa posisi penutup",
+	"flashcardReplaceImageShared": "Beberapa sumber kartu memakai gambar ini",
+	"flashcardSuspendAllImageGroups": "Tangguhkan semua grup",
+	"flashcardResumeAllImageGroups": "Lanjutkan semua grup",
 	"flashcardBadgeBlockCount": "Sumber kartu kilas pada ${count} blok",
 	"flashcardStatisticsStudy": "Aktivitas belajar",
 	"flashcardStatisticsCurve": "Kurva lupa",

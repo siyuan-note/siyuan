@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "替換圖片",
+	"flashcardImageAspectChanged": "圖片長寬比已變更，請檢查遮擋框位置",
+	"flashcardReplaceImageShared": "這張圖片關聯了多個卡源，暫時無法替換",
+	"flashcardSuspendAllImageGroups": "暫停所有群組",
+	"flashcardResumeAllImageGroups": "恢復所有群組",
 	"flashcardBadgeBlockCount": "${count} 個區塊的閃卡來源",
 	"flashcardStatisticsStudy": "學習情況",
 	"flashcardStatisticsCurve": "遺忘曲線",

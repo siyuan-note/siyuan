@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Reemplazar imagen",
+	"flashcardImageAspectChanged": "Cambió la relación de aspecto. Revisa la posición de las máscaras",
+	"flashcardReplaceImageShared": "Varias fuentes de tarjetas usan esta imagen",
+	"flashcardSuspendAllImageGroups": "Suspender todos los grupos",
+	"flashcardResumeAllImageGroups": "Reanudar todos los grupos",
 	"flashcardBadgeBlockCount": "Orígenes de tarjetas en ${count} bloques",
 	"flashcardStatisticsStudy": "Actividad de estudio",
 	"flashcardStatisticsCurve": "Curva del olvido",

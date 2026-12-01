@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Replace image",
+	"flashcardImageAspectChanged": "The aspect ratio changed. Check the mask positions",
+	"flashcardReplaceImageShared": "Several card sources use this image",
+	"flashcardSuspendAllImageGroups": "Suspend all groups",
+	"flashcardResumeAllImageGroups": "Resume all groups",
 	"flashcardBadgeBlockCount": "Flashcard sources on ${count} blocks",
 	"flashcardStatisticsStudy": "Study activity",
 	"flashcardStatisticsCurve": "Forgetting curve",

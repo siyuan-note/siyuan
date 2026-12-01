@@ -623,6 +623,11 @@
     font-size: .75rem;
     line-height: 16px;
     text-align: center;
+
+    &--paused {
+      border-style: dashed;
+      color: var(--b3-theme-on-surface-light);
+    }
   }
 
   &__v2-anki-cloze {
@@ -1873,6 +1878,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+
+.card__v2-image-group-paused {
+  border-style: dashed;
 }
 
 .card__v2-image-selection-tools {

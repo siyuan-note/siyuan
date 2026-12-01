@@ -81,8 +81,9 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
     const controls = new Map<string, Control>([["img", image], ["canvas", canvas], [".card__v2-image-viewport", viewport]]);
     for (const key of ["imageGroup", "imageFrontMode", "finishPolygon", "undoImageShape", "deleteImageShape",
         "zoomImageIn", "zoomImageOut", "resetImageZoom", "mergeImageShapes", "splitImageShapes",
-        "actualImageSize", "fullscreenImageEditor", "drawImageRegion", "resetImageRegion", "recognizeImageMasks", "recognizeImageAnswers"]) {
-        controls.set(`[data-type="${key}"]`, new Control());
+        "actualImageSize", "fullscreenImageEditor", "drawImageRegion", "resetImageRegion", "recognizeImageMasks", "recognizeImageAnswers",
+        "pauseImageGroups", "resumeImageGroups", "pauseAllImageGroups", "resumeAllImageGroups"]) {
+        controls.set(`[data-type="${key}"]`, Object.assign(new Control(), {querySelector: (): undefined => undefined}));
     }
     controls.set('[data-type="imageGroupLocations"]', groupLocations);
     controls.set(".card__v2-image-selection-tools", selectionTools);
@@ -118,12 +119,13 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
     const snippet = source.slice(source.indexOf("const bindFlashcardV2ImageEditor ="),
         source.indexOf("const openFlashcardV2AdvancedSourceEditor ="));
     const editor = runInNewContext(transpileModule(snippet +
-        '\nbindFlashcardV2ImageEditor(element, "image.png", () => {}, initial);', {
+        '\nbindFlashcardV2ImageEditor(element, "assets/image.png", () => {}, initial);', {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {
         window, document, initial, AbortController,
         element: Object.assign(new Control(), {querySelector: (selector: string) => controls.get(selector),
-            querySelectorAll: () => tools, closest: () => imageDialog, contains: () => true}),
+            querySelectorAll: () => tools, closest: (selector: string) => selector === ".card__v2-advanced-dialog" ? imageDialog : undefined,
+            contains: () => true}),
         bindFlashcardV2Pinch: () => {}, escapeAttr: (value: string) => value, genUUID: () => `generated-${++id}`,
         openFlashcardImageExplanationSearch: (_source: string, select: (id: string, summary: string) => void) =>
             select("20261128123000-abcdefg", "Explanation"),
@@ -439,6 +441,73 @@ test("local OCR fills answers only when requested and does not add duplicate box
         assert.equal(state.editor.getConfig().shapes.length, 2);
         state.editor.destroy();
     }
+});
+
+test("clicking blank canvas clears selection and Escape consumes only the nearest editing layer", () => {
+    for (const tool of ["rectangle", "ellipse"]) {
+        const state = setup();
+        state.frame();
+        const control = state.control;
+        const click = (x: number, y: number) => {
+            const at = {clientX: 20 + x * 480, clientY: 30 + y * 240, pointerId: 1, button: 0};
+            state.canvas.emit("pointerdown", at);
+            state.canvas.emit("pointerup", at);
+        };
+        const escape = () => {
+            let consumed = false;
+            state.document.emit("keydown", {key: "Escape", target: state.canvas,
+                preventDefault: () => { consumed = true; }, stopPropagation() {}});
+            return consumed;
+        };
+        state.chooseTool(tool);
+        click(.25, .4);
+        assert.equal(state.selectionTools.classList.contains("fn__none"), false);
+        click(.8, .8);
+        assert.equal(state.selectionTools.classList.contains("fn__none"), true);
+        assert.equal(state.editor.hasChanges(), false);
+        state.chooseTool("polygon");
+        control("fullscreenImageEditor").emit("click");
+        click(.7, .2);
+        click(.8, .3);
+        click(.7, .4);
+        assert.equal(control("finishPolygon").disabled, false);
+        assert.equal(escape(), true);
+        assert.equal(control("finishPolygon").disabled, true);
+        assert.equal(control("fullscreenImageEditor").getAttribute("aria-pressed"), "true");
+        click(.25, .4);
+        control("drawImageRegion").emit("click");
+        assert.equal(escape(), true);
+        assert.equal(control("drawImageRegion").getAttribute("aria-pressed"), "false");
+        assert.equal(state.selectionTools.classList.contains("fn__none"), false);
+        assert.equal(escape(), true);
+        assert.equal(state.selectionTools.classList.contains("fn__none"), true);
+        assert.equal(escape(), true);
+        assert.equal(control("fullscreenImageEditor").getAttribute("aria-pressed"), "false");
+        assert.equal(escape(), false);
+        state.editor.destroy();
+    }
+});
+
+test("group suspension controls stage existing and new group states and can undo them", () => {
+    const state = setup();
+    state.frame();
+    state.editor.loadSuspensions(new Map([["group", {suspended: true}]]));
+    assert.match(state.groupLocations.innerHTML, /card__v2-image-group-paused/);
+    assert.equal(state.control("pauseAllImageGroups").disabled, true);
+    state.control("resumeAllImageGroups").emit("click");
+    assert.deepEqual(Array.from(state.editor.groupSuspensions(), ([id, paused]) => [id, paused]), [["group", false]]);
+    assert.doesNotMatch(state.groupLocations.innerHTML, /card__v2-image-group-paused/);
+    state.control("undoImageShape").emit("click");
+    assert.equal(state.editor.groupSuspensions().size, 0);
+    assert.match(state.groupLocations.innerHTML, /card__v2-image-group-paused/);
+    const down = {clientX: 20 + .65 * 480, clientY: 30 + .45 * 240, pointerId: 1, button: 0};
+    state.canvas.emit("pointerdown", down);
+    state.canvas.emit("pointerup", {...down, clientX: down.clientX + 45, clientY: down.clientY + 45});
+    const added = state.editor.getConfig().groups[1];
+    state.control("pauseImageGroups").emit("click");
+    assert.deepEqual(Array.from(state.editor.groupSuspensions(), ([id, paused]) => [id, paused]), [[added.id, true]]);
+    assert.equal(state.control("pauseAllImageGroups").disabled, true);
+    state.editor.destroy();
 });
 
 test("new image sources use the remembered masking preference and existing sources use their own mode", () => {

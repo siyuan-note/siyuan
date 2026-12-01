@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Nahradiť obrázok",
+	"flashcardImageAspectChanged": "Pomer strán sa zmenil. Skontrolujte polohu masiek",
+	"flashcardReplaceImageShared": "Tento obrázok používa viacero zdrojov kariet",
+	"flashcardSuspendAllImageGroups": "Pozastaviť všetky skupiny",
+	"flashcardResumeAllImageGroups": "Obnoviť všetky skupiny",
 	"flashcardBadgeBlockCount": "Zdroje kartičiek v ${count} blokoch",
 	"flashcardStatisticsStudy": "Aktivita učenia",
 	"flashcardStatisticsCurve": "Krivka zabúdania",

@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "画像を置換",
+	"flashcardImageAspectChanged": "画像の縦横比が変わりました。マスクの位置を確認してください",
+	"flashcardReplaceImageShared": "複数のカードソースでこの画像が使われています",
+	"flashcardSuspendAllImageGroups": "すべてのグループを停止",
+	"flashcardResumeAllImageGroups": "すべてのグループを再開",
 	"flashcardBadgeBlockCount": "${count} 個のブロックにあるフラッシュカードのソース",
 	"flashcardStatisticsStudy": "学習状況",
 	"flashcardStatisticsCurve": "忘却曲線",

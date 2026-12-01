@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Замінити зображення",
+	"flashcardImageAspectChanged": "Пропорції зображення змінилися. Перевірте розташування масок",
+	"flashcardReplaceImageShared": "Це зображення використовують кілька джерел карток",
+	"flashcardSuspendAllImageGroups": "Призупинити всі групи",
+	"flashcardResumeAllImageGroups": "Відновити всі групи",
 	"flashcardBadgeBlockCount": "Джерела карток для запам’ятовування в блоках (${count})",
 	"flashcardStatisticsStudy": "Навчальна активність",
 	"flashcardStatisticsCurve": "Крива забування",

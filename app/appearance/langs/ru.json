@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Заменить изображение",
+	"flashcardImageAspectChanged": "Пропорции изображения изменились. Проверьте расположение масок",
+	"flashcardReplaceImageShared": "Это изображение используется несколькими источниками карточек",
+	"flashcardSuspendAllImageGroups": "Приостановить все группы",
+	"flashcardResumeAllImageGroups": "Возобновить все группы",
 	"flashcardBadgeBlockCount": "Источники флеш-карточек в блоках (${count})",
 	"flashcardStatisticsStudy": "Учебная активность",
 	"flashcardStatisticsCurve": "Кривая забывания",

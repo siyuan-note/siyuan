@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "استبدال الصورة",
+	"flashcardImageAspectChanged": "تغيرت نسبة أبعاد الصورة؛ راجع مواضع الأقنعة",
+	"flashcardReplaceImageShared": "تستخدم عدة مصادر بطاقات هذه الصورة",
+	"flashcardSuspendAllImageGroups": "تعليق كل المجموعات",
+	"flashcardResumeAllImageGroups": "استئناف كل المجموعات",
 	"flashcardBadgeBlockCount": "مصادر بطاقات تعليمية في ${count} من الكتل",
 	"flashcardStatisticsStudy": "نشاط التعلّم",
 	"flashcardStatisticsCurve": "منحنى النسيان",

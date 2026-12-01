@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "החלפת תמונה",
+	"flashcardImageAspectChanged": "יחס הממדים השתנה. יש לבדוק את מיקומי הכיסויים",
+	"flashcardReplaceImageShared": "כמה מקורות כרטיסים משתמשים בתמונה זו",
+	"flashcardSuspendAllImageGroups": "השהיית כל הקבוצות",
+	"flashcardResumeAllImageGroups": "חידוש כל הקבוצות",
 	"flashcardBadgeBlockCount": "מקורות כרטיסיות ב־${count} בלוקים",
 	"flashcardStatisticsStudy": "פעילות למידה",
 	"flashcardStatisticsCurve": "עקומת השכחה",

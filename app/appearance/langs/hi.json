@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "छवि बदलें",
+	"flashcardImageAspectChanged": "छवि का अनुपात बदल गया है। मास्क की जगह जाँचें",
+	"flashcardReplaceImageShared": "इस छवि का उपयोग कई कार्ड स्रोतों में है",
+	"flashcardSuspendAllImageGroups": "सभी समूह निलंबित करें",
+	"flashcardResumeAllImageGroups": "सभी समूह फिर शुरू करें",
 	"flashcardBadgeBlockCount": "${count} ब्लॉक में फ़्लैशकार्ड स्रोत",
 	"flashcardStatisticsStudy": "अध्ययन गतिविधि",
 	"flashcardStatisticsCurve": "विस्मरण वक्र",

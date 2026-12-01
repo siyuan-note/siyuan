@@ -952,3 +952,76 @@ test("image explanations search by keyword and read summaries by ID while exclud
         directReads: [{id: "public", notebook: "plain"}], drewOutline: true,
         keptOutOfEditableDOM: true, cleared: true});
 });
+
+const replacementCase = async (source: string) => {
+    const exports = {};
+    const previous = '<div data-node-id="block"><div contenteditable="true">Text<span class="img"><img data-src="assets/old.png" src="assets/old.png" alt="Label"></span><img data-src="assets/another.png"></div></div>';
+    const initial = {revisionID: "initial", payload: {generationConfig: {assetID: "assets/old.png"}}};
+    const applied = {revisionID: "updated", parentRevisionIDs: ["initial"], updatedAt: 123,
+        payload: {generationConfig: {assetID: "assets/new.png"}}};
+    const request = {sourceID: "source", expectedRevisionID: "initial", updatedAt: 123, operationID: "operation"};
+    let dom = previous;
+    let revision = initial;
+    let fail: "source" | "lost" | undefined;
+    let readonly = false;
+    let writes: string[] = [];
+    const manages: {action: string, cardIDs: string[]}[] = [];
+    const deps: Record<string, unknown> = {
+        "../constants": {Constants: {CUSTOM_SY_READONLY: "readonly"}},
+        "../util/pathName": {isEncryptedBox: () => false},
+        "../util/genID": {genUUID: () => "new-operation"},
+        "../util/fetch": {fetchSyncPost: async (url: string, data: {data?: string, action?: string, cardIDs?: string[]}) => {
+            switch (url) {
+                case "/api/flashcard/getEntity": return {code: 0, data: {found: true, revision}};
+                case "/api/block/getBlockInfo": return {code: 0, data: {rootID: "root", box: "box"}};
+                case "/api/attr/getBlockAttrs": return {code: 0, data: {readonly: String(readonly)}};
+                case "/api/block/getBlockDOM": return {code: 0, data: {dom}};
+                case "/api/block/updateBlock":
+                    dom = data.data;
+                    writes.push(dom.includes("assets/new.png") ? "new" : "old");
+                    return {code: 0};
+                case "/api/flashcard/updateAdvancedSource": {
+                    if (fail === "source") { return {code: -1}; }
+                    revision = applied;
+                    if (fail === "lost") { fail = undefined; throw Error("response lost"); }
+                    return {code: 0, data: {sourceRevision: revision}};
+                }
+                case "/api/flashcard/queryCards": return {code: 0, data: {cards: [
+                    {card: {id: "card1", variantKey: "group:one", generationStatus: "active"}, reviewState: {suspended: false}},
+                    {card: {id: "card2", variantKey: "group:two", generationStatus: "active"}, reviewState: {suspended: true}},
+                ]}};
+                case "/api/flashcard/manageCards":
+                    manages.push({action: data.action, cardIDs: data.cardIDs});
+                    return {code: 0};
+            }
+        }},
+    };
+    Object.assign(window, {siyuan: {config: {editor: {readOnly: false}}}});
+    new Function("exports", "require", source)(exports, (path: string) => deps[path]);
+    const {replaceFlashcardImageDOM, saveFlashcardImageSource, saveFlashcardImageGroupSuspensions} = exports as typeof import("./flashcardV2ImageEdit");
+    const updated = replaceFlashcardImageDOM(previous, "block", "assets/old.png", "assets/new.png");
+    const duplicate = previous.replace("assets/another.png", "assets/old.png");
+    const swap = (allowed = true) => saveFlashcardImageSource(request, {blockID: "block", from: "assets/old.png", to: "assets/new.png",
+        checkSource: async () => allowed});
+    readonly = true;
+    const readonlyBlocked = !await swap() && writes.length === 0;
+    readonly = false;
+    const sharedBlocked = !await swap(false) && writes.length === 0;
+    fail = "source";
+    const rolledBack = !await swap() && writes.join(",") === "new,old" && dom === previous;
+    writes = [];
+    fail = "lost";
+    const recovered = (await swap())?.sourceRevision.revisionID === "updated" && writes.join(",") === "new";
+    const pausedAndResumed = await saveFlashcardImageGroupSuspensions("source", new Map([["one", true], ["two", false]]));
+    return {readonlyBlocked, sharedBlocked, rolledBack, recovered, pausedAndResumed, manages,
+        preserved: updated.includes('alt="Label"') && updated.includes("assets/another.png") && updated.includes("Text"),
+        duplicateBlocked: !replaceFlashcardImageDOM(duplicate, "block", "assets/old.png", "assets/new.png")};
+};
+
+test("image replacement checks the target and source revision and recovers or rolls back failed saves", async () => {
+    const result = await runInAuthoringBrowser("(" + replacementCase.toString() + ")(" +
+        JSON.stringify(authoringSource("flashcardV2ImageEdit.ts")) + ");");
+    assert.deepEqual(result, {readonlyBlocked: true, sharedBlocked: true, rolledBack: true, recovered: true,
+        pausedAndResumed: true, preserved: true, duplicateBlocked: true,
+        manages: [{action: "suspend", cardIDs: ["card1"]}, {action: "resume", cardIDs: ["card2"]}]});
+});

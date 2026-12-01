@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Zastąp obraz",
+	"flashcardImageAspectChanged": "Proporcje obrazu się zmieniły. Sprawdź położenie masek",
+	"flashcardReplaceImageShared": "Kilka źródeł fiszek używa tego obrazu",
+	"flashcardSuspendAllImageGroups": "Wstrzymaj wszystkie grupy",
+	"flashcardResumeAllImageGroups": "Wznów wszystkie grupy",
 	"flashcardBadgeBlockCount": "Źródła fiszek w ${count} blokach",
 	"flashcardStatisticsStudy": "Aktywność nauki",
 	"flashcardStatisticsCurve": "Krzywa zapominania",

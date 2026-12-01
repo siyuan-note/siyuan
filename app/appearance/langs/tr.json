@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Görseli değiştir",
+	"flashcardImageAspectChanged": "En boy oranı değişti. Maske konumlarını kontrol edin",
+	"flashcardReplaceImageShared": "Bu görseli birden fazla kart kaynağı kullanıyor",
+	"flashcardSuspendAllImageGroups": "Tüm grupları askıya al",
+	"flashcardResumeAllImageGroups": "Tüm grupları sürdür",
 	"flashcardBadgeBlockCount": "${count} blokta bulunan bilgi kartı kaynakları",
 	"flashcardStatisticsStudy": "Öğrenme etkinliği",
 	"flashcardStatisticsCurve": "Unutma eğrisi",

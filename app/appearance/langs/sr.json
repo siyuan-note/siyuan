@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Замени слику",
+	"flashcardImageAspectChanged": "Однос страница се променио. Провери положај маски",
+	"flashcardReplaceImageShared": "Ову слику користи више извора картица",
+	"flashcardSuspendAllImageGroups": "Паузирај све групе",
+	"flashcardResumeAllImageGroups": "Настави све групе",
 	"flashcardBadgeBlockCount": "Извори картица за учење у ${count} блокова",
 	"flashcardStatisticsStudy": "Активност учења",
 	"flashcardStatisticsCurve": "Крива заборављања",

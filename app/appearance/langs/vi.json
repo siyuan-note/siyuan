@@ -1,4 +1,9 @@
 {
+	"flashcardReplaceImage": "Thay ảnh",
+	"flashcardImageAspectChanged": "Tỉ lệ ảnh đã thay đổi. Hãy kiểm tra vị trí các vùng che",
+	"flashcardReplaceImageShared": "Nhiều nguồn thẻ đang dùng ảnh này",
+	"flashcardSuspendAllImageGroups": "Tạm dừng tất cả nhóm",
+	"flashcardResumeAllImageGroups": "Tiếp tục tất cả nhóm",
 	"flashcardBadgeBlockCount": "Nguồn thẻ ghi nhớ trong ${count} khối",
 	"flashcardStatisticsStudy": "Hoạt động học",
 	"flashcardStatisticsCurve": "Đường cong quên",

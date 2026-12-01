@@ -181,6 +181,9 @@ func unzipWorkspaceArchive(zipPath, destination string) error {
 		return err
 	}
 	defer reader.Close()
+	if err = util.CheckArchiveExpansion(reader.File); err != nil {
+		return err
+	}
 
 	paths := make([]string, len(reader.File))
 	for i, entry := range reader.File {

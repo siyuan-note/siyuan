@@ -194,9 +194,9 @@ if (process.versions.electron && process.type === "browser") {
             const inboxSource = readFileSync(path.join(__dirname, "../src/layout/dock/Inbox.ts"), "utf8");
             const detailTemplate = inboxSource.match(/return sanitizeKernelHTML\(`(<div class="toolbar">[\s\S]*?)`\);/);
             assert.ok(detailTemplate, "mobile inbox detail template exists");
-            const inboxDetailHTML = detailTemplate[1].replace("${data.shorthandTitle}", "Inbox detail")
+            const inboxDetailHTML = detailTemplate[1].replace("${title}", "Inbox detail")
                 .replace("${linkHTML}", "")
-                .replace("${data.shorthandContent}", '<img alt="Detail end" style="height:1600px;width:100px;flex-shrink:0" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">');
+                .replace("${content}", '<img alt="Detail end" style="height:1600px;width:100px;flex-shrink:0" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">');
             for (const mobile of [true, false]) {
                 const css = sass.compile(path.join(__dirname, `../src/assets/scss/${mobile ? "mobile" : "base"}.scss`), {
                     logger: sass.Logger.silent,

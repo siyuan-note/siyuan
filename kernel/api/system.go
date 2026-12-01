@@ -621,82 +621,10 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 		return
 	}
 
-	f := files[0]
-	fh, err := f.Open()
+	data, err := readConfigPackage(files[0])
 	if err != nil {
-		logging.LogErrorf("read upload file failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
+		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
-
-	data, err := io.ReadAll(fh)
-	fh.Close()
-	if err != nil {
-		logging.LogErrorf("read upload file failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
-	importDir := filepath.Join(util.TempDir, "import")
-	if err = os.MkdirAll(importDir, 0755); err != nil {
-		logging.LogErrorf("import conf failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
-	writePath := filepath.Join(importDir, f.Filename)
-	if !gulu.File.IsSubPath(importDir, writePath) {
-		logging.LogErrorf("import path [%s] is not sub path of import dir [%s]", writePath, importDir)
-		ret = apicontract.Failure[apicontract.Null](-1, "import path is not sub path of import dir")
-		return
-	}
-
-	if err = os.WriteFile(writePath, data, 0644); err != nil {
-		logging.LogErrorf("import conf failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
-	tmpDir := filepath.Join(importDir, "conf")
-	os.RemoveAll(tmpDir)
-	if strings.HasSuffix(strings.ToLower(writePath), ".zip") {
-		if err = gulu.Zip.Unzip(writePath, tmpDir); err != nil {
-			logging.LogErrorf("import conf failed: %s", err)
-			ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-			return
-		}
-	} else if strings.HasSuffix(strings.ToLower(writePath), ".json") {
-		if err = gulu.File.CopyFile(writePath, filepath.Join(tmpDir, f.Filename)); err != nil {
-			logging.LogErrorf("import conf failed: %s", err)
-			ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		}
-	} else {
-		logging.LogErrorf("invalid conf package")
-		ret = apicontract.Failure[apicontract.Null](-1, "invalid conf package")
-		return
-	}
-
-	entries, err := os.ReadDir(tmpDir)
-	if err != nil {
-		logging.LogErrorf("import conf failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
-	if 1 != len(entries) {
-		logging.LogErrorf("invalid conf package")
-		ret = apicontract.Failure[apicontract.Null](-1, "invalid conf package")
-		return
-	}
-
-	writePath = filepath.Join(tmpDir, entries[0].Name())
-	data, err = os.ReadFile(writePath)
-	if err != nil {
-		logging.LogErrorf("import conf failed: %s", err)
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
-	}
-
 	importedConf := model.NewAppConf()
 	if err = gulu.JSON.UnmarshalJSON(data, importedConf); err != nil {
 		logging.LogErrorf("import conf failed: %s", err)
@@ -768,7 +696,7 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 
 	logging.LogInfof("imported conf")
 	return
-})
+}, limitConfigUpload[apicontract.Null])
 
 func preserveImportedAISecrets(imported, current *conf.AI) {
 	if imported == nil || current == nil {

@@ -55,6 +55,9 @@ func AESDecrypt(cryptStr string) []byte {
 	if err != nil {
 		return nil
 	}
+	if len(crypt) == 0 || len(crypt)%block.BlockSize() != 0 {
+		return nil
+	}
 	cbc := cipher.NewCBCDecrypter(block, []byte("RandomInitVector"))
 	decrypted := make([]byte, len(crypt))
 	cbc.CryptBlocks(decrypted, crypt)
@@ -62,8 +65,14 @@ func AESDecrypt(cryptStr string) []byte {
 }
 
 func pkcs5Trimming(encrypt []byte) []byte {
-	padding := encrypt[len(encrypt)-1]
-	return encrypt[:len(encrypt)-int(padding)]
+	if len(encrypt) == 0 {
+		return nil
+	}
+	padding := int(encrypt[len(encrypt)-1])
+	if padding == 0 || padding > aes.BlockSize || padding > len(encrypt) || !bytes.Equal(encrypt[len(encrypt)-padding:], bytes.Repeat([]byte{byte(padding)}, padding)) {
+		return nil
+	}
+	return encrypt[:len(encrypt)-padding]
 }
 
 func SHA256Hash(data []byte) string {

@@ -2120,6 +2120,10 @@ func processBase64Img(n *ast.Node, dest string, assetDirPath, boxID string) {
 	}
 	typ = strings.ToLower(typ)
 	str := strings.TrimSpace(dest[sep+8:])
+	if len(str) > base64.StdEncoding.EncodedLen(documentImageMaxBytes) {
+		logging.LogWarnf("base64 image exceeds import size limit")
+		return
+	}
 	str = importEncodedNewlinePattern.ReplaceAllString(str, "\n")
 	var decodeErr error
 	unbased, decodeErr := base64.StdEncoding.DecodeString(str)
@@ -2130,7 +2134,7 @@ func processBase64Img(n *ast.Node, dest string, assetDirPath, boxID string) {
 	data := unbased
 	ext := ".svg"
 	if "image/svg+xml" != typ {
-		data, ext, decodeErr = normalizeBase64RasterImage(unbased)
+		data, ext, decodeErr = normalizeBase64RasterImage(unbased, documentImageMaxPixels)
 		if nil != decodeErr {
 			headerLen := min(len(unbased), 16)
 			logging.LogErrorf("decode base64 image failed: declared type [%s], data length [%d], header [%x]: %s",
@@ -2158,7 +2162,14 @@ func processBase64Img(n *ast.Node, dest string, assetDirPath, boxID string) {
 	n.Tokens = []byte(assetURL)
 }
 
-func normalizeBase64RasterImage(data []byte) (normalized []byte, ext string, err error) {
+func normalizeBase64RasterImage(data []byte, maxPixels int) (normalized []byte, ext string, err error) {
+	config, _, err := image.DecodeConfig(bytes.NewReader(data))
+	if err != nil {
+		return nil, "", err
+	}
+	if config.Width < 1 || config.Height < 1 || config.Width > maxPixels/config.Height {
+		return nil, "", errors.New("image exceeds import pixel limit")
+	}
 	img, format, err := image.Decode(bytes.NewReader(data))
 	if nil != err {
 		return nil, "", err

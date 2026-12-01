@@ -391,7 +391,10 @@ func TestNormalizeBase64RasterImage(t *testing.T) {
 			if err := test.encode(&sourceData); nil != err {
 				t.Fatal(err)
 			}
-			normalized, ext, err := normalizeBase64RasterImage(sourceData.Bytes())
+			if _, _, err := normalizeBase64RasterImage(sourceData.Bytes(), 3); err == nil {
+				t.Fatal("four-pixel image accepted with a three-pixel budget")
+			}
+			normalized, ext, err := normalizeBase64RasterImage(sourceData.Bytes(), 4)
 			if nil != err {
 				t.Fatal(err)
 			}
@@ -406,7 +409,7 @@ func TestNormalizeBase64RasterImage(t *testing.T) {
 		})
 	}
 
-	if _, _, err := normalizeBase64RasterImage([]byte("not an image")); nil == err {
+	if _, _, err := normalizeBase64RasterImage([]byte("not an image"), documentImageMaxPixels); nil == err {
 		t.Fatal("invalid raster image was accepted")
 	}
 }

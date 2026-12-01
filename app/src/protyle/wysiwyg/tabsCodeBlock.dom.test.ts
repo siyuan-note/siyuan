@@ -144,7 +144,7 @@ test("tab activation reveals code line numbers and switches tabs during a block 
     assert.ok(shown);
     const source = ["src/util/escape.ts", "src/protyle/util/selectionOffsets.ts",
         "src/protyle/render/foldedContent.ts", "src/protyle/render/highlightRender.ts",
-        "src/layout/tabDrag.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
+        "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
         "src/protyle/render/tabsRender.ts"]
         .map(file => compile(readFileSync(file, "utf8"))).join("\n") + compile(`const shown = ${shown};`);

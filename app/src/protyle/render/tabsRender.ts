@@ -3,7 +3,7 @@ import {bindTabsDrag, cancelTabsDrag, isDraggingTabs} from "./tabsDrag";
 import {escapeHtml} from "../../util/escape";
 import {clearTabsAttributes, renderTabsAttributes} from "./tabsAttributes";
 import {isHiddenTabContent} from "./tabsVisibility";
-import {clearTabHoverSwitch, scheduleTabHoverSwitch} from "../../layout/tabDrag";
+import {clearTabHoverSwitch, scheduleTabHoverSwitch} from "../../util/tabHoverSwitch";
 
 export interface ITabsRenderOptions {
     prepare?: () => void;

@@ -61,13 +61,12 @@ import {dragOverScroll} from "../boot/globalEvent/dragover";
 import {
     clearDocumentTabMovePreview,
     clearTabDragPreview,
-    clearTabHoverSwitch,
     findDefaultTabNextId,
     findNextTabId,
     getDocumentTabMovePosition,
-    reorderTabItems,
-    scheduleTabHoverSwitch
+    reorderTabItems
 } from "./tabDrag";
+import {clearTabHoverSwitch, scheduleTabHoverSwitch} from "../util/tabHoverSwitch";
 import {parseDocumentTreeDragData} from "../util/fileTreeMove";
 import {pathPosix} from "../util/pathName";
 import {flushDocumentTitleBeforeClose} from "../protyle/header/documentTitleClose";

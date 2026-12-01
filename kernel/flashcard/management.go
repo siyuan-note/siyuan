@@ -23,6 +23,7 @@ const (
 	CardActionSetFlag     = "setFlag"
 	CardActionSetPreset   = "setPreset"
 	CardActionSetPriority = "setPriority"
+	CardActionEditLater   = "editLater"
 )
 
 // CardManagementRequest 描述一个可以批量、安全重试的单卡管理操作。
@@ -58,7 +59,7 @@ type CardManagementResult struct {
 	Events []Event                `json:"events"`
 }
 
-// ManageCards 原子执行暂停、埋藏、重置、改期、旗标、预设或优先级操作。
+// ManageCards 原子执行暂停、埋藏、重置、改期、旗标、预设、优先级或稍后编辑操作。
 func (store *Store) ManageCards(ctx context.Context, request CardManagementRequest) (CardManagementResult, error) {
 	store.mu.Lock()
 	defer store.mu.Unlock()
@@ -191,7 +192,7 @@ func (request *CardManagementRequest) validate() error {
 		seen[cardID] = struct{}{}
 	}
 	switch request.Action {
-	case CardActionSuspend, CardActionResume, CardActionUnbury, CardActionReset:
+	case CardActionSuspend, CardActionResume, CardActionUnbury, CardActionReset, CardActionEditLater:
 	case CardActionBury:
 		if request.BuriedUntil <= request.ChangedAt || strings.TrimSpace(request.Reason) == "" {
 			return errors.New("burying a flashcard requires a future time and reason")
@@ -269,6 +270,12 @@ func applyCardManagementAction(card *Card, state *ReviewState, request CardManag
 		return true, false, nil
 	case CardActionSetPriority:
 		card.PriorityOverride = request.Priority
+		return true, false, nil
+	case CardActionEditLater:
+		if card.EditLater != nil {
+			return false, false, nil
+		}
+		card.EditLater = &CardEditLater{UpdatedAt: request.ChangedAt}
 		return true, false, nil
 	default:
 		return false, false, fmt.Errorf("unsupported flashcard management action [%s]", request.Action)

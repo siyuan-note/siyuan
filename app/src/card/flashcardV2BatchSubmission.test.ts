@@ -117,6 +117,55 @@ test("selection refresh and batch menu cannot bypass a pending request", () => {
     assert.match(source, /if \(type === "batchMenu"\) \{\s+if \(owner.batchPending\) \{ return; \}/);
 });
 
+test("marking selected cards for later editing uses the same atomic batch submission", async () => {
+    const h = harness();
+    h.context.batchAction = "editLater";
+    h.selectedCardIDs.delete("b");
+    h.apply();
+    assert.equal(h.requests.length, 1);
+    assert.equal(h.requests[0].payload.action, "editLater");
+    assert.deepEqual(Array.from(h.requests[0].payload.cardIDs as string[]), ["a"]);
+    h.requests[0].complete(true);
+    await tick();
+    assert.equal(h.refreshed(), 1);
+});
+
+test("desktop right-click opens the batch menu only on a selected card", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const start = source.indexOf('management.addEventListener("contextmenu"');
+    const end = source.indexOf('management.addEventListener("keydown"', start);
+    const snippet = transpileModule(source.slice(start, end), {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    let openCount = 0;
+    let rightClick: (input: unknown) => void;
+    let prevented = 0;
+    const owner: {batchPending?: symbol} = {};
+    const button = {};
+    runInNewContext(snippet, {
+        owner, listenerOptions: {}, isMobile: () => false, selectedCardIDs: new Set(["selected"]),
+        management: {addEventListener: (_type: string, handler: typeof rightClick) => { rightClick = handler; }},
+        dialog: {element: {querySelector: () => button}},
+        openBatchMenu: (target: object, position: {x: number, y: number}) => {
+            assert.equal(target, button);
+            assert.equal(position.x, 10);
+            assert.equal(position.y, 20);
+            openCount++;
+        },
+    });
+    const event = (id: string) => ({target: {closest: () => ({dataset: {id}})}, clientX: 10, clientY: 20,
+        preventDefault: () => { prevented++; }, stopPropagation() {}});
+    rightClick(event("unselected"));
+    assert.equal(prevented, 0);
+    rightClick(event("selected"));
+    assert.equal(prevented, 1);
+    assert.equal(openCount, 1);
+    owner.batchPending = Symbol();
+    rightClick(event("selected"));
+    assert.equal(prevented, 1);
+    assert.equal(openCount, 1);
+});
+
 test("a page rebind keeps the owner lock then refreshes the latest live page on success", async () => {
     const h = harness();
     let latestControls = 0;

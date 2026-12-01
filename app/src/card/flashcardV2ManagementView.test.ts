@@ -229,7 +229,7 @@ test("management reuses its dialog and keeps grouped actions behind the explicit
     assert.match(management, /owner\.dialog\.element\.querySelector\("\.card__v2-management"\)\.outerHTML = content/);
     assert.match(management, /if \(!isCurrent\(\)\) \{ return; \}/);
     const reload = management.slice(management.indexOf("const reloadPage ="),
-        management.indexOf("owner.membershipSubmission ||=", management.indexOf("const reloadPage =")));
+        management.indexOf("const openBatchMenu =", management.indexOf("const reloadPage =")));
     assert.match(reload, /owner\.view\.refresh\(\)/);
     assert.doesNotMatch(reload, /signal\.aborted/);
     assert.doesNotMatch(management, /<select data-type="batchAction"/);
@@ -275,7 +275,7 @@ test("batch reset waits for confirmation and only submits cards selected on the 
 test("an open batch menu cannot mutate controls after its page has been replaced", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf("const option = (value: string, label: string): IMenu");
-    const end = source.indexOf("                    toggleMenu(", start);
+    const end = source.indexOf("                toggleMenu(", start);
     const script = transpileModule(`let batchAction = ""; ${source.slice(start, end)}\noption("reset", "Reset");`, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;

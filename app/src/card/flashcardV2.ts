@@ -1357,6 +1357,7 @@ const openFlashcardV2CardHistory = (cardID: string) => {
         resume: window.siyuan.languages.continueReview1,
         bury: window.siyuan.languages.flashcardBury,
         unbury: window.siyuan.languages.flashcardUnbury,
+        editLater: window.siyuan.languages.flashcardEditLater,
     };
     const load = (nextOffset: number) => {
         previous.disabled = true;
@@ -2618,6 +2619,52 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 owner.view.refresh();
             };
+            const openBatchMenu = (target: HTMLButtonElement, position?: {x: number, y: number}) => {
+                const lang = window.siyuan.languages;
+                const option = (value: string, label: string): IMenu => ({
+                    label, type: "submenu", checked: batchAction === value,
+                    click: () => {
+                        if (listenerOptions.signal.aborted || owner.batchPending) { return; }
+                        batchAction = value;
+                        target.textContent = label;
+                        refreshSelection();
+                    },
+                });
+                toggleMenu({target, build: (_menu, session) => {
+                    const menu = new Menu();
+                    menu.element.classList.add("b3-menu--compact-icons");
+                    menu.addItem(option("tags", lang.tag));
+                    menu.addItem(option("editLater", lang.flashcardEditLater));
+                    menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet));
+                    menu.addItem({label: lang.flashcardReviewState, submenu: [
+                        option("suspend", lang.flashcardSuspendUntilResumed), option("resume", lang.flashcardResumeReview),
+                        option("bury", lang.flashcardBury), option("unbury", lang.flashcardUnbury),
+                    ]});
+                    menu.addItem({label: lang.setDueTime, submenu: [
+                        option("setDue", lang.setDueTime), option("reset", lang.reset),
+                    ]});
+                    menu.addItem({label: lang.flashcardFlag, submenu: Array.from({length: 8}, (_, flag) =>
+                        option("setFlag:" + flag, flashcardV2FlagLabel(flag, flagDefinitions)))});
+                    menu.addItem({label: lang.flashcardPreset, submenu: [option("setPreset:", lang.default),
+                        ...managementOptions.presets.map(preset => option("setPreset:" + preset.id, preset.name))]});
+                    menu.addItem({label: lang.flashcardPriority, submenu: ["", "exam", "learning", "retaining", "paused"]
+                        .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
+                    if (isMobile()) {
+                        session.show(() => menu.fullscreen());
+                    } else {
+                        const rect = target.getBoundingClientRect();
+                        session.show(() => menu.open(position || {x: rect.left, y: rect.bottom}));
+                    }
+                }});
+            };
+            management.addEventListener("contextmenu", (event) => {
+                const row = (event.target as Element).closest<HTMLElement>(".card__v2-managed-card");
+                if (isMobile() || !row || !selectedCardIDs.has(row.dataset.id) || owner.batchPending) { return; }
+                event.preventDefault();
+                event.stopPropagation();
+                const button = dialog.element.querySelector<HTMLButtonElement>('[data-type="batchMenu"]');
+                openBatchMenu(button, {x: event.clientX, y: event.clientY});
+            }, listenerOptions);
             management.addEventListener("keydown", (event) => {
                 if (event.isComposing) { return; }
                 if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -2873,41 +2920,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 if (type === "batchMenu") {
                     if (owner.batchPending) { return; }
-                    const lang = window.siyuan.languages;
-                    const option = (value: string, label: string): IMenu => ({
-                        label, type: "submenu", checked: batchAction === value,
-                        click: () => {
-                            if (listenerOptions.signal.aborted || owner.batchPending) { return; }
-                            batchAction = value;
-                            target.textContent = label;
-                            refreshSelection();
-                        },
-                    });
-                    toggleMenu({target, build: (_menu, session) => {
-                        const menu = new Menu();
-                        menu.element.classList.add("b3-menu--compact-icons");
-                        menu.addItem(option("tags", lang.tag));
-                        menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet));
-                        menu.addItem({label: lang.flashcardReviewState, submenu: [
-                            option("suspend", lang.flashcardSuspendUntilResumed), option("resume", lang.flashcardResumeReview),
-                            option("bury", lang.flashcardBury), option("unbury", lang.flashcardUnbury),
-                        ]});
-                        menu.addItem({label: lang.setDueTime, submenu: [
-                            option("setDue", lang.setDueTime), option("reset", lang.reset),
-                        ]});
-                        menu.addItem({label: lang.flashcardFlag, submenu: Array.from({length: 8}, (_, flag) =>
-                            option("setFlag:" + flag, flashcardV2FlagLabel(flag, flagDefinitions)))});
-                        menu.addItem({label: lang.flashcardPreset, submenu: [option("setPreset:", lang.default),
-                            ...managementOptions.presets.map(preset => option("setPreset:" + preset.id, preset.name))]});
-                        menu.addItem({label: lang.flashcardPriority, submenu: ["", "exam", "learning", "retaining", "paused"]
-                            .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
-                        if (isMobile()) {
-                            session.show(() => menu.fullscreen());
-                        } else {
-                            const rect = target.getBoundingClientRect();
-                            session.show(() => menu.open({x: rect.left, y: rect.bottom}));
-                        }
-                    }});
+                    openBatchMenu(target as HTMLButtonElement);
                     return;
                 }
                 if (type === "batchApply") {

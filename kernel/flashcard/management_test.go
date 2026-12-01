@@ -131,6 +131,43 @@ func TestManageCardsRejectsWholeBatchWhenOneCardIsMissing(t *testing.T) {
 	}
 }
 
+func TestManageCardsMarksPendingEditsWithoutOverwritingNotesOrSchedule(t *testing.T) {
+	ctx := context.Background()
+	store, cardID, siblingID, now := editLaterTestCards(t)
+	marked, err := store.SetCardEditLater(ctx, SetCardEditLaterRequest{
+		OperationID: "mark-one", CardID: cardID, Enabled: true, Note: "Keep this note", ChangedAt: now + 1,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, found, err := store.Projection().CurrentEntity(ctx, EntityReviewState, siblingID)
+	if err != nil || !found {
+		t.Fatalf("review state missing: found=%v err=%v", found, err)
+	}
+	request := CardManagementRequest{
+		OperationID: "mark-batch", CardIDs: []string{cardID, siblingID}, Action: CardActionEditLater, ChangedAt: now + 2,
+	}
+	result, err := store.ManageCards(ctx, request)
+	if err != nil || len(result.Cards) != 1 || len(result.States) != 0 {
+		t.Fatalf("mark batch: result=%#v err=%v", result, err)
+	}
+	if pending := result.Cards[siblingID].EditLater; pending == nil || pending.Note != "" || pending.UpdatedAt != request.ChangedAt {
+		t.Fatalf("new pending edit is incorrect: %#v", pending)
+	}
+	current, found, err := store.Projection().CurrentEntity(ctx, EntityCard, cardID)
+	if err != nil || !found || current.RevisionID != marked.RevisionID {
+		t.Fatalf("existing note revision changed: current=%#v err=%v", current, err)
+	}
+	after, found, err := store.Projection().CurrentEntity(ctx, EntityReviewState, siblingID)
+	if err != nil || !found || after.RevisionID != before.RevisionID {
+		t.Fatalf("marking changed the review state: current=%#v err=%v", after, err)
+	}
+	retry, err := store.ManageCards(ctx, request)
+	if err != nil || retry.Batch.BatchID != result.Batch.BatchID {
+		t.Fatalf("retry created a second batch: result=%#v err=%v", retry, err)
+	}
+}
+
 func TestDeleteReviewSetPreservesCardsAndCompletedSessionHistory(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

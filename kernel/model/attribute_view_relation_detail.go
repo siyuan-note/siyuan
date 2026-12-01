@@ -158,6 +158,10 @@ func (tx *Transaction) prepareRelationDetailOperations() error {
 }
 
 func resolveAttributeViewRelationScope(context *AttributeViewRelationContext, blockID, targetID string, requireEnabled bool) (*attributeViewRelationScope, error) {
+	return (*Transaction)(nil).readRelationScope(context, blockID, targetID, requireEnabled)
+}
+
+func (tx *Transaction) readRelationScope(context *AttributeViewRelationContext, blockID, targetID string, requireEnabled bool) (*attributeViewRelationScope, error) {
 	if context == nil || !ast.IsNodeIDPattern(context.SourceAvID) || !ast.IsNodeIDPattern(context.SourceItemID) || !ast.IsNodeIDPattern(context.RelationKeyID) {
 		return nil, errors.New("invalid database relation context")
 	}
@@ -209,7 +213,11 @@ func resolveAttributeViewRelationScope(context *AttributeViewRelationContext, bl
 		return nil, av.ErrViewNotFound
 	}
 	ret := &attributeViewRelationScope{source: source, target: target, key: key, boxID: boxID, itemIDs: []string{}}
-	if value := source.GetValue(key.ID, context.SourceItemID); value != nil && value.Relation != nil {
+	value, err := globalRelationCell(tx, source, key.ID, context.SourceItemID)
+	if err != nil {
+		return nil, err
+	}
+	if value != nil && value.Relation != nil {
 		ret.itemIDs = append(ret.itemIDs, value.Relation.BlockIDs...)
 	}
 	return ret, nil

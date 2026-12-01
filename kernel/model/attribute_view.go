@@ -3948,6 +3948,10 @@ func getAttributeViewBacklinkTargets(nodeID, avID, itemID, valueID string) (ret 
 }
 
 func GetAttributeViewItemKeys(avID, itemID, valueID string, executions ...*templatehttp.Execution) (ret []*BlockAttributeViewKeys) {
+	return GetAttributeViewItemKeysForAccess(avID, itemID, valueID, true, executions...)
+}
+
+func GetAttributeViewItemKeysForAccess(avID, itemID, valueID string, live bool, executions ...*templatehttp.Execution) (ret []*BlockAttributeViewKeys) {
 	waitForSyncingStorages()
 
 	ret = []*BlockAttributeViewKeys{}
@@ -3971,15 +3975,19 @@ func GetAttributeViewItemKeys(avID, itemID, valueID string, executions ...*templ
 	if item == nil || item.Block == nil {
 		return
 	}
-	if err = projectGlobalAttributes(attrView, !item.IsDetached, item.Block.ID); err != nil {
-		return
+	if live {
+		if err = sql.ProjectGlobalAttributes(attrView, !item.IsDetached, item.Block.ID); err != nil {
+			return
+		}
 	}
 	writable := !attrView.HasGlobalAttributes()
 	view, err := getRenderAttributeViewView(attrView, "", "", "", writable)
 	if nil != err {
 		return
 	}
-	viewable := sql.RenderViewItemWithContext(attrView, view, itemID, attributeViewItemHTTPContext(executions))
+	context := attributeViewItemHTTPContext(executions)
+	context.ReadGlobalAttributes = live
+	viewable := sql.RenderViewItemWithContext(attrView, view, itemID, context)
 	collection, ok := viewable.(av.Collection)
 	if !ok {
 		return
@@ -4007,10 +4015,31 @@ func GetAttributeViewItemKeys(avID, itemID, valueID string, executions ...*templ
 }
 
 func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execution) (ret []*BlockAttributeViewKeys) {
+	return getBlockAttributeViewKeys(nodeID, nil, "", false, true, executions...)
+}
+
+func GetBlockAttributeViewKeysInNotebook(nodeID, notebook string, live bool, executions ...*templatehttp.Execution) ([]*BlockAttributeViewKeys, error) {
+	if notebook == "" {
+		return getBlockAttributeViewKeys(nodeID, nil, "", false, live, executions...), nil
+	}
+	attrs, err := BlockAttributesInNotebook([]string{nodeID}, notebook)
+	if err != nil {
+		return nil, err
+	}
+	box := ""
+	if IsEncryptedBox(notebook) {
+		box = notebook
+	}
+	return getBlockAttributeViewKeys(nodeID, attrs[nodeID], box, true, live, executions...), nil
+}
+
+func getBlockAttributeViewKeys(nodeID string, attrs map[string]string, box string, exact, live bool, executions ...*templatehttp.Execution) (ret []*BlockAttributeViewKeys) {
 	waitForSyncingStorages()
 
 	ret = []*BlockAttributeViewKeys{}
-	attrs := sql.GetBlockAttrs(nodeID)
+	if !exact {
+		attrs = sql.GetBlockAttrs(nodeID)
+	}
 	avs := attrs[av.NodeAttrNameAvs]
 	if "" == avs {
 		return
@@ -4022,7 +4051,11 @@ func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execut
 		attrView := cachedAttrViews[avID]
 		if nil == attrView {
 			var err error
-			attrView, err = av.ParseAttributeView(avID)
+			if exact {
+				attrView, err = av.ParseAttributeViewWithStorageContext(avID, box)
+			} else {
+				attrView, err = av.ParseAttributeView(avID)
+			}
 			if nil == attrView {
 				logging.LogErrorf("parse attribute view [%s] failed: %s", avID, err)
 				continue
@@ -4033,7 +4066,9 @@ func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execut
 		if !attrView.ExistBoundBlock(nodeID) {
 			// 比如剪切后粘贴，块 ID 会变，但是属性还在块上，这里做一次数据订正
 			// Auto verify the database name when clicking the block superscript icon https://github.com/siyuan-note/siyuan/issues/10861
-			unbindBlockAv(nil, avID, nodeID)
+			if !exact {
+				unbindBlockAv(nil, avID, nodeID)
+			}
 			return
 		}
 
@@ -4043,8 +4078,10 @@ func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execut
 		}
 
 		itemID := blockVal.BlockID
-		if err := projectGlobalAttributes(attrView, true, nodeID); err != nil {
-			continue
+		if live {
+			if err := sql.ProjectGlobalAttributes(attrView, true, nodeID); err != nil {
+				continue
+			}
 		}
 		writable := !attrView.HasGlobalAttributes()
 		view, err := getRenderAttributeViewView(attrView, "", "", nodeID, writable)
@@ -4052,7 +4089,9 @@ func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execut
 			continue
 		}
 
-		viewable := sql.RenderViewItemWithContext(attrView, view, itemID, attributeViewItemHTTPContext(executions))
+		context := attributeViewItemHTTPContext(executions)
+		context.ReadGlobalAttributes = live
+		viewable := sql.RenderViewItemWithContext(attrView, view, itemID, context)
 		collection, ok := viewable.(av.Collection)
 		if !ok {
 			continue
@@ -4069,12 +4108,21 @@ func GetBlockAttributeViewKeys(nodeID string, executions ...*templatehttp.Execut
 			return sorts[keyValues[i].Key.ID] < sorts[keyValues[j].Key.ID]
 		})
 
-		blockIDs := treenode.GetMirrorAttrViewBlockIDs(avID)
+		var blockIDs []string
+		if exact {
+			for id := range treenode.GetBlockTreesInBox(av.GetBlockRelsInBox(box)[avID], box) {
+				blockIDs = append(blockIDs, id)
+			}
+		} else {
+			blockIDs = treenode.GetMirrorAttrViewBlockIDs(avID)
+		}
 		if 1 > len(blockIDs) {
 			// 老数据兼容处理
-			boxID := ""
-			if tree, _ := LoadTreeByBlockID(nodeID); tree != nil {
-				boxID = tree.Box
+			boxID := box
+			if !exact {
+				if tree, _ := LoadTreeByBlockID(nodeID); tree != nil {
+					boxID = tree.Box
+				}
 			}
 			avBts := treenode.GetBlockTreesByTypeInBox("av", boxID)
 			for _, avBt := range avBts {
@@ -4561,8 +4609,13 @@ func GetCurrentAttributeViewImages(c *gin.Context, avID, blockID, viewID, query,
 	}
 
 	cachedAttrViews := map[string]*av.AttributeView{}
-	rollupFurtherCollections := sql.GetFurtherCollections(attrView, cachedAttrViews)
-	table := getAttrViewTable(attrView, imageView, query)
+	context := sql.NewAttributeViewRenderContext()
+	context.ReadGlobalAttributes = !IsReadOnlyRoleContext(c)
+	table := getAttrViewTable(attrView, imageView, query, context)
+	rollupFurtherCollections := sql.GetFurtherCollectionsWithContext(attrView, cachedAttrViews, context)
+	if context.GlobalAttributeError != nil {
+		return nil, context.GlobalAttributeError
+	}
 	av.FilterWithContext(table, attrView, rollupFurtherCollections, cachedAttrViews, filterContext)
 	av.Sort(table, attrView)
 	if IsReadOnlyRoleContext(c) {
@@ -8707,11 +8760,20 @@ func updateAttributeViewValue0(tx *Transaction, attrView *av.AttributeView, keyI
 	}
 	updatedVal := val
 	// 文本、位置和主键值先在副本上合并和校验，避免校验失败污染原值，并保留部分更新语义。
-	if av.KeyTypeText == valueType || av.KeyTypeBlock == valueType || av.KeyTypeLocation == valueType {
+	if av.KeyTypeText == valueType || av.KeyTypeBlock == valueType || av.KeyTypeLocation == valueType || keyValues.Key.GlobalID != "" {
 		updatedVal = val.Clone()
 		if nil == updatedVal {
 			err = fmt.Errorf("clone attribute view text value [%s] failed", valueID)
 			return
+		}
+	}
+	if keyValues.Key.GlobalID != "" && (valueType == av.KeyTypeSelect || valueType == av.KeyTypeMSelect) {
+		var patch map[string]json.RawMessage
+		if err = json.Unmarshal(data, &patch); err != nil {
+			return nil, err
+		}
+		if _, present := patch["mSelect"]; present {
+			updatedVal.MSelect = nil
 		}
 	}
 	if err = gulu.JSON.UnmarshalJSON(data, updatedVal); err != nil {
@@ -8773,6 +8835,19 @@ func updateAttributeViewValue0(tx *Transaction, attrView *av.AttributeView, keyI
 		}
 		if err = prepareAttributeViewPrimaryRich(tx, updatedVal, val, data, boxID); err != nil {
 			return
+		}
+	}
+	if blockVal.IsDetached && keyValues.Key.GlobalID != "" && (valueType == av.KeyTypeSelect || valueType == av.KeyTypeMSelect) {
+		catalog, readErr := av.ReadGlobalAttributeCatalog(attrView.GlobalAttributeStorageBox())
+		if readErr != nil {
+			return nil, readErr
+		}
+		field := av.GlobalAttributeFieldByID(&catalog, keyValues.Key.GlobalID)
+		if field == nil {
+			return nil, av.ErrKeyNotFound
+		}
+		if err = av.ResolveGlobalOptions(field, updatedVal, false); err != nil {
+			return nil, err
 		}
 	}
 	if updatedVal != val {

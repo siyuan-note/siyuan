@@ -250,7 +250,7 @@ export const openFileWechatNotify = (id: string, notebookId: string) => {
     });
 };
 
-export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmark", protyle?: IProtyle) => {
+export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmark", protyle?: IProtyle, box = protyle?.notebookId) => {
     /// #if MOBILE
     // 属性抽屉先结束编辑焦点，等待软键盘收起后展开。
     (document.activeElement as HTMLElement)?.blur();
@@ -263,7 +263,7 @@ export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmar
     let ghostProtyle: Protyle;
     if (!protyle) {
         getAllEditor().find(item => {
-            if (attrs.id === item.protyle.block.rootID) {
+            if (attrs.id === item.protyle.block.rootID && (!box || box === item.protyle.notebookId)) {
                 protyle = item.protyle;
                 return true;
             }
@@ -271,6 +271,7 @@ export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmar
         if (!protyle) {
             ghostProtyle = new Protyle(window.siyuan.ws.app, document.createElement("div"), {
                 blockId: attrs.id,
+                notebookId: box,
             });
         }
     }
@@ -449,7 +450,7 @@ export const openFileAttr = (attrs: Record<string, string>, focusName = "bookmar
                         }
                         if (item.dataset.type === "global") {
                             void import("../attributes/panel").then(({renderGlobalPanel}) =>
-                                renderGlobalPanel(item, attrs.id, protyle || ghostProtyle.protyle, readonly));
+                                renderGlobalPanel(item, attrs.id, protyle || ghostProtyle.protyle, readonly, box));
                         }
                         item.classList.remove("fn__none");
                     } else {
@@ -571,7 +572,7 @@ export const openAttr = (nodeElement: Element, focusName = "bookmark", protyle: 
         return;
     }
     const id = nodeElement.getAttribute("data-node-id");
-    fetchPost("/api/attr/getBlockAttrs", {id}, (response) => {
+    fetchPost("/api/attr/getBlockAttrs", {id, box: protyle.notebookId}, (response) => {
         openFileAttr(response.data, focusName, protyle);
     });
 };

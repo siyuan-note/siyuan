@@ -882,7 +882,7 @@ func GetHeadingDeleteTransaction(id string) (transaction *Transaction, err error
 			op.PreviousID = n.Previous.ID
 		}
 		op.Action = "insert"
-		op.Data = luteEngine.RenderNodeBlockDOM(cleanRenderNode(n, false))
+		op.Data = renderCleanBlockDOM(n, luteEngine, false, nil)
 		if hiddenNodes[n.ID] {
 			op.Context = map[string]any{"ignoreProcess": "true"}
 		}
@@ -920,7 +920,7 @@ func GetHeadingInsertTransaction(id string) (transaction *Transaction, err error
 		op := &Operation{Context: map[string]any{"ignoreProcess": "true"}}
 		op.ID = n.ID
 		op.Action = "insert"
-		op.Data = luteEngine.RenderNodeBlockDOM(cleanRenderNode(n, false))
+		op.Data = renderCleanBlockDOM(n, luteEngine, false, nil)
 		transaction.DoOperations = append(transaction.DoOperations, op)
 
 		op = &Operation{}
@@ -1143,7 +1143,7 @@ func buildHeadingLevelTransaction(headings, foldedHeadings []*ast.Node, diff int
 		op := &Operation{}
 		op.ID = c.ID
 		op.Action = "update"
-		op.Data = luteEngine.RenderNodeBlockDOM(cleanRenderNode(c, false))
+		op.Data = renderCleanBlockDOM(c, luteEngine, false, nil)
 		transaction.UndoOperations = append(transaction.UndoOperations, op)
 
 		c.HeadingLevel += diff
@@ -1156,7 +1156,7 @@ func buildHeadingLevelTransaction(headings, foldedHeadings []*ast.Node, diff int
 		op = &Operation{}
 		op.ID = c.ID
 		op.Action = "update"
-		op.Data = luteEngine.RenderNodeBlockDOM(cleanRenderNode(c, false))
+		op.Data = renderCleanBlockDOM(c, luteEngine, false, nil)
 		transaction.DoOperations = append(transaction.DoOperations, op)
 	}
 	for _, heading := range foldedHeadings {

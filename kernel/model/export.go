@@ -184,11 +184,19 @@ func ExportAv2CSV(avID, blockID string) (zipPath string, err error) {
 		}
 
 		name := util.FilterFileName(getAttrViewName(attrView))
-		table := getAttrViewTable(attrView, view, "")
+		renderContext := sql.NewAttributeViewRenderContext()
+		renderContext.ReadGlobalAttributes = true
+		table := getAttrViewTable(attrView, view, "", renderContext)
+		if renderContext.GlobalAttributeError != nil {
+			return renderContext.GlobalAttributeError
+		}
 
 		// 遵循视图过滤和排序规则 Use filtering and sorting of current view settings when exporting database blocks https://github.com/siyuan-note/siyuan/issues/10474
 		cachedAttrViews := map[string]*av.AttributeView{}
-		rollupFurtherCollections := sql.GetFurtherCollections(attrView, cachedAttrViews)
+		rollupFurtherCollections := sql.GetFurtherCollectionsWithContext(attrView, cachedAttrViews, renderContext)
+		if renderContext.GlobalAttributeError != nil {
+			return renderContext.GlobalAttributeError
+		}
 		filterContext, contextErr := resolveAttributeViewFilterContext(attrView, view, blockID)
 		if nil != contextErr {
 			return contextErr
@@ -3967,11 +3975,19 @@ func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree
 			return ast.WalkContinue
 		}
 
-		table := getAttrViewTable(attrView, view, "")
+		renderContext := sql.NewAttributeViewRenderContext()
+		renderContext.ReadGlobalAttributes = exportOpts.AVPublishFilter == nil
+		table := getAttrViewTable(attrView, view, "", renderContext)
+		if attrViewRichErr = renderContext.GlobalAttributeError; attrViewRichErr != nil {
+			return ast.WalkStop
+		}
 
 		// 遵循视图过滤和排序规则 Use filtering and sorting of current view settings when exporting database blocks https://github.com/siyuan-note/siyuan/issues/10474
 		cachedAttrViews := map[string]*av.AttributeView{}
-		rollupFurtherCollections := sql.GetFurtherCollections(attrView, cachedAttrViews)
+		rollupFurtherCollections := sql.GetFurtherCollectionsWithContext(attrView, cachedAttrViews, renderContext)
+		if attrViewRichErr = renderContext.GlobalAttributeError; attrViewRichErr != nil {
+			return ast.WalkStop
+		}
 		filterContext, contextErr := resolveAttributeViewFilterContext(attrView, view, n.ID)
 		if nil != contextErr {
 			logging.LogErrorf("resolve attribute view [%s] filter context failed: %s", avID, contextErr)
@@ -5247,7 +5263,14 @@ func exportRefTreesWithConfig(tree *parse.Tree, defBlockIDs *[]string, retTrees 
 	*defBlockIDs = gulu.Str.RemoveDuplicatedElem(*defBlockIDs)
 }
 
-func getAttrViewTable(attrView *av.AttributeView, view *av.View, query string) (ret *av.Table) {
+func getAttrViewTable(attrView *av.AttributeView, view *av.View, query string, context *sql.AttributeViewRenderContext) (ret *av.Table) {
+	if context.ReadGlobalAttributes {
+		if err := sql.ProjectGlobalAttributes(attrView, true, ""); err != nil {
+			context.GlobalAttributeError = err
+			return nil
+		}
+	}
+	defer context.PushTemplateErrors()
 	switch view.LayoutType {
 	case av.LayoutTypeList, av.LayoutTypeCalendar:
 		// 复用行列导出，读取各布局的字段顺序和显隐设置。
@@ -5264,7 +5287,7 @@ func getAttrViewTable(attrView *av.AttributeView, view *av.View, query string) (
 	}
 
 	depth := 1
-	ret = sql.RenderAttributeViewTable(attrView, view, query, &depth, map[string]*av.AttributeView{}, false)
+	ret = sql.RenderAttributeViewTableWithContext(attrView, view, query, &depth, map[string]*av.AttributeView{}, false, context)
 	return
 }
 

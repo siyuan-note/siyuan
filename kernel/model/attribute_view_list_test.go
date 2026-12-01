@@ -144,7 +144,7 @@ func TestAttributeViewListRenderAndExport(t *testing.T) {
 	}
 	// 导出读取列表布局字段，不能改写保留的表格字段设置。
 	before := append([]*av.ViewTableColumn(nil), view.Table.Columns...)
-	table := getAttrViewTable(attrView, view, "")
+	table := getAttrViewTable(attrView, view, "", sql.NewAttributeViewRenderContext())
 	if len(table.Columns) != 2 || !table.Columns[1].Hidden || !reflect.DeepEqual(before, view.Table.Columns) {
 		t.Fatal("export changed layout fields or lost list visibility")
 	}

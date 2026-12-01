@@ -24,7 +24,9 @@ type GlobalAttributeField struct {
 	Name      string `json:"name"`
 	Type      string `json:"type" api:"enum=text|number|date|select|mSelect|url|email|phone|location|mAsset|template|created|updated|checkbox|relation|rollup"`
 	// attribute 将文本字段映射到原有块属性。空值使用字段 ID 对应的块属性。
-	Attribute       string                  `json:"attribute,omitempty" api:"optional"`
+	Attribute string `json:"attribute,omitempty" api:"optional"`
+	// LegacyOptions 记录旧版游离行曾使用的选项名称，以便从旧数据恢复稳定 ID。
+	LegacyOptions   map[string]string       `json:"legacyOptions,omitempty" api:"optional"`
 	Options         []GlobalAttributeOption `json:"options,omitempty" api:"optional"`
 	Template        string                  `json:"template,omitempty" api:"optional"`
 	TargetAVID      string                  `json:"targetAVID,omitempty" api:"optional"`
@@ -53,6 +55,7 @@ type SetGlobalAttributeCatalogRequest struct {
 }
 
 type GlobalAttributeBindingRequest struct {
+	Box     string `json:"box,omitempty" api:"optional"`
 	BlockID string `json:"blockID"`
 	AvID    string `json:"avID"`
 	ItemID  string `json:"itemID"`

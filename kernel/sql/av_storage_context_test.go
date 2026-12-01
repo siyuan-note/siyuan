@@ -35,7 +35,7 @@ func TestRelatedAttributeViewCacheHonorsStorageContext(t *testing.T) {
 		}
 		cached := map[string]*av.AttributeView{target.ID: stale}
 		av.SetAVBoxID(target.ID, ast.NewNodeID())
-		got := loadRelatedAttributeView(source, target.ID, cached)
+		got := loadRelatedAttributeView(source, target.ID, cached, NewAttributeViewRenderContext())
 		av.SetAVBoxID(target.ID, "")
 		if got == nil || got.Name != target.Name || got == stale {
 			t.Fatal("foreign or unscoped cached target escaped exact storage boundary")
@@ -45,7 +45,7 @@ func TestRelatedAttributeViewCacheHonorsStorageContext(t *testing.T) {
 		}
 	}
 	missing := ast.NewNodeID()
-	if got := loadRelatedAttributeView(source, missing, map[string]*av.AttributeView{missing: {ID: missing, Name: "foreign"}}); got != nil {
+	if got := loadRelatedAttributeView(source, missing, map[string]*av.AttributeView{missing: {ID: missing, Name: "foreign"}}, NewAttributeViewRenderContext()); got != nil {
 		t.Fatal("missing exact dependency fell back to cached foreign object")
 	}
 }

@@ -63,12 +63,36 @@ export const valueEditor = (parent: HTMLElement, field: AttributeField, raw: str
         };
     }
     if (field.type === "date") {
-        const format = (value: number, set: boolean) => set ? dayjs(value).format("YYYY-MM-DDTHH:mm") : "";
-        const start = label(lang.date, textControl(format(data?.content, data?.isNotEmpty), "datetime-local"));
-        const end = label(lang.endDate, textControl(format(data?.content2, data?.isNotEmpty2), "datetime-local"));
-        return () => start.value ? JSON.stringify({...data, content: dayjs(start.value).valueOf(), isNotEmpty: true,
-            content2: end.value ? dayjs(end.value).valueOf() : 0, isNotEmpty2: Boolean(end.value), hasEndDate: Boolean(end.value),
-            isNotTime: false}) : "";
+        const time = label(lang.includeTime, textControl("", "checkbox"));
+        time.className = "b3-switch";
+        time.checked = data ? !data.isNotTime : false;
+        const format = (stamp: number, set: boolean, timed: boolean) => set ?
+            dayjs(stamp).format(timed ? "YYYY-MM-DDTHH:mm:ss.SSS" : "YYYY-MM-DD") : "";
+        const start = label(lang.date, textControl(""));
+        const end = label(lang.endDate, textControl(""));
+        const display = (input: HTMLInputElement, stamp: number, set: boolean) => {
+            input.type = time.checked ? "datetime-local" : "date";
+            input.step = time.checked ? "0.001" : "1";
+            input.value = format(stamp, set, time.checked);
+            return input.value;
+        };
+        const initialStart = display(start, data?.content, data?.isNotEmpty);
+        const initialEnd = display(end, data?.content2, data?.isNotEmpty2);
+        time.onchange = () => {
+            for (const input of [start, end]) {
+                display(input, dayjs(input.value).valueOf(), Boolean(input.value));
+            }
+        };
+        return () => {
+            if (!start.value) return "";
+            const sameMode = Boolean(data) && time.checked === !data.isNotTime;
+            if (sameMode && start.value === initialStart && end.value === initialEnd) return raw;
+            return JSON.stringify({...data,
+                content: sameMode && start.value === initialStart ? data.content : dayjs(start.value).valueOf(), isNotEmpty: true,
+                content2: sameMode && end.value === initialEnd ? data.content2 : end.value ? dayjs(end.value).valueOf() : 0,
+                isNotEmpty2: Boolean(end.value), hasEndDate: sameMode && end.value === initialEnd ? data.hasEndDate : Boolean(end.value),
+                isNotTime: !time.checked});
+        };
     }
     if (field.type === "relation" || field.type === "mAsset") {
         const input = document.createElement("textarea");
@@ -102,11 +126,11 @@ export const valueEditor = (parent: HTMLElement, field: AttributeField, raw: str
     };
 };
 
-export const setGlobalBlockAttrs = async (protyle: IProtyle, changes: {id: string, before: Record<string, string>, after: Record<string, string>}[], fieldID?: string) => {
+export const setGlobalBlockAttrs = async (protyle: IProtyle, changes: {id: string, box?: string, before: Record<string, string>, after: Record<string, string>}[], fieldID?: string) => {
     if (!changes.length) return;
     const ops = (key: "before" | "after"): IOperation[] => changes.map(change => ({
         action: "setAttrs", id: change.id, globalID: fieldID, data: JSON.stringify(change[key]),
-        context: {expectedGlobalAttrs: JSON.stringify(change[key === "before" ? "after" : "before"])},
+        context: {globalAttributeBox: change.box || protyle?.notebookId, expectedGlobalAttrs: JSON.stringify(change[key === "before" ? "after" : "before"])},
     }));
     if (!protyle) {
         const result = await fetchSyncPost("/api/transactions", {reqId: Date.now(), app: Constants.SIYUAN_APPID,
@@ -117,22 +141,22 @@ export const setGlobalBlockAttrs = async (protyle: IProtyle, changes: {id: strin
     await transaction(protyle, ops("after"), ops("before"), {awaitResponse: true});
 };
 
-export const renderGlobalPanel = async (element: HTMLElement, blockID: string, protyle: IProtyle, readonly: boolean) => {
+export const renderGlobalPanel = async (element: HTMLElement, blockID: string, protyle: IProtyle, readonly: boolean, box?: string) => {
     const lang = window.siyuan.languages;
     try {
-        const [catalog, result] = await Promise.all([getCatalog(blockID), fetchSyncPost("/api/attr/getBlockAttrs", {id: blockID})]);
+        const [catalog, result] = await Promise.all([getCatalog(blockID, box), fetchSyncPost("/api/attr/getBlockAttrs", {id: blockID, box})]);
         if (result.code !== 0 || !element.isConnected) return;
         const attrs = result.data;
-        const dbResult = attrs["custom-avs"] ? await fetchSyncPost("/api/av/getAttributeViewKeys", {id: blockID}) : undefined;
+        const dbResult = attrs["custom-avs"] ? await fetchSyncPost("/api/av/getAttributeViewKeys", {id: blockID, box}) : undefined;
         const databases = dbResult?.code === 0 && Array.isArray(dbResult.data) ? dbResult.data : [];
         if (!element.isConnected) return;
         const chosen = (attrs[Constants.CUSTOM_SY_GLOBAL_TYPES] || "").split(",").filter(id => catalog.types.some(type => type.id === id));
         const inherited = inheritedFields(catalog, chosen);
-        const reload = () => renderGlobalPanel(element, blockID, protyle, readonly);
+        const reload = () => renderGlobalPanel(element, blockID, protyle, readonly, box);
         const change = async (updated: Record<string, string>, fieldID?: string) => {
             const before = Object.fromEntries(Object.keys(updated).map(name => [name, attrs[name] || ""]));
             try {
-                await setGlobalBlockAttrs(protyle, [{id: blockID, before, after: updated}], fieldID);
+                await setGlobalBlockAttrs(protyle, [{id: blockID, box, before, after: updated}], fieldID);
                 await reload();
             } catch (error) {
                 showMessage(escapeHtmlTextAndAttr(String(error)));
@@ -213,7 +237,7 @@ export const renderGlobalPanel = async (element: HTMLElement, blockID: string, p
         if (!readonly) {
             element.append(makeButton(lang.addAttr, () => void openAttributeLibrary(blockID,
                 field => void change({[pinnedAttribute(field.id)]: "1"}),
-                type => void change({[Constants.CUSTOM_SY_GLOBAL_TYPES]: [...new Set([...chosen, type.id])].join(",")}), reload)));
+                type => void change({[Constants.CUSTOM_SY_GLOBAL_TYPES]: [...new Set([...chosen, type.id])].join(",")}), reload, box)));
         }
     } catch (error) {
         element.textContent = String(error);

@@ -351,10 +351,15 @@ func renderNestedAttributeView(attrView *av.AttributeView, view *av.View, query 
 		return nil, err
 	}
 	context := sql.NewAttributeViewRenderContext()
+	context.ReadGlobalAttributes = options.ScopeFilter == nil && !options.historicalSource
 	context.HTTPPreview = options.HTTPPreview
 	context.TemplateHTTP = options.TemplateHTTP
 	context.TemplateHTTPSourceScope = templateHTTPDatabaseSourceScope(options.TemplateHTTP)
 	defer func() {
+		if context.GlobalAttributeError != nil {
+			ret, err = nil, context.GlobalAttributeError
+			return
+		}
 		if templateErr := context.HTTPTemplateError(); templateErr != nil {
 			ret, err = nil, templateErr
 		}

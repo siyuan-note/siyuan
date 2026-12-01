@@ -31,7 +31,7 @@ func (tx *Transaction) replaceAttributeViewBinding(op *Operation) error {
 		if !tx.isReplay || state.avID != op.AvID || state.before.BlockID != op.PreviousID {
 			return fmt.Errorf("invalid database binding replay")
 		}
-		current, err := tx.readAttributeViewForMutation(state.avID, state.blockID, state.boxID)
+		current, err := tx.readAttributeViewForMutation(state.avID, state.blockID, state.boxID, true)
 		if err != nil {
 			return err
 		}
@@ -74,11 +74,19 @@ func (tx *Transaction) replaceAttributeViewBinding(op *Operation) error {
 			}
 		}
 	}
-	if _, err := avParseView(op.AvID, blockID); err != nil {
+	var box string
+	var err error
+	if _, explicit := op.Context["globalAttributeBox"]; explicit && blockID != "" {
+		box, err = globalAttributeCarrierStorage(blockID, op.Context)
+	} else {
+		_, err = avParseView(op.AvID, blockID)
+		box = av.GetAVBoxID(op.AvID)
+	}
+	if err != nil {
 		return err
 	}
-	state = &attributeViewBindingSnapshot{avID: op.AvID, blockID: blockID, boxID: av.GetAVBoxID(op.AvID)}
-	current, err := tx.readAttributeViewForMutation(op.AvID, blockID, state.boxID)
+	state = &attributeViewBindingSnapshot{avID: op.AvID, blockID: blockID, boxID: box}
+	current, err := tx.readAttributeViewForMutation(op.AvID, blockID, state.boxID, true)
 	if err != nil {
 		return err
 	}
@@ -93,14 +101,14 @@ func (tx *Transaction) replaceAttributeViewBinding(op *Operation) error {
 		desired.Block.ID, desired.Block.RefSubtype = "", ""
 	} else if existing := current.GetBlockValueByBoundID(op.NextID); existing != nil && existing.BlockID != value.BlockID {
 		// 重复绑定仅定位到已有条目，撤销和重做都不能修改两个条目的绑定。
-		node, tree, loadErr := getNodeByBlockID(tx, op.NextID)
+		node, tree, loadErr := globalAttributeNode(tx, op.NextID, state.boxID)
 		if loadErr != nil {
 			return loadErr
 		}
 		if node == nil {
 			return ErrBlockNotFound
 		}
-		if err = validateAttributeViewBinding(current.ID, tree); err != nil {
+		if err = validateAttributeViewBindingInStorage(current.ID, state.boxID, tree); err != nil {
 			return err
 		}
 		state.duplicateItemID = existing.BlockID
@@ -109,7 +117,7 @@ func (tx *Transaction) replaceAttributeViewBinding(op *Operation) error {
 		if err = tx.applyAttributeViewBinding(current, value, desired, state, false, op.Context); err != nil {
 			return err
 		}
-	} else if err = tx.rememberAttributeViewMutationTree(blockID); err != nil {
+	} else if err = tx.rememberAttributeViewTreeInStorage(blockID, state.boxID); err != nil {
 		return err
 	}
 	state.after = value.Clone()
@@ -141,14 +149,14 @@ func (tx *Transaction) applyAttributeViewBinding(current *av.AttributeView, valu
 	}
 	nodes, trees := map[string]*ast.Node{}, map[string]*parse.Tree{}
 	for _, id := range ids {
-		node, tree, err := getNodeByBlockID(tx, id)
+		node, tree, err := globalAttributeNode(tx, id, state.boxID)
 		if err != nil {
 			return err
 		}
 		if node == nil {
 			return ErrBlockNotFound
 		}
-		if err = validateAttributeViewBinding(current.ID, tree); err != nil {
+		if err = validateAttributeViewBindingInStorage(current.ID, state.boxID, tree); err != nil {
 			return err
 		}
 		nodes[id], trees[id] = node, tree
@@ -161,7 +169,7 @@ func (tx *Transaction) applyAttributeViewBinding(current *av.AttributeView, valu
 		}) {
 			continue
 		}
-		if err := tx.rememberAttributeViewMutationTree(id); err != nil {
+		if err := tx.rememberAttributeViewTreeInStorage(id, state.boxID); err != nil {
 			return err
 		}
 	}
@@ -259,7 +267,7 @@ func inheritAttributeViewBlockIcon(tx *Transaction, node *ast.Node, tree *parse.
 		return nil
 	}
 	if tx != nil {
-		if err := tx.rememberAttributeViewMutationTree(node.ID); err != nil {
+		if err := tx.rememberAttributeViewTree(tree); err != nil {
 			return err
 		}
 		return setNodeAttrsWithTx(tx, node, tree, map[string]string{"icon": icon})

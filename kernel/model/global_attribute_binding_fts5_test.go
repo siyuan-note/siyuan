@@ -7,12 +7,21 @@
 package model
 
 import (
+	"encoding/json"
+	"fmt"
+	"path/filepath"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/88250/lute/ast"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/sql"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 func TestGlobalAttributeResolveBindingAndUndo(t *testing.T) {
@@ -74,4 +83,281 @@ func TestGlobalAttributeResolveBindingAndUndo(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertBlock(`{"content":"Row"}`)
+}
+
+func TestGlobalAttributeHiddenDeleteUndoAndHeading(t *testing.T) {
+	f, _, _ := setupAttributeViewBindingUndoTest(t, false)
+	tree, err := LoadTreeByBlockID(f.sourceID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	anchor := tree.Root.FirstChild
+	node := treenode.NewParagraph(ast.NewNodeID())
+	node.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("sample")})
+	anchor.InsertAfter(node)
+	field := ast.NewNodeID()
+	attrs := map[string]string{av.GlobalAttributePrefix + field: "42", av.GlobalAttributePrefix + "pin-" + field: "1", av.GlobalAttributeTypes: ast.NewNodeID()}
+	for name, value := range attrs {
+		node.SetIALAttr(name, value)
+	}
+	if _, err = filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(tree)
+	dom := renderCleanBlockDOM(node, util.NewLute(), false, nil)
+	if strings.Contains(dom, av.GlobalAttributePrefix) {
+		t.Fatal(dom)
+	}
+	tx := &Transaction{DoOperations: []*Operation{{Action: "delete", ID: node.ID}}, UndoOperations: []*Operation{{Action: "insert", PreviousID: anchor.ID, ParentID: tree.ID, ID: node.ID, Data: dom}}}
+	tx.MarkFromAPI()
+	if err = PerformTxSync(tx); err != nil {
+		t.Fatal(err)
+	}
+	entry := GlobalUndoLog.Peek(tree.ID)
+	if entry == nil {
+		t.Fatal("missing undo entry")
+	}
+	for i := 0; i < 2; i++ {
+		undo := entry.UndoOperationsForReplay()
+		data, _ := json.Marshal(undo)
+		if strings.Contains(string(data), av.GlobalAttributePrefix) {
+			t.Fatal("private attributes in undo payload")
+		}
+		if err = PerformTxSync(&Transaction{DoOperations: undo, isReplay: true}); err != nil {
+			t.Fatal(err)
+		}
+		restored, err := LoadTreeByBlockID(node.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		n := treenode.GetNodeInTree(restored, node.ID)
+		for name, value := range attrs {
+			if n.IALAttr(name) != value {
+				t.Fatalf("undo lost %s", name)
+			}
+		}
+		n.Type, n.HeadingLevel = ast.NodeHeading, 2
+		levels := buildHeadingLevelTransaction([]*ast.Node{n}, nil, 1)
+		for _, op := range append(levels.UndoOperations, levels.DoOperations...) {
+			if html, ok := op.Data.(string); ok && strings.Contains(html, av.GlobalAttributePrefix) {
+				t.Fatal("hidden field in heading operation")
+			}
+		}
+		if err = PerformTxSync(&Transaction{DoOperations: entry.DoOperationsForReplay(), isReplay: true}); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestGlobalAttributeRelationDeltasAndCreateUndo(t *testing.T) {
+	f, ids, ctx := setupRelationDetailMutation(t)
+	field := apicontract.GlobalAttributeField{ID: f.keyID, Name: "Related", Type: "relation", TargetAVID: f.target.ID}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, field)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	key, _ := f.source.GetKey(f.keyID)
+	key.GlobalID = field.ID
+	key.Relation.IsTwoWay = false
+	row := f.source.GetBlockValue(ctx.SourceItemID)
+	row.IsDetached, row.Block.ID = false, f.files.sourceID
+	if err = av.SaveAttributeView(f.source); err != nil {
+		t.Fatal(err)
+	}
+	tree, err := LoadTreeByBlockID(f.files.sourceID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	name := av.GlobalAttributeName(&field)
+	raw, _ := json.Marshal(&av.ValueRelation{BlockIDs: ids[:1]})
+	tree.Root.SetIALAttr(name, string(raw))
+	if _, err = filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	check := func(want []string) {
+		t.Helper()
+		value, err := globalRelationCell(nil, f.source, f.keyID, ctx.SourceItemID)
+		if err != nil || value.Relation == nil || !slices.Equal(value.Relation.BlockIDs, want) {
+			t.Fatalf("want %v, got %+v, %v", want, value, err)
+		}
+	}
+	if err = PerformTxSync(&Transaction{DoOperations: []*Operation{detailChange(f, ctx, ids[1:2], nil), detailChange(f, ctx, ids[2:], nil)}}); err != nil {
+		t.Fatal(err)
+	}
+	check(ids)
+	preview := PreviewAttributeViewRelationItem(f.source.ID, f.sourceBlockID, f.keyID, "New")
+	if preview == nil {
+		t.Fatal("missing preview")
+	}
+	result, err := CreateAttributeViewRelationItem(f.source.ID, f.sourceBlockID, f.keyID, "New", []*AttributeViewRelationItemCell{{ItemID: ctx.SourceItemID, RelatedItemIDs: ids[:1]}}, preview, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	check(append(slices.Clone(ids), result.ItemID))
+	entry := GlobalUndoLog.Peek(f.files.sourceID)
+	if entry == nil {
+		t.Fatal("missing creation undo")
+	}
+	if err = PerformTxSync(&Transaction{DoOperations: entry.UndoOperationsForReplay(), isReplay: true}); err != nil {
+		t.Fatal(err)
+	}
+	check(ids)
+}
+
+func TestGlobalAttributeSearchScopeAndPagination(t *testing.T) {
+	setupAttributeViewBindingUndoTest(t, false)
+	Conf.Search.Store(conf.NewSearch())
+	Conf.FileTree.Store(conf.NewFileTree())
+	field := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Weight", Type: "number"}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, field)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	boxA, boxB, folder := ast.NewNodeID(), ast.NewNodeID(), "/"+ast.NewNodeID()
+	var ids []string
+	for _, loc := range [][2]string{{boxA, folder}, {boxB, folder}, {boxA, "/other"}, {boxA, folder}} {
+		id := ast.NewNodeID()
+		ids = append(ids, id)
+		if err = sql.Exec(fmt.Sprintf("insert into blocks values ('%s','','%s','','%s','%s/%s.sy','/Document','','','','','ABC','','ABC',3,'p','','',0,'20261201000000','20261201000000')", id, id, loc[0], loc[1], id)); err != nil {
+			t.Fatal(err)
+		}
+		if err = sql.Exec(fmt.Sprintf("insert into attributes (id,name,value,type,block_id,root_id,box,path) values ('%s','%s','{}','b','%s','%s','%s','')", ast.NewNodeID(), av.GlobalAttributeName(&field), id, id, loc[0])); err != nil {
+			t.Fatal(err)
+		}
+	}
+	options := BlockSearchOptions{Query: fmt.Sprintf(`global-attributes {"filters":[{"field":"%s","operator":"present"}]}`, field.ID), Boxes: []string{boxA}, Paths: []string{folder}, Method: 2, Page: 1, PageSize: 1}
+	var found []string
+	for page := 1; page <= 2; page++ {
+		options.Page = page
+		rows, count, docs, pages, _ := FullTextSearchBlock(options)
+		if len(rows) != 1 || count != 2 || docs != 2 || pages != 2 {
+			t.Fatalf("page %d: %d rows, %d matches, %d docs, %d pages", page, len(rows), count, docs, pages)
+		}
+		found = append(found, rows[0].ID)
+	}
+	if !slices.Contains(found, ids[0]) || !slices.Contains(found, ids[3]) {
+		t.Fatal(found)
+	}
+}
+
+func TestGlobalAttributeArchiveReimportInOriginalNotebook(t *testing.T) {
+	box, doc := ast.NewNodeID(), ast.NewNodeID()
+	setupExportRelatedTest(t, box)
+	setupNotebookDocumentImportDatabase(t)
+	Conf.Lang = "en"
+	oldLang, oldLabels := util.Lang, util.AttrViewLangs
+	util.Lang = "en"
+	util.AttrViewLangs = map[string]map[string]any{"en": {"key": "Key", "table": "Table", "select": "Select"}}
+	t.Cleanup(func() { util.Lang, util.AttrViewLangs = oldLang, oldLabels })
+	source, target := av.NewAttributeView(ast.NewNodeID()), av.NewAttributeView(ast.NewNodeID())
+	source.Name, target.Name = "Source", "Target"
+	field := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Type: "relation", Name: "Links", TargetAVID: target.ID}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, field)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	addRow := func(view *av.AttributeView, text string) string {
+		id := ast.NewNodeID()
+		kv := view.GetBlockKeyValues()
+		kv.Values = append(kv.Values, &av.Value{ID: ast.NewNodeID(), BlockID: id, KeyID: kv.Key.ID, Type: av.KeyTypeBlock, IsDetached: true, Block: &av.ValueBlock{Content: text}})
+		view.Views[0].ItemIDs = append(view.Views[0].ItemIDs, id)
+		return id
+	}
+	row, targetRow := addRow(source, "From"), addRow(target, "To")
+	key := av.NewKey(field.ID, "Links", "", av.KeyTypeRelation)
+	key.GlobalID = field.ID
+	av.ApplyGlobalAttributeDefinition(key, &field)
+	source.KeyValues = append(source.KeyValues, &av.KeyValues{Key: key, Values: []*av.Value{{ID: ast.NewNodeID(), KeyID: key.ID, BlockID: row, Type: av.KeyTypeRelation, Relation: &av.ValueRelation{BlockIDs: []string{targetRow}}}}})
+	source.Views[0].Table.Columns = append(source.Views[0].Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: key.ID}})
+	tree := treenode.NewTree(box, "/"+doc+".sy", "/Relations", "Relations")
+	raw, _ := json.Marshal(&av.ValueRelation{BlockIDs: []string{targetRow}})
+	tree.Root.SetIALAttr(av.GlobalAttributeName(&field), string(raw))
+	for _, view := range []*av.AttributeView{source, target} {
+		if err = av.SaveAttributeView(view); err != nil {
+			t.Fatal(err)
+		}
+		carrier := &ast.Node{Type: ast.NodeAttributeView, ID: ast.NewNodeID(), AttributeViewID: view.ID, AttributeViewType: "table"}
+		carrier.SetIALAttr("id", carrier.ID)
+		carrier.SetIALAttr(av.NodeAttrView, view.Views[0].ID)
+		tree.Root.AppendChild(carrier)
+	}
+	writeExportRelatedTestTree(t, tree)
+	uri := ExportSYs([]string{doc})
+	if uri == "" {
+		t.Fatal("empty export")
+	}
+	if err = ImportSY(filepath.Join(util.TempDir, filepath.FromSlash(strings.TrimPrefix(uri, "/"))), box, "/"); err != nil {
+		t.Fatal(err)
+	}
+	importedCatalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(importedCatalog.Fields) != 2 {
+		t.Fatal(importedCatalog)
+	}
+	var copyField *apicontract.GlobalAttributeField
+	for i := range importedCatalog.Fields {
+		if importedCatalog.Fields[i].ID != field.ID {
+			copyField = &importedCatalog.Fields[i]
+		}
+	}
+	if copyField == nil || copyField.TargetAVID == target.ID {
+		t.Fatal(importedCatalog)
+	}
+	copyTarget, err := av.ParseAttributeViewWithStorageContext(copyField.TargetAVID, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	expected := copyTarget.GetBlockKeyValues().Values[0].BlockID
+	if expected == targetRow {
+		t.Fatal("target row reused")
+	}
+	paths, err := filepath.Glob(filepath.Join(util.DataDir, box, "*.sy"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range paths {
+		if filepath.Base(path) == doc+".sy" {
+			continue
+		}
+		imported, err := filesys.LoadTree(box, "/"+filepath.Base(path), util.NewLute())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(imported.Root.IALAttr(av.GlobalAttributeName(copyField)), expected) {
+			continue
+		}
+		for n := imported.Root.FirstChild; n != nil; n = n.Next {
+			if n.Type != ast.NodeAttributeView || n.AttributeViewID == copyField.TargetAVID {
+				continue
+			}
+			copied, err := av.ParseAttributeViewWithStorageContext(n.AttributeViewID, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			key, err := copied.GetKey(copyField.ID)
+			if err != nil || key.GlobalID != copyField.ID || key.Relation.AvID != copyField.TargetAVID {
+				t.Fatal(key, err)
+			}
+			cell := copied.GetValue(key.ID, copied.GetBlockKeyValues().Values[0].BlockID)
+			if cell == nil || cell.Relation == nil || !slices.Equal(cell.Relation.BlockIDs, []string{expected}) {
+				t.Fatalf("imported detached cell: %+v", cell)
+			}
+			return
+		}
+	}
+	t.Fatal("imported document or relation source was not found")
 }

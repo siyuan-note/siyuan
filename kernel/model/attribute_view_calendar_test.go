@@ -122,7 +122,7 @@ func TestAttributeViewCalendarRenderFilterSortAndExport(t *testing.T) {
 		t.Fatalf("range must apply after filtering and sorting without row pagination: %d rows", len(calendar.Rows))
 	}
 	before, _ := json.Marshal(view.Calendar)
-	exported := getAttrViewTable(attrView, view, "")
+	exported := getAttrViewTable(attrView, view, "", sql.NewAttributeViewRenderContext())
 	after, _ := json.Marshal(view.Calendar)
 	if len(exported.Rows) != 120 || !bytes.Equal(before, after) {
 		t.Fatalf("export rows=%d, layout before=%s after=%s", len(exported.Rows), before, after)

@@ -5,8 +5,11 @@
 package model
 
 import (
-	"database/sql"
+	"archive/zip"
+	dbsql "database/sql"
 	"encoding/json"
+	"io"
+	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
@@ -17,7 +20,11 @@ import (
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/sql"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 func TestGlobalAttributeBoundCellUsesOneBlockAcrossDatabases(t *testing.T) {
@@ -77,10 +84,10 @@ func TestGlobalAttributeBoundCellUsesOneBlockAcrossDatabases(t *testing.T) {
 	alsoBound := row
 	alsoBound.ID, alsoBound.BlockID = ast.NewNodeID(), ast.NewNodeID()
 	other.GetBlockKeyValues().Values = append(other.GetBlockKeyValues().Values, &alsoBound)
-	if err = projectGlobalAttributes(other, true, ""); err != nil {
+	if err = sql.ProjectGlobalAttributes(other, true, ""); err != nil {
 		t.Fatal(err)
 	}
-	if err = projectGlobalAttributes(other, true, ""); err != nil || len(shared.Values) != 2 || shared.GetValue(alsoBound.BlockID) == nil {
+	if err = sql.ProjectGlobalAttributes(other, true, ""); err != nil || len(shared.Values) != 2 || shared.GetValue(alsoBound.BlockID) == nil {
 		t.Fatalf("repeated projection must resolve both rows once: %v, values: %+v", err, shared.Values)
 	}
 	v := other.GetValue(field.ID, row.BlockID)
@@ -172,7 +179,7 @@ func TestGlobalAttributePortableDefinitionsAssetsAndDOM(t *testing.T) {
 }
 
 func TestGlobalAttributeNumericSearchOnStoredValues(t *testing.T) {
-	db, err := sql.Open("sqlite3", ":memory:")
+	db, err := dbsql.Open("sqlite3", ":memory:")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -214,5 +221,238 @@ func TestGlobalAttributeContentEditPreservesLatestAttributes(t *testing.T) {
 	preserveGlobalAttributes(old, replacement)
 	if replacement.IALAttr(name) != "latest" {
 		t.Fatal("content edit discarded an existing field")
+	}
+}
+
+func TestGlobalAttributeImportClonesRelationAndDependentTypes(t *testing.T) {
+	f := setupDatabaseBlockTransactionTest(t, true)
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	target, copiedTarget, oldRow, newRow := ast.NewNodeID(), ast.NewNodeID(), ast.NewNodeID(), ast.NewNodeID()
+	rel := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Links", Type: "relation", TargetAVID: target}
+	roll := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Sum", Type: "rollup", RelationFieldID: rel.ID, TargetKeyID: ast.NewNodeID(), Calculation: "none"}
+	parent := apicontract.GlobalAttributeType{ID: ast.NewNodeID(), Name: "Parent", Fields: []string{roll.ID, rel.ID}}
+	child := apicontract.GlobalAttributeType{ID: ast.NewNodeID(), Name: "Child", Parents: []string{parent.ID}}
+	catalog.Fields = append(catalog.Fields, rel, roll)
+	catalog.Types = append(catalog.Types, parent, child)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	archive, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := f.tree.Root
+	n.SetIALAttr(av.GlobalAttributeTypes, child.ID)
+	name := av.GlobalAttributeName(&rel)
+	raw, _ := json.Marshal(&av.ValueRelation{BlockIDs: []string{oldRow}})
+	n.SetIALAttr(name, string(raw))
+	n.SetIALAttr(av.GlobalAttributePrefix+"pin-"+rel.ID, "1")
+	trees := map[string]*parse.Tree{n.ID: f.tree}
+	databases := map[string]string{target: copiedTarget}
+	mapped, err := prepareImportedGlobalAttributes(&archive, f.tree.Box, databases, trees)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(mapped) != 4 || n.IALAttr(av.GlobalAttributeTypes) != mapped[child.ID] || n.IALAttr(av.GlobalAttributePrefix+"pin-"+mapped[rel.ID]) != "1" {
+		t.Fatal(mapped, n.KramdownIAL)
+	}
+	if err = importGlobalAttributeCatalog(&archive, f.tree.Box, databases, map[string]map[string]string{target: {oldRow: newRow}}, trees); err != nil {
+		t.Fatal(err)
+	}
+	got, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if av.GlobalAttributeFieldByID(&got, rel.ID).TargetAVID != target || av.GlobalAttributeFieldByID(&got, mapped[rel.ID]).TargetAVID != copiedTarget || !strings.Contains(n.IALAttr(av.GlobalAttributePrefix+mapped[rel.ID]), newRow) {
+		t.Fatal(got, n.KramdownIAL)
+	}
+}
+
+func TestGlobalAttributeDetachedOptionSurvivesRenameAndNameReuse(t *testing.T) {
+	f := setupDatabaseBlockTransactionTest(t, true)
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := ast.NewNodeID()
+	field := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Status", Type: "select", Options: []apicontract.GlobalAttributeOption{{ID: id, Name: "Draft", Color: "1"}}}
+	catalog.Fields = append(catalog.Fields, field)
+	catalog, err = av.SaveGlobalAttributeCatalog("", catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fieldInCatalog := av.GlobalAttributeFieldByID(&catalog, field.ID)
+	fieldInCatalog.Options[0].Name = "Ready"
+	fieldInCatalog.Options[0].Color = "3"
+	fieldInCatalog.Options = append(fieldInCatalog.Options, apicontract.GlobalAttributeOption{ID: ast.NewNodeID(), Name: "Draft"})
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	row := &av.Value{ID: ast.NewNodeID(), KeyID: field.ID, BlockID: ast.NewNodeID(), Type: av.KeyTypeSelect, MSelect: []*av.ValueSelect{{Content: "Draft", Color: "1"}}}
+	f.attrView.KeyValues = append(f.attrView.KeyValues, &av.KeyValues{Key: &av.Key{ID: field.ID, GlobalID: field.ID, Type: av.KeyTypeSelect}, Values: []*av.Value{row}})
+	if err = sql.ProjectGlobalAttributes(f.attrView, true, ""); err != nil {
+		t.Fatal(err)
+	}
+	if opt := row.MSelect[0]; opt.GlobalOptionID != id || opt.Content != "Ready" || opt.Color != "3" {
+		t.Fatal(opt)
+	}
+	fresh := &av.Value{Type: av.KeyTypeSelect, MSelect: []*av.ValueSelect{{Content: "Draft"}}}
+	if err = av.ResolveGlobalOptions(fieldInCatalog, fresh, false); err != nil || fresh.MSelect[0].GlobalOptionID == id {
+		t.Fatal(fresh, err)
+	}
+}
+
+func TestGlobalAttributeRollupAndCSVUseBoundValue(t *testing.T) {
+	box, doc, carrier, row := ast.NewNodeID(), ast.NewNodeID(), ast.NewNodeID(), ast.NewNodeID()
+	setupExportRelatedTest(t, box)
+	Conf.Editor.Store(conf.NewEditor())
+	Conf.Search.Store(conf.NewSearch())
+	oldLang, oldLangs := util.Lang, util.AttrViewLangs
+	util.Lang = "en"
+	util.AttrViewLangs = map[string]map[string]any{"en": {"key": "Key", "table": "Table", "select": "Select"}}
+	t.Cleanup(func() { util.Lang, util.AttrViewLangs = oldLang, oldLangs })
+	target := av.NewAttributeView(ast.NewNodeID())
+	target.Name = "Export shared values"
+	field := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Weight", Type: "number"}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, field)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	key := av.NewKey(field.ID, field.Name, "", av.KeyTypeNumber)
+	key.GlobalID = field.ID
+	target.KeyValues = append(target.KeyValues, &av.KeyValues{Key: key})
+	target.GetBlockKeyValues().Values = append(target.GetBlockKeyValues().Values, &av.Value{ID: ast.NewNodeID(), KeyID: target.GetBlockKey().ID, BlockID: row, Type: av.KeyTypeBlock, Block: &av.ValueBlock{ID: doc, Content: "Doc"}})
+	target.Views[0].Table.Columns = append(target.Views[0].Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: key.ID}})
+	target.Views[0].ItemIDs = []string{row}
+	if err = av.SaveAttributeView(target); err != nil {
+		t.Fatal(err)
+	}
+	tree := treenode.NewTree(box, "/"+doc+".sy", "/Export", "Export")
+	tree.Root.SetIALAttr(av.GlobalAttributeName(&field), `{"content":42,"isNotEmpty":true}`)
+	n := &ast.Node{Type: ast.NodeAttributeView, ID: carrier, AttributeViewID: target.ID, AttributeViewType: string(av.LayoutTypeTable)}
+	n.SetIALAttr("id", carrier)
+	n.SetIALAttr(av.NodeAttrView, target.Views[0].ID)
+	tree.Root.AppendChild(n)
+	writeExportRelatedTestTree(t, tree)
+	src := av.NewAttributeView(ast.NewNodeID())
+	srcRow := ast.NewNodeID()
+	rel := av.NewKey(ast.NewNodeID(), "Target", "", av.KeyTypeRelation)
+	rel.Relation = &av.Relation{AvID: target.ID}
+	roll := av.NewKey(ast.NewNodeID(), "Weight", "", av.KeyTypeRollup)
+	roll.Rollup = &av.Rollup{RelationKeyID: rel.ID, KeyID: field.ID, Calc: &av.RollupCalc{Operator: av.CalcOperatorNone}}
+	src.GetBlockKeyValues().Values = append(src.GetBlockKeyValues().Values, &av.Value{ID: ast.NewNodeID(), BlockID: srcRow, KeyID: src.GetBlockKey().ID, Type: av.KeyTypeBlock, IsDetached: true, Block: &av.ValueBlock{Content: "Linked"}})
+	src.KeyValues = append(src.KeyValues, &av.KeyValues{Key: rel, Values: []*av.Value{{ID: ast.NewNodeID(), KeyID: rel.ID, BlockID: srcRow, Type: av.KeyTypeRelation, Relation: &av.ValueRelation{BlockIDs: []string{row}}}}}, &av.KeyValues{Key: roll})
+	for _, key := range []*av.Key{rel, roll} {
+		src.Views[0].Table.Columns = append(src.Views[0].Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: key.ID}})
+	}
+	src.Views[0].ItemIDs = []string{srcRow}
+	view := sql.RenderView(src, src.Views[0], "", false).(av.Collection)
+	value := view.GetValue(srcRow, roll.ID)
+	if value == nil || value.Rollup == nil || len(value.Rollup.Contents) != 1 || value.Rollup.Contents[0].Number == nil || value.Rollup.Contents[0].Number.Content != 42 {
+		t.Fatalf("unexpected rollup %+v", value)
+	}
+	// 历史与发布预览不得通过关联汇总读取当前块中的值。
+	for _, historical := range []bool{true, false} {
+		copy, err := cloneAttributeViewForFieldMutation(src)
+		if err != nil {
+			t.Fatal(err)
+		}
+		context := sql.NewAttributeViewRenderContext()
+		if historical {
+			context.HistoricalAttributeViewID = copy.ID
+		}
+		preview := sql.RenderViewWithContext(copy, copy.Views[0], "", false, context).(av.Collection).GetValue(srcRow, roll.ID)
+		if preview != nil && preview.Rollup != nil {
+			for _, value := range preview.Rollup.Contents {
+				if value != nil && value.Number != nil && value.Number.Content == 42 {
+					t.Fatal("preview read live block through rollup")
+				}
+			}
+		}
+	}
+	zipURL, err := ExportAv2CSV(target.ID, carrier)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path, err := url.PathUnescape(strings.TrimPrefix(zipURL, "/"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	archive, err := zip.OpenReader(filepath.Join(util.TempDir, filepath.FromSlash(path)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer archive.Close()
+	for _, f := range archive.File {
+		if !strings.HasSuffix(f.Name, ".csv") {
+			continue
+		}
+		r, err := f.Open()
+		if err != nil {
+			t.Fatal(err)
+		}
+		data, err := io.ReadAll(r)
+		r.Close()
+		if err != nil || !strings.Contains(string(data), "42") {
+			t.Fatalf("CSV %s %v", data, err)
+		}
+		return
+	}
+	t.Fatal("missing CSV")
+}
+
+func TestGlobalAttributeProjectionAcrossQueryBatches(t *testing.T) {
+	f := setupDatabaseBlockTransactionTest(t, true)
+	field := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Size", Type: "number"}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, field)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	key := &av.KeyValues{Key: &av.Key{ID: field.ID, GlobalID: field.ID, Type: av.KeyTypeNumber}}
+	view := av.NewAttributeView(ast.NewNodeID())
+	view.KeyValues = append(view.KeyValues, key)
+	rows := view.GetBlockKeyValues()
+	const count = 1001
+	for i := range count {
+		id, row := ast.NewNodeID(), ast.NewNodeID()
+		n := treenode.NewParagraph(id)
+		value := av.Value{Type: av.KeyTypeNumber, Number: &av.ValueNumber{Content: float64(i), IsNotEmpty: true}}
+		raw, err := av.EncodeGlobalAttribute(&field, &value)
+		if err != nil {
+			t.Fatal(err)
+		}
+		n.SetIALAttr(av.GlobalAttributeName(&field), raw)
+		f.tree.Root.AppendChild(n)
+		rows.Values = append(rows.Values, &av.Value{ID: ast.NewNodeID(), BlockID: row, KeyID: rows.Key.ID, Type: av.KeyTypeBlock, Block: &av.ValueBlock{ID: id}})
+	}
+	if _, err = filesys.WriteTree(f.tree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(f.tree)
+	if err = sql.ProjectGlobalAttributes(view, true, ""); err != nil {
+		t.Fatal(err)
+	}
+	if len(key.Values) != count {
+		t.Fatal(len(key.Values))
+	}
+	expected := map[string]float64{}
+	for i, row := range rows.Values {
+		expected[row.BlockID] = float64(i)
+	}
+	for _, v := range key.Values {
+		if v.Number == nil || v.Number.Content != expected[v.BlockID] {
+			t.Fatal(v)
+		}
 	}
 }

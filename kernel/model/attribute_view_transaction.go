@@ -14,6 +14,7 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -26,12 +27,19 @@ type attributeViewRollback struct {
 }
 
 func (tx *Transaction) readAttributeViewForMutation(avID, blockID, boxID string, exactStorage ...bool) (*av.AttributeView, error) {
-	carrierBoxID, exact, err := resolveAttributeViewCarrierBoxID(blockID)
-	if err != nil {
-		return nil, err
-	}
-	if exact && carrierBoxID != boxID {
-		return nil, fmt.Errorf("database [%s] moved across notebook encryption boundaries", avID)
+	var err error
+	if len(exactStorage) > 0 && exactStorage[0] {
+		if blockID != "" && treenode.GetBlockTreeInExactBox(blockID, boxID) == nil {
+			return nil, ErrBlockNotFound
+		}
+	} else {
+		carrierBoxID, exact, err := resolveAttributeViewCarrierBoxID(blockID)
+		if err != nil {
+			return nil, err
+		}
+		if exact && carrierBoxID != boxID {
+			return nil, fmt.Errorf("database [%s] moved across notebook encryption boundaries", avID)
+		}
 	}
 	if tx.attributeViewRollback == nil {
 		tx.attributeViewRollback = &attributeViewRollback{views: map[string]*av.AttributeView{},
@@ -76,13 +84,28 @@ func (tx *Transaction) rememberAttributeViewMutationTree(blockID string) error {
 	if blockID == "" {
 		return nil
 	}
-	if tx.attributeViewRollback == nil {
-		tx.attributeViewRollback = &attributeViewRollback{views: map[string]*av.AttributeView{},
-			trees: map[string]*parse.Tree{}, leases: map[string]bool{}}
-	}
 	tree, err := tx.loadTree(blockID)
 	if err != nil {
 		return err
+	}
+	return tx.rememberAttributeViewTree(tree)
+}
+
+func (tx *Transaction) rememberAttributeViewTreeInStorage(id, box string) error {
+	if id == "" {
+		return nil
+	}
+	_, tree, err := globalAttributeNode(tx, id, box)
+	if err != nil {
+		return err
+	}
+	return tx.rememberAttributeViewTree(tree)
+}
+
+func (tx *Transaction) rememberAttributeViewTree(tree *parse.Tree) error {
+	if tx.attributeViewRollback == nil {
+		tx.attributeViewRollback = &attributeViewRollback{views: map[string]*av.AttributeView{},
+			trees: map[string]*parse.Tree{}, leases: map[string]bool{}}
 	}
 	if tx.attributeViewRollback.trees[tree.ID] != nil {
 		return nil

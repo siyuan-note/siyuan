@@ -57,7 +57,19 @@ func (tx *Transaction) removeAttributeViewField(op *Operation) error {
 			}
 		}
 	}
-	resolved, err := avParseView(op.AvID, blockID)
+	var resolved *av.AttributeView
+	var box string
+	var err error
+	_, scoped := op.Context["globalAttributeBox"]
+	if scoped && blockID != "" {
+		box, err = globalAttributeCarrierStorage(blockID, op.Context)
+		if err == nil {
+			resolved, err = av.ParseAttributeViewWithStorageContext(op.AvID, box)
+		}
+	} else {
+		resolved, err = avParseView(op.AvID, blockID)
+		box = av.GetAVBoxID(op.AvID)
+	}
 	if err != nil {
 		return err
 	}
@@ -68,14 +80,14 @@ func (tx *Transaction) removeAttributeViewField(op *Operation) error {
 		return errors.New("disable database sub-items before deleting their fields")
 	}
 	state := &attributeViewFieldsSnapshot{avID: op.AvID, keyID: op.ID, blockID: blockID,
-		boxID: av.GetAVBoxID(op.AvID), changes: map[string]*attributeViewFieldChange{}, relationValues: map[string]map[string]attributeViewRelationValues{}}
+		boxID: box, storageKnown: scoped, changes: map[string]*attributeViewFieldChange{}, relationValues: map[string]map[string]attributeViewRelationValues{}}
 	before := map[string]*av.AttributeView{}
 	views := map[string]*av.AttributeView{}
 	load := func(id string, optional bool) (*av.AttributeView, error) {
 		if existing := views[id]; existing != nil {
 			return existing, nil
 		}
-		current, loadErr := tx.readAttributeViewForMutation(id, blockID, state.boxID)
+		current, loadErr := tx.readAttributeViewForMutation(id, blockID, state.boxID, state.storageKnown)
 		if optional && errors.Is(loadErr, av.ErrViewNotFound) {
 			return nil, nil
 		}
@@ -165,7 +177,7 @@ func (tx *Transaction) removeAttributeViewField(op *Operation) error {
 	}
 	if inverse != nil {
 		for id := range views {
-			persisted, readErr := tx.readAttributeViewForMutation(id, blockID, state.boxID)
+			persisted, readErr := tx.readAttributeViewForMutation(id, blockID, state.boxID, state.storageKnown)
 			if readErr != nil {
 				return readErr
 			}
@@ -302,7 +314,7 @@ func (tx *Transaction) saveAttributeViewFieldChanges(state *attributeViewFieldsS
 			}
 		}
 	}
-	if err := tx.rememberAttributeViewMutationTree(state.blockID); err != nil {
+	if err := tx.rememberAttributeViewTreeInStorage(state.blockID, state.boxID); err != nil {
 		return err
 	}
 	for _, id := range ids {

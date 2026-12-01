@@ -7,10 +7,10 @@ import {getAVBindingOperations} from "./binding";
 
 export const submitAVBinding = async (protyle: IProtyle, avID: string, itemID: string, nextID: string,
                                       blockID: string, previous: IAVCellValue, valid = () => true) => {
-    const context: Record<string, string> = {protyleID: protyle.id, globalBinding: "1"};
+    const context: Record<string, string> = {protyleID: protyle.id, globalBinding: "1", globalAttributeBox: protyle.notebookId};
     try {
         if (previous.isDetached || !previous.block?.id) {
-            const response = await fetchSyncPost("/api/attr/getGlobalAttributeBindingConflicts", {avID, itemID, nextID, blockID});
+            const response = await fetchSyncPost("/api/attr/getGlobalAttributeBindingConflicts", {avID, itemID, nextID, blockID, box: protyle.notebookId});
             if (response.code !== 0) throw new Error(response.msg);
             const lang = window.siyuan.languages;
             for (const conflict of response.data) {

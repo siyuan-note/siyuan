@@ -676,7 +676,7 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 	}
 	filterContext, contextErr := resolveAttributeViewFilterContext(attrView, view, nodeID)
 	if attrView.HasGlobalAttributes() && !options.historicalSource && options.ScopeFilter == nil {
-		if err = projectGlobalAttributes(attrView, !ignoreRows, ""); err != nil {
+		if err = sql.ProjectGlobalAttributes(attrView, !ignoreRows, ""); err != nil {
 			return nil, err
 		}
 		writable = false
@@ -702,10 +702,15 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 
 	// 渲染视图
 	renderContext := sql.NewAttributeViewRenderContext()
+	renderContext.ReadGlobalAttributes = options.ScopeFilter == nil && !options.historicalSource
 	renderContext.HTTPPreview = options.HTTPPreview
 	renderContext.TemplateHTTP = options.TemplateHTTP
 	renderContext.TemplateHTTPSourceScope = templateHTTPDatabaseSourceScope(options.TemplateHTTP)
 	defer func() {
+		if renderContext.GlobalAttributeError != nil {
+			viewable, err = nil, renderContext.GlobalAttributeError
+			return
+		}
 		if templateErr := renderContext.HTTPTemplateError(); templateErr != nil {
 			viewable, err = nil, templateErr
 		}

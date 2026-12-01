@@ -1709,7 +1709,7 @@ ${getFileTreeIconHTML(getNotebookIcon(item.box), "notebook", "b3-list-item__grap
                 if (childItem.refCount) {
                     countHTML = `<span class="popover__block counter b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.ref}">${childItem.refCount}</span>`;
                 }
-                resultHTML += `<div style="padding-left: 36px" data-type="search-item" class="b3-list-item" data-node-id="${childItem.id}" data-root-id="${childItem.rootID}" data-node-type="${childItem.type || ""}">
+                resultHTML += `<div style="padding-left: 36px" data-type="search-item" class="b3-list-item" data-node-id="${childItem.id}" data-box="${childItem.box}" data-root-id="${childItem.rootID}" data-node-type="${childItem.type || ""}">
 <svg class="b3-list-item__graphic popover__block" data-id="${childItem.id}"><use xlink:href="#${getIconByType(childItem.type)}"></use></svg>
 ${unicode2Emoji(childItem.ial.icon, "b3-list-item__graphic", true)}
 <span class="b3-list-item__text${childItem.type === "NodeAttributeView" ? " search__av-content" : ""}">${childItem.content}</span>
@@ -1732,7 +1732,7 @@ ${countHTML}
                 countHTML = `<span class="popover__block counter b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.ref}">${item.refCount}</span>`;
             }
             const mirrors = renderSearchMirrors(item, databaseMirrors?.[item.id], true);
-            resultHTML += `<div data-type="search-item" class="b3-list-item${mirrors ? " b3-list-item--split search__mirror-group" : ""}" data-node-id="${item.id}" data-root-id="${item.rootID}" data-node-type="${item.type || ""}">
+            resultHTML += `<div data-type="search-item" class="b3-list-item${mirrors ? " b3-list-item--split search__mirror-group" : ""}" data-node-id="${item.id}" data-box="${item.box}" data-root-id="${item.rootID}" data-node-type="${item.type || ""}">
 ${mirrors ? '<div class="b3-list-item__summary search__mirror-header fn__flex">' : ""}
 <svg class="b3-list-item__graphic popover__block" data-id="${item.id}"><use xlink:href="#${getIconByType(item.type)}"></use></svg>
 ${unicode2Emoji(item.ial.icon, "b3-list-item__graphic", true)}

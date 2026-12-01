@@ -18,8 +18,8 @@ export const getCatalog = async (blockID: string, box?: string): Promise<Attribu
     return result.data;
 };
 
-export const saveCatalog = async (blockID: string, catalog: AttributeCatalog) => {
-    const result = await fetchSyncPost("/api/attr/setGlobalAttributeCatalog", {blockID, catalog});
+export const saveCatalog = async (blockID: string, catalog: AttributeCatalog, box?: string) => {
+    const result = await fetchSyncPost("/api/attr/setGlobalAttributeCatalog", {blockID, catalog, box});
     if (result.code !== 0) {
         throw new Error(result.msg);
     }

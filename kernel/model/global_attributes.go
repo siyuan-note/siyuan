@@ -7,104 +7,69 @@ package model
 import (
 	"encoding/json"
 	"errors"
-	"fmt"
-	"maps"
-	"slices"
 	"strings"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/av"
-	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
-	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-func globalAttributeViewScope(view *av.AttributeView) string {
-	if boxID, known := view.StorageContext(); known {
-		return boxID
+// ResolveGlobalAttributeBlock 在没有显式笔记本时仅接受唯一匹配，避免同 ID 的普通块和加密块错用属性库。
+func ResolveGlobalAttributeBlock(id, box string) (*treenode.BlockTree, error) {
+	if !ast.IsNodeIDPattern(id) || box != "" && !ast.IsNodeIDPattern(box) {
+		return nil, ErrBlockNotFound
 	}
-	_, boxID := view.StoragePath()
-	return boxID
+	found := treenode.GetBlockTreeInExactBox(id, box)
+	if box == "" {
+		for _, opened := range treenode.GetOpenedEncryptedBoxIDs() {
+			if bt := treenode.GetBlockTreeInExactBox(id, opened); bt != nil {
+				if found != nil {
+					return nil, errors.New("block ID matches multiple notebooks")
+				}
+				found = bt
+			}
+		}
+	}
+	if found == nil {
+		return nil, ErrBlockNotFound
+	}
+	return found, nil
 }
 
-// 块值仅用于独立视图的当前渲染，历史视图不读取当前文档。
-func projectGlobalAttributes(view *av.AttributeView, rows bool, onlyBlockID string) error {
-	if !view.HasGlobalAttributes() {
-		return nil
+func BlockAttributesInNotebook(ids []string, notebook string) (map[string]map[string]string, error) {
+	if !ast.IsNodeIDPattern(notebook) {
+		return nil, ErrBlockNotFound
 	}
-	boxID := globalAttributeViewScope(view)
-	catalog, err := av.ReadGlobalAttributeCatalog(boxID)
+	result, err := sql.BlockAttributesInStorage(ids, notebook)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	bound := map[string]map[string]string{}
-	trees := map[string]*parse.Tree{}
-	primary := view.GetBlockKeyValues()
-	if rows && primary != nil {
-		blockItems := map[string][]string{}
-		for _, item := range primary.Values {
-			if item == nil || item.IsDetached || item.Block == nil || onlyBlockID != "" && item.Block.ID != onlyBlockID {
-				continue
-			}
-			blockItems[item.Block.ID] = append(blockItems[item.Block.ID], item.BlockID)
-		}
-		engine := util.NewLute()
-		for ids := range slices.Chunk(slices.Collect(maps.Keys(blockItems)), 500) {
-			for id, bt := range treenode.GetBlockTreesInBox(ids, boxID) {
-				tree := trees[bt.RootID]
-				if tree == nil {
-					tree, err = filesys.LoadTree(bt.BoxID, bt.Path, engine)
-					if err != nil {
-						return err
-					}
-					trees[bt.RootID] = tree
-				}
-				if node := treenode.GetNodeInTree(tree, id); node != nil {
-					attrs := parse.IAL2Map(node.KramdownIAL)
-					for _, itemID := range blockItems[id] {
-						bound[itemID] = attrs
-					}
-				}
-			}
+	for _, id := range ids {
+		if result[id] == nil {
+			return nil, ErrBlockNotFound
 		}
 	}
-	for _, kv := range view.KeyValues {
-		if kv.Key.GlobalID == "" {
-			continue
-		}
-		field := av.GlobalAttributeFieldByID(&catalog, kv.Key.GlobalID)
-		if field == nil {
-			continue
-		}
-		av.ApplyGlobalAttributeDefinition(kv.Key, field)
-		if av.GlobalAttributeComputed(kv.Key.Type) {
-			continue
-		}
-		kv.Values = slices.DeleteFunc(kv.Values, func(value *av.Value) bool {
-			return value != nil && value.IsRenderAutoFill && bound[value.BlockID] != nil
-		})
-		for itemID, attrs := range bound {
-			raw := attrs[av.GlobalAttributeName(field)]
-			if raw == "" {
-				continue
-			}
-			value, decodeErr := av.DecodeGlobalAttribute(field, raw)
-			if decodeErr != nil {
-				return fmt.Errorf("read global attribute %s: %w", field.ID, decodeErr)
-			}
-			value.ID, value.KeyID, value.BlockID = ast.NewNodeID(), kv.Key.ID, itemID
-			value.IsRenderAutoFill = true
-			kv.Values = append(kv.Values, value)
-		}
+	return result, nil
+}
+
+func globalAttributeCarrierStorage(id string, context map[string]any) (string, error) {
+	notebook, _ := context["globalAttributeBox"].(string)
+	bt, err := ResolveGlobalAttributeBlock(id, notebook)
+	if err != nil {
+		return "", err
 	}
-	return nil
+	if IsEncryptedBox(bt.BoxID) {
+		return bt.BoxID, nil
+	}
+	return "", nil
 }
 
 func (tx *Transaction) addGlobalAttributeColumn(op *Operation) error {
-	boxID, exact, err := resolveAttributeViewCarrierBoxID(op.BlockID)
-	if err != nil || !exact {
-		return errors.New("global attribute column requires a database block")
+	boxID, err := globalAttributeCarrierStorage(op.BlockID, op.Context)
+	if err != nil {
+		return err
 	}
 	view, err := tx.readAttributeViewForMutation(op.AvID, op.BlockID, boxID, true)
 	if err != nil {
@@ -133,8 +98,55 @@ func (tx *Transaction) addGlobalAttributeColumn(op *Operation) error {
 	return av.SaveAttributeView(view)
 }
 
+func globalAttributeNode(tx *Transaction, blockID, boxID string) (*ast.Node, *parse.Tree, error) {
+	bt := treenode.GetBlockTreeInExactBox(blockID, boxID)
+	if bt == nil {
+		return nil, nil, ErrBlockNotFound
+	}
+	var tree *parse.Tree
+	var err error
+	if tx == nil {
+		tree, err = LoadTreeByBlockIDInExactBox(blockID, boxID)
+	} else {
+		tree, err = tx.loadIndexedTree(bt)
+	}
+	if err != nil {
+		return nil, nil, err
+	}
+	node := treenode.GetNodeInTree(tree, blockID)
+	if node == nil {
+		return nil, nil, ErrBlockNotFound
+	}
+	return node, tree, nil
+}
+
+func globalRelationCell(tx *Transaction, view *av.AttributeView, keyID, itemID string) (*av.Value, error) {
+	key, err := view.GetKey(keyID)
+	if err != nil {
+		return nil, err
+	}
+	row := view.GetBlockValue(itemID)
+	if key.GlobalID == "" || row == nil || row.IsDetached || row.Block == nil {
+		return view.GetValue(keyID, itemID), nil
+	}
+	box := view.GlobalAttributeStorageBox()
+	catalog, err := av.ReadGlobalAttributeCatalog(box)
+	if err != nil {
+		return nil, err
+	}
+	field := av.GlobalAttributeFieldByID(&catalog, key.GlobalID)
+	if field == nil {
+		return nil, errors.New("global attribute definition is unavailable")
+	}
+	node, _, err := globalAttributeNode(tx, row.Block.ID, box)
+	if err != nil {
+		return nil, err
+	}
+	return av.DecodeGlobalAttribute(field, node.IALAttr(av.GlobalAttributeName(field)))
+}
+
 func (tx *Transaction) writeGlobalAttributeCell(view *av.AttributeView, key *av.Key, block *av.Value, payload any) (*av.Value, error) {
-	boxID := globalAttributeViewScope(view)
+	boxID := view.GlobalAttributeStorageBox()
 	catalog, err := av.ReadGlobalAttributeCatalog(boxID)
 	if err != nil {
 		return nil, err
@@ -143,7 +155,7 @@ func (tx *Transaction) writeGlobalAttributeCell(view *av.AttributeView, key *av.
 	if field == nil {
 		return nil, errors.New("global attribute definition is unavailable")
 	}
-	node, tree, err := getNodeByBlockID(tx, block.Block.ID)
+	node, tree, err := globalAttributeNode(tx, block.Block.ID, boxID)
 	if err != nil {
 		return nil, err
 	}
@@ -167,6 +179,16 @@ func (tx *Transaction) writeGlobalAttributeCell(view *av.AttributeView, key *av.
 		copy := *previousText
 		previousText = &copy
 	}
+	// JSON 数组会复用旧切片元素；按名称提交的新选项不能继承旧元素的 ID。
+	if field.Type == string(av.KeyTypeSelect) || field.Type == string(av.KeyTypeMSelect) {
+		var patch map[string]json.RawMessage
+		if err = json.Unmarshal(data, &patch); err != nil {
+			return nil, err
+		}
+		if _, present := patch["mSelect"]; present {
+			value.MSelect = nil
+		}
+	}
 	if err = json.Unmarshal(data, value); err != nil {
 		return nil, err
 	}
@@ -185,7 +207,7 @@ func (tx *Transaction) writeGlobalAttributeCell(view *av.AttributeView, key *av.
 	}
 	attrs := map[string]string{av.GlobalAttributeName(field): next}
 	if tx != nil {
-		if err = tx.rememberAttributeViewMutationTree(node.ID); err != nil {
+		if err = tx.rememberAttributeViewTree(tree); err != nil {
 			return nil, err
 		}
 		err = setNodeAttrsWithTx(tx, node, tree, attrs)

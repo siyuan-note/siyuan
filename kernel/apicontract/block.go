@@ -76,6 +76,17 @@ type BlocksKramdownRequest struct {
 	Mode *string `json:"mode" api:"optional"`
 }
 
+// BlockAttributeRequest 的可选笔记本用于读取指定笔记本中的同 ID 块。
+type BlockAttributeRequest struct {
+	BlockIDRequest
+	Box string `json:"box,omitempty" api:"optional"`
+}
+
+type BatchBlockAttributeRequest struct {
+	BlockIDsRequest
+	Box string `json:"box,omitempty" api:"optional"`
+}
+
 type BlockQueryRequest struct {
 	ID       string   `json:"id"`
 	Notebook string   `json:"notebook" api:"optional,nullable,ignoretype"`

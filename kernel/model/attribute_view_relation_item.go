@@ -214,6 +214,10 @@ func createAttributeViewRelationItem(avID, blockID, keyID, keyword string, cells
 		}
 		sourceUpdated = sourceNode.IALAttr("updated")
 	}
+	relationKey, err := source.GetKey(keyID)
+	if err != nil {
+		return nil, err
+	}
 	seen := map[string]bool{}
 	var oldValues []*av.Value
 	for _, cell := range cells {
@@ -221,7 +225,7 @@ func createAttributeViewRelationItem(avID, blockID, keyID, keyword string, cells
 			return nil, av.ErrItemNotFound
 		}
 		seen[cell.ItemID] = true
-		if context != nil || cellContext != nil {
+		if context != nil || cellContext != nil || relationKey.GlobalID != "" {
 			continue
 		}
 		for _, id := range cell.RelatedItemIDs {
@@ -239,7 +243,7 @@ func createAttributeViewRelationItem(avID, blockID, keyID, keyword string, cells
 		templateTime: createdAt, primaryFallback: keyword, expectedPrimary: preview.PrimaryKey,
 		operations: func(itemID string) (do, undo []*Operation) {
 			for i, cell := range cells {
-				if context != nil || cellContext != nil {
+				if context != nil || cellContext != nil || relationKey.GlobalID != "" {
 					changeContext := context
 					operationCellContext := cellContext
 					if cellContext != nil {

@@ -14,6 +14,7 @@ import (
 
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -77,7 +78,7 @@ func TestLegacyMapAuthenticatedRecoveryAndExport(t *testing.T) {
 				t.Fatal("legacy map or other views were lost")
 			}
 			for _, view := range original.Views {
-				if table := getAttrViewTable(original, view, ""); table == nil || len(table.Rows) != 1 {
+				if table := getAttrViewTable(original, view, "", sql.NewAttributeViewRenderContext()); table == nil || len(table.Rows) != 1 {
 					t.Fatalf("legacy record export failed: %s", view.LayoutType)
 				}
 			}

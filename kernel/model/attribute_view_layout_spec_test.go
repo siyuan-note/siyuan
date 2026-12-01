@@ -13,6 +13,7 @@ import (
 
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -75,7 +76,7 @@ func testAttributeViewLayoutSpecRecovery(t *testing.T, file, avID string, source
 				t.Fatal(err)
 			}
 			for _, view := range exportable.Views {
-				if exported := getAttrViewTable(exportable, view, ""); exported == nil || len(exported.Rows) != rows {
+				if exported := getAttrViewTable(exportable, view, "", sql.NewAttributeViewRenderContext()); exported == nil || len(exported.Rows) != rows {
 					t.Fatalf("legacy layout export failed: %s", view.LayoutType)
 				}
 			}

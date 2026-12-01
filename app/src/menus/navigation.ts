@@ -1007,7 +1007,7 @@ export const initDocumentMenu = (app: App, options: {
                     docInfoParam.notebook = notebookId;
                 }
                 fetchPost("/api/block/getDocInfo", docInfoParam, (response) => {
-                    openFileAttr(response.data.ial);
+                    openFileAttr(response.data.ial, "bookmark", undefined, notebookId);
                 });
             }
         }).element);

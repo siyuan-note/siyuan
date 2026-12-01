@@ -360,32 +360,40 @@ func (l *UndoLog) ClearAttributeView(avID string) {
 	if avID == "" {
 		return
 	}
-	l.mu.Lock()
-	defer l.mu.Unlock()
-
-	affected := func(entry *UndoEntry) bool {
-		for _, operations := range [][]*Operation{entry.doOperations, entry.undoOperations} {
-			for _, operation := range operations {
-				if operation.AvID == avID {
-					return true
-				}
-				if conversion := operation.listConversion; conversion != nil {
-					for _, binding := range conversion.bindings {
-						if binding.avID == avID {
-							return true
-						}
-					}
-				}
-				if snapshot := operation.attributeViewFields; snapshot != nil && snapshot.changes[avID] != nil {
-					return true
-				}
-				if items := operation.attributeViewItems; items != nil && items.relatedChanges != nil &&
-					items.relatedChanges.changes[avID] != nil {
+	l.removeMatchingOperations(func(operation *Operation) bool {
+		if operation.AvID == avID {
+			return true
+		}
+		if conversion := operation.listConversion; conversion != nil {
+			for _, binding := range conversion.bindings {
+				if binding.avID == avID {
 					return true
 				}
 			}
 		}
+		if snapshot := operation.attributeViewFields; snapshot != nil && snapshot.changes[avID] != nil {
+			return true
+		}
+		if items := operation.attributeViewItems; items != nil && items.relatedChanges != nil &&
+			items.relatedChanges.changes[avID] != nil {
+			return true
+		}
 		return false
+	})
+}
+
+func (l *UndoLog) clearGlobalAttributesInBox(box string) {
+	l.removeMatchingOperations(func(op *Operation) bool {
+		scoped, _ := op.Context["globalAttributeBox"].(string)
+		return scoped == box || op.restoredGlobalAttributes[box] != nil
+	})
+}
+
+func (l *UndoLog) removeMatchingOperations(match func(*Operation) bool) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	affected := func(entry *UndoEntry) bool {
+		return slices.ContainsFunc(entry.doOperations, match) || slices.ContainsFunc(entry.undoOperations, match)
 	}
 	for _, stack := range l.stacks {
 		stack.undoStack = slices.DeleteFunc(stack.undoStack, affected)
@@ -574,6 +582,20 @@ func ResolveReplayDuplicateIds(tx *Transaction) {
 		for _, op := range ops {
 			// 记录本操作的 ID 是否被换新，以便清除引用角标。
 			idReplaced := replaceReplayOperationID(op, replacements)
+			if op.restoredGlobalAttributes != nil {
+				updated := map[string]globalAttributeSnapshot{}
+				for box, saved := range op.restoredGlobalAttributes {
+					next := globalAttributeSnapshot{}
+					for id, attrs := range saved {
+						if newID := replacements[id]; newID != "" {
+							id = newID
+						}
+						next[id] = attrs
+					}
+					updated[box] = next
+				}
+				op.restoredGlobalAttributes = updated
+			}
 			// delete 操作声明的 ID 是待删除的旧块本身，若换为新 ID，
 			// doDelete 会找不到节点而静默跳过，导致旧块残留并在重放后产生重复块。
 			// 典型场景：列表转段落后撤销——undo 先 delete 扁平化出的子块，再 insert 原列表

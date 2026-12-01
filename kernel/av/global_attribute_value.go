@@ -36,7 +36,10 @@ func ApplyGlobalAttributeDefinition(key *Key, field *apicontract.GlobalAttribute
 	case KeyTypeTemplate:
 		key.Template = field.Template
 	case KeyTypeRelation:
-		key.Relation = &Relation{AvID: field.TargetAVID}
+		if key.Relation == nil {
+			key.Relation = &Relation{}
+		}
+		key.Relation.AvID = field.TargetAVID
 	case KeyTypeRollup:
 		key.Rollup = &Rollup{RelationKeyID: field.RelationFieldID, KeyID: field.TargetKeyID,
 			Calc: &RollupCalc{Operator: CalcOperator(field.Calculation)}}
@@ -62,7 +65,7 @@ func DecodeGlobalAttribute(field *apicontract.GlobalAttributeField, raw string) 
 			opt := slices.IndexFunc(field.Options, func(o apicontract.GlobalAttributeOption) bool { return o.ID == id })
 			if opt >= 0 {
 				o := field.Options[opt]
-				value.MSelect = append(value.MSelect, &ValueSelect{Content: o.Name, Color: o.Color})
+				value.MSelect = append(value.MSelect, &ValueSelect{GlobalOptionID: o.ID, Content: o.Name, Color: o.Color})
 			}
 		}
 		return value, nil
@@ -80,6 +83,44 @@ func DecodeGlobalAttribute(field *apicontract.GlobalAttributeField, raw string) 
 		return value, value.Location.Normalize()
 	}
 	return value, nil
+}
+
+// 新写入的游离值由当前名称解析；旧值优先查找改名前的名称。已有身份不依赖名称或颜色。
+func ResolveGlobalOption(field *apicontract.GlobalAttributeField, selected *ValueSelect, legacy bool) bool {
+	if selected == nil {
+		return false
+	}
+	id := selected.GlobalOptionID
+	if id == "" && legacy {
+		id = field.LegacyOptions[selected.Content]
+	}
+	index := slices.IndexFunc(field.Options, func(o apicontract.GlobalAttributeOption) bool {
+		if id != "" {
+			return id == o.ID
+		}
+		return o.Name == selected.Content
+	})
+	if index < 0 {
+		return false
+	}
+	o := field.Options[index]
+	selected.GlobalOptionID, selected.Content, selected.Color = o.ID, o.Name, o.Color
+	return true
+}
+
+func ResolveGlobalOptions(field *apicontract.GlobalAttributeField, value *Value, legacy bool) error {
+	if value == nil || value.Type != KeyTypeSelect && value.Type != KeyTypeMSelect {
+		return nil
+	}
+	for _, selected := range value.MSelect {
+		if selected == nil {
+			return errors.New("invalid empty option")
+		}
+		if !ResolveGlobalOption(field, selected, legacy) {
+			return fmt.Errorf("unknown global attribute option %q", selected.Content)
+		}
+	}
+	return nil
 }
 
 func EncodeGlobalAttribute(field *apicontract.GlobalAttributeField, value *Value) (string, error) {
@@ -125,7 +166,12 @@ func EncodeGlobalAttribute(field *apicontract.GlobalAttributeField, value *Value
 			if option == nil {
 				return "", errors.New("invalid empty option")
 			}
-			opt := slices.IndexFunc(field.Options, func(o apicontract.GlobalAttributeOption) bool { return o.Name == option.Content })
+			opt := slices.IndexFunc(field.Options, func(o apicontract.GlobalAttributeOption) bool {
+				if option.GlobalOptionID != "" {
+					return o.ID == option.GlobalOptionID
+				}
+				return o.Name == option.Content
+			})
 			if opt < 0 {
 				return "", fmt.Errorf("unknown global attribute option %q", option.Content)
 			}

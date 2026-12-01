@@ -165,5 +165,5 @@ func globalAttributeSearchSQL(input string, catalog *apicontract.GlobalAttribute
 	if len(conditions) == 0 {
 		return "", errors.New("missing global attribute filters")
 	}
-	return "select a.* from blocks a where " + strings.Join(conditions, " and ") + " order by a.updated desc, a.id", nil
+	return "select a.* from blocks a where " + strings.Join(conditions, " and "), nil
 }

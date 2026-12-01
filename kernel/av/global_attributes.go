@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -220,8 +221,23 @@ func SaveGlobalAttributeCatalog(boxID string, next apicontract.GlobalAttributeCa
 	if err = ValidateGlobalAttributeCatalog(&next); err != nil {
 		return current, err
 	}
-	for _, field := range next.Fields {
+	for i := range next.Fields {
+		field := &next.Fields[i]
 		old := GlobalAttributeFieldByID(&current, field.ID)
+		if old != nil && (field.Type == string(KeyTypeSelect) || field.Type == string(KeyTypeMSelect)) {
+			history := maps.Clone(old.LegacyOptions)
+			for _, previous := range old.Options {
+				if slices.ContainsFunc(field.Options, func(o apicontract.GlobalAttributeOption) bool { return o.ID == previous.ID && o.Name != previous.Name }) {
+					if history == nil {
+						history = map[string]string{}
+					}
+					if _, known := history[previous.Name]; !known {
+						history[previous.Name] = previous.ID
+					}
+				}
+			}
+			field.LegacyOptions = history
+		}
 		if old != nil && (old.Type != field.Type || old.Attribute != field.Attribute || old.TargetAVID != field.TargetAVID) {
 			return current, errors.New("changing the storage or type of an existing global attribute requires a new field")
 		}
@@ -248,4 +264,12 @@ func (view *AttributeView) HasGlobalAttributes() bool {
 	return slices.ContainsFunc(view.KeyValues, func(kv *KeyValues) bool {
 		return kv != nil && kv.Key != nil && kv.Key.GlobalID != ""
 	})
+}
+
+func (view *AttributeView) GlobalAttributeStorageBox() string {
+	if boxID, known := view.StorageContext(); known {
+		return boxID
+	}
+	_, boxID := view.StoragePath()
+	return boxID
 }

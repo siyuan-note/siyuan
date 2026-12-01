@@ -769,9 +769,21 @@ var getAttributeViewKeys = contractHandler(apicontract.GetAttributeViewKeys, fun
 			return apicontract.Failure[[]*apicontract.AVBlockAttributeViewKeys](-1, err.Error())
 		}
 	} else if request.AvID != "" && (request.ItemID != "" || request.ValueID != "") {
-		values = model.GetAttributeViewItemKeys(request.AvID, request.ItemID, request.ValueID, runtime)
+		values = model.GetAttributeViewItemKeysForAccess(request.AvID, request.ItemID, request.ValueID, !model.IsReadOnlyRoleContext(c), runtime)
 	} else {
-		values = model.GetBlockAttributeViewKeys(request.ID, runtime)
+		if request.Box != "" {
+			if err := checkBlockPublishAccessInBox(c, request.ID, request.Box); err != nil {
+				return apicontract.FailureFrom[[]*apicontract.AVBlockAttributeViewKeys](err)
+			}
+			if _, err := globalAttributeScope(c, apicontract.GlobalAttributeScope{BlockID: request.ID, Box: request.Box}); err != nil {
+				return apicontract.FailureFrom[[]*apicontract.AVBlockAttributeViewKeys](err)
+			}
+		}
+		var err error
+		values, err = model.GetBlockAttributeViewKeysInNotebook(request.ID, request.Box, !model.IsReadOnlyRoleContext(c), runtime)
+		if err != nil {
+			return apicontract.FailureFrom[[]*apicontract.AVBlockAttributeViewKeys](err)
+		}
 	}
 	if runtime != nil && runtime.Err() != nil {
 		return apicontract.Failure[[]*apicontract.AVBlockAttributeViewKeys](-1, runtime.Err().Error())

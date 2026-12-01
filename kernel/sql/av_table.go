@@ -11,9 +11,13 @@ import (
 
 func RenderAttributeViewTable(attrView *av.AttributeView, view *av.View, query string, depth *int, cachedAttrViews map[string]*av.AttributeView, ignoreRows bool) (ret *av.Table) {
 	context := NewAttributeViewRenderContext()
-	ret = renderAttributeViewTable(attrView, view, query, depth, cachedAttrViews, ignoreRows, false, context)
+	ret = RenderAttributeViewTableWithContext(attrView, view, query, depth, cachedAttrViews, ignoreRows, context)
 	context.PushTemplateErrors()
 	return
+}
+
+func RenderAttributeViewTableWithContext(attrView *av.AttributeView, view *av.View, query string, depth *int, cached map[string]*av.AttributeView, ignoreRows bool, context *AttributeViewRenderContext) *av.Table {
+	return renderAttributeViewTable(attrView, view, query, depth, cached, ignoreRows, false, context)
 }
 
 func renderAttributeViewTable(attrView *av.AttributeView, view *av.View, query string, depth *int,

@@ -608,9 +608,9 @@ export type AVValueRollup = { "contents": Array<AVValue | null> | null; };
 
 export type AVValueRollupInput = { "contents"?: Array<AVValueInput | null> | null; };
 
-export type AVValueSelect = { "color": string; "content": string; "resolvedColor"?: AVAttributeViewColor; };
+export type AVValueSelect = { "color": string; "content": string; "globalOptionID"?: string; "resolvedColor"?: AVAttributeViewColor; };
 
-export type AVValueSelectInput = { "color"?: string | null; "content"?: string | null; "resolvedColor"?: AVAttributeViewColorInput | null; };
+export type AVValueSelectInput = { "color"?: string | null; "content"?: string | null; "globalOptionID"?: string; "resolvedColor"?: AVAttributeViewColorInput | null; };
 
 export type AVValueTemplate = { "content": string; };
 
@@ -796,6 +796,8 @@ export type BacklinkSourceFilterInput = { "dailyNote"?: string | null; "database
 
 export type BackmentionDocumentRequestInput = { "containChildren"?: boolean | null; "defID": string; "highlight"?: boolean | null; "keyword": string; "knownRevision"?: string | null; "notebook"?: string; "refTreeID": string; };
 
+export type BatchBlockAttributeRequestInput = { "box"?: string; "ids": Array<string>; };
+
 export type BatchInsertBlockRequestInput = { "blocks": Array<BlockInsertInputInput>; };
 
 export type BatchParentBlockRequestInput = { "blocks": Array<PrependBlockRequestInput>; };
@@ -878,6 +880,8 @@ export type BazaarUserRatingsData = { "eligiblePackageNames": Array<string> | nu
 
 export type BazaarUserRatingsResult = (BazaarUserRatingsData & { "errorCode"?: never; }) | (BazaarRatingError & { "eligiblePackageNames"?: never; "userRatings"?: never; });
 
+export type BlockAttributeRequestInput = { "box"?: string; "id": string; };
+
 export type BlockBreadcrumbChildren = { "hasMore": boolean; "items": Array<BlockPath | null> | null; };
 
 export type BlockBreadcrumbChildrenRequestInput = { "excludeTypes"?: Array<string> | null; "id": string; "ids"?: Array<string> | null; "limit"?: number | null; "notebook"?: string | null; "offset"?: number | null; };
@@ -893,8 +897,6 @@ export type BlockDeleteDataInput = { "createEmptyParagraph": boolean; };
 export type BlockFoldData = { "isFolded": boolean; "isHidden": boolean; "isRoot": boolean; };
 
 export type BlockIDRequestInput = { "id": string; };
-
-export type BlockIDsRequestInput = { "ids": Array<string>; };
 
 export type BlockInfoData = (FullBlockInfo & { "publishAccessRequired"?: never; }) | (PublishedBlockInfo & { "box"?: never; "path"?: never; "rootChildID"?: never; });
 
@@ -1684,7 +1686,7 @@ export type GetAttributeViewKeysByAvIDRequestInput = { "avID": string; };
 
 export type GetAttributeViewKeysByIDRequestInput = { "avID": string; "keyIDs": Array<string>; };
 
-export type GetAttributeViewKeysRequestInput = { "automaticRefresh"?: boolean | null; "avID"?: string | null; "blockID"?: string | null; "id"?: string | null; "itemID"?: string | null; "relationContext"?: AVRelationContextInput | null; "valueID"?: string | null; };
+export type GetAttributeViewKeysRequestInput = { "automaticRefresh"?: boolean | null; "avID"?: string | null; "blockID"?: string | null; "box"?: string; "id"?: string | null; "itemID"?: string | null; "relationContext"?: AVRelationContextInput | null; "valueID"?: string | null; };
 
 export type GetAttributeViewPasteRowsRequestInput = { "avID": string; "blockID": string; "count": number; "groupID"?: string | null; "itemIDs"?: Array<string> | null; "query"?: string | null; "startItemID": string; "viewID"?: string | null; };
 
@@ -1756,7 +1758,7 @@ export type GetTagRequestInput = { "app"?: string | null; "ignoreMaxListHint"?: 
 
 export type GetUpdatedPackageRequestInput = { "frontend": string; };
 
-export type GlobalAttributeBindingRequestInput = { "avID": string; "blockID": string; "itemID": string; "nextID": string; };
+export type GlobalAttributeBindingRequestInput = { "avID": string; "blockID": string; "box"?: string; "itemID": string; "nextID": string; };
 
 export type GlobalAttributeCatalog = { "fields": Array<GlobalAttributeField> | null; "revision": string; "spec": number; "types": Array<GlobalAttributeType> | null; };
 
@@ -1764,9 +1766,9 @@ export type GlobalAttributeCatalogInput = { "fields": Array<GlobalAttributeField
 
 export type GlobalAttributeConflict = { "blockValue": string; "name": string; "rowValue": string; "token": string; };
 
-export type GlobalAttributeField = { "archived"?: boolean; "attribute"?: string; "calculation"?: string; "id": string; "name": string; "options"?: Array<GlobalAttributeOption>; "relationFieldID"?: string; "showInDOM"?: boolean; "targetAVID"?: string; "targetKeyID"?: string; "template"?: string; "type": "text" | "number" | "date" | "select" | "mSelect" | "url" | "email" | "phone" | "location" | "mAsset" | "template" | "created" | "updated" | "checkbox" | "relation" | "rollup"; };
+export type GlobalAttributeField = { "archived"?: boolean; "attribute"?: string; "calculation"?: string; "id": string; "legacyOptions"?: Record<string, string>; "name": string; "options"?: Array<GlobalAttributeOption>; "relationFieldID"?: string; "showInDOM"?: boolean; "targetAVID"?: string; "targetKeyID"?: string; "template"?: string; "type": "text" | "number" | "date" | "select" | "mSelect" | "url" | "email" | "phone" | "location" | "mAsset" | "template" | "created" | "updated" | "checkbox" | "relation" | "rollup"; };
 
-export type GlobalAttributeFieldInput = { "archived"?: boolean; "attribute"?: string; "calculation"?: string; "id": string; "name": string; "options"?: Array<GlobalAttributeOptionInput>; "relationFieldID"?: string; "showInDOM"?: boolean; "targetAVID"?: string; "targetKeyID"?: string; "template"?: string; "type": "text" | "number" | "date" | "select" | "mSelect" | "url" | "email" | "phone" | "location" | "mAsset" | "template" | "created" | "updated" | "checkbox" | "relation" | "rollup"; };
+export type GlobalAttributeFieldInput = { "archived"?: boolean; "attribute"?: string; "calculation"?: string; "id": string; "legacyOptions"?: Record<string, string>; "name": string; "options"?: Array<GlobalAttributeOptionInput>; "relationFieldID"?: string; "showInDOM"?: boolean; "targetAVID"?: string; "targetKeyID"?: string; "template"?: string; "type": "text" | "number" | "date" | "select" | "mSelect" | "url" | "email" | "phone" | "location" | "mAsset" | "template" | "created" | "updated" | "checkbox" | "relation" | "rollup"; };
 
 export type GlobalAttributeOption = { "color"?: string; "id": string; "name": string; };
 
@@ -4440,7 +4442,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     "/api/attr/batchGetBlockAttrs": {
-        request: BlockIDsRequestInput;
+        request: BatchBlockAttributeRequestInput;
         response: { "code": 0; "data": Record<string, Record<string, string> | null>; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
@@ -4454,7 +4456,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     "/api/attr/getBlockAttrs": {
-        request: BlockIDRequestInput;
+        request: BlockAttributeRequestInput;
         response: { "code": 0; "data": Record<string, string>; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */

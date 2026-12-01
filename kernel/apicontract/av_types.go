@@ -136,9 +136,10 @@ type AVValueDate struct {
 }
 
 type AVValueSelect struct {
-	Content       string                `json:"content" api:"optional,nullable"`
-	Color         string                `json:"color" api:"optional,nullable"`
-	ResolvedColor *AVAttributeViewColor `json:"resolvedColor,omitempty" api:"optional,nullable"`
+	GlobalOptionID string                `json:"globalOptionID,omitempty" api:"optional"`
+	Content        string                `json:"content" api:"optional,nullable"`
+	Color          string                `json:"color" api:"optional,nullable"`
+	ResolvedColor  *AVAttributeViewColor `json:"resolvedColor,omitempty" api:"optional,nullable"`
 }
 
 type AVAttributeViewColor struct {

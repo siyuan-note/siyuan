@@ -14991,6 +14991,9 @@
         "content": {
           "type": "string"
         },
+        "globalOptionID": {
+          "type": "string"
+        },
         "resolvedColor": {
           "$ref": "#/$defs/AVAttributeViewColor"
         }
@@ -15023,6 +15026,9 @@
               "type": "null"
             }
           ]
+        },
+        "globalOptionID": {
+          "type": "string"
         },
         "resolvedColor": {
           "anyOf": [
@@ -18634,6 +18640,24 @@
       ],
       "additionalProperties": false
     },
+    "BatchBlockAttributeRequestInput": {
+      "type": "object",
+      "properties": {
+        "box": {
+          "type": "string"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "additionalProperties": false
+    },
     "BatchInsertBlockRequestInput": {
       "type": "object",
       "properties": {
@@ -20220,6 +20244,21 @@
         }
       ]
     },
+    "BlockAttributeRequestInput": {
+      "type": "object",
+      "properties": {
+        "box": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
     "BlockBreadcrumbChildren": {
       "type": "object",
       "properties": {
@@ -20438,21 +20477,6 @@
       },
       "required": [
         "id"
-      ],
-      "additionalProperties": false
-    },
-    "BlockIDsRequestInput": {
-      "type": "object",
-      "properties": {
-        "ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "ids"
       ],
       "additionalProperties": false
     },
@@ -37711,6 +37735,9 @@
             }
           ]
         },
+        "box": {
+          "type": "string"
+        },
         "id": {
           "anyOf": [
             {
@@ -38821,6 +38848,9 @@
         "blockID": {
           "type": "string"
         },
+        "box": {
+          "type": "string"
+        },
         "itemID": {
           "type": "string"
         },
@@ -38949,6 +38979,12 @@
         "id": {
           "type": "string"
         },
+        "legacyOptions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
         "name": {
           "type": "string"
         },
@@ -39016,6 +39052,12 @@
         },
         "id": {
           "type": "string"
+        },
+        "legacyOptions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "name": {
           "type": "string"
@@ -150197,7 +150239,7 @@
       ],
       "body": "json",
       "request": {
-        "$ref": "#/$defs/BlockIDsRequestInput"
+        "$ref": "#/$defs/BatchBlockAttributeRequestInput"
       },
       "response": {
         "anyOf": [
@@ -150368,7 +150410,7 @@
       ],
       "body": "json",
       "request": {
-        "$ref": "#/$defs/BlockIDRequestInput"
+        "$ref": "#/$defs/BlockAttributeRequestInput"
       },
       "response": {
         "anyOf": [

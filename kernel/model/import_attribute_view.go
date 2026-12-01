@@ -16,15 +16,19 @@ import (
 // 原生导入先为整个包建立身份映射，再改写每个库，保证跨库普通关联与父子边一致。
 // 未配置父子项及关联详情的旧包继续使用既有导入规则。
 func remapImportedSubItemsDatabases(data map[string][]byte, databaseIDs, blockIDs map[string]string) (map[string][]byte, map[string]map[string]string, error) {
+	return remapImportedDatabases(data, databaseIDs, blockIDs, nil)
+}
+
+func remapImportedDatabases(data map[string][]byte, databaseIDs, blockIDs, globalIDs map[string]string) (map[string][]byte, map[string]map[string]string, error) {
 	sources := map[string]*av.AttributeView{}
-	needsIdentityMapping := false
+	needsIdentityMapping := len(globalIDs) > 0
 	for id, encoded := range data {
 		source, err := av.ParseAttributeViewData(id, encoded)
 		if err != nil {
 			return nil, nil, err
 		}
 		sources[id] = source
-		needsIdentityMapping = needsIdentityMapping || source.SubItems != nil || source.HasRelationDetailViews()
+		needsIdentityMapping = needsIdentityMapping || source.SubItems != nil || source.HasRelationDetailViews() || source.HasGlobalAttributes()
 	}
 	if !needsIdentityMapping {
 		return nil, nil, nil
@@ -45,6 +49,11 @@ func remapImportedSubItemsDatabases(data map[string][]byte, databaseIDs, blockID
 			}
 		}
 		mappings[id] = newAttributeViewIdentityMap(source)
+		for _, kv := range source.KeyValues {
+			if mapped := globalIDs[kv.Key.GlobalID]; mapped != "" {
+				mappings[id][kv.Key.ID] = mapped
+			}
+		}
 	}
 	ret := map[string][]byte{}
 	for id, source := range sources {
@@ -53,6 +62,11 @@ func remapImportedSubItemsDatabases(data map[string][]byte, databaseIDs, blockID
 			return nil, nil, err
 		}
 		copied.ID = databaseIDs[id]
+		for _, kv := range copied.KeyValues {
+			if mapped := globalIDs[kv.Key.GlobalID]; mapped != "" {
+				kv.Key.GlobalID = mapped
+			}
+		}
 		remapAttributeViewReferences(source, copied, sources, mappings, databaseIDs)
 		remapAttributeViewAutomations(source, copied, mappings, databaseIDs, false)
 		if err = remapImportedAttributeViewBlockReferences(copied, blockIDs); err != nil {

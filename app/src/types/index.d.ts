@@ -1611,6 +1611,7 @@ interface IAVCellDateValue {
 }
 
 interface IAVCellSelectValue {
+    globalOptionID?: string
     content: string,
     color: string,
     resolvedColor?: IAVColor

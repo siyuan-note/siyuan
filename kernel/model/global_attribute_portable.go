@@ -17,6 +17,7 @@ import (
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 )
 
 const portableGlobalAttributes = "global-attributes.json"
@@ -134,6 +135,107 @@ func readImportedGlobalAttributes(storage string) (*apicontract.GlobalAttributeC
 		return nil, err
 	}
 	return &catalog, av.ValidateGlobalAttributeCatalog(&catalog)
+}
+
+// 同一工作空间导入时，指向数据库副本的字段需要独立身份。只复制依赖这些字段的汇总、模板和类型。
+func prepareImportedGlobalAttributes(portable *apicontract.GlobalAttributeCatalog, box string, databases map[string]string, trees map[string]*parse.Tree) (map[string]string, error) {
+	ids := map[string]string{}
+	if portable == nil {
+		return ids, nil
+	}
+	if !IsEncryptedBox(box) {
+		box = ""
+	}
+	local, err := av.ReadGlobalAttributeCatalog(box)
+	if err != nil {
+		return nil, err
+	}
+	for _, f := range portable.Fields {
+		old := av.GlobalAttributeFieldByID(&local, f.ID)
+		if old == nil {
+			continue
+		}
+		if old.Type != f.Type || old.Attribute != f.Attribute || old.TargetAVID != f.TargetAVID {
+			return nil, fmt.Errorf("conflicting imported global attribute: %s", f.Name)
+		}
+		if mapped := databases[f.TargetAVID]; mapped != "" && mapped != f.TargetAVID {
+			ids[f.ID] = ast.NewNodeID()
+		}
+	}
+	localTypes := map[string]bool{}
+	for _, typ := range local.Types {
+		localTypes[typ.ID] = true
+	}
+	for {
+		before := len(ids)
+		for _, f := range portable.Fields {
+			if ids[f.ID] == "" && av.GlobalAttributeFieldByID(&local, f.ID) != nil && (ids[f.RelationFieldID] != "" || ids[f.TargetKeyID] != "" || sql.RemapTemplateFieldIDs(f.Template, ids) != f.Template) {
+				ids[f.ID] = ast.NewNodeID()
+			}
+		}
+		for _, typ := range portable.Types {
+			changed := func(id string) bool { return ids[id] != "" }
+			if ids[typ.ID] == "" && localTypes[typ.ID] && (slices.ContainsFunc(typ.Fields, changed) || slices.ContainsFunc(typ.Parents, changed)) {
+				ids[typ.ID] = ast.NewNodeID()
+			}
+		}
+		if len(ids) == before {
+			break
+		}
+	}
+	if len(ids) == 0 {
+		return ids, nil
+	}
+	mapped := func(id string) string {
+		if replacement := ids[id]; replacement != "" {
+			return replacement
+		}
+		return id
+	}
+	names := map[string]string{}
+	for i := range portable.Fields {
+		f := &portable.Fields[i]
+		oldID, oldName := f.ID, av.GlobalAttributeName(f)
+		f.ID, f.RelationFieldID, f.TargetKeyID = mapped(f.ID), mapped(f.RelationFieldID), mapped(f.TargetKeyID)
+		f.Template = sql.RemapTemplateFieldIDs(f.Template, ids)
+		if oldID != f.ID {
+			names[oldName] = av.GlobalAttributeName(f)
+			names[av.GlobalAttributePrefix+"pin-"+oldID] = av.GlobalAttributePrefix + "pin-" + f.ID
+		}
+	}
+	for i := range portable.Types {
+		typ := &portable.Types[i]
+		typ.ID = mapped(typ.ID)
+		for j, id := range typ.Fields {
+			typ.Fields[j] = mapped(id)
+		}
+		for j, id := range typ.Parents {
+			typ.Parents[j] = mapped(id)
+		}
+	}
+	for _, tree := range trees {
+		ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
+			if entering {
+				for _, pair := range n.KramdownIAL {
+					if len(pair) != 2 {
+						continue
+					}
+					if name := names[pair[0]]; name != "" {
+						pair[0] = name
+					}
+					if pair[0] == av.GlobalAttributeTypes {
+						types := strings.Split(pair[1], ",")
+						for j, id := range types {
+							types[j] = mapped(id)
+						}
+						pair[1] = strings.Join(types, ",")
+					}
+				}
+			}
+			return ast.WalkContinue
+		})
+	}
+	return ids, nil
 }
 
 func importGlobalAttributeCatalog(portable *apicontract.GlobalAttributeCatalog, boxID string, databaseIDs map[string]string, identities map[string]map[string]string, trees map[string]*parse.Tree) error {

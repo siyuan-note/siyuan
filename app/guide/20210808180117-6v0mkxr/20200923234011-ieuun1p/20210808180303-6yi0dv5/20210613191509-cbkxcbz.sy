@@ -151,7 +151,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A type groups fields and can inherit from several parent types. Apply the type to a block to see the inherited fields. Removing the type preserves values already entered. Templates and rollups display results in their database context. Encrypted notebooks have their own field and type definitions."
+					"Data": "A type groups fields and can inherit from several parent types. Apply the type to a block to see the inherited fields. Removing the type preserves values already entered. Templates and rollups display results in their database context. Encrypted notebooks have their own field and type definitions. When an imported archive contains a copy of a related database, its relation field and dependent types get new IDs so the imported rows point to that copy."
 				}
 			]
 		},

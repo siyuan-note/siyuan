@@ -456,6 +456,7 @@ type GetCurrentAttrViewImagesRequest struct {
 }
 
 type GetAttributeViewKeysRequest struct {
+	Box string `json:"box,omitempty" api:"optional"`
 	// 语义同 RenderAttributeViewRequest.AutomaticRefresh，不改变字段或条目的读取权限。
 	AutomaticRefresh bool   `json:"automaticRefresh" api:"optional,nullable"`
 	ID               string `json:"id" api:"optional,nullable,ignoretype"`

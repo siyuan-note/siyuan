@@ -59,11 +59,15 @@ func relationCellReplayKey(key *av.Key) string {
 	return string(data)
 }
 
-func relationCellReplayIDs(view *av.AttributeView, keyID, rowID string) []string {
-	if value := view.GetValue(keyID, rowID); value != nil && value.Relation != nil {
-		return slices.Clone(value.Relation.BlockIDs)
+func (tx *Transaction) relationCellReplayIDs(view *av.AttributeView, keyID, rowID string) ([]string, error) {
+	value, err := globalRelationCell(tx, view, keyID, rowID)
+	if err != nil {
+		return nil, err
 	}
-	return nil
+	if value != nil && value.Relation != nil {
+		return slices.Clone(value.Relation.BlockIDs), nil
+	}
+	return nil, nil
 }
 
 func relationCellReplaySubItems(view *av.AttributeView) string {
@@ -130,8 +134,12 @@ func (tx *Transaction) beginRelationCellReplay(operations []*Operation) (*attrib
 			if identity == "" {
 				continue
 			}
+			before, err := tx.relationCellReplayIDs(scope.target, cell.KeyID, cell.RowID)
+			if err != nil {
+				return nil, err
+			}
 			value := attributeViewRelationCellReplayValue{rowID: cell.RowID, keyID: cell.KeyID, key: identity,
-				before: relationCellReplayIDs(scope.target, cell.KeyID, cell.RowID)}
+				before: before}
 			value.causal = scope.key.Relation.IsTwoWay && key.Relation.IsTwoWay && key.Relation.AvID == root.SourceAvID &&
 				key.Relation.BackKeyID == root.RelationKeyID && scope.key.Relation.BackKeyID == key.ID &&
 				slices.Contains(value.before, root.SourceItemID)
@@ -225,7 +233,7 @@ func (tx *Transaction) finishRelationCellReplay(capture *attributeViewRelationCe
 		if op.Action == "updateAttrViewRelationItems" && relationCellReplayRequestsRemoval(op.Data, root.SourceItemID, true) {
 			capture.requestedRemoval[relationCellReplayAddress(state, op.RowID, op.KeyID)] = true
 		}
-		scope, err := resolveAttributeViewRelationScope(&root, state.blockID, state.targetID, true)
+		scope, err := tx.readRelationScope(&root, state.blockID, state.targetID, true)
 		if err != nil {
 			return err
 		}
@@ -238,7 +246,10 @@ func (tx *Transaction) finishRelationCellReplay(capture *attributeViewRelationCe
 			if relationCellReplayKey(key) != cell.key {
 				return errors.New("relation cell field changed during edit")
 			}
-			cell.after = relationCellReplayIDs(scope.target, cell.keyID, cell.rowID)
+			cell.after, err = tx.relationCellReplayIDs(scope.target, cell.keyID, cell.rowID)
+			if err != nil {
+				return err
+			}
 			if cell.causal && capture.requestedRemoval[relationCellReplayAddress(state, cell.rowID, cell.keyID)] &&
 				!slices.Contains(cell.after, root.SourceItemID) && !slices.Contains(scope.itemIDs, cell.rowID) &&
 				!slices.Contains(state.lost, cell.rowID) {
@@ -305,7 +316,7 @@ func (tx *Transaction) resolveRelationCellReplayScope(op *Operation, root *Attri
 		copy := state.root
 		context = &copy
 	}
-	scope, err := resolveAttributeViewRelationScope(context, op.BlockID, targetID, true)
+	scope, err := tx.readRelationScope(context, op.BlockID, targetID, true)
 	if err != nil {
 		return nil, err
 	}
@@ -320,8 +331,11 @@ func (tx *Transaction) resolveRelationCellReplayScope(op *Operation, root *Attri
 			if op.relationCellReplayUndo {
 				expected = cell.after
 			}
-			if relationCellReplayKey(key) != cell.key || scope.target.GetBlockValue(cell.rowID) == nil ||
-				!slices.Equal(relationCellReplayIDs(scope.target, cell.keyID, cell.rowID), expected) {
+			current, err := tx.relationCellReplayIDs(scope.target, cell.keyID, cell.rowID)
+			if err != nil {
+				return nil, err
+			}
+			if relationCellReplayKey(key) != cell.key || scope.target.GetBlockValue(cell.rowID) == nil || !slices.Equal(current, expected) {
 				return nil, errors.New("relation cell changed after edit")
 			}
 		}

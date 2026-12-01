@@ -325,7 +325,7 @@ export const bindEditEvent = (options: {
     const colData = getFieldsByData(options.data).find((item: IAVColumn) => item.id === colId);
     options.menuElement.querySelector('[data-type="editGlobalAttribute"]')?.addEventListener("click", async () => {
         const {editGlobalAttribute} = await import("../../../attributes/library");
-        await editGlobalAttribute(options.blockID, colData.globalID);
+        await editGlobalAttribute(options.blockID, colData.globalID, options.protyle.notebookId);
     });
     bindFieldMenus(options.protyle, avID, colData, options.menuElement);
     if (colData.type === "relation" && !colData.globalID) {
@@ -1754,10 +1754,10 @@ export const addCol = (protyle: IProtyle, blockElement: Element, previousID?: st
             const {openAttributeLibrary} = await import("../../../attributes/library");
             await openAttributeLibrary(blockId, field => {
                 void transaction(protyle, [{action: "addAttrViewCol", globalID: field.id, id: field.id, avID,
-                    blockID: blockId, viewID: blockElement.getAttribute(Constants.CUSTOM_SY_AV_VIEW) || "",
+                    blockID: blockId, context: {globalAttributeBox: protyle.notebookId}, viewID: blockElement.getAttribute(Constants.CUSTOM_SY_AV_VIEW) || "",
                     type: field.type, name: field.name, previousID}],
-                [{action: "removeAttrViewCol", id: field.id, avID, blockID: blockId}]);
-            });
+                [{action: "removeAttrViewCol", id: field.id, avID, blockID: blockId, context: {globalAttributeBox: protyle.notebookId}}]);
+            }, undefined, undefined, protyle.notebookId);
         }
     });
     menu.addItem({

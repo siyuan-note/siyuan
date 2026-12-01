@@ -1830,8 +1830,29 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 			if err != nil {
 				return
 			}
+			boxFilter, args := buildBoxesFilter(boxes, "a.")
+			pathFilter, pathArgs := buildPathsFilter(paths, "a.")
+			hidden, hiddenArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs(), "a.")
+			excluded, excludedArgs := buildPublishAccessExclusionFilter(excludeBoxIDs, excludeDocIDs, "a.")
+			query += boxFilter + pathFilter + hidden + excluded + " AND " + buildTypeFilter(types, subTypes, "a.") + ignoreFilter
+			args = append(args, pathArgs...)
+			args = append(args, hiddenArgs...)
+			args = append(args, excludedArgs...)
+			countSQL := "select count(a.id) as matches, count(distinct a.root_id) as docs " + strings.TrimPrefix(query, "select a.* ")
+			count, err := sql.QueryNoLimitArgsInBoxContext(ctx, countSQL, boxID, args...)
+			if err != nil || len(count) != 1 {
+				return
+			}
+			rows, err := sql.SelectBlocksRawStmtArgsInBoxContext(ctx, query+" order by a.updated desc, a.id limit ? offset ?", append(args, pageSize, (page-1)*pageSize), pageSize, boxID)
+			if err != nil {
+				return
+			}
+			blocks = fromSQLBlocksContext(ctx, &rows, "", beforeLen)
+			matchedBlockCount = int(count[0]["matches"].(int64))
+			matchedRootCount = int(count[0]["docs"].(int64))
+		} else {
+			blocks, matchedBlockCount, matchedRootCount = searchBySQLInBoxContext(ctx, query, beforeLen, page, pageSize, boxID)
 		}
-		blocks, matchedBlockCount, matchedRootCount = searchBySQLInBoxContext(ctx, query, beforeLen, page, pageSize, boxID)
 		if ctx.Err() != nil {
 			return
 		}

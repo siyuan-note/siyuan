@@ -55,7 +55,7 @@ const newDialog = (title: string) => {
 };
 
 const editDefinition = (blockID: string, catalog: AttributeCatalog, kind: "field" | "type", id: string,
-                        done: (catalog: AttributeCatalog, id: string) => void) => {
+                        done: (catalog: AttributeCatalog, id: string) => void, box?: string) => {
     const lang = window.siyuan.languages;
     const next = structuredClone(catalog);
     const source = kind === "field" ? next.fields.find(field => field.id === id) : next.types.find(type => type.id === id);
@@ -133,13 +133,13 @@ const editDefinition = (blockID: string, catalog: AttributeCatalog, kind: "field
         buildOptions();
     }
     const commit = async () => {
-        await saveCatalog(blockID, next);
+        await saveCatalog(blockID, next, box);
         dialog.destroy();
         done(next, newID);
     };
     if (source) {
         actions.append(makeButton(lang.delete, async () => {
-            const result = await fetchSyncPost("/api/attr/getGlobalAttributeUsage", {blockID, id});
+            const result = await fetchSyncPost("/api/attr/getGlobalAttributeUsage", {blockID, id, box});
             if (result.code !== 0) { showMessage(escapeHtmlTextAndAttr(result.msg)); return; }
             const usage = lang.globalAttributeUsage.replace("${blocks}", String(result.data.blocks))
                 .replace("${types}", String(result.data.types)).replace("${databases}", String(result.data.databases));
@@ -164,16 +164,16 @@ const editDefinition = (blockID: string, catalog: AttributeCatalog, kind: "field
     dialog.focusWhenReady(() => name);
 };
 
-export const editGlobalAttribute = async (blockID: string, id: string) => {
-    const catalog = await getCatalog(blockID);
-    if (catalog.fields.some(field => field.id === id)) editDefinition(blockID, catalog, "field", id, () => {});
+export const editGlobalAttribute = async (blockID: string, id: string, box?: string) => {
+    const catalog = await getCatalog(blockID, box);
+    if (catalog.fields.some(field => field.id === id)) editDefinition(blockID, catalog, "field", id, () => {}, box);
 };
 
 export const openAttributeLibrary = async (blockID: string, onField: (field: AttributeField) => void,
-                                           onType?: (type: AttributeType) => void, onChange?: () => void) => {
+                                           onType?: (type: AttributeType) => void, onChange?: () => void, box?: string) => {
     let catalog: AttributeCatalog;
     try {
-        catalog = await getCatalog(blockID);
+        catalog = await getCatalog(blockID, box);
     } catch (error) {
         showMessage(escapeHtmlTextAndAttr(String(error)));
         return;
@@ -225,7 +225,7 @@ export const openAttributeLibrary = async (blockID: string, onField: (field: Att
         } else {
             render();
         }
-    });
+    }, box);
     actions.append(makeButton(lang.globalNewField, () => edit("field")));
     if (onType) {
         actions.append(makeButton(lang.globalNewType, () => edit("type")));

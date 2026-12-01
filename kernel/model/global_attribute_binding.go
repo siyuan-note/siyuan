@@ -37,7 +37,7 @@ func planGlobalAttributeBinding(view *av.AttributeView, item, desired *av.Value,
 	if !view.HasGlobalAttributes() || item.IsDetached == desired.IsDetached && item.Block.ID == desired.Block.ID {
 		return nil, nil
 	}
-	catalog, err := av.ReadGlobalAttributeCatalog(globalAttributeViewScope(view))
+	catalog, err := av.ReadGlobalAttributeCatalog(view.GlobalAttributeStorageBox())
 	if err != nil {
 		return nil, err
 	}
@@ -67,7 +67,11 @@ func planGlobalAttributeBinding(view *av.AttributeView, item, desired *av.Value,
 			change.beforeBlock = nodes[desired.Block.ID].IALAttr(name)
 			change.afterBlock = change.beforeBlock
 			if item.IsDetached && change.beforeLocal != nil {
-				raw, encodeErr := av.EncodeGlobalAttribute(field, change.beforeLocal)
+				local := change.beforeLocal.Clone()
+				if err := av.ResolveGlobalOptions(field, local, true); err != nil {
+					return nil, err
+				}
+				raw, encodeErr := av.EncodeGlobalAttribute(field, local)
 				if encodeErr != nil {
 					return nil, encodeErr
 				}
@@ -155,7 +159,7 @@ func GlobalAttributeBindingConflicts(request apicontract.GlobalAttributeBindingR
 	if !item.IsDetached || view.GetBlockValueByBoundID(request.NextID) != nil {
 		return conflicts, nil
 	}
-	node, tree, err := getNodeByBlockID(nil, request.NextID)
+	node, tree, err := globalAttributeNode(nil, request.NextID, boxID)
 	if err != nil {
 		return nil, err
 	}
@@ -176,13 +180,13 @@ func transferGlobalBindingValues(tx *Transaction, view *av.AttributeView, previo
 	if !view.HasGlobalAttributes() || previous.IsDetached == next.IsDetached && previous.Block.ID == next.Block.ID {
 		return nil
 	}
-	box := globalAttributeViewScope(view)
+	box := view.GlobalAttributeStorageBox()
 	nodes, trees := map[string]*ast.Node{}, map[string]*parse.Tree{}
 	for _, item := range []*av.Value{previous, next} {
 		if item.IsDetached {
 			continue
 		}
-		node, tree, err := getNodeByBlockID(tx, item.Block.ID)
+		node, tree, err := globalAttributeNode(tx, item.Block.ID, view.GlobalAttributeStorageBox())
 		if err != nil {
 			return err
 		}
@@ -201,7 +205,7 @@ func transferGlobalBindingValues(tx *Transaction, view *av.AttributeView, previo
 	}
 	for id, attrs := range writes {
 		if tx != nil {
-			if err = tx.rememberAttributeViewMutationTree(id); err == nil {
+			if err = tx.rememberAttributeViewTree(trees[id]); err == nil {
 				err = setNodeAttrsWithTx(tx, nodes[id], trees[id], attrs)
 			}
 		} else {

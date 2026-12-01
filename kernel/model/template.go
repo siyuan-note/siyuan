@@ -890,7 +890,7 @@ func applyTemplateAttributeViewPlan(node *ast.Node, plan *templateAttributeViewP
 	return view, nil
 }
 
-func templateAttributeViewPreviewTable(node *ast.Node, plan *templateAttributeViewPlan) *ast.Node {
+func templateAttributeViewPreviewTable(node *ast.Node, plan *templateAttributeViewPlan) (*ast.Node, error) {
 	view := *plan.selectedView
 	if nil != plan.selectedView.Calendar {
 		calendar := *plan.selectedView.Calendar
@@ -929,7 +929,12 @@ func templateAttributeViewPreviewTable(node *ast.Node, plan *templateAttributeVi
 		table.Rows = nil
 		table.RowCount = 0
 	} else {
-		table = getAttrViewTable(plan.source, &view, "")
+		context := sql.NewAttributeViewRenderContext()
+		context.ReadGlobalAttributes = true
+		table = getAttrViewTable(plan.source, &view, "", context)
+		if context.GlobalAttributeError != nil {
+			return nil, context.GlobalAttributeError
+		}
 	}
 
 	aligns := getAttrViewTableAligns(table, false)
@@ -944,7 +949,7 @@ func templateAttributeViewPreviewTable(node *ast.Node, plan *templateAttributeVi
 		mdTableHeadRow.AppendChild(cell)
 	}
 	node.InsertBefore(mdTable)
-	return mdTable
+	return mdTable, nil
 }
 
 func RenderTemplateWithMode(p, id string, mode TemplateRenderMode) (tree *parse.Tree, dom string,
@@ -1200,7 +1205,9 @@ func renderTemplateSourceWithHTTPSource(p, id string, mode TemplateRenderMode, c
 				return ast.WalkStop
 			}
 			if preview && nil != appliedView {
-				templateAttributeViewPreviewTable(n, plan)
+				if _, err = templateAttributeViewPreviewTable(n, plan); err != nil {
+					return ast.WalkStop
+				}
 				unlinks = append(unlinks, n)
 			}
 		}

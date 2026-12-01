@@ -1,3 +1,4 @@
+import {isEncryptedBox} from "../util/pathName";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {getCatalog, attributeName, AttributeField} from "./catalog";
 import {labeledControl, makeButton, selectControl, textControl} from "./library";
@@ -99,10 +100,12 @@ export const searchGlobalAttributes = async (config: Config.IUILayoutTabSearchCo
 };
 
 export const bulkGlobalAttributes = async (host: Element) => {
-    const results = Array.from(host.querySelectorAll<HTMLElement>('#searchList [data-type="search-item"][data-node-id]'));
-    if (!results.length) return;
+    const allResults = Array.from(host.querySelectorAll<HTMLElement>('#searchList [data-type="search-item"][data-node-id]'));
+    if (!allResults.length) return;
+    const storage = (box: string) => isEncryptedBox(box) ? box : "";
+    const results = allResults.filter(row => storage(row.dataset.box) === storage(allResults[0].dataset.box));
     const lang = window.siyuan.languages;
-    const catalog = await getCatalog(results[0].dataset.nodeId);
+    const catalog = await getCatalog(results[0].dataset.nodeId, results[0].dataset.box);
     const fields = catalog.fields.filter(field => !["created", "updated", "template", "rollup"].includes(field.type));
     if (!fields.length) return;
     const dialog = new AdaptiveDialog({title: lang.globalBulkEdit, width: "540px",
@@ -134,11 +137,22 @@ export const bulkGlobalAttributes = async (host: Element) => {
             const ids = Array.from(targets.selectedOptions, opt => opt.value);
             if (!ids.length) return false;
             const raw = read();
-            const fetched = await fetchSyncPost("/api/attr/batchGetBlockAttrs", {ids});
-            if (fetched.code !== 0) return false;
+            const attributes: Record<string, Record<string, string>> = {};
+            const byBox = new Map<string, string[]>();
+            for (const row of results) {
+                if (!ids.includes(row.dataset.nodeId)) continue;
+                const box = row.dataset.box;
+                if (!byBox.has(box)) byBox.set(box, []);
+                byBox.get(box).push(row.dataset.nodeId);
+            }
+            for (const [box, blockIDs] of byBox) {
+                const fetched = await fetchSyncPost("/api/attr/batchGetBlockAttrs", {ids: blockIDs, box});
+                if (fetched.code !== 0) return false;
+                Object.assign(attributes, fetched.data);
+            }
             const name = attributeName(field);
             const changes = ids.map(id => {
-                const old = fetched.data[id]?.[name] || "";
+                const old = attributes[id]?.[name] || "";
                 let value = raw;
                 if (field.type === "mSelect" && mode.value !== "set") {
                     const selected: string[] = JSON.parse(raw || "[]");
@@ -146,7 +160,7 @@ export const bulkGlobalAttributes = async (host: Element) => {
                     const next = mode.value === "append" ? [...new Set([...before, ...selected])] : before.filter(opt => !selected.includes(opt));
                     value = next.length ? JSON.stringify(next) : "";
                 }
-                return {id, before: {[name]: old}, after: {[name]: value}};
+                return {id, box: results.find(row => row.dataset.nodeId === id)?.dataset.box, before: {[name]: old}, after: {[name]: value}};
             });
             await setGlobalBlockAttrs(undefined, changes, field.id);
             dialog.destroy();

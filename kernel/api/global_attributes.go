@@ -12,7 +12,6 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/model"
-	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -25,14 +24,9 @@ func globalAttributeScope(c *gin.Context, request apicontract.GlobalAttributeSco
 		if !ast.IsNodeIDPattern(request.BlockID) {
 			return "", errors.New("invalid block ID")
 		}
-		var bt *treenode.BlockTree
-		if boxID == "" {
-			bt = treenode.GetBlockTree(request.BlockID)
-		} else {
-			bt = treenode.GetBlockTreeInExactBox(request.BlockID, boxID)
-		}
-		if bt == nil {
-			return "", model.ErrBlockNotFound
+		bt, err := model.ResolveGlobalAttributeBlock(request.BlockID, boxID)
+		if err != nil {
+			return "", err
 		}
 		boxID = bt.BoxID
 	}
@@ -69,7 +63,7 @@ var setGlobalAttributeCatalog = contractHandler(apicontract.SetGlobalAttributeCa
 })
 
 var getGlobalAttributeBindingConflicts = contractHandler(apicontract.GetGlobalAttributeBindingConflicts, func(c *gin.Context, request apicontract.GlobalAttributeBindingRequest) apicontract.Response[[]apicontract.GlobalAttributeConflict] {
-	box, err := globalAttributeScope(c, apicontract.GlobalAttributeScope{BlockID: request.BlockID})
+	box, err := globalAttributeScope(c, apicontract.GlobalAttributeScope{BlockID: request.BlockID, Box: request.Box})
 	if err != nil {
 		return apicontract.FailureFrom[[]apicontract.GlobalAttributeConflict](err)
 	}

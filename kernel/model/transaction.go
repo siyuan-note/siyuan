@@ -1143,6 +1143,7 @@ func (tx *Transaction) doPrependInsert(operation *Operation) (ret *TxErr) {
 
 	data := strings.ReplaceAll(operation.Data.(string), editor.FrontEndCaret, "")
 	subTree := tx.luteEngine.BlockDOM2Tree(data)
+	operation.restoredGlobalAttributes[tree.Box].restore(subTree.Root)
 	if changed, insertErr := unwrapNativeContainerInsert(subTree.Root, treenode.GetNodeInTree(tree, operation.ParentID), false); insertErr != nil {
 		return &TxErr{code: TxErrCodeReloadUI, msg: insertErr.Error(), id: operation.ParentID}
 	} else if changed {
@@ -1269,6 +1270,7 @@ func (tx *Transaction) doAppendInsert(operation *Operation) (ret *TxErr) {
 
 	data := strings.ReplaceAll(operation.Data.(string), editor.FrontEndCaret, "")
 	subTree := tx.luteEngine.BlockDOM2Tree(data)
+	operation.restoredGlobalAttributes[tree.Box].restore(subTree.Root)
 	if changed, insertErr := unwrapNativeContainerInsert(subTree.Root, treenode.GetNodeInTree(tree, operation.ParentID), false); insertErr != nil {
 		return &TxErr{code: TxErrCodeReloadUI, msg: insertErr.Error(), id: operation.ParentID}
 	} else if changed {
@@ -1540,6 +1542,8 @@ func (tx *Transaction) doDelete0(operation *Operation, tree *parse.Tree) (delete
 	if nil == node {
 		return // move 以后的情况，列表项移动导致的状态异常 https://github.com/siyuan-note/insider/issues/961
 	}
+
+	tx.captureDeletedGlobalAttributes(node, tree.Box)
 
 	// 收集引用的定义块 ID
 	refDefIDs := getRefDefIDs(node)
@@ -1944,6 +1948,7 @@ func (tx *Transaction) doInsert0(operation *Operation, tree *parse.Tree) (ret *T
 
 	data := strings.ReplaceAll(operation.Data.(string), editor.FrontEndCaret, "")
 	subTree := tx.luteEngine.BlockDOM2Tree(data)
+	operation.restoredGlobalAttributes[tree.Box].restore(subTree.Root)
 	insertParent := treenode.GetNodeInTree(tree, operation.ParentID)
 	if node != nil {
 		insertParent = node.Parent
@@ -2179,6 +2184,7 @@ func (tx *Transaction) doUpdate(operation *Operation) (ret *TxErr) {
 	}
 
 	subTree := tx.luteEngine.BlockDOM2Tree(data)
+	operation.restoredGlobalAttributes[tree.Box].restore(subTree.Root)
 	subTree.ID, subTree.Box, subTree.Path = tree.ID, tree.Box, tree.Path
 	oldNode := treenode.GetNodeInTree(tree, id)
 	if nil == oldNode {
@@ -2663,7 +2669,18 @@ func (tx *Transaction) doSetAttrs(operation *Operation) (ret *TxErr) {
 		}
 		return nil
 	}
-	tree, err := tx.loadTree(id)
+	var tree *parse.Tree
+	var err error
+	if _, scoped := operation.Context["expectedGlobalAttrs"]; scoped {
+		box, _ := operation.Context["globalAttributeBox"].(string)
+		bt, locateErr := ResolveGlobalAttributeBlock(id, box)
+		if locateErr != nil {
+			return loadTreeTxErr(id, locateErr)
+		}
+		tree, err = tx.loadIndexedTree(bt)
+	} else {
+		tree, err = tx.loadTree(id)
+	}
 	if err != nil {
 		return loadTreeTxErr(id, err)
 	}
@@ -2689,7 +2706,7 @@ func (tx *Transaction) doSetAttrs(operation *Operation) (ret *TxErr) {
 				return &TxErr{code: TxErrCodePushMsg, id: id, msg: "block attributes changed since editing"}
 			}
 		}
-		if err = tx.rememberAttributeViewMutationTree(id); err != nil {
+		if err = tx.rememberAttributeViewTree(tree); err != nil {
 			return &TxErr{code: TxErrCodePushMsg, id: id, msg: err.Error()}
 		}
 	}
@@ -2814,6 +2831,7 @@ type Operation struct {
 	attributeViewColumnWidths     map[string]string
 	attributeViewAutomation       bool
 	attributeViewCollectionRuleID string
+	restoredGlobalAttributes      map[string]globalAttributeSnapshot // 内核撤销数据，按笔记本隔离，不发送给客户端。
 	attributeViewBinding          *attributeViewBindingSnapshot
 	attributeViewBindingUndo      bool
 
@@ -2960,6 +2978,8 @@ type transactionCompletion struct {
 }
 
 type Transaction struct {
+	deletedGlobalAttributes map[string]globalAttributeSnapshot
+
 	CollectionRemovalSourceVersions map[string]string `json:"collectionRemovalSourceVersions,omitempty"`
 	Timestamp                       int64             `json:"timestamp"`
 	DoOperations                    []*Operation      `json:"doOperations"`
@@ -3610,7 +3630,6 @@ func (tx *Transaction) loadTreeByBlockTree(bt *treenode.BlockTree) (ret *parse.T
 }
 
 func (tx *Transaction) loadTree(id string) (ret *parse.Tree, err error) {
-	var rootID, box, p string
 	bt := treenode.GetBlockTree(id)
 	if nil == bt {
 		// 全局 blocktree 找不到时，遍历已打开的加密笔记本查找
@@ -3624,12 +3643,17 @@ func (tx *Transaction) loadTree(id string) (ret *parse.Tree, err error) {
 	if nil == bt {
 		return nil, ErrBlockNotFound
 	}
-	rootID = bt.RootID
-	box = bt.BoxID
-	p = bt.Path
+	return tx.loadIndexedTree(bt)
+}
+
+func (tx *Transaction) loadIndexedTree(bt *treenode.BlockTree) (ret *parse.Tree, err error) {
+	rootID, box, p := bt.RootID, bt.BoxID, bt.Path
 
 	ret = tx.trees[rootID]
 	if nil != ret {
+		if ret.Box != box {
+			return nil, errors.New("conflicting notebooks in transaction")
+		}
 		return
 	}
 

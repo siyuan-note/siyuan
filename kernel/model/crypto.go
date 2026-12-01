@@ -1572,6 +1572,7 @@ func lockBoxWithPreparationHeld(boxID string, prepare func()) {
 
 // lockBoxHeld 在已持有 box 写锁的前提下执行该 box 的锁定清理（不含全局缓存刷新）。
 func lockBoxHeld(boxID string) {
+	GlobalUndoLog.clearGlobalAttributesInBox(boxID)
 	cache.InvalidateDocTree(boxID)
 	cache.InvalidateDocTreeRefs()
 	av.ClearBlockCollectionIndex(boxID)

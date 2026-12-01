@@ -2446,9 +2446,10 @@ func NewFormattedValueDate(content, content2 int64, format DateFormat, isNotTime
 }
 
 type ValueSelect struct {
-	Content       string              `json:"content"`
-	Color         string              `json:"color"`                   // 1-78
-	ResolvedColor *AttributeViewColor `json:"resolvedColor,omitempty"` // 渲染阶段解析后的自定义颜色
+	GlobalOptionID string              `json:"globalOptionID,omitempty"`
+	Content        string              `json:"content"`
+	Color          string              `json:"color"`                   // 1-78
+	ResolvedColor  *AttributeViewColor `json:"resolvedColor,omitempty"` // 渲染阶段解析后的自定义颜色
 }
 
 func MSelectRemoveOption(mSelect []*ValueSelect, opt string) (ret []*ValueSelect) {

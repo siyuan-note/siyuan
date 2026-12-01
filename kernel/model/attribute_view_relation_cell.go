@@ -65,7 +65,7 @@ func (tx *Transaction) resolveRelationChangeScope(op *Operation, context *Attrib
 		// 根载体只验证根授权；内部字段从已验证目标表解析，不能把根块伪装成其来源行或载体。
 		blockID, requireEnabled = "", false
 	}
-	return resolveAttributeViewRelationScope(context, blockID, targetID, requireEnabled)
+	return tx.readRelationScope(context, blockID, targetID, requireEnabled)
 }
 
 func validateRelationCellCreationCells(context *AttributeViewRelationCellContext, cells []*AttributeViewRelationItemCell) error {

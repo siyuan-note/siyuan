@@ -20,9 +20,20 @@ var getBookmarkLabels = contractHandler(apicontract.GetBookmarkLabels, func(c *g
 	return apicontract.Success(model.BookmarkLabels())
 })
 
-var batchGetBlockAttrs = contractHandler(apicontract.BatchGetBlockAttrs, func(c *gin.Context, request apicontract.BlockIDsRequest) apicontract.Response[map[string]map[string]string] {
-	ids := filterBlockIDsByPublishAccess(c, request.IDs, "")
-	attrs := sql.BatchGetBlockAttrs(ids)
+var batchGetBlockAttrs = contractHandler(apicontract.BatchGetBlockAttrs, func(c *gin.Context, request apicontract.BatchBlockAttributeRequest) apicontract.Response[map[string]map[string]string] {
+	ids := filterBlockIDsByPublishAccess(c, request.IDs, request.Box)
+	var attrs map[string]map[string]string
+	if request.Box == "" {
+		attrs = sql.BatchGetBlockAttrs(ids)
+	} else {
+		if _, err := globalAttributeScope(c, apicontract.GlobalAttributeScope{Box: request.Box}); err != nil {
+			return apicontract.FailureFrom[map[string]map[string]string](err)
+		}
+		var err error
+		if attrs, err = model.BlockAttributesInNotebook(ids, request.Box); err != nil {
+			return apicontract.FailureFrom[map[string]map[string]string](err)
+		}
+	}
 	if model.IsReadOnlyRoleContext(c) {
 		publishAccess := model.GetPublishAccess()
 		for id, ial := range attrs {
@@ -32,16 +43,28 @@ var batchGetBlockAttrs = contractHandler(apicontract.BatchGetBlockAttrs, func(c 
 	return apicontract.Success(attrs)
 })
 
-var getBlockAttrs = contractHandler(apicontract.GetBlockAttrs, func(c *gin.Context, request apicontract.BlockIDRequest) apicontract.Response[map[string]string] {
+var getBlockAttrs = contractHandler(apicontract.GetBlockAttrs, func(c *gin.Context, request apicontract.BlockAttributeRequest) apicontract.Response[map[string]string] {
 	id := request.ID
 	if err := util.ValidateID(id); err != nil {
 		return apicontract.FailureFrom[map[string]string](err)
 	}
-	if err := checkBlockPublishAccess(c, id); err != nil {
+	if err := checkBlockPublishAccessInBox(c, id, request.Box); err != nil {
 		return apicontract.FailureFrom[map[string]string](err)
 	}
 
-	attrs := sql.GetBlockAttrs(id)
+	var attrs map[string]string
+	if request.Box == "" {
+		attrs = sql.GetBlockAttrs(id)
+	} else {
+		if _, err := globalAttributeScope(c, apicontract.GlobalAttributeScope{Box: request.Box}); err != nil {
+			return apicontract.FailureFrom[map[string]string](err)
+		}
+		scoped, err := model.BlockAttributesInNotebook([]string{id}, request.Box)
+		if err != nil {
+			return apicontract.FailureFrom[map[string]string](err)
+		}
+		attrs = scoped[id]
+	}
 	if model.IsReadOnlyRoleContext(c) {
 		attrs = model.FilterBlockAttrsByPublishAccess(c, model.GetPublishAccess(), attrs)
 	}

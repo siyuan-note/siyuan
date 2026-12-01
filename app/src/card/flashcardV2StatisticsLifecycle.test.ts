@@ -3,10 +3,11 @@ import * as assert from "node:assert/strict";
 import {readFileSync, readdirSync} from "node:fs";
 import {loadModule} from "../testSupport/loadModule";
 import {escapeAttr, escapeHtml} from "../util/escape";
+import type {IFlashcardStatisticsTabData} from "./flashcardV2Statistics";
 
 const settle = () => new Promise<void>(resolve => setImmediate(resolve));
 
-const harness = () => {
+const harness = (initial?: IFlashcardStatisticsTabData, openTab?: (data: IFlashcardStatisticsTabData) => Promise<boolean>) => {
     const handlers = new Map<string, () => void>();
     const boundDates: unknown[] = [];
     const control = (name: string, value = "") => ({value, disabled: false, innerHTML: "", textContent: "",
@@ -15,36 +16,43 @@ const harness = () => {
         addEventListener: (event: string, handler: () => void) => handlers.set(`${name}:${event}`, handler)});
     let writes = 0;
     const body = {busy: "", setAttribute(_key: string, value: string) { this.busy = value; writes++; }};
-    const scope = control("deck");
-    const range = control("range", "30");
+    const scope = control("deck", initial?.reviewSetID);
+    const range = {...control("range", "30"), options: [{value: "30"}, {value: "custom"}]};
     const from = control("from", "2026-10-01");
     const to = control("to", "2026-10-30");
     const apply = control("apply");
+    const open = control("open");
     const overview = control("overview");
     const status = control("status");
     const controls: Record<string, unknown> = {
         "[data-type=statisticsDeck]": scope, "[data-type=statisticsRange]": range,
         "[data-type=statisticsFrom]": from, "[data-type=statisticsTo]": to, "[data-type=statisticsApply]": apply,
+        "[data-type=statisticsOpenTab]": openTab && open,
         "[data-statistics-body]": body, "[data-statistics-status]": status, "[data-statistics-overview]": overview,
         "[data-statistics-options]": control("options"), "[data-statistics-content]": control("content"),
     };
     const element = {...control("dialog"), isConnected: true, dataset: {dialogClosing: "false"},
         querySelector: (selector: string) => controls[selector]};
     let options: {content: string, destroyCallback: () => void};
+    const mount = new AbortController();
     const requests: Array<{data: Record<string, unknown>, signal: AbortSignal,
         resolve: (result: unknown) => void, reject: (error: Error) => void}> = [];
     const languages = {
         flashcardReviewSet: 'Deck "<&', flashcardStatisticsRange: 'Range "<&', startDate: 'Start "<&',
         endDate: 'End "<&', group: 'Group "<&', type: "Type", flashcardLoadFailed: "Load failed",
         flashcardStatisticsScopeTip: 'Separate history and forecast "<&', flashcardStatistics: "Statistics",
-        loading: "Loading...", refresh: "Refresh", flashcardStatisticsInvalidRange: "Invalid dates",
+        loading: "Loading...", refresh: "Refresh", flashcardStatisticsInvalidRange: "Invalid dates", openInNewTab: "Open in New Tab",
         flashcardAllHistory: "All history", all: "All", custom: "Custom", flashcardReviews: "Reviews",
         flashcardStatisticsRetention: "Retention", day: "Day", week: "Week", month: "Month",
     };
     const api = loadModule<typeof import("./flashcardV2Statistics")>("src/card/flashcardV2Statistics.ts", {
         window: {siyuan: {languages}}, AbortController, setTimeout, clearTimeout, console: {error() {}},
         require(name: string) {
-            if (name === "../dialog") return {Dialog: class {element = element; constructor(value: typeof options) { options = value; }}};
+            if (name === "../dialog") return {Dialog: class {
+                element = element;
+                constructor(value: typeof options) { options = value; }
+                destroy() { element.isConnected = false; options.destroyCallback(); }
+            }};
             if (name === "../util/escape") return {escapeAttr, escapeHtml};
             if (name === "../datePicker/binding") return {bindDatePicker: (input: unknown) => boundDates.push(input)};
             if (name === "./flashcardV2ReviewChanges") return {onFlashcardV2ReviewChange() {}};
@@ -61,9 +69,11 @@ const harness = () => {
             return {};
         },
     });
-    api.openFlashcardStatisticsDashboard("", undefined, () => new Promise(() => {}));
+    api.openFlashcardStatisticsDashboard(initial?.reviewSetID || "", initial?.query, () => new Promise(() => {}), {
+        initial, openTab, mount: initial ? {element: element as unknown as HTMLElement, signal: mount.signal} : undefined,
+    });
     return {requests, range, scope, from, to, body, overview, status, element, apply, handlers, languages, boundDates,
-        get options() { return options; }, get writes() { return writes; }};
+        mount, open, get options() { return options; }, get writes() { return writes; }};
 };
 
 test("statistics filters have distinct escaped labels and the range explanation is translated", () => {
@@ -145,4 +155,36 @@ test("a failed request leaves the refresh button available and can recover", asy
     await settle();
     assert.equal(h.overview.innerHTML, "recovered");
     assert.equal(h.status.textContent, "");
+});
+
+test("opening statistics in a tab carries the deck, dates and dashboard state", async () => {
+    let opened: IFlashcardStatisticsTabData;
+    const h = harness(undefined, async (data) => { opened = data; return true; });
+    assert.match(h.options.content, /data-type="statisticsOpenTab"/);
+    h.scope.value = "selected";
+    h.range.value = "custom";
+    h.handlers.get("open:click")();
+    await settle();
+    assert.equal(opened.reviewSetID, "selected");
+    assert.equal(opened.range, "custom");
+    assert.equal(opened.from, h.from.value);
+    assert.equal(opened.to, h.to.value);
+    assert.equal(opened.view.section, "study");
+    assert.equal(h.element.isConnected, false);
+    assert.equal(h.requests[0].signal.aborted, true);
+});
+
+test("a mounted statistics tab restores its range and aborts on close", async () => {
+    const h = harness({reviewSetID: "retained", range: "custom", from: "2026-11-01", to: "2026-11-29"});
+    const request = h.requests[0];
+    assert.equal(h.options, undefined);
+    assert.doesNotMatch(h.element.innerHTML, /data-type="statisticsOpenTab"/);
+    assert.equal(h.range.value, "custom");
+    assert.equal(request.data.reviewSetID, "retained");
+    assert.equal(request.data.from, new Date("2026-11-01T00:00:00").getTime());
+    h.mount.abort();
+    assert.equal(request.signal.aborted, true);
+    request.resolve({code: 0, data: {name: "discarded"}});
+    await settle();
+    assert.equal(h.overview.innerHTML, "");
 });

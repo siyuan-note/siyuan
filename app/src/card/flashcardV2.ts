@@ -1,4 +1,6 @@
-import {openFlashcardStatisticsDashboard} from "./flashcardV2Statistics";
+import {
+    type IFlashcardStatisticsMount, type IFlashcardStatisticsTabData, openFlashcardStatisticsDashboard,
+} from "./flashcardV2Statistics";
 import {getFlashcardV2BlockScope} from "./flashcardV2BlockScope";
 import {loadFlashcardManagementText} from "./flashcardV2ManagementText";
 import {getFlashcardDeckDisplayName} from "./flashcardDeckName";
@@ -2326,10 +2328,10 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
 <button data-type="study" class="b3-button b3-button--text"${filters.editLater === "true" ? " disabled" : ""}>${window.siyuan.languages.flashcardStudy}</button>
 <button data-type="filter" class="b3-button b3-button--outline">${window.siyuan.languages.filter}${filterCount === 0 ? "" : ` (${filterCount})`}</button>
 <button data-type="conflicts" class="fn__none b3-button b3-button--outline">${window.siyuan.languages.conflict}</button>
-<button data-type="cleanup" class="fn__none b3-button b3-button--outline">${window.siyuan.languages.invalid}</button>
 <button data-type="statistics" class="b3-button b3-button--outline">${window.siyuan.languages.statistics}</button>
+${reviewSetID === "" ? `<button data-type="saveReviewSet" class="b3-button b3-button--outline ariaLabel card__manage-wide-action" aria-label="${escapeAttr(lang.flashcardSaveFilterAsDeck)}">${escapeHtml(lang.save)}</button>` : ""}
+<button data-type="cleanup" class="b3-button b3-button--outline card__manage-wide-action">${escapeHtml(lang.flashcardCleanup)}</button>
 ${policyScope ? `<button data-type="scopePolicy" class="fn__none b3-button b3-button--outline">${window.siyuan.languages.config}</button>` : ""}
-${reviewSetID === "" ? `<button data-type="saveReviewSet" class="fn__none b3-button b3-button--outline">${window.siyuan.languages.flashcardSaveFilterAsDeck}</button>` : ""}
 <button data-type="flagDefinitions" class="fn__none b3-button b3-button--outline">${window.siyuan.languages.flashcardFlag}</button>
 <button data-type="managementMore" class="b3-button b3-button--outline">${window.siyuan.languages.more}</button>
 ${!owner.mount && owner.filterKey && !isMobile() ? `<button data-type="managementTab" type="button" class="b3-button b3-button--outline">
@@ -2807,8 +2809,8 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                             menu.element.classList.add("b3-menu--compact-icons");
                             ["saveReviewSet", "scopePolicy", "flagDefinitions", "cleanup", "conflicts"].forEach((action) => {
                                 const button = dialog.element.querySelector<HTMLButtonElement>(`[data-type="${action}"]`);
-                                if (button) {
-                                    menu.addItem({label: button.textContent, click: () => button.click()});
+                                if (button && button.getClientRects().length === 0) {
+                                    menu.addItem({label: button.getAttribute("aria-label") || button.textContent, click: () => button.click()});
                                 }
                             });
                             if (isMobile()) {
@@ -6276,5 +6278,24 @@ const loadFlashcardDeckOptions = async (signal?: AbortSignal) => {
 };
 
 export const openFlashcardV2Statistics = (reviewSetID = "", query?: IFlashcardQueryAST) => {
-    ensureFlashcardV2(() => openFlashcardStatisticsDashboard(reviewSetID, query, loadFlashcardDeckOptions));
+    ensureFlashcardV2(() => {
+        const presentation: Parameters<typeof openFlashcardStatisticsDashboard>[3] = {};
+        /// #if !MOBILE
+        if (!isMobile()) {
+            presentation.openTab = async (data) => {
+                const {openFile} = await import("../editor/util");
+                return openFile({app: window.siyuan.ws.app, openNewTab: true, removeCurrentTab: false, custom: {
+                    id: "siyuan-card-statistics", icon: "iconChartColumnIncreasing",
+                    title: window.siyuan.languages.flashcardStatistics, data,
+                }});
+            };
+        }
+        /// #endif
+        openFlashcardStatisticsDashboard(reviewSetID, query, loadFlashcardDeckOptions, presentation);
+    });
+};
+
+export const mountFlashcardStatistics = (data: IFlashcardStatisticsTabData, mount: IFlashcardStatisticsMount) => {
+    ensureFlashcardV2(() => openFlashcardStatisticsDashboard(data.reviewSetID, data.query, loadFlashcardDeckOptions,
+        {initial: data, mount}));
 };

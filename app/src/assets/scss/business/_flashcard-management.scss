@@ -1,3 +1,15 @@
+.card__v2-management-tools > .card__manage-wide-action {
+  display: none;
+}
+
+@media (pointer: fine) {
+  @container flashcard-management (min-width: 960px) {
+    .card__v2-management-tools > .card__manage-wide-action {
+      display: inline-flex;
+    }
+  }
+}
+
 @media (min-width: 960px) and (pointer: fine) {
   @container flashcard-management-list (min-width: 680px) {
     .card__v2-management-list .card__v2-managed-metrics {

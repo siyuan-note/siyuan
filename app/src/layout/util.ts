@@ -30,6 +30,7 @@ import {Custom} from "./dock/Custom";
 import {newCardModel} from "../card/newCardTab";
 /// #if !MOBILE
 import {newFlashcardManagementModel} from "../card/flashcardV2ManagementTab";
+import {newFlashcardStatisticsModel} from "../card/flashcardV2StatisticsTab";
 import {newDatabaseRowModel} from "../editor/databaseRow";
 import {showDatabaseRowPreview} from "../protyle/render/av/openDatabaseRow";
 /// #endif
@@ -1009,6 +1010,8 @@ export const newModelByInitData = (app: App, tab: Tab, json: any, afterInitProty
         /// #if !MOBILE
         } else if (json.customModelType === "siyuan-card-management") {
             model = newFlashcardManagementModel(app, tab, json.customModelData);
+        } else if (json.customModelType === "siyuan-card-statistics") {
+            model = newFlashcardStatisticsModel(app, tab, json.customModelData);
         } else if (json.customModelType === "siyuan-database-row") {
             model = newDatabaseRowModel({
                 app,

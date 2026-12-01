@@ -18,8 +18,29 @@ const granularity = (label: string, value: TStatisticsGranularity) =>
     `<select class="b3-select" data-type="sectionGranularity" aria-label="${escapeAttr(label)}">${units.map(unit =>
         `<option value="${unit}"${value === unit ? " selected" : ""}>${escapeHtml(window.siyuan.languages[unit])}</option>`).join("")}</select>`;
 
+export interface IFlashcardStatisticsTabData {
+    reviewSetID: string;
+    query?: IFlashcardQueryAST;
+    range?: string;
+    from?: string;
+    to?: string;
+    view?: IStatisticsViewOptions;
+}
+
+export interface IFlashcardStatisticsMount {
+    element: HTMLElement;
+    signal: AbortSignal;
+}
+
 export const openFlashcardStatisticsDashboard = (reviewSetID: string, query: IFlashcardQueryAST | undefined,
-    getDecks: (signal: AbortSignal) => Promise<{id: string; name: string}[]>) => {
+    getDecks: (signal: AbortSignal) => Promise<{id: string; name: string}[]>,
+    presentation: {
+        mount?: IFlashcardStatisticsMount,
+        initial?: IFlashcardStatisticsTabData,
+        openTab?: (data: IFlashcardStatisticsTabData) => Promise<unknown>
+    } = {}) => {
+    const {mount, initial, openTab} = presentation;
+    if (mount?.signal.aborted) { return; }
     const lang = window.siyuan.languages;
     const initialNow = new Date();
     const initialStart = new Date(initialNow);
@@ -27,7 +48,8 @@ export const openFlashcardStatisticsDashboard = (reviewSetID: string, query: IFl
     const lifetime = new AbortController();
     const options: IStatisticsViewOptions = {
         section: "study", studyGranularity: "day", durabilityGranularity: "day", studyMode: "ratings",
-        forecastDays: 30, percentile: 100, today: initialNow.getTime(), offsetMinutes: -initialNow.getTimezoneOffset(),
+        forecastDays: 30, percentile: 100, ...initial?.view,
+        today: initialNow.getTime(), offsetMinutes: -initialNow.getTimezoneOffset(),
     };
     let data: FlashcardV2StatisticsResult;
     let activeRequest: AbortController;
@@ -43,17 +65,13 @@ export const openFlashcardStatisticsDashboard = (reviewSetID: string, query: IFl
         chartElements.forEach(element => window.echarts?.dispose(element));
         chartElements = [];
     };
-    const dialog = new Dialog({
-        title: lang.flashcardStatistics,
-        width: "min(1180px, 96vw)",
-        height: "min(880px, 90vh)",
-        destroyCallback: () => {
-            lifetime.abort();
-            activeRequest?.abort();
-            clearTimeout(reviewTimer);
-            clearCharts();
-        },
-        content: `<div class="b3-dialog__content card__v2-statistics">
+    const destroy = () => {
+        lifetime.abort();
+        activeRequest?.abort();
+        clearTimeout(reviewTimer);
+        clearCharts();
+    };
+    const contentHTML = `<div class="b3-dialog__content card__v2-statistics">
 <div class="card__stats-toolbar">
 <label><span>${escapeHtml(lang.flashcardReviewSet)}</span><select data-type="statisticsDeck" class="b3-select">
 <option value="">${escapeHtml(lang.all)}</option>${reviewSetID ?
@@ -66,6 +84,7 @@ ${[1, 7, 30, 90, 365].map(days => `<option value="${days}"${days === 30 ? " sele
 <label class="fn__none" data-custom-date><span>${escapeHtml(lang.endDate)}</span><input data-type="statisticsTo" class="b3-text-field"
  type="date" value="${dateKey(options.today, options.offsetMinutes)}"></label>
 <button data-type="statisticsApply" type="button" class="b3-button b3-button--outline">${escapeHtml(lang.refresh)}</button>
+${openTab ? `<button data-type="statisticsOpenTab" type="button" class="b3-button b3-button--outline">${escapeHtml(lang.openInNewTab)}</button>` : ""}
 </div>
 <div class="card__stats-note ft__on-surface">${escapeHtml(lang.flashcardStatisticsScopeTip)}</div>
 <div data-statistics-status role="status" class="card__stats-status"></div>
@@ -76,15 +95,26 @@ ${[1, 7, 30, 90, 365].map(days => `<option value="${days}"${days === 30 ? " sele
         `<button type="button" class="b3-button b3-button--outline" data-statistics-tab="${tab}" aria-pressed="${tab === options.section}">
 ${escapeHtml(lang[statisticsSections[tab]])}</button>`).join("")}</div>
 <div class="card__stats-options" data-statistics-options></div></div>
-<div data-statistics-content></div></div></div>`,
+<div data-statistics-content></div></div></div>`;
+    const dialog = mount ? undefined : new Dialog({
+        title: lang.flashcardStatistics,
+        width: "min(1180px, 96vw)",
+        height: "min(880px, 90vh)",
+        destroyCallback: destroy,
+        content: contentHTML,
     });
-    const root = dialog.element;
+    const root = mount?.element ?? dialog.element;
+    if (mount) {
+        root.innerHTML = contentHTML;
+        mount.signal.addEventListener("abort", destroy, {once: true});
+    }
     const active = () => !lifetime.signal.aborted && root.isConnected && root.dataset.dialogClosing !== "true";
     const deck = root.querySelector<HTMLSelectElement>("[data-type=statisticsDeck]");
     const range = root.querySelector<HTMLSelectElement>("[data-type=statisticsRange]");
     const from = root.querySelector<HTMLInputElement>("[data-type=statisticsFrom]");
     const to = root.querySelector<HTMLInputElement>("[data-type=statisticsTo]");
     const apply = root.querySelector<HTMLButtonElement>("[data-type=statisticsApply]");
+    const openTabButton = root.querySelector<HTMLButtonElement>("[data-type=statisticsOpenTab]");
     const status = root.querySelector<HTMLElement>("[data-statistics-status]");
     const body = root.querySelector<HTMLElement>("[data-statistics-body]");
     const overview = root.querySelector<HTMLElement>("[data-statistics-overview]");
@@ -92,6 +122,12 @@ ${escapeHtml(lang[statisticsSections[tab]])}</button>`).join("")}</div>
     const content = root.querySelector<HTMLElement>("[data-statistics-content]");
     bindDatePicker(from);
     bindDatePicker(to);
+    if (initial?.range && [...range.options].some(option => option.value === initial.range)) {
+        range.value = initial.range;
+        root.querySelectorAll("[data-custom-date]").forEach(element => element.classList.toggle("fn__none", range.value !== "custom"));
+    }
+    if (initial?.from) { from.value = initial.from; }
+    if (initial?.to) { to.value = initial.to; }
 
     const render = async (updateControls = false) => {
         clearCharts();
@@ -250,6 +286,18 @@ ${note ? `<p class="card__stats-note ft__on-surface">${escapeHtml(note)}</p>` : 
         input.addEventListener("change", () => void load(), listener);
     }
     apply.addEventListener("click", () => void load(), listener);
+    openTabButton?.addEventListener("click", async () => {
+        openTabButton.disabled = true;
+        try {
+            const opened = await openTab({reviewSetID: deck.value, query, range: range.value, from: from.value,
+                to: to.value, view: {...options}});
+            if (opened && active()) { dialog.destroy(); }
+        } catch (error) {
+            if (active()) { console.error(error); }
+        } finally {
+            if (active()) { openTabButton.disabled = false; }
+        }
+    }, listener);
     onFlashcardV2ReviewChange(() => {
         clearTimeout(reviewTimer);
         reviewTimer = setTimeout(() => void load(), 250);

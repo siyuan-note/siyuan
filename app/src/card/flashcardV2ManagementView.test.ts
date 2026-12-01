@@ -292,6 +292,38 @@ test("an open batch menu cannot mutate controls after its page has been replaced
     assert.equal(refreshes, 0);
 });
 
+test("wide management tools are represented in More only when hidden", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const start = source.indexOf('["saveReviewSet", "scopePolicy", "flagDefinitions", "cleanup", "conflicts"].forEach');
+    const end = source.indexOf("if (isMobile())", start);
+    assert.ok(start >= 0 && end > start);
+    const script = transpileModule(source.slice(start, end), {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const wide of [false, true]) {
+        const labels: string[] = [];
+        const clicked: string[] = [];
+        runInNewContext(script, {
+            dialog: {element: {querySelector: (selector: string) => {
+                const action = selector.match(/"([^"]+)"/)[1];
+                return {
+                    getClientRects: () => wide && (action === "saveReviewSet" || action === "cleanup") ? [{}] : [],
+                    getAttribute: () => action === "saveReviewSet" ? "Save current filters as a deck" : null,
+                    textContent: action,
+                    click: () => clicked.push(action),
+                };
+            }}},
+            menu: {addItem: ({label, click}: {label: string, click: () => void}) => {
+                labels.push(label);
+                click();
+            }},
+        });
+        assert.equal(labels.includes("Save current filters as a deck"), !wide);
+        assert.equal(clicked.includes("cleanup"), !wide);
+        assert.ok(clicked.includes("flagDefinitions"));
+    }
+});
+
 
 test("notebook entry keeps its initial scope but uses the stable management title", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");

@@ -2256,8 +2256,9 @@ func formatNumber(content float64, format NumberFormat) string {
 		p := message.NewPrinter(language.English)
 		return p.Sprintf("CA$%.2f", content)
 	case NumberFormatCHF, "franc":
-		p := message.NewPrinter(language.French)
-		return p.Sprintf("%.2f\u00a0CHF", content)
+		// 瑞士法语的货币金额使用撇号分组和小数点。
+		p := message.NewPrinter(language.English)
+		return strings.ReplaceAll(p.Sprintf("%.2f", content), ",", "'") + "\u00a0CHF"
 	case NumberFormatTHB:
 		p := message.NewPrinter(language.Thai)
 		return p.Sprintf("฿%.2f", content)

@@ -1284,11 +1284,7 @@ func HideConfSecret(c *AppConf) {
 			AutoLockMinutes: c.NotebookCrypto.AutoLockMinutes,
 		}
 	}
-	c.System.Load().AppDir = ""
-	c.System.Load().ConfDir = ""
-	c.System.Load().DataDir = ""
-	c.System.Load().HomeDir = ""
-	c.System.Load().WorkspaceDir = ""
+	c.System.Load().CopyLocalPathsFrom(&conf.System{})
 	c.System.Load().Name = ""
 	c.System.Load().NetworkProxy = &conf.NetworkProxy{}
 }

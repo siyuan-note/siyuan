@@ -517,6 +517,7 @@ var exportConf = contractHandler(apicontract.SystemExportConf, func(c *gin.Conte
 	clonedConf.UserData = ""
 	clonedConf.AccessAuthCode = ""
 	if nil != clonedConf.System.Load() {
+		clonedConf.System.Load().CopyLocalPathsFrom(&conf.System{})
 		clonedConf.System.Load().NetworkProxy = &conf.NetworkProxy{}
 		clonedConf.System.Load().ID = ""
 		clonedConf.System.Load().Name = ""
@@ -713,16 +714,13 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
 		return
 	}
-	if nil != importedConf.System.Load() && nil != model.Conf.System.Load(
-	// 更新通道是应用级全局设置，导入工作空间配置时保持不变。
-	) {
-
-		importedConf.System.Load().UpdateChannel = model.Conf.System.Load().UpdateChannel
-		// 网络代理依赖本机环境，导入设置时保持不变。
-		importedConf.System.Load().NetworkProxy = model.Conf.System.Load().NetworkProxy
-	}
-
 	model.NormalizeAppConf(importedConf)
+	if current := model.Conf.System.Load(); current != nil {
+		system := importedConf.System.Load()
+		system.CopyLocalPathsFrom(current)
+		system.UpdateChannel = current.UpdateChannel
+		system.NetworkProxy = current.NetworkProxy
+	}
 	if err = model.LoadChatGPTAccountBindings(importedConf.AI.Load()); err != nil {
 		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}

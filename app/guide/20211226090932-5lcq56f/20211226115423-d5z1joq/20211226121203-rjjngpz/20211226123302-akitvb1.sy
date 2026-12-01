@@ -39,6 +39,20 @@
 			]
 		},
 		{
+			"ID": "20261201183305-vwppugx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183305-vwppugx",
+				"updated": "20261201183305"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要沿用設定，請選擇「導入設定」。確認前可以取消。匯入會覆寫目前的設定，佈景主題、圖示、外掛程式及其設定和程式碼片段需另外移轉。匯入成功後，請手動重新開啟應用程式。"
+				}
+			]
+		},
+		{
 			"ID": "20220511185953-vjaca7x",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,

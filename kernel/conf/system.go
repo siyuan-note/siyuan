@@ -67,6 +67,14 @@ func NewSystem() *System {
 	}
 }
 
+func (s *System) CopyLocalPathsFrom(source *System) {
+	s.HomeDir = source.HomeDir
+	s.WorkspaceDir = source.WorkspaceDir
+	s.AppDir = source.AppDir
+	s.ConfDir = source.ConfDir
+	s.DataDir = source.DataDir
+}
+
 type NetworkProxy struct {
 	Scheme string `json:"scheme"`
 	Host   string `json:"host"`

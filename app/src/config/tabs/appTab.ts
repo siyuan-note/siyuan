@@ -334,7 +334,11 @@ const registerAppDataGroup = (tab: SettingTabBuilder) => {
         afterMount: (root) => {
             root.querySelector("#importConf")?.addEventListener("change", (event: Event) => {
                 const target = event.target as HTMLInputElement;
-                void importConfiguration(target.files[0], true);
+                const file = target.files?.[0];
+                target.value = "";
+                if (file) {
+                    importConfiguration(file, true);
+                }
             });
         },
     });

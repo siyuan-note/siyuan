@@ -39,6 +39,20 @@
 			]
 		},
 		{
+			"ID": "20261201183305-1veyahh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201183305-1veyahh",
+				"updated": "20261201183305"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果只想沿用设置，请选择「导入设置」。确认前可以取消。导入会覆盖当前设置，主题、图标、插件及其配置和代码片段需另行迁移。导入成功后，请手动重新打开应用。"
+				}
+			]
+		},
+		{
 			"ID": "20220511184321-um53ppo",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,

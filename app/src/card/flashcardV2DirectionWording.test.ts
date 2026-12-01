@@ -6,7 +6,7 @@ import {ScriptTarget, transpileModule} from "typescript";
 
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
 const directionSource = source.slice(source.indexOf("const basicSourceDirection ="),
-    source.indexOf("const openFlashcardV2CardHistory ="));
+    source.indexOf("const updateManagedCard ="));
 
 test("direction entry, settings title and creation field share a complete translated label", () => {
     const entry = source.split("\n").find(line => line.includes('${result.sourceType === "qa" ? `<span data-type="direction"'));

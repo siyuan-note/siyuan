@@ -2116,7 +2116,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On wide screens, the management list shows the parent block, prompt, answer, and review data. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them."
+					"Data": "On wide screens, the management list shows the parent block, prompt, answer, and review data. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Navigation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose a flashcard action."
 				}
 			]
 		},

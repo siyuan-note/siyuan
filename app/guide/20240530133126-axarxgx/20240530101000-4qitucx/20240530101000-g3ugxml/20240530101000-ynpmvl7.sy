@@ -2113,7 +2113,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "広い画面の管理一覧には親ブロック、問題、答え、復習データを表示します。カードソースによるグループ化を解除すると復習データで並べ替えられます。削除済みカードは既定で非表示ですが、「生成状態」で確認できます。"
+					"Data": "広い画面の管理一覧には親ブロック、問題、答え、復習データを表示します。カードソースによるグループ化を解除すると復習データで並べ替えられます。削除済みカードは既定で非表示ですが、「生成状態」で確認できます。モバイルでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ナビゲーション"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から操作を選びます。"
 				}
 			]
 		},

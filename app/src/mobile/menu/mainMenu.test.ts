@@ -17,6 +17,9 @@ test("native mobile menus list workspaces before navigation and omit the standal
             getMobileMainMenuHandler: (id: string) => (app: object) => void;
         };
         const flashcards: string[] = [];
+        const sheetItems: {icon: string, click: () => void}[] = [];
+        const sheet = {addItem: (item: typeof sheetItems[number]) => sheetItems.push(item),
+            fullscreen: (position: string) => assert.equal(position, "bottom")};
         const actions = {
             openCard: () => flashcards.push("review"),
             openFlashcardV2Management: () => flashcards.push("manage"),
@@ -36,6 +39,10 @@ test("native mobile menus list workspaces before navigation and omit the standal
                 config: {readonly: false, lang: "en_US"},
             }},
             require: (name: string) => name === "../../card/flashcardMenu" ? flashcardModule : ({
+                toggleMenu: (options: {build: (menu: typeof sheet) => void, show: (menu: typeof sheet) => void}) => {
+                    options.build(sheet);
+                    options.show(sheet);
+                },
                 isDisabledFeature: () => false,
                 isInMobileApp: () => true,
                 getHostCapabilities: () => ({importExport: true}),
@@ -56,12 +63,17 @@ test("native mobile menus list workspaces before navigation and omit the standal
             assert.ok(html.includes(`id="${id}"`));
             assert.equal(typeof exports.getMobileMainMenuHandler(id), "function");
         }
-        assert.match(html, /data-menu-group="flashcards"/);
+        assert.doesNotMatch(html, /data-menu-group="flashcards"/);
+        assert.match(html, /data-menu-group="navigation"[\s\S]*?id="menuFlashcards"[\s\S]*?data-menu-group="create"/);
+        exports.getMobileMainMenuHandler("menuFlashcards")({});
+        assert.equal(sheetItems.length, 6);
+        sheetItems.forEach(item => item.click());
+        assert.deepEqual(flashcards.splice(0), ["review", "manage", "decks", "presets", "statistics", "anki"]);
         assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);
         assert.match(html, /id="menuFlashcards-statistics"[^>]*><svg[^>]*><use xlink:href="#iconChartColumnIncreasing"/);
         for (const id of ["menuCard", "menuFlashcards-manage", "menuFlashcards-reviewSets",
             "menuFlashcards-presets", "menuFlashcards-statistics", "menuFlashcards-anki"]) {
-            assert.ok(html.includes(`id="${id}"`));
+            assert.ok(html.includes(`id="${id}" class="b3-menu__item config-search-hidden" data-menu-search-only="true"`));
             exports.getMobileMainMenuHandler(id)({});
         }
         assert.deepEqual(flashcards, ["review", "manage", "decks", "presets", "statistics", "anki"]);

@@ -101,7 +101,7 @@ const filterMainMenu = (element: HTMLElement, keywords: string) => {
             }
             const label = item.querySelector(":scope > .b3-menu__label")?.textContent ?? "";
             const matched = isMobileMenuSearchMatch(keywords, {
-                hidden,
+                hidden: hidden || (!keywords && item.hasAttribute("data-menu-search-only")),
                 label: normalizeSearchText(label),
                 settingMatches: settingTabMatches,
             });

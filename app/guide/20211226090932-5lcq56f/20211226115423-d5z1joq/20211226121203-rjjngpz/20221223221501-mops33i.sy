@@ -2116,7 +2116,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "寬螢幕管理清單顯示上層區塊、題面、答案和複習資料；關閉依卡源分組後，可依複習資料欄排序。已刪除卡片預設隱藏，可用「生成狀態」篩選查看。"
+					"Data": "寬螢幕管理清單顯示上層區塊、題面、答案和複習資料；關閉依卡源分組後，可依複習資料欄排序。已刪除卡片預設隱藏，可用「生成狀態」篩選查看。在行動裝置上，可從 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "導航"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "閃卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選擇閃卡操作。"
 				}
 			]
 		},

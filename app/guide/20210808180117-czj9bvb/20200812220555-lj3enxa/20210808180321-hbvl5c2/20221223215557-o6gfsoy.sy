@@ -2116,7 +2116,34 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "宽屏管理列表显示上级块、题面、答案及复习数据；关闭按卡源分组后，可按复习数据列排序。已删除卡片默认隐藏，可用“生成状态”筛选查看。"
+					"Data": "宽屏管理列表显示上级块、题面、答案及复习数据；关闭按卡源分组后，可按复习数据列排序。已删除卡片默认隐藏，可用“生成状态”筛选查看。在移动端，可从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "导航"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 选择闪卡操作。"
 				}
 			]
 		},

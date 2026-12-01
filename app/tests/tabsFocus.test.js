@@ -28,6 +28,7 @@ const sources = () => {
     assert.ok(titleKeydown);
     return [
         compile("menus/menuToggle.ts"),
+        compile("layout/tabDrag.ts"),
         compile("protyle/render/tabsState.ts"),
         compile("protyle/render/tabsDrag.ts"),
         compile("protyle/render/tabsAttributes.ts"),

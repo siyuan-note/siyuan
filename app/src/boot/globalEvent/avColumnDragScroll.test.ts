@@ -63,10 +63,11 @@ const setup = () => {
     const columnAPI = {} as typeof import("./avColumnDragScroll");
     runInNewContext(columnCode, {exports: columnAPI, window, DOMRect: Rect,
         require: (id: string) => id.endsWith("constants") ? {Constants} : scrollAPI});
+    let tabHoverClears = 0;
     runInNewContext(eventCode, {window, Constants, ...scrollAPI, ...columnAPI,
         hasClosestByClassName: (element: typeof target, className: string) => element.closest("." + className),
         isWindow: () => true, document: {querySelector: (): null => null},
-        clearTabHoverSwitch() {}, hideDragTip() {}, clearDragTipGhost() {}});
+        clearTabHoverSwitch() { tabHoverClears++; }, hideDragTip() {}, clearDragTipGhost() {}});
     let timestamp = 100;
     const tick = () => {
         const pending = [...frames.values()];
@@ -79,8 +80,19 @@ const setup = () => {
     });
     const drag = (x: number, y = 120, eventTarget: unknown = target, types?: string[]) =>
         listeners.get("dragover").callback(event(x, y, eventTarget, types));
-    return {scroll, header, viewport, body, frozen, source, target, window, frames, listeners, event, drag, tick, columnAPI, scrollAPI};
+    return {scroll, header, viewport, body, frozen, source, target, window, frames, listeners, event, drag, tick, columnAPI, scrollAPI,
+        tabHoverClears: () => tabHoverClears};
 };
+
+test("global dragover preserves the hover timer over document tabs and block tabs", () => {
+    const f = setup();
+    for (const tabBar of [".layout-tab-bar", ".tabs-list"]) {
+        f.drag(335, 120, {closest: (selector: string) => selector === tabBar ? {} : null}, ["block", "text/plain"]);
+    }
+    assert.equal(f.tabHoverClears(), 0);
+    f.drag(335, 120, f.target, ["block", "text/plain"]);
+    assert.equal(f.tabHoverClears(), 1);
+});
 
 test("database column dragging scrolls at the frozen boundary and stops inside frozen columns", () => {
     const f = setup();

@@ -35,6 +35,8 @@ const sources = () => {
         extract("protyle/render/tabsAttributes.ts", ["clearTabsAttributes", "renderTabsAttributes"]),
         extract("util/escape.ts", ["escapeHtml"]),
         extract("protyle/wysiwyg/transaction.ts", ["syncBlockAttrs"]),
+        ts.transpileModule(readFileSync(path.join(__dirname, "../src/layout/tabDrag.ts"), "utf8")
+            .replace(/^export /gm, ""), {compilerOptions: {target: ts.ScriptTarget.ES2021}}).outputText,
         ts.transpileModule(readFileSync(path.join(__dirname, "../src/protyle/render/tabsDrag.ts"), "utf8")
             .replace(/export const /g, "const "), {compilerOptions: {target: ts.ScriptTarget.ES2021}}).outputText,
     ].join("\n");

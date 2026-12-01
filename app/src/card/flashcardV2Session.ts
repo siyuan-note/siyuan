@@ -994,6 +994,10 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                 renderFlashcardV2Context(model, sourceBlockID, sensitiveReferences,
                     sensitiveTextValues.concat(concealed?.texts.map(escapeHtml) || []), doms,
                     contextElement, pathElement, isCurrent, concealed?.blockIDs, sourceVisible);
+            const inlineSource = !preview && !window.siyuan.config.readonly && !pluginResult &&
+                ankiFront === undefined && specialFront === undefined ?
+                flashcardV2InlineSource(model, frontReferences, frontElement, sourceBlockID) : undefined;
+            frontElement.classList.toggle("card__v2-inline-layout", !!inlineSource);
             callback({
                 shownAt: performance.now(),
                 model,
@@ -1002,8 +1006,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                 choiceController,
                 pluginAnswerController: pluginResult?.answerController,
                 sourceBlockID,
-                inlineSource: !preview && !pluginResult && ankiFront === undefined && specialFront === undefined ?
-                    flashcardV2InlineSource(model, frontReferences, frontElement, sourceBlockID) : undefined,
+                inlineSource,
                 requiresReveal: !sourceVisible,
                 unlockSourcePath,
                 playbackController,
@@ -1575,6 +1578,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 const contentElement = dialog.element.querySelector(".card__block");
                 contentElement.classList.add("card__v2-session-content--complete");
                 const frontElement = contentElement.querySelector("[data-flashcard-front]");
+                frontElement.classList.remove("card__v2-inline-layout");
                 dialog.element.querySelector("[data-flashcard-toolbar]").classList.add("fn__none");
                 dialog.element.querySelector("[data-flashcard-mobile-actions]")?.classList.add("fn__none");
                 dialog.element.querySelector(".card__v2-session-breadcrumb").classList.add("fn__none");
@@ -2117,9 +2121,10 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             dialog.element.addEventListener("click", async (event) => {
                 const target = event.target as HTMLElement;
                 if (inlineEditing()) { return; }
-                if (inlineSource && isFlashcardV2InlineEditClick(event, inlineSource) && startInlineEdit()) { return; }
-                if (sourcePanel && !requestPending && target.closest(
-                    '[data-rating], [data-type="skip"], [data-type="study-later"], [data-type="undo-review"], [data-type="more"], [data-type="review-placement"]')) {
+                if (sourcePanel && !target.closest('[data-type="edit-source"]')) {
+                    if (requestPending) { return; }
+                    const reviewAction = target.closest(
+                        '[data-rating], [data-type="skip"], [data-type="study-later"], [data-type="undo-review"], [data-type="more"], [data-type="review-placement"]');
                     requestPending = true;
                     try {
                         await sourcePanel.close();
@@ -2129,10 +2134,11 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     } finally {
                         requestPending = false;
                     }
-                    if (sessionFinished) {
+                    if (sessionFinished || !reviewAction) {
                         return;
                     }
                 }
+                if (inlineSource && isFlashcardV2InlineEditClick(event, inlineSource) && startInlineEdit()) { return; }
                 const placement = target.closest<HTMLElement>('[data-type="review-placement"]');
                 if (placement && dialog.move && !movingReview) {
                     toggleMenu({target: placement, build: (_menu, popup) => {

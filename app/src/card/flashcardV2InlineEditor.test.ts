@@ -10,6 +10,32 @@ const source = transpileModule(readFileSync("src/card/flashcardV2InlineEditor.ts
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
+test("the review and inline edit use the same horizontal padding at any editor width", () => {
+    const paddingSource = readFileSync("src/protyle/ui/initUI.ts", "utf8");
+    const start = paddingSource.indexOf("export const setPadding =");
+    const end = paddingSource.indexOf("    let paddingLeft", start);
+    const script = transpileModule(paddingSource.slice(start, end).replace("export const", "const") +
+        "\nreturn {padding, responsivePadding};\n};\nsetPadding(protyle);",
+    {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const styles = readFileSync("src/assets/scss/business/_card.scss", "utf8");
+    assert.match(styles, /\.card__v2-inline-layout \{\s*padding-left: var\(--card-inline-padding-left\);\s*padding-right: var\(--card-inline-padding-right\);/);
+    const cssValue = (name: string) => styles.match(new RegExp(name + ": ([0-9]+)px;"))[1];
+    const getPadding = () => ({left: 180, right: 180, top: 16, bottom: 16});
+    for (const isInline of [true, false]) {
+        const result = runInNewContext(script, {
+            protyle: {
+                options: {action: []}, element: {parentElement: {matches: () => isInline}},
+                preview: {updatePadding() {}}, contentElement: {dataset: {paddingMode: "responsive"}},
+            },
+            Constants: {CB_GET_HISTORY: "history"},
+            getComputedStyle: () => ({getPropertyValue: cssValue}),
+            getPadding,
+        }) as {padding: ReturnType<typeof getPadding>, responsivePadding: boolean};
+        assert.deepEqual({...result.padding}, isInline ? {left: 24, right: 16, top: 0, bottom: 16} : getPadding());
+        assert.equal(result.responsivePadding, !isInline);
+    }
+});
+
 class ElementFixture {
     readonly classes = new Set<string>();
     readonly classList = {toggle: (name: string, enabled: boolean) => enabled ? this.classes.add(name) : this.classes.delete(name)};

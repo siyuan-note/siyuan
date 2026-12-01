@@ -250,6 +250,8 @@
 
   &__v2-session {
     container: flashcard-review / inline-size;
+    --card-inline-padding-left: 24px;
+    --card-inline-padding-right: 16px;
     box-sizing: border-box;
     height: 100%;
     min-height: 0;
@@ -354,6 +356,11 @@
 
     [data-flashcard-inline-editor] > .protyle {
       min-height: 4em;
+    }
+
+    .card__v2-inline-layout {
+      padding-left: var(--card-inline-padding-left);
+      padding-right: var(--card-inline-padding-right);
     }
 
     &--editing {

@@ -408,6 +408,30 @@ test("image clicks use the review fullscreen state and Escape exits it once", ()
     }
 });
 
+test("clicking the review surface dismisses the source editor only after saving", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf("if (sourcePanel && !target.closest");
+    const end = source.indexOf("if (inlineSource && isFlashcardV2InlineEditClick", start);
+    assert.ok(start >= 0 && end > start);
+    const script = transpileModule(`(async () => {${source.slice(start, end)}\nreturn true;})()`, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const relatedAction of [false, true]) {
+        let save: () => void;
+        const state = {
+            sourcePanel: {close: () => new Promise<void>(resolve => { save = resolve; })},
+            target: {closest: (selector: string) => selector.startsWith("[data-rating]") && relatedAction},
+            requestPending: false,
+            sessionFinished: false,
+        };
+        const closed = runInNewContext(script, state) as Promise<boolean | undefined>;
+        assert.equal(state.requestPending, true);
+        save();
+        assert.equal(await closed, relatedAction ? true : undefined);
+        assert.equal(state.requestPending, false);
+    }
+});
+
 test("review footer and toolbar adapt to the panel rather than clipping inside a split", () => {
     const styles = readFileSync("src/assets/scss/business/_card.scss", "utf8");
     assert.match(styles, /&__v2-session\s*\{\s*container: flashcard-review \/ inline-size;/);
@@ -463,7 +487,7 @@ test("real waiting completion chain clears the previous locate target and invali
         const attributes = new Map<string, string>();
         const label = {textContent: ""};
         const hidden = {classList: {add: () => {}}};
-        const front = {innerHTML: "", className: "", querySelector: () => label};
+        const front = {innerHTML: "", className: "", classList: {remove() {}}, querySelector: () => label};
         const completionClasses = new Set<string>();
         const content = {classList: {add: (name: string) => completionClasses.add(name)}, querySelector: (selector: string) =>
             selector === "[data-flashcard-front]" ? front : hidden};
@@ -486,7 +510,6 @@ test("real waiting completion chain clears the previous locate target and invali
             options: {reviewMode: "normal"},
             requestPending: false, waitingTimer: undefined, lastReview: undefined,
             dialog: {element}, setFlashcardLocateBlockID, revealController: undefined,
-            imageReview: {setExpanded: (expanded: boolean) => assert.equal(expanded, false)},
             outline: {update: () => { outlineResets++; }}, clearWaiting: () => { waitingClears++; },
             closeFlashcardPathPanels() {},
             setReviewActionsEnabled: () => {}, reviewProgress: () => ({}), reviewCounter: {update: () => {}},

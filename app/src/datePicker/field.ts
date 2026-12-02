@@ -1,6 +1,270 @@
-import {addDays, addMonths, candidateForDay, dateToDays, daysToDate, formatDate, ICivilDate,
+import {addDays, addMonths, candidateForDay, dateToDays, daysInMonth, daysToDate, formatDate, ICivilDate,
     IDateConstraints, localToday, normalizeTimeDraft, parseDate, validateDateValue, weekday} from "./model";
 import {createYearInputController} from "./yearInput";
+
+const compactTimeDrafts = new WeakMap<HTMLInputElement, {draft: string; value: string}>();
+const segmentDrafts = new WeakMap<HTMLInputElement, {display: string; draft: string}>();
+const segmentFocus = new WeakMap<HTMLInputElement, (last: boolean) => void>();
+
+const currentSegmentDraft = (input: HTMLInputElement) => {
+    const state = segmentDrafts.get(input);
+    return state?.display === input.value ? state : undefined;
+};
+
+export const getDateInputDraft = (input: HTMLInputElement) => currentSegmentDraft(input)?.draft ?? input.value;
+
+export const setDateInputDraft = (input: HTMLInputElement, value: string) => {
+    segmentDrafts.delete(input);
+    compactTimeDrafts.delete(input);
+    input.value = value;
+};
+
+export const getTimeInputValue = (input: HTMLInputElement) => {
+    const compact = compactTimeDrafts.get(input);
+    const draft = getDateInputDraft(input);
+    return compact?.draft === draft ? compact.value : normalizeTimeDraft(draft);
+};
+
+export const commitTimeInput = (input: HTMLInputElement) => {
+    const value = getTimeInputValue(input);
+    if (value !== getDateInputDraft(input)) { setDateInputDraft(input, value); }
+};
+
+export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacentInput?: () => HTMLInputElement) => {
+    const originalInputMode = input.getAttribute("inputmode");
+    input.inputMode = "numeric";
+    let editing: {value: string; index: number; start: number; end: number; mode: "selected" | "replace" | "append" | "finished"; digits?: string};
+    let composing = false;
+    let pointerFocus = false;
+
+    const labels = time ? ["HH", "mm"] : ["YYYY", "MM", "DD"];
+    const format = (parts: string[]) => parts.map((part, i) => part ? part.padStart(labels[i].length, "0") : labels[i]);
+    const read = () => {
+        const state = currentSegmentDraft(input);
+        const match = (time ? /^(\d{0,2})(?::(\d{0,2})(:.*)?)?$/ : /^(\d{0,6})(?:-(\d{0,2})(?:-(\d{0,2}))?)?$/).exec(state?.draft ?? input.value);
+        if (!match) { return; }
+        const [first = "", second = "", third = ""] = match.slice(1);
+        const parts = time ? [first, second] : [first, second, third];
+        const shown = state ? format(parts) : parts;
+        const starts = shown.map((_, i) => shown.slice(0, i).join("").length + i);
+        const max = time ? [23, 59] : [9999, 12, 31];
+        const separator = time ? ":" : "-";
+        const suffix = time ? third : "";
+        return {parts, shown, starts, max, separator, suffix};
+    };
+    const hasSelection = () => editing?.value === input.value && editing.start === input.selectionStart && editing.end === input.selectionEnd;
+    const partAtCursor = (starts: number[]) => hasSelection() ? editing.index :
+        starts.filter(start => start <= input.selectionStart).length - 1;
+    const select = (parts: string[], index: number, mode: typeof editing.mode, digits?: string) => {
+        const shown = currentSegmentDraft(input) ? format(parts) : parts;
+        const start = Math.min(input.value.length, shown.slice(0, index).join("").length + index);
+        const end = Math.min(input.value.length, start + shown[index].length);
+        input.setSelectionRange(start, end);
+        editing = {value: input.value, index, start: input.selectionStart, end: input.selectionEnd, mode, digits};
+    };
+    const focusPart = (last: boolean) => {
+        const draft = read();
+        if (draft && !input.readOnly && !input.matches(":disabled")) {
+            select(draft.parts, last ? draft.parts.length - 1 : 0, "selected");
+        }
+    };
+    segmentFocus.set(input, focusPart);
+    const focusAdjacent = (forwards: boolean) => {
+        if (forwards === time) { return false; }
+        const adjacent = adjacentInput?.();
+        if (!adjacent?.isConnected || adjacent.readOnly || adjacent.matches(":disabled")) { return false; }
+        adjacent.focus({preventScroll: true});
+        if (adjacent.ownerDocument.activeElement !== adjacent) { return false; }
+        segmentFocus.get(adjacent)?.(!forwards);
+        return true;
+    };
+    const emit = (data?: string, inputType = "insertText") => {
+        const view = input.ownerDocument.defaultView;
+        input.dispatchEvent(new view.InputEvent("input", {bubbles: true, inputType, data}));
+    };
+    const write = (parts: string[], index: number, separator: string, suffix: string) => {
+        if (!parts.some(Boolean) && !suffix) { setDateInputDraft(input, ""); return; }
+        const finalPart = parts.reduce((end, part, i) => part ? Math.max(end, i) : end, index);
+        const draft = parts.slice(0, finalPart + 1).join(separator) + suffix;
+        const display = format(parts).join(separator) + suffix;
+        input.value = display;
+        segmentDrafts.set(input, {display, draft});
+    };
+    const editDigit = (digit: string) => {
+        if (composing || input.type !== "text" || input.readOnly || input.matches(":disabled")) { return false; }
+        const draft = read();
+        if (!draft) { return false; }
+        const {parts, shown, starts, max, separator} = draft;
+        let suffix = draft.suffix;
+        const stable = hasSelection();
+        const replaceAll = !stable && input.selectionStart === 0 && input.selectionEnd === input.value.length;
+        const index = stable ? editing.index : replaceAll ? 0 : partAtCursor(starts);
+        if (replaceAll) { parts.fill(""); suffix = ""; }
+        else if (!stable && input.selectionEnd !== input.selectionStart &&
+            (input.selectionStart !== starts[index] || input.selectionEnd !== starts[index] + shown[index].length)) { return false; }
+        else if (input.selectionStart > starts[index] + shown[index].length) { return false; }
+
+        compactTimeDrafts.delete(input);
+        const width = index === 0 && !time ? Math.max(4, parts[0].length) : 2;
+        const last = index === parts.length - 1;
+        const adjacent = adjacentInput?.();
+        const terminal = last && (time || !adjacent?.isConnected || adjacent.readOnly || adjacent.matches(":disabled"));
+        const selected = stable ? editing.mode === "selected" || editing.mode === "finished" :
+            !replaceAll && input.selectionStart === starts[index] && input.selectionEnd === starts[index] + shown[index].length;
+        if (terminal && selected && parts[index].length === width) {
+            const shifted = (parts[index] + digit).slice(-width);
+            if (Number(shifted) > max[index]) { return true; }
+            parts[index] = shifted;
+            if (!time && !parseDate(parts.join(separator))) { return true; }
+            write(parts, index, separator, suffix);
+            select(parts, index, "finished");
+            emit(digit);
+            return true;
+        }
+
+        const startingTime = index === 0 && (!stable || editing.mode !== "append");
+        const previousDigits = startingTime ? "" : stable ? editing.digits : undefined;
+        const digits = time && !suffix && previousDigits !== undefined ? previousDigits + digit : undefined;
+        const value = (stable && editing.mode === "append" ? parts[index] : "") + digit;
+        const padSingleDigit = !time || index === 0 || digits === undefined;
+        const complete = value.length >= width || width === 2 && padSingleDigit && Number(value) * 10 > max[index];
+        parts[index] = complete ? value.padStart(width, "0") : value;
+        const target = complete && !last ? index + 1 : index;
+        write(parts, target, separator, suffix);
+        select(parts, target, !complete ? "append" : last ? "finished" : "replace", digits);
+        if (!complete && digits?.length === 3) {
+            const compact = normalizeTimeDraft(digits);
+            if (compact !== digits) { compactTimeDrafts.set(input, {draft: getDateInputDraft(input), value: compact}); }
+        }
+        emit(digit);
+        if (complete && last && !time && parseDate(getDateInputDraft(input))) { focusAdjacent(true); }
+        return true;
+    };
+    const clearPart = (inputType: string) => {
+        const draft = read();
+        if (!draft || composing || input.readOnly || input.matches(":disabled")) { return false; }
+        const {parts, shown, starts, separator, suffix} = draft;
+        const index = partAtCursor(starts);
+        if ((!hasSelection() && input.selectionEnd > starts[index] + shown[index].length) ||
+            input.selectionStart > starts[index] + shown[index].length) { return false; }
+        const changed = !!parts[index];
+        parts[index] = "";
+        compactTimeDrafts.delete(input);
+        write(parts, index, separator, suffix);
+        select(parts, index, "replace");
+        if (changed) { emit(undefined, inputType); }
+        return true;
+    };
+    const beforeInput = (event: InputEvent) => {
+        if (!event.cancelable || event.isComposing) { return; }
+        if (event.inputType === "insertFromPaste") {
+            segmentDrafts.delete(input);
+            compactTimeDrafts.delete(input);
+            return;
+        }
+        if (event.inputType === "deleteContentBackward" || event.inputType === "deleteContentForward") {
+            if (clearPart(event.inputType)) { event.preventDefault(); }
+            return;
+        }
+        if (event.inputType !== "insertText") { return; }
+        if (/^[0-9]$/.test(event.data || "") && editDigit(event.data)) {
+            event.preventDefault();
+        } else if (hasSelection() && editing.mode === "replace" && event.data === (time ? ":" : "-")) {
+            editing.digits = undefined;
+            event.preventDefault();
+        }
+    };
+    const key = (event: KeyboardEvent) => {
+        const tab = event.key === "Tab";
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || composing || input.type !== "text" ||
+            input.readOnly || input.matches(":disabled") || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey && !tab) { return; }
+        if (!tab && !/^Arrow(Up|Down|Left|Right)$/.test(event.key)) { return; }
+        const draft = read();
+        if (!draft) { return; }
+        const {parts, shown, starts, max, separator, suffix} = draft;
+        const index = partAtCursor(starts);
+        const end = starts[index] + shown[index].length;
+        if (!hasSelection() && input.selectionEnd > end) { return; }
+        if (tab || event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            const forwards = tab ? !event.shiftKey : event.key === "ArrowRight";
+            const next = index + (forwards ? 1 : -1);
+            if (next >= 0 && next < parts.length) {
+                event.preventDefault();
+                select(parts, next, "selected");
+            } else if (focusAdjacent(forwards) || !tab) {
+                event.preventDefault();
+            }
+            return;
+        }
+        const step = event.key === "ArrowUp" ? 1 : -1;
+        compactTimeDrafts.delete(input);
+        if (time) {
+            parts[index] = String((Number(parts[index]) + step + max[index] + 1) % (max[index] + 1)).padStart(2, "0");
+            write(parts, index, separator, suffix);
+        } else {
+            const date = parseDate(parts.map((part, i) => part.padStart(i === 0 ? 4 : 2, "0")).join(separator));
+            if (date) {
+                const next = index === 2 ? addDays(date, step) : addMonths(date, step * (index === 0 ? 12 : 1));
+                if (next.year > 9999) { return; }
+                setDateInputDraft(input, formatDate(next));
+            } else {
+                const [year, month] = parts.map(Number);
+                const limit = index === 2 && year > 0 && month > 0 && month <= 12 ? daysInMonth(year, month) : max[index];
+                const value = parts[index] ? Number(parts[index]) : step > 0 ? 0 : 1;
+                parts[index] = String((value - 1 + step + limit) % limit + 1).padStart(index === 0 ? 4 : 2, "0");
+                write(parts, index, separator, suffix);
+            }
+        }
+        event.preventDefault();
+        select(read().parts, index, "selected");
+        emit();
+    };
+    const focus = (event: FocusEvent) => {
+        // 点击时由浏览器计算光标位置，再按点击位置选择分段。
+        if (pointerFocus) { return; }
+        const previous = event.relatedTarget as Node;
+        const followed = !!previous && !!(input.compareDocumentPosition(previous) & Node.DOCUMENT_POSITION_FOLLOWING);
+        focusPart(followed);
+    };
+    const click = (event: MouseEvent) => {
+        pointerFocus = false;
+        editing = undefined;
+        if (event.detail > 1 || input.readOnly || input.matches(":disabled")) { return; }
+        const draft = read();
+        if (!draft) { return; }
+        const {parts, shown, starts} = draft;
+        const index = partAtCursor(starts);
+        if (input.selectionEnd <= starts[index] + shown[index].length) { select(parts, index, "selected"); }
+    };
+    const reset = () => { editing = undefined; pointerFocus = false; };
+    const pointerDown = () => { editing = undefined; pointerFocus = true; };
+    const startComposition = () => { composing = true; reset(); };
+    const endComposition = () => { composing = false; };
+    input.addEventListener("beforeinput", beforeInput);
+    input.addEventListener("keydown", key);
+    input.addEventListener("pointerdown", pointerDown);
+    input.addEventListener("pointercancel", reset);
+    input.addEventListener("focus", focus);
+    input.addEventListener("click", click);
+    input.addEventListener("blur", reset);
+    input.addEventListener("compositionstart", startComposition);
+    input.addEventListener("compositionend", endComposition);
+    return () => {
+        input.removeEventListener("beforeinput", beforeInput);
+        input.removeEventListener("keydown", key);
+        input.removeEventListener("pointerdown", pointerDown);
+        input.removeEventListener("pointercancel", reset);
+        input.removeEventListener("focus", focus);
+        input.removeEventListener("click", click);
+        input.removeEventListener("blur", reset);
+        input.removeEventListener("compositionstart", startComposition);
+        input.removeEventListener("compositionend", endComposition);
+        setDateInputDraft(input, getDateInputDraft(input));
+        segmentFocus.delete(input);
+        if (originalInputMode === null) { input.removeAttribute("inputmode"); }
+        else { input.setAttribute("inputmode", originalInputMode); }
+    };
+};
 
 export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     value: string;
@@ -68,6 +332,8 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     const dateInput = options.type === "time" ? undefined : createInput(lang.date, "YYYY-MM-DD");
     const timeInput = options.type === "date" ? undefined : createInput(lang.datePickerTime, "HH:mm[:ss[.SSS]]");
     const inputs = [dateInput, timeInput].filter((input): input is HTMLInputElement => !!input);
+    const releaseSegments = options.hideFields || options.type === "time" ? [] : inputs.map(input =>
+        bindDateSegments(input, input === timeInput, () => input === dateInput ? timeInput : dateInput));
     const probe = doc.createElement("input");
     probe.type = options.type;
     probe.min = options.min || "";
@@ -75,11 +341,16 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     probe.step = options.step || "";
     probe.required = !!options.required;
     probe.setAttribute("value", options.stepBase || "");
-    const readValue = () => options.type === "date" ? dateInput.value : options.type === "time" ? normalizeTimeDraft(timeInput.value) :
-        !dateInput.value && !timeInput.value ? "" : `${dateInput.value}T${normalizeTimeDraft(timeInput.value)}`;
+    const readValue = () => {
+        if (options.type === "time") { return getTimeInputValue(timeInput); }
+        const date = getDateInputDraft(dateInput);
+        if (options.type === "date") { return date; }
+        const time = getTimeInputValue(timeInput);
+        return date || time ? `${date}T${time}` : "";
+    };
     const setValue = (value: string) => {
-        if (dateInput) { dateInput.value = value.split("T")[0]; }
-        if (timeInput) { timeInput.value = options.type === "time" ? value : value.split("T")[1] || ""; }
+        if (dateInput) { setDateInputDraft(dateInput, value.split("T")[0]); }
+        if (timeInput) { setDateInputDraft(timeInput, options.type === "time" ? value : value.split("T")[1] || ""); }
     };
     setValue(options.value);
     const validate = () => {
@@ -177,7 +448,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         heading.append(cell);
     }
     const body = calendar.createTBody();
-    const candidate = (date: ICivilDate) => candidateForDay(date, options, normalizeTimeDraft(timeInput?.value || "00:00"));
+    const candidate = (date: ICivilDate) => candidateForDay(date, options, timeInput && getTimeInputValue(timeInput) || "00:00");
     const selectDay = (date: ICivilDate, confirm = false, keepMonth = false) => {
         if (disposed || composing.size || yearInput.isComposing()) { return; }
         const value = candidate(date);
@@ -211,7 +482,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         previous.disabled = month.year === 1 && month.month === 1;
         next.disabled = month.year === 275760 && month.month >= 9;
         const start = dateToDays(month) - ((weekday(month) - weekStart + 7) % 7);
-        const selectedDate = parseDate(dateInput.value);
+        const selectedDate = parseDate(getDateInputDraft(dateInput));
         const selectedValue = selectedDate && formatDate(selectedDate);
         body.replaceChildren();
         let tabStop: HTMLButtonElement;
@@ -372,7 +643,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         input.addEventListener("input", () => {
             if (composing.has(input)) { return; }
             badInput = false;
-            const date = dateInput && parseDate(dateInput.value);
+            const date = dateInput && parseDate(getDateInputDraft(dateInput));
             if (date) { focusDate = date; month = {...date, day: 1}; }
             render();
             notify(true);
@@ -381,7 +652,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     });
     timeInput?.addEventListener("blur", () => {
         if (disposed || composing.has(timeInput)) { return; }
-        timeInput.value = normalizeTimeDraft(timeInput.value);
+        commitTimeInput(timeInput);
         notify();
     });
     const shortcuts = doc.createElement("div");
@@ -419,11 +690,11 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         commit: (): string | undefined => {
             if (yearInput.isComposing()) { return; }
             if (!validate()) { notify(true); (Array.from(composing)[0] || inputs.find(input => !input.value) || inputs[0]).focus(); return; }
-            if (timeInput) { timeInput.value = normalizeTimeDraft(timeInput.value); }
+            if (timeInput) { commitTimeInput(timeInput); }
             return probe.value;
         },
         focusTarget,
         focus: () => focusTarget().focus({preventScroll: true}),
-        destroy: () => { disposed = true; yearInput.destroy(); root.remove(); },
+        destroy: () => { disposed = true; releaseSegments.forEach(release => release()); yearInput.destroy(); root.remove(); },
     };
 };

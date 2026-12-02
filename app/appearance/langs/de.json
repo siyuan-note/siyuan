@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Karten dieser Quelle zurückstellen",
+	"flashcardResetSource": "Karten dieser Quelle zurücksetzen",
+	"flashcardRemoveSourceCards": "Karten dieser Quelle entfernen",
+	"flashcardReviewSchedule": "Zeitplanung",
+	"flashcardReviewSuspendTip": "Die Karte bis zur manuellen Fortsetzung aussetzen",
+	"flashcardReviewResetTip": "Die Zeitplanung der Karte auf den Anfangszustand zurücksetzen",
+	"flashcardReviewRemoveTip": "Die Karte aus der Wiederholung entfernen und Quelle und Verlauf behalten",
 	"agentConfirmRawArgs": "Originalparameter anzeigen",
 	"agentEffectLocalRead": "Liest lokale Daten",
 	"agentConfirmAppendBlocks": "Blöcke am Ende anfügen",

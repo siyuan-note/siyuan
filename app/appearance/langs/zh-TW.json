@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "擱置同來源卡片",
+	"flashcardResetSource": "重設同來源卡片",
+	"flashcardRemoveSourceCards": "移除同來源卡片",
+	"flashcardReviewSchedule": "排程",
+	"flashcardReviewSuspendTip": "暫停複習這張卡片，直到手動恢復",
+	"flashcardReviewResetTip": "將卡片的排程還原到初始狀態",
+	"flashcardReviewRemoveTip": "將卡片移出複習，保留卡片來源及複習記錄",
 	"agentConfirmRawArgs": "檢視原始參數",
 	"agentEffectLocalRead": "讀取本機資料",
 	"agentConfirmAppendBlocks": "在結尾附加區塊",

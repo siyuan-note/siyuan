@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Odłóż karty z tego źródła",
+	"flashcardResetSource": "Zresetuj karty z tego źródła",
+	"flashcardRemoveSourceCards": "Usuń karty z tego źródła",
+	"flashcardReviewSchedule": "Harmonogram",
+	"flashcardReviewSuspendTip": "Wstrzymaj powtórki karty do ręcznego wznowienia",
+	"flashcardReviewResetTip": "Przywróć początkowy harmonogram karty",
+	"flashcardReviewRemoveTip": "Usuń kartę z powtórek, zachowując źródło i historię",
 	"agentConfirmRawArgs": "Pokaż oryginalne parametry",
 	"agentEffectLocalRead": "Odczytuje dane lokalne",
 	"agentConfirmAppendBlocks": "Dodaj bloki na końcu",

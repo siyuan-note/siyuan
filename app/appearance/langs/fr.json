@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Reporter les cartes de cette source",
+	"flashcardResetSource": "Réinitialiser les cartes de cette source",
+	"flashcardRemoveSourceCards": "Retirer les cartes de cette source",
+	"flashcardReviewSchedule": "Planification",
+	"flashcardReviewSuspendTip": "Suspendre la révision de la carte jusqu’à sa reprise manuelle",
+	"flashcardReviewResetTip": "Rétablir la planification initiale de la carte",
+	"flashcardReviewRemoveTip": "Retirer la carte des révisions en conservant sa source et son historique",
 	"agentConfirmRawArgs": "Afficher les paramètres bruts",
 	"agentEffectLocalRead": "Lit les données locales",
 	"agentConfirmAppendBlocks": "Ajouter des blocs à la fin",

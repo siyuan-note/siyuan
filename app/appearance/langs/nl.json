@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Kaarten uit deze bron uitstellen",
+	"flashcardResetSource": "Kaarten uit deze bron terugzetten",
+	"flashcardRemoveSourceCards": "Kaarten uit deze bron verwijderen",
+	"flashcardReviewSchedule": "Planning",
+	"flashcardReviewSuspendTip": "Stop het herhalen van deze kaart tot je dit handmatig hervat",
+	"flashcardReviewResetTip": "Zet de planning van de kaart terug naar de beginstand",
+	"flashcardReviewRemoveTip": "Verwijder de kaart uit de herhaling en bewaar de bron en de geschiedenis",
 	"agentConfirmRawArgs": "Oorspronkelijke parameters bekijken",
 	"agentEffectLocalRead": "Leest lokale gegevens",
 	"agentConfirmAppendBlocks": "Blokken achteraan toevoegen",

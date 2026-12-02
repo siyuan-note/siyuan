@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "พักบัตรจากแหล่งนี้จนถึงวันพรุ่งนี้",
+	"flashcardResetSource": "รีเซ็ตบัตรจากแหล่งนี้",
+	"flashcardRemoveSourceCards": "นำบัตรจากแหล่งนี้ออก",
+	"flashcardReviewSchedule": "กำหนดเวลา",
+	"flashcardReviewSuspendTip": "หยุดทบทวนบัตรนี้จนกว่าจะเปิดใช้งานอีกครั้งด้วยตนเอง",
+	"flashcardReviewResetTip": "คืนกำหนดการของบัตรเป็นค่าเริ่มต้น",
+	"flashcardReviewRemoveTip": "นำบัตรออกจากการทบทวนโดยเก็บแหล่งที่มาและประวัติไว้",
 	"agentConfirmRawArgs": "ดูพารามิเตอร์ต้นฉบับ",
 	"agentEffectLocalRead": "อ่านข้อมูลในเครื่อง",
 	"agentConfirmAppendBlocks": "เพิ่มบล็อกที่ท้ายรายการ",

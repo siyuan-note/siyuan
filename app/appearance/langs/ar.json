@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "تأجيل بطاقات هذا المصدر",
+	"flashcardResetSource": "إعادة ضبط بطاقات هذا المصدر",
+	"flashcardRemoveSourceCards": "إزالة بطاقات هذا المصدر",
+	"flashcardReviewSchedule": "الجدولة",
+	"flashcardReviewSuspendTip": "أوقف مراجعة البطاقة حتى تستأنفها يدويًا",
+	"flashcardReviewResetTip": "أعد جدول البطاقة إلى حالته الأولية",
+	"flashcardReviewRemoveTip": "أزل البطاقة من المراجعة مع الاحتفاظ بالمصدر وسجل المراجعة",
 	"agentConfirmRawArgs": "عرض المعاملات الأصلية",
 	"agentEffectLocalRead": "قراءة البيانات المحلية",
 	"agentConfirmAppendBlocks": "إضافة كتل في النهاية",

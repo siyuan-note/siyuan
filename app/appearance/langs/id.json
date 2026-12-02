@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Tunda kartu dari sumber ini",
+	"flashcardResetSource": "Atur ulang kartu dari sumber ini",
+	"flashcardRemoveSourceCards": "Hapus kartu dari sumber ini",
+	"flashcardReviewSchedule": "Penjadwalan",
+	"flashcardReviewSuspendTip": "Hentikan ulasan kartu sampai Anda melanjutkannya secara manual",
+	"flashcardReviewResetTip": "Kembalikan jadwal kartu ke keadaan awal",
+	"flashcardReviewRemoveTip": "Keluarkan kartu dari ulasan dan simpan sumber serta riwayatnya",
 	"agentConfirmRawArgs": "Lihat parameter asli",
 	"agentEffectLocalRead": "Membaca data lokal",
 	"agentConfirmAppendBlocks": "Tambahkan blok di akhir",

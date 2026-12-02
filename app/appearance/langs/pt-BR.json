@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Adiar cartões desta fonte",
+	"flashcardResetSource": "Redefinir cartões desta fonte",
+	"flashcardRemoveSourceCards": "Remover cartões desta fonte",
+	"flashcardReviewSchedule": "Agendamento",
+	"flashcardReviewSuspendTip": "Suspenda a revisão do cartão até retomá-la manualmente",
+	"flashcardReviewResetTip": "Restaure o agendamento inicial do cartão",
+	"flashcardReviewRemoveTip": "Remova o cartão da revisão e mantenha a fonte e o histórico",
 	"agentConfirmRawArgs": "Ver parâmetros originais",
 	"agentEffectLocalRead": "Lê dados locais",
 	"agentConfirmAppendBlocks": "Adicionar blocos ao final",

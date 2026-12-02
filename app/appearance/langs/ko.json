@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "같은 출처의 카드 미루기",
+	"flashcardResetSource": "같은 출처의 카드 초기화",
+	"flashcardRemoveSourceCards": "같은 출처의 카드 제거",
+	"flashcardReviewSchedule": "일정",
+	"flashcardReviewSuspendTip": "직접 재개할 때까지 이 카드의 복습을 중단합니다",
+	"flashcardReviewResetTip": "카드의 복습 일정을 초기 상태로 되돌립니다",
+	"flashcardReviewRemoveTip": "출처와 복습 기록을 유지하고 복습에서 카드를 제거합니다",
 	"agentConfirmRawArgs": "원본 매개변수 보기",
 	"agentEffectLocalRead": "로컬 데이터 읽기",
 	"agentConfirmAppendBlocks": "끝에 블록 추가",

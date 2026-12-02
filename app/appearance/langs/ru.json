@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Отложить карточки этого источника",
+	"flashcardResetSource": "Сбросить карточки этого источника",
+	"flashcardRemoveSourceCards": "Убрать карточки этого источника",
+	"flashcardReviewSchedule": "Расписание",
+	"flashcardReviewSuspendTip": "Приостановить повторение карточки до ручного возобновления",
+	"flashcardReviewResetTip": "Вернуть расписание карточки в исходное состояние",
+	"flashcardReviewRemoveTip": "Убрать карточку из повторения, сохранив источник и историю",
 	"agentConfirmRawArgs": "Показать исходные параметры",
 	"agentEffectLocalRead": "Чтение локальных данных",
 	"agentConfirmAppendBlocks": "Добавить блоки в конец",

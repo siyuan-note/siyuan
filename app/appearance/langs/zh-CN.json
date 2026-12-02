@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "搁置同源卡片",
+	"flashcardResetSource": "重置同源卡片",
+	"flashcardRemoveSourceCards": "移除同源卡片",
+	"flashcardReviewSchedule": "排期",
+	"flashcardReviewSuspendTip": "暂停复习这张卡片，直到手动恢复",
+	"flashcardReviewResetTip": "将卡片的排期恢复到初始状态",
+	"flashcardReviewRemoveTip": "将卡片移出复习，保留卡源和复习记录",
 	"agentConfirmRawArgs": "查看原始参数",
 	"agentEffectLocalRead": "读取本地数据",
 	"agentConfirmAppendBlocks": "在末尾追加块",

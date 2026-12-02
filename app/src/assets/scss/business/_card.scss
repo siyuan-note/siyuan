@@ -264,6 +264,7 @@
 
     &-header {
       flex: none;
+      flex-wrap: wrap;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -298,12 +299,6 @@
       gap: 8px;
       padding: 8px 16px;
       border-bottom: 1px solid var(--b3-border-color);
-
-      &--mobile {
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        padding: 4px 8px;
-      }
     }
 
     &-breadcrumb {
@@ -363,7 +358,17 @@
       padding-right: var(--card-inline-padding-right);
     }
 
+    &--complete [data-review-queue-action] {
+      display: none;
+    }
+
+    &-marks {
+      align-items: center;
+      gap: 4px;
+    }
+
     &--editing {
+      [data-review-queue-action],
       [data-flashcard-action],
       [data-flashcard-undo],
       [data-flashcard-skip-recovery] {

@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Bury cards from this source",
+	"flashcardResetSource": "Reset cards from this source",
+	"flashcardRemoveSourceCards": "Remove cards from this source",
+	"flashcardReviewSchedule": "Scheduling",
+	"flashcardReviewSuspendTip": "Stop reviewing this card until you resume it",
+	"flashcardReviewResetTip": "Return the card to its initial scheduling state",
+	"flashcardReviewRemoveTip": "Remove the card from review and keep the source and review history",
 	"agentConfirmRawArgs": "View raw parameters",
 	"agentEffectLocalRead": "Reads local data",
 	"agentConfirmAppendBlocks": "Append blocks",

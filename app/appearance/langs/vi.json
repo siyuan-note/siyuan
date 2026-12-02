@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Hoãn các thẻ từ nguồn này",
+	"flashcardResetSource": "Đặt lại các thẻ từ nguồn này",
+	"flashcardRemoveSourceCards": "Gỡ các thẻ từ nguồn này",
+	"flashcardReviewSchedule": "Lịch ôn",
+	"flashcardReviewSuspendTip": "Dừng ôn thẻ này đến khi bạn chủ động tiếp tục",
+	"flashcardReviewResetTip": "Đưa lịch ôn của thẻ về trạng thái ban đầu",
+	"flashcardReviewRemoveTip": "Gỡ thẻ khỏi phần ôn tập và giữ lại nguồn cùng lịch sử",
 	"agentConfirmRawArgs": "Xem tham số gốc",
 	"agentEffectLocalRead": "Đọc dữ liệu cục bộ",
 	"agentConfirmAppendBlocks": "Thêm khối vào cuối",

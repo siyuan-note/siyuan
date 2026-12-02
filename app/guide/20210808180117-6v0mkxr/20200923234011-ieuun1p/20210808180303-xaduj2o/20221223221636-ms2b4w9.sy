@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261202180722"
+		"updated": "20261202182645"
 	},
 	"Children": [
 		{
@@ -1918,7 +1918,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261201111234"
+				"updated": "20261202182645"
 			},
 			"Children": [
 				{
@@ -1975,12 +1975,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-xuit9cg",
-				"updated": "20261128173559"
+				"updated": "20261202182645"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, the review toolbar can switch to full screen. The session shows a notice when it buries sibling cards."
+					"Data": "Use the top left to set a flag, change card tags, or mark the card for later editing. The top right offers editing, read-aloud, more actions, and full screen on desktop. At the bottom, the right arrow moves the card to the end of this session. The scheduling menu lets you skip the card for this session, set a due date, or reset its schedule. Under More at the top right, you can bury, suspend, reset, or remove cards from the same source, including cards in other decks. Check the number of cards before confirming. The session shows a notice when it buries sibling cards."
 				}
 			]
 		},

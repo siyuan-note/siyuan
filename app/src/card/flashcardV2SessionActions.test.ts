@@ -2,14 +2,24 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, forEachChild, isCallExpression, ModuleKind, ScriptTarget, transpileModule, type Node} from "typescript";
 
 const harness = (id: string) => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
-    const position = source.indexOf(`id: "${id}"`);
-    const start = source.lastIndexOf("menu.addItem(", position);
-    const end = source.indexOf("menu.addItem(", position);
-    const script = transpileModule(source.slice(start, end), {
+    const file = createSourceFile("session.ts", source, ScriptTarget.Latest);
+    let action = "";
+    const find = (node: Node) => {
+        if (isCallExpression(node) && node.expression.getText(file) === "menu.addItem" &&
+            node.arguments[0]?.getText(file).includes('id: "' + id + '"')) {
+            action = node.getText(file);
+            return;
+        }
+        forEachChild(node, find);
+    };
+    find(file);
+    assert.ok(action, id);
+    const helpers = source.slice(source.indexOf("const resetCurrentCard ="), source.indexOf("const openCurrentManagementMenu ="));
+    const script = transpileModule(helpers + action, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
     let item: {click: () => void};
@@ -24,6 +34,7 @@ const harness = (id: string) => {
         current, queue: [current], index: 0, sessionFinished: false, requestPending: false,
         dialog: {element: {isConnected: true, dataset: {}}},
         lang: {flashcardReviewHistory: "Review history", removeCard: "Remove flashcard", selected: "Selected"},
+        reviewActionTip: () => ({}), nextLocalDay: () => 86400000,
         escapeHtml: (value: string) => value,
         openFlashcardV2CardHistory: (id: string) => history.push(id),
         window: {siyuan: {config: {readonly: false}, languages: {reset: "Reset", resetCardTip: "Reset ${x}",
@@ -40,7 +51,7 @@ const harness = (id: string) => {
     };
     runInNewContext(script, state);
     return {state, mutations, history, click: () => item.click(), confirm: () => confirm(), message: () => message,
-        query: (cards: string[]) => query({data: {cards: cards.map(id => ({card: {id}}))}}), queryData: () => queryData};
+        query: (cards: string[]) => query({data: {cards: cards.map(id => ({card: {id, generationStatus: id === "deleted" ? "deleted" : "active"}}))}}), queryData: () => queryData};
 };
 
 test("review reset requires confirmation and refuses a stale card or ended session", () => {
@@ -85,17 +96,33 @@ test("removing a card requires confirmation and affects only that card", () => {
     assert.equal(stale.mutations.length, 0);
 });
 
-test("source suspension shows actual queried scope and waits for confirmation", () => {
-    const h = harness("flashcardV2SuspendSource");
+for (const [id, action] of [["BurySource", "bury"], ["SuspendSource", "suspend"], ["ResetSource", "reset"], ["RemoveSourceCards", "remove"]]) {
+    test("source " + action + " confirms the number of remaining cards across decks", () => {
+        const h = harness("flashcardV2" + id);
+        h.click();
+        assert.equal(h.queryData().query.root.field, "sourceID");
+        assert.equal(h.queryData().query.root.value, "source");
+        h.query(["card", "sibling-outside-current-deck", "deleted"]);
+        assert.match(h.message(), /All cards from this source/);
+        assert.match(h.message(), /Cards 2/);
+        assert.equal(h.mutations.length, 0);
+        h.confirm();
+        assert.deepEqual(Array.from(h.mutations[0].ids), ["card", "sibling-outside-current-deck"]);
+        assert.equal(h.mutations[0].action, action);
+    });
+}
+
+test("source actions respect read-only mode before lookup and confirmation", () => {
+    const h = harness("flashcardV2RemoveSourceCards");
+    h.state.window.siyuan.config.readonly = true;
     h.click();
-    assert.equal(h.queryData().query.root.field, "sourceID");
-    assert.equal(h.queryData().query.root.value, "source");
-    h.query(["card", "sibling-outside-current-deck"]);
-    assert.match(h.message(), /All cards from this source/);
-    assert.match(h.message(), /Cards 2/);
-    assert.equal(h.mutations.length, 0);
+    assert.equal(h.queryData(), undefined);
+    h.state.window.siyuan.config.readonly = false;
+    h.click();
+    h.query(["card"]);
+    h.state.window.siyuan.config.readonly = true;
     h.confirm();
-    assert.deepEqual(Array.from(h.mutations[0].ids), ["card", "sibling-outside-current-deck"]);
+    assert.equal(h.mutations.length, 0);
 });
 
 test("late source lookup cannot act after switching cards or closing the session", () => {

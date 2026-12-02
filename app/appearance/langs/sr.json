@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Одложи картице из овог извора",
+	"flashcardResetSource": "Ресетуј картице из овог извора",
+	"flashcardRemoveSourceCards": "Уклони картице из овог извора",
+	"flashcardReviewSchedule": "Распоред",
+	"flashcardReviewSuspendTip": "Паузирај понављање картице до ручног наставка",
+	"flashcardReviewResetTip": "Врати распоред картице у почетно стање",
+	"flashcardReviewRemoveTip": "Уклони картицу из понављања и задржи извор и историју",
 	"agentConfirmRawArgs": "Прикажи изворне параметре",
 	"agentEffectLocalRead": "Чита локалне податке",
 	"agentConfirmAppendBlocks": "Додај блокове на крај",

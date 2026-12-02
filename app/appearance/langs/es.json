@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Aplazar tarjetas de esta fuente",
+	"flashcardResetSource": "Restablecer tarjetas de esta fuente",
+	"flashcardRemoveSourceCards": "Retirar tarjetas de esta fuente",
+	"flashcardReviewSchedule": "Programación",
+	"flashcardReviewSuspendTip": "Suspende el repaso de la tarjeta hasta que lo reanudes",
+	"flashcardReviewResetTip": "Devuelve la programación de la tarjeta a su estado inicial",
+	"flashcardReviewRemoveTip": "Retira la tarjeta del repaso y conserva la fuente y el historial",
 	"agentConfirmRawArgs": "Ver parámetros originales",
 	"agentEffectLocalRead": "Lee datos locales",
 	"agentConfirmAppendBlocks": "Añadir bloques al final",

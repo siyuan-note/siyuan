@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "同じソースのカードを翌日まで保留",
+	"flashcardResetSource": "同じソースのカードをリセット",
+	"flashcardRemoveSourceCards": "同じソースのカードを削除",
+	"flashcardReviewSchedule": "スケジュール",
+	"flashcardReviewSuspendTip": "手動で再開するまでこのカードの復習を停止します",
+	"flashcardReviewResetTip": "カードの復習スケジュールを初期状態に戻します",
+	"flashcardReviewRemoveTip": "ソースと復習履歴を残してカードを復習対象から外します",
 	"agentConfirmRawArgs": "元の引数を表示",
 	"agentEffectLocalRead": "ローカルデータを読み取る",
 	"agentConfirmAppendBlocks": "末尾にブロックを追加",

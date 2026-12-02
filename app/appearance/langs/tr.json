@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Bu kaynaktaki kartları ertele",
+	"flashcardResetSource": "Bu kaynaktaki kartları sıfırla",
+	"flashcardRemoveSourceCards": "Bu kaynaktaki kartları kaldır",
+	"flashcardReviewSchedule": "Zamanlama",
+	"flashcardReviewSuspendTip": "Siz yeniden başlatana kadar bu kartın tekrarını durdurur",
+	"flashcardReviewResetTip": "Kartın zamanlamasını başlangıç durumuna döndürür",
+	"flashcardReviewRemoveTip": "Kaynağı ve geçmişi koruyarak kartı tekrardan kaldırır",
 	"agentConfirmRawArgs": "Ham parametreleri göster",
 	"agentEffectLocalRead": "Yerel verileri okur",
 	"agentConfirmAppendBlocks": "Sona blok ekle",

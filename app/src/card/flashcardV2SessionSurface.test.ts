@@ -212,25 +212,32 @@ test("practice replaces a mounted session without closing its tab or leaving abo
         "cleanup-second", "remove-surface"]);
 });
 
-test("mobile review keeps progress in the header and actions above the footer", () => {
+test("mobile and desktop review group marks, management and scheduling controls", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const flashcardSessionTitle =");
     const end = source.indexOf("const renderFlashcardV2Card =", start);
     const render = runInNewContext(transpileModule(`${source.slice(start, end)}
         ({mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
-    }).outputText, {escapeHtml, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
+    }).outputText, {escapeHtml, escapeAriaLabel, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
         flashcardV2DisclosureIcon: "<svg></svg>", window: {siyuan: {languages: {breadcrumb: "Breadcrumb"}}}});
     for (const markup of [render.mobile, render.desktop]) {
         assert.match(markup, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
         assert.match(markup, /data-flashcard-front[\s\S]*class="fn__none" data-flashcard-inline-editor/);
         assert.match(markup, /data-flashcard-inline-actions[^>]*fn__none[^>]*>\s*<button data-type="resume-review"/);
     }
-    assert.match(render.desktop, /data-flashcard-count[\s\S]*data-type="flag"[\s\S]*card__v2-session-body/);
-    assert.doesNotMatch(render.desktop, /data-flashcard-mobile-actions|<details/);
+    for (const markup of [render.mobile, render.desktop]) {
+        const header = markup.slice(0, markup.indexOf("card__v2-session-breadcrumb"));
+        assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-title/);
+        assert.match(header, /data-flashcard-count[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
+        const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
+        assert.match(footer, /data-type="undo-review"[\s\S]*data-type="study-later"[\s\S]*data-flashcard-action="ratings"[\s\S]*data-type="schedule"/);
+        assert.doesNotMatch(markup, /data-type="review-placement"|data-type="skip"/);
+    }
+    assert.match(render.desktop, /data-type="more"[\s\S]*data-type="review-fullscreen"/);
+    assert.doesNotMatch(render.desktop, /<details/);
     assert.match(render.mobile, /<details[^>]+hidden>\s*<summary[^>]*><svg><\/svg>Breadcrumb<\/summary>\s*<div data-flashcard-path class="protyle-breadcrumb__bar">/);
-    assert.doesNotMatch(render.mobile.slice(0, render.mobile.indexOf("card__v2-session-body")), /data-type="flag"/);
-    assert.match(render.mobile, /data-flashcard-mobile-actions[\s\S]*data-type="flag"[^>]*block__icon--touch block__icon--large[\s\S]*data-type="more"[\s\S]*card__v2-session-footer/);
+    assert.match(render.mobile, /data-type="flag"[^>]*block__icon--touch block__icon--large/);
 
     const sheet = {initiallyExpanded: true};
     const create = loadSurface({AdaptiveDialog: class {
@@ -348,12 +355,11 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     const markup = source.slice(source.indexOf("const flashcardSessionTitle ="), source.indexOf("const renderFlashcardV2Card ="));
     const script = transpileModule(`${markup}\nsessionContent();`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const html = runInNewContext(script, {
-        flashcardV2ReviewCounterHTML: () => "", escapeHtml,
+        flashcardV2ReviewCounterHTML: () => "", escapeHtml, escapeAriaLabel,
         window: {speechSynthesis: {}, siyuan: {languages: {flashcardFlag: "Flag", skip: "Skip"}}},
     }) as string;
-    const toolbar = html.slice(html.indexOf("data-flashcard-toolbar"), html.indexOf("card__v2-session-body"));
+    const toolbar = html.slice(html.indexOf("data-flashcard-marks"), html.indexOf("card__v2-session-body"));
     assert.match(toolbar, /<button data-type="flag"[^>]*block__icon--show[^>]*aria-label="Flag" aria-haspopup="menu"/);
-    assert.match(toolbar, /<button data-type="skip"[^>]*block__icon--show[^>]*aria-label="Skip"/);
     for (const action of ["read-aloud", "edit-source", "more"]) {
         assert.match(toolbar, new RegExp(`<button data-type="${action}" class="block__icon block__icon--show ariaLabel`));
     }
@@ -362,7 +368,7 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     assert.match(html, /class="card__v2-session-footer">\s*<button data-flashcard-undo data-type="undo-review"[^>]*fn__none[^>]*>[\s\S]*#iconLeft[\s\S]*data-flashcard-action="reveal"[\s\S]*data-flashcard-action="ratings"/);
     assert.equal(html.match(/data-type="undo-review"/g)?.length, 1);
     const withoutSpeech = runInNewContext(script,
-        {flashcardV2ReviewCounterHTML: () => "", escapeHtml, window: {siyuan: {languages: {}}}});
+        {flashcardV2ReviewCounterHTML: () => "", escapeHtml, escapeAriaLabel, window: {siyuan: {languages: {}}}});
     assert.match(withoutSpeech, /<button data-type="read-aloud"[^>]*class="[^"]*fn__none/);
     for (const rating of ["again", "hard", "good", "easy"]) {
         assert.match(html, new RegExp(`<button data-rating="${rating}"[^\\n]*<span class="card__v2-rating-label">[^<]*</span><span[^>]*data-rating-interval[^>]*></span></button>`));
@@ -523,6 +529,7 @@ test("real waiting completion chain clears the previous locate target and invali
             options: {reviewMode: "normal"},
             requestPending: false, waitingTimer: undefined, lastReview: undefined,
             dialog: {element}, setFlashcardLocateBlockID, revealController: undefined,
+            surface: {classList: {add: (name: string) => completionClasses.add(name)}},
             outline: {update: () => { outlineResets++; }}, clearWaiting: () => { waitingClears++; },
             closeFlashcardPathPanels() {},
             setReviewActionsEnabled: () => {}, reviewProgress: () => ({}), reviewCounter: {update: () => {}},
@@ -537,6 +544,7 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.equal(isCurrentFlashcardLocateTarget(element, previousBlock, element), false);
         assert.equal(outlineResets, 1);
         assert.equal(waitingClears, 1);
+        assert.ok(completionClasses.has("card__v2-session--complete"));
         assert.ok(completionClasses.has("card__v2-session-content--complete"));
         assert.equal(globals.renderGeneration, 8);
         assert.equal(globals.completedPending, false);

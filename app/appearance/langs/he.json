@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "דחיית כרטיסים ממקור זה",
+	"flashcardResetSource": "איפוס כרטיסים ממקור זה",
+	"flashcardRemoveSourceCards": "הסרת כרטיסים ממקור זה",
+	"flashcardReviewSchedule": "תזמון",
+	"flashcardReviewSuspendTip": "השהיית החזרה על הכרטיס עד לחידוש ידני",
+	"flashcardReviewResetTip": "החזרת תזמון הכרטיס למצב ההתחלתי",
+	"flashcardReviewRemoveTip": "הסרת הכרטיס מהחזרה תוך שמירה על המקור וההיסטוריה",
 	"agentConfirmRawArgs": "הצגת הפרמטרים המקוריים",
 	"agentEffectLocalRead": "קריאת נתונים מקומיים",
 	"agentConfirmAppendBlocks": "הוספת בלוקים בסוף",

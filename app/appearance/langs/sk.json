@@ -1,4 +1,11 @@
 {
+	"flashcardBurySource": "Odložiť karty z tohto zdroja",
+	"flashcardResetSource": "Obnoviť karty z tohto zdroja",
+	"flashcardRemoveSourceCards": "Odstrániť karty z tohto zdroja",
+	"flashcardReviewSchedule": "Plánovanie",
+	"flashcardReviewSuspendTip": "Pozastaví opakovanie karty až do ručného obnovenia",
+	"flashcardReviewResetTip": "Vráti plán karty do pôvodného stavu",
+	"flashcardReviewRemoveTip": "Odstráni kartu z opakovania a zachová zdroj aj históriu",
 	"agentConfirmRawArgs": "Zobraziť pôvodné parametre",
 	"agentEffectLocalRead": "Číta miestne údaje",
 	"agentConfirmAppendBlocks": "Pridať bloky na koniec",

@@ -2482,19 +2482,22 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow: auto;
 }
 
-.card__v2-source-editor-blocks {
-  display: flex;
-  gap: 4px;
-  overflow: auto;
-  padding: 8px;
+.card__v2-source-label {
+  padding: 8px 12px 0;
 }
 
 .card__v2-source-editor-body {
   flex: 1;
   min-height: 0;
 }
+
+.card__v2-source-label + .card__v2-source-editor-body {
+  flex: 1 0 8em;
+}
+
 .card__v2-image-mask-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));

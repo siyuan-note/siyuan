@@ -27,6 +27,8 @@ import {
     isFlashcardV2InlineEditClick,
     openFlashcardV2InlineEditor,
 } from "./flashcardV2InlineEditor";
+import {flushMobileSecondaryEditor, flushSecondaryEditorSave, registerMobileSecondaryEditor, unregisterMobileSecondaryEditor} from "../mobile/util/secondaryEditors";
+import {registerEditorSave} from "../protyle/util/editorSave";
 import {openMobileReferencedBlock} from "../mobile/util/openReference";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
@@ -1177,57 +1179,83 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
 
 export const openFlashcardV2SourceEditor = (app: App, blockID: string, callback: () => void, locate = false,
     references: readonly IFlashcardV2SourceReference[] = []) => {
-    const editorHolder: { current?: Protyle } = {};
     const lang = window.siyuan.languages;
-    const blocks = [...new Map(references.filter(ref => ref.entityType === "block").map(ref => [ref.entityID, ref])).values()]
-        .sort((left, right) => left.sort - right.sort);
-    const blockLabel = (reference: IFlashcardV2SourceReference) => {
-        if (reference.role === "front" || reference.role === "question") { return lang.flashcardQuestion; }
-        if (reference.role === "back" || reference.role.startsWith("answer:")) { return lang.flashcardManagementAnswer; }
-        return lang.block;
-    };
+    const blocks = new Map<string, string>();
+    for (const ref of references.filter(ref => ref.entityType === "block").sort((a, b) => a.sort - b.sort)) {
+        if (!blocks.has(ref.entityID)) {
+            blocks.set(ref.entityID, ref.role === "front" || ref.role === "question" ? lang.flashcardQuestion :
+                ref.role === "back" || ref.role.startsWith("answer:") ? lang.flashcardManagementAnswer : lang.block);
+        }
+    }
+    if (!blocks.size) { blocks.set(blockID, lang.block); }
+    const multiple = blocks.size > 1;
+    const mobile = isMobile();
+    const saves = new Map<Protyle, ReturnType<typeof registerEditorSave>>();
+    let saving = false;
+    let saved = false;
     const dialog = new Dialog({
         title: lang.edit,
-        width: isMobile() ? "100vw" : "80vw",
-        height: isMobile() ? "100dvh" : "78vh",
-        content: `<div class="card__v2-source-editor">${blocks.length > 1 ?
-            `<div class="card__v2-source-editor-blocks">${blocks.map((reference, index) =>
-                `<button type="button" data-edit-block="${escapeAttr(reference.entityID)}" class="b3-button b3-button--outline" aria-pressed="false">${escapeHtml(blockLabel(reference))} ${index + 1}</button>`).join("")}</div>` : ""}
-<div data-type="flashcardSourceEditor" class="card__v2-source-editor-body"></div></div>`,
+        width: mobile ? "100vw" : "80vw",
+        height: mobile ? "100dvh" : "78vh",
+        content: `<div class="card__v2-source-editor">${Array.from(blocks.values(), (label, index) =>
+            (multiple ? `<div class="card__v2-source-label ft__smaller">${escapeHtml(label)} ${index + 1}</div>` : "") +
+            '<div class="card__v2-source-editor-body"></div>').join("")}</div>`,
+        beforeClose: () => {
+            if (saved) { return true; }
+            if (saving) { return false; }
+            const editors = Array.from(saves.keys());
+            if (editors.some(editor => editor.isUploading())) {
+                showMessage(lang.uploading);
+                return false;
+            }
+            saving = true;
+            dialog.element.inert = true;
+            void (async () => {
+                try {
+                    for (const editor of editors) {
+                        if (mobile) {
+                            await flushMobileSecondaryEditor(editor);
+                        } else {
+                            await flushSecondaryEditorSave(editor, saves.get(editor), () => dialog.element.isConnected);
+                        }
+                    }
+                    saved = true;
+                    dialog.destroy();
+                } catch (error) {
+                    console.error("Flashcard source save failed", error);
+                    showMessage(lang.settingsPendingSaveError);
+                    dialog.element.inert = false;
+                } finally {
+                    saving = false;
+                }
+            })();
+            return false;
+        },
         destroyCallback: () => {
-            editorHolder.current?.destroy();
-            if (window.siyuan.mobile?.popEditor === editorHolder.current) {
-                window.siyuan.mobile.popEditor = null;
+            for (const [editor, save] of saves) {
+                if (mobile) { unregisterMobileSecondaryEditor(editor); }
+                save?.dispose();
+                editor.destroy();
             }
             callback();
         },
-        resizeCallback: () => editorHolder.current?.resize(),
+        resizeCallback: () => saves.forEach((_save, editor) => editor.resize()),
     });
-    const body = dialog.element.querySelector<HTMLElement>('[data-type="flashcardSourceEditor"]');
-    const buttons = [...dialog.element.querySelectorAll<HTMLButtonElement>("[data-edit-block]")];
-    const showBlock = (id: string) => {
-        editorHolder.current?.destroy();
-        body.replaceChildren();
+    dialog.editors = {};
+    const ids = Array.from(blocks.keys());
+    dialog.element.querySelectorAll<HTMLElement>(".card__v2-source-editor-body").forEach((body, index) => {
+        const id = ids[index];
         const editor = new Protyle(app, body, {
             blockId: id,
-            action: locate ? [Constants.CB_GET_ALL, Constants.CB_GET_FOCUS, Constants.CB_GET_SCROLL] : [Constants.CB_GET_ALL],
-            render: {background: true, breadcrumbDocName: true, gutter: true, title: true},
+            action: locate && id === blockID ? [Constants.CB_GET_ALL, Constants.CB_GET_FOCUS, Constants.CB_GET_SCROLL] : [Constants.CB_GET_ALL],
+            render: {background: !multiple, breadcrumbDocName: true, gutter: true, title: !multiple, scroll: !multiple},
             typewriterMode: false,
         });
-        editorHolder.current = editor;
-        if (window.siyuan.mobile) {
-            window.siyuan.mobile.popEditor = editor;
-        }
-        dialog.editors = {source: editor};
-        buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.editBlock === id)));
+        dialog.editors[id] = editor;
+        saves.set(editor, mobile ? undefined : registerEditorSave(editor.protyle));
+        if (mobile) { registerMobileSecondaryEditor(editor, () => dialog.destroy()); }
         editor.resize();
-    };
-    buttons.forEach(button => button.addEventListener("click", () => {
-        if (button.getAttribute("aria-pressed") !== "true") {
-            showBlock(button.dataset.editBlock);
-        }
-    }));
-    showBlock(blockID);
+    });
 };
 
 export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name: string,

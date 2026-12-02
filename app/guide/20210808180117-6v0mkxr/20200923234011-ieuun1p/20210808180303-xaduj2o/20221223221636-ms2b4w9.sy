@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261202175101"
+		"updated": "20261202175443"
 	},
 	"Children": [
 		{
@@ -668,7 +668,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20261201172039"
+				"updated": "20261202175443"
 			},
 			"Children": [
 				{
@@ -1302,7 +1302,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-sjii2f0",
-				"updated": "20261201172039"
+				"updated": "20261202175443"
 			},
 			"Children": [
 				{
@@ -1316,7 +1316,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to save. With the pencil editor, use the buttons at the top to switch between question and answer blocks. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. Tap the breadcrumb below the title on mobile to expand it. On desktop, click the review area outside the popover to save and close it."
+					"Data": " to save. With the pencil editor, edit all source blocks together in card order. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. Tap the breadcrumb below the title on mobile to expand it. On desktop, click the review area outside the popover to save and close it."
 				}
 			]
 		},

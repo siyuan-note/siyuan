@@ -11,6 +11,47 @@ import (
 	"testing"
 )
 
+func TestPrimaryBlockQueryFiltersBeforePagination(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	const op = "link-secondary-block"
+	ref := CardSourceRef{ID: "secondary", SourceID: "source-query-1", FieldID: "other", EntityType: "block",
+		EntityID: "block-query-2", Role: "answer", Required: true}
+	revision, err := NewOperationEntityRevision(op, EntityCardSourceRef, ref.ID, nil, now+1, false, ref)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, op, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		field      string
+		comparator QueryComparator
+		value      string
+		first      string
+	}{
+		{"blockID", QueryEqual, `"block-query-2"`, "card-query-1"},
+		{"primaryBlockID", QueryEqual, `"block-query-2"`, "card-query-3"},
+		{"primaryBlockID", QueryIn, `["block-query-2"]`, "card-query-3"},
+		{"primaryBlockID", QueryNotEqual, `"block-query-2"`, "card-query-1"},
+		{"primaryBlockID", QueryNotIn, `["block-query-2"]`, "card-query-1"},
+	} {
+		t.Run(tc.field+"-"+string(tc.comparator), func(t *testing.T) {
+			query := predicateQuery(tc.field, tc.comparator, json.RawMessage(tc.value))
+			rows, err := store.Projection().SearchCards(ctx, &query, CardSearchOptions{
+				Now: now, IncludeBuried: true, IncludeSuspended: true, Limit: 1,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			assertSearchCardIDs(t, rows, []string{tc.first})
+		})
+	}
+}
+
 func TestCardSearchUsesTypedPredicatesAndAvailabilityFilters(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

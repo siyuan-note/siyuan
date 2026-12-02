@@ -684,7 +684,7 @@ func compileQueryPredicate(expression *QueryExpression, now int64) (compiledQuer
 	if expression.Field == "tagID" {
 		return compileTagPredicate(expression)
 	}
-	if expression.Field == "blockID" {
+	if expression.Field == "blockID" || expression.Field == "primaryBlockID" {
 		return compileBlockPredicate(expression)
 	}
 	if expression.Field == "content" {
@@ -858,6 +858,15 @@ func compileBlockPredicate(expression *QueryExpression) (compiledQuery, error) {
 	comparison, err := compileColumnComparison("ref.entity_id", comparator, values)
 	if err != nil {
 		return compiledQuery{}, err
+	}
+	if expression.Field == "primaryBlockID" {
+		operator := " IN "
+		if negated {
+			operator = " NOT IN "
+		}
+		return compiledQuery{sql: "c.source_id" + operator + `(SELECT src.id FROM card_source_refs ref
+			JOIN card_sources src ON src.primary_ref_id = ref.id AND src.id = ref.source_id
+			WHERE ref.entity_type = 'block' AND ` + comparison.sql + ")", args: comparison.args}, nil
 	}
 	exists := "EXISTS"
 	if negated {

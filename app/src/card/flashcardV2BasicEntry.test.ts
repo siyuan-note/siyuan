@@ -144,7 +144,8 @@ test("source badge uses its own card source for review, management and new advan
     listQA.card.sourceID = "list-qa-source";
     const getItems = runInNewContext(code, {
         window: {siyuan: {languages: lang, config: {readonly: false}}, matchMedia: () => ({matches: false})},
-        fetchFlashcardV2Data: async (_url: string, {query}: {query: {root: {value: string}}}) => {
+        fetchFlashcardV2Data: async (_url: string, {query}: {query: {root: {field: string, value: string}}}) => {
+            assert.equal(query.root.field, "primaryBlockID");
             const blockID = query.root.value;
             requests.push(blockID);
             if (blockID === "unavailable") {

@@ -6265,13 +6265,12 @@ export const openFlashcardV2ImageSource = (blockID: string, asset: string) => {
 };
 
 const refreshFlashcardV2BadgeAfterRemoval = async (blockID: string) => {
-    const limit = 1000;
     const result = await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
-        query: {version: 1, root: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID}},
+        query: {version: 1, root: {operator: "predicate", field: "primaryBlockID", comparator: "equal", value: blockID}},
         options: {now: Date.now(), includeSuspended: true, includeBuried: true, includePaused: true,
-            includeConflicts: true, limit},
+            includeConflicts: true},
     });
-    if (!result || result.cards.length >= limit) { return; }
+    if (!result) { return; }
     markFlashcardV2SourceBlock(blockID, result.cards.some(card =>
         card.sourceBlockID === blockID && card.sourceStatus === "active" && card.card.generationStatus === "active"));
 };
@@ -6285,11 +6284,11 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
         data: await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
             query: {
                 version: 1,
-                root: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID},
+                root: {operator: "predicate", field: "primaryBlockID", comparator: "equal", value: blockID},
             },
             options: {
                 now, includeInactive: true, includeSuspended: true, includeBuried: true,
-                includePaused: true, limit: 1000,
+                includePaused: true,
             },
         }),
     })));

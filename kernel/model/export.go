@@ -1024,7 +1024,7 @@ func exportResourcesEncryptedBox(resourcePaths []string) (encryptedBoxID string,
 	return
 }
 
-func ExportPreview(id string, fillCSSVar bool, avPublishFilter AVExportPublishFilter,
+func ExportPreview(id string, fillCSSVar bool, role Role, avPublishFilter AVExportPublishFilter,
 	accessChecker ...EmbedBlockAccessChecker) (retStdHTML string) {
 	if exportErr := withExportReadLockByBlockID(id, func() error {
 		confExportSnapshot := Conf.LoadExport()
@@ -1050,7 +1050,7 @@ func ExportPreview(id string, fillCSSVar bool, avPublishFilter AVExportPublishFi
 				BlockRefTextLeft:      confExportSnapshot.BlockRefTextLeft,
 				BlockRefTextRight:     confExportSnapshot.BlockRefTextRight,
 				AddTitle:              confExportSnapshot.AddTitle,
-				InlineMemo:            confExportSnapshot.InlineMemo,
+				InlineMemo:            !IsReadOnlyRole(role) && confExportSnapshot.InlineMemo,
 			},
 			WYSIWYG:          false,
 			RichTableCells:   true,
@@ -1064,6 +1064,10 @@ func ExportPreview(id string, fillCSSVar bool, avPublishFilter AVExportPublishFi
 		})
 		if nil != exportTreeErr {
 			return exportTreeErr
+		}
+		if IsReadOnlyRole(role) {
+			// 脚注定义等节点在行级备注导出选项生效后加入，预览渲染前统一清理其备注。
+			clearPublishDOMMemos(tree.Root)
 		}
 		luteEngine := NewLute()
 		enableLuteInlineSyntax(luteEngine)

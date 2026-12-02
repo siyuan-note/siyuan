@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "ดูพารามิเตอร์ต้นฉบับ",
+	"agentEffectLocalRead": "อ่านข้อมูลในเครื่อง",
+	"agentConfirmAppendBlocks": "เพิ่มบล็อกที่ท้ายรายการ",
+	"agentConfirmPrependBlocks": "แทรกบล็อกที่ต้นรายการ",
+	"agentConfirmWebSearch": "ค้นหาเว็บ",
+	"agentConfirmSQL": "เรียกใช้คำสั่งค้น SQL",
 	"flashcardTypeChoice": "ตัวเลือก",
 	"flashcardFlagSettings": "ตั้งค่าธง",
 	"flashcardStateLearning": "กำลังเรียน",

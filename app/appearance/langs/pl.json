@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "Pokaż oryginalne parametry",
+	"agentEffectLocalRead": "Odczytuje dane lokalne",
+	"agentConfirmAppendBlocks": "Dodaj bloki na końcu",
+	"agentConfirmPrependBlocks": "Wstaw bloki na początku",
+	"agentConfirmWebSearch": "Szukaj w sieci",
+	"agentConfirmSQL": "Wykonaj zapytanie SQL",
 	"flashcardTypeChoice": "Wybór",
 	"flashcardFlagSettings": "Ustawienia flag",
 	"flashcardStateLearning": "W nauce",

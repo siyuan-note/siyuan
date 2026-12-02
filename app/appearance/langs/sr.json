@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "Прикажи изворне параметре",
+	"agentEffectLocalRead": "Чита локалне податке",
+	"agentConfirmAppendBlocks": "Додај блокове на крај",
+	"agentConfirmPrependBlocks": "Уметни блокове на почетак",
+	"agentConfirmWebSearch": "Претражи веб",
+	"agentConfirmSQL": "Изврши SQL упит",
 	"flashcardTypeChoice": "Избор",
 	"flashcardFlagSettings": "Подешавања заставица",
 	"flashcardStateLearning": "У учењу",

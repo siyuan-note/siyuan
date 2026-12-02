@@ -14,7 +14,7 @@ import {disabledWYSIWYG} from "../../../protyle/util/disabledWYSIWYG";
 import {getAllEditor} from "../../getAll";
 import {isCapabilityEnabled, listCapabilityManifests, lookupCapability} from "./frontendCapabilities";
 import {AgentPermissionMode, AgentSession, SessionRevisionConflict, SessionStore} from "./SessionStore";
-import {genAgentConfirmActionButtons, renderAgentConfirmArgs} from "./agentConfirmActions";
+import {genAgentConfirmActionButtons, renderAgentConfirmDetails} from "./agentConfirmActions";
 import {AgentSessionPanel} from "./AgentSessionPanel";
 import {isInAndroid, setStorageVal, updateHotkeyAfterTip} from "../../../protyle/util/compatibility";
 import {getAgentLute} from "../../../protyle/render/setLute";
@@ -2531,7 +2531,7 @@ export class AgentChat extends Model {
         if (entry.id) {
             el.setAttribute("data-message-id", entry.id);
         }
-        const desc = (L.agentConfirmDesc || "Agent: {category} operation").replace("{category}", escapeHtml(this.toolCategory(entry.name)));
+        const details = renderAgentConfirmDetails(entry.name, this.toolCategory(entry.name), entry.args, L);
         let statusLabel = "";
         if (entry.status === "approved") {
             statusLabel = L.agentConfirmApprove || "Approved";
@@ -2547,9 +2547,9 @@ export class AgentChat extends Model {
             statusLabel = L.agentConfirmPending || "Pending";
         }
         el.innerHTML = '<div class="agent-chat__confirm-card">' +
-            '<div class="agent-chat__confirm-header"><svg class="agent-chat__confirm-icon"><use xlink:href="#iconInfo"></use></svg> ' + desc + "</div>" +
+            '<div class="agent-chat__confirm-header"><svg class="agent-chat__confirm-icon"><use xlink:href="#iconInfo"></use></svg> ' + details.header + "</div>" +
             this.renderConfirmEffects(entry.effects) +
-            '<pre class="agent-chat__confirm-args">' + renderAgentConfirmArgs(entry.args) + "</pre>" +
+            details.parameters +
             (statusLabel ? '<div class="agent-chat__confirm-actions"><span class="agent-chat__confirm-done">' + statusLabel + "</span></div>" : "") +
             "</div>";
         bindAgentMessageEvents(el, this.app, this.host.onNavigate);
@@ -4691,6 +4691,9 @@ export class AgentChat extends Model {
         }
         const L = window.siyuan.languages;
         const items: string[] = [];
+        if (effects.localRead) {
+            items.push(L.agentEffectLocalRead);
+        }
         if (effects.dataEgress) {
             items.push(L.agentEffectDataEgress);
         }
@@ -4715,11 +4718,11 @@ export class AgentChat extends Model {
         el.className = "agent-chat__msg agent-chat__msg--confirm";
         el.dataset.agentInteractionId = confirmID;
         el.dataset.agentInteractionType = "confirm";
-        const desc = (L.agentConfirmDesc || "Agent: {category} operation").replace("{category}", escapeHtml(this.toolCategory(name)));
+        const details = renderAgentConfirmDetails(name, this.toolCategory(name), args, L);
         el.innerHTML = '<div class="agent-chat__confirm-card">' +
-            '<div class="agent-chat__confirm-header"><svg class="agent-chat__confirm-icon"><use xlink:href="#iconInfo"></use></svg> ' + desc + "</div>" +
+            '<div class="agent-chat__confirm-header"><svg class="agent-chat__confirm-icon"><use xlink:href="#iconInfo"></use></svg> ' + details.header + "</div>" +
             this.renderConfirmEffects(effects) +
-            '<pre class="agent-chat__confirm-args">' + renderAgentConfirmArgs(args) + "</pre>" +
+            details.parameters +
             '<div class="agent-chat__confirm-actions">' +
             genAgentConfirmActionButtons(forced, {
                 reject: L.agentConfirmReject || "Reject",
@@ -4732,6 +4735,14 @@ export class AgentChat extends Model {
         bindAgentMessageEvents(el, this.app, this.host.onNavigate);
         const sessionID = this.sessionId;
         const confirmEntryId = SessionStore.newSessionId();
+        el.querySelectorAll<HTMLElement>("[data-agent-block-target]").forEach(target => {
+            const id = target.dataset.agentBlockTarget;
+            void fetchPost("/api/block/getRefText", {id}, ({data}) => {
+                if (target.isConnected && data && data !== id) {
+                    target.prepend(document.createTextNode((data.length > 100 ? data.slice(0, 100) + "..." : data) + " "));
+                }
+            }, undefined, () => {});
+        });
         const confirmEntry: SessionEntry = {
             id: confirmEntryId,
             type: "confirm",
@@ -5654,9 +5665,9 @@ export class AgentChat extends Model {
             "dailynote": L.agentCatDailynote, "import": L.agentCatImport,
             "repo": L.agentCatRepo, "history": L.agentCatHistory,
             "sync": L.agentCatSync, "database": L.agentCatDatabase,
-            "bazaar": L.bazaar,
+            "bazaar": L.bazaar, "web_search": L.agentConfirmWebSearch, "sql": L.agentConfirmSQL, "mcp": L.agentCapabilitiesMcp,
         };
-        return m[name] || name || L.agentCatDefault;
+        return (Object.hasOwn(m, name) && m[name]) || name || L.agentCatDefault;
     }
 
     private formatMessageTime(ts: number): string {

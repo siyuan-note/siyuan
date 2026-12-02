@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "Originalparameter anzeigen",
+	"agentEffectLocalRead": "Liest lokale Daten",
+	"agentConfirmAppendBlocks": "Blöcke am Ende anfügen",
+	"agentConfirmPrependBlocks": "Blöcke am Anfang einfügen",
+	"agentConfirmWebSearch": "Im Web suchen",
+	"agentConfirmSQL": "SQL-Abfrage ausführen",
 	"flashcardTypeChoice": "Auswahl",
 	"flashcardFlagSettings": "Farbmarkierungen einstellen",
 	"flashcardStateLearning": "Lernen",

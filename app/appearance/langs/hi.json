@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "मूल पैरामीटर देखें",
+	"agentEffectLocalRead": "स्थानीय डेटा पढ़ता है",
+	"agentConfirmAppendBlocks": "अंत में ब्लॉक जोड़ें",
+	"agentConfirmPrependBlocks": "शुरुआत में ब्लॉक जोड़ें",
+	"agentConfirmWebSearch": "वेब पर खोजें",
+	"agentConfirmSQL": "SQL क्वेरी चलाएँ",
 	"flashcardTypeChoice": "विकल्प",
 	"flashcardFlagSettings": "ध्वज सेटिंग",
 	"flashcardStateLearning": "सीख रहे हैं",

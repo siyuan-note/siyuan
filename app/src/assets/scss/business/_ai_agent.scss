@@ -658,6 +658,25 @@
   }
 }
 
+.agent-chat__confirm-fields {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  padding: 4px 12px;
+  overflow-wrap: anywhere;
+
+  dd {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+}
+
+.agent-chat__confirm-raw > summary {
+  cursor: pointer;
+  padding: 4px 12px;
+}
+
 .agent-chat__confirm-args {
   margin: 0;
   padding: 4px 8px;

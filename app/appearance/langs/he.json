@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "הצגת הפרמטרים המקוריים",
+	"agentEffectLocalRead": "קריאת נתונים מקומיים",
+	"agentConfirmAppendBlocks": "הוספת בלוקים בסוף",
+	"agentConfirmPrependBlocks": "הוספת בלוקים בהתחלה",
+	"agentConfirmWebSearch": "חיפוש באינטרנט",
+	"agentConfirmSQL": "הרצת שאילתת SQL",
 	"flashcardTypeChoice": "בחירה",
 	"flashcardFlagSettings": "הגדרות דגלים",
 	"flashcardStateLearning": "בלמידה",

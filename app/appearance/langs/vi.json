@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "Xem tham số gốc",
+	"agentEffectLocalRead": "Đọc dữ liệu cục bộ",
+	"agentConfirmAppendBlocks": "Thêm khối vào cuối",
+	"agentConfirmPrependBlocks": "Chèn khối vào đầu",
+	"agentConfirmWebSearch": "Tìm kiếm trên web",
+	"agentConfirmSQL": "Chạy truy vấn SQL",
 	"flashcardTypeChoice": "Lựa chọn",
 	"flashcardFlagSettings": "Cài đặt cờ",
 	"flashcardStateLearning": "Đang học",

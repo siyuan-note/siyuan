@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "檢視原始參數",
+	"agentEffectLocalRead": "讀取本機資料",
+	"agentConfirmAppendBlocks": "在結尾附加區塊",
+	"agentConfirmPrependBlocks": "在開頭插入區塊",
+	"agentConfirmWebSearch": "搜尋網頁",
+	"agentConfirmSQL": "執行 SQL 查詢",
 	"flashcardTypeChoice": "選擇題",
 	"flashcardFlagSettings": "旗標設定",
 	"flashcardStateLearning": "學習",

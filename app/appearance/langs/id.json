@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "Lihat parameter asli",
+	"agentEffectLocalRead": "Membaca data lokal",
+	"agentConfirmAppendBlocks": "Tambahkan blok di akhir",
+	"agentConfirmPrependBlocks": "Sisipkan blok di awal",
+	"agentConfirmWebSearch": "Telusuri web",
+	"agentConfirmSQL": "Jalankan kueri SQL",
 	"flashcardTypeChoice": "Pilihan",
 	"flashcardFlagSettings": "Pengaturan bendera",
 	"flashcardStateLearning": "Dipelajari",

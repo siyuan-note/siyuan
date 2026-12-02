@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "Ham parametreleri göster",
+	"agentEffectLocalRead": "Yerel verileri okur",
+	"agentConfirmAppendBlocks": "Sona blok ekle",
+	"agentConfirmPrependBlocks": "Başa blok ekle",
+	"agentConfirmWebSearch": "Web'de ara",
+	"agentConfirmSQL": "SQL sorgusu çalıştır",
 	"flashcardTypeChoice": "Seçim",
 	"flashcardFlagSettings": "Bayrak ayarları",
 	"flashcardStateLearning": "Öğreniliyor",

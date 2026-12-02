@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "查看原始参数",
+	"agentEffectLocalRead": "读取本地数据",
+	"agentConfirmAppendBlocks": "在末尾追加块",
+	"agentConfirmPrependBlocks": "在开头插入块",
+	"agentConfirmWebSearch": "搜索网页",
+	"agentConfirmSQL": "执行 SQL 查询",
 	"flashcardTypeChoice": "选择题",
 	"flashcardFlagSettings": "旗标设置",
 	"flashcardStateLearning": "学习",

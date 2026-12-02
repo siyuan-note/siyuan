@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "元の引数を表示",
+	"agentEffectLocalRead": "ローカルデータを読み取る",
+	"agentConfirmAppendBlocks": "末尾にブロックを追加",
+	"agentConfirmPrependBlocks": "先頭にブロックを追加",
+	"agentConfirmWebSearch": "ウェブを検索",
+	"agentConfirmSQL": "SQL クエリを実行",
 	"flashcardTypeChoice": "選択式",
 	"flashcardFlagSettings": "フラグ設定",
 	"flashcardStateLearning": "学習中",

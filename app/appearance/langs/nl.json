@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "Oorspronkelijke parameters bekijken",
+	"agentEffectLocalRead": "Leest lokale gegevens",
+	"agentConfirmAppendBlocks": "Blokken achteraan toevoegen",
+	"agentConfirmPrependBlocks": "Blokken vooraan invoegen",
+	"agentConfirmWebSearch": "Zoeken op het web",
+	"agentConfirmSQL": "SQL-query uitvoeren",
 	"flashcardTypeChoice": "Keuze",
 	"flashcardFlagSettings": "Vlaginstellingen",
 	"flashcardStateLearning": "Leren",

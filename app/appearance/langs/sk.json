@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "Zobraziť pôvodné parametre",
+	"agentEffectLocalRead": "Číta miestne údaje",
+	"agentConfirmAppendBlocks": "Pridať bloky na koniec",
+	"agentConfirmPrependBlocks": "Vložiť bloky na začiatok",
+	"agentConfirmWebSearch": "Hľadať na webe",
+	"agentConfirmSQL": "Spustiť dopyt SQL",
 	"flashcardTypeChoice": "Výber",
 	"flashcardFlagSettings": "Nastavenia vlajok",
 	"flashcardStateLearning": "V učení",

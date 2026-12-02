@@ -1,4 +1,10 @@
 {
+	"agentConfirmRawArgs": "عرض المعاملات الأصلية",
+	"agentEffectLocalRead": "قراءة البيانات المحلية",
+	"agentConfirmAppendBlocks": "إضافة كتل في النهاية",
+	"agentConfirmPrependBlocks": "إدراج كتل في البداية",
+	"agentConfirmWebSearch": "البحث في الويب",
+	"agentConfirmSQL": "تنفيذ استعلام SQL",
 	"flashcardTypeChoice": "اختيار",
 	"flashcardFlagSettings": "إعدادات الأعلام",
 	"flashcardStateLearning": "قيد التعلم",

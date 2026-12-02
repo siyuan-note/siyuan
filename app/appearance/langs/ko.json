@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "복습 방식 변경",
+	"flashcardMarksTogether": "모든 강조 표시를 함께 공개",
+	"flashcardMarksIndividually": "강조 표시를 하나씩 복습",
+	"flashcardMarkReviewImpact": "유지하거나 복원할 카드 ${kept}장, 새로 만들 카드 ${created}장, 복습에서 제외할 카드 ${retired}장입니다. 제외된 카드의 복습 기록은 보존됩니다",
+	"flashcardMarkReviewUnavailable": "이 방식은 강조 표시가 있는 단락이나 제목 하나를 출처로 사용하는 카드에 적용됩니다",
 	"flashcardSourceActionCounts": "같은 출처에서 처리할 카드: ${affected}장. 충돌로 건너뛸 카드: ${skipped}장",
 	"flashcardBurySource": "같은 출처의 카드 미루기",
 	"flashcardResetSource": "같은 출처의 카드 초기화",

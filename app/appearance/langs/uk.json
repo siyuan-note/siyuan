@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Змінити спосіб повторення",
+	"flashcardMarksTogether": "Відкривати всі виділення разом",
+	"flashcardMarksIndividually": "Повторювати кожне виділення окремо",
+	"flashcardMarkReviewImpact": "Зберегти або відновити карток: ${kept}. Створити: ${created}. Вилучити з повторення: ${retired}. Історію вилучених карток буде збережено",
+	"flashcardMarkReviewUnavailable": "Для цього режиму потрібен один вихідний блок — абзац або заголовок із виділеним текстом",
 	"flashcardSourceActionCounts": "Карток із цього джерела для обробки: ${affected}. Буде пропущено через конфлікти: ${skipped}",
 	"flashcardBurySource": "Відкласти картки цього джерела",
 	"flashcardResetSource": "Скинути картки цього джерела",

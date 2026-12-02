@@ -1406,6 +1406,10 @@ export type FlashcardEditLater = { "note": string; "updatedAt": number; };
 
 export type FlashcardEditLaterData = { "cardID": string; "editLater": FlashcardEditLater | null; "revisionID": string; };
 
+export type FlashcardMarkReviewRequestInput = { "blockID": string; "confirmation"?: string; "mode": string; "sourceID": string; "updatedAt": number; };
+
+export type FlashcardMarkReviewResult = { "applied": boolean; "confirmation"?: string; "created": number; "kept": number; "retired": number; };
+
 export type FlashcardQueryExpressionFieldsInput = { "children"?: Array<FlashcardQueryExpressionFieldsInput> | null; "comparator"?: string | null; "field"?: string | null; "operator": string; "value"?: JSONValue | null; };
 
 export type FlashcardQueryInput = { "root": FlashcardQueryExpressionFieldsInput; "version": number; };
@@ -6690,6 +6694,18 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["public"];
         output: "directJSON";
+    };
+    /**
+     * 更改单个文本块的标记复习方式。individual 逐个练习，together 一起揭晓。
+     * 省略 confirmation 可预览保留（含恢复）、新建、停用的卡片数；提交须使用同次预览的确认值和 updatedAt。
+     * 停用卡片保留历史与排期，标记身份匹配时可恢复。仅支持打开的普通笔记本。
+     */
+    "/api/flashcard/changeMarkReview": {
+        request: FlashcardMarkReviewRequestInput;
+        response: { "code": 0; "data": FlashcardMarkReviewResult; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
      * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。

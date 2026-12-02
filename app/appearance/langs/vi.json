@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Đổi cách ôn tập",
+	"flashcardMarksTogether": "Hiện tất cả phần đánh dấu cùng lúc",
+	"flashcardMarksIndividually": "Ôn từng phần đánh dấu riêng",
+	"flashcardMarkReviewImpact": "Số thẻ giữ lại hoặc khôi phục: ${kept}. Tạo mới: ${created}. Ngừng ôn: ${retired}. Lịch sử của các thẻ ngừng ôn vẫn được giữ lại",
+	"flashcardMarkReviewUnavailable": "Chế độ này cần một khối nguồn duy nhất là đoạn văn hoặc tiêu đề có văn bản được đánh dấu",
 	"flashcardSourceActionCounts": "Số thẻ từ nguồn này sẽ được xử lý: ${affected}. Số thẻ bị bỏ qua do xung đột: ${skipped}",
 	"flashcardBurySource": "Hoãn các thẻ từ nguồn này",
 	"flashcardResetSource": "Đặt lại các thẻ từ nguồn này",

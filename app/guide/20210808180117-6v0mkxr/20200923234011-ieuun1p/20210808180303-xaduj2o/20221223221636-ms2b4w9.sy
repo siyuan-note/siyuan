@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261202203025"
+		"updated": "20261202204834"
 	},
 	"Children": [
 		{
@@ -2017,7 +2017,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-7btd5hr",
-				"updated": "20261201113544"
+				"updated": "20261202204834"
 			},
 			"Children": [
 				{
@@ -2152,12 +2152,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-vyhj3h5",
-				"updated": "20261202135146"
+				"updated": "20261202204834"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The management view remembers its filters for each entry point. When no deck is selected, use Save on the toolbar to name the current filters and reuse them as a deck. Tags can match any or all selected values. To remove a card source, click the flashcard badge beside its source block and choose “Remove card source.” Before confirming, check the affected cards and their review counts in the confirmation."
+					"Data": "The management view remembers its filters for each entry point. When no deck is selected, use Save on the toolbar to name the current filters and reuse them as a deck. Tags can match any or all selected values. To remove a card source, click the flashcard badge beside its source block and choose “Remove card source.” Before confirming, check the affected cards and their review counts in the confirmation. For a block or inline cloze flashcard based on a single marked paragraph or heading, choose “Change review mode” from the block’s flashcard badge or the source row’s More menu. You can reveal all marks together or review each one separately. The confirmation shows how many cards will be kept or restored, created, and retired. Source tags and presets stay in place. New questions start as new cards. Switching back restores the schedule and history of matching cards."
 				}
 			]
 		},

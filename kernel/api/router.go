@@ -1017,6 +1017,7 @@ func registerFlashcardRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/flashcard/createAdvancedSource", contractRouteHandlers(apicontract.CreateAdvancedFlashcardSource, createAdvancedFlashcardSource)...)
 	ginServer.Handle("POST", "/api/flashcard/previewAdvancedSource", contractRouteHandlers(apicontract.PreviewAdvancedFlashcardSource, previewAdvancedFlashcardSource)...)
 	ginServer.Handle("POST", "/api/flashcard/updateAdvancedSource", contractRouteHandlers(apicontract.UpdateAdvancedFlashcardSource, updateAdvancedFlashcardSource)...)
+	ginServer.Handle("POST", "/api/flashcard/changeMarkReview", contractRouteHandlers(apicontract.ChangeFlashcardMarkReview, changeFlashcardMarkReview)...)
 	ginServer.Handle("POST", "/api/flashcard/reorderAdvancedSource", contractRouteHandlers(apicontract.ReorderAdvancedFlashcardSource, reorderAdvancedFlashcardSource)...)
 	ginServer.Handle("POST", "/api/flashcard/getOrderedSourceDetails", contractRouteHandlers(apicontract.GetOrderedFlashcardSourceDetails, getOrderedFlashcardSourceDetails)...)
 	ginServer.Handle("POST", "/api/flashcard/updateBasicDirection", contractRouteHandlers(apicontract.UpdateBasicFlashcardDirection, updateBasicFlashcardDirection)...)

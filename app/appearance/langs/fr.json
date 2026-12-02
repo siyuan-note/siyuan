@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Changer le mode de révision",
+	"flashcardMarksTogether": "Révéler tous les passages surlignés ensemble",
+	"flashcardMarksIndividually": "Réviser chaque passage séparément",
+	"flashcardMarkReviewImpact": "Cartes conservées ou restaurées : ${kept}. Nouvelles cartes : ${created}. Cartes retirées des révisions : ${retired}. Leur historique est conservé",
+	"flashcardMarkReviewUnavailable": "Ce mode nécessite un seul bloc source, un paragraphe ou un titre contenant du texte surligné",
 	"flashcardSourceActionCounts": "Cartes de cette source à traiter : ${affected}. Cartes ignorées en raison de conflits : ${skipped}",
 	"flashcardBurySource": "Reporter les cartes de cette source",
 	"flashcardResetSource": "Réinitialiser les cartes de cette source",

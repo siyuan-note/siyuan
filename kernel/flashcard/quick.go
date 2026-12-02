@@ -146,7 +146,7 @@ func (store *Store) ToggleQuickSources(ctx context.Context, request QuickSourceR
 	if len(blockIDs) == 0 {
 		return QuickSourceResult{}, errors.New("quick flashcard blocks are required")
 	}
-	result := quickSourceResult(blockIDs)
+	result := QuickSourceResult{}
 	allActive := true
 	revisions := make([]EntityRevision, 0, len(blockIDs))
 	sources := make([]CardSource, 0, len(blockIDs))
@@ -166,6 +166,16 @@ func (store *Store) ToggleQuickSources(ctx context.Context, request QuickSourceR
 		if source.Status != "active" {
 			allActive = false
 			continue
+		}
+		result.SourceIDs = append(result.SourceIDs, source.ID)
+		ids, converted, err := store.projection.markReviewQuickCards(ctx, source.ID)
+		if err != nil {
+			return QuickSourceResult{}, err
+		}
+		if converted {
+			result.CardIDs = append(result.CardIDs, ids...)
+		} else {
+			result.CardIDs = append(result.CardIDs, LegacyQuickCardID(blockID))
 		}
 		revisions = append(revisions, revision)
 		sources = append(sources, source)
@@ -195,11 +205,11 @@ func (store *Store) CreateQuickSources(ctx context.Context, request QuickSourceR
 	if len(blockIDs) == 0 {
 		return QuickSourceResult{}, errors.New("quick flashcard blocks are required")
 	}
-	result := quickSourceResult(blockIDs)
-	result.Action = QuickSourceActionCreated
+	result := QuickSourceResult{Action: QuickSourceActionCreated, SourceIDs: make([]string, 0, len(blockIDs)), CardIDs: make([]string, 0, len(blockIDs))}
 	mutations := make([]EntityMutation, 0, len(blockIDs)*4)
 	for _, blockID := range blockIDs {
 		sourceID := LegacyQuickSourceID(blockID)
+		result.SourceIDs = append(result.SourceIDs, sourceID)
 		refID := DeterministicID("legacy-card-source-ref", sourceID, legacyQuickFieldID, blockID)
 		cardID := LegacyQuickCardID(blockID)
 		if err := store.appendLegacyEntityIfMissing(ctx, &mutations, EntityCardSourceRef, refID, request.CreatedAt,
@@ -214,6 +224,15 @@ func (store *Store) CreateQuickSources(ctx context.Context, request QuickSourceR
 		if err := store.appendQuickSourceMutation(ctx, &mutations, sourceID, refID, preset, request.CreatedAt); err != nil {
 			return QuickSourceResult{}, err
 		}
+		ids, converted, err := store.projection.markReviewQuickCards(ctx, sourceID)
+		if err != nil {
+			return QuickSourceResult{}, err
+		}
+		if converted {
+			result.CardIDs = append(result.CardIDs, ids...)
+			continue
+		}
+		result.CardIDs = append(result.CardIDs, cardID)
 		cardRevision, found, err := store.projection.CurrentEntity(ctx, EntityCard, cardID)
 		if err != nil {
 			return QuickSourceResult{}, err
@@ -254,15 +273,6 @@ func (store *Store) CreateQuickSources(ctx context.Context, request QuickSourceR
 		}
 	}
 	return result, nil
-}
-
-func quickSourceResult(blockIDs []string) QuickSourceResult {
-	result := QuickSourceResult{SourceIDs: make([]string, 0, len(blockIDs)), CardIDs: make([]string, 0, len(blockIDs))}
-	for _, blockID := range blockIDs {
-		result.SourceIDs = append(result.SourceIDs, LegacyQuickSourceID(blockID))
-		result.CardIDs = append(result.CardIDs, LegacyQuickCardID(blockID))
-	}
-	return result
 }
 
 func (store *Store) appendQuickSourceMutation(ctx context.Context, mutations *[]EntityMutation,

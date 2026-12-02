@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Alterar modo de revisão",
+	"flashcardMarksTogether": "Revelar todas as marcações juntas",
+	"flashcardMarksIndividually": "Revisar cada marcação separadamente",
+	"flashcardMarkReviewImpact": "Cartões mantidos ou restaurados: ${kept}. Novos: ${created}. Retirados da revisão: ${retired}. O histórico dos cartões retirados será preservado",
+	"flashcardMarkReviewUnavailable": "Este modo requer um único bloco de origem, um parágrafo ou título com texto marcado",
 	"flashcardSourceActionCounts": "Cartões desta fonte a processar: ${affected}. Ignorados devido a conflitos: ${skipped}",
 	"flashcardBurySource": "Adiar cartões desta fonte",
 	"flashcardResetSource": "Redefinir cartões desta fonte",

@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Изменить способ повторения",
+	"flashcardMarksTogether": "Раскрывать все выделения вместе",
+	"flashcardMarksIndividually": "Повторять каждое выделение отдельно",
+	"flashcardMarkReviewImpact": "Сохранить или восстановить карточек: ${kept}, создать: ${created}, исключить из повторения: ${retired}. История исключённых карточек сохранится",
+	"flashcardMarkReviewUnavailable": "Требуется один исходный блок — абзац или заголовок с выделенным текстом",
 	"flashcardSourceActionCounts": "Карточек из этого источника для обработки: ${affected}. Будет пропущено из-за конфликтов: ${skipped}",
 	"flashcardBurySource": "Отложить карточки этого источника",
 	"flashcardResetSource": "Сбросить карточки этого источника",

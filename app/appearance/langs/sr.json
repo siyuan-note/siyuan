@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Промени начин понављања",
+	"flashcardMarksTogether": "Откриј све ознаке заједно",
+	"flashcardMarksIndividually": "Понављај сваку ознаку засебно",
+	"flashcardMarkReviewImpact": "Задржане или враћене картице: ${kept}. Нове: ${created}. Искључене из понављања: ${retired}. Историја искључених картица остаје сачувана",
+	"flashcardMarkReviewUnavailable": "Овај начин захтева један изворни блок, пасус или наслов са означеним текстом",
 	"flashcardSourceActionCounts": "Број картица из овог извора за обраду: ${affected}. Број прескочених због сукоба: ${skipped}",
 	"flashcardBurySource": "Одложи картице из овог извора",
 	"flashcardResetSource": "Ресетуј картице из овог извора",

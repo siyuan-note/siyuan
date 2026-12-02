@@ -2296,6 +2296,11 @@ var PreviewAdvancedFlashcardSource = define[FlashcardV2AdvancedPreviewRequest, F
 	"previewAdvancedFlashcardSource", "/api/flashcard/previewAdvancedSource", AuthenticatedAccess|AdminAccess,
 	StructJSONBody, ResponseOptions{}, "POST")
 
+// ChangeFlashcardMarkReview 更改单个文本块的标记复习方式。individual 逐个练习，together 一起揭晓。
+// 省略 confirmation 可预览保留（含恢复）、新建、停用的卡片数；提交须使用同次预览的确认值和 updatedAt。
+// 停用卡片保留历史与排期，标记身份匹配时可恢复。仅支持打开的普通笔记本。
+var ChangeFlashcardMarkReview = define[FlashcardMarkReviewRequest, FlashcardMarkReviewResult]("changeFlashcardMarkReview", "/api/flashcard/changeMarkReview", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
+
 // ReorderAdvancedFlashcardSource 仅接受内置有序卡源的完整 StepID 排列，保留主引用、步骤身份和卡片状态。
 // 卡源及现存卡片的顺序数据在单一批次更新，不增删卡片、不改变排期和历史；不激活旧数据迁移。
 // 需当前修订、内容指纹与稳定操作 ID；初次执行前检查正文快照变化，并非跨文件系统原子 CAS。

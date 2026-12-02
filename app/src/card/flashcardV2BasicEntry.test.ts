@@ -114,7 +114,8 @@ test("source badge uses its own card source for review, management and new advan
     const direction = source.slice(source.indexOf("const basicSourceDirection ="), source.indexOf("const openFlashcardV2Direction ="));
     const snippet = source.slice(source.indexOf("export const getFlashcardV2BadgeMenuItems ="),
         source.indexOf("const clozeSourceSupportsInlineGroups =")).replace("export const", "const");
-    const code = transpileModule(direction + snippet + "\ngetFlashcardV2BadgeMenuItems;", {
+    const markReview = source.slice(source.indexOf("const markReviewMenu ="), source.indexOf("const advancedSourceTypes ="));
+    const code = transpileModule(direction + markReview + snippet + "\ngetFlashcardV2BadgeMenuItems;", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     const items: IMenu[] = [];

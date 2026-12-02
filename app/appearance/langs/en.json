@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Change review mode",
+	"flashcardMarksTogether": "Reveal all marks together",
+	"flashcardMarksIndividually": "Review each mark separately",
+	"flashcardMarkReviewImpact": "Keep or restore ${kept} cards, create ${created} and retire ${retired} from review. Retired cards keep their review history",
+	"flashcardMarkReviewUnavailable": "This mode requires a paragraph or heading with marked text and a single source block",
 	"flashcardSourceActionCounts": "Cards from this source to process: ${affected}. Skipped due to conflicts: ${skipped}",
 	"flashcardBurySource": "Bury cards from this source",
 	"flashcardResetSource": "Reset cards from this source",

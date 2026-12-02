@@ -116,7 +116,7 @@ test("document flashcards prepend nonempty plain and rich titles without assigni
                 }} : {code: -1};
             },
         }, "loadFlashcardV2DOMs");
-        await loadDOMs({schema: {builtinType: "block-flashcard"}}, [{entityID: blockID}], (doms: Record<string, string>) => {
+        await loadDOMs({schema: {builtinType: "block-flashcard"}, card: {}}, [{entityID: blockID}], (doms: Record<string, string>) => {
             rendered = doms[blockID];
         });
         assert.equal(requested, true);

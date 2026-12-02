@@ -147,13 +147,14 @@ test("ordered and grouped cloze previews leave mark visibility to their reveal c
     const end = source.indexOf("const sourceVisible = shouldShowFlashcardRatingsImmediately(", start);
     assert.ok(start > 0 && end > start);
     const script = transpileModule(source.slice(start, end), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    for (const [sourceType, hasController, legacyMask] of [
+    for (const [sourceType, hasController, legacyMask, mode] of [
         ["ordered", true, false], ["cloze", true, false], ["cloze", false, true], ["block", false, true],
+        ["block", true, false, "reviewMarks"], ["cloze", true, false, "reviewMarks"],
     ]) {
         const classes = new Set<string>();
         runInNewContext(script, {
             window: {siyuan: {config: {flashcard: {mark: true}}}},
-            model: {source: {sourceType}}, revealController: hasController ? {} : undefined,
+            model: {source: {sourceType}, card: {variantData: {mode}}}, revealController: hasController ? {} : undefined,
             hasFlashcardAnswer, hideFlashcardAnswer,
             frontElement: {querySelector: () => ({})},
             contentElement: {classList: {add: (name: string) => classes.add(name),

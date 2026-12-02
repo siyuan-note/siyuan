@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Tekrar biçimini değiştir",
+	"flashcardMarksTogether": "Tüm vurguları birlikte göster",
+	"flashcardMarksIndividually": "Her vurguyu ayrı ayrı tekrarla",
+	"flashcardMarkReviewImpact": "Korunacak veya geri getirilecek kart: ${kept}. Yeni kart: ${created}. Tekrardan çıkarılacak kart: ${retired}. Çıkarılan kartların geçmişi korunur",
+	"flashcardMarkReviewUnavailable": "Bu biçim, vurgulanmış metin içeren tek bir kaynak paragraf veya başlık gerektirir",
 	"flashcardSourceActionCounts": "Bu kaynaktan işlenecek kart sayısı: ${affected}. Çakışma nedeniyle atlanacak kart sayısı: ${skipped}",
 	"flashcardBurySource": "Bu kaynaktaki kartları ertele",
 	"flashcardResetSource": "Bu kaynaktaki kartları sıfırla",

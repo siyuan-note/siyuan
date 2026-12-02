@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Zmień sposób powtarzania",
+	"flashcardMarksTogether": "Odsłoń wszystkie zaznaczenia razem",
+	"flashcardMarksIndividually": "Powtarzaj każde zaznaczenie osobno",
+	"flashcardMarkReviewImpact": "Liczba kart zachowanych lub przywróconych: ${kept}. Nowe karty: ${created}. Wycofane z powtórek: ${retired}. Historia wycofanych kart zostanie zachowana",
+	"flashcardMarkReviewUnavailable": "Ten tryb wymaga jednego bloku źródłowego z zaznaczonym tekstem w akapicie lub nagłówku",
 	"flashcardSourceActionCounts": "Liczba kart z tego źródła do przetworzenia: ${affected}. Liczba kart pominiętych z powodu konfliktów: ${skipped}",
 	"flashcardBurySource": "Odłóż karty z tego źródła",
 	"flashcardResetSource": "Zresetuj karty z tego źródła",

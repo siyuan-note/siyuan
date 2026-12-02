@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Cambia modalità di ripasso",
+	"flashcardMarksTogether": "Rivela tutte le evidenziazioni insieme",
+	"flashcardMarksIndividually": "Ripassa ogni evidenziazione separatamente",
+	"flashcardMarkReviewImpact": "Carte da mantenere o ripristinare: ${kept}. Nuove: ${created}. Escluse dal ripasso: ${retired}. Le carte escluse mantengono la cronologia",
+	"flashcardMarkReviewUnavailable": "Questa modalità richiede un unico blocco sorgente, un paragrafo o un titolo con testo evidenziato",
 	"flashcardSourceActionCounts": "Carte di questa fonte da elaborare: ${affected}. Escluse per conflitti: ${skipped}",
 	"flashcardBurySource": "Rinvia le carte di questa fonte",
 	"flashcardResetSource": "Reimposta le carte di questa fonte",

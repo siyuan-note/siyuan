@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Herhaalmodus wijzigen",
+	"flashcardMarksTogether": "Alle markeringen tegelijk tonen",
+	"flashcardMarksIndividually": "Elke markering afzonderlijk herhalen",
+	"flashcardMarkReviewImpact": "Behouden of herstellen: ${kept} kaarten. Nieuw: ${created}. Uit de herhaling halen: ${retired}. De geschiedenis van deze kaarten blijft behouden",
+	"flashcardMarkReviewUnavailable": "Deze modus vereist één bronblok met gemarkeerde tekst in een alinea of kop",
 	"flashcardSourceActionCounts": "Te verwerken kaarten uit deze bron: ${affected}. Overgeslagen wegens conflicten: ${skipped}",
 	"flashcardBurySource": "Kaarten uit deze bron uitstellen",
 	"flashcardResetSource": "Kaarten uit deze bron terugzetten",

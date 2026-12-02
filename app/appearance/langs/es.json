@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Cambiar el modo de repaso",
+	"flashcardMarksTogether": "Revelar todas las marcas juntas",
+	"flashcardMarksIndividually": "Repasar cada marca por separado",
+	"flashcardMarkReviewImpact": "Tarjetas que se conservan o recuperan: ${kept}. Nuevas: ${created}. Retiradas del repaso: ${retired}. Las retiradas conservan su historial",
+	"flashcardMarkReviewUnavailable": "Este modo requiere un único bloque de origen, un párrafo o un encabezado con texto marcado",
 	"flashcardSourceActionCounts": "Tarjetas de esta fuente que se procesarán: ${affected}. Omitidas por conflictos: ${skipped}",
 	"flashcardBurySource": "Aplazar tarjetas de esta fuente",
 	"flashcardResetSource": "Restablecer tarjetas de esta fuente",

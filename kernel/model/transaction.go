@@ -2158,6 +2158,9 @@ func (tx *Transaction) processGlobalAssets(tree *parse.Tree) {
 }
 
 func (tx *Transaction) doUpdate(operation *Operation) (ret *TxErr) {
+	if operation.reviewMarkIDs != nil {
+		return tx.prepareFlashcardReviewMarks(operation)
+	}
 	id := operation.ID
 	updateData, ok := operation.Data.(string)
 	if !ok || "" == updateData {
@@ -2755,6 +2758,7 @@ func (tx *Transaction) normalizeListItemFolds() (ret *TxErr) {
 }
 
 type Operation struct {
+	reviewMarkIDs            []string
 	relationDetailConfig     *attributeViewRelationDetailSnapshot
 	relationDetailConfigUndo bool
 	relationDetailContext    *AttributeViewRelationContext

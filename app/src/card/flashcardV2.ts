@@ -44,6 +44,7 @@ import {hideMessage, showMessage} from "../dialog/message";
 import {hideTooltip} from "../dialog/tooltip";
 import {Menu} from "../plugin/Menu";
 import {toggleMenu} from "../menus/menuToggle";
+import type {FlashcardMarkReviewResult} from "../types/api";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {withFetchTimeout} from "../util/fetchTimeout";
 import {ContractFormData} from "../util/contractFormData";
@@ -138,6 +139,7 @@ interface IFlashcardSearchResult {
         id: string;
         sourceID: string;
         variantKey: string;
+        variantData?: unknown;
         generationStatus: string;
         flag: number;
         presetOverrideID?: string;
@@ -3214,6 +3216,14 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         build: (_menu, session) => {
                             const menu = new Menu();
                             menu.element.classList.add("b3-menu--compact-icons");
+                            const source = cards.find(card => card.card.sourceID === item.dataset.sourceId &&
+                                card.card.generationStatus === "active");
+                            if (!window.siyuan.config.readonly && source?.sourceStatus === "active" && source.sourceBlockID &&
+                                ["block", "cloze"].includes(source.sourceType)) {
+                                menu.addItem(markReviewMenu(source.card.sourceID, source.sourceBlockID, () =>
+                                    item.isConnected && dialog.element.dataset.dialogClosing !== "true", reloadPage,
+                                source.card.variantData));
+                            }
                             ["editSource", "sourceHistory", "sourceTags", "sourcePreset", "documentPolicy", "notebookPolicy", "sourceLifecycle"]
                                 .forEach((action) => {
                                     const actionElement = item.querySelector(`[data-type="${action}"]`) as HTMLElement;
@@ -4246,6 +4256,41 @@ const fetchFlashcardV2Data = <T>(url: string, data: unknown) => new Promise<T | 
         }
     });
 });
+
+const markReviewMenu = (sourceID: string, blockID: string, isCurrent: () => boolean, refreshed: () => void,
+    variantData?: unknown): IMenu => {
+    const lang = window.siyuan.languages;
+    const currentMode = variantData && typeof variantData === "object" && "reviewMode" in variantData ?
+        variantData.reviewMode : undefined;
+    const canChange = () => isCurrent() && !window.siyuan.config.readonly;
+    return {
+        label: lang.flashcardMarkReview, icon: "iconSettings",
+        submenu: (["together", "individual"] as const).map(mode => {
+            const label = mode === "together" ? lang.flashcardMarksTogether : lang.flashcardMarksIndividually;
+            return {label, checked: currentMode === mode, click: async () => {
+                if (!canChange()) { return; }
+                const request = {sourceID, blockID, mode, updatedAt: Date.now()};
+                const preview = await fetchFlashcardV2Data<FlashcardMarkReviewResult>("/api/flashcard/changeMarkReview", request);
+                if (!preview || !canChange()) { return; }
+                if (!preview.confirmation) {
+                    showMessage(lang.flashcardMarkReviewUnavailable);
+                    return;
+                }
+                confirmDialog({
+                    title: label, confirmLabel: lang.confirm,
+                    text: escapeHtml(lang.flashcardMarkReviewImpact.replace("${kept}", String(preview.kept))
+                        .replace("${created}", String(preview.created)).replace("${retired}", String(preview.retired))),
+                    confirm: async () => {
+                        if (!canChange()) { return; }
+                        const result = await fetchFlashcardV2Data<FlashcardMarkReviewResult>("/api/flashcard/changeMarkReview",
+                            {...request, confirmation: preview.confirmation});
+                        if (result?.applied) { refreshed(); }
+                    },
+                });
+            }};
+        }),
+    };
+};
 
 const advancedSourceTypes = ["cloze", "ordered", "image-occlusion", "choice", "multi-line", "typed-answer"];
 
@@ -6356,6 +6401,10 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
                     }
                 });
             }});
+            if (["block", "cloze"].includes(sourceType) && cards[0].sourceBlockID) {
+                items.push(markReviewMenu(sourceID, cards[0].sourceBlockID, isCurrent,
+                    () => { void refreshFlashcardV2BadgeAfterRemoval(cards[0].sourceBlockID); }, active[0].card.variantData));
+            }
             if (sourceType === "qa") {
                 const directions = [
                     {direction: "forward", label: lang.flashcardDirectionForward},

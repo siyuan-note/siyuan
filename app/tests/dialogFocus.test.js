@@ -272,10 +272,10 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
     const counter = load(sources.counter, {"../dialog/message": {showMessage() {}}, "../dialog/adaptiveDialog": {AdaptiveDialog},
         "../dialog/tooltip": {showTooltip() {}, hideTooltip() {}, isTooltipOpenFor: () => false}, "../util/escape": escape,
         "../util/fetch": {}, "./flashcardV2Study": {reviewStateLabel: state => state}});
-    const render = new Function("Dialog", "AdaptiveDialog", "Constants", "escapeHtml", "flashcardV2ReviewCounterHTML",
+    const render = new Function("Dialog", "AdaptiveDialog", "Constants", "escapeHtml", "escapeAriaLabel", "flashcardV2ReviewCounterHTML",
         "flashcardV2DisclosureIcon",
         sources.session + "\nreturn {sessionContent, sessionCompletionContent, createSessionSurface, createMovableSessionSurface};")(
-        Dialog, AdaptiveDialog, Constants, escape.escapeHtml, counter.flashcardV2ReviewCounterHTML,
+        Dialog, AdaptiveDialog, Constants, escape.escapeHtml, escape.escapeAriaLabel, counter.flashcardV2ReviewCounterHTML,
         load(sources.form, {}).flashcardV2DisclosureIcon);
     const layoutCSS = sources.css + (mobile ? sources.mobileCSS : "");
     const style = document.createElement("style");
@@ -293,11 +293,13 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const path = modal.querySelector("[data-flashcard-path]");
         const breadcrumb = path.parentElement;
         const card = modal.querySelector(".card__v2-session-content");
-        const button = toolbar.querySelector("[data-flashcard-counter]");
+        const heading = visibleTitle.parentElement;
+        const header = heading.parentElement;
+        const button = heading.querySelector("[data-flashcard-counter]");
         const count = button.querySelector("[data-flashcard-count]");
-        const mobileActions = modal.querySelector("[data-flashcard-mobile-actions]");
+        const marks = header.querySelector("[data-flashcard-marks]");
         const footer = modal.querySelector(".card__v2-session-footer");
-        const flag = (mobile ? mobileActions : toolbar).querySelector('[data-type="flag"]');
+        const flag = marks.querySelector('[data-type="flag"]');
         progress.update({total: 8, remaining: 6, completed: 2, new: 4, learning: 0, review: 2, relearning: 0,
             newCards: {position: 2, total: 5}, oldCards: {position: 1, total: 3}});
         assert.equal(count.textContent, "2 / 5 + 1 / 3");
@@ -323,9 +325,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
             if (mobile) {
                 assert.ok(!toolbar.contains(flag));
                 assert.equal(getComputedStyle(flag.querySelector("svg")).width, "20px");
-                assert.ok(mobileActions.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1);
-                assert.ok(mobileActions.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top + 1);
-                assert.equal(getComputedStyle(mobileActions).justifyContent, "flex-end");
+                assert.ok(flag.getBoundingClientRect().bottom <= card.getBoundingClientRect().top + 1);
+                assert.ok(header.scrollWidth <= header.clientWidth + 1);
                 assert.equal(breadcrumb.hidden, true);
                 breadcrumb.hidden = false;
             } else {
@@ -377,7 +378,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         undo.classList.remove("fn__none");
         checkUndoArea(reveal);
         assert.ok(reveal.querySelector('[data-type="show"]').offsetWidth >
-            reveal.querySelector('[data-type="study-later"]').offsetWidth);
+            footer.querySelector('[data-type="study-later"]').offsetWidth);
         reveal.classList.add("fn__none");
         ratings.classList.remove("fn__none");
         checkUndoArea(ratings);
@@ -410,7 +411,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
             assert.ok(window.siyuan.storage.positions.card);
         }
         toolbar.classList.add("fn__none");
-        mobileActions?.classList.add("fn__none");
+        marks.classList.add("fn__none");
+        header.parentElement.classList.add("card__v2-session--complete");
         assert.notEqual(getComputedStyle(visibleTitle).display, "none");
         breadcrumb.classList.add("fn__none");
         ratings.classList.add("fn__none");

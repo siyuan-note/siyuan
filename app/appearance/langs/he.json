@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "שינוי שיטת החזרה",
+	"flashcardMarksTogether": "חשיפת כל ההדגשות יחד",
+	"flashcardMarksIndividually": "חזרה על כל הדגשה בנפרד",
+	"flashcardMarkReviewImpact": "כרטיסים שיישמרו או ישוחזרו: ${kept}. חדשים: ${created}. כרטיסים שיוצאו מהחזרה: ${retired}. היסטוריית הכרטיסים שיוצאו תישמר",
+	"flashcardMarkReviewUnavailable": "שיטה זו דורשת בלוק מקור יחיד מסוג פסקה או כותרת שמכיל טקסט מודגש בסימון",
 	"flashcardSourceActionCounts": "כרטיסים ממקור זה שיעובדו: ${affected}. כרטיסים שידולגו עקב התנגשויות: ${skipped}",
 	"flashcardBurySource": "דחיית כרטיסים ממקור זה",
 	"flashcardResetSource": "איפוס כרטיסים ממקור זה",

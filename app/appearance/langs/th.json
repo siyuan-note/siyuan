@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "เปลี่ยนวิธีทบทวน",
+	"flashcardMarksTogether": "เปิดข้อความที่เน้นทั้งหมดพร้อมกัน",
+	"flashcardMarksIndividually": "ทบทวนข้อความที่เน้นทีละจุด",
+	"flashcardMarkReviewImpact": "เก็บหรือกู้คืนบัตร ${kept} ใบ สร้างใหม่ ${created} ใบ และนำออกจากการทบทวน ${retired} ใบ ประวัติของบัตรที่นำออกจะยังคงอยู่",
+	"flashcardMarkReviewUnavailable": "วิธีนี้ต้องใช้บล็อกต้นทางเดียวที่เป็นย่อหน้าหรือหัวเรื่องซึ่งมีข้อความที่เน้นไว้",
 	"flashcardSourceActionCounts": "บัตรจากแหล่งนี้ที่จะดำเนินการ: ${affected} ใบ ข้ามเนื่องจากข้อขัดแย้ง: ${skipped} ใบ",
 	"flashcardBurySource": "พักบัตรจากแหล่งนี้จนถึงวันพรุ่งนี้",
 	"flashcardResetSource": "รีเซ็ตบัตรจากแหล่งนี้",

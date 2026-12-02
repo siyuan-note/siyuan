@@ -416,7 +416,7 @@ const loadFlashcardV2DOMs = (model: IFlashcardV2RenderModel, references: IFlashc
     let supplementalRequest: Promise<void> | undefined;
     return fetchPost("/api/block/getBlockDOMs", {ids: blockIDs}, (response) => {
         const doms = response.data as Record<string, string>;
-        if (model.schema?.builtinType === "block-flashcard" && references.length === 1) {
+        if (model.schema?.builtinType === "block-flashcard" && model.card.variantData?.mode !== "reviewMarks" && references.length === 1) {
             const blockID = references[0].entityID;
             const template = document.createElement("template");
             template.innerHTML = doms[blockID] || "";
@@ -947,7 +947,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
                 (ankiBack !== undefined ? ankiBack.trim() !== "" : answerReferences.length > 0);
             frontElement.innerHTML = specialFront === undefined ?
                 (ankiFront === undefined ? referenceHTML(frontReferences, doms) : ankiFront) : specialFront;
-            if (model.schema?.builtinType === "block-flashcard") {
+            if (model.schema?.builtinType === "block-flashcard" && model.card.variantData?.mode !== "reviewMarks") {
                 frontElement.querySelectorAll("[data-flashcard-reference]").forEach((reference) => {
                     reference.setAttribute("data-flashcard-block-card", "true");
                 });
@@ -1000,13 +1000,20 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
             const revealController = pluginResult?.revealController || prepareFlashcardV2Reveal(frontElement, model,
                 (wrapper, image, target, region) => bindFlashcardV2ImageViewport(wrapper, image, target, region, imageReview),
                 (blockID, target) => showFlashcardV2ImageExplanation(blockID, target, isCurrent, draft?.doms));
+            if (model.card.variantData?.mode === "reviewMarks" && !revealController) {
+                blocksLoaded = true;
+                frontElement.replaceChildren();
+                unavailable();
+                return;
+            }
             const typedAnswerController = prepareFlashcardV2TypedAnswers(frontElement, model, doms);
             const choiceController = prepareFlashcardV2Choice(frontElement, model);
             const playbackController = prepareFlashcardV2Playback(model, contentElement, frontElement, answerElement,
                 specialFront !== undefined);
             const flashcardConfig = window.siyuan.config.flashcard;
             // 文本遮挡控制器负责逐步显示标记，通用标记样式会遮住已经揭晓的步骤。
-            const displayConfig = revealController && (model.source.sourceType === "cloze" || model.source.sourceType === "ordered") ?
+            const displayConfig = model.card.variantData?.mode === "reviewMarks" ||
+                revealController && (model.source.sourceType === "cloze" || model.source.sourceType === "ordered") ?
                 {...flashcardConfig, mark: false} : flashcardConfig;
             const hasInternalAnswer = hasFlashcardAnswer(frontElement, displayConfig);
             if (hasInternalAnswer) {

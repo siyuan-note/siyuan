@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Ubah cara mengulas",
+	"flashcardMarksTogether": "Tampilkan semua sorotan sekaligus",
+	"flashcardMarksIndividually": "Ulas setiap sorotan secara terpisah",
+	"flashcardMarkReviewImpact": "Kartu yang dipertahankan atau dipulihkan: ${kept}. Kartu baru: ${created}. Dikeluarkan dari ulasan: ${retired}. Riwayat kartu yang dikeluarkan tetap tersimpan",
+	"flashcardMarkReviewUnavailable": "Mode ini memerlukan satu blok sumber berupa paragraf atau judul dengan teks yang disorot",
 	"flashcardSourceActionCounts": "Kartu dari sumber ini yang akan diproses: ${affected}. Dilewati karena konflik: ${skipped}",
 	"flashcardBurySource": "Tunda kartu dari sumber ini",
 	"flashcardResetSource": "Atur ulang kartu dari sumber ini",

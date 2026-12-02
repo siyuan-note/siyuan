@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "Zmeniť spôsob opakovania",
+	"flashcardMarksTogether": "Odhaliť všetky zvýraznenia naraz",
+	"flashcardMarksIndividually": "Opakovať každé zvýraznenie samostatne",
+	"flashcardMarkReviewImpact": "Zachované alebo obnovené karty: ${kept}. Nové: ${created}. Vyradené z opakovania: ${retired}. História vyradených kariet sa zachová",
+	"flashcardMarkReviewUnavailable": "Tento režim vyžaduje jeden zdrojový blok, odsek alebo nadpis so zvýrazneným textom",
 	"flashcardSourceActionCounts": "Počet kariet z tohto zdroja na spracovanie: ${affected}. Počet kariet vynechaných pre konflikty: ${skipped}",
 	"flashcardBurySource": "Odložiť karty z tohto zdroja",
 	"flashcardResetSource": "Obnoviť karty z tohto zdroja",

@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "復習方法を変更",
+	"flashcardMarksTogether": "すべてのマークを一緒に表示",
+	"flashcardMarksIndividually": "マークを個別に復習",
+	"flashcardMarkReviewImpact": "引き継ぐか復元するカードは ${kept} 枚、新規作成は ${created} 枚、復習対象から外すのは ${retired} 枚です。対象から外したカードの復習履歴は保持されます",
+	"flashcardMarkReviewUnavailable": "この方法は、マークを含む段落または見出しを単独で参照するカードソースで使えます",
 	"flashcardSourceActionCounts": "同じソースのカードのうち、処理対象は ${affected} 枚、競合のためスキップするカードは ${skipped} 枚です",
 	"flashcardBurySource": "同じソースのカードを翌日まで保留",
 	"flashcardResetSource": "同じソースのカードをリセット",

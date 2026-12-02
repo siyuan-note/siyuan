@@ -1,4 +1,9 @@
 {
+	"flashcardMarkReview": "變更複習方式",
+	"flashcardMarksTogether": "一起揭曉所有標記",
+	"flashcardMarksIndividually": "逐一複習標記",
+	"flashcardMarkReviewImpact": "沿用或恢復 ${kept} 張卡片，新增 ${created} 張，停用 ${retired} 張。停用的卡片會保留複習記錄",
+	"flashcardMarkReviewUnavailable": "此方式適用於有標記的段落或標題，且卡片來源只引用這一個區塊",
 	"flashcardSourceActionCounts": "將處理 ${affected} 張同源卡片，另有 ${skipped} 張因衝突而略過",
 	"flashcardBurySource": "擱置同來源卡片",
 	"flashcardResetSource": "重設同來源卡片",

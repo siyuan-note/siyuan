@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Flag settings",
+	"flashcardStateLearning": "Learning",
+	"flashcardStateRelearning": "Relearning",
+	"flashcardStateLeech": "Leeches",
+	"flashcardStateSuspended": "Suspended",
+	"flashcardStateBuried": "Buried",
 	"flashcardToolbarTip": "Flashcards${hotkey} (Left-click to review or choose a deck. Right-click to open the menu)",
 	"flashcardClozeGroupCreated": "Cloze group created",
 	"flashcardAdjustClozeGroup": "Adjust",

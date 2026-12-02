@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "ध्वज सेटिंग",
+	"flashcardStateLearning": "सीख रहे हैं",
+	"flashcardStateRelearning": "दोबारा सीख रहे हैं",
+	"flashcardStateLeech": "कठिन",
+	"flashcardStateSuspended": "निलंबित",
+	"flashcardStateBuried": "दबे हुए",
 	"flashcardToolbarTip": "फ़्लैशकार्ड${hotkey} (दोहराने या डेक चुनने के लिए बायाँ क्लिक करें और मेनू खोलने के लिए दायाँ क्लिक करें)",
 	"flashcardClozeGroupCreated": "रिक्त स्थान समूह बनाया गया",
 	"flashcardAdjustClozeGroup": "समायोजित करें",

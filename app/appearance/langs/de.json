@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Farbmarkierungen einstellen",
+	"flashcardStateLearning": "Lernen",
+	"flashcardStateRelearning": "Wiederlernen",
+	"flashcardStateLeech": "Schwierig",
+	"flashcardStateSuspended": "Ausgesetzt",
+	"flashcardStateBuried": "Vergraben",
 	"flashcardToolbarTip": "Lernkarten${hotkey} (Linksklick zum Wiederholen oder zur Stapelauswahl. Rechtsklick öffnet das Menü)",
 	"flashcardClozeGroupCreated": "Lückengruppe erstellt",
 	"flashcardAdjustClozeGroup": "Anpassen",

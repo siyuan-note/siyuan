@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "旗標設定",
+	"flashcardStateLearning": "學習",
+	"flashcardStateRelearning": "重學",
+	"flashcardStateLeech": "疑難",
+	"flashcardStateSuspended": "已暫停",
+	"flashcardStateBuried": "已擱置",
 	"flashcardToolbarTip": "閃卡${hotkey}（左鍵複習或選擇卡包，右鍵開啟選單）",
 	"flashcardClozeGroupCreated": "已建立挖空分組",
 	"flashcardAdjustClozeGroup": "調整",

@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Cài đặt cờ",
+	"flashcardStateLearning": "Đang học",
+	"flashcardStateRelearning": "Học lại",
+	"flashcardStateLeech": "Khó nhớ",
+	"flashcardStateSuspended": "Tạm ngừng",
+	"flashcardStateBuried": "Tạm ẩn",
 	"flashcardToolbarTip": "Thẻ ghi nhớ${hotkey} (Nhấp chuột trái để ôn tập hoặc chọn bộ thẻ. Nhấp chuột phải để mở menu)",
 	"flashcardClozeGroupCreated": "Đã tạo nhóm chỗ trống",
 	"flashcardAdjustClozeGroup": "Điều chỉnh",

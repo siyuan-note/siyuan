@@ -293,36 +293,67 @@ test("an open batch menu cannot mutate controls after its page has been replaced
     assert.equal(refreshes, 0);
 });
 
-test("wide management tools are represented in More only when hidden", () => {
+test("management exposes toolbar actions directly and keeps flag settings outside the selection", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const start = source.indexOf('["saveReviewSet", "scopePolicy", "flagDefinitions", "cleanup", "conflicts"].forEach');
-    const end = source.indexOf("if (isMobile())", start);
-    assert.ok(start >= 0 && end > start);
-    const script = transpileModule(source.slice(start, end), {
-        compilerOptions: {target: ScriptTarget.ES2021},
-    }).outputText;
-    for (const wide of [false, true]) {
-        const labels: string[] = [];
-        const clicked: string[] = [];
-        runInNewContext(script, {
-            dialog: {element: {querySelector: (selector: string) => {
-                const action = selector.match(/"([^"]+)"/)[1];
-                return {
-                    getClientRects: () => wide && (action === "saveReviewSet" || action === "cleanup") ? [{}] : [],
-                    getAttribute: () => action === "saveReviewSet" ? "Save current filters as a deck" : null,
-                    textContent: action,
-                    click: () => clicked.push(action),
-                };
-            }}},
-            menu: {addItem: ({label, click}: {label: string, click: () => void}) => {
-                labels.push(label);
-                click();
-            }},
-        });
-        assert.equal(labels.includes("Save current filters as a deck"), !wide);
-        assert.equal(clicked.includes("cleanup"), !wide);
-        assert.ok(clicked.includes("flagDefinitions"));
+    const start = source.indexOf('<div class="card__v2-management-tools">');
+    const tools = source.slice(start, source.indexOf('<label class="card__manage-search', start));
+    const lang = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
+    for (const reviewSetID of ["", "deck"]) {
+        for (const policyScope of [undefined, {type: "document"}]) {
+            const html = runInNewContext("`" + tools + "`", {window: {siyuan: {languages: lang}}, lang,
+                filters: {}, filterCount: 0, reviewSetID, policyScope, escapeHtml, escapeAttr: escapeHtml,
+                availableFlashcardV2ReviewResume: () => false});
+            const buttons = [...html.matchAll(/<button[^>]*data-type="([^"]+)"[^>]*>/g)];
+            const visible = buttons.filter(([tag]) => !tag.includes("fn__none")).map(([, type]) => type);
+            assert.ok(visible.includes("cleanup") && visible.includes("conflicts") && visible.includes("flagDefinitions"));
+            assert.equal(visible.includes("saveReviewSet"), !reviewSetID);
+            assert.equal(visible.includes("scopePolicy"), !!policyScope);
+            assert.ok(html.indexOf('data-type="flagDefinitions"') < html.indexOf("data-management-batch"));
+            assert.doesNotMatch(html, /managementMore|managementTab/);
+        }
     }
+    assert.match(source, /if \(owner\.filterKey && !isMobile\(\)\)[\s\S]*?header\.insertAdjacentHTML\("afterend", [\s\S]*?data-type="managementTab"[^>]*aria-label="\$\{escapeAttr\(lang\.openInNewTab\)\}"[^>]*>\s*<svg/);
+    const aside = source.indexOf('<aside class="card__manage-sidebar">');
+    const sidebar = source.slice(aside, source.indexOf("</aside>", aside));
+    assert.deepEqual([...sidebar.matchAll(/\$\{section\("([^"]+)"/g)].map(match => match[1]), ["flags", "decks", "status", "tags"]);
+});
+
+test("status shortcuts keep their query values and form three rows on desktop and mobile", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const script = source.slice(source.indexOf("const managementStateFilters ="), source.indexOf("const flashcardManagementQuery ="));
+    const languages = JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"));
+    const buttons = runInNewContext(transpileModule(script + '\nmanagementStateShortcuts({reviewState: "review", suspended: "true"});', {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {window: {siyuan: {languages}}, escapeHtml});
+    const styles = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (data, desktopCSS) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        const view = document.body.appendChild(document.createElement("div"));
+        view.className = "card__v2-management";
+        view.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar"><div data-section-panel="status">' +
+            '<div class="card__manage-statuses">' + data.buttons + "</div></div></aside></div>";
+        const buttons = Array.from(view.querySelectorAll("button"));
+        for (const width of [1180, 375]) {
+            style.textContent = width < 720 ? data.mobileCSS : desktopCSS;
+            view.style.width = width + "px";
+            const rects = buttons.map(button => button.getBoundingClientRect());
+            for (const [i, rect] of rects.entries()) {
+                if (!rect.width || !rect.height || rect.top !== rects[i - i % 3].top || rect.left !== rects[i % 3].left ||
+                    i >= 3 && rect.top < rects[i - 3].bottom || buttons[i].scrollWidth > buttons[i].clientWidth + 1) {
+                    throw new Error("Misaligned status at width " + width + ", index " + i);
+                }
+            }
+        }
+        return JSON.stringify(buttons.map(button => [button.textContent, button.dataset.filterKey,
+            button.dataset.filterValue, button.getAttribute("aria-pressed")]));
+    }, {buttons, mobileCSS: styles("mobile")}, styles("base"));
+    assert.deepEqual(JSON.parse(result.trim()), [
+        ["全部", "", "", "false"], ["新卡", "reviewState", "new", "false"], ["旧卡", "reviewState", "review", "true"],
+        ["学习", "reviewState", "learning", "false"], ["重学", "reviewState", "relearning", "false"], ["疑难", "leech", "true", "false"],
+        ["待编辑", "editLater", "true", "false"], ["已暂停", "suspended", "true", "true"], ["已搁置", "buried", "true", "false"],
+    ]);
 });
 
 

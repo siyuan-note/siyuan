@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Подешавања заставица",
+	"flashcardStateLearning": "У учењу",
+	"flashcardStateRelearning": "Поновно учење",
+	"flashcardStateLeech": "Проблематичне",
+	"flashcardStateSuspended": "Обустављене",
+	"flashcardStateBuried": "Скривене",
 	"flashcardToolbarTip": "Картице за учење${hotkey} (Левим кликом покрените понављање или изаберите шпил, а десним отворите мени)",
 	"flashcardClozeGroupCreated": "Група празнина је направљена",
 	"flashcardAdjustClozeGroup": "Подеси",

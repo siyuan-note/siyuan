@@ -1,13 +1,11 @@
-.card__v2-management-tools > .card__manage-wide-action {
-  display: none;
+.card__manage-dialog-title {
+  padding-inline-end: 48px;
 }
 
-@media (pointer: fine) {
-  @container flashcard-management (min-width: 960px) {
-    .card__v2-management-tools > .card__manage-wide-action {
-      display: inline-flex;
-    }
-  }
+.card__manage-open-tab {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 12px;
 }
 
 .card__manage-toolbar-secondary,
@@ -61,6 +59,7 @@
 .card__manage-sidebar {
   .card__manage-statuses {
     display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
   }
 
@@ -548,10 +547,6 @@
   .card__manage-section[aria-expanded="true"] {
     color: var(--b3-theme-primary);
     background: var(--b3-list-hover);
-  }
-
-  .card__manage-sidebar .card__manage-statuses {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .card__v2-management[data-card-layout="table"] {

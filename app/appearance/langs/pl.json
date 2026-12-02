@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Ustawienia flag",
+	"flashcardStateLearning": "W nauce",
+	"flashcardStateRelearning": "Ponowna nauka",
+	"flashcardStateLeech": "Problematyczne",
+	"flashcardStateSuspended": "Wstrzymane",
+	"flashcardStateBuried": "Zakopane",
 	"flashcardToolbarTip": "Fiszki${hotkey} (Lewy przycisk rozpoczyna powtórkę lub otwiera wybór talii. Prawy przycisk otwiera menu)",
 	"flashcardClozeGroupCreated": "Utworzono grupę luk",
 	"flashcardAdjustClozeGroup": "Dostosuj",

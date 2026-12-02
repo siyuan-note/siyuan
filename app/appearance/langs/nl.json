@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Vlaginstellingen",
+	"flashcardStateLearning": "Leren",
+	"flashcardStateRelearning": "Opnieuw leren",
+	"flashcardStateLeech": "Moeilijk",
+	"flashcardStateSuspended": "Opgeschort",
+	"flashcardStateBuried": "Begraven",
 	"flashcardToolbarTip": "Flitskaarten${hotkey} (Linksklik om te herhalen of een stapel te kiezen. Rechtsklik om het menu te openen)",
 	"flashcardClozeGroupCreated": "Invulgroep gemaakt",
 	"flashcardAdjustClozeGroup": "Aanpassen",

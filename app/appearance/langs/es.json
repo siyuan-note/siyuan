@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Ajustes de banderas",
+	"flashcardStateLearning": "Aprendizaje",
+	"flashcardStateRelearning": "Reaprendizaje",
+	"flashcardStateLeech": "Problemáticas",
+	"flashcardStateSuspended": "Suspendidas",
+	"flashcardStateBuried": "Enterradas",
 	"flashcardToolbarTip": "Tarjetas flash${hotkey} (Clic izquierdo para repasar o elegir un mazo. Clic derecho para abrir el menú)",
 	"flashcardClozeGroupCreated": "Grupo de huecos creado",
 	"flashcardAdjustClozeGroup": "Ajustar",

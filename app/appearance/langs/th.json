@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "ตั้งค่าธง",
+	"flashcardStateLearning": "กำลังเรียน",
+	"flashcardStateRelearning": "เรียนซ้ำ",
+	"flashcardStateLeech": "จำยาก",
+	"flashcardStateSuspended": "ระงับแล้ว",
+	"flashcardStateBuried": "ฝังแล้ว",
 	"flashcardToolbarTip": "แฟลชการ์ด${hotkey} (คลิกซ้ายเพื่อทบทวนหรือเลือกสำรับ คลิกขวาเพื่อเปิดเมนู)",
 	"flashcardClozeGroupCreated": "สร้างกลุ่มเติมคำแล้ว",
 	"flashcardAdjustClozeGroup": "ปรับ",

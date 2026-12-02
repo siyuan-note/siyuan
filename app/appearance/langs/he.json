@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "הגדרות דגלים",
+	"flashcardStateLearning": "בלמידה",
+	"flashcardStateRelearning": "בלמידה מחדש",
+	"flashcardStateLeech": "בעייתיים",
+	"flashcardStateSuspended": "מושהים",
+	"flashcardStateBuried": "מוטמנים",
 	"flashcardToolbarTip": "כרטיסונים${hotkey} (לחיצה שמאלית לחזרה או לבחירת חפיסה, לחיצה ימנית לפתיחת התפריט)",
 	"flashcardClozeGroupCreated": "קבוצת השלמה נוצרה",
 	"flashcardAdjustClozeGroup": "התאמה",

@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Nastavenia vlajok",
+	"flashcardStateLearning": "V učení",
+	"flashcardStateRelearning": "Opätovné učenie",
+	"flashcardStateLeech": "Problematické",
+	"flashcardStateSuspended": "Pozastavené",
+	"flashcardStateBuried": "Odložené",
 	"flashcardToolbarTip": "Kartičky${hotkey} (Kliknutím ľavým tlačidlom začnete opakovanie alebo vyberiete balíček. Pravé tlačidlo otvorí ponuku)",
 	"flashcardClozeGroupCreated": "Skupina medzier bola vytvorená",
 	"flashcardAdjustClozeGroup": "Upraviť",

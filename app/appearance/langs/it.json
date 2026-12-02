@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Impostazioni contrassegni",
+	"flashcardStateLearning": "Apprendimento",
+	"flashcardStateRelearning": "Riapprendimento",
+	"flashcardStateLeech": "Problematiche",
+	"flashcardStateSuspended": "Sospese",
+	"flashcardStateBuried": "Sepolte",
 	"flashcardToolbarTip": "Flashcard${hotkey} (Clic sinistro per ripassare o scegliere un mazzo. Clic destro per aprire il menu)",
 	"flashcardClozeGroupCreated": "Gruppo di completamento creato",
 	"flashcardAdjustClozeGroup": "Regola",

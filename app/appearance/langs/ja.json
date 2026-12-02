@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "フラグ設定",
+	"flashcardStateLearning": "学習中",
+	"flashcardStateRelearning": "再学習中",
+	"flashcardStateLeech": "リーチ",
+	"flashcardStateSuspended": "保留中",
+	"flashcardStateBuried": "埋めたカード",
 	"flashcardToolbarTip": "フラッシュカード${hotkey}（左クリックで復習またはデッキを選択、右クリックでメニューを開く）",
 	"flashcardClozeGroupCreated": "穴埋めグループを作成しました",
 	"flashcardAdjustClozeGroup": "調整",

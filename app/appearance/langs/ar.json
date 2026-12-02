@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "إعدادات الأعلام",
+	"flashcardStateLearning": "قيد التعلم",
+	"flashcardStateRelearning": "إعادة التعلم",
+	"flashcardStateLeech": "مستعصية",
+	"flashcardStateSuspended": "معلّقة",
+	"flashcardStateBuried": "مدفونة",
 	"flashcardToolbarTip": "بطاقات تعليمية${hotkey} (انقر بزر الفأرة الأيسر للمراجعة أو لاختيار رزمة، وانقر بزر الفأرة الأيمن لفتح القائمة)",
 	"flashcardClozeGroupCreated": "تم إنشاء مجموعة إخفاء",
 	"flashcardAdjustClozeGroup": "ضبط",

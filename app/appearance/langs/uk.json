@@ -1,4 +1,10 @@
 {
+	"flashcardFlagSettings": "Налаштування прапорців",
+	"flashcardStateLearning": "Вивчення",
+	"flashcardStateRelearning": "Повторне вивчення",
+	"flashcardStateLeech": "Проблемні",
+	"flashcardStateSuspended": "Призупинені",
+	"flashcardStateBuried": "Відкладені",
 	"flashcardToolbarTip": "Картки${hotkey} (Ліва кнопка — повторення або вибір колоди. Права кнопка відкриває меню)",
 	"flashcardClozeGroupCreated": "Групу пропусків створено",
 	"flashcardAdjustClozeGroup": "Налаштувати",

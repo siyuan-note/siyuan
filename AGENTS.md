@@ -4,6 +4,12 @@ SiYuan repository guide. Module path `github.com/siyuan-note/siyuan`, license AG
 
 Before running shell commands, writing scripts or changing code, read the applicable sections of [Code and product conventions](docs/CODE-CONVENTIONS.md).
 
+## Contributing from a fork
+
+- Branch from upstream `dev`, push the task branch to your fork, and open a PR against upstream `dev`. Do not commit or push directly to upstream `dev`.
+- Claims, shared worktree coordination and cleanup, default signing, upstream integration/push authorization, and release procedures are maintainer-only. Code conventions and verification still apply.
+- Use the GitHub issue forms. For documentation or workflow suggestions, use Feature Request; the maintainer issue format below is not required.
+
 ## 1. Start a task
 
 - **Baseline:** For each task verify repository, commit, branch and worktree; follow [Git rules](#git). Fetch relevant refs before analysis/editing for latest-branch work. Honor fixed commits/tags/PRs without advancing or synchronizing the branch; fetch only to resolve them. If fetch fails, disclose commit/freshness limits: read-only analysis may continue but is not latest-baseline verification. Reuse that baseline within the task; recheck after substantial pauses, repository/branch switches or relevant new commits; unrelated conversation needs no fetch
@@ -73,7 +79,7 @@ Align current guides/unreleased prose with code, including removals/reversions; 
 ### GitHub
 - Prefer GitHub CLI (including `gh api`) for GitHub operations, including issues, comments and security reports; use other APIs or the web only when `gh` cannot complete the operation
 - Issues for SiYuan-maintained dependencies used by SiYuan belong in `siyuan-note/siyuan`; identify dependency/cross-repo implementation, implement/test in the dependency repo and link commits/PRs back. No duplicate dependency issues or moving existing issues without explicit authorization
-- SiYuan issues: English title, Chinese body starting with Chinese title, task-specific prose without templates/form fields. Preserve relevant problem/reproduction/expected-vs-actual/evidence/approach/constraints/compatibility/alternatives/tradeoffs/acceptance/open questions; remove repetition, not decision/implementation context
+- Maintainer-authored SiYuan issues: English title, Chinese body starting with Chinese title, task-specific prose without templates/form fields. Preserve relevant problem/reproduction/expected-vs-actual/evidence/approach/constraints/compatibility/alternatives/tradeoffs/acceptance/open questions; remove repetition, not decision/implementation context
 - Other repos: read/use appropriate `.github/ISSUE_TEMPLATE/` and PR templates, filling required sections; SiYuan exceptions do not apply. Confirm issue and PR acceptance/destinations separately (gopls issues: `golang/go`, not `golang/tools`); mirrors/disabled issues do not prove PR acceptance
 - Renaming an issue: place its replaced title first in the body, followed by a blank line, leaving the remaining body unchanged
 - Replies give proportionate conclusions/evidence/implementation/behavior/compatibility/unresolved details, only actual checks and supported conclusions, with material verification gaps. Omit routine logs/unrelated commands; invite testing/feedback after implementation. Chinese bodies get Chinese; others get body language plus Chinese

@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "已创建挖空分组",
+	"flashcardAdjustClozeGroup": "调整",
 	"flashcardPauseImageGroups": "暂停",
 	"flashcardImageLinkBlockTip": "揭晓答案后，关联的内容块会作为解析显示",
 	"flashcardCardsShown": "已显示 ${count} 张卡片",

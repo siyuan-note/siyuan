@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Grupo de huecos creado",
+	"flashcardAdjustClozeGroup": "Ajustar",
 	"flashcardPauseImageGroups": "Suspender",
 	"flashcardImageLinkBlockTip": "El bloque vinculado aparece como explicación al revelar la respuesta",
 	"flashcardCardsShown": "Tarjetas mostradas: ${count}",

@@ -7,9 +7,9 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
-import type {IFlashcardV2ClozeDraft} from "./flashcardV2AuthoringTypes";
+import type {IFlashcardV2ClozeDraft, IFlashcardV2SlashDraft} from "./flashcardV2AuthoringTypes";
 
-const browserCase = (source: string) => {
+const browserCase = async (source: string) => {
     const editor = document.createElement("div");
     document.body.appendChild(editor);
     const paragraph = (id: string, value: string) => {
@@ -25,16 +25,24 @@ const browserCase = (source: string) => {
     let id = 0;
     let confirm: () => void;
     let cancel: () => void;
-    const transactions: Array<Array<{action: string; data: string}>> = [];
+    const transactions: Array<Array<{action: string; data: string; id: string}>> = [];
+    const stored = new Map<string, string>();
+    let opened: IFlashcardV2SlashDraft;
+    const settle = () => new Promise(resolve => setTimeout(resolve, 0));
     const undoMarks: boolean[] = [];
     const undoContext = {focus: "caret"};
     const dependencies: Record<string, unknown> = {
         "../block/util": {genEmptyElement: () => paragraph("new-" + (++id), "")},
-        "../constants": {Constants: {ZWSP: "\u200b"}},
+        "../constants": {Constants: {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing"}},
+        "../dialog/message": {showMessage: () => { throw new Error("Unexpected failure"); }},
+        "../util/fetch": {fetchSyncPost: async (_url: string, {ids}: {ids: string[]}) =>
+            ({code: 0, data: Object.fromEntries(ids.map(id => [id, stored.get(id)]))})},
+        "./flashcardV2": {openFlashcardV2SourceMode: (_ids: string[], _mode: string, _cloze: unknown,
+            draft: IFlashcardV2SlashDraft) => { opened = draft; }},
         "../dialog/confirmDialog": {confirmDialog: (options: {confirm: () => void; cancel: () => void}) => {
             ({confirm, cancel} = options);
         }},
-        "../protyle/util/selection": {getUndoFocusContext: (_editor: unknown, caret: Range) => {
+        "../protyle/util/selection": {focusBlock: (): void => undefined, getUndoFocusContext: (_editor: unknown, caret: Range) => {
             undoMarks.push(caret.collapsed);
             return undoContext;
         }},
@@ -45,12 +53,16 @@ const browserCase = (source: string) => {
         }},
         "../protyle/wysiwyg/getBlock": {getContenteditableElement: (block: HTMLElement) => block.firstElementChild},
         "../protyle/wysiwyg/transaction": {
-            transaction: (_editor: unknown, operations: Array<{action: string; data: string}>) => {
+            transaction: async (_editor: unknown, operations: Array<{action: string; data: string; id: string}>) => {
                 transactions.push(operations);
+                operations.forEach(operation => {
+                    if (operation.action === "delete") { stored.delete(operation.id); }
+                    else { stored.set(operation.id, operation.data); }
+                });
             },
             updateTransaction: (_editor: unknown, element: Element, oldHTML: string, context: unknown) => {
                 undoMarks.push(context === undoContext && oldHTML.includes("/qa"));
-                transactions.push([{action: "update", data: element.outerHTML}]);
+                transactions.push([{action: "update", data: element.outerHTML, id: (element as HTMLElement).dataset.nodeId}]);
             },
         },
         "../util/pathName": {isEncryptedBox: () => false},
@@ -58,12 +70,13 @@ const browserCase = (source: string) => {
     const exports = {};
     new Function("exports", "require", source)(exports, (path: string) => dependencies[path]);
     const run = (exports as typeof import("./flashcardV2Authoring")).runFlashcardSlashCommand;
-    const protyle = {block: {rootID: "root"}, wysiwyg: {element: editor}} as unknown as IProtyle;
-    const invoke = (block: HTMLElement, start: number, end: number) => {
+    const protyle = {block: {rootID: "root"}, wysiwyg: {element: editor, flushPendingInput: async (): Promise<void> => undefined},
+        lute: {BlockDOM2StdMd: (dom: string) => dom}} as unknown as IProtyle;
+    const invoke = (block: HTMLElement, start: number, end: number, mode: "qa" | "choiceSingle" = "qa") => {
         const range = document.createRange();
         range.setStart(block.firstElementChild.firstChild, start);
         range.setEnd(block.firstElementChild.firstChild, end);
-        run(protyle, block, range, "qa");
+        run(protyle, block, range, mode);
     };
     const content = (operations: Array<{action: string; data: string}>) => operations.map(operation => {
         const template = document.createElement("template");
@@ -75,12 +88,24 @@ const browserCase = (source: string) => {
     invoke(existing, 9, 12);
     const confirmationRequired = !!confirm && transactions.length === 0 && existing.textContent === "Question /qa Answer";
     confirm();
+    await settle();
     const split = content(transactions[0]);
+    const splitVisible = [existing.textContent, existing.nextElementSibling?.textContent];
+    opened.cancelled();
+    await settle();
+    const splitRestored = [existing.textContent, existing.nextElementSibling?.textContent ?? null, stored.has("new-1")];
     confirm = undefined;
-    const empty = paragraph("empty", "/qa");
+    const empty = paragraph("empty", "、choice");
     editor.appendChild(empty);
-    invoke(empty, 0, 3);
-    const template = content(transactions[1]);
+    invoke(empty, 0, 7, "choiceSingle");
+    await settle();
+    const template = content(transactions[2]);
+    const templateVisible = [empty.textContent, empty.nextElementSibling?.textContent,
+        empty.nextElementSibling?.nextElementSibling?.textContent];
+    opened.cancelled();
+    await settle();
+    const templateRestored = [empty.textContent, empty.nextElementSibling?.textContent ?? null,
+        stored.has("new-2"), stored.has("new-3")];
     const blankNeedsNoConfirmation = confirm === undefined;
     const item = document.createElement("div");
     item.dataset.type = "NodeListItem";
@@ -94,7 +119,11 @@ const browserCase = (source: string) => {
     item.append(question, list);
     editor.appendChild(item);
     invoke(question, 9, 12);
-    const listChanges = content(transactions[2]);
+    await settle();
+    const listChanges = content(transactions[4]);
+    opened.cancelled();
+    await settle();
+    const listPreserved = [question.textContent, question.nextElementSibling === list, list.textContent];
     const formatted = paragraph("formatted", "");
     formatted.firstElementChild.innerHTML = '<span data-type="strong">Question/qaAnswer</span><code>tail</code>';
     editor.appendChild(formatted);
@@ -106,7 +135,7 @@ const browserCase = (source: string) => {
     cancel();
     const selection = window.getSelection();
     const cancelled = {
-        actions: content(transactions[3]),
+        actions: content(transactions[5]),
         content: formatted.firstElementChild.innerHTML,
         caret: [selection.isCollapsed, selection.focusNode === formattedText, selection.focusOffset],
     };
@@ -133,7 +162,8 @@ const browserCase = (source: string) => {
     invoke(switched, 8, 11);
     protyle.block.rootID = "different";
     cancel();
-    return {confirmationRequired, split, template, blankNeedsNoConfirmation, list: listChanges, cancelled, undoMarks,
+    return {confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
+        blankNeedsNoConfirmation, list: listChanges, listPreserved, cancelled, undoMarks,
         unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates: transactions.length};
 };
 
@@ -162,6 +192,147 @@ const runInAuthoringBrowser = async (body: string) => {
 const authoringSource = (file: string) => transpileModule(readFileSync("src/card/" + file, "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
+
+const reviewCounterCase = (tooltipProgram: string, counterProgram: string) => {
+    const load = (program: string, dependencies: Record<string, object>) => {
+        const exports = {};
+        new Function("exports", "require", program)(exports, (path: string) => dependencies[path] || {});
+        return exports;
+    };
+    document.body.innerHTML = '<div id="tooltip" class="fn__none"></div><section></section><section></section>';
+    const tooltip = load(tooltipProgram, {
+        "../util/functions": {isMobile: () => false},
+        "../util/hoverInput": {initHoverInput: (): void => undefined, isTouchHoverInput: () => false},
+        "../plugin/EventBusCore": {emitToPlugins: (): void => undefined, forEachPluginSubscriber: (): void => undefined},
+    }) as typeof import("../dialog/tooltip");
+    tooltip.initTooltips();
+    const counter = load(counterProgram, {
+        "../dialog/tooltip": tooltip,
+        "../dialog/message": {showMessage: (): void => undefined},
+        "../util/escape": {escapeHtml: String, escapeAttr: String},
+        "./flashcardV2Study": {reviewStateLabel: String},
+    }) as typeof import("./flashcardV2ReviewCounter");
+    const makeCounter = (section: HTMLElement) => {
+        section.innerHTML = counter.flashcardV2ReviewCounterHTML(false);
+        const bound = counter.bindFlashcardV2ReviewCounter(section, false, () => undefined);
+        bound.update({newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4},
+            completed: 3, remaining: 4, total: 7, new: 2, learning: 1, review: 1} as Parameters<typeof bound.update>[0]);
+        return {button: section.querySelector("button"), bound};
+    };
+    const [first, second] = [...document.querySelectorAll("section")].map(makeCounter);
+    const show = (button: HTMLButtonElement) => button.dispatchEvent(new MouseEvent("mouseenter"));
+    const over = (element: Element) => element.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+    show(first.button);
+    over(first.button.querySelector("use"));
+    over(first.button.querySelector("[data-flashcard-count] > span"));
+    const remainsVisible = tooltip.isTooltipOpenFor(first.button) && document.querySelector("#tooltip dl") !== null;
+    first.button.click();
+    over(first.button.querySelector("svg"));
+    const iconVisible = tooltip.isTooltipOpenFor(first.button) && first.button.querySelector("[data-flashcard-count]").classList.contains("fn__none");
+    first.button.dispatchEvent(new MouseEvent("mouseleave"));
+    const left = !tooltip.isTooltipOpenFor(first.button);
+    show(second.button);
+    first.bound.destroy();
+    const ownsTooltip = tooltip.isTooltipOpenFor(second.button);
+    second.bound.destroy();
+    return {remainsVisible, iconVisible, left, ownsTooltip, destroyed: !tooltip.isTooltipOpenFor(second.button)};
+};
+
+test("desktop review details stay open over counter descendants and close with their own surface", async () => {
+    const result = await runInAuthoringBrowser("window.siyuan={languages:{}};window.DOMPurify={sanitize:value=>value};(" +
+        reviewCounterCase.toString() + ")(" + JSON.stringify(authoringSource("../dialog/tooltip.ts")) + "," +
+        JSON.stringify(authoringSource("flashcardV2ReviewCounter.ts")) + ");");
+    assert.deepEqual(result, {remainsVisible: true, iconVisible: true, left: true, ownsTooltip: true, destroyed: true});
+});
+
+interface IQuickClozeTestRequest {
+    clozeGroups?: {id: string, displayOrder: number, occlusionIDs: string[]}[];
+    expectedRevision?: string;
+    expectedRevisionID?: string;
+}
+
+const quickClozeCase = async (program: string) => {
+    document.body.innerHTML = '<div id="message"></div><input id="editor">';
+    document.querySelector<HTMLInputElement>("#editor").focus();
+    const operations: [string, IQuickClozeTestRequest][] = [];
+    const adjusted: unknown[][] = [];
+    let id = 0;
+    let writes = 0;
+    let restores = 0;
+    let rejectSource = false;
+    const action = new Function("deps", `
+const {genUUID, fetchSyncPost, showMessage, hideMessage, escapeHtml, submitFlashcardV2Form,
+    markFlashcardV2SourceBlock, refreshFlashcardV2BadgeAfterRemoval, loadFlashcardV2AdvancedCandidates,
+    openFlashcardV2AdvancedSourceEditor} = deps;
+${program}
+return createQuickFlashcardV2ClozeGroup;
+`)({
+        genUUID: () => "id-" + (++id),
+        fetchSyncPost: async (url: string, body: IQuickClozeTestRequest) => {
+            operations.push([url.split("/").pop(), body]);
+            return rejectSource ? {code: -1} : {
+                code: 0, data: {sourceRevision: {revisionID: "rev-" + operations.length}, cards: {created: ["new-card"]}},
+            };
+        },
+        showMessage: (html: string, _timeout: number, _type: string, messageID: string) => {
+            document.getElementById("message").innerHTML = `<div data-id="${messageID}">${html}</div>`;
+        },
+        hideMessage: () => document.getElementById("message").replaceChildren(),
+        escapeHtml: String,
+        submitFlashcardV2Form: (_message: HTMLElement, submit: () => Promise<boolean>) => submit(),
+        markFlashcardV2SourceBlock: (): void => undefined,
+        refreshFlashcardV2BadgeAfterRemoval: (): void => undefined,
+        loadFlashcardV2AdvancedCandidates: async () => [{edit: {sourceID: "existing"}}],
+        openFlashcardV2AdvancedSourceEditor: (...args: unknown[]) => adjusted.push([args[1], args[7]]),
+    });
+    const draft = {
+        blockID: "block", occlusionID: "new", dom: "draft",
+        save: async () => { writes++; return true; },
+        canRestore: () => true,
+        restore: async () => { restores++; return true; },
+    };
+    const edit = {sourceID: "existing", expectedRevisionID: "original-revision", generationConfig: {
+        occlusions: [{id: "old", groupIDs: ["group"], displayOrder: 4}], groups: [{id: "group", displayOrder: 5}],
+    }};
+    const click = async (type: string) => {
+        document.querySelector<HTMLButtonElement>(`[data-type="${type}"]`).click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    };
+    await action(draft);
+    const selectionKept = document.activeElement.id === "editor";
+    await click("undoClozeGroup");
+    await action(draft, edit);
+    await click("undoClozeGroup");
+    await action(draft, edit);
+    await click("adjustClozeGroup");
+    rejectSource = true;
+    const failed = await action(draft, edit).then(() => false, () => true);
+    return {operations, adjusted, selectionKept, writes, restores, failed};
+};
+
+test("quick grouped cloze creates one group, preserves old IDs, and undoes the exact source mutation", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const snippet = source.slice(source.indexOf("const createQuickFlashcardV2ClozeGroup ="),
+        source.indexOf("const quickClozeBlocks ="));
+    const script = transpileModule(snippet, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const result: Awaited<ReturnType<typeof quickClozeCase>> = await runInAuthoringBrowser("window.siyuan={languages:{undo:'Undo'}};(" + quickClozeCase.toString() +
+        ")(" + JSON.stringify(script) + ");");
+    assert.deepEqual(result.operations.map(([method]) => method), [
+        "createAdvancedSource", "manageSourceLifecycle", "updateAdvancedSource", "updateAdvancedSource",
+        "updateAdvancedSource", "updateAdvancedSource",
+    ]);
+    assert.deepEqual(result.operations[0][1].clozeGroups.map(group => group.occlusionIDs), [["new"]]);
+    assert.equal(result.operations[1][1].expectedRevision, "rev-1");
+    assert.deepEqual(result.operations[2][1].clozeGroups.map(({displayOrder, occlusionIDs}) => [displayOrder, occlusionIDs]),
+        [[5, ["old"]], [6, ["new"]]]);
+    assert.deepEqual(result.operations[3][1].clozeGroups, [{id: "group", displayOrder: 5, occlusionIDs: ["old"]}]);
+    assert.equal(result.operations[3][1].expectedRevisionID, "rev-3");
+    assert.deepEqual(result.adjusted, [[{sourceID: "existing"}, ["new-card"]]]);
+    assert.equal(result.selectionKept, true);
+    assert.equal(result.writes, 4);
+    assert.equal(result.restores, 3);
+    assert.equal(result.failed, true);
+});
 
 const removeParagraphAfterSource = async (removeSource: string, badgeSource: string) => {
     const sourceAttribute = "data-flashcard-source";
@@ -351,7 +522,7 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
             "./Font": {hasSameTextStyle: () => true},
             "../../util/functions": {isArrayEqual: (left: string[], right: string[]) => left.join(" ") === right.join(" ")}}),
         "../util/selection": {fixTableRange: (): void => undefined},
-        "../../constants": {Constants: {ZWSP: "\u200b"}},
+        "../../constants": {Constants: {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing"}},
         "../../util/functions": {isMobile: () => mobile},
         "../../util/pathName": {isEncryptedBox: () => false},
         "dayjs": () => ({format: () => "20261128170000"}),
@@ -362,7 +533,7 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
             transaction: async (_editor: unknown, operations: {data: string}[], undo: {data: string}[],
                 options: {callback: () => void}) => {
                 if (rejectWrite) { throw new Error("transaction failed"); }
-                transactions.push({data: operations[0].data, undo: undo[0].data});
+                transactions.push({data: operations[0].data, undo: undo?.[0].data});
                 options.callback();
             },
         },
@@ -396,18 +567,21 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
         draft = undefined;
         const cancelled = block.outerHTML === original && transactions.length === startingCount;
         await open();
-        mark.dataset.occlusionId = "occlusion-id";
         rejectWrite = true;
-        const unchangedAfterFailure = await draft.save(staged.innerHTML).then(() => false,
+        const unchangedAfterFailure = await draft.save(draft.dom).then(() => false,
             () => block.outerHTML === original && transactions.length === startingCount);
         rejectWrite = false;
-        const confirmed = await draft.save(staged.innerHTML);
+        const confirmed = await draft.save(draft.dom);
         const stored = transactions.at(-1);
-        const rendered = block.querySelector<HTMLElement>('[data-occlusion-id="occlusion-id"]');
+        const rendered = block.querySelector<HTMLElement>(`[data-occlusion-id="${draft.occlusionID}"]`);
         outcomes.push({mobile, stagedText, stagedStrong, cancelled, unchangedAfterFailure, confirmed,
             undo: stored.undo === original, savedOnce: transactions.length === startingCount + 1,
             storedMatchesEditor: stored.data === block.outerHTML,
             rendered: rendered?.textContent, text: block.textContent});
+        if (!await draft.restore() ||
+            block.firstElementChild.innerHTML !== 'before <span data-type="strong">answer</span> after') {
+            throw new Error("Quick cloze undo did not restore rich text");
+        }
     }
     const block = editor.firstElementChild;
     block.innerHTML = '<div contenteditable="true">one two</div>';
@@ -419,7 +593,17 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
     await new Promise(resolve => setTimeout(resolve, 0));
     text.textContent += " edited";
     const staleRejected = !await draft.save(draft.dom) && block.textContent === "one two edited";
-    return {outcomes, staleRejected, writes: transactions.length};
+    block.firstElementChild.innerHTML = '<span data-type="mark">abcde</span> plain <span data-type="mark">untouched</span>';
+    const range = document.createRange();
+    range.setStart(block.querySelector("span").firstChild, 2);
+    range.setEnd(block.querySelector("span").nextSibling, 6);
+    toolbar.createFlashcardCloze(protyle, range);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const selectionDraft = document.createElement("template");
+    selectionDraft.innerHTML = draft.dom;
+    const marks = [...selectionDraft.content.querySelectorAll<HTMLElement>('span[data-type~="mark"]')]
+        .map(mark => [mark.textContent, mark.dataset.occlusionId === draft.occlusionID]);
+    return {outcomes, staleRejected, marks, writes: transactions.length};
 };
 
 test("selected cloze text is staged through cancellation and written only on confirmation", async () => {
@@ -428,23 +612,30 @@ test("selected cloze text is staged through cancellation and written only on con
         inlineElementBoundary: "util/inlineElementBoundary", inlineElementMarker: "util/inlineElementMarker",
         longTextWrap: "util/longTextWrap", getBlock: "wysiwyg/getBlock",
     }).map(([key, file]) => [key, authoringSource(`../protyle/${file}.ts`)]));
-    const result = await runInAuthoringBrowser("window.siyuan={config:{}};(" + clozeSelectionCase.toString() + ")(" +
+    const result = await runInAuthoringBrowser(
+        "window.Lute={NewNodeID:()=> 'new-occlusion'};window.siyuan={config:{}};(" + clozeSelectionCase.toString() + ")(" +
         JSON.stringify(sources) + ");");
     assert.deepEqual(result, {outcomes: [false, true].map(mobile => ({mobile, stagedText: "answer", stagedStrong: true,
         cancelled: true, unchangedAfterFailure: true, confirmed: true, undo: true, savedOnce: true,
-        storedMatchesEditor: true, rendered: "answer", text: "before answer after"})), staleRejected: true, writes: 2});
+        storedMatchesEditor: true, rendered: "answer", text: "before answer after"})), staleRejected: true,
+        marks: [["ab", false], ["cde plain", true], ["untouched", false]], writes: 4});
 });
 
 test("slash card commands ask before splitting and directly handle empty paragraphs or existing list structure", async () => {
     const result = await runInAuthoringBrowser(
-        "window.siyuan={config:{},languages:{flashcardChoiceQuestion:'Question',flashcardCorrectAnswer:'Answer'}};(" +
+        "window.siyuan={config:{},languages:{flashcardChoiceQuestion:'Question',flashcardCorrectAnswer:'Answer',flashcardAlternativeAnswer:'Alternative'}};(" +
         browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + ");");
     assert.deepEqual(result, {
         confirmationRequired: true,
         split: [["update", "Question "], ["insert", " Answer"]],
-        template: [["update", "Question"], ["insert", "Answer"]],
+        splitVisible: ["Question ", " Answer"],
+        splitRestored: ["Question  Answer", null, false],
+        template: [["update", "Question"], ["insert", "Answer"], ["insert", "Alternative"]],
+        templateVisible: ["Question", "Answer", "Alternative"],
+        templateRestored: ["", null, false, false],
         blankNeedsNoConfirmation: true,
         list: [["update", "Question "]],
+        listPreserved: ["Question ", true, "Existing answer"],
         cancelled: {
             actions: [["update", "QuestionAnswertail"]],
             content: '<span data-type="strong">QuestionAnswer</span><code>tail</code>',
@@ -452,7 +643,7 @@ test("slash card commands ask before splitting and directly handle empty paragra
         },
         undoMarks: [true, true],
         unaffected: ["Question/qaAnswer new edit", "Question/qaAnswer", "QuestionAnswer", "QuestionAnswer", "Question/qaAnswer"],
-        updates: 4,
+        updates: 6,
     });
 });
 

@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Boşluk grubu oluşturuldu",
+	"flashcardAdjustClozeGroup": "Ayarla",
 	"flashcardPauseImageGroups": "Askıya al",
 	"flashcardImageLinkBlockTip": "Yanıt açıldığında bağlı blok açıklama olarak gösterilir",
 	"flashcardCardsShown": "Gösterilen kartlar: ${count}",

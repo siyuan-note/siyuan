@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Cloze group created",
+	"flashcardAdjustClozeGroup": "Adjust",
 	"flashcardPauseImageGroups": "Suspend",
 	"flashcardImageLinkBlockTip": "The linked block appears as an explanation when its answer is revealed",
 	"flashcardCardsShown": "Cards shown: ${count}",

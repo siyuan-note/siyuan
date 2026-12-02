@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Groupe de texte à trous créé",
+	"flashcardAdjustClozeGroup": "Ajuster",
 	"flashcardPauseImageGroups": "Suspendre",
 	"flashcardImageLinkBlockTip": "Le bloc lié sert d’explication lorsque la réponse est révélée",
 	"flashcardCardsShown": "Cartes affichées : ${count}",

@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Gruppo di completamento creato",
+	"flashcardAdjustClozeGroup": "Regola",
 	"flashcardPauseImageGroups": "Sospendi",
 	"flashcardImageLinkBlockTip": "Il blocco collegato viene mostrato come spiegazione quando si rivela la risposta",
 	"flashcardCardsShown": "Carte visualizzate: ${count}",

@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "تم إنشاء مجموعة إخفاء",
+	"flashcardAdjustClozeGroup": "ضبط",
 	"flashcardPauseImageGroups": "تعليق",
 	"flashcardImageLinkBlockTip": "يظهر محتوى الكتلة المرتبطة كشرح عند كشف الإجابة",
 	"flashcardCardsShown": "البطاقات المعروضة: ${count}",

@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Invulgroep gemaakt",
+	"flashcardAdjustClozeGroup": "Aanpassen",
 	"flashcardPauseImageGroups": "Opschorten",
 	"flashcardImageLinkBlockTip": "Het gekoppelde blok verschijnt als uitleg bij het tonen van het antwoord",
 	"flashcardCardsShown": "Getoonde kaarten: ${count}",

@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Grupo de lacunas criado",
+	"flashcardAdjustClozeGroup": "Ajustar",
 	"flashcardPauseImageGroups": "Suspender",
 	"flashcardImageLinkBlockTip": "O bloco vinculado aparece como explicação ao revelar a resposta",
 	"flashcardCardsShown": "Cartões exibidos: ${count}",

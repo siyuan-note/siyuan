@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Grup isian dibuat",
+	"flashcardAdjustClozeGroup": "Sesuaikan",
 	"flashcardPauseImageGroups": "Tangguhkan",
 	"flashcardImageLinkBlockTip": "Blok tertaut muncul sebagai penjelasan saat jawaban dibuka",
 	"flashcardCardsShown": "Kartu yang ditampilkan: ${count}",

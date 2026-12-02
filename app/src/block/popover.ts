@@ -430,7 +430,7 @@ export const initBlockPopover = (app: App) => {
         } else if (!aElement) {
             const tipElement = hasClosestByAttribute(event.target, "id", "tooltip", true);
             if (!tipElement || tipElement.clientHeight >= tipElement.scrollHeight) {
-                hideTooltip();
+                hideTooltip(event.target);
             }
         }
         if (window.siyuan.config.editor.floatWindowMode === 1 || window.siyuan.shiftIsPressed) {

@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Lückengruppe erstellt",
+	"flashcardAdjustClozeGroup": "Anpassen",
 	"flashcardPauseImageGroups": "Aussetzen",
 	"flashcardImageLinkBlockTip": "Der verknüpfte Block wird beim Aufdecken der Antwort als Erklärung angezeigt",
 	"flashcardCardsShown": "Angezeigte Karten: ${count}",

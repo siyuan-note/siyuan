@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Skupina medzier bola vytvorená",
+	"flashcardAdjustClozeGroup": "Upraviť",
 	"flashcardPauseImageGroups": "Pozastaviť",
 	"flashcardImageLinkBlockTip": "Prepojený blok sa po odkrytí odpovede zobrazí ako vysvetlenie",
 	"flashcardCardsShown": "Zobrazené karty: ${count}",

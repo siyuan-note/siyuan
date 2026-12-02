@@ -1862,7 +1862,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select text to open the cloze editor, or choose a card type from the slash menu. Cloze marks are written, and existing paragraphs are split where needed, only after confirmation."
+					"Data": "Select text and choose Grouped cloze to make a group immediately when the paragraph has at most one cloze source. With multiple sources, choose which one to edit. You can use existing highlighting. The notification offers Undo and Adjust. To create other card types, use the slash menu. Confirm before splitting an existing paragraph. Cancel or press Esc in the card editor to remove the inserted placeholders and restore any split text."
 				}
 			]
 		},

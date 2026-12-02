@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "빈칸 그룹을 만들었습니다",
+	"flashcardAdjustClozeGroup": "조정",
 	"flashcardPauseImageGroups": "일시 중지",
 	"flashcardImageLinkBlockTip": "답을 공개하면 연결한 블록이 해설로 표시됩니다",
 	"flashcardCardsShown": "표시된 카드: ${count}",

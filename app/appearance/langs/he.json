@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "קבוצת השלמה נוצרה",
+	"flashcardAdjustClozeGroup": "התאמה",
 	"flashcardPauseImageGroups": "השהיה",
 	"flashcardImageLinkBlockTip": "הבלוק המקושר יופיע כהסבר לאחר חשיפת התשובה",
 	"flashcardCardsShown": "כרטיסים מוצגים: ${count}",

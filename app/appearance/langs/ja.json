@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "穴埋めグループを作成しました",
+	"flashcardAdjustClozeGroup": "調整",
 	"flashcardPauseImageGroups": "停止",
 	"flashcardImageLinkBlockTip": "答えを開くと、リンクしたブロックが解説として表示されます",
 	"flashcardCardsShown": "表示中のカード：${count}",

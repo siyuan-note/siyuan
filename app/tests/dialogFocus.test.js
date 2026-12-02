@@ -270,7 +270,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
     const {AdaptiveDialog} = new Function("Dialog", "mobile", "return " + mobileRuntimeSource)(Dialog, mobile);
     const escape = load(sources.escape, {});
     const counter = load(sources.counter, {"../dialog/message": {showMessage() {}}, "../dialog/adaptiveDialog": {AdaptiveDialog},
-        "../dialog/tooltip": {showTooltip() {}, hideTooltip() {}}, "../util/escape": escape,
+        "../dialog/tooltip": {showTooltip() {}, hideTooltip() {}, isTooltipOpenFor: () => false}, "../util/escape": escape,
         "../util/fetch": {}, "./flashcardV2Study": {reviewStateLabel: state => state}});
     const render = new Function("Dialog", "AdaptiveDialog", "Constants", "escapeHtml", "flashcardV2ReviewCounterHTML",
         "flashcardV2DisclosureIcon",

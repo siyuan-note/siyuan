@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Utworzono grupę luk",
+	"flashcardAdjustClozeGroup": "Dostosuj",
 	"flashcardPauseImageGroups": "Wstrzymaj",
 	"flashcardImageLinkBlockTip": "Powiązany blok pojawi się jako wyjaśnienie po odsłonięciu odpowiedzi",
 	"flashcardCardsShown": "Wyświetlone karty: ${count}",

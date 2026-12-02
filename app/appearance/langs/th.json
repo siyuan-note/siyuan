@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "สร้างกลุ่มเติมคำแล้ว",
+	"flashcardAdjustClozeGroup": "ปรับ",
 	"flashcardPauseImageGroups": "พัก",
 	"flashcardImageLinkBlockTip": "บล็อกที่เชื่อมโยงจะแสดงเป็นคำอธิบายเมื่อเปิดคำตอบ",
 	"flashcardCardsShown": "บัตรที่แสดง: ${count}",

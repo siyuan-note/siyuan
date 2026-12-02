@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Група празнина је направљена",
+	"flashcardAdjustClozeGroup": "Подеси",
 	"flashcardPauseImageGroups": "Паузирај",
 	"flashcardImageLinkBlockTip": "Повезани блок се приказује као објашњење када откријеш одговор",
 	"flashcardCardsShown": "Приказане картице: ${count}",

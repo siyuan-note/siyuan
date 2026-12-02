@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "रिक्त स्थान समूह बनाया गया",
+	"flashcardAdjustClozeGroup": "समायोजित करें",
 	"flashcardPauseImageGroups": "निलंबित करें",
 	"flashcardImageLinkBlockTip": "उत्तर दिखाने पर लिंक किया गया ब्लॉक व्याख्या के रूप में दिखाई देता है",
 	"flashcardCardsShown": "दिखाए गए कार्ड: ${count}",

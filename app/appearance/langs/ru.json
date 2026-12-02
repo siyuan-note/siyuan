@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Группа пропусков создана",
+	"flashcardAdjustClozeGroup": "Настроить",
 	"flashcardPauseImageGroups": "Приостановить",
 	"flashcardImageLinkBlockTip": "Связанный блок появится как пояснение при показе ответа",
 	"flashcardCardsShown": "Показано карточек: ${count}",

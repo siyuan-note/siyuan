@@ -1,4 +1,6 @@
 {
+	"flashcardClozeGroupCreated": "Đã tạo nhóm chỗ trống",
+	"flashcardAdjustClozeGroup": "Điều chỉnh",
 	"flashcardPauseImageGroups": "Tạm dừng",
 	"flashcardImageLinkBlockTip": "Khối được liên kết sẽ hiện dưới dạng lời giải thích khi mở đáp án",
 	"flashcardCardsShown": "Số thẻ đang hiển thị: ${count}",

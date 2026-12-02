@@ -456,3 +456,57 @@ func TestIsSensitivePathWorkspacePrefixBoundary(t *testing.T) {
 		}
 	}
 }
+
+func TestIsSensitivePathSegmentBoundaries(t *testing.T) {
+	tmpWorkspace := t.TempDir()
+	var syntheticHome string
+	switch runtime.GOOS {
+	case "windows":
+		syntheticHome = `C:\Users\siyuan-boundary-test`
+	case "darwin":
+		syntheticHome = "/Users/siyuan-boundary-test"
+	default:
+		syntheticHome = "/home/siyuan-boundary-test"
+	}
+	origHome, origWorkspace := HomeDir, WorkspaceDir
+	HomeDir, WorkspaceDir = syntheticHome, tmpWorkspace
+	t.Cleanup(func() { HomeDir, WorkspaceDir = origHome, origWorkspace })
+
+	if IsSensitivePath(filepath.Join(tmpWorkspace, "temp", "export", "note.md")) {
+		t.Fatal("workspace/temp/export descendant should be allowed")
+	}
+	for _, blocked := range []string{
+		filepath.Join(tmpWorkspace, "temp", "export-secret", "token.txt"),
+		filepath.Join(tmpWorkspace, "temp", "export.db"),
+		filepath.Join(tmpWorkspace, "temp", "siyuan.db"),
+		filepath.Join(tmpWorkspace, "conf", "conf.json"),
+	} {
+		if !IsSensitivePath(blocked) {
+			t.Errorf("IsSensitivePath(%q) = false, want true", blocked)
+		}
+	}
+
+	for _, allowed := range []string{
+		filepath.Join(tmpWorkspace, "config", "note.md"),
+		filepath.Join(tmpWorkspace, "templates", "daily.md"),
+		filepath.Join(syntheticHome, "Library-notes", "doc.md"),
+	} {
+		if IsSensitivePath(allowed) {
+			t.Errorf("IsSensitivePath(%q) = true, want false", allowed)
+		}
+	}
+
+	if runtime.GOOS == "darwin" {
+		if !IsSensitivePath(filepath.Join(syntheticHome, "Library", "Keychains", "login.keychain-db")) {
+			t.Fatal("expected ~/Library/Keychains to remain sensitive on macOS")
+		}
+	}
+	if runtime.GOOS != "windows" {
+		if !IsSensitivePath("/dev/null") || !IsSensitivePath("/etc/passwd") {
+			t.Fatal("expected /dev/null and /etc/passwd to remain sensitive")
+		}
+		if IsSensitivePath("/development/notes.md") || IsSensitivePath("/opt-data/file.md") {
+			t.Fatal("sibling directories sharing a system prefix should not be treated as sensitive")
+		}
+	}
+}

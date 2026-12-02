@@ -623,6 +623,7 @@ Resolves titles under a specified starting location without creating documents. 
     * `data.candidatesTruncated`: Whether more candidates exist
     * `data.nameConditions`: Unique matches and the first missing name; pass these conditions when creating to check for intervening changes
     * Errors return `code: -1` and may include `data.reason`; an error does not mean that the document is missing
+    * If the notebook ID is unknown in the current workspace or the notebook is closed, `data` can be `null`. Use `/api/notebook/lsNotebooks` to check whether the requested ID is present and, if so, inspect its `closed` flag
 
 To import `/Notes/2026-10-30/Article`, use parent segments `["Notes", "2026-10-30"]` and final title `"Article"`:
 

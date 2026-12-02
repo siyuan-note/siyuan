@@ -618,6 +618,7 @@ if (response.code === 0 && response.data) {
     * `data.candidatesTruncated`：追加候補が存在するか
     * `data.nameConditions`：一意の一致と最初の不足名。作成時に渡すと照会後の変更を確認できます
     * エラーは `code: -1` となり、`data.reason` を含む場合があります。エラーは文書の不足を意味しません
+    * 指定したノートブックIDが現在のワークスペースに存在しない場合や、ノートブックが閉じている場合、`data` が `null` になることがあります。`/api/notebook/lsNotebooks` で該当するIDが一覧にあるかを確認し、ある場合は `closed` の値を確認できます
 
 `/Notes/2026-10-30/Article` を取り込む場合は、親のタイトル配列を `["Notes", "2026-10-30"]`、最終タイトルを `"Article"` とします。
 

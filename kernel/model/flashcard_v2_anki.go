@@ -157,7 +157,7 @@ func (writer *flashcardV2AnkiContentWriter) WriteNotes(ctx context.Context,
 		for _, field := range current.fields {
 			fieldID := current.note.ExistingFieldIDs[field.field.Ord]
 			updates = append(updates, BlockUpdateInput{ID: fieldID,
-				Data: ankiSuperBlockDOM(fieldID, field.dom, ""), DataType: "dom"})
+				Data: ankiSuperBlockDOM(fieldID, "col", field.dom, ""), DataType: "dom"})
 			written.FieldIDs[field.field.Ord] = fieldID
 		}
 		if _, _, err := PerformBlockUpdates(updates); err != nil {
@@ -334,12 +334,12 @@ func (writer *flashcardV2AnkiContentWriter) createAnkiDocument(notes []preparedA
 			note.written.FieldIDs[field.field.Ord] = fieldID
 			fieldAttributes := ` custom-anki-source="` + html.EscapeString(note.note.SourceID) + `"` +
 				` custom-anki-field-ord="` + strconv.Itoa(field.field.Ord) + `"`
-			children.WriteString(ankiSuperBlockDOM(fieldID, field.dom, fieldAttributes))
+			children.WriteString(ankiSuperBlockDOM(fieldID, "col", field.dom, fieldAttributes))
 		}
 		attributes := ` custom-anki-source="` + html.EscapeString(note.note.SourceID) + `"` +
 			` custom-anki-guid="` + html.EscapeString(note.note.GUID) + `"` +
 			` custom-anki-note-id="` + strconv.FormatInt(note.note.NoteID, 10) + `"`
-		note.container = ankiSuperBlockDOM(note.written.ContainerID, children.String(), attributes)
+		note.container = ankiSuperBlockDOM(note.written.ContainerID, "row", children.String(), attributes)
 		content.WriteString(note.container)
 	}
 	documentID := ast.NewNodeID()
@@ -384,9 +384,9 @@ func createFlashcardV2AnkiDocument(boxID, documentPath, title, dom string) (tree
 	return tree, nil
 }
 
-func ankiSuperBlockDOM(id, children, attributes string) string {
+func ankiSuperBlockDOM(id, layout, children, attributes string) string {
 	return `<div data-node-id="` + html.EscapeString(id) + `" data-type="NodeSuperBlock" class="sb" ` +
-		`data-sb-layout="col"` + attributes + `>` + children +
+		`data-sb-layout="` + layout + `"` + attributes + `>` + children +
 		`<div class="protyle-attr" contenteditable="false"></div></div>`
 }
 

@@ -18,9 +18,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/88250/lute/ast"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/sql"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -159,6 +161,36 @@ func TestAnkiConnectWorkspaceIntegration(t *testing.T) {
 	}
 	if len(before) != 1 || !strings.Contains(before[0].Fields["Front"].Value, "hello") || strings.Contains(before[0].Fields["Back"].Value, "script") || len(before[0].Cards) != 1 {
 		t.Fatalf("unsafe or missing content: %+v", before)
+	}
+	store, err := requireFlashcardV2Store(ctx, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	notes, err := store.AnkiConnectNotes(ctx)
+	if err != nil || len(notes) != 1 {
+		t.Fatalf("expected one stored Anki note, got %d (err=%v)", len(notes), err)
+	}
+	content := notes[0].Content
+	tree, err := LoadTreeByBlockIDInExactBox(content.ExistingContainerID, boxID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	container := treenode.GetNodeInTree(tree, content.ExistingContainerID)
+	if container == nil {
+		t.Fatal("missing Anki note container")
+	}
+	layout := container.ChildByType(ast.NodeSuperBlockLayoutMarker)
+	if layout == nil || string(layout.Tokens) != "row" {
+		t.Fatal("Anki note fields should be stacked vertically")
+	}
+	var fieldIDs []string
+	for child := container.FirstChild; child != nil; child = child.Next {
+		if child.Type == ast.NodeSuperBlock {
+			fieldIDs = append(fieldIDs, child.ID)
+		}
+	}
+	if !reflect.DeepEqual(fieldIDs, []string{content.ExistingFieldIDs[0], content.ExistingFieldIDs[1]}) {
+		t.Fatalf("Anki note fields are out of order: %v", fieldIDs)
 	}
 	call(`{"action":"updateNoteFields","version":6,"params":{"note":{"id":`+id+`,"fields":{"Back":"changed"}}}}`, false, "")
 	var after []ankiConnectNoteInfo

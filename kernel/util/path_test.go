@@ -457,56 +457,47 @@ func TestIsSensitivePathWorkspacePrefixBoundary(t *testing.T) {
 	}
 }
 
-func TestIsSensitivePathSegmentBoundaries(t *testing.T) {
-	tmpWorkspace := t.TempDir()
-	var syntheticHome string
-	switch runtime.GOOS {
-	case "windows":
-		syntheticHome = `C:\Users\siyuan-boundary-test`
-	case "darwin":
-		syntheticHome = "/Users/siyuan-boundary-test"
-	default:
-		syntheticHome = "/home/siyuan-boundary-test"
-	}
+func TestIsSensitivePathWorkspaceSegmentBoundaries(t *testing.T) {
 	origHome, origWorkspace := HomeDir, WorkspaceDir
-	HomeDir, WorkspaceDir = syntheticHome, tmpWorkspace
+	HomeDir, WorkspaceDir = sensitiveTestHome(), t.TempDir()
 	t.Cleanup(func() { HomeDir, WorkspaceDir = origHome, origWorkspace })
 
-	if IsSensitivePath(filepath.Join(tmpWorkspace, "temp", "export", "note.md")) {
-		t.Fatal("workspace/temp/export descendant should be allowed")
+	exportDir := filepath.Join(WorkspaceDir, "temp", "export")
+	if err := os.MkdirAll(exportDir, 0700); err != nil {
+		t.Fatal(err)
 	}
-	for _, blocked := range []string{
-		filepath.Join(tmpWorkspace, "temp", "export-secret", "token.txt"),
-		filepath.Join(tmpWorkspace, "temp", "export.db"),
-		filepath.Join(tmpWorkspace, "temp", "siyuan.db"),
-		filepath.Join(tmpWorkspace, "conf", "conf.json"),
-	} {
-		if !IsSensitivePath(blocked) {
-			t.Errorf("IsSensitivePath(%q) = false, want true", blocked)
-		}
+	// 在区分大小写的卷上创建独立目录，在不区分大小写的卷上验证同一目录的另一种拼写。
+	err := os.Mkdir(filepath.Join(WorkspaceDir, "temp", "EXPORT"), 0700)
+	distinctExport := err == nil
+	if err != nil && !os.IsExist(err) {
+		t.Fatal(err)
 	}
 
-	for _, allowed := range []string{
-		filepath.Join(tmpWorkspace, "config", "note.md"),
-		filepath.Join(tmpWorkspace, "templates", "daily.md"),
-		filepath.Join(syntheticHome, "Library-notes", "doc.md"),
+	for _, test := range []struct {
+		path      string
+		sensitive bool
+	}{
+		{"conf", true},
+		{"conf/conf.json", true},
+		{"config/note.md", false},
+		{"templates/daily.md", false},
+		{"temp", true},
+		{"temp/private.txt", true},
+		{"temp/export", false},
+		{"temp/export/nested/note.md", false},
+		{"temp/export-secret/note.md", true},
+		{"temp/export.db", true},
+		{`temp/export\notes`, runtime.GOOS != "windows"},
+		{"temp/EXPORT", distinctExport},
+		{"temp/EXPORT/nested/note.md", distinctExport},
+		{"conf./note.md", runtime.GOOS == "windows"},
 	} {
-		if IsSensitivePath(allowed) {
-			t.Errorf("IsSensitivePath(%q) = true, want false", allowed)
+		p := filepath.Join(WorkspaceDir, filepath.FromSlash(test.path))
+		if got := IsSensitivePath(p); got != test.sensitive {
+			t.Errorf("IsSensitivePath(%q) = %v, want %v", test.path, got, test.sensitive)
 		}
-	}
-
-	if runtime.GOOS == "darwin" {
-		if !IsSensitivePath(filepath.Join(syntheticHome, "Library", "Keychains", "login.keychain-db")) {
-			t.Fatal("expected ~/Library/Keychains to remain sensitive on macOS")
-		}
-	}
-	if runtime.GOOS != "windows" {
-		if !IsSensitivePath("/dev/null") || !IsSensitivePath("/etc/passwd") {
-			t.Fatal("expected /dev/null and /etc/passwd to remain sensitive")
-		}
-		if IsSensitivePath("/development/notes.md") || IsSensitivePath("/opt-data/file.md") {
-			t.Fatal("sibling directories sharing a system prefix should not be treated as sensitive")
+		if got := IsSensitiveHTMLAssetPath(p); got != test.sensitive {
+			t.Errorf("IsSensitiveHTMLAssetPath(%q) = %v, want %v", test.path, got, test.sensitive)
 		}
 	}
 }

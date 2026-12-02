@@ -754,12 +754,9 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 	// 工作空间和剪贴板引用的用户目录可位于系统目录中，但仍需检查配置、私有临时文件和凭据。
 	// iOS 沙箱、macOS 临时目录及 Linux /var/home 均按各自目录边界判断。
 	if !inWorkspace && !(htmlAsset && isHTMLAssetUserPath(p)) {
-		if strings.HasPrefix(toCheckPathLower, "/.") {
-			return true
-		}
-
 		// 敏感目录前缀（UNIX 风格）
 		prefixes := []string{
+			"/.",
 			"/etc",
 			"/root",
 			"/var",
@@ -781,7 +778,7 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 			"/snap",
 		}
 		for _, pre := range prefixes {
-			if hasPathSegmentPrefix(toCheckPathLower, pre) {
+			if strings.HasPrefix(toCheckPathLower, pre) {
 				return true
 			}
 		}
@@ -792,18 +789,19 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 			`c:\windows\system`,
 		}
 		for _, wp := range winPrefixes {
-			if hasPathSegmentPrefix(toCheckPathLower, strings.ToLower(wp)) {
+			if strings.HasPrefix(toCheckPathLower, strings.ToLower(wp)) {
 				return true
 			}
 		}
 
 		// Windows 开始启动菜单路径（小写比较）
-		for _, envKey := range []string{"APPDATA", "ProgramData"} {
-			if base := os.Getenv(envKey); base != "" {
-				sp := strings.ToLower(filepath.Join(base, "Microsoft", "Windows", "Start Menu"))
-				if hasPathSegmentPrefix(toCheckPathLower, sp) {
-					return true
-				}
+		startMenuPrefixes := []string{
+			strings.ToLower(filepath.Join(os.Getenv("APPDATA"), "Microsoft", "Windows", "Start Menu")),
+			strings.ToLower(filepath.Join(os.Getenv("ProgramData"), "Microsoft", "Windows", "Start Menu")),
+		}
+		for _, sp := range startMenuPrefixes {
+			if strings.HasPrefix(toCheckPathLower, sp) {
+				return true
 			}
 		}
 
@@ -814,16 +812,7 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 		}
 	}
 
-	// 工作空间/conf 目录（小写比较）
-	workspaceConfPrefix := strings.ToLower(filepath.Join(workspaceDir, "conf"))
-	if hasPathSegmentPrefix(toCheckPathLower, workspaceConfPrefix) {
-		return true
-	}
-
-	// 只允许导出工作空间/temp/export 目录，不允许导出工作空间/temp 目录（小写比较）
-	workspaceTempExportPrefix := strings.ToLower(filepath.Join(workspaceDir, "temp", "export"))
-	workspaceTempPrefix := strings.ToLower(filepath.Join(workspaceDir, "temp"))
-	if hasPathSegmentPrefix(toCheckPathLower, workspaceTempPrefix) && !hasPathSegmentPrefix(toCheckPathLower, workspaceTempExportPrefix) {
+	if isPrivateWorkspacePath(workspaceDir, p) {
 		return true
 	}
 
@@ -857,7 +846,7 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 		for _, entry := range platformSensitiveHomeEntries[runtime.GOOS] {
 			prefix := strings.ToLower(filepath.Join(homeDir, entry.name))
 			for _, checkPath := range homeCheckPaths {
-				if !hasPathSegmentPrefix(checkPath, prefix) {
+				if !strings.HasPrefix(checkPath, prefix) {
 					continue
 				}
 				if entry.exemptSystemTemp && isSystemTempPath(checkPath) {
@@ -877,6 +866,48 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 		if strings.HasPrefix(toCheckNameLower, np) {
 			return true
 		}
+	}
+	return false
+}
+
+func isPrivateWorkspacePath(workspaceDir, p string) bool {
+	const sep = string(filepath.Separator)
+	clean := filepath.Clean(p)
+	rel, err := filepath.Rel(strings.ToLower(workspaceDir), strings.ToLower(clean))
+	if err != nil {
+		return false
+	}
+	first, rest, _ := strings.Cut(rel, sep)
+	if runtime.GOOS == "windows" {
+		// Win32 的尾部点、空格和流名称仍可能引用同一个私有目录。
+		first, _, _ = strings.Cut(first, ":")
+		first = strings.TrimRight(first, ". ")
+	}
+	switch first {
+	case "conf":
+		return true
+	case "temp":
+		export, descendants, _ := strings.Cut(rest, sep)
+		if export != "export" {
+			return true
+		}
+		exportDir := filepath.Join(workspaceDir, "temp", "export")
+		if clean == exportDir || strings.HasPrefix(clean, exportDir+sep) {
+			return false
+		}
+		// 大小写规则取决于实际卷及目录。只有两种拼写指向同一导出目录时才放行。
+		candidate := clean
+		if descendants != "" {
+			for range strings.SplitSeq(descendants, sep) {
+				candidate = filepath.Dir(candidate)
+			}
+		}
+		expected, err := os.Stat(exportDir)
+		if err != nil || !expected.IsDir() {
+			return true
+		}
+		actual, err := os.Stat(candidate)
+		return err != nil || !os.SameFile(expected, actual)
 	}
 	return false
 }
@@ -913,18 +944,4 @@ func ResolveLongestExistingParent(absPath string) string {
 	}
 	remaining := strings.TrimPrefix(cleaned, dir)
 	return resolvedDir + remaining
-}
-
-func hasPathSegmentPrefix(p, prefix string) bool {
-	if prefix == "" {
-		return false
-	}
-	if p == prefix {
-		return true
-	}
-	if !strings.HasPrefix(p, prefix) {
-		return false
-	}
-	next := p[len(prefix)]
-	return next == '/' || next == '\\'
 }

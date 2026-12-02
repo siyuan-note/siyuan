@@ -623,6 +623,7 @@ if (response.code === 0 && response.data) {
     * `data.candidatesTruncated`：是否还有更多候选
     * `data.nameConditions`：唯一匹配及第一个缺失名称，创建时回传可检查查询后发生的变化
     * 错误返回 `code: -1`，可能包含 `data.reason`；错误不表示文档缺失
+    * 如果当前工作空间中没有请求的笔记本 ID，或该笔记本已关闭，`data` 可能为 `null`。调用 `/api/notebook/lsNotebooks` 可核对该 ID 是否在列表中，若在，再查看其 `closed` 字段
 
 导入 `/Notes/2026-10-30/Article` 时，父标题段为 `["Notes", "2026-10-30"]`，最终标题为 `"Article"`：
 

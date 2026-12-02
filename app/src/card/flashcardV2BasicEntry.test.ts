@@ -112,9 +112,9 @@ test("basic source dialog uses the entry title without changing direction defaul
 test("source badge uses its own card source for review, management and new advanced cards", async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const direction = source.slice(source.indexOf("const basicSourceDirection ="), source.indexOf("const openFlashcardV2Direction ="));
-    const snippet = source.slice(source.indexOf("export const openFlashcardV2BadgeMenu ="),
-        source.indexOf("export const openFlashcardV2SourceMode =")).replace("export const", "const");
-    const code = transpileModule(direction + snippet + "\nopenFlashcardV2BadgeMenu;", {
+    const snippet = source.slice(source.indexOf("export const getFlashcardV2BadgeMenuItems ="),
+        source.indexOf("const clozeSourceSupportsInlineGroups =")).replace("export const", "const");
+    const code = transpileModule(direction + snippet + "\ngetFlashcardV2BadgeMenuItems;", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     const items: IMenu[] = [];
@@ -142,15 +142,8 @@ test("source badge uses its own card source for review, management and new advan
     list.card.sourceID = "list-source";
     const listQA = result("list-qa-card", "forward", "active", "list");
     listQA.card.sourceID = "list-qa-source";
-    const openMenu = runInNewContext(code, {
+    const getItems = runInNewContext(code, {
         window: {siyuan: {languages: lang, config: {readonly: false}}, matchMedia: () => ({matches: false})},
-        toggleMenu: ({build}: {build: (menu: unknown, session: unknown) => Promise<void>}) => build(undefined,
-            {isCurrent: () => true, show: (show: () => void) => show()}),
-        Menu: class {
-            element = {querySelector: () => items[0]};
-            addItem(item: IMenu) { items.push(item); }
-            open() {}
-        },
         fetchFlashcardV2Data: async (_url: string, {query}: {query: {root: {value: string}}}) => {
             const blockID = query.root.value;
             requests.push(blockID);
@@ -185,8 +178,7 @@ test("source badge uses its own card source for review, management and new advan
         },
     });
     const question = new Map([["origin", {}]]);
-    openMenu(anchor, question, true, isCurrent);
-    await new Promise(resolve => setImmediate(resolve));
+    items.push(...await getItems(question, true, isCurrent));
     assert.deepEqual(items.map(item => item.label), ["New", "Preview", "Direction", "Resume", "Source preset", "Source tags", "Remove source"]);
     items[1].click(null, null);
     items[3].click(null, null);
@@ -222,14 +214,12 @@ test("source badge uses its own card source for review, management and new advan
 
     anchor.isConnected = true;
     items.length = 0;
-    openMenu(anchor, question, false, isCurrent);
-    await new Promise(resolve => setImmediate(resolve));
+    items.push(...await getItems(question, false, isCurrent));
     assert.deepEqual(items.map(item => item.label), ["Preview"]);
 
     items.length = 0;
     requests.length = 0;
-    openMenu(anchor, new Map([["list", {}], ["origin", {}], ["unavailable", {}]]), true, isCurrent);
-    await new Promise(resolve => setImmediate(resolve));
+    items.push(...await getItems(new Map([["list", {}], ["origin", {}], ["unavailable", {}]]), true, isCurrent));
     assert.deepEqual(requests, ["list", "origin", "unavailable"]);
     assert.deepEqual(items.map(item => item.label), ["1. Block", "1. QA", "2. QA", "Load failed"]);
     assert.equal(items[3].disabled, true);

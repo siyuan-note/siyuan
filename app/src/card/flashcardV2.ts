@@ -6276,189 +6276,174 @@ const refreshFlashcardV2BadgeAfterRemoval = async (blockID: string) => {
         card.sourceBlockID === blockID && card.sourceStatus === "active" && card.card.generationStatus === "active"));
 };
 
-export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blocks: ReadonlyMap<string, Element>,
-    writable: boolean, isCurrent: () => boolean) => {
+export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, Element>, writable: boolean,
+    isCurrent: () => boolean): Promise<IMenu[]> => {
     const lang = window.siyuan.languages;
-    void toggleMenu({
-        target: anchor,
-        build: async (_menu, session) => {
-            const now = Date.now();
-            const results = await Promise.all(Array.from(blocks.keys(), async blockID => ({
-                blockID,
-                data: await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
-                    query: {
-                        version: 1,
-                        root: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID},
-                    },
-                    options: {
-                        now, includeInactive: true, includeSuspended: true, includeBuried: true,
-                        includePaused: true, limit: 1000,
-                    },
-                }),
-            })));
-            if (!session.isCurrent() || !isCurrent()) {
-                return;
+    const now = Date.now();
+    const results = await Promise.all(Array.from(blocks.keys(), async blockID => ({
+        blockID,
+        data: await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
+            query: {
+                version: 1,
+                root: {operator: "predicate", field: "blockID", comparator: "equal", value: blockID},
+            },
+            options: {
+                now, includeInactive: true, includeSuspended: true, includeBuried: true,
+                includePaused: true, limit: 1000,
+            },
+        }),
+    })));
+    const menuItems: IMenu[] = [];
+    const showImageMasks = isMobile() || window.matchMedia("(any-pointer: coarse)").matches;
+    const sources = new Map<string, IFlashcardSearchResult[]>();
+    for (const {blockID, data} of results) {
+        for (const card of data?.cards || []) {
+            if (card.sourceBlockID !== blockID || card.sourceStatus !== "active" ||
+                !["active", "disabledByTemplate"].includes(card.card.generationStatus)) {
+                continue;
             }
-            const menu = new Menu();
-            const showImageMasks = isMobile() || window.matchMedia("(any-pointer: coarse)").matches;
-            const sources = new Map<string, IFlashcardSearchResult[]>();
-            for (const {blockID, data} of results) {
-                for (const card of data?.cards || []) {
-                    if (card.sourceBlockID !== blockID || card.sourceStatus !== "active" ||
-                        !["active", "disabledByTemplate"].includes(card.card.generationStatus)) {
-                        continue;
-                    }
-                    const sourceID = card.card.sourceID;
-                    if (!sources.has(sourceID)) {
-                        sources.set(sourceID, []);
-                    }
-                    sources.get(sourceID).push(card);
-                }
+            const sourceID = card.card.sourceID;
+            if (!sources.has(sourceID)) {
+                sources.set(sourceID, []);
             }
-            const typeLabels = flashcardV2SourceTypeLabels();
-            const blockNumbers = new Map(results.map(({blockID}, index) => [blockID, index + 1]));
-            let position = 0;
-            for (const [sourceID, cards] of sources) {
-                const active = cards.filter(card => card.card.generationStatus === "active");
-                if (!active.length) {
-                    continue;
-                }
-                const {sourceType} = cards[0];
-                const items: IMenu[] = [{
-                    label: lang.flashcardPreview,
-                    icon: "iconPreview",
-                    click: () => openFlashcardV2Preview(active.map(card => card.card.id)),
-                }];
-                if (showImageMasks && sourceType === "image-occlusion") {
-                    items.push({
-                        label: lang.flashcardImageShowMasks,
-                        icon: "iconImage",
-                        click: () => {
-                            void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {
-                                if (!isCurrent()) {
-                                    return;
-                                }
-                                const config = candidate?.edit.generationConfig;
-                                const image = Array.from(blocks.get(cards[0].sourceBlockID)?.querySelectorAll<HTMLImageElement>(
-                                    "img[data-src]") || []).find(item => item.getAttribute("data-src") === config?.assetID);
-                                if (image) {
-                                    showFlashcardImageOutline(image, config.shapes || []);
-                                }
-                            });
-                        },
+            sources.get(sourceID).push(card);
+        }
+    }
+    const typeLabels = flashcardV2SourceTypeLabels();
+    const blockNumbers = new Map(results.map(({blockID}, index) => [blockID, index + 1]));
+    let position = 0;
+    for (const [sourceID, cards] of sources) {
+        const active = cards.filter(card => card.card.generationStatus === "active");
+        if (!active.length) {
+            continue;
+        }
+        const {sourceType} = cards[0];
+        const items: IMenu[] = [{
+            label: lang.flashcardPreview,
+            icon: "iconPreview",
+            click: () => openFlashcardV2Preview(active.map(card => card.card.id)),
+        }];
+        if (showImageMasks && sourceType === "image-occlusion") {
+            items.push({
+                label: lang.flashcardImageShowMasks,
+                icon: "iconImage",
+                click: () => {
+                    void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {
+                        if (!isCurrent()) {
+                            return;
+                        }
+                        const config = candidate?.edit.generationConfig;
+                        const image = Array.from(blocks.get(cards[0].sourceBlockID)?.querySelectorAll<HTMLImageElement>(
+                            "img[data-src]") || []).find(item => item.getAttribute("data-src") === config?.assetID);
+                        if (image) {
+                            showFlashcardImageOutline(image, config.shapes || []);
+                        }
                     });
-                }
-                if (writable) {
-                    items.unshift({label: lang.new, icon: "iconAdd", click: () => {
-                        void fetchPost("/api/flashcard/getRenderModel", {cardID: active[0].card.id}, ({data}) => {
-                            if (!isCurrent() || window.siyuan.config.readonly) {
-                                return;
-                            }
-                            const sourceBlocks = [...new Set(data.references.filter(reference => reference.entityType === "block")
-                                .sort((left, right) => left.sort - right.sort).map(reference => reference.entityID))];
-                            if (sourceBlocks.length > 0) {
-                                openFlashcardV2AdvancedSourceEditor(sourceBlocks);
-                            } else {
-                                showMessage(lang.emptyContent);
-                            }
-                        });
-                    }});
-                    if (sourceType === "qa") {
-                        const directions = [
-                            {direction: "forward", label: lang.flashcardDirectionForward},
-                            {direction: "reverse", label: lang.flashcardDirectionReverse},
-                            {direction: "bidirectional", label: lang.flashcardDirectionBidirectional},
-                        ] as const;
-                        const current = basicSourceDirection(cards);
-                        items.push({
-                            label: lang.flashcardDirectionSettings,
-                            icon: "iconBoth",
-                            submenu: directions.map(({direction, label}) => ({
-                                label, checked: direction === current,
-                                click: () => {
-                                    if (direction !== current) {
-                                        void fetchPost("/api/flashcard/updateBasicDirection", {
-                                            operationID: genUUID(), sourceID, direction, updatedAt: Date.now(),
-                                        });
-                                    }
-                                },
-                            })),
-                        });
-                    }
-                    const suspensionItems: IMenu[] = active.map((card, index) => {
-                        const suspended = card.reviewState.suspended;
-                        const label = suspended ? lang.flashcardResumeReview : lang.flashcardSuspendUntilResumed;
-                        const variant = card.card.variantKey === "forward" ? lang.flashcardDirectionForward :
-                            card.card.variantKey === "reverse" ? lang.flashcardDirectionReverse : String(index + 1);
-                        return {
-                            label: active.length > 1 ? variant + " - " + label : label,
-                            icon: suspended ? "iconPlay" : "iconPause",
-                            click: () => {
-                                void fetchPost("/api/flashcard/manageCards", {
-                                    operationID: genUUID(), cardIDs: [card.card.id],
-                                    action: suspended ? "resume" : "suspend", changedAt: Date.now(),
-                                });
-                            },
-                        };
-                    });
-                    items.push(...suspensionItems);
-                    items.push({
-                        label: lang.flashcardSourcePreset,
-                        icon: "iconSettings",
-                        click: () => {
-                            fetchPost("/api/flashcard/listEntities", {
-                                entityType: "schedulerPreset", options: {limit: 1000, offset: 0},
-                            }, (response) => {
-                                if (!isCurrent() || window.siyuan.config.readonly) { return; }
-                                const presets = response.data.entities.map(revision =>
-                                    readFlashcardV2Revision(revision, isFlashcardPreset).payload);
-                                openFlashcardV2SourcePreset(sourceID, cards[0].defaultPresetID, presets, undefined,
-                                    () => isCurrent() && !window.siyuan.config.readonly);
-                            });
-                        },
-                    });
-                    if (advancedSourceTypes.includes(sourceType)) {
-                        items.push({label: lang.configGroupAdvanced, icon: "iconSettings", click: () => {
-                            void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {
-                                if (!candidate?.edit.references.length || !isCurrent()) {
-                                    return;
-                                }
-                                openFlashcardV2AdvancedSource(candidate.edit.references.map(reference => reference.entityID),
-                                    candidate.edit);
-                            });
-                        }});
-                    }
-                    items.push({label: lang.flashcardSourceTags, icon: "iconTag",
-                        click: () => openFlashcardV2SourceTags(sourceID, isCurrent)});
-                    items.push({label: lang.flashcardRemoveSource, icon: "iconTrashcan", click: () => {
-                        const blockID = cards[0].sourceBlockID;
-                        void confirmFlashcardSourceRemoval(sourceID, () => {
-                            void refreshFlashcardV2BadgeAfterRemoval(blockID);
-                        }, undefined, () => isCurrent() && !window.siyuan.config.readonly);
-                    }});
-                }
-                if (sources.size > 1) {
-                    const number = blocks.size > 1 ? blockNumbers.get(cards[0].sourceBlockID) : ++position;
-                    menu.addItem({label: `${number}. ${escapeHtml(typeLabels[sourceType] || sourceType)}`, submenu: items});
-                } else {
-                    items.forEach(item => menu.addItem(item));
-                }
-            }
-            if (results.some(result => !result.data)) {
-                menu.addItem({label: lang.flashcardLoadFailed, disabled: true});
-            } else if (!menu.element.querySelector(".b3-menu__item")) {
-                menu.addItem({label: lang.emptyContent, disabled: true});
-            }
-            session.show(() => {
-                const rect = anchor.getBoundingClientRect();
-                if (isMobile()) {
-                    menu.fullscreen();
-                } else {
-                    menu.open({x: rect.left, y: rect.bottom});
-                }
+                },
             });
-        },
-    });
+        }
+        if (writable) {
+            items.unshift({label: lang.new, icon: "iconAdd", click: () => {
+                void fetchPost("/api/flashcard/getRenderModel", {cardID: active[0].card.id}, ({data}) => {
+                    if (!isCurrent() || window.siyuan.config.readonly) {
+                        return;
+                    }
+                    const sourceBlocks = [...new Set(data.references.filter(reference => reference.entityType === "block")
+                        .sort((left, right) => left.sort - right.sort).map(reference => reference.entityID))];
+                    if (sourceBlocks.length > 0) {
+                        openFlashcardV2AdvancedSourceEditor(sourceBlocks);
+                    } else {
+                        showMessage(lang.emptyContent);
+                    }
+                });
+            }});
+            if (sourceType === "qa") {
+                const directions = [
+                    {direction: "forward", label: lang.flashcardDirectionForward},
+                    {direction: "reverse", label: lang.flashcardDirectionReverse},
+                    {direction: "bidirectional", label: lang.flashcardDirectionBidirectional},
+                ] as const;
+                const current = basicSourceDirection(cards);
+                items.push({
+                    label: lang.flashcardDirectionSettings,
+                    icon: "iconBoth",
+                    submenu: directions.map(({direction, label}) => ({
+                        label, checked: direction === current,
+                        click: () => {
+                            if (direction !== current) {
+                                void fetchPost("/api/flashcard/updateBasicDirection", {
+                                    operationID: genUUID(), sourceID, direction, updatedAt: Date.now(),
+                                });
+                            }
+                        },
+                    })),
+                });
+            }
+            const suspensionItems: IMenu[] = active.map((card, index) => {
+                const suspended = card.reviewState.suspended;
+                const label = suspended ? lang.flashcardResumeReview : lang.flashcardSuspendUntilResumed;
+                const variant = card.card.variantKey === "forward" ? lang.flashcardDirectionForward :
+                    card.card.variantKey === "reverse" ? lang.flashcardDirectionReverse : String(index + 1);
+                return {
+                    label: active.length > 1 ? variant + " - " + label : label,
+                    icon: suspended ? "iconPlay" : "iconPause",
+                    click: () => {
+                        void fetchPost("/api/flashcard/manageCards", {
+                            operationID: genUUID(), cardIDs: [card.card.id],
+                            action: suspended ? "resume" : "suspend", changedAt: Date.now(),
+                        });
+                    },
+                };
+            });
+            items.push(...suspensionItems);
+            items.push({
+                label: lang.flashcardSourcePreset,
+                icon: "iconSettings",
+                click: () => {
+                    fetchPost("/api/flashcard/listEntities", {
+                        entityType: "schedulerPreset", options: {limit: 1000, offset: 0},
+                    }, (response) => {
+                        if (!isCurrent() || window.siyuan.config.readonly) { return; }
+                        const presets = response.data.entities.map(revision =>
+                            readFlashcardV2Revision(revision, isFlashcardPreset).payload);
+                        openFlashcardV2SourcePreset(sourceID, cards[0].defaultPresetID, presets, undefined,
+                            () => isCurrent() && !window.siyuan.config.readonly);
+                    });
+                },
+            });
+            if (advancedSourceTypes.includes(sourceType)) {
+                items.push({label: lang.configGroupAdvanced, icon: "iconSettings", click: () => {
+                    void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {
+                        if (!candidate?.edit.references.length || !isCurrent()) {
+                            return;
+                        }
+                        openFlashcardV2AdvancedSource(candidate.edit.references.map(reference => reference.entityID),
+                            candidate.edit);
+                    });
+                }});
+            }
+            items.push({label: lang.flashcardSourceTags, icon: "iconTag",
+                click: () => openFlashcardV2SourceTags(sourceID, isCurrent)});
+            items.push({label: lang.flashcardRemoveSource, icon: "iconTrashcan", click: () => {
+                const blockID = cards[0].sourceBlockID;
+                void confirmFlashcardSourceRemoval(sourceID, () => {
+                    void refreshFlashcardV2BadgeAfterRemoval(blockID);
+                }, undefined, () => isCurrent() && !window.siyuan.config.readonly);
+            }});
+        }
+        if (sources.size > 1) {
+            const number = blocks.size > 1 ? blockNumbers.get(cards[0].sourceBlockID) : ++position;
+            menuItems.push({label: `${number}. ${escapeHtml(typeLabels[sourceType] || sourceType)}`, submenu: items});
+        } else {
+            menuItems.push(...items);
+        }
+    }
+    if (results.some(result => !result.data)) {
+        menuItems.push({label: lang.flashcardLoadFailed, disabled: true});
+    } else if (!menuItems.length) {
+        menuItems.push({label: lang.emptyContent, disabled: true});
+    }
+    return menuItems;
 };
 
 const clozeSourceSupportsInlineGroups = (edit: IFlashcardV2AdvancedEdit) =>

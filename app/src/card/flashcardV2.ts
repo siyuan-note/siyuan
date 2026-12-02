@@ -6316,6 +6316,7 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blocks: Read
                 }
             }
             const typeLabels = flashcardV2SourceTypeLabels();
+            const blockNumbers = new Map(results.map(({blockID}, index) => [blockID, index + 1]));
             let position = 0;
             for (const [sourceID, cards] of sources) {
                 const active = cards.filter(card => card.card.generationStatus === "active");
@@ -6437,7 +6438,8 @@ export const openFlashcardV2BadgeMenu = (anchor: HTMLButtonElement, blocks: Read
                     }});
                 }
                 if (sources.size > 1) {
-                    menu.addItem({label: `${++position}. ${escapeHtml(typeLabels[sourceType] || sourceType)}`, submenu: items});
+                    const number = blocks.size > 1 ? blockNumbers.get(cards[0].sourceBlockID) : ++position;
+                    menu.addItem({label: `${number}. ${escapeHtml(typeLabels[sourceType] || sourceType)}`, submenu: items});
                 } else {
                     items.forEach(item => menu.addItem(item));
                 }

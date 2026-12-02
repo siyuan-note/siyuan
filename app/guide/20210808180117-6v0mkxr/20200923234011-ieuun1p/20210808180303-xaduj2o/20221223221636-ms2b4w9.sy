@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261202135146"
+		"updated": "20261202175101"
 	},
 	"Children": [
 		{
@@ -274,7 +274,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-cejt9yo",
-				"updated": "20261201172039"
+				"updated": "20261202175101"
 			},
 			"Children": [
 				{
@@ -582,12 +582,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128115453-epoi4tr",
-				"updated": "20261130192948"
+				"updated": "20261202175101"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select the flashcard icon beside the source block to preview its cards, pause or resume individual cards, or open advanced card source settings. For a question-and-answer source, you can also switch between forward, reverse and bidirectional cards. To create a new advanced card source using the same blocks, select New. If the badge lists multiple sources, first choose the source whose blocks you want to reuse. When a list and its first paragraph share a badge position, the number on the badge shows how many blocks it represents. Open it to choose a card source."
+					"Data": "Select the flashcard icon beside the source block to preview its cards, pause or resume individual cards, or open advanced card source settings. For a question-and-answer source, you can also switch between forward, reverse and bidirectional cards. To create a new advanced card source using the same blocks, select New. If the badge lists multiple sources, first choose the source whose blocks you want to reuse. When a list and its first paragraph share a badge position, the number on the badge shows how many blocks it represents. In the menu, card types with the same number belong to the same block."
 				}
 			]
 		},

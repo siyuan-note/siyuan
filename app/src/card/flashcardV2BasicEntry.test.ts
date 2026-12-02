@@ -140,6 +140,8 @@ test("source badge uses its own card source for review, management and new advan
     const list = result("list-card", "forward", "active", "list");
     list.sourceType = "block";
     list.card.sourceID = "list-source";
+    const listQA = result("list-qa-card", "forward", "active", "list");
+    listQA.card.sourceID = "list-qa-source";
     const openMenu = runInNewContext(code, {
         window: {siyuan: {languages: lang, config: {readonly: false}}, matchMedia: () => ({matches: false})},
         toggleMenu: ({build}: {build: (menu: unknown, session: unknown) => Promise<void>}) => build(undefined,
@@ -155,7 +157,7 @@ test("source badge uses its own card source for review, management and new advan
             if (blockID === "unavailable") {
                 return;
             }
-            return {cards: [list, result("f", "forward"), result("r", "reverse", "disabledByTemplate"),
+            return {cards: [list, listQA, result("f", "forward"), result("r", "reverse", "disabledByTemplate"),
                 result("unrelated", "forward", "active", "other")]};
         },
         flashcardV2SourceTypeLabels: () => ({block: "Block", qa: "QA"}), advancedSourceTypes: [], isMobile: () => false,
@@ -229,14 +231,14 @@ test("source badge uses its own card source for review, management and new advan
     openMenu(anchor, new Map([["list", {}], ["origin", {}], ["unavailable", {}]]), true, isCurrent);
     await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(requests, ["list", "origin", "unavailable"]);
-    assert.deepEqual(items.map(item => item.label), ["1. Block", "2. QA", "Load failed"]);
-    assert.equal(items[2].disabled, true);
+    assert.deepEqual(items.map(item => item.label), ["1. Block", "1. QA", "2. QA", "Load failed"]);
+    assert.equal(items[3].disabled, true);
     items[0].submenu.find(item => item.label === "Preview").click(null, null);
-    items[1].submenu.find(item => item.label === "Preview").click(null, null);
+    items[2].submenu.find(item => item.label === "Preview").click(null, null);
     items[0].submenu.find(item => item.label === "Source tags").click(null, null);
-    items[1].submenu.find(item => item.label === "Source tags").click(null, null);
+    items[2].submenu.find(item => item.label === "Source tags").click(null, null);
     assert.deepEqual(tagSources, ["list-source", "qa-source"]);
-    items[1].submenu.find(item => item.label === "Remove source").click(null, null);
+    items[2].submenu.find(item => item.label === "Remove source").click(null, null);
     assert.deepEqual(removed, ["qa-source"]);
     assert.deepEqual(opened.slice(1).map(ids => [...ids]), [["list-card"], ["f"]]);
 });

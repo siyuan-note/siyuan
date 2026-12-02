@@ -53,12 +53,27 @@ var setGlobalAttributeCatalog = contractHandler(apicontract.SetGlobalAttributeCa
 	if err != nil {
 		return apicontract.FailureFrom[apicontract.GlobalAttributeCatalog](err)
 	}
+	previous, err := av.ReadGlobalAttributeCatalog(boxID)
+	if err != nil {
+		return apicontract.FailureFrom[apicontract.GlobalAttributeCatalog](err)
+	}
 	catalog, err := av.SaveGlobalAttributeCatalog(boxID, request.Catalog)
 	if err != nil {
 		return apicontract.FailureFrom[apicontract.GlobalAttributeCatalog](err)
 	}
 	model.IncSync()
-	util.BroadcastByType("protyle", "globalAttributeCatalogChanged", 0, "", nil)
+	refreshDOM := false
+	for _, field := range catalog.Fields {
+		if field.Attribute != "" {
+			continue
+		}
+		old := av.GlobalAttributeFieldByID(&previous, field.ID)
+		if field.ShowInDOM != (old != nil && old.ShowInDOM) {
+			refreshDOM = true
+			break
+		}
+	}
+	util.BroadcastByType("protyle", "globalAttributeCatalogChanged", 0, "", map[string]any{"box": boxID, "refreshDOM": refreshDOM})
 	return apicontract.Success(catalog)
 })
 

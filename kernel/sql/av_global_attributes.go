@@ -28,6 +28,21 @@ func ProjectGlobalAttributes(view *av.AttributeView, rows bool, onlyBlockID stri
 		return err
 	}
 	bound := map[string]map[string]string{}
+	views := slices.Clone(view.Views)
+	for len(views) > 0 {
+		current := views[len(views)-1]
+		views = views[:len(views)-1]
+		if current == nil {
+			continue
+		}
+		view.ResolveGlobalFilterOptions(&catalog, current.Filters, true)
+		for _, rule := range current.ConditionalColors {
+			if rule != nil {
+				view.ResolveGlobalFilterOptions(&catalog, []*av.ViewFilter{rule.Filter}, true)
+			}
+		}
+		views = append(views, current.Groups...)
+	}
 
 	primary := view.GetBlockKeyValues()
 	if rows && primary != nil && slices.ContainsFunc(view.KeyValues, func(kv *av.KeyValues) bool {
@@ -94,6 +109,11 @@ func ProjectGlobalAttributes(view *av.AttributeView, rows bool, onlyBlockID stri
 
 // BlockAttributesInStorage 只从指定存储读取。每份文档只遍历一次，即便其块分布在多个索引查询批次。
 func BlockAttributesInStorage(ids []string, box string) (map[string]map[string]string, error) {
+	return BlockAttributesInStorageWithTrees(ids, box, nil)
+}
+
+// 优先读取事务里已经加载的文档，其余文档仅用于取值，无需加入事务写集。
+func BlockAttributesInStorageWithTrees(ids []string, box string, trees map[string]*parse.Tree) (map[string]map[string]string, error) {
 	type documentBlocks struct {
 		tree *treenode.BlockTree
 		ids  map[string]bool
@@ -118,9 +138,13 @@ func BlockAttributesInStorage(ids []string, box string) (map[string]map[string]s
 	}
 	engine := util.NewLute()
 	for _, doc := range documents {
-		tree, err := filesys.LoadTree(doc.tree.BoxID, doc.tree.Path, engine)
-		if err != nil {
-			return nil, err
+		tree := trees[doc.tree.RootID]
+		if tree == nil || tree.Box != doc.tree.BoxID {
+			var err error
+			tree, err = filesys.LoadTree(doc.tree.BoxID, doc.tree.Path, engine)
+			if err != nil {
+				return nil, err
+			}
 		}
 		ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
 			if entering && doc.ids[n.ID] {

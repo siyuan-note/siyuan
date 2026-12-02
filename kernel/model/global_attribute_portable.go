@@ -138,7 +138,7 @@ func readImportedGlobalAttributes(storage string) (*apicontract.GlobalAttributeC
 }
 
 // 同一工作空间导入时，指向数据库副本的字段需要独立身份。只复制依赖这些字段的汇总、模板和类型。
-func prepareImportedGlobalAttributes(portable *apicontract.GlobalAttributeCatalog, box string, databases map[string]string, trees map[string]*parse.Tree) (map[string]string, error) {
+func prepareImportedGlobalAttributes(portable *apicontract.GlobalAttributeCatalog, box string, databases, localKeys map[string]string, trees map[string]*parse.Tree) (map[string]string, error) {
 	ids := map[string]string{}
 	if portable == nil {
 		return ids, nil
@@ -150,7 +150,10 @@ func prepareImportedGlobalAttributes(portable *apicontract.GlobalAttributeCatalo
 	if err != nil {
 		return nil, err
 	}
-	for _, f := range portable.Fields {
+	for i := range portable.Fields {
+		f := &portable.Fields[i]
+		template := f.Template
+		f.Template = sql.RemapTemplateFieldIDs(template, localKeys)
 		old := av.GlobalAttributeFieldByID(&local, f.ID)
 		if old == nil {
 			continue
@@ -158,7 +161,7 @@ func prepareImportedGlobalAttributes(portable *apicontract.GlobalAttributeCatalo
 		if old.Type != f.Type || old.Attribute != f.Attribute || old.TargetAVID != f.TargetAVID {
 			return nil, fmt.Errorf("conflicting imported global attribute: %s", f.Name)
 		}
-		if mapped := databases[f.TargetAVID]; mapped != "" && mapped != f.TargetAVID {
+		if mapped := databases[f.TargetAVID]; mapped != "" && mapped != f.TargetAVID || f.Template != template {
 			ids[f.ID] = ast.NewNodeID()
 		}
 	}
@@ -318,6 +321,6 @@ func importGlobalAttributeCatalog(portable *apicontract.GlobalAttributeCatalog, 
 			return valueErr
 		}
 	}
-	_, err = av.SaveGlobalAttributeCatalog(boxID, local)
+	_, err = av.ImportGlobalAttributeCatalog(boxID, local)
 	return err
 }

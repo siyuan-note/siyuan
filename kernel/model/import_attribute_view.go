@@ -10,18 +10,20 @@ import (
 	"strings"
 
 	"github.com/88250/lute/ast"
+	"github.com/88250/lute/parse"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
 )
 
 // 原生导入先为整个包建立身份映射，再改写每个库，保证跨库普通关联与父子边一致。
 // 未配置父子项及关联详情的旧包继续使用既有导入规则。
 func remapImportedSubItemsDatabases(data map[string][]byte, databaseIDs, blockIDs map[string]string) (map[string][]byte, map[string]map[string]string, error) {
-	return remapImportedDatabases(data, databaseIDs, blockIDs, nil)
+	return remapImportedDatabases(data, databaseIDs, blockIDs, nil, "", nil)
 }
 
-func remapImportedDatabases(data map[string][]byte, databaseIDs, blockIDs, globalIDs map[string]string) (map[string][]byte, map[string]map[string]string, error) {
+func remapImportedDatabases(data map[string][]byte, databaseIDs, blockIDs map[string]string, catalog *apicontract.GlobalAttributeCatalog, box string, trees map[string]*parse.Tree) (map[string][]byte, map[string]map[string]string, error) {
 	sources := map[string]*av.AttributeView{}
-	needsIdentityMapping := len(globalIDs) > 0
+	needsIdentityMapping := catalog != nil && len(catalog.Fields) > 0
 	for id, encoded := range data {
 		source, err := av.ParseAttributeViewData(id, encoded)
 		if err != nil {
@@ -34,6 +36,7 @@ func remapImportedDatabases(data map[string][]byte, databaseIDs, blockIDs, globa
 		return nil, nil, nil
 	}
 	mappings := map[string]map[string]string{}
+	localKeys := map[string]string{}
 	for id, source := range sources {
 		if source.ID != id {
 			return nil, nil, fmt.Errorf("imported database identity [%s] does not match its file", id)
@@ -50,7 +53,24 @@ func remapImportedDatabases(data map[string][]byte, databaseIDs, blockIDs, globa
 		}
 		mappings[id] = newAttributeViewIdentityMap(source)
 		for _, kv := range source.KeyValues {
-			if mapped := globalIDs[kv.Key.GlobalID]; mapped != "" {
+			key := kv.Key
+			if key.ID == key.GlobalID {
+				continue
+			}
+			if mapped := localKeys[key.ID]; mapped != "" {
+				mappings[id][key.ID] = mapped
+			} else {
+				localKeys[key.ID] = mappings[id][key.ID]
+			}
+		}
+	}
+	globalIDs, err := prepareImportedGlobalAttributes(catalog, box, databaseIDs, localKeys, trees)
+	if err != nil {
+		return nil, nil, err
+	}
+	for id, source := range sources {
+		for _, kv := range source.KeyValues {
+			if mapped := globalIDs[kv.Key.GlobalID]; mapped != "" && kv.Key.ID == kv.Key.GlobalID {
 				mappings[id][kv.Key.ID] = mapped
 			}
 		}

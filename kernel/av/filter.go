@@ -1184,28 +1184,20 @@ func (value *Value) filter(other *Value, relativeDate, relativeDate2 *RelativeDa
 			}
 
 			switch operator {
-			case FilterOperatorIsEqual, FilterOperatorContains:
-				contains := false
+			case FilterOperatorIsEqual, FilterOperatorContains, FilterOperatorIsNotEqual, FilterOperatorDoesNotContain:
+				positive := operator == FilterOperatorIsEqual || operator == FilterOperatorContains
 				for _, v := range value.MSelect {
 					for _, v2 := range other.MSelect {
-						if v.Content == v2.Content {
-							contains = true
-							break
+						match := v.Content == v2.Content
+						if v.GlobalOptionID != "" && v2.GlobalOptionID != "" {
+							match = v.GlobalOptionID == v2.GlobalOptionID
+						}
+						if match {
+							return positive
 						}
 					}
 				}
-				return contains
-			case FilterOperatorIsNotEqual, FilterOperatorDoesNotContain:
-				contains := false
-				for _, v := range value.MSelect {
-					for _, v2 := range other.MSelect {
-						if v.Content == v2.Content {
-							contains = true
-							break
-						}
-					}
-				}
-				return !contains
+				return !positive
 			}
 		}
 	case KeyTypeURL:

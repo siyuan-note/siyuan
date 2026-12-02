@@ -7,6 +7,8 @@ package model
 import (
 	"encoding/json"
 	"errors"
+	"maps"
+	"slices"
 	"strings"
 
 	"github.com/88250/lute/ast"
@@ -118,6 +120,77 @@ func globalAttributeNode(tx *Transaction, blockID, boxID string) (*ast.Node, *pa
 		return nil, nil, ErrBlockNotFound
 	}
 	return node, tree, nil
+}
+
+// 复制为非绑定条目时，从事务中的块读取共享列，其他列仍由数据库提供。
+func boundGlobalValuesForCopy(tx *Transaction, view *av.AttributeView, ids []string) (map[string]map[string]*av.Value, error) {
+	rows := map[string]map[string]*av.Value{}
+	if !view.HasGlobalAttributes() {
+		return rows, nil
+	}
+	box := view.GlobalAttributeStorageBox()
+	catalog, err := av.ReadGlobalAttributeCatalog(box)
+	if err != nil {
+		return nil, err
+	}
+	wanted := map[string]bool{}
+	for _, id := range ids {
+		wanted[id] = true
+	}
+	blockItems := map[string][]string{}
+	for _, row := range view.GetBlockKeyValues().Values {
+		if row == nil || !wanted[row.BlockID] || row.IsDetached || row.Block == nil {
+			continue
+		}
+		blockItems[row.Block.ID] = append(blockItems[row.Block.ID], row.BlockID)
+	}
+	var trees map[string]*parse.Tree
+	if tx != nil {
+		trees = tx.trees
+	}
+	attrs, err := sql.BlockAttributesInStorageWithTrees(slices.Collect(maps.Keys(blockItems)), box, trees)
+	if err != nil {
+		return nil, err
+	}
+	for block, items := range blockItems {
+		if attrs[block] == nil {
+			return nil, ErrBlockNotFound
+		}
+		values := map[string]*av.Value{}
+		for _, kv := range view.KeyValues {
+			if kv.Key.GlobalID == "" || av.GlobalAttributeComputed(kv.Key.Type) {
+				continue
+			}
+			field := av.GlobalAttributeFieldByID(&catalog, kv.Key.GlobalID)
+			if field == nil {
+				return nil, errors.New("global attribute definition is unavailable")
+			}
+			if raw := attrs[block][av.GlobalAttributeName(field)]; raw != "" {
+				value, err := av.DecodeGlobalAttribute(field, raw)
+				if err != nil {
+					return nil, err
+				}
+				value.KeyID = kv.Key.ID
+				values[kv.Key.ID] = value
+			}
+		}
+		for _, id := range items {
+			rows[id] = values
+		}
+	}
+	return rows, nil
+}
+
+func identifyGlobalFilterOptions(view *av.AttributeView, filters []*av.ViewFilter) error {
+	if !view.HasGlobalAttributes() || len(filters) == 0 {
+		return nil
+	}
+	catalog, err := av.ReadGlobalAttributeCatalog(view.GlobalAttributeStorageBox())
+	if err != nil {
+		return err
+	}
+	view.ResolveGlobalFilterOptions(&catalog, filters, false)
+	return nil
 }
 
 func globalRelationCell(tx *Transaction, view *av.AttributeView, keyID, itemID string) (*av.Value, error) {

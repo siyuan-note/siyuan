@@ -792,12 +792,7 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 			}
 		}
 		var remappedData map[string][]byte
-		fieldIDs, planErr := prepareImportedGlobalAttributes(portableCatalog, boxID, avIDs, trees)
-		if planErr != nil {
-			err = planErr
-			return
-		}
-		remappedData, avIdentityMappings, err = remapImportedDatabases(importedData, avIDs, blockIDs, fieldIDs)
+		remappedData, avIdentityMappings, err = remapImportedDatabases(importedData, avIDs, blockIDs, portableCatalog, boxID, trees)
 		if err != nil {
 			return
 		}

@@ -154,28 +154,40 @@ export const setGlobalBlockAttrs = async (protyle: IProtyle, changes: {id: strin
     await transaction(protyle, ops("after"), ops("before"), {awaitResponse: true});
 };
 
+const panelRequests = new WeakMap<HTMLElement, symbol>();
+
 export const renderGlobalPanel = async (element: HTMLElement, blockID: string, protyle: IProtyle, readonly: boolean, box?: string) => {
     const lang = window.siyuan.languages;
+    const request = Symbol();
+    panelRequests.set(element, request);
     try {
         const [catalog, result] = await Promise.all([getCatalog(blockID, box), fetchSyncPost("/api/attr/getBlockAttrs", {id: blockID, box})]);
         if (result.code !== 0 || !element.isConnected) return;
         const attrs = result.data;
         const dbResult = attrs["custom-avs"] ? await fetchSyncPost("/api/av/getAttributeViewKeys", {id: blockID, box}) : undefined;
         const databases = dbResult?.code === 0 && Array.isArray(dbResult.data) ? dbResult.data : [];
-        if (!element.isConnected) return;
+        if (!element.isConnected || panelRequests.get(element) !== request) return;
         const chosen = (attrs[Constants.CUSTOM_SY_GLOBAL_TYPES] || "").split(",").filter(id => catalog.types.some(type => type.id === id));
         const inherited = inheritedFields(catalog, chosen);
         const reload = () => renderGlobalPanel(element, blockID, protyle, readonly, box);
-        const change = async (updated: Record<string, string>, fieldID?: string) => {
+        const change = async (updated: Record<string, string>, fieldID?: string, saved?: () => void) => {
             const before = Object.fromEntries(Object.keys(updated).map(name => [name, attrs[name] || ""]));
             try {
                 await setGlobalBlockAttrs(protyle, [{id: blockID, box, before, after: updated}], fieldID);
+                Object.assign(attrs, updated);
+                saved?.();
                 await reload();
             } catch (error) {
                 showMessage(escapeHtmlTextAndAttr(String(error)));
             }
         };
-        element.replaceChildren();
+        const scope = JSON.stringify([blockID, box, readonly]);
+        const drafts = new Map<string, HTMLElement>();
+        if (element.dataset.scope === scope) {
+            element.querySelectorAll<HTMLElement>("[data-draft]").forEach(row => drafts.set(row.dataset.field, row));
+        }
+        element.dataset.scope = scope;
+        const children: HTMLElement[] = [];
         const types = document.createElement("div");
         types.className = "global-attr-panel__types";
         chosen.forEach(id => {
@@ -186,12 +198,17 @@ export const renderGlobalPanel = async (element: HTMLElement, blockID: string, p
             button.title = lang.remove;
             types.append(button);
         });
-        if (types.childElementCount) element.append(types);
+        if (types.childElementCount) children.push(types);
         for (const field of catalog.fields) {
             const name = attributeName(field);
             const sources = databases.filter(db => db.keyValues?.some(kv => kv.key?.globalID === field.id));
             if (!attrs[pinnedAttribute(field.id)] && !attrs[name] && !inherited.has(field.id) && !sources.length) continue;
+            if (drafts.has(field.id)) {
+                children.push(drafts.get(field.id));
+                continue;
+            }
             const row = document.createElement("div");
+            row.dataset.field = field.id;
             row.className = "global-attr-panel__row";
             const heading = document.createElement("div");
             heading.className = "global-attr-panel__heading";
@@ -230,9 +247,16 @@ export const renderGlobalPanel = async (element: HTMLElement, blockID: string, p
             } else {
                 try {
                     const read = valueEditor(controls, field, attrs[name] || "");
+                    let version = 0;
+                    const markDirty = () => { row.dataset.draft = String(++version); };
+                    controls.addEventListener("input", markDirty);
+                    controls.addEventListener("change", markDirty);
                     if (!readonly) actions.append(makeButton(lang.save, async () => {
                         try {
-                            await change({[name]: read()}, field.id);
+                            const submitted = version;
+                            await change({[name]: read()}, field.id, () => {
+                                if (submitted === version) delete row.dataset.draft;
+                            });
                         } catch (error) {
                             showMessage(escapeHtmlTextAndAttr(String(error)));
                         }
@@ -245,14 +269,19 @@ export const renderGlobalPanel = async (element: HTMLElement, blockID: string, p
                 actions.prepend(makeButton(lang.remove, () => void change({[pinnedAttribute(field.id)]: ""})));
             }
             if (actions.childElementCount) controls.append(actions);
-            element.append(row);
+            children.push(row);
         }
         if (!readonly) {
-            element.append(makeButton(lang.addAttr, () => void openAttributeLibrary(blockID,
+            children.push(makeButton(lang.addAttr, () => void openAttributeLibrary(blockID,
                 field => void change({[pinnedAttribute(field.id)]: "1"}),
                 type => void change({[Constants.CUSTOM_SY_GLOBAL_TYPES]: [...new Set([...chosen, type.id])].join(",")}), reload, box)));
         }
+        const kept = new Set<Element>(children);
+        Array.from(element.children).forEach(child => { if (!kept.has(child)) child.remove(); });
+        children.forEach((child, i) => {
+            if (element.children[i] !== child) element.insertBefore(child, element.children[i] || null);
+        });
     } catch (error) {
-        element.textContent = String(error);
+        if (panelRequests.get(element) === request) showMessage(escapeHtmlTextAndAttr(String(error)));
     }
 };

@@ -199,6 +199,15 @@ func ReadGlobalAttributeCatalog(boxID string) (catalog apicontract.GlobalAttribu
 }
 
 func SaveGlobalAttributeCatalog(boxID string, next apicontract.GlobalAttributeCatalog) (apicontract.GlobalAttributeCatalog, error) {
+	return saveGlobalAttributeCatalog(boxID, next, false)
+}
+
+// 原生归档可能包含旧版允许的名称。保留原定义，以便仍可读取、导出或归档。
+func ImportGlobalAttributeCatalog(boxID string, next apicontract.GlobalAttributeCatalog) (apicontract.GlobalAttributeCatalog, error) {
+	return saveGlobalAttributeCatalog(boxID, next, true)
+}
+
+func saveGlobalAttributeCatalog(boxID string, next apicontract.GlobalAttributeCatalog, importing bool) (apicontract.GlobalAttributeCatalog, error) {
 	key, release, err := globalCatalogKey(boxID)
 	if err != nil {
 		return next, err
@@ -224,6 +233,9 @@ func SaveGlobalAttributeCatalog(boxID string, next apicontract.GlobalAttributeCa
 	for i := range next.Fields {
 		field := &next.Fields[i]
 		old := GlobalAttributeFieldByID(&current, field.ID)
+		if !importing && old == nil && strings.HasPrefix(field.Attribute, "custom-") && !util.IsValidCustomAttributeName(field.Attribute) {
+			return current, fmt.Errorf("invalid global attribute binding %q", field.Attribute)
+		}
 		if old != nil && (field.Type == string(KeyTypeSelect) || field.Type == string(KeyTypeMSelect)) {
 			history := maps.Clone(old.LegacyOptions)
 			for _, previous := range old.Options {

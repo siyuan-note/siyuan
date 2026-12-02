@@ -21,6 +21,12 @@ import (
 	"github.com/microcosm-cc/bluemonday"
 )
 
+var customAttributeName = regexp.MustCompile(`^custom-[a-z][a-z0-9-]*$`)
+
+func IsValidCustomAttributeName(name string) bool {
+	return customAttributeName.MatchString(name)
+}
+
 // Optional is a generic type that represents an optional value, which can be in one of three states:
 //   - not set (Exists=false)
 //   - set to a non-null value (Exists=true, IsNull=false)

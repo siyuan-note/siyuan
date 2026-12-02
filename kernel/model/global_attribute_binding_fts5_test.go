@@ -149,6 +149,123 @@ func TestGlobalAttributeHiddenDeleteUndoAndHeading(t *testing.T) {
 	}
 }
 
+func TestGlobalAttributeDuplicateBlockRestoresNestedValuesOnRedo(t *testing.T) {
+	f, _, _ := setupAttributeViewBindingUndoTest(t, false)
+	tree, err := LoadTreeByBlockID(f.sourceID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sourceQuoteID, sourceParagraphID := ast.NewNodeID(), ast.NewNodeID()
+	sourceDOM := fmt.Sprintf(`<div data-node-id="%s" data-type="NodeBlockquote" class="bq"><div data-node-id="%s" data-type="NodeParagraph" class="p"><div contenteditable="true">nested</div></div></div>`, sourceQuoteID, sourceParagraphID)
+	fragment := util.NewLute().BlockDOM2Tree(sourceDOM)
+	quote := fragment.Root.FirstChild
+	paragraph := treenode.GetNodeInTree(fragment, sourceParagraphID)
+	if paragraph == nil {
+		t.Fatal("missing nested paragraph")
+	}
+	tree.Root.FirstChild.InsertAfter(quote)
+	fieldID := ast.NewNodeID()
+	field := av.GlobalAttributePrefix + fieldID
+	pin := av.GlobalAttributePrefix + "pin-" + fieldID
+	typ := ast.NewNodeID()
+	quote.SetIALAttr(av.GlobalAttributeTypes, typ)
+	paragraph.SetIALAttr(field, "42")
+	paragraph.SetIALAttr(pin, "1")
+	if _, err = filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(tree)
+	quoteID, paragraphID := ast.NewNodeID(), ast.NewNodeID()
+	dom := strings.NewReplacer(quote.ID, quoteID, paragraph.ID, paragraphID).Replace(renderCleanBlockDOM(quote, util.NewLute(), false, nil))
+	if strings.Contains(dom, av.GlobalAttributePrefix) {
+		t.Fatal("copy input exposed hidden attributes")
+	}
+	ids, _ := json.Marshal(map[string]string{quote.ID: quoteID, paragraph.ID: paragraphID})
+	tx := &Transaction{
+		DoOperations:   []*Operation{{Action: "insert", ID: quoteID, PreviousID: quote.ID, Data: dom, Context: map[string]any{"globalAttributeCopies": string(ids)}}},
+		UndoOperations: []*Operation{{Action: "delete", ID: quoteID}},
+	}
+	tx.MarkFromAPI()
+	if err = PerformTxSync(tx); err != nil {
+		t.Fatal(err)
+	}
+	check := func() {
+		t.Helper()
+		saved, err := filesys.LoadTree(tree.Box, tree.Path, util.NewLute())
+		if err != nil {
+			t.Fatal(err)
+		}
+		parent, child := treenode.GetNodeInTree(saved, quoteID), treenode.GetNodeInTree(saved, paragraphID)
+		if parent == nil || child == nil || parent.IALAttr(av.GlobalAttributeTypes) != typ || child.IALAttr(field) != "42" || child.IALAttr(pin) != "1" {
+			t.Fatal("nested copy lost hidden attributes")
+		}
+	}
+	check()
+	entry := GlobalUndoLog.Peek(tree.ID)
+	if entry == nil {
+		t.Fatal("missing copy history")
+	}
+	if err = PerformTxSync(&Transaction{DoOperations: entry.UndoOperationsForReplay(), isReplay: true}); err != nil {
+		t.Fatal(err)
+	}
+	changed, err := filesys.LoadTree(tree.Box, tree.Path, util.NewLute())
+	if err != nil {
+		t.Fatal(err)
+	}
+	treenode.GetNodeInTree(changed, paragraph.ID).SetIALAttr(field, "99")
+	if _, err = filesys.WriteTree(changed); err != nil {
+		t.Fatal(err)
+	}
+	if err = PerformTxSync(&Transaction{DoOperations: entry.DoOperationsForReplay(), isReplay: true}); err != nil {
+		t.Fatal(err)
+	}
+	check()
+}
+
+func TestGlobalAttributeSubtreeCopiesBoundAndDetachedValues(t *testing.T) {
+	fixture, view, _, _ := setupSubItemsTest(t, true)
+	items := view.Views[0].ItemIDs
+	field := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Status", Type: "text", Attribute: "custom-status"}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, field)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	tree, err := LoadTreeByBlockID(fixture.targetID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tree.Root.SetIALAttr(field.Attribute, "block value")
+	if _, err = filesys.WriteTree(tree); err != nil {
+		t.Fatal(err)
+	}
+	key := &av.Key{ID: field.ID, GlobalID: field.ID, Type: av.KeyTypeText}
+	childValue := &av.Value{ID: ast.NewNodeID(), KeyID: field.ID, BlockID: items[2], Type: av.KeyTypeText, Text: &av.ValueText{Content: "row value"}}
+	view.KeyValues = append(view.KeyValues, &av.KeyValues{Key: key, Values: []*av.Value{childValue}})
+	if err = av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	op := &Operation{Action: "duplicateAttrViewSubtree", AvID: view.ID, BlockID: fixture.sourceID, ViewID: view.Views[0].ID, SrcIDs: []string{items[1]}}
+	runSubItemsOperation(t, op)
+	copied := op.RetData.(*insertAttrViewBlockResult).InsertedItemIDs
+	result := readAttributeViewItemsTest(t, view.ID)
+	if len(copied) != 3 {
+		t.Fatalf("expected three copied entries, got %v", copied)
+	}
+	for i, want := range []string{"block value", "row value"} {
+		value := result.GetValue(field.ID, copied[i])
+		if !result.GetBlockValue(copied[i]).IsDetached || value == nil || value.Text == nil || value.Text.Content != want {
+			t.Fatalf("copied entry %d: %+v", i, value)
+		}
+	}
+	if result.GetValue(field.ID, copied[2]) != nil {
+		t.Fatal("empty descendant acquired a value")
+	}
+}
+
 func TestGlobalAttributeRelationDeltasAndCreateUndo(t *testing.T) {
 	f, ids, ctx := setupRelationDetailMutation(t)
 	field := apicontract.GlobalAttributeField{ID: f.keyID, Name: "Related", Type: "relation", TargetAVID: f.target.ID}

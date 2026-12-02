@@ -1948,7 +1948,7 @@ func (tx *Transaction) doInsert0(operation *Operation, tree *parse.Tree) (ret *T
 
 	data := strings.ReplaceAll(operation.Data.(string), editor.FrontEndCaret, "")
 	subTree := tx.luteEngine.BlockDOM2Tree(data)
-	operation.restoredGlobalAttributes[tree.Box].restore(subTree.Root)
+	operation.restoreInsertedGlobalAttributes(tree.Root, subTree.Root, tree.Box)
 	insertParent := treenode.GetNodeInTree(tree, operation.ParentID)
 	if node != nil {
 		insertParent = node.Parent

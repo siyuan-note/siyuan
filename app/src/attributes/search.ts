@@ -100,20 +100,21 @@ export const searchGlobalAttributes = async (config: Config.IUILayoutTabSearchCo
 };
 
 export const bulkGlobalAttributes = async (host: Element) => {
-    const allResults = Array.from(host.querySelectorAll<HTMLElement>('#searchList [data-type="search-item"][data-node-id]'));
+    const allResults = Array.from(host.querySelectorAll<HTMLElement>('#searchList [data-type="search-item"][data-node-id]'), row => ({
+        id: row.dataset.nodeId, box: row.dataset.box || row.dataset.notebookId, name: row.textContent.trim() || row.dataset.nodeId,
+    })).filter(row => row.box);
     if (!allResults.length) return;
     const storage = (box: string) => isEncryptedBox(box) ? box : "";
-    const results = allResults.filter(row => storage(row.dataset.box) === storage(allResults[0].dataset.box));
+    const results = allResults.filter(row => storage(row.box) === storage(allResults[0].box));
     const lang = window.siyuan.languages;
-    const catalog = await getCatalog(results[0].dataset.nodeId, results[0].dataset.box);
+    const catalog = await getCatalog(results[0].id, results[0].box);
     const fields = catalog.fields.filter(field => !["created", "updated", "template", "rollup"].includes(field.type));
     if (!fields.length) return;
     const dialog = new AdaptiveDialog({title: lang.globalBulkEdit, width: "540px",
         content: '<div class="b3-dialog__content global-attr-form"></div><div class="b3-dialog__action global-attr-actions"></div>'});
     const form = dialog.element.querySelector<HTMLElement>(".b3-dialog__content");
     const actions = dialog.element.querySelector<HTMLElement>(".b3-dialog__action");
-    const targets = selectControl(results.map(row => ({id: row.dataset.nodeId, name: row.textContent.trim() || row.dataset.nodeId})),
-        results.map(row => row.dataset.nodeId), true);
+    const targets = selectControl(results, results.map(row => row.id), true);
     labeledControl(form, lang.contentBlock, targets);
     const select = labeledControl(form, lang.fields, selectControl(fields));
     const mode = labeledControl(form, lang.edit, selectControl([{id: "set", name: lang.replace}, {id: "append", name: lang.addAttr},
@@ -140,10 +141,10 @@ export const bulkGlobalAttributes = async (host: Element) => {
             const attributes: Record<string, Record<string, string>> = {};
             const byBox = new Map<string, string[]>();
             for (const row of results) {
-                if (!ids.includes(row.dataset.nodeId)) continue;
-                const box = row.dataset.box;
+                if (!ids.includes(row.id)) continue;
+                const box = row.box;
                 if (!byBox.has(box)) byBox.set(box, []);
-                byBox.get(box).push(row.dataset.nodeId);
+                byBox.get(box).push(row.id);
             }
             for (const [box, blockIDs] of byBox) {
                 const fetched = await fetchSyncPost("/api/attr/batchGetBlockAttrs", {ids: blockIDs, box});
@@ -160,7 +161,7 @@ export const bulkGlobalAttributes = async (host: Element) => {
                     const next = mode.value === "append" ? [...new Set([...before, ...selected])] : before.filter(opt => !selected.includes(opt));
                     value = next.length ? JSON.stringify(next) : "";
                 }
-                return {id, box: results.find(row => row.dataset.nodeId === id)?.dataset.box, before: {[name]: old}, after: {[name]: value}};
+                return {id, box: results.find(row => row.id === id).box, before: {[name]: old}, after: {[name]: value}};
             });
             await setGlobalBlockAttrs(undefined, changes, field.id);
             dialog.destroy();

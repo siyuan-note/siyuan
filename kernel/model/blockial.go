@@ -519,20 +519,8 @@ func isValidAttrName(name string) bool {
 	}
 
 	// 后续字符只能是小写字母、数字、连字符
-	if c != 'c' {
-		return validateChars(name, 1, n)
-	}
-
-	// 首字符是 'c'，检查自定义属性 custom- 前缀
-	if n >= 7 && name[1] == 'u' && name[2] == 's' && name[3] == 't' && name[4] == 'o' && name[5] == 'm' && name[6] == '-' {
-		if n == 7 {
-			return false // 不允许只包含前缀
-		}
-
-		if c = name[7]; c < 'a' || c > 'z' {
-			return false // 首字符必须是小写字母
-		}
-		return validateChars(name, 7, n)
+	if strings.HasPrefix(name, "custom-") {
+		return util.IsValidCustomAttributeName(name)
 	}
 
 	// 非自定义属性

@@ -758,11 +758,26 @@ func (tx *Transaction) duplicateAttributeViewSubtree(current *av.AttributeView, 
 		copiedIDs[remap[id]] = true
 	}
 	now := time.Now().UnixMilli()
+	bound, err := boundGlobalValuesForCopy(tx, current, ids)
+	if err != nil {
+		return err
+	}
 	for _, kv := range current.KeyValues {
 		if current.IsSubItemsKey(kv.Key.ID) || av.HasKeyGroup(kv.Key.Type, av.KeyGroupSkipRowCopy) {
 			continue
 		}
-		for _, original := range slices.Clone(kv.Values) {
+		originals := slices.Clone(kv.Values)
+		if kv.Key.GlobalID != "" {
+			originals = slices.DeleteFunc(originals, func(v *av.Value) bool { return bound[v.BlockID] != nil })
+			for _, sourceID := range ids {
+				if v := bound[sourceID][kv.Key.ID]; v != nil {
+					source := *v
+					source.BlockID = sourceID
+					originals = append(originals, &source)
+				}
+			}
+		}
+		for _, original := range originals {
 			id := remap[original.BlockID]
 			if id == "" {
 				continue
@@ -906,7 +921,7 @@ func remapCopiedSubItemsDatabase(source *av.AttributeView, databaseID ...string)
 func newAttributeViewIdentityMap(source *av.AttributeView) map[string]string {
 	ids := map[string]string{}
 	for _, kv := range source.KeyValues {
-		if kv.Key.GlobalID != "" {
+		if kv.Key.GlobalID == kv.Key.ID {
 			ids[kv.Key.ID] = kv.Key.GlobalID
 		} else {
 			ids[kv.Key.ID] = ast.NewNodeID()

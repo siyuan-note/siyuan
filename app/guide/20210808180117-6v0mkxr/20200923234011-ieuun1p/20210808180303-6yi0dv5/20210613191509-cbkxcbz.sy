@@ -137,7 +137,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Choose an existing field or create one, then enter a value on the block. In a database, choose the same field when adding a column. Editing the value in either place updates the bound block. When a detached row and its target block contain different values, choose which value to keep for each field. To expose a new field to CSS or plugins, enable its DOM option in the field settings."
+					"Data": ". Choose an existing field or create one, then enter a value on the block. In a database, choose the same field when adding a column. Editing the value in either place updates the bound block. Duplicating a shared column creates an independent database column. To add or rename a shared select option, open Global attributes from the cell menu. When a detached row and its target block contain different values, choose which value to keep for each field. To expose a new field to CSS or plugins, enable its DOM option in the field settings."
 				}
 			]
 		},

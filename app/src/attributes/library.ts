@@ -5,6 +5,7 @@ import {fetchSyncPost} from "../util/fetch";
 import {getColNameByType} from "../protyle/render/av/col";
 import {AttributeCatalog, AttributeField, AttributeType, getCatalog, saveCatalog} from "./catalog";
 import {escapeHtmlTextAndAttr} from "../util/escape";
+import {isValidCustomAttrName} from "../util/functions";
 
 export const makeButton = (label: string, click: () => void) => {
     const button = document.createElement("button");
@@ -104,6 +105,10 @@ const editDefinition = (blockID: string, catalog: AttributeCatalog, kind: "field
             } else if (field.type === "text") {
                 const binding = labeledControl(extra, lang.globalAttributeBinding, textControl(field.attribute));
                 binding.disabled = Boolean(existing);
+                binding.oninput = () => {
+                    const value = binding.value.trim();
+                    binding.setCustomValidity(value.startsWith("custom-") && !isValidCustomAttrName(value.slice(7)) ? lang._kernel[25] : "");
+                };
                 saveExtra = () => { field.attribute = binding.value.trim(); };
             } else if (field.type === "template") {
                 const template = labeledControl(extra, lang.template, document.createElement("textarea"));
@@ -159,6 +164,7 @@ const editDefinition = (blockID: string, catalog: AttributeCatalog, kind: "field
             name.focus();
             return;
         }
+        if (Array.from(form.querySelectorAll("input")).some(input => !input.reportValidity())) return;
         build();
         void dialog.runPending(async () => { await commit(); return true; });
     }));

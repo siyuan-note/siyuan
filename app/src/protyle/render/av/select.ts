@@ -39,7 +39,7 @@ const filterSelectHTML = (key: string, options: {
     color: string,
     resolvedColor?: IAVColor,
     desc?: string
-}[], selected: string[] = []) => {
+}[], selected: string[] = [], shared = false) => {
     let html = "";
     let hasMatch = false;
     if (selected.length === 0) {
@@ -55,13 +55,13 @@ const filterSelectHTML = (key: string, options: {
                     item.name.toLowerCase().indexOf(key.toLowerCase()) > -1)) {
                 const airaLabel = item.desc ? `${escapeAriaLabel(item.name)}<div class='ft__on-surface'>${escapeAriaLabel(item.desc || "")}</div>` : "";
                 html += `<button data-type="addColOptionOrCell" class="b3-menu__item${currentName === item.name ? " b3-menu__item--current" : ""}" data-name="${escapeAttr(item.name)}" data-desc="${escapeAttr(item.desc || "")}" data-option-row="true" data-color="${escapeAttr(item.color)}">
-    <span draggable="true" class="b3-menu__icon b3-menu__icon--custom fn__grab"><svg><use xlink:href="#iconDrag"></use></svg></span>
+    ${shared ? "" : '<span draggable="true" class="b3-menu__icon b3-menu__icon--custom fn__grab"><svg><use xlink:href="#iconDrag"></use></svg></span>'}
     <div class="fn__flex-1 ariaLabel" data-position="parentW" aria-label="${airaLabel}">
         <span class="b3-chip" style="${getAVColorStyle(item)}">
             <span class="fn__ellipsis">${escapeHtml(item.name)}</span>
         </span>
     </div>
-    <svg class="b3-menu__action" data-type="setColOption"><use xlink:href="#iconEdit"></use></svg>
+    ${shared ? "" : '<svg class="b3-menu__action" data-type="setColOption"><use xlink:href="#iconEdit"></use></svg>'}
     ${selected.includes(item.name) ? '<svg class="b3-menu__checked"><use xlink:href="#iconSelect"></use></svg></span>' : ""}
 </button>`;
             }
@@ -70,7 +70,7 @@ const filterSelectHTML = (key: string, options: {
             }
         });
     }
-    if (!hasMatch && key) {
+    if (!shared && !hasMatch && key) {
         html = html.replace('class="b3-menu__item b3-menu__item--current"', 'class="b3-menu__item"');
         const colorIndex = getNextAVOptionColor(options?.length || 0);
         html = `<button data-type="addColOptionOrCell" class="b3-menu__item b3-menu__item--current" data-name="${key}" data-color="${colorIndex}">
@@ -551,14 +551,20 @@ export const bindSelectEvent = (protyle: IProtyle, data: IAV, menuElement: HTMLE
         colData.options = [];
     }
     const listElement = menuElement.lastElementChild.lastElementChild as HTMLElement;
+    menuElement.querySelector("[data-type='editGlobalAttribute']")?.addEventListener("click", async event => {
+        event.stopPropagation();
+        menuElement.parentElement.dispatchEvent(new CustomEvent("click", {detail: "close"}));
+        const {editGlobalAttribute} = await import("../../../attributes/library");
+        await editGlobalAttribute(blockElement.getAttribute("data-node-id") || protyle.block.rootID, colData.globalID, protyle.notebookId);
+    });
     inputElement.addEventListener("input", (event: InputEvent) => {
         if (event.isComposing) {
             return;
         }
-        listElement.innerHTML = filterSelectHTML(inputElement.value, colData.options);
+        listElement.innerHTML = filterSelectHTML(inputElement.value, colData.options, [], Boolean(colData.globalID));
     });
     inputElement.addEventListener("compositionend", () => {
-        listElement.innerHTML = filterSelectHTML(inputElement.value, colData.options);
+        listElement.innerHTML = filterSelectHTML(inputElement.value, colData.options, [], Boolean(colData.globalID));
     });
     inputElement.addEventListener("keydown", (event: KeyboardEvent) => {
         if (event.isComposing) {
@@ -821,12 +827,15 @@ export const getSelectHTML = (fields: IAVColumn[], cellElements: HTMLElement[], 
         })}"><span class="fn__ellipsis">${escapeHtml(item.content)}</span><svg class="b3-chip__close" data-type="removeCellOption"><use xlink:href="#iconClose"></use></svg></div>`;
     });
 
+    const searchLabel = colData.globalID ? window.siyuan.languages.search :
+        window.siyuan.languages.search + " / " + window.siyuan.languages.addAttr;
     return `<div class="b3-menu__items" style="display: flex;flex-direction: column;flex: 1;">
 <div class="b3-chips" style="max-width: 50vw">
     ${selectedHTML}
-    <input spellcheck="false" placeholder="${escapeAttr(window.siyuan.languages.search)} / ${escapeAttr(window.siyuan.languages.addAttr)}" aria-label="${escapeAttr(window.siyuan.languages.search)} / ${escapeAttr(window.siyuan.languages.addAttr)}">
+    <input spellcheck="false" placeholder="${escapeAttr(searchLabel)}" aria-label="${escapeAttr(searchLabel)}">
 </div>
-<div class="av__select-list" style="flex: 1;overflow: auto;">${filterSelectHTML("", colData.options, selected)}</div>
+${colData.globalID ? `<button class="b3-menu__item" data-type="editGlobalAttribute"><svg class="b3-menu__icon"><use xlink:href="#iconEdit"></use></svg><span class="b3-menu__label">${window.siyuan.languages.globalAttributes}</span></button>` : ""}
+<div class="av__select-list" style="flex: 1;overflow: auto;">${filterSelectHTML("", colData.options, selected, Boolean(colData.globalID))}</div>
 </div>`;
 };
 

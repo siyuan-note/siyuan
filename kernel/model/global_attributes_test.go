@@ -81,6 +81,18 @@ func TestGlobalAttributeBoundCellUsesOneBlockAcrossDatabases(t *testing.T) {
 	if err = av.SaveAttributeView(other); err != nil {
 		t.Fatal(err)
 	}
+	copyID := ast.NewNodeID()
+	if err = DuplicateAttributeViewRow(nil, other.ID, row.BlockID, row.BlockID, copyID); err != nil {
+		t.Fatal(err)
+	}
+	copyView, err := av.ParseAttributeView(other.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	copyValue := copyView.GetValue(field.ID, copyID)
+	if copied := copyView.GetBlockValue(copyID); copied == nil || !copied.IsDetached || copyValue == nil || copyValue.Number == nil || copyValue.Number.Content != 300 {
+		t.Fatalf("detached copy missing the bound number: %+v", copyValue)
+	}
 	alsoBound := row
 	alsoBound.ID, alsoBound.BlockID = ast.NewNodeID(), ast.NewNodeID()
 	other.GetBlockKeyValues().Values = append(other.GetBlockKeyValues().Values, &alsoBound)
@@ -252,7 +264,7 @@ func TestGlobalAttributeImportClonesRelationAndDependentTypes(t *testing.T) {
 	n.SetIALAttr(av.GlobalAttributePrefix+"pin-"+rel.ID, "1")
 	trees := map[string]*parse.Tree{n.ID: f.tree}
 	databases := map[string]string{target: copiedTarget}
-	mapped, err := prepareImportedGlobalAttributes(&archive, f.tree.Box, databases, trees)
+	mapped, err := prepareImportedGlobalAttributes(&archive, f.tree.Box, databases, nil, trees)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -268,6 +280,119 @@ func TestGlobalAttributeImportClonesRelationAndDependentTypes(t *testing.T) {
 	}
 	if av.GlobalAttributeFieldByID(&got, rel.ID).TargetAVID != target || av.GlobalAttributeFieldByID(&got, mapped[rel.ID]).TargetAVID != copiedTarget || !strings.Contains(n.IALAttr(av.GlobalAttributePrefix+mapped[rel.ID]), newRow) {
 		t.Fatal(got, n.KramdownIAL)
+	}
+}
+
+func TestGlobalAttributeDuplicateUsesSavedValuesEvenWhenEmpty(t *testing.T) {
+	field := av.GlobalAttributePrefix + ast.NewNodeID()
+	for _, original := range []string{"", "saved"} {
+		source, copy := treenode.NewParagraph(""), treenode.NewParagraph("")
+		if original != "" {
+			source.SetIALAttr(field, original)
+		}
+		copy.SetIALAttr(field, "stale DOM")
+		ids, _ := json.Marshal(map[string]string{source.ID: copy.ID})
+		op := &Operation{Context: map[string]any{"globalAttributeCopies": string(ids)}}
+		op.restoreInsertedGlobalAttributes(source, copy, "box")
+		if copy.IALAttr(field) != original {
+			t.Fatal("copy retained a stale DOM value")
+		}
+		copy.SetIALAttr(field, "edited copy")
+		source.SetIALAttr(field, "edited source")
+		op.restoreInsertedGlobalAttributes(source, copy, "box")
+		if copy.IALAttr(field) != original {
+			t.Fatal("editing the copy mutated its replay snapshot")
+		}
+	}
+}
+
+func TestGlobalAttributeArchivePreservesPrivateTemplateColumnsAndLegacyAliases(t *testing.T) {
+	f := setupDatabaseBlockTransactionTest(t, true)
+	count := av.NewKey(ast.NewNodeID(), "Count", "", av.KeyTypeNumber)
+	addAttributeViewKey(f.attrView, f.tableView, count, "")
+	template := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Total", Type: "template", Template: ".action{index .id_mod \"" + count.ID + "\"}"}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, template)
+	catalog, err = av.SaveGlobalAttributeCatalog("", catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	shared := &av.Key{ID: template.ID, GlobalID: template.ID, Type: av.KeyTypeTemplate}
+	addAttributeViewKey(f.attrView, f.tableView, shared, count.ID)
+	alias := &av.Key{ID: ast.NewNodeID(), GlobalID: template.ID, Name: "Old alias", Type: av.KeyTypeTemplate}
+	addAttributeViewKey(f.attrView, f.tableView, alias, shared.ID)
+	if err = av.SaveAttributeView(f.attrView); err != nil {
+		t.Fatal(err)
+	}
+	copyID := ast.NewNodeID()
+	if err = duplicateAttributeViewKey(&Operation{AvID: f.attrView.ID, KeyID: template.ID, NextID: copyID}); err != nil {
+		t.Fatal(err)
+	}
+	view, err := av.ParseAttributeView(f.attrView.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	local, err := view.GetKey(copyID)
+	if err != nil || local.GlobalID != "" || local.Name != util.GetDuplicateName(template.Name) || local.Template != template.Template {
+		t.Fatalf("independent column: %+v %v", local, err)
+	}
+	raw, err := json.Marshal(view)
+	if err != nil {
+		t.Fatal(err)
+	}
+	peer := av.NewAttributeView(ast.NewNodeID())
+	relation := &av.Key{ID: ast.NewNodeID(), Type: av.KeyTypeRelation, Relation: &av.Relation{AvID: view.ID}}
+	rollup := &av.Key{ID: ast.NewNodeID(), Type: av.KeyTypeRollup, Rollup: &av.Rollup{
+		RelationKeyID: relation.ID, KeyID: template.ID, Calc: &av.RollupCalc{Operator: av.CalcOperatorCountAll},
+	}}
+	addAttributeViewKey(peer, peer.Views[0], relation, "")
+	addAttributeViewKey(peer, peer.Views[0], rollup, relation.ID)
+	peerData, err := json.Marshal(peer)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dbs := map[string]string{view.ID: ast.NewNodeID(), peer.ID: ast.NewNodeID()}
+	copies, mappings, err := remapImportedDatabases(map[string][]byte{view.ID: raw, peer.ID: peerData}, dbs, nil, &catalog, "", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = importGlobalAttributeCatalog(&catalog, "", dbs, mappings, nil); err != nil {
+		t.Fatal(err)
+	}
+	copied, err := av.ParseAttributeViewData(dbs[view.ID], copies[view.ID])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = sql.ProjectGlobalAttributes(copied, false, ""); err != nil {
+		t.Fatal(err)
+	}
+	ids := mappings[view.ID]
+	copiedPeer, err := av.ParseAttributeViewData(dbs[peer.ID], copies[peer.ID])
+	if err != nil {
+		t.Fatal(err)
+	}
+	importedRollup, err := copiedPeer.GetKey(mappings[peer.ID][rollup.ID])
+	if err != nil || importedRollup.Rollup.KeyID != ids[template.ID] {
+		t.Fatalf("cross-database rollup still points to the original template: %+v %v", importedRollup, err)
+	}
+	if ids[template.ID] == template.ID || ids[count.ID] == count.ID || ids[template.ID] == ids[alias.ID] {
+		t.Fatalf("colliding original or imported columns: %v", ids)
+	}
+	for _, key := range []*av.Key{shared, alias, local} {
+		got, err := copied.GetKey(ids[key.ID])
+		if err != nil || !strings.Contains(got.Template, ids[count.ID]) || key.GlobalID != "" && got.GlobalID != ids[template.ID] {
+			t.Fatalf("imported column %s: %+v %v", key.ID, got, err)
+		}
+	}
+	if err = sql.ProjectGlobalAttributes(view, false, ""); err != nil {
+		t.Fatal(err)
+	}
+	original, err := view.GetKey(template.ID)
+	if err != nil || original.Template != template.Template {
+		t.Fatal("import changed the original template", original, err)
 	}
 }
 
@@ -293,11 +418,21 @@ func TestGlobalAttributeDetachedOptionSurvivesRenameAndNameReuse(t *testing.T) {
 	}
 	row := &av.Value{ID: ast.NewNodeID(), KeyID: field.ID, BlockID: ast.NewNodeID(), Type: av.KeyTypeSelect, MSelect: []*av.ValueSelect{{Content: "Draft", Color: "1"}}}
 	f.attrView.KeyValues = append(f.attrView.KeyValues, &av.KeyValues{Key: &av.Key{ID: field.ID, GlobalID: field.ID, Type: av.KeyTypeSelect}, Values: []*av.Value{row}})
+	legacy := &av.ViewFilter{Column: field.ID, Operator: av.FilterOperatorContains, Value: &av.Value{Type: av.KeyTypeSelect, MSelect: []*av.ValueSelect{{Content: "Draft"}}}}
+	newFilter := &av.ViewFilter{Column: field.ID, Operator: av.FilterOperatorContains, Value: legacy.Value.Clone()}
+	if err = identifyGlobalFilterOptions(f.attrView, []*av.ViewFilter{newFilter}); err != nil {
+		t.Fatal(err)
+	}
+	group := &av.View{Filters: []*av.ViewFilter{{Combination: av.FilterCombinationAnd, Filters: []*av.ViewFilter{legacy, newFilter}}}}
+	f.tableView.Groups = append(f.tableView.Groups, group)
 	if err = sql.ProjectGlobalAttributes(f.attrView, true, ""); err != nil {
 		t.Fatal(err)
 	}
 	if opt := row.MSelect[0]; opt.GlobalOptionID != id || opt.Content != "Ready" || opt.Color != "3" {
 		t.Fatal(opt)
+	}
+	if !row.Filter(legacy, f.attrView, row.BlockID, nil, nil) || row.Filter(newFilter, f.attrView, row.BlockID, nil, nil) {
+		t.Fatalf("renamed and reused names matched the wrong filters: old %+v, new %+v", legacy.Value.MSelect[0], newFilter.Value.MSelect[0])
 	}
 	fresh := &av.Value{Type: av.KeyTypeSelect, MSelect: []*av.ValueSelect{{Content: "Draft"}}}
 	if err = av.ResolveGlobalOptions(fieldInCatalog, fresh, false); err != nil || fresh.MSelect[0].GlobalOptionID == id {

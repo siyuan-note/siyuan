@@ -2287,6 +2287,10 @@ func DuplicateAttributeViewRow(tx *Transaction, avID, previousItemID, srcRowID, 
 		newRowID = ast.NewNodeID()
 	}
 
+	bound, err := boundGlobalValuesForCopy(tx, attrView, []string{srcRowID})
+	if err != nil {
+		return err
+	}
 	now := util.CurrentTimeMillis()
 
 	// 副本使用独立条目身份，完整行级源随文字保留。
@@ -2332,6 +2336,9 @@ func DuplicateAttributeViewRow(tx *Transaction, avID, previousItemID, srcRowID, 
 		}
 
 		srcVal := keyValues.GetValue(srcRowID)
+		if values := bound[srcRowID]; values != nil && keyValues.Key.GlobalID != "" {
+			srcVal = values[keyValues.Key.ID]
+		}
 		if nil == srcVal {
 			continue // 源行该字段无值，跳过
 		}
@@ -2351,7 +2358,7 @@ func DuplicateAttributeViewRow(tx *Transaction, avID, previousItemID, srcRowID, 
 		}
 
 		// 单选/多选选项同步，保证目标属性视图存在对应选项 https://github.com/siyuan-note/siyuan/issues/12475
-		if av.KeyTypeSelect == newVal.Type || av.KeyTypeMSelect == newVal.Type {
+		if keyValues.Key.GlobalID == "" && (av.KeyTypeSelect == newVal.Type || av.KeyTypeMSelect == newVal.Type) {
 			if 0 < len(newVal.MSelect) {
 				for _, valOpt := range newVal.MSelect {
 					if opt := keyValues.Key.GetOption(valOpt.Content); nil == opt {
@@ -6071,6 +6078,9 @@ func SetAttrViewFilters(avID, blockID string, data []any) (err error) {
 	if err = av.ValidateFilterDepth(view.Filters); nil != err {
 		return
 	}
+	if err = identifyGlobalFilterOptions(attrView, view.Filters); err != nil {
+		return
+	}
 
 	err = avSaveView(attrView, blockID)
 	return
@@ -6134,6 +6144,9 @@ func setAttrViewColFilters(avID, blockID, keyID string, data []any, relation boo
 		}
 	}
 	filters, _ = av.PruneInvalidColumnFilters(filters, validColumns)
+	if err = identifyGlobalFilterOptions(destAttrView, filters); err != nil {
+		return
+	}
 	if !hasAttrViewFilterConditions(filters) {
 		filters = nil
 	}
@@ -7162,10 +7175,22 @@ func duplicateAttributeViewKey(operation *Operation) (err error) {
 
 	copyKey := &av.Key{}
 	if err = copier.Copy(copyKey, key); err != nil {
-		logging.LogErrorf("clone key failed: %s", err)
+		return err
+	}
+	if key.GlobalID != "" {
+		catalog, err := av.ReadGlobalAttributeCatalog(attrView.GlobalAttributeStorageBox())
+		if err != nil {
+			return err
+		}
+		field := av.GlobalAttributeFieldByID(&catalog, key.GlobalID)
+		if field == nil {
+			return errors.New("global attribute definition is unavailable")
+		}
+		av.ApplyGlobalAttributeDefinition(copyKey, field)
+		copyKey.GlobalID = ""
 	}
 	copyKey.ID = operation.NextID
-	copyKey.Name = util.GetDuplicateName(key.Name)
+	copyKey.Name = util.GetDuplicateName(copyKey.Name)
 
 	attrView.KeyValues = append(attrView.KeyValues, &av.KeyValues{Key: copyKey})
 

@@ -45,5 +45,12 @@ func setAttrViewConditionalColors(operation *Operation) error {
 		return err
 	}
 	view.ConditionalColors = rules
+	var filters []*av.ViewFilter
+	for _, rule := range rules {
+		filters = append(filters, rule.Filter)
+	}
+	if err = identifyGlobalFilterOptions(attrView, filters); err != nil {
+		return err
+	}
 	return av.SaveAttributeView(attrView)
 }

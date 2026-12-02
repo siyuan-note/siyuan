@@ -5,6 +5,62 @@ import test from "node:test";
 import {compile, Logger} from "sass";
 import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 
+test("saving a global field preserves another draft and its conflict baseline", {skip: !canRunBrowser, timeout: 45000}, async () => {
+    const sources = browserSources(Object.fromEntries(["panel", "catalog", "library"].map(key => [key, join(__dirname, key + ".ts")])));
+    const result = await runBrowserCase(async src => {
+        Object.assign(window, {siyuan: {languages: {save: "Save", addAttr: "Add"}}});
+        const fields = [{id: "cost", name: "Cost", type: "number"}, {id: "phone", name: "Phone", type: "phone"}];
+        const attrs: Record<string, string> = {"g-cost": '{"content":7,"isNotEmpty":true}', "g-phone": '{"content":"555-1"}'};
+        const messages: string[] = [];
+        const modules: Record<string, unknown> = {
+            "../constants": {Constants: {CUSTOM_SY_GLOBAL_PREFIX: "g-", CUSTOM_SY_GLOBAL_TYPES: "types"}},
+            "../util/fetch": {fetchSyncPost: async (path: string) => ({code: 0, data: path.endsWith("getBlockAttrs") ?
+                structuredClone(attrs) : {fields, types: [] as string[]}})},
+            "../dialog/message": {showMessage: (s: string) => messages.push(s)},
+            "../util/escape": {escapeHtmlTextAndAttr: (s: string) => s},
+            "../protyle/wysiwyg/transaction": {transaction: async (_: unknown, [op]: IOperation[]) => {
+                const before = JSON.parse(String(op.context.expectedGlobalAttrs));
+                for (const [name, value] of Object.entries(before)) {
+                    if (attrs[name] !== value) throw new Error("conflict");
+                }
+                Object.assign(attrs, JSON.parse(String(op.data)));
+            }},
+        };
+        const load = (key: string) => {
+            const exports: Record<string, any> = {};
+            new Function("require", "exports", src[key])((id: string) => modules[id] || {}, exports);
+            modules["./" + key] = exports;
+            return exports;
+        };
+        load("catalog");
+        load("library");
+        const panel = load("panel");
+        const host = document.body.appendChild(document.createElement("div"));
+        await panel.renderGlobalPanel(host, "block", {}, false, "box");
+        const control = (field: string) => host.querySelector<HTMLInputElement>(`[aria-label="${field}"] input`);
+        const edit = (field: string, value: string) => {
+            control(field).value = value;
+            control(field).dispatchEvent(new Event("input", {bubbles: true}));
+        };
+        const save = async (field: string) => {
+            host.querySelector<HTMLButtonElement>(`[aria-label="${field}"] button`).click();
+            await new Promise(resolve => setTimeout(resolve, 0));
+        };
+        const phone = control("Phone");
+        edit("Phone", "555-2");
+        edit("Cost", "8");
+        attrs["g-phone"] = '{"content":"remote edit"}';
+        await save("Cost");
+        if (JSON.parse(attrs["g-cost"]).content !== 8 || control("Phone") !== phone || phone.value !== "555-2") throw new Error("Lost draft");
+        await save("Phone");
+        if (!messages[0]?.includes("conflict") || JSON.parse(attrs["g-phone"]).content !== "remote edit" || phone.value !== "555-2") {
+            throw new Error("Lost conflict baseline");
+        }
+        return "draft-preserved";
+    }, sources, "", {width: 320, height: 568});
+    assert.match(result, /draft-preserved/);
+});
+
 test("mobile global choices show all short-list options and scroll longer lists", {skip: !canRunBrowser, timeout: 45000}, async () => {
     const sources = browserSources({panel: join(__dirname, "panel.ts"), library: join(__dirname, "library.ts")});
     const css = compile(join(__dirname, "../assets/scss/mobile.scss"), {logger: Logger.silent}).css;

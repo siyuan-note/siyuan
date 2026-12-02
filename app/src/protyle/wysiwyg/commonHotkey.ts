@@ -397,6 +397,7 @@ export const duplicateBlock = async (nodeElements: Element[], protyle: IProtyle)
         doOperations.push({
             action: "insert",
             data: tempElement.outerHTML,
+            context: {globalAttributeCopies: JSON.stringify(Object.fromEntries(copiedIDs))},
             id: newId,
             previousID: lastElement.getAttribute("data-node-id"),
         });
@@ -433,7 +434,8 @@ export const duplicateBlock = async (nodeElements: Element[], protyle: IProtyle)
                 remapListMindmapIDs(childItem, foldedIDs);
                 doOperations.push({
                     context: {
-                        ignoreProcess: "true"
+                        ignoreProcess: "true",
+                        globalAttributeCopies: JSON.stringify(Object.fromEntries(foldedIDs)),
                     },
                     action: "insert",
                     data: childItem.outerHTML,

@@ -108,6 +108,27 @@ func ResolveGlobalOption(field *apicontract.GlobalAttributeField, selected *Valu
 	return true
 }
 
+func (view *AttributeView) ResolveGlobalFilterOptions(catalog *apicontract.GlobalAttributeCatalog, filters []*ViewFilter, legacy bool) {
+	for _, filter := range filters {
+		if filter == nil {
+			continue
+		}
+		view.ResolveGlobalFilterOptions(catalog, filter.Filters, legacy)
+		if filter.Value == nil || len(filter.Value.MSelect) == 0 {
+			continue
+		}
+		key, _ := view.GetKey(filter.Column)
+		if key == nil || key.GlobalID == "" {
+			continue
+		}
+		if field := GlobalAttributeFieldByID(catalog, key.GlobalID); field != nil {
+			for _, selected := range filter.Value.MSelect {
+				ResolveGlobalOption(field, selected, legacy)
+			}
+		}
+	}
+}
+
 func ResolveGlobalOptions(field *apicontract.GlobalAttributeField, value *Value, legacy bool) error {
 	if value == nil || value.Type != KeyTypeSelect && value.Type != KeyTypeMSelect {
 		return nil

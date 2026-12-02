@@ -65,6 +65,7 @@ export const duplicateCol = (options: {
         }
     });
     newColData.name = duplicateNameAddOne(newColData.name);
+    delete newColData.globalID;
     newColData.id = Lute.NewNodeID();
     const newUpdated = dayjs().format("YYYYMMDDHHmmss");
     const blockId = options.blockElement.getAttribute("data-node-id");

@@ -273,6 +273,12 @@ export class Protyle {
                             }
                             break;
                         case "globalAttributeCatalogChanged":
+                            if (data.data && data.data.box !== (isEncryptedBox(this.protyle.notebookId) ? this.protyle.notebookId : "")) {
+                                break;
+                            }
+                            if (data.data?.refreshDOM && this.protyle.block.rootID) {
+                                reloadDocument(this.protyle.block.rootID);
+                            }
                             this.protyle.wysiwyg.element.querySelectorAll<HTMLElement>(".av[data-av-id]").forEach(item => {
                                 item.removeAttribute("data-render");
                                 avRender(item, this.protyle, undefined, true, undefined, true);

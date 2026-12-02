@@ -49,6 +49,35 @@ func TestGlobalAttributeCatalogRevisionAndRecovery(t *testing.T) {
 	}
 }
 
+func TestGlobalAttributeMappedNamesAndLegacyArchives(t *testing.T) {
+	before := util.DataDir
+	util.DataDir = t.TempDir()
+	t.Cleanup(func() { util.DataDir = before })
+	catalog, err := ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"custom-1st", "custom-order_no"} {
+		catalog.Fields = []apicontract.GlobalAttributeField{{ID: ast.NewNodeID(), Name: "Order", Type: "text", Attribute: name}}
+		if _, err = SaveGlobalAttributeCatalog("", catalog); err == nil {
+			t.Fatalf("accepted unusable binding %q", name)
+		}
+	}
+	catalog, err = ImportGlobalAttributeCatalog("", catalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog, err = ReadGlobalAttributeCatalog("")
+	if err != nil || catalog.Fields[0].Attribute != "custom-order_no" {
+		t.Fatalf("legacy catalog: %+v %v", catalog, err)
+	}
+	catalog.Fields[0].Archived = true
+	catalog.Fields = append(catalog.Fields, apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Order", Type: "text", Attribute: "custom-order-1"})
+	if _, err = SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestGlobalAttributeEncryptedCatalogIsolation(t *testing.T) {
 	data, dek, encrypted, unlocked := util.DataDir, AVDEKProvider, AVIsEncryptedBox, AVIsBoxUnlocked
 	acquire, release := AVLockAcquire, AVLockRelease

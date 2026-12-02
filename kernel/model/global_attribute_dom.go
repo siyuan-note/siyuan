@@ -5,6 +5,7 @@
 package model
 
 import (
+	"encoding/json"
 	"maps"
 	"slices"
 	"strings"
@@ -93,17 +94,40 @@ func preserveGlobalAttributes(old, replacement *ast.Node) {
 
 type globalAttributeSnapshot map[string][][]string
 
+// 复制块的 DOM 只包含可见属性。首次插入时从同一文档取值，重做时复用该快照。
+func (op *Operation) restoreInsertedGlobalAttributes(source, inserted *ast.Node, box string) {
+	if copies, ok := op.Context["globalAttributeCopies"].(string); ok && op.restoredGlobalAttributes == nil {
+		var ids map[string]string
+		if err := json.Unmarshal([]byte(copies), &ids); err == nil {
+			snapshot := globalAttributeSnapshot{}
+			ast.Walk(source, func(n *ast.Node, entering bool) ast.WalkStatus {
+				if id := ids[n.ID]; entering && id != "" && n.IsBlock() {
+					snapshot[id] = nil
+					snapshot.collectNode(id, n)
+				}
+				return ast.WalkContinue
+			})
+			op.restoredGlobalAttributes = map[string]globalAttributeSnapshot{box: snapshot}
+		}
+	}
+	op.restoredGlobalAttributes[box].restore(inserted)
+}
+
+func (saved globalAttributeSnapshot) collectNode(id string, n *ast.Node) {
+	for _, p := range n.KramdownIAL {
+		if len(p) == 2 && strings.HasPrefix(p[0], av.GlobalAttributePrefix) {
+			saved[id] = append(saved[id], slices.Clone(p))
+		}
+	}
+}
+
 func (saved globalAttributeSnapshot) collect(old *ast.Node, includeEmpty bool) {
 	ast.Walk(old, func(n *ast.Node, entering bool) ast.WalkStatus {
 		if entering && n.ID != "" {
 			if includeEmpty {
 				saved[n.ID] = nil
 			}
-			for _, p := range n.KramdownIAL {
-				if len(p) == 2 && strings.HasPrefix(p[0], av.GlobalAttributePrefix) {
-					saved[n.ID] = append(saved[n.ID], slices.Clone(p))
-				}
-			}
+			saved.collectNode(n.ID, n)
 		}
 		return ast.WalkContinue
 	})
@@ -116,7 +140,9 @@ func (saved globalAttributeSnapshot) restore(replacement *ast.Node) {
 	ast.Walk(replacement, func(n *ast.Node, entering bool) ast.WalkStatus {
 		if attrs, exists := saved[n.ID]; entering && exists {
 			n.KramdownIAL = slices.DeleteFunc(n.KramdownIAL, func(p []string) bool { return len(p) == 2 && strings.HasPrefix(p[0], av.GlobalAttributePrefix) })
-			n.KramdownIAL = append(n.KramdownIAL, attrs...)
+			for _, pair := range attrs {
+				n.KramdownIAL = append(n.KramdownIAL, slices.Clone(pair))
+			}
 		}
 		return ast.WalkContinue
 	})

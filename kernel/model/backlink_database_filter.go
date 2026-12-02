@@ -215,7 +215,7 @@ func GetBacklinkDatabases(id, keyword, boxID string, containChildren bool, filte
 	keywords := strings.Fields(keyword)
 	for _, block := range blocks {
 		for _, owner := range owners[block.ID] {
-			if !matchBacklinkKeyword(block, keywords) && !matchBacklinkKeyword(owner, keywords) {
+			if !matchBacklinkKeyword(block, keywords, true) && !matchBacklinkKeyword(owner, keywords, true) {
 				continue
 			}
 			for _, avID := range strings.Split(owner.IAL[av.NodeAttrNameAvs], ",") {

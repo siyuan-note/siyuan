@@ -6122,6 +6122,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * 对发布读者禁止读取原始 .sy 文件，文档内容可通过发布文档接口查看。
+     */
     "/api/file/getFile": {
         request: FilePathRequestInput;
         response: Blob | { "code": -1 | -3 | 403 | 404 | 409 | 500 | 503; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -7441,6 +7444,7 @@ export interface APIPOSTRoutes {
      * 多段内容保留在同一列表项内；多次引用共享目标，标签匹配忽略大小写，重复定义引用第一个匹配项。
      * 未定义的脚注不生成块引用，代码和转义的脚注文本保持原样；反链复用块引用索引。
      * 根据编辑器 mathDelimiterCompatibility 设置兼容 \(...\)、\[...\]，默认开启；保存和导出仍使用既有公式格式。
+     * ImportStdMd 仅读取选定文件夹内的文件，单文件导入的相对资源限定在该文件所在目录。
      */
     "/api/import/importStdMd": {
         request: ImportMarkdownRequestInput;
@@ -8032,6 +8036,7 @@ export interface APIPOSTRoutes {
      * 提及数量提示使用可选请求头 X-SiYuan-App-ID 定向；无标识时广播，发布读者不发送提示。
      * 可选 sourceFilter.database 按单个数据库的字段筛选反链及数量，不影响提及或数据库原视图。
      * 发布读者无法访问目标块时返回空列表、空笔记本 ID 和零计数。
+     * GetBacklink2 的发布读者筛选只匹配读者可见的内容。
      */
     "/api/ref/getBacklink2": {
         request: BacklinkListRequestInput;
@@ -8057,6 +8062,7 @@ export interface APIPOSTRoutes {
      * blockSort 为 0（默认）时保持正文顺序，1 按匹配引用的锚文本自然升序，2 为自然降序，其他值回退正文顺序。
      * 条目取首个匹配引用的锚文本并去除首尾空白；排序键相同时保持正文顺序，无锚文本的条目在两个方向均置后。
      * 来源文档内部把整篇文档条目展开为可独立排序的引用，恢复正文顺序时重新合并；排序模式参与上下文版本哈希。
+     * GetBacklinkDoc 对发布读者隐藏备忘内容，反链搜索不匹配备忘。
      */
     "/api/ref/getBacklinkDoc": {
         request: BacklinkDocumentRequestInput;
@@ -8067,6 +8073,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 提及数量提示使用可选请求头 X-SiYuan-App-ID 定向；无标识时广播，发布读者不发送提示。
+     * GetBackmentionDoc 对发布读者隐藏备忘内容，提及搜索不匹配备忘。
      */
     "/api/ref/getBackmentionDoc": {
         request: BackmentionDocumentRequestInput;
@@ -8079,6 +8086,7 @@ export interface APIPOSTRoutes {
      * 数据库条件与列表快照一致，不修改来源数据或原数据库视图。
      * 必需的 snapshot 与最多 20 个属于该快照的块 ids 返回可独立编辑的块正文，保留面包屑和数据库引用信息。
      * 返回前重新检查来源权限并持有加密笔记本请求租约；发布阅读者不能读取加密笔记本。
+     * GetGlobalBacklinkContexts 对发布读者隐藏块备注和行级备注。
      */
     "/api/ref/getGlobalBacklinkContexts": {
         request: GlobalBacklinkContextRequestInput;
@@ -8089,6 +8097,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * sourceFilter.database 在完整结果分页前求值，快照绑定全部筛选条件；原分页、排序和访问检查保持不变。
+     * GetGlobalBacklinks 的发布读者筛选只匹配读者可见的内容。
      */
     "/api/ref/getGlobalBacklinks": {
         request: GlobalBacklinkListRequestInput;
@@ -8550,6 +8559,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 返回的文档面包屑项可附带 documentTitle，name 保留完整路径；标题不受路径分隔符影响。
+     * 发布读者的嵌入块不包含备忘内容。
      */
     "/api/search/getEmbedBlock": {
         request: GetEmbedBlockRequestInput;
@@ -8581,6 +8591,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 返回的文档面包屑项可附带 documentTitle，供客户端按偏好显示独立标题或完整 name 路径。
+     * 发布读者的嵌入块不包含备忘内容。
      */
     "/api/search/searchEmbedBlock": {
         request: SearchEmbedBlockRequestInput;

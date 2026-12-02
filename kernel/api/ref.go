@@ -274,8 +274,10 @@ var getBacklink2 = contractHandler(apicontract.GetBacklink2, func(c *gin.Context
 			if err := validateBacklinkDatabaseRequest(c, sourceFilter, ""); err != nil {
 				return apicontract.Failure[apicontract.BacklinkListData](1, err.Error())
 			}
-			if !isReader || model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, id) {
+			if !isReader {
 				boxID, backlinks, backmentions, linkRefsCount, mentionsCount = model.GetBacklink2InBoxWithOptions(id, keyword, mentionKeyword, sort, mentionSort, containChildren, "", sourceFilter, includeMentions, includeBacklinks, notify)
+			} else if accessible := backlinkPublishAccessChecker(c); accessible(id) {
+				boxID, backlinks, backmentions, linkRefsCount, mentionsCount = model.GetBacklink2ForPublish(id, keyword, mentionKeyword, sort, mentionSort, containChildren, sourceFilter, includeMentions, includeBacklinks, accessible)
 			}
 		}
 	}

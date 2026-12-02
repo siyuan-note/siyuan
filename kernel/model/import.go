@@ -1550,8 +1550,20 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 		return
 	}
 
+	localPath = filepath.Clean(localPath)
+	importFolder := gulu.File.IsDir(localPath)
+	sourceDir := filepath.Dir(localPath)
+	if importFolder {
+		sourceDir = localPath
+	}
+	source, err := os.OpenRoot(sourceDir)
+	if err != nil {
+		return err
+	}
+	defer source.Close()
+
 	spool := &markdownImportSpool{searchLinks: map[string]string{}}
-	if gulu.File.IsDir(localPath) {
+	if importFolder {
 		spool, err = newMarkdownImportSpool()
 		if err != nil {
 			return err
@@ -1576,18 +1588,20 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 	idPaths := map[string]string{}
 	moveIDs := map[string]string{}
 	assetsDone := map[string]string{}
-	if gulu.File.IsDir(localPath) { // 导入文件夹
+	if importFolder {
+		sourceFS := source.FS()
 		targetPaths := map[string]string{}
 		count := 0
 		// md 转换 sy
-		if err = filelock.Walk(localPath, func(currentPath string, d fs.DirEntry, err error) error {
+		if err = fs.WalkDir(sourceFS, ".", func(name string, d fs.DirEntry, err error) error {
 			if err != nil {
 				return err
 			}
-			if d == nil {
+			currentPath := filepath.Join(localPath, filepath.FromSlash(name))
+			if !d.IsDir() && !d.Type().IsRegular() {
 				return nil
 			}
-			if strings.HasPrefix(d.Name(), ".") {
+			if strings.HasPrefix(filepath.Base(currentPath), ".") {
 				if d.IsDir() {
 					return filepath.SkipDir
 				}
@@ -1602,7 +1616,7 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				if "" == existName {
 					baseName := filepath.Base(currentPath)
 					baseName = util.FilterUploadFileName(baseName)
-					data, readErr := os.ReadFile(currentPath)
+					data, readErr := readMarkdownImportFile(source, currentPath)
 					if readErr != nil {
 						logging.LogErrorf("read asset [%s] failed: %s", currentPath, readErr)
 						return nil
@@ -1619,7 +1633,7 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 
 			var tree *parse.Tree
 			var ext string
-			title := d.Name()
+			title := filepath.Base(currentPath)
 			if !d.IsDir() {
 				ext = util.Ext(d.Name())
 				title = strings.TrimSuffix(d.Name(), ext)
@@ -1656,21 +1670,23 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 			}
 
 			if d.IsDir() {
-				if "assets" == d.Name() {
+				if title == "assets" {
 					// 如果是 assets 文件夹则跳过，里面的 Markdown 文件算作资源文件 https://github.com/siyuan-note/siyuan/issues/13817
 					return nil
 				}
 
-				if subMdFiles := util.GetFilePathsByExts(currentPath, []string{".md", ".markdown"}); 1 > len(subMdFiles) {
+				if !markdownImportHasDocuments(sourceFS, name) {
 					// 如果该文件夹中不包含 Markdown 文件则不处理 https://github.com/siyuan-note/siyuan/issues/11567
 					return nil
 				}
 
 				// 如果当前文件夹路径下包含同名的 Markdown 文件，则不创建空文档 https://github.com/siyuan-note/siyuan/issues/13149
-				for _, extension := range []string{".md", ".markdown"} {
-					if gulu.File.IsExist(currentPath + extension) {
-						targetPaths[curRelPath+extension] = targetPath
-						return nil
+				if name != "." {
+					for _, extension := range []string{".md", ".markdown"} {
+						if info, err := source.Lstat(filepath.FromSlash(name) + extension); err == nil && info.Mode().IsRegular() {
+							targetPaths[curRelPath+extension] = targetPath
+							return nil
+						}
 					}
 				}
 
@@ -1685,8 +1701,8 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				return nil
 			}
 
-			data, readErr := os.ReadFile(currentPath)
-			if nil != readErr {
+			data, readErr := readMarkdownImportFile(source, currentPath)
+			if readErr != nil {
 				return readErr
 			}
 
@@ -1765,10 +1781,6 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 					return ast.WalkContinue
 				}
 
-				if !gulu.File.IsExist(absolutePath) {
-					return ast.WalkContinue
-				}
-
 				if strings.HasSuffix(absolutePath, ".md") || strings.HasSuffix(absolutePath, ".markdown") {
 					if !strings.Contains(filepath.ToSlash(absolutePath), "/assets/") {
 						// 链接 .md 文件的情况下只有路径中包含 assets 才算作资源文件，其他情况算作文档链接，后续在 convertMdHyperlinks2WikiLinks 中处理
@@ -1781,9 +1793,11 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				var name string
 				if "" == existName {
 					baseName := filepath.Base(absolutePath)
-					data, readErr := util.ReadUserFile(absolutePath)
+					data, readErr := readMarkdownImportFile(source, absolutePath)
 					if readErr != nil {
-						logging.LogErrorf("read asset [%s] failed: %s", absolutePath, readErr)
+						if !os.IsNotExist(readErr) {
+							logging.LogErrorf("read asset [%s] failed: %s", absolutePath, readErr)
+						}
 						return ast.WalkContinue
 					}
 					name, err = storeAssetForBox(boxID, assetDirPath, util.FilterUploadFileName(baseName), data)
@@ -1810,7 +1824,7 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				}
 				return ast.WalkContinue
 			})
-			rewriteMarkdownHTMLImageAssets(tree, currentDir, boxID, assetDirPath, assetsDone)
+			rewriteMarkdownHTMLImageAssets(tree, source, currentDir, boxID, assetDirPath, assetsDone)
 
 			reassignIDUpdated(tree, id, updated)
 			if err := stageTree(tree, externalPath); err != nil {
@@ -1911,17 +1925,15 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 				return ast.WalkContinue
 			}
 
-			if !gulu.File.IsExist(absolutePath) {
-				return ast.WalkContinue
-			}
-
 			existName := assetsDone[absolutePath]
 			var name string
 			if "" == existName {
 				baseName := filepath.Base(absolutePath)
-				data, readErr := util.ReadUserFile(absolutePath)
+				data, readErr := readMarkdownImportFile(source, absolutePath)
 				if readErr != nil {
-					logging.LogErrorf("read asset [%s] failed: %s", absolutePath, readErr)
+					if !os.IsNotExist(readErr) {
+						logging.LogErrorf("read asset [%s] failed: %s", absolutePath, readErr)
+					}
 					return ast.WalkContinue
 				}
 				name, err = storeAssetForBox(boxID, assetDirPath, util.FilterUploadFileName(baseName), data)
@@ -1948,7 +1960,7 @@ func importFromLocalPath(boxID, localPath string, toPath string, skipRoot bool) 
 			}
 			return ast.WalkContinue
 		})
-		rewriteMarkdownHTMLImageAssets(tree, localPathParentDir, boxID, assetDirPath, assetsDone)
+		rewriteMarkdownHTMLImageAssets(tree, source, localPathParentDir, boxID, assetDirPath, assetsDone)
 
 		reassignIDUpdated(tree, id, updated)
 		// 兜底校验：禁止跨加密边界块引（导入的 Markdown 可能含跨边界引用）

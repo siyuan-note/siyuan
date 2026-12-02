@@ -188,6 +188,38 @@ func assertImportedSYSortValues(t *testing.T, got, want map[string]int) {
 	}
 }
 
+func TestMarkdownImportFileStaysInSource(t *testing.T) {
+	directory := t.TempDir()
+	filename := filepath.Join(directory, "attachment.txt")
+	if err := os.WriteFile(filename, []byte("asset contents"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	source, err := os.OpenRoot(directory)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer source.Close()
+	if data, err := readMarkdownImportFile(source, filename); err != nil || string(data) != "asset contents" {
+		t.Fatalf("regular attachment: %q, %v", data, err)
+	}
+	if _, err := readMarkdownImportFile(source, directory); err == nil {
+		t.Fatal("the source directory is not a regular attachment")
+	}
+	outside := filepath.Join(t.TempDir(), "attachment.txt")
+	if err := os.WriteFile(outside, []byte("another attachment"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := readMarkdownImportFile(source, outside); err == nil {
+		t.Fatal("attachment reads must stay inside the source")
+	}
+	link := filepath.Join(directory, "linked.txt")
+	if err := os.Symlink(outside, link); err != nil {
+		t.Logf("symbolic links unavailable: %v", err)
+	} else if _, err := readMarkdownImportFile(source, link); err == nil {
+		t.Fatal("attachment reads must not follow links outside the source")
+	}
+}
+
 func TestImportFromLocalPathRejectsClosedNotebookBeforeWriting(t *testing.T) {
 	fixture := setupFileOperationTest(t)
 	boxConf := fixture.box.GetConf()

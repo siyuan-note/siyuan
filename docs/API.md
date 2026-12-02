@@ -1728,6 +1728,7 @@ Without a live interactive window, `httpGet` returns `interaction_required` and 
 ### Get file
 
 * `/api/file/getFile`
+* Publish readers can view published documents through the document API. This endpoint returns HTTP 202 with error code 403 for raw `.sy` file requests.
 * Parameters
 
   ``json {

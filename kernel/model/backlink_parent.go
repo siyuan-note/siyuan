@@ -149,19 +149,19 @@ func buildBacklinkParentMappingsForSources(refBlocks []*Block, parentRefParagrap
 }
 
 func matchBacklinkParentMapping(mapping *backlinkParentMapping, refBlocksByID map[string]*Block, keywords []string,
-	boxID string) bool {
-	if matchBacklinkKeyword(mapping.parent, keywords) {
+	boxID string, includeMemos bool) bool {
+	if matchBacklinkKeyword(mapping.parent, keywords, includeMemos) {
 		return true
 	}
 	for refID := range mapping.coveredRefIDs {
-		if refBlock := refBlocksByID[refID]; nil != refBlock && matchBacklinkKeyword(refBlock, keywords) {
+		if refBlock := refBlocksByID[refID]; nil != refBlock && matchBacklinkKeyword(refBlock, keywords, includeMemos) {
 			return true
 		}
 	}
 	if 0 < len(keywords) && ("NodeDocument" == mapping.parent.Type || "NodeHeading" == mapping.parent.Type) {
 		sqlBlocks := sql.GetChildBlocksInBox(mapping.parent.ID, "", -1, boxID)
 		for _, block := range fromSQLBlocks(&sqlBlocks, "", 12) {
-			if nil != block && matchBacklinkKeyword(block, keywords) {
+			if nil != block && matchBacklinkKeyword(block, keywords, includeMemos) {
 				return true
 			}
 		}

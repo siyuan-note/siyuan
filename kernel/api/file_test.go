@@ -167,10 +167,8 @@ func TestGetFileAdminCanFollowAssetsSymlinkOutsideWorkspace(t *testing.T) {
 	}
 }
 
-// TestGetFileReaderCanReadHiddenNotebookFile 验证「仅隐藏」语义：reader 可通过原始文件 API
-// 直接读取显式隐藏（Visible:false）笔记本下的普通文件与 .sy 文档，
-// 隐藏仅控制发布文件树中的列出，不构成访问控制边界。
-func TestGetFileReaderCanReadHiddenNotebookFile(t *testing.T) {
+// 隐藏只影响发布文件树的显示。发布读者可以读取普通文件，原始文档只能由可写角色读取。
+func TestGetFilePublishReadOnlyNotebookFiles(t *testing.T) {
 	previousConf := model.Conf
 	model.Conf = model.NewAppConf()
 	model.Conf.Sync.Store(conf.NewSync())
@@ -191,10 +189,10 @@ func TestGetFileReaderCanReadHiddenNotebookFile(t *testing.T) {
 	if err := os.MkdirAll(boxDir, 0755); err != nil {
 		t.Fatal(err)
 	}
-	canary := []byte("PRIVATE_NOTE_CANARY")
-	names := []string{"private.txt", "20260821000001-hiddoc.sy"}
+	content := []byte("notebook file contents")
+	names := []string{"note.txt", "20260821000001-hiddoc.sy"}
 	for _, name := range names {
-		if err := os.WriteFile(filepath.Join(boxDir, name), canary, 0644); err != nil {
+		if err := os.WriteFile(filepath.Join(boxDir, name), content, 0644); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -212,12 +210,12 @@ func TestGetFileReaderCanReadHiddenNotebookFile(t *testing.T) {
 		context.Request = request
 		getFile(context)
 
-		if recorder.Code != http.StatusOK {
-			t.Fatalf("reader should read file [%s] under hidden notebook, got status %d: %s",
-				name, recorder.Code, recorder.Body.String())
-		}
-		if !strings.Contains(recorder.Body.String(), string(canary)) {
-			t.Fatalf("hidden notebook file [%s] content missing: %s", name, recorder.Body.String())
+		if filepath.Ext(name) == ".sy" {
+			if recorder.Code != http.StatusAccepted || !strings.Contains(recorder.Body.String(), `"code":403`) {
+				t.Fatalf("raw document read should be denied: %d %s", recorder.Code, recorder.Body.String())
+			}
+		} else if recorder.Code != http.StatusOK || recorder.Body.String() != string(content) {
+			t.Fatalf("ordinary file should remain readable: %d %s", recorder.Code, recorder.Body.String())
 		}
 	}
 }

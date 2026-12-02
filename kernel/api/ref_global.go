@@ -14,7 +14,7 @@ import (
 )
 
 func globalBacklinkQuery(c *gin.Context, request apicontract.GlobalBacklinkQuery) (model.GlobalBacklinkQuery, error) {
-	query := model.GlobalBacklinkQuery{ID: request.ID, Notebook: request.Notebook, Keyword: request.Keyword, Sort: request.Sort, ContainChildren: request.ContainChildren, SourceFilter: backlinkSourceFilterModel(request.SourceFilter)}
+	query := model.GlobalBacklinkQuery{ID: request.ID, Notebook: request.Notebook, Keyword: request.Keyword, Sort: request.Sort, ContainChildren: request.ContainChildren, SourceFilter: backlinkSourceFilterModel(request.SourceFilter), ForPublish: model.IsReadOnlyRoleContext(c)}
 	if !ast.IsNodeIDPattern(query.ID) || query.Sort != 1 && query.Sort != 2 {
 		return query, fmt.Errorf("invalid backlink query")
 	}

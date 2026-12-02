@@ -356,6 +356,7 @@ var copyFile = contractHandler(apicontract.CopyFile, func(c *gin.Context, reques
 
 var getFile = contractHandler(apicontract.GetFile, func(c *gin.Context, request apicontract.FilePathRequest) apicontract.Response[apicontract.BinaryContent] {
 	filePath := request.Path
+	readOnly := model.IsReadOnlyRoleContext(c)
 	if !model.IsAdminRoleContext(c) {
 		c.Header("Cache-Control", "private, no-store")
 		if file, handled, err := model.OpenPublishPackageFile(c, filePath); handled {
@@ -363,6 +364,9 @@ var getFile = contractHandler(apicontract.GetFile, func(c *gin.Context, request 
 				return apicontract.Failure[apicontract.BinaryContent](http.StatusForbidden, http.StatusText(http.StatusForbidden))
 			}
 			defer file.Close()
+			if readOnly && strings.EqualFold(filepath.Ext(filePath), ".sy") {
+				return apicontract.Failure[apicontract.BinaryContent](http.StatusForbidden, http.StatusText(http.StatusForbidden))
+			}
 			data, readErr := io.ReadAll(file)
 			if readErr != nil {
 				return apicontract.Failure[apicontract.BinaryContent](http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
@@ -412,9 +416,9 @@ var getFile = contractHandler(apicontract.GetFile, func(c *gin.Context, request 
 		}
 	}
 
-	if model.IsReadOnlyRoleContext(c) {
+	if readOnly {
 		publishAccess := model.GetPublishAccess()
-		if !model.CheckAbsPathAccessableByPublishAccess(c, fileAbsPath, publishAccess) {
+		if strings.EqualFold(filepath.Ext(fileAbsPath), ".sy") || !model.CheckAbsPathAccessableByPublishAccess(c, fileAbsPath, publishAccess) {
 			return apicontract.Failure[apicontract.BinaryContent](http.StatusForbidden, http.StatusText(http.StatusForbidden))
 		}
 	}

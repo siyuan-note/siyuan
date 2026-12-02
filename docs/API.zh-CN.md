@@ -1725,6 +1725,7 @@ if (response.code === 0 && response.data) {
 ### 获取文件
 
 * `/api/file/getFile`
+* 发布读者可通过文档接口查看已发布的文档。使用此接口读取原始 `.sy` 文件时，HTTP 状态为 202，错误码为 403。
 * 参数
 
   ```json

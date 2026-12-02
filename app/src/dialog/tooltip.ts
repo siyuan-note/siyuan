@@ -24,6 +24,11 @@ export const initTooltips = () => {
             return;
         }
         const target = (event.target as Element).closest(".ariaLabel");
+        if (target === tooltipAnchor && target?.classList.contains("b3-tooltips")) {
+            // 同一控件改用 CSS 提示时，不再保留原先的浮层提示。
+            hideTooltip();
+            return;
+        }
         if (target && !target.classList.contains("b3-tooltips")) {
             let message = target.getAttribute("aria-label") || "";
             if (target.getAttribute("data-tooltip-encoding") !== "none") {

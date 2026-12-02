@@ -116,7 +116,7 @@ const createFixture = () => {
     };
 };
 
-test("inline editing only accepts one original block or one cloze paragraph", () => {
+test("single-click editing only accepts one original block or one cloze paragraph", () => {
     const {moduleExports} = createFixture();
     const front = new ElementFixture();
     const sourceBlock = new ElementFixture();
@@ -176,10 +176,31 @@ test("inline edit leaves links, media, form controls and text selections to thei
     target.blocked = false;
     f.setSelected(true);
     assert.equal(click(), false);
+    assert.equal(click({type: "dblclick"}), true);
+    target.blocked = true;
+    assert.equal(click({type: "dblclick"}), false);
+    target.blocked = false;
     f.setSelected(false);
     assert.equal(click({ctrlKey: true}), false);
     assert.equal(click({button: 1}), false);
     assert.equal(click({target: new ElementFixture()}), false);
+});
+
+test("revealed question and answer wrappers resolve to their own source and exclude nested or missing references", () => {
+    const {moduleExports} = createFixture();
+    const model = {source: {sourceType: "multi-line"}, references: ["q", "a"].map(entityID => ({entityID, entityType: "block"}))} as IFlashcardV2RenderModel;
+    const wrapper = (id: string, nested = false, loaded = true) => ({
+        dataset: {flashcardReference: id}, parentElement: {closest: () => nested}, querySelector: () => loaded,
+    });
+    const nodes = [wrapper("q"), wrapper("a"), wrapper("q", true), wrapper("unknown"), wrapper("a", false, false)];
+    const face = {querySelectorAll: () => nodes} as unknown as HTMLElement;
+    const targets = moduleExports.revealedFlashcardSources(model, face);
+    assert.deepEqual(Array.from(targets.values()), ["q", "a"]);
+    model.source.sourceType = "anki";
+    assert.equal(moduleExports.revealedFlashcardSources(model, face).size, 0);
+    const session = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    assert.match(session, /if \(!rendered\.requiresReveal\) \{ enableRevealedSources\(\); \}/);
+    assert.match(session, /if \(complete\) \{[^]*?enableRevealedSources\(\);[^]*?setActionsVisible\(dialog, complete\)/);
 });
 
 test("desktop and mobile keep the edit open until saving succeeds and only resume once", async () => {

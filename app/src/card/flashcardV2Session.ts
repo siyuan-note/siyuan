@@ -26,6 +26,7 @@ import {
     getFlashcardV2InlineEditor,
     isFlashcardV2InlineEditClick,
     openFlashcardV2InlineEditor,
+    revealedFlashcardSources,
 } from "./flashcardV2InlineEditor";
 import {flushMobileSecondaryEditor, flushSecondaryEditorSave, registerMobileSecondaryEditor, unregisterMobileSecondaryEditor} from "../mobile/util/secondaryEditors";
 import {registerEditorSave} from "../protyle/util/editorSave";
@@ -1377,6 +1378,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             let sourcePanel: BlockPanel | undefined;
             let singleBlockSource = false;
             let inlineSource: HTMLElement | undefined;
+            let revealedSources = new Map<HTMLElement, string>();
             let unlockSourcePath: (() => void) | undefined;
             let playbackController: IFlashcardV2PlaybackController | undefined;
             let currentModel: IFlashcardV2RenderModel | undefined;
@@ -1514,6 +1516,14 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             }
             const surface = dialog.element.querySelector<HTMLElement>(".card__v2-session");
             const inlineEditing = () => surface.classList.contains("card__v2-session--editing");
+            const enableRevealedSources = () => {
+                if (window.siyuan.config.readonly || inlineSource) { return; }
+                revealedSources = revealedFlashcardSources(currentModel, surface);
+                revealedSources.forEach((_id, element) => {
+                    element.tabIndex = 0;
+                    element.dataset.flashcardInlineSource = "";
+                });
+            };
             const enableInlineSource = () => {
                 const occlusion = ".card__v2-occlusion";
                 if (inlineSource && !window.siyuan.config.readonly &&
@@ -1577,6 +1587,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 outline.update(sourceBlockID);
                 playbackController = rendered.playbackController;
                 currentModel = rendered.model;
+                if (!rendered.requiresReveal) { enableRevealedSources(); }
                 queue[index].card.flag = rendered.model.card.flag ?? queue[index].card.flag;
                 setFlashcardV2FlagIcon(flagIcon, queue[index].card.flag);
                 pluginEdit = rendered.pluginEdit;
@@ -1634,6 +1645,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 choiceController = undefined;
                 pluginAnswerController = undefined;
                 sourceBlockID = undefined;
+                revealedSources.clear();
                 if (inlineSource) {
                     delete inlineSource.dataset.flashcardInlineSource;
                     inlineSource.removeAttribute("tabindex");
@@ -1666,8 +1678,9 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     refreshCurrent();
                 }
             };
-            const startInlineEdit = () => {
-                if (!inlineSource?.hasAttribute("data-flashcard-inline-source") || !canUseReviewActions() ||
+            const startInlineEdit = (source = inlineSource) => {
+                const id = source === inlineSource ? sourceBlockID : revealedSources.get(source);
+                if (!id || !source?.hasAttribute("data-flashcard-inline-source") || !canUseReviewActions() ||
                     window.siyuan.config.readonly || outlineSourceOpen || sourcePanel) {
                     return false;
                 }
@@ -1675,7 +1688,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 closeFlashcardPathPanels(dialog.element);
                 playbackController?.cancel();
                 openFlashcardV2InlineEditor({
-                    app, surface, blockID: sourceBlockID, mobile, registerEditor: dialog.registerEditor,
+                    app, surface, blockID: id, documentTitle: !!source.querySelector(":scope > [data-document-title]"),
+                    mobile, registerEditor: dialog.registerEditor,
                     resume: () => {
                         refreshEditedSource(generation);
                         dialog.element.focus({preventScroll: true});
@@ -1823,6 +1837,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     unlockSourcePath?.();
                     editSourceButton.disabled = !sourceBlockID;
                     enableInlineSource();
+                    enableRevealedSources();
                     if (!restoringAnswer) {
                         playbackController?.activate("back");
                         emitFlashcardV2Lifecycle(app, "flashcard-review-answer-revealed", {
@@ -2264,6 +2279,12 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
             });
             let movingReview = false;
+            dialog.element.addEventListener("dblclick", (event: MouseEvent) => {
+                const source = (event.target as Element).closest<HTMLElement>("[data-flashcard-reference]");
+                if (revealedSources.has(source) && isFlashcardV2InlineEditClick(event, source) && startInlineEdit(source)) {
+                    event.preventDefault();
+                }
+            });
             dialog.element.addEventListener("click", async (event) => {
                 const target = event.target as HTMLElement;
                 if (inlineEditing()) { return; }
@@ -2622,7 +2643,9 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             });
             dialog.element.addEventListener("keydown", (event: KeyboardEvent) => {
                 if (inlineEditing()) { return; }
-                if (event.key === "Enter" && event.target === inlineSource && !event.repeat && startInlineEdit()) {
+                const editTarget = event.target as HTMLElement;
+                if (event.key === "Enter" && !event.repeat && (editTarget === inlineSource || revealedSources.has(editTarget)) &&
+                    startInlineEdit(editTarget)) {
                     event.preventDefault();
                     event.stopPropagation();
                     return;

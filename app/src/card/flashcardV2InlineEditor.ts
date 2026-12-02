@@ -29,6 +29,22 @@ export const flashcardV2InlineSource = (model: IFlashcardV2RenderModel, frontRef
     }
 };
 
+export const revealedFlashcardSources = (model: IFlashcardV2RenderModel, face: HTMLElement) => {
+    const sources = new Map<HTMLElement, string>();
+    if (model.source.pluginNamespace || model.source.sourceType.startsWith("plugin:") || model.source.sourceType === "anki") {
+        return sources;
+    }
+    const ids = new Set(model.references.filter(ref => ref.entityType === "block").map(ref => ref.entityID));
+    face.querySelectorAll<HTMLElement>("[data-flashcard-front] [data-flashcard-reference], [data-flashcard-answer] [data-flashcard-reference]").forEach(element => {
+        const id = element.dataset.flashcardReference;
+        if (ids.has(id) && !element.parentElement.closest("[data-flashcard-reference]") &&
+            element.querySelector("[data-node-id], [data-document-title]")) {
+            sources.set(element, id);
+        }
+    });
+    return sources;
+};
+
 export const isFlashcardV2InlineEditClick = (event: MouseEvent, source: HTMLElement) => {
     const target = event.target;
     return !event.defaultPrevented && event.button === 0 && !event.shiftKey && !event.altKey &&
@@ -36,7 +52,7 @@ export const isFlashcardV2InlineEditClick = (event: MouseEvent, source: HTMLElem
         !target.closest("a, button, input, select, textarea, [role=button], [role=link], [contenteditable=true], " +
             "[data-type~=a], [data-type~=block-ref], [data-type~=file-annotation-ref], [data-popover-readonly], " +
             ".img, img, audio, video, iframe, .protyle-action, .av") &&
-        (window.getSelection()?.isCollapsed ?? true);
+        (event.type === "dblclick" || (window.getSelection()?.isCollapsed ?? true));
 };
 
 interface IFlashcardV2InlineEditor {
@@ -53,6 +69,7 @@ export const openFlashcardV2InlineEditor = (options: {
     app: App,
     surface: HTMLElement,
     blockID: string,
+    documentTitle?: boolean,
     mobile: boolean,
     registerEditor?: (editor: Protyle) => (() => void) | undefined,
     resume: () => void,
@@ -77,7 +94,7 @@ export const openFlashcardV2InlineEditor = (options: {
     const editor = new Protyle(options.app, mount, {
         blockId: options.blockID,
         action: [Constants.CB_GET_ALL, Constants.CB_GET_FOCUS],
-        render: {gutter: true, breadcrumb: false, title: false, background: false, scroll: false},
+        render: {gutter: true, breadcrumb: false, title: !!options.documentTitle, background: false, scroll: false},
         typewriterMode: false,
         click: {preventInsetEmptyBlock: true},
     });

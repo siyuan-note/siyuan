@@ -1974,7 +1974,8 @@
 
   > label {
     display: grid;
-    flex: 1 1 10rem;
+    flex: 0 1 auto;
+    max-inline-size: 18rem;
     gap: 4px;
     min-width: 0;
   }
@@ -2018,8 +2019,16 @@
   }
 }
 
-.card__stats-range [aria-pressed="true"] {
-  background: var(--b3-list-hover);
+.card__stats-range {
+  padding: 2px;
+  border-radius: var(--b3-border-radius);
+  background: var(--b3-theme-surface);
+
+  [aria-pressed="true"] {
+    background: var(--b3-theme-background);
+    color: var(--b3-theme-on-background);
+    box-shadow: var(--b3-point-shadow);
+  }
 }
 
 .card__stats-tabs {
@@ -2081,7 +2090,8 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 
   > div {
-    gap: 8px;
+    align-content: start;
+    gap: 6px;
     padding: 14px;
     border: 1px solid var(--b3-border-color);
     border-radius: var(--b3-border-radius);
@@ -2130,12 +2140,16 @@
 }
 
 .card__stats-snapshot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
   margin-block-start: 12px;
   padding: 12px 14px;
   border: 1px solid var(--b3-border-color);
   border-radius: var(--b3-border-radius);
   h3 {
-    margin: 0 0 8px;
+    margin: 0;
     font-size: 1em;
   }
 }
@@ -2341,40 +2355,10 @@
   background: var(--b3-theme-background);
 }
 
-.card__v2-management[data-card-layout="gallery"] {
-  .card__v2-management-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
-    align-content: start;
+@container flashcard-statistics (max-width: 720px) {
+  .card__stats-snapshot {
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-    padding: 8px;
-  }
-
-  .card__v2-managed-header {
-    display: none;
-  }
-
-  .card__v2-managed-source,
-  .card__empty {
-    grid-column: 1 / -1;
-  }
-
-  .card__v2-managed-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-rows: auto minmax(4.5em, 1fr);
-    align-items: start;
-    align-content: start;
-    gap: 6px;
-    margin: 0;
-    padding: 8px 10px;
-    border: 1px solid var(--b3-border-color);
-    border-radius: var(--b3-border-radius);
-
-    > .card__v2-managed-main {
-      grid-area: 2 / 1 / 3 / -1;
-      min-width: 0;
-    }
   }
 }
 
@@ -2414,7 +2398,8 @@
   }
 
   .card__stats-toolbar > label {
-    flex-basis: min(100%, 8rem);
+    flex: 1 1 min(100%, 8rem);
+    max-inline-size: none;
   }
 }
 

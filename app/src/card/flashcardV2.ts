@@ -1040,10 +1040,11 @@ const managedCardMetrics = (state: IFlashcardSearchResult["reviewState"]) => {
     const date = new Date(state.due);
     const due = state.due > 0 && Number.isFinite(date.getTime()) ? date : undefined;
     const dayNumber = (local: Date) => Date.UTC(local.getFullYear(), local.getMonth(), local.getDate()) / 86400000;
-    const relative = due ? new Intl.RelativeTimeFormat(undefined, {numeric: "auto"}).format(dayNumber(due) - dayNumber(new Date()), "day") : "—";
+    const days = due ? dayNumber(due) - dayNumber(new Date()) : undefined;
+    const relative = due ? new Intl.RelativeTimeFormat(undefined, {numeric: "auto"}).format(days, "day") : "—";
     const metric = (value: number) => Number.isFinite(value) ? value.toLocaleString(undefined, {maximumFractionDigits: 2}) : "—";
     return `<span class="card__v2-managed-metrics">
-<span data-management-cell="due"${due && due.getTime() <= Date.now() ? ' class="ft__error"' : ""}>${due ? `<time datetime="${due.toISOString()}" title="${escapeAttr(due.toLocaleString())}">${escapeHtml(relative)}</time>` : "—"}</span>
+<span data-management-cell="due"${days < 0 ? ' class="ft__error"' : days === 0 ? " data-due-today" : ""}>${due ? `<time datetime="${due.toISOString()}" title="${escapeAttr(due.toLocaleString())}">${escapeHtml(relative)}</time>` : "—"}</span>
 <span data-management-cell="reps">${metric(state.reps)}</span><span data-management-cell="interval">${metric(state.scheduledDays)}</span>
 <span data-management-cell="difficulty">${metric(state.difficulty)}</span><span data-management-cell="stability">${metric(state.stability)}</span>
 </span>`;
@@ -1110,7 +1111,8 @@ const renderManagedCard = (result: IFlashcardSearchResult, reviewSetID = "",
     const groupedTitle = ["cloze", "image-occlusion"].includes(result.sourceType) ?
         type :
         `${type} ${variant || position + 1}`;
-    const title = result.sourceTitle || result.sourceBlockID || result.card.id;
+    const title = result.sourceTitle?.replaceAll(Constants.ZWSP, "").trim() ||
+        (result.sourceType === "image-occlusion" ? type : result.sourceBlockID || result.card.id);
     const statuses = [reviewStateLabel(result.reviewState.state)];
     if (result.card.editLater) {
         statuses.push(window.siyuan.languages.flashcardPendingEdits);
@@ -1129,7 +1131,7 @@ const renderManagedCard = (result: IFlashcardSearchResult, reviewSetID = "",
     if (generationLabels[result.card.generationStatus]) {
         statuses.push(generationLabels[result.card.generationStatus]);
     }
-    const tags = (result.cardTagIDs || []).map(id => tagNames.get(id)).filter(Boolean).join(" · ");
+    const tags = (result.cardTagIDs || []).map(id => tagNames.get(id)).filter(Boolean);
     return `<li class="b3-list-item b3-list-item--narrow b3-list-item--hide-action card__v2-managed-card${result.card.editLater ? " card__v2-managed-card--edit-later" : ""}" data-id="${escapeAttr(result.card.id)}" data-flag="${result.card.flag}"${selectedCardIDs.has(result.card.id) ? " data-selected" : ""}>
 <span class="card__v2-managed-leading">
 <input data-type="selectCard" aria-label="${escapeAttr(grouped ? groupedTitle : title)}" type="checkbox"${selectedCardIDs.has(result.card.id) ? " checked" : ""}>
@@ -1140,12 +1142,12 @@ const renderManagedCard = (result: IFlashcardSearchResult, reviewSetID = "",
 <button data-type="preview" data-card-front${result.sourceBlockID ? " data-can-preview-source" : ""} class="card__v2-managed-title" aria-label="${escapeAttr(`${window.siyuan.languages.flashcardPreview} - ${title}`)}">${escapeHtml(title)}</button>
 <span data-card-back class="card__v2-managed-summary"></span>
 </span>
-<span class="card__v2-managed-details"><span data-card-kind data-management-cell="kind">${escapeHtml(grouped ? groupedTitle : `${type} ${variant}`.trim())}</span><span class="card__manage-row-status" data-management-cell="status">${statuses.map(status => `<span class="card__v2-managed-badge">${escapeHtml(status)}</span>`).join("")}</span><span class="card__manage-compact-detail">${window.siyuan.languages.flashcardReviews} ${result.reviewState.reps}</span>${result.effectivePriority === "unset" ? "" : `<span class="card__manage-compact-detail">${escapeHtml(priorityLabel(result.effectivePriority))}</span>`}</span>
 ${result.card.editLater?.note ? `<span class="card__v2-edit-later-note ft__on-surface">${escapeHtml(result.card.editLater.note)}</span>` : ""}
 ${result.card.editLater ? `<span class="card__v2-edit-later-tools">${result.sourceBlockID ? `<button data-type="editCard" class="b3-button b3-button--outline"><svg><use xlink:href="#iconEdit"></use></svg>${window.siyuan.languages.edit}</button>` : ""}<button data-type="editLater" class="b3-button b3-button--text">${window.siyuan.languages.flashcardEditLaterComplete}</button></span>` : ""}
 </span>
+<span class="card__v2-managed-details"><span data-card-kind data-management-cell="kind">${escapeHtml(grouped ? groupedTitle : `${type} ${variant}`.trim())}</span><span class="card__manage-row-status" data-management-cell="status" data-review-state="${escapeAttr(result.reviewState.state)}">${statuses.map(status => `<span class="card__v2-managed-badge">${escapeHtml(status)}</span>`).join("")}</span><span class="card__manage-compact-detail">${window.siyuan.languages.flashcardReviews} ${result.reviewState.reps}</span>${result.effectivePriority === "unset" ? "" : `<span class="card__manage-compact-detail">${escapeHtml(priorityLabel(result.effectivePriority))}</span>`}</span>
 ${managedCardMetrics(result.reviewState)}
-<span class="card__manage-row-tags" data-management-cell="tags" title="${escapeAttr(tags)}">${escapeHtml(tags || "—")}</span>
+<span class="card__manage-row-tags" data-management-cell="tags" title="${escapeAttr(tags.join(" · "))}">${tags.length ? tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("") : "—"}</span>
 ${result.sourceType === "qa" ? `<span data-type="direction" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardDirectionSettings}"><svg><use xlink:href="#iconBoth"></use></svg></span>` : ""}
 <span data-type="preset" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardPreset}"><svg><use xlink:href="#iconSettings"></use></svg></span>
 <span data-type="priority" class="fn__none"></span>
@@ -2553,16 +2555,25 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 });
                 void loadFlashcardManagementText(visible, listenerOptions.signal, (id, text) => {
                     const row = list.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`);
-                    for (const [key, value] of Object.entries(text)) {
-                        const cell = row?.querySelector<HTMLElement>(`[data-card-${key}]`);
-                        if (cell && value) {
-                            cell.textContent = value;
-                            cell.title = value;
-                            if (key === "front") {
-                                updatePreviewLabel(cell);
-                            }
-                        }
+                    if (!row) { return; }
+                    const front = row.querySelector<HTMLButtonElement>("[data-card-front]");
+                    if (text.front) {
+                        front.textContent = text.front;
+                        front.title = text.front;
+                        updatePreviewLabel(front);
                     }
+                    if (text.thumbnail) {
+                        const image = document.createElement("img");
+                        image.className = "card__manage-thumbnail";
+                        image.alt = "";
+                        image.loading = "lazy";
+                        image.addEventListener("error", () => image.remove(), {once: true});
+                        image.src = text.thumbnail;
+                        front.prepend(image);
+                    }
+                    const back = row.querySelector<HTMLElement>("[data-card-back]");
+                    back.textContent = text.back || "";
+                    back.title = back.textContent;
                 });
             }, {root: list, rootMargin: "80px"});
             list.querySelectorAll(".card__v2-managed-card").forEach(row => observer.observe(row));

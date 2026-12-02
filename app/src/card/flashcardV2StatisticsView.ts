@@ -38,6 +38,7 @@ interface IStatisticsChart {
     title: string;
     labels?: string[];
     donut?: boolean;
+    dateAxis?: boolean;
     series?: IStatisticsSeries[];
     calendar?: {start: string; end: string; data: [string, number][]};
     detail?: (index: number) => string;
@@ -172,7 +173,7 @@ const studyChart = (stats: FlashcardV2StatisticsResult, options: IStatisticsView
             [lang.flashcardTotalReviewDuration, duration(point.durationKnown ? point.duration : undefined)],
         ]);
     };
-    return {title: lang.flashcardStatisticsStudy, labels: starts.map(start => dateText(start, options.offsetMinutes)),
+    return {title: lang.flashcardStatisticsStudy, dateAxis: true, labels: starts.map(start => dateText(start, options.offsetMinutes)),
         series, detail, selectedIndex: starts.length - 1};
 };
 
@@ -234,7 +235,7 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
             const data = new Map((dashboard?.durability ?? []).map(point =>
                 [statisticsBucketStart(point.start, options.durabilityGranularity, options.offsetMinutes), point]));
             const points = starts.map(start => data.get(start));
-            return {charts: [{title: lang.flashcardStatisticsDurability, labels: starts.map(date),
+            return {charts: [{title: lang.flashcardStatisticsDurability, dateAxis: true, labels: starts.map(date),
                 series: (["learned", "days10", "days30", "days60", "days90"] as const).map((key, i) => ({
                     name: key === "learned" ? lang.flashcardReviewedCards : `≥ ${statisticsDayLabel(Number(key.slice(4)))}`,
                     data: points.map(point => point?.[key] ?? 0), color: i, type: "line",
@@ -242,7 +243,7 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
         }
         case "forecast": {
             const future = (stats.futureDue ?? []).slice(0, options.forecastDays);
-            return {charts: [{title: lang.flashcardUpcomingReviews, labels: future.map(point => date(point.start)),
+            return {charts: [{title: lang.flashcardUpcomingReviews, dateAxis: true, labels: future.map(point => date(point.start)),
                 series: [{name: lang.flashcardUpcomingReviews, data: future.map(point => point.cards), color: 0, stack: "due"},
                     {name: lang.flashcardStatisticsOverdue, data: future.map((_, i) => i === 0 ? dashboard?.pastDue ?? 0 : 0),
                         color: 4, stack: "due"}]}],
@@ -256,7 +257,7 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
             return {charts: [{title: lang.flashcardStatisticsCalendar, calendar: {
                 start: dateKey(start, options.offsetMinutes), end: dateKey(end, options.offsetMinutes),
                 data: calendar.map(point => [dateKey(point.start, options.offsetMinutes), point.reviews]),
-            }}, {title: lang.flashcardReviews, labels: (stats.series ?? []).map(point => date(point.start)),
+            }}, {title: lang.flashcardReviews, dateAxis: true, labels: (stats.series ?? []).map(point => date(point.start)),
                 series: [{name: lang.flashcardReviews, data: (stats.series ?? []).map(point => point.reviews), color: 0}]}]};
         }
         case "distribution": {
@@ -289,7 +290,7 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
                 series: [{name: lang.flashcardReviews, color: 0, data: hours.map(hour => hour.reviews)},
                     {name: lang.flashcardAccuracy, color: 2, data: hours.map(hour => percentValue(hour.retention)),
                         type: "line", percent: true}]},
-            {title: lang.flashcardStatsCreated, labels: created.map(point => date(point.start)),
+            {title: lang.flashcardStatsCreated, dateAxis: true, labels: created.map(point => date(point.start)),
                 series: [{name: lang.flashcardStatsCreated, color: 2, data: created.map(point => point.cards)}]}],
             details: renderRetentionByInterval(stats, metricGrid([
                 [lang.flashcardReviewedCards, stats.history.uniqueCards],
@@ -347,15 +348,21 @@ export const statisticsChartOption = (element: HTMLElement, chart: IStatisticsCh
             series: [{type: "pie", radius: ["48%", "72%"], center: ["50%", "44%"], label: {show: false},
                 data: chart.labels.map((name, i) => ({name, value: chart.series[0].data[i]}))}]};
     }
-    const dense = chart.labels.length > 14;
+    const denseDates = chart.dateAxis && chart.labels.length > 14;
+    const dateInterval = (index: number) => {
+        const capacity = Math.max(2, Math.floor((element.clientWidth - 100) / 42));
+        const step = Math.ceil(chart.labels.length / capacity);
+        return index % step === 0;
+    };
     const primaryPercent = chart.series.every(series => series.percent);
     const secondary = !primaryPercent && chart.series.some(series => series.percent);
     const axis = (asPercent: boolean) => ({type: "value", max: asPercent ? 100 : undefined, minInterval: 1,
         axisLabel: {color: colors[1], formatter: asPercent ? "{value}%" : "{value}"},
         splitLine: {lineStyle: {color: border}}});
-    return {...common, grid: {top: 40, right: secondary ? 56 : 24, bottom: dense ? 68 : 28, left: 52},
+    return {...common, grid: {top: 40, right: secondary ? 56 : 24, bottom: denseDates ? 72 : 32, left: 52},
         legend: chart.series.length > 1 ? {type: "scroll", top: 8, textStyle: {color: colors[1]}} : undefined,
-        xAxis: {type: "category", data: chart.labels, axisLabel: {color: colors[1], rotate: dense ? 90 : 0, hideOverlap: true},
+        xAxis: {type: "category", data: chart.labels, axisLabel: {color: colors[1], rotate: denseDates ? 90 : 0,
+            interval: denseDates ? dateInterval : "auto", hideOverlap: true},
             axisLine: {lineStyle: {color: border}}},
         yAxis: secondary ? [axis(false), {...axis(true), splitLine: {show: false}}] : [axis(primaryPercent)],
         series: chart.series.map(series => ({name: series.name, data: series.data,

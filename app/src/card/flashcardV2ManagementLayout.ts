@@ -3,14 +3,14 @@ import {escapeAttr, escapeHtml} from "../util/escape";
 export const flashcardManagementColumns = [
     {key: "flag", label: "flashcardFlag", width: 42, min: 38},
     {key: "front", label: "flashcardManagementQA", width: 220, min: 220, flexible: true},
-    {key: "status", label: "cardStatus", width: 88, min: 62},
+    {key: "status", label: "cardStatus", width: 110, min: 62},
     {key: "due", label: "flashcardDueCard", width: 86, min: 60, sortable: true},
-    {key: "kind", label: "type", width: 72, min: 60},
+    {key: "kind", label: "type", width: 100, min: 60},
     {key: "reps", label: "flashcardReviews", width: 58, min: 50, sortable: true},
     {key: "interval", label: "flashcardInterval", width: 58, min: 48, sortable: true},
     {key: "difficulty", label: "flashcardDifficulty", width: 65, min: 50, sortable: true},
     {key: "stability", label: "flashcardStability", width: 66, min: 54, sortable: true},
-    {key: "tags", label: "tag", width: 120, min: 78},
+    {key: "tags", label: "tag", width: 150, min: 78},
 ] as const;
 
 type TColumn = typeof flashcardManagementColumns[number];

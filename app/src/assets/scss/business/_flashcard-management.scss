@@ -63,8 +63,36 @@
     gap: 2px;
   }
 
+  .card__manage-flags {
+    display: grid;
+    gap: 2px;
+  }
+
+  .card__manage-decks button,
+  .card__manage-flags button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-inline-size: 0;
+
+    > span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    > small {
+      margin-inline-start: auto;
+      flex: none;
+      color: var(--b3-theme-on-surface);
+      font-size: var(--b3-font-size-small);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
   [data-type="stateShortcut"],
   [data-type="managementDeck"],
+  [data-type="managementFlagFilter"],
   .card__manage-tag {
     justify-content: flex-start;
     color: var(--b3-theme-on-surface);
@@ -338,6 +366,8 @@
       display: grid;
       grid-template-columns: var(--flashcard-management-columns);
       inline-size: max(100%, var(--flashcard-management-width));
+      padding-inline: 6px;
+      margin-inline: 0;
     }
 
     .card__v2-managed-header {
@@ -349,8 +379,20 @@
 
     .card__v2-managed-header > [data-management-column] {
       position: relative;
-      padding-inline-end: 8px;
       cursor: grab;
+
+      > [data-type="sortColumn"] {
+        inline-size: 100%;
+        justify-content: flex-start;
+        padding-inline: 0;
+        gap: 2px;
+        color: inherit;
+
+        &[aria-pressed="true"] {
+          color: var(--b3-theme-primary);
+          font-weight: 600;
+        }
+      }
     }
 
     .card__v2-managed-card {
@@ -393,7 +435,17 @@
       [data-management-cell="#{$column}"] {
         text-align: end;
         font-variant-numeric: tabular-nums;
+
+        > [data-type="sortColumn"] {
+          flex-direction: row-reverse;
+        }
       }
+    }
+
+    .card__v2-managed-header,
+    .card__v2-managed-metrics > span,
+    [data-card-kind] {
+      font-size: var(--b3-font-size-small);
     }
 
     .card__manage-row-tags {
@@ -501,12 +553,11 @@
   justify-content: flex-start;
 }
 
-.card__manage-flags {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
 @container flashcard-management (max-width: 720px) {
+  .card__manage-sidebar .card__manage-flags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .card__manage-toolbar-secondary {
     flex-basis: 100%;
     justify-content: flex-start;

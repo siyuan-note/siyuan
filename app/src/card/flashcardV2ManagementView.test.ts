@@ -470,7 +470,7 @@ const managementRenderers = () => {
         flashcardManagementColumns,
         Constants: {ZWSP: "\u200b"},
         flashcardV2SourceTypeLabels: () => ({qa: "Q&A", "image-occlusion": "Image occlusion"}),
-        reviewStateLabel: () => "New",
+        managementReviewStateLabel: () => "New",
         flashcardV2FlagLabel: () => "Red",
         flashcardV2FlagIcon: () => "iconFlagFilled",
         flashcardFlagStyle: () => "",
@@ -548,7 +548,8 @@ test("tag tree opens selected ancestors and includes orphaned or cyclic legacy t
 test("management gallery reserves its footer and the table keeps status badges in their column", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
-    const [, renderCards] = managementRenderers();
+    const [renderHeader, renderCards] = managementRenderers();
+    const header = renderHeader(false, {sortBy: "reps", sortDescending: false}, normalizeFlashcardManagementColumns(undefined));
     const state = {state: "review", suspended: true, due: Date.now(), reps: 2, scheduledDays: 3};
     const base = {card: {id: "qa", sourceID: "a", variantKey: "forward"}, sourceType: "qa",
         sourceTitle: "A long question about spaced repetition ".repeat(8), reviewState: state, effectivePriority: "unset"};
@@ -561,7 +562,7 @@ test("management gallery reserves its footer and the table keeps status badges i
         management.className = "card__v2-management";
         management.style.height = "500px";
         management.innerHTML = '<div class="card__manage-results"><ul class="b3-list fn__flex-1 card__v2-management-list">' +
-            data.rows.repeat(12) + "</ul></div>";
+            data.header + data.rows.repeat(12) + "</ul></div>";
         management.querySelector<HTMLElement>("ul").style.height = "360px";
         const row = management.querySelector<HTMLElement>('[data-id="qa"]');
         row.querySelector("[data-card-back]").textContent = "A long answer with explanations. ".repeat(14);
@@ -582,17 +583,35 @@ test("management gallery reserves its footer and the table keeps status badges i
             }
         }
         management.dataset.cardLayout = "table";
-        row.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px repeat(5, 64px) 72px");
+        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px repeat(5, 64px) 72px");
         ["flag", "front", "status", "due", "kind", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
-            row.style.setProperty("--flashcard-column-" + key, String(i + 2)));
-        row.style.setProperty("--flashcard-management-width", "820px");
+            management.style.setProperty("--flashcard-column-" + key, String(i + 2)));
+        management.style.setProperty("--flashcard-management-width", "820px");
         row.getBoundingClientRect();
         const due = bounds('[data-management-cell="due"]');
         for (const badge of row.querySelectorAll(".card__v2-managed-badge")) {
             if (badge.getBoundingClientRect().right > due.left) { throw new Error("Status extends into the due date"); }
         }
+        const header = management.querySelector(".card__v2-managed-header");
+        for (const key of ["kind", "due", "reps", "interval", "difficulty", "stability"]) {
+            const selector = '[data-management-cell="' + key + '"]';
+            const cell = bounds(selector);
+            const heading = header.querySelector(selector).getBoundingClientRect();
+            if (Math.abs(heading.left - cell.left) > 1 || Math.abs(heading.right - cell.right) > 1) {
+                throw new Error("Header and data cell do not align for " + key);
+            }
+        }
+        const edge = (node: Node) => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getBoundingClientRect().right;
+        };
+        if (Math.abs(edge(header.querySelector('[data-sort-key="reps"]').firstChild) -
+            edge(row.querySelector('[data-management-cell="reps"]').firstChild)) > 1) {
+            throw new Error("Sort indicator displaces the numeric header");
+        }
         return "Layout verified";
-    }, {rows, mobileCSS: styles("mobile")}, styles("base"));
+    }, {header, rows, mobileCSS: styles("mobile")}, styles("base"));
     assert.match(result, /Layout verified/);
 });
 

@@ -20,8 +20,8 @@ export type TStatisticsGranularity = "day" | "week" | "month";
 const dayMS = 86400000;
 const ratings = ["easy", "good", "hard", "again"] as const;
 const ratingColors = [2, 0, 3, 4];
-const reviewColors = ["--b3-theme-primary", "--b3-theme-on-surface", "--b3-card-success-color",
-    "--b3-card-warning-color", "--b3-card-error-color"];
+const chartColors = ["--b3-font-color10", "--b3-card-info-color", "--b3-theme-success", "--b3-theme-secondary",
+    "--b3-theme-error", "--b3-font-color9", "--b3-graph-heading-point", "--b3-font-color12", "--b3-theme-on-surface"];
 const referenceRecall = [100, 34, 28, 25, 25, 25, 25, 25, 25, 25, 25, 25, 24, 24, 24, 22, 21, 17, 15, 12, 4];
 
 interface IStatisticsSeries {
@@ -328,23 +328,24 @@ ${labels.map((label, i) => `<tr><th scope="row">${escapeHtml(label)}</th>${serie
 
 export const statisticsChartOption = (element: HTMLElement, chart: IStatisticsChart) => {
     const style = getComputedStyle(element);
-    const colors = reviewColors.map(name => style.getPropertyValue(name).trim());
+    const ink = style.getPropertyValue("--b3-theme-on-surface").trim();
+    const colors = chartColors.map(name => style.getPropertyValue(name).trim());
     const border = style.getPropertyValue("--b3-border-color").trim();
     const locale = new Intl.Locale(document.documentElement.lang || navigator.language).language;
-    const common = {animation: false, backgroundColor: "transparent", textStyle: {color: colors[1], fontFamily: style.fontFamily},
+    const common = {animation: false, color: colors, backgroundColor: "transparent", textStyle: {color: ink, fontFamily: style.fontFamily},
         tooltip: {trigger: chart.calendar ? "item" : "axis", renderMode: "richText", textStyle: {fontFamily: style.fontFamily}}};
     if (chart.calendar) {
         return {...common, calendar: {range: [chart.calendar.start, chart.calendar.end], top: 30, left: 30, right: 12,
             cellSize: ["auto", 16], splitLine: {show: false}, itemStyle: {color: style.getPropertyValue("--b3-theme-surface"),
                 borderColor: style.getPropertyValue("--b3-theme-background")},
-            yearLabel: {show: false}, dayLabel: {nameMap: locale === "zh" ? "cn" : "en", color: colors[1]},
-            monthLabel: {nameMap: locale === "zh" ? "cn" : "en", color: colors[1]}}, visualMap: {show: false, min: 0,
+            yearLabel: {show: false}, dayLabel: {nameMap: locale === "zh" ? "cn" : "en", color: ink},
+            monthLabel: {nameMap: locale === "zh" ? "cn" : "en", color: ink}}, visualMap: {show: false, min: 0,
             max: Math.max(1, ...chart.calendar.data.map(([, count]) => count)), inRange: {color: [border, colors[0]]}},
         series: [{type: "heatmap", coordinateSystem: "calendar", data: chart.calendar.data}]};
     }
     if (chart.donut) {
-        return {...common, color: colors, tooltip: {...common.tooltip, trigger: "item"},
-            legend: {type: "scroll", bottom: 0, textStyle: {color: colors[1]}},
+        return {...common, tooltip: {...common.tooltip, trigger: "item"},
+            legend: {type: "scroll", bottom: 0, textStyle: {color: ink}},
             series: [{type: "pie", radius: ["48%", "72%"], center: ["50%", "44%"], label: {show: false},
                 data: chart.labels.map((name, i) => ({name, value: chart.series[0].data[i]}))}]};
     }
@@ -357,16 +358,19 @@ export const statisticsChartOption = (element: HTMLElement, chart: IStatisticsCh
     const primaryPercent = chart.series.every(series => series.percent);
     const secondary = !primaryPercent && chart.series.some(series => series.percent);
     const axis = (asPercent: boolean) => ({type: "value", max: asPercent ? 100 : undefined, minInterval: 1,
-        axisLabel: {color: colors[1], formatter: asPercent ? "{value}%" : "{value}"},
+        axisLabel: {color: ink, formatter: asPercent ? "{value}%" : "{value}"},
         splitLine: {lineStyle: {color: border}}});
     return {...common, grid: {top: 40, right: secondary ? 56 : 24, bottom: denseDates ? 72 : 32, left: 52},
-        legend: chart.series.length > 1 ? {type: "scroll", top: 8, textStyle: {color: colors[1]}} : undefined,
-        xAxis: {type: "category", data: chart.labels, axisLabel: {color: colors[1], rotate: denseDates ? 90 : 0,
+        legend: chart.series.length > 1 ? {type: "scroll", top: 8, textStyle: {color: ink}} : undefined,
+        xAxis: {type: "category", data: chart.labels, axisLabel: {color: ink, rotate: denseDates ? 90 : 0,
             interval: denseDates ? dateInterval : "auto", hideOverlap: true},
             axisLine: {lineStyle: {color: border}}},
         yAxis: secondary ? [axis(false), {...axis(true), splitLine: {show: false}}] : [axis(primaryPercent)],
         series: chart.series.map(series => ({name: series.name, data: series.data,
             type: series.type ?? "bar", stack: series.stack, yAxisIndex: secondary && series.percent ? 1 : 0,
-            itemStyle: {color: colors[series.color]}, lineStyle: {type: series.dashed ? "dashed" : "solid"},
-            showSymbol: false, barMaxWidth: 30}))};
+            itemStyle: {color: series.dashed ? ink : colors[series.color]},
+            lineStyle: {color: series.dashed ? ink : colors[series.color], type: series.dashed ? "dashed" : "solid",
+                opacity: series.dashed ? 0.5 : 1},
+            showSymbol: series.type === "line" && !series.dashed && chart.labels.length <= 24,
+            symbolSize: 4, barMaxWidth: 30}))};
 };

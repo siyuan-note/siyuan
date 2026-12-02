@@ -2116,7 +2116,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The list shows the prompt and answer in one column. Open card details to see the parent block. On a narrow screen, tap a filter heading to expand it. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
+					"Data": "Deck counts show the number of cards in each deck. Flag counts reflect the loaded results; ≥ indicates that more results are available. The list shows the prompt and answer in one column. Open card details to see the parent block. On a narrow screen, tap a filter heading to expand it. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
 				},
 				{
 					"Type": "NodeTextMark",

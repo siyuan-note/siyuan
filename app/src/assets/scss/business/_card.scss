@@ -1126,6 +1126,9 @@
 
   &__v2-statistics {
     box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 86rem;
+    margin-inline: auto;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -2101,6 +2104,7 @@
 
   dt {
     display: flex;
+    min-block-size: 22px;
     justify-content: space-between;
     align-items: center;
     gap: 4px;
@@ -2117,7 +2121,7 @@
   block-size: 22px;
   flex: none;
   border-radius: 50%;
-  background: conic-gradient(var(--b3-theme-primary) var(--card-progress), var(--b3-border-color) 0);
+  background: conic-gradient(var(--b3-font-color10) var(--card-progress), var(--b3-border-color) 0);
   mask: radial-gradient(closest-side, transparent 68%, #000 70%);
 }
 
@@ -2131,7 +2135,7 @@
     inline-size: 4px;
     min-block-size: 1px;
     block-size: var(--card-bar);
-    background-color: var(--b3-theme-primary);
+    background-color: var(--b3-font-color10);
   }
 }
 
@@ -2170,6 +2174,15 @@
 }
 
 @container flashcard-statistics (min-width: 721px) {
+  .card__stats-section-bar {
+    align-items: baseline;
+  }
+
+  .card__stats-tabs {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
   .card__stats-panels[data-section="retention"],
   .card__stats-panels[data-section="distribution"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));

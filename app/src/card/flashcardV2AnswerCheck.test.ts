@@ -60,6 +60,7 @@ test("actual review reveal still exposes answer and manual ratings after checker
         sourceBlockID: "original",
         editSourceButton,
         enableInlineSource: () => calls.push("inline-source-enabled"),
+        enableRevealedSources: () => calls.push("revealed-sources-enabled"),
         unlockSourcePath: () => calls.push("path-unlocked"),
         reveals: 0, restoringAnswer: false,
         pluginAnswerController: {check: () => { throw new Error("plugin failed"); }},
@@ -83,7 +84,7 @@ test("actual review reveal still exposes answer and manual ratings after checker
     assert.equal(globals.answerResult, undefined);
     assert.equal(editSourceButton.disabled, false);
     assert.deepEqual(calls, ["warning", "flipped", "answer-visible", "path-unlocked", "inline-source-enabled",
-        "revealed-event", "manual-ratings"]);
+        "revealed-sources-enabled", "revealed-event", "manual-ratings"]);
 });
 
 test("actual preview show still exposes answer after checker failure without reviewing", () => {

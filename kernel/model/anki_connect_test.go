@@ -7,6 +7,9 @@ package model
 import (
 	"context"
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -20,6 +23,22 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestAnkiConnectMediaURLPolicy(t *testing.T) {
+	service := ankiConnectService{ctx: t.Context()}
+	for _, raw := range []string{"file:///media", "https://user@example.test/audio", "https://:443/image"} {
+		if _, err := service.media(apicontract.AnkiConnectMedia{Filename: "image.png", URL: raw}); err == nil || err.Error() != "invalid media URL" {
+			t.Errorf("initial URL %q: %v", raw, err)
+		}
+		u, err := url.Parse(raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = ankiConnectMediaClient.CheckRedirect(&http.Request{URL: u}, []*http.Request{{}}); err == nil {
+			t.Errorf("accepted redirect to %q", raw)
+		}
+	}
+}
 
 func TestAnkiConnectQueries(t *testing.T) {
 	notes := []ankiConnectNoteInfo{
@@ -164,6 +183,24 @@ func TestAnkiConnectWorkspaceIntegration(t *testing.T) {
 	if !strings.Contains(filename, "anki-") {
 		t.Fatal("media not stored")
 	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/image", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("image")) })
+	mux.Handle("/first", http.RedirectHandler("/second", http.StatusFound))
+	mux.Handle("/second", http.RedirectHandler("/third", http.StatusFound))
+	mux.Handle("/third", http.RedirectHandler("/image", http.StatusFound))
+	mux.Handle("/extra", http.RedirectHandler("/first", http.StatusFound))
+	server := httptest.NewServer(mux)
+	defer server.Close()
+	storeURL := func(path, failure string) string {
+		return string(call(`{"action":"storeMediaFile","version":6,"params":{"filename":"image.png","url":"`+server.URL+path+`"}}`, false, failure))
+	}
+	util.SafeMode = true
+	storeURL("/image", "prohibited")
+	util.SafeMode = false
+	if got := storeURL("/first", ""); got != filename {
+		t.Fatalf("downloaded media filename = %s, want %s", got, filename)
+	}
+	storeURL("/extra", "too many media redirects")
 	call(`{"action":"updateNoteFields","version":6,"params":{"note":{"id":`+id+`,"audio":[{"filename":"sound.mp3","data":"c291bmQ=","fields":["Back"]}],"video":[{"filename":"clip.mp4","data":"dmlkZW8=","fields":["Back"]}],"picture":[{"filename":"image.png","data":"aW1hZ2U=","fields":["Back"]}]}}}`, false, "")
 	if err := json.Unmarshal(call(infoRequest, false, ""), &after); err != nil {
 		t.Fatal(err)

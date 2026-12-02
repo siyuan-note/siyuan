@@ -851,6 +851,7 @@ type FlashcardV2StatisticsRequest struct {
 	TimezoneOffsetMinutes int                         `json:"timezoneOffsetMinutes" api:"optional,nullable"`
 	FutureDays            int                         `json:"futureDays" api:"optional,nullable"`
 	Dashboard             bool                        `json:"dashboard,omitempty" api:"optional,nullable"`
+	ActiveOnly            bool                        `json:"activeOnly,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2StatisticsResult struct {
@@ -877,6 +878,8 @@ type FlashcardV2StatisticsDashboard struct {
 	Recall          []FlashcardV2StatisticsRecallPoint     `json:"recall"`
 	Retention       []FlashcardV2StatisticsRetentionPoint  `json:"retention"`
 	CardBuckets     map[string]int                         `json:"cardBuckets"`
+	Created         []FlashcardV2StatisticsDuePoint        `json:"created"`
+	RatingsByStage  map[string]map[string]int              `json:"ratingsByStage"`
 	ConsecutiveDays int                                    `json:"consecutiveDays"`
 	PastDue         int                                    `json:"pastDue"`
 }

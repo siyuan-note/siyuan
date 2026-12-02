@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261201212918"
 	},
 	"Children": [
 		{
@@ -4560,7 +4560,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261002224707-n5wvv5s",
-				"updated": "20261201155052"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4810,7 +4810,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-wiw3yku",
-				"updated": "20261128174235"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4889,7 +4889,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016165601-r1dfdx7",
-				"updated": "20261016202856"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4931,11 +4931,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"fieldID\"))}"
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"intervalFieldID\")) (value \"fieldID\"))}"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " advances both ends of a date range while preserving its date-only or specific-time setting."
+					"Data": " advances both ends of a date range while preserving its date-only or specific-time setting. The number field supplies the interval in days. The conversion drops the fractional part, so 7.5 advances the range by 7 days."
 				}
 			]
 		},

@@ -163,10 +163,12 @@ const renderFlashcardImageAction = (image: HTMLImageElement) => {
             }
         }, true);
     }
-    if (existing) {
+    if (existing && boundImageActions.has(existing)) {
         return;
     }
+    existing?.remove();
     const action = document.createElement("span");
+    boundImageActions.add(action);
     action.className = "protyle-icon ariaLabel";
     action.tabIndex = 0;
     action.setAttribute("role", "button");

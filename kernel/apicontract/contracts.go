@@ -2180,6 +2180,7 @@ var GetFlashcardSessionQueue = define[FlashcardV2GetFlashcardSessionQueueRequest
 var GetFlashcardSourceHistory = define[FlashcardV2SourceHistoryRequest, FlashcardV2SourceHistoryData]("getFlashcardSourceHistory", "/api/flashcard/getSourceHistory", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // GetFlashcardStatistics 统计指定范围的卡片与复习历史。dashboard=true 时返回仪表板数据，分布仅统计已复习的有效卡片。
+// activeOnly 将卡片和历史限定为当前有效卡片；省略时保留原范围。created 按制卡时间和请求粒度汇总，ratingsByStage 按评分前的状态和排期间隔分组。
 // 仪表板的近日趋势最多回溯 42 个历月，按间隔的留存仅统计有复习前状态的正常评分，原有历史汇总仍使用请求范围。
 var GetFlashcardStatistics = define[FlashcardV2StatisticsRequest, FlashcardV2StatisticsResult]("getFlashcardStatistics", "/api/flashcard/getStatistics", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 

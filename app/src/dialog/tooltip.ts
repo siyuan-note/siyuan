@@ -4,6 +4,10 @@ import {initHoverInput, isTouchHoverInput} from "../util/hoverInput";
 import type {IWindowControlsOverlay} from "../boot/windowControlsOverlay";
 
 const INTERACTIVE_TOOLTIP_SELECTOR = "a, button, input, select, textarea, [contenteditable='true'], [tabindex], [role='button']";
+let tooltipAnchor: Element;
+
+export const isTooltipOpenFor = (target: Element) => tooltipAnchor === target &&
+    !document.getElementById("tooltip")?.classList.contains("fn__none");
 
 // 已显示的交互提示保留内部操作，不因切换输入源而提前关闭。
 export const isInteractiveTooltipTarget = (target: EventTarget | null) => {
@@ -20,6 +24,11 @@ export const initTooltips = () => {
             return;
         }
         const target = (event.target as Element).closest(".ariaLabel");
+        if (target === tooltipAnchor && target?.classList.contains("b3-tooltips")) {
+            // 同一控件改用 CSS 提示时，不再保留原先的浮层提示。
+            hideTooltip();
+            return;
+        }
         if (target && !target.classList.contains("b3-tooltips")) {
             let message = target.getAttribute("aria-label") || "";
             if (target.getAttribute("data-tooltip-encoding") !== "none") {
@@ -36,7 +45,7 @@ export const initTooltips = () => {
         }
         const tooltip = document.getElementById("tooltip");
         if (!tooltip.contains(event.target as Node) || tooltip.clientHeight >= tooltip.scrollHeight) {
-            hideTooltip();
+            hideTooltip(event.target);
         }
     });
     document.addEventListener("mouseleave", hideTooltip);
@@ -100,6 +109,7 @@ export const showTooltip = (
         return;
     }
     messageElement.className = tooltipClass ? `tooltip tooltip--${tooltipClass}` : "tooltip";
+    tooltipAnchor = target;
     messageElement.innerHTML = window.DOMPurify.sanitize(message);
     const interactive = Boolean(messageElement.querySelector(INTERACTIVE_TOOLTIP_SELECTOR));
     messageElement.classList.toggle("tooltip--interactive", interactive);
@@ -215,7 +225,11 @@ export const showTooltip = (
     }
 };
 
-export const hideTooltip = () => {
+export const hideTooltip = (hoverTarget?: EventTarget | Event) => {
+    if (hoverTarget instanceof Node && tooltipAnchor?.contains(hoverTarget)) {
+        return;
+    }
+    tooltipAnchor = undefined;
     const messageElement = document.getElementById("tooltip");
     if (messageElement.classList.contains("fn__none")) {
         return;

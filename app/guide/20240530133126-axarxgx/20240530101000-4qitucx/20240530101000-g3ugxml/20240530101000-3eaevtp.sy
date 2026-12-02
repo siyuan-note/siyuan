@@ -8,7 +8,7 @@
 		"id": "20240530101000-3eaevtp",
 		"title": "データベース",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261201212918"
 	},
 	"Children": [
 		{
@@ -4576,7 +4576,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261002224707-2ctdjhm",
-				"updated": "20261201155052"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4812,7 +4812,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-8jxmfku",
-				"updated": "20261128174235"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4891,7 +4891,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016165601-8ub6ywb",
-				"updated": "20261016202856"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4933,11 +4933,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"フィールドID\"))}"
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"間隔フィールドID\")) (value \"フィールドID\"))}"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " は日付範囲の開始と終了を進め、日付のみか時刻付きかの設定も維持します。"
+					"Data": " は日付範囲の開始と終了を進め、日付のみか時刻付きかの設定も維持します。日数には数値フィールドの値を使います。小数部は切り捨てられるため、7.5 の場合は 7 日進みます。"
 				}
 			]
 		},

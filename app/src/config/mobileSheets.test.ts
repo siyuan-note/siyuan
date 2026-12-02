@@ -28,8 +28,7 @@ test("settings and sync route every confirmation through the shared adapter", ()
         visit(source);
     }
     assert.deepEqual(original.sort(), ["config/index.ts:Dialog"]);
-    // 73 处已统一使用 confirmDialog 或其他移动适配入口。
-    assert.equal(adapters, 73);
+    assert.equal(adapters, 74);
 });
 
 test("settings reuse shared viewport, delayed focus and pending save contracts", () => {

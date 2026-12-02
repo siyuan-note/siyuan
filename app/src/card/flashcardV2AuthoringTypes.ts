@@ -11,6 +11,16 @@ export type TFlashcardAuthoringMode = Exclude<typeof FLASHCARD_SLASH_TYPES[numbe
 
 export interface IFlashcardV2ClozeDraft {
     blockID: string;
+    occlusionID: string;
     dom: string;
     save: (dom: string) => Promise<boolean>;
+    isCurrent: () => boolean;
+    canRestore: () => boolean;
+    restore: () => Promise<boolean>;
+}
+
+export interface IFlashcardV2SlashDraft {
+    isCurrent: () => boolean;
+    cancelled: () => void;
+    failed: () => void;
 }

@@ -1,4 +1,4 @@
-import {bindFlashcardV2ImageViewport, type IFlashcardV2ImageReview} from "./flashcardV2ImageViewport";
+import {bindFlashcardV2ImageViewport, resetFlashcardV2ImageViewport, type IFlashcardV2ImageReview} from "./flashcardV2ImageViewport";
 import {setFullscreen} from "../protyle/breadcrumb/action";
 import {breadcrumbArrow, breadcrumbItemContents} from "../protyle/breadcrumb/item";
 import {bindFlashcardV2ReviewCounter, flashcardV2ReviewCounterHTML} from "./flashcardV2ReviewCounter";
@@ -913,6 +913,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
             answerElement.classList.add("fn__none");
             (answerElement.querySelector(".protyle-wysiwyg") as HTMLElement).innerHTML = "";
             contentElement.className = "card__block fn__flex-1 card__v2-session-content";
+            frontElement.classList.remove("card__v2-image-review-face");
             setActionsVisible(dialog, false);
             dialog.element.querySelectorAll<HTMLButtonElement>("button[data-rating]").forEach(button => {
                 button.querySelector("[data-rating-interval]").textContent =
@@ -1500,6 +1501,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     fullscreen.setAttribute("aria-pressed", String(enabled));
                     fullscreen.setAttribute("aria-label", window.siyuan.languages[enabled ? "exitFullscreen" : "fullscreen"]);
                     restoreFullscreen = enabled ? () => changeFullscreen(false) : undefined;
+                    resetFlashcardV2ImageViewport(surface);
                 }
             };
             const imageReview: IFlashcardV2ImageReview = {
@@ -1510,15 +1512,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 },
             };
             fullscreen?.addEventListener("click", () => changeFullscreen(!surface.classList.contains("fullscreen")));
-            dialog.element.addEventListener("keydown", (event: KeyboardEvent) => {
-                if (event.key === "Escape" && !event.repeat && !event.isComposing && !event.defaultPrevented &&
-                    fullscreen && !inlineEditing() && surface.classList.contains("fullscreen")) {
-                    changeFullscreen(false);
-                    fullscreen.focus({preventScroll: true});
-                    event.preventDefault();
-                    event.stopPropagation();
-                }
-            }, true);
             let outlineSourceOpen = false;
             const outline = bindWorkspaceReviewOutline(app, dialog.element, mobile, (blockID) => {
                 if (inlineEditing() || outlineSourceOpen || sessionFinished || requestPending || renderPending ||
@@ -2281,8 +2274,13 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                                 click: () => {
                                     if (movingReview || sessionFinished || requestPending || outlineSourceOpen) { return; }
                                     restoreFullscreen?.();
+                                    const move = (target?: IFlashcardSessionMount) => {
+                                        const moved = dialog.move(target);
+                                        if (moved) { resetFlashcardV2ImageViewport(surface); }
+                                        return moved;
+                                    };
                                     if (mode === "dialog") {
-                                        dialog.move();
+                                        move();
                                         return;
                                     }
                                     if (mode === "window") {
@@ -2308,7 +2306,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                                         return;
                                     }
                                     movingReview = true;
-                                    void moveFlashcardReviewToTab(app, reviewSetID, name, options, mode, dialog.move, dialog.mount)
+                                    void moveFlashcardReviewToTab(app, reviewSetID, name, options, mode, move, dialog.mount)
                                         .catch(error => console.error("Flashcard review relocation failed", error))
                                         .finally(() => { movingReview = false; });
                                 },

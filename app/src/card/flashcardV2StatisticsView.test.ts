@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {
-    statisticsBucketStart, statisticsChartMarkup, statisticsCharts,
+    statisticsBucketStart, statisticsChartMarkup, statisticsChartOption, statisticsCharts,
     trimStatisticsDistribution, type IStatisticsViewOptions,
 } from "./flashcardV2StatisticsView";
 import type {FlashcardV2StatisticsResult} from "../types/api";
@@ -45,4 +45,49 @@ test("the forecast window is independent of history and only stacks prior-day ov
     assert.deepEqual(chart.series[0].data.slice(0, 2), [3, 3]);
     assert.deepEqual(chart.series[1].data.slice(0, 2), [4, 0]);
     assert.equal(statisticsCharts(stats, {...options, forecastDays: 90}).charts[0].labels.length, 90);
+});
+
+test("long date axes adapt to the chart width while retaining every day and value", t => {
+    Object.defineProperty(globalThis, "document", {configurable: true, value: {documentElement: {lang: "en"}}});
+    Object.defineProperty(globalThis, "getComputedStyle", {configurable: true,
+        value: () => ({fontFamily: "sans-serif", getPropertyValue: () => ""})});
+    t.after(() => { Reflect.deleteProperty(globalThis, "document"); Reflect.deleteProperty(globalThis, "getComputedStyle"); });
+    const days = Array.from({length: 90}, (_, index) => String(index + 1));
+    const values = days.map(Number);
+    const element = {clientWidth: 1180};
+    const chart = {title: "Forecast", dateAxis: true, labels: days, series: [{name: "Cards", color: 0, data: values}]};
+    const option = statisticsChartOption(element as HTMLElement, chart);
+    assert.ok("xAxis" in option);
+    const interval = option.xAxis.axisLabel.interval;
+    assert.ok(typeof interval === "function");
+    const desktop = days.filter((_, index) => interval(index));
+    element.clientWidth = 380;
+    const mobile = days.filter((_, index) => interval(index));
+    assert.ok(mobile.length >= 2 && mobile.length < desktop.length && desktop.length < days.length);
+    assert.deepEqual(option.xAxis.data, days);
+    assert.deepEqual(option.series[0].data, values);
+    const categories = statisticsChartOption(element as HTMLElement, {...chart, dateAxis: false});
+    assert.ok("xAxis" in categories);
+    assert.equal(categories.xAxis.axisLabel.rotate, 0);
+});
+
+test("chart series use theme accents while axis text and reference lines use the text color", t => {
+    Object.defineProperty(globalThis, "document", {configurable: true, value: {documentElement: {lang: "en"}}});
+    Object.defineProperty(globalThis, "getComputedStyle", {configurable: true,
+        value: () => ({fontFamily: "sans-serif", getPropertyValue: (name: string) => name})});
+    t.after(() => { Reflect.deleteProperty(globalThis, "document"); Reflect.deleteProperty(globalThis, "getComputedStyle"); });
+    const chart = statisticsChartOption({clientWidth: 480} as HTMLElement, {
+        title: "Recall", labels: ["0", "1"], series: [
+            {name: "Estimate", data: [100, 80], color: 0, type: "line"},
+            {name: "Reference", data: [100, 34], color: 1, type: "line", dashed: true},
+        ],
+    });
+    assert.ok("xAxis" in chart);
+    const [estimate, reference] = chart.series;
+    assert.equal(estimate.lineStyle.color, chart.color[0]);
+    assert.equal(estimate.itemStyle.color, estimate.lineStyle.color);
+    assert.notEqual(estimate.lineStyle.color, chart.xAxis.axisLabel.color);
+    assert.equal(reference.lineStyle.color, chart.xAxis.axisLabel.color);
+    assert.equal(reference.lineStyle.type, "dashed");
+    assert.equal(new Set(chart.color.slice(0, 5)).size, 5);
 });

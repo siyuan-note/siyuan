@@ -688,7 +688,8 @@ var exportPreview = contractHandler(apicontract.ExportPreview, func(c *gin.Conte
 		}
 	}
 
-	isReadOnlyRole := model.IsReadOnlyRoleContext(c)
+	role := model.GetGinContextRole(c)
+	isReadOnlyRole := model.IsReadOnlyRole(role)
 	avPublishFilter := model.NewAVExportPublishFilter(c)
 	var publishAccess model.PublishAccess
 	var accessChecker model.EmbedBlockAccessChecker
@@ -698,7 +699,7 @@ var exportPreview = contractHandler(apicontract.ExportPreview, func(c *gin.Conte
 			return model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, blockID)
 		}
 	}
-	stdHTML := model.ExportPreview(id, fillCSSVar, avPublishFilter, accessChecker)
+	stdHTML := model.ExportPreview(id, fillCSSVar, role, avPublishFilter, accessChecker)
 	if isReadOnlyRole {
 		bt := treenode.GetBlockTree(id)
 		if bt != nil {

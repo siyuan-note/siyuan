@@ -16,6 +16,8 @@ type StatisticsDashboard struct {
 	Recall          []StatisticsRecallPoint     `json:"recall"`
 	Retention       []StatisticsRetentionPoint  `json:"retention"`
 	CardBuckets     map[string]int              `json:"cardBuckets"`
+	Created         []StatisticsDuePoint        `json:"created"`
+	RatingsByStage  map[string]map[string]int   `json:"ratingsByStage"`
 	ConsecutiveDays int                         `json:"consecutiveDays"`
 	PastDue         int                         `json:"pastDue"`
 }
@@ -53,10 +55,12 @@ func populateStatisticsDashboard(request StatisticsRequest, reviews []statistics
 	today := startOfStatisticsDay(time.UnixMilli(request.Now).In(location))
 	start := today.AddDate(0, -41, 1-today.Day())
 	dashboard := &StatisticsDashboard{
-		StudyDays:   []StatisticsStudyDay{},
-		Durability:  []StatisticsDurabilityPoint{},
-		Recall:      []StatisticsRecallPoint{},
-		CardBuckets: result.Dashboard.CardBuckets,
+		StudyDays:      []StatisticsStudyDay{},
+		Durability:     []StatisticsDurabilityPoint{},
+		Recall:         []StatisticsRecallPoint{},
+		CardBuckets:    result.Dashboard.CardBuckets,
+		Created:        []StatisticsDuePoint{},
+		RatingsByStage: map[string]map[string]int{"learning": {}, "young": {}, "mature": {}},
 		Retention: []StatisticsRetentionPoint{
 			{MinDays: 1, MaxDays: 1}, {MinDays: 2, MaxDays: 3}, {MinDays: 4, MaxDays: 7},
 			{MinDays: 8, MaxDays: 14}, {MinDays: 15, MaxDays: 60}, {MinDays: 61},
@@ -68,7 +72,12 @@ func populateStatisticsDashboard(request StatisticsRequest, reviews []statistics
 	recallDays := [...]int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 21, 30, 60, 90, 180, 365}
 	recallSums := [len(recallDays)]float64{}
 	recallSample := 0
+	created := map[int64]int{}
 	for _, item := range current {
+		if at := item.Card.CreatedAt; at > 0 && at >= request.From && at < request.To {
+			start := startOfStatisticsBucket(time.UnixMilli(at).In(location), request.Bucket)
+			created[start.UnixMilli()]++
+		}
 		if item.Card.GenerationStatus != GenerationActive {
 			continue
 		}
@@ -89,6 +98,10 @@ func populateStatisticsDashboard(request StatisticsRequest, reviews []statistics
 				request.Now+int64(days)*int64((24*time.Hour)/time.Millisecond))
 		}
 	}
+	for start, cards := range created {
+		dashboard.Created = append(dashboard.Created, StatisticsDuePoint{Start: start, Cards: cards})
+	}
+	sort.Slice(dashboard.Created, func(i, j int) bool { return dashboard.Created[i].Start < dashboard.Created[j].Start })
 	for i, days := range recallDays {
 		if recallSample > 0 {
 			dashboard.Recall = append(dashboard.Recall, StatisticsRecallPoint{Days: days, Rate: recallSums[i] / float64(recallSample)})
@@ -129,6 +142,15 @@ func populateStatisticsDashboard(request StatisticsRequest, reviews []statistics
 		}
 		if request.From <= review.ReviewedAt && review.ReviewedAt < request.To {
 			countStatisticsRetention(dashboard.Retention, review)
+			if before := review.Before; before != nil {
+				stage := "young"
+				if before.State == "learning" || before.State == "relearning" {
+					stage = "learning"
+				} else if before.ScheduledDays >= 21 {
+					stage = "mature"
+				}
+				dashboard.RatingsByStage[stage][string(review.Rating)]++
+			}
 		}
 		if review.ReviewedAt < baseTime || request.Now < review.ReviewedAt {
 			continue

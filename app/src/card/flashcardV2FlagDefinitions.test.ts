@@ -75,13 +75,16 @@ test("flag names are inline actions and stage edits, cancellation and clearing b
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {
         revisions, reload: () => { reloaded = true; },
-        window: {siyuan: {languages: {flashcardFlag: "Flag", confirm: "OK", cancel: "Cancel"}}},
+        window: {siyuan: {languages: {flashcardFlagSettings: "Flag settings", confirm: "OK", cancel: "Cancel"}}},
         Dialog: class {
             element = {
                 querySelectorAll: (selector: string) => selector === "[data-flag]" ? [first.input, second.input, unset.input] :
                     Array.from({length: 2}, () => ({addEventListener: (_name: string, handler: () => void) => actions.push(handler)})),
             };
-            constructor(options: {content: string}) { html = options.content; }
+            constructor(options: {title: string, content: string}) {
+                assert.equal(options.title, "Flag settings");
+                html = options.content;
+            }
             destroy() {}
         },
         isMobile: () => false, flashcardFlagStyle: () => "", flashcardV2FlagLabel: (flag: number) => colorNames[flag],

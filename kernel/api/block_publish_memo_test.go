@@ -58,6 +58,7 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 
 	model.Conf = model.NewAppConf()
 	model.Conf.Lang = "en"
+	model.Conf.Appearance.Store(conf.NewAppearance())
 	model.Conf.FileTree.Store(conf.NewFileTree())
 	model.Conf.Sync.Store(conf.NewSync())
 	model.Conf.Search.Store(conf.NewSearch())
@@ -80,6 +81,7 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 		quoteID     = "20261117000004-bqtmemo"
 		embedDocID  = "20261117000005-embdocs"
 		embedID     = "20261117000006-embmemo"
+		refDocID    = "20261117000007-refmemo"
 		visibleText = "visible paragraph text"
 		memoLabel   = "annotated label"
 		inlineMemo  = "private inline note"
@@ -121,7 +123,12 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 	embed.AppendChild(&ast.Node{Type: ast.NodeBlockQueryEmbedScript,
 		Tokens: []byte(fmt.Sprintf("SELECT * FROM blocks WHERE id IN ('%s', '%s', '%s')", docID, headingID, paragraphID))})
 	embedTree.Root.AppendChild(embed)
-	for _, document := range []*parse.Tree{tree, embedTree} {
+	refTree := treenode.NewTree(boxID, "/"+refDocID+".sy", "/references", "references")
+	refTree.Root.FirstChild.AppendChild(&ast.Node{
+		Type: ast.NodeTextMark, TextMarkType: "block-ref", TextMarkBlockRefID: paragraphID,
+		TextMarkBlockRefSubtype: "s", TextMarkTextContent: "reference",
+	})
+	for _, document := range []*parse.Tree{tree, embedTree, refTree} {
 		if _, err := filesys.WriteTree(document); err != nil {
 			t.Fatalf("write tree: %v", err)
 		}
@@ -130,7 +137,7 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 	}
 	sql.FlushQueue()
 
-	if err := model.SetPublishAccess(model.PublishAccess{{ID: docID, Visible: true}, {ID: embedDocID, Visible: true}}); err != nil {
+	if err := model.SetPublishAccess(model.PublishAccess{{ID: docID, Visible: true}, {ID: embedDocID, Visible: true}, {ID: refDocID, Visible: true}}); err != nil {
 		t.Fatalf("set publish access: %v", err)
 	}
 
@@ -170,6 +177,43 @@ func TestReaderRenderWithoutMemos(t *testing.T) {
 	}
 
 	docBody := fmt.Sprintf(`{"id":%q}`, docID)
+	for _, enabled := range []bool{true, false} {
+		export := conf.NewExport()
+		export.InlineMemo = enabled
+		model.Conf.Export.Store(export)
+		for _, tc := range []struct {
+			role     model.Role
+			wantMemo bool
+		}{
+			{model.RoleReader, false},
+			{model.RoleVisitor, false},
+			{model.RoleEditor, enabled},
+			{model.RoleAdministrator, enabled},
+		} {
+			response := post(tc.role, "/api/export/preview", docBody, exportPreview)
+			data, _ := response["data"].(map[string]any)
+			html, _ := data["html"].(string)
+			if response["code"] != float64(0) || !strings.Contains(html, visibleText) || !strings.Contains(html, memoLabel) ||
+				strings.Contains(html, inlineMemo) != tc.wantMemo {
+				t.Fatalf("unexpected preview for role %v with inline memo export %t: %v", tc.role, enabled, response)
+			}
+			if model.Conf.LoadExport().InlineMemo != enabled {
+				t.Fatal("preview changed the workspace inline memo preference")
+			}
+		}
+	}
+
+	export := conf.NewExport()
+	export.InlineMemo = true
+	export.BlockRefMode = 4
+	model.Conf.Export.Store(export)
+	footnoteResponse := post(model.RoleReader, "/api/export/preview", fmt.Sprintf(`{"id":%q}`, refDocID), exportPreview)
+	footnoteData, _ := footnoteResponse["data"].(map[string]any)
+	footnoteHTML, _ := footnoteData["html"].(string)
+	if footnoteResponse["code"] != float64(0) || !strings.Contains(footnoteHTML, memoLabel) || strings.Contains(footnoteHTML, inlineMemo) {
+		t.Fatalf("unexpected reader preview of a referenced paragraph in a footnote: %v", footnoteResponse)
+	}
+
 	blockBody := fmt.Sprintf(`{"id":%q}`, quoteID)
 	blocksBody := fmt.Sprintf(`{"ids":[%q,%q]}`, quoteID, paragraphID)
 	headingBody := fmt.Sprintf(`{"id":%q,"removeFoldAttr":true}`, headingID)

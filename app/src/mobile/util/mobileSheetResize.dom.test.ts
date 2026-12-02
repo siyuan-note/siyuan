@@ -154,6 +154,19 @@ const browserCases = async (sources: string[]) => {
     const normalGap = gap();
     dependencies.getMobileToolbarPaddingElement({element: editor})?.style.setProperty("padding-bottom", "48px");
     check.equal(gap(), normalGap, "the flashcard drawer already positions its ratings above the keyboard toolbar");
+    flashcardPanel.querySelector(".b3-dialog__body").innerHTML = `<div class="b3-dialog__content fn__flex-column card__v2-session">
+<div class="card__v2-session-header">Review</div>
+<details class="card__v2-session-breadcrumb card__v2-session-path"><summary>Path</summary><div>Document</div></details>
+<div class="fn__flex fn__flex-1 card__v2-session-body"><div class="card__block fn__flex-1 card__v2-session-content">Prompt</div></div>
+<div class="card__v2-session-footer"><button>Show answer</button></div></div>`;
+    const path = flashcardPanel.querySelector("details");
+    for (const open of [false, true]) {
+        path.open = open;
+        const face = flashcardPanel.querySelector(".card__v2-session-body").getBoundingClientRect();
+        const footer = flashcardPanel.querySelector(".card__v2-session-footer").getBoundingClientRect();
+        check.ok(face.height >= 40, `visible breadcrumb must leave space for the card face (height ${face.height})`);
+        check.ok(footer.bottom <= flashcardPanel.getBoundingClientRect().bottom + 1, "review controls fit in the sheet");
+    }
     flashcardLayout.dispose();
     flashcard.removeAttribute("data-key");
     check.equal(getComputedStyle(flashcardPanel).paddingBottom, "48px");

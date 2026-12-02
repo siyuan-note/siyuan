@@ -1,6 +1,8 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
+import {compile, Logger} from "sass";
+import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
@@ -291,36 +293,67 @@ test("an open batch menu cannot mutate controls after its page has been replaced
     assert.equal(refreshes, 0);
 });
 
-test("wide management tools are represented in More only when hidden", () => {
+test("management exposes toolbar actions directly and keeps flag settings outside the selection", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const start = source.indexOf('["saveReviewSet", "scopePolicy", "flagDefinitions", "cleanup", "conflicts"].forEach');
-    const end = source.indexOf("if (isMobile())", start);
-    assert.ok(start >= 0 && end > start);
-    const script = transpileModule(source.slice(start, end), {
-        compilerOptions: {target: ScriptTarget.ES2021},
-    }).outputText;
-    for (const wide of [false, true]) {
-        const labels: string[] = [];
-        const clicked: string[] = [];
-        runInNewContext(script, {
-            dialog: {element: {querySelector: (selector: string) => {
-                const action = selector.match(/"([^"]+)"/)[1];
-                return {
-                    getClientRects: () => wide && (action === "saveReviewSet" || action === "cleanup") ? [{}] : [],
-                    getAttribute: () => action === "saveReviewSet" ? "Save current filters as a deck" : null,
-                    textContent: action,
-                    click: () => clicked.push(action),
-                };
-            }}},
-            menu: {addItem: ({label, click}: {label: string, click: () => void}) => {
-                labels.push(label);
-                click();
-            }},
-        });
-        assert.equal(labels.includes("Save current filters as a deck"), !wide);
-        assert.equal(clicked.includes("cleanup"), !wide);
-        assert.ok(clicked.includes("flagDefinitions"));
+    const start = source.indexOf('<div class="card__v2-management-tools">');
+    const tools = source.slice(start, source.indexOf('<label class="card__manage-search', start));
+    const lang = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
+    for (const reviewSetID of ["", "deck"]) {
+        for (const policyScope of [undefined, {type: "document"}]) {
+            const html = runInNewContext("`" + tools + "`", {window: {siyuan: {languages: lang}}, lang,
+                filters: {}, filterCount: 0, reviewSetID, policyScope, escapeHtml, escapeAttr: escapeHtml,
+                availableFlashcardV2ReviewResume: () => false});
+            const buttons = [...html.matchAll(/<button[^>]*data-type="([^"]+)"[^>]*>/g)];
+            const visible = buttons.filter(([tag]) => !tag.includes("fn__none")).map(([, type]) => type);
+            assert.ok(visible.includes("cleanup") && visible.includes("conflicts") && visible.includes("flagDefinitions"));
+            assert.equal(visible.includes("saveReviewSet"), !reviewSetID);
+            assert.equal(visible.includes("scopePolicy"), !!policyScope);
+            assert.ok(html.indexOf('data-type="flagDefinitions"') < html.indexOf("data-management-batch"));
+            assert.doesNotMatch(html, /managementMore|managementTab/);
+        }
     }
+    assert.match(source, /if \(owner\.filterKey && !isMobile\(\)\)[\s\S]*?header\.insertAdjacentHTML\("afterend", [\s\S]*?data-type="managementTab"[^>]*aria-label="\$\{escapeAttr\(lang\.openInNewTab\)\}"[^>]*>\s*<svg/);
+    const aside = source.indexOf('<aside class="card__manage-sidebar">');
+    const sidebar = source.slice(aside, source.indexOf("</aside>", aside));
+    assert.deepEqual([...sidebar.matchAll(/\$\{section\("([^"]+)"/g)].map(match => match[1]), ["flags", "decks", "status", "tags"]);
+});
+
+test("status shortcuts keep their query values and form three rows on desktop and mobile", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const script = source.slice(source.indexOf("const managementStateFilters ="), source.indexOf("const flashcardManagementQuery ="));
+    const languages = JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"));
+    const buttons = runInNewContext(transpileModule(script + '\nmanagementStateShortcuts({reviewState: "review", suspended: "true"});', {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {window: {siyuan: {languages}}, escapeHtml});
+    const styles = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (data, desktopCSS) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        const view = document.body.appendChild(document.createElement("div"));
+        view.className = "card__v2-management";
+        view.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar"><div data-section-panel="status">' +
+            '<div class="card__manage-statuses">' + data.buttons + "</div></div></aside></div>";
+        const buttons = Array.from(view.querySelectorAll("button"));
+        for (const width of [1180, 375]) {
+            style.textContent = width < 720 ? data.mobileCSS : desktopCSS;
+            view.style.width = width + "px";
+            const rects = buttons.map(button => button.getBoundingClientRect());
+            for (const [i, rect] of rects.entries()) {
+                if (!rect.width || !rect.height || rect.top !== rects[i - i % 3].top || rect.left !== rects[i % 3].left ||
+                    i >= 3 && rect.top < rects[i - 3].bottom || buttons[i].scrollWidth > buttons[i].clientWidth + 1) {
+                    throw new Error("Misaligned status at width " + width + ", index " + i);
+                }
+            }
+        }
+        return JSON.stringify(buttons.map(button => [button.textContent, button.dataset.filterKey,
+            button.dataset.filterValue, button.getAttribute("aria-pressed")]));
+    }, {buttons, mobileCSS: styles("mobile")}, styles("base"));
+    assert.deepEqual(JSON.parse(result.trim()), [
+        ["全部", "", "", "false"], ["新卡", "reviewState", "new", "false"], ["旧卡", "reviewState", "review", "true"],
+        ["学习", "reviewState", "learning", "false"], ["重学", "reviewState", "relearning", "false"], ["疑难", "leech", "true", "false"],
+        ["待编辑", "editLater", "true", "false"], ["已暂停", "suspended", "true", "true"], ["已搁置", "buried", "true", "false"],
+    ]);
 });
 
 
@@ -396,7 +429,7 @@ test("the source preview ignores a superseded request and a response after the m
     };
     const open = runInNewContext(script, {
         sourcePreview: {classList: {remove: () => {}}, querySelector: () => ({textContent: ""})}, sourcePreviewBody: body,
-        sourceDetails: {innerHTML: ""}, lang: {}, escapeHtml, reviewStateLabel: () => "Review",
+        sourceDetails: {innerHTML: ""}, management: {dataset: {}}, lang: {}, escapeHtml, reviewStateLabel: () => "Review",
         deck: {querySelector: (): null => null}, loadFlashcardManagementText() {},
         listenerOptions: {signal: controller.signal},
         window: {siyuan: {languages: {loading: "Loading", emptyContent: "Empty"}},
@@ -424,23 +457,28 @@ test("the source preview ignores a superseded request and a response after the m
     assert.equal(sanitized, "current");
 });
 
-test("grouped and ungrouped management use the same columns with sorting in the ungrouped view", () => {
+const managementRenderers = () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const script = source.slice(source.indexOf("const managedCardMetrics ="),
         source.indexOf("const setFlashcardV2ReviewSetMembership ="));
-    const [renderHeader, renderCards] = runInNewContext(transpileModule(script + "\n[managedCardHeader, renderManagedCards];", {
+    return runInNewContext(transpileModule(script + "\n[managedCardHeader, renderManagedCards];", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {
         window: {siyuan: {languages: JSON.parse(readFileSync("appearance/langs/en.json", "utf8"))}},
         escapeAttr: (value: string) => value,
         escapeHtml: (value: string) => value,
         flashcardManagementColumns,
-        flashcardV2SourceTypeLabels: () => ({qa: "Q&A"}),
-        reviewStateLabel: () => "New",
+        Constants: {ZWSP: "\u200b"},
+        flashcardV2SourceTypeLabels: () => ({qa: "Q&A", "image-occlusion": "Image occlusion"}),
+        managementReviewStateLabel: () => "New",
         flashcardV2FlagLabel: () => "Red",
         flashcardV2FlagIcon: () => "iconFlagFilled",
         flashcardFlagStyle: () => "",
     });
+};
+
+test("grouped and ungrouped management use the same columns with sorting in the ungrouped view", () => {
+    const [renderHeader, renderCards] = managementRenderers();
     const result = {
         card: {id: "card-a", sourceID: "source-a", variantKey: "forward", flag: 1},
         sourceType: "qa", sourceTitle: "Source text", effectivePriority: "unset",
@@ -453,15 +491,17 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     assert.match(grouped, /card__v2-managed-source" data-source-id="source-a"[\s\S]*data-type="sourceMore"[\s\S]*data-id="card-a"/);
     assert.doesNotMatch(ungrouped, /data-source-id=/);
     for (const rows of [grouped, ungrouped]) {
-        assert.match(rows, /data-card-parent[\s\S]*data-card-front[\s\S]*data-card-back/);
+        assert.doesNotMatch(rows, /data-card-parent/);
+        assert.match(rows, /data-management-cell="front"[\s\S]*data-card-front[\s\S]*data-card-back/);
         assert.match(rows, /data-management-cell="due">—<\/span>[\s\S]*data-management-cell="reps">2<\/span>[\s\S]*data-management-cell="interval">3<\/span>[\s\S]*data-management-cell="difficulty">4<\/span>[\s\S]*data-management-cell="stability">5<\/span>/);
-        assert.match(rows, /data-management-cell="tags" title="Anatomy">Anatomy<\/span>/);
+        assert.match(rows, /data-management-cell="tags" title="Anatomy"><span>Anatomy<\/span><\/span>/);
     }
     const sort = {sortBy: "due", sortDescending: true};
     const columns = normalizeFlashcardManagementColumns(undefined);
     for (const header of [renderHeader(true, undefined, columns), renderHeader(false, sort, columns)]) {
         assert.match(header, /b3-list-item--header card__v2-managed-header/);
-        assert.match(header, /data-management-column="parent"[\s\S]*data-management-column="front"[\s\S]*data-management-column="back"/);
+        assert.match(header, /data-management-column="front"/);
+        assert.doesNotMatch(header, /data-management-column="(?:parent|back)"/);
         assert.match(header, /data-resize-column[^>]+aria-keyshortcuts=/);
     }
     assert.doesNotMatch(renderHeader(true, undefined, columns), /data-type="sortColumn"/);
@@ -479,13 +519,13 @@ test("management table and card grid share visible results and one incremental l
     assert.doesNotMatch(source, /data-type="page(?:Previous|Next)"/);
     assert.match(css, /grid-template-columns: var\(--flashcard-management-columns\)/);
     assert.match(css, /position: sticky;\s*inset-block-start: 0/);
-    assert.match(css, /\[data-card-layout="gallery"\][\s\S]*min-block-size: 192px/);
+    assert.match(css, /\[data-card-layout="gallery"\][\s\S]*min-block-size: 148px/);
 });
 
 test("column settings restore known keys, clamp widths, and retain new columns", () => {
     const columns = normalizeFlashcardManagementColumns([
         {key: "tags", width: 999}, {key: "flag", width: 1}, {key: "tags", width: 80},
-        {key: "foreign", width: 120}, {key: "front", width: "200"}, null,
+        {key: "parent", width: 135}, {key: "back", width: 120}, {key: "foreign", width: 120}, {key: "front", width: "200"}, null,
     ]);
     assert.deepEqual(columns.slice(0, 3), [{key: "tags", width: 640}, {key: "flag", width: 40},
         {key: "front", width: undefined}]);
@@ -503,4 +543,122 @@ test("tag tree opens selected ancestors and includes orphaned or cyclic legacy t
     for (const id of ["parent", "middle", "child", "missing", "a", "b"]) {
         assert.equal(html.split('data-tag-id="' + id + '"').length, 2);
     }
+});
+
+test("management gallery reserves its footer and the table keeps status badges in their column", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const [renderHeader, renderCards] = managementRenderers();
+    const header = renderHeader(false, {sortBy: "reps", sortDescending: false}, normalizeFlashcardManagementColumns(undefined));
+    const state = {state: "review", suspended: true, due: Date.now(), reps: 2, scheduledDays: 3};
+    const base = {card: {id: "qa", sourceID: "a", variantKey: "forward"}, sourceType: "qa",
+        sourceTitle: "A long question about spaced repetition ".repeat(8), reviewState: state, effectivePriority: "unset"};
+    const rows = renderCards([base, {...base, card: {...base.card, id: "image"}, sourceType: "image-occlusion",
+        sourceTitle: "\u200b"}], false);
+    const styles = (name: string) => compile("src/assets/scss/" + name + ".scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (data, desktopCSS) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        const management = document.body.appendChild(document.createElement("div"));
+        management.className = "card__v2-management";
+        management.style.height = "500px";
+        management.innerHTML = '<div class="card__manage-results"><ul class="b3-list fn__flex-1 card__v2-management-list">' +
+            data.header + data.rows.repeat(12) + "</ul></div>";
+        management.querySelector<HTMLElement>("ul").style.height = "360px";
+        const row = management.querySelector<HTMLElement>('[data-id="qa"]');
+        row.querySelector("[data-card-back]").textContent = "A long answer with explanations. ".repeat(14);
+        const bounds = (selector: string) => row.querySelector(selector).getBoundingClientRect();
+        if (management.querySelector('[data-id="image"] [data-card-front]').textContent !== "Image occlusion") {
+            throw new Error("Image-only card has no readable title before its image loads");
+        }
+        for (const width of [380, 1280]) {
+            style.textContent = width < 720 ? data.mobileCSS : desktopCSS;
+            management.style.width = width + "px";
+            management.dataset.cardLayout = "gallery";
+            const answer = bounds("[data-card-back]");
+            const status = bounds('[data-management-cell="status"]');
+            const due = bounds('[data-management-cell="due"]');
+            if (!answer.height || !status.height || !due.height || answer.bottom > Math.min(status.top, due.top) + 1 ||
+                status.right > due.left + 1 || due.bottom > row.getBoundingClientRect().bottom) {
+                throw new Error("Question, answer or footer overlaps at " + width);
+            }
+        }
+        management.dataset.cardLayout = "table";
+        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px repeat(5, 64px) 72px");
+        ["flag", "front", "status", "due", "kind", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
+            management.style.setProperty("--flashcard-column-" + key, String(i + 2)));
+        management.style.setProperty("--flashcard-management-width", "820px");
+        row.getBoundingClientRect();
+        const due = bounds('[data-management-cell="due"]');
+        for (const badge of row.querySelectorAll(".card__v2-managed-badge")) {
+            if (badge.getBoundingClientRect().right > due.left) { throw new Error("Status extends into the due date"); }
+        }
+        const header = management.querySelector(".card__v2-managed-header");
+        for (const key of ["kind", "due", "reps", "interval", "difficulty", "stability"]) {
+            const selector = '[data-management-cell="' + key + '"]';
+            const cell = bounds(selector);
+            const heading = header.querySelector(selector).getBoundingClientRect();
+            if (Math.abs(heading.left - cell.left) > 1 || Math.abs(heading.right - cell.right) > 1) {
+                throw new Error("Header and data cell do not align for " + key);
+            }
+        }
+        const edge = (node: Node) => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getBoundingClientRect().right;
+        };
+        if (Math.abs(edge(header.querySelector('[data-sort-key="reps"]').firstChild) -
+            edge(row.querySelector('[data-management-cell="reps"]').firstChild)) > 1) {
+            throw new Error("Sort indicator displaces the numeric header");
+        }
+        return "Layout verified";
+    }, {header, rows, mobileCSS: styles("mobile")}, styles("base"));
+    assert.match(result, /Layout verified/);
+});
+
+test("image occlusion previews use the matching source image and retain its notebook query", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const sources = browserSources({preview: "src/card/flashcardV2ManagementText.ts", url: "src/util/imageURL.ts",
+        ordered: "src/card/flashcardV2OrderedSummary.ts", title: "src/protyle/render/imageTitle.ts", pathName: "src/util/pathName.ts"});
+    const output = await runBrowserCase(async data => {
+        const local = "assets/Atlas-20261201080000-abcd123.png";
+        const external = "https://example.invalid/image.png";
+        const dom = '<img src="/' + local + '?box=other" alt="Other"><img src="/' + local + '" data-src="' +
+            local + '?box=notebook" alt="\u200b">' +
+            '<img src="' + external + '" data-title="Remote diagram">';
+        const dependencies: Record<string, unknown> = {
+            "../constants": {Constants: {ZWSP: "\u200b"}},
+            "./flashcardV2Render": {readFlashcardV2RenderModel: (model: unknown) => model, selectFlashcardV2References: (): unknown[] => []},
+            "../util/fetch": {fetchSyncPost: async (route: string, args: {cardID?: string, ids?: string[]}) => {
+                if (route.endsWith("getRenderModel")) {
+                    return {code: 0, data: {source: {sourceType: "image-occlusion",
+                        generationConfig: {assetID: args.cardID === "external" ? external : local + "?box=notebook"}}, references: [] as unknown[], template: {}}};
+                }
+                if (args.ids?.length !== 1 || args.ids[0] !== "source") { throw new Error("Missing source block request"); }
+                return {code: 0, data: {source: dom}};
+            }},
+        };
+        const load = (source: string) => {
+            const exports = {};
+            new Function("exports", "require", source)(exports, (name: string) => dependencies[name] || {});
+            return exports;
+        };
+        const pathModule = {exports: {}};
+        new Function("module", data.path)(pathModule);
+        dependencies.path = pathModule.exports;
+        dependencies["../util/pathName"] = load(data.pathName);
+        dependencies["../util/imageURL"] = load(data.url);
+        dependencies["../protyle/render/imageTitle"] = load(data.title);
+        dependencies["./flashcardV2OrderedSummary"] = load(data.ordered);
+        const {loadFlashcardManagementText} = load(data.preview) as typeof import("./flashcardV2ManagementText");
+        const results: Record<string, {front?: string, thumbnail?: string}> = {};
+        await loadFlashcardManagementText(["local", "external"].map(id => ({card: {id}, sourceBlockID: "source"})),
+            new AbortController().signal, (id, text) => { results[id] = text; });
+        return JSON.stringify(results);
+    }, {...sources, path: readFileSync(require.resolve("path-browserify"), "utf8")});
+    const result = JSON.parse(output.trim());
+    assert.equal(result.local.front, "Atlas");
+    assert.equal(result.local.thumbnail, "assets/Atlas-20261201080000-abcd123.png?box=notebook&style=thumb");
+    assert.equal(result.external.front, "Remote diagram");
+    assert.equal(result.external.thumbnail, undefined);
 });

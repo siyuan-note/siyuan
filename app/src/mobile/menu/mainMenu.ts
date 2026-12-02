@@ -8,6 +8,7 @@ import {newFile} from "../../util/newFile";
 import {mountHelp, newDailyNote, newEncryptedNotebook, newNotebook} from "../../util/mount";
 import {exitSiYuan, lockScreen} from "../../dialog/processSystem";
 import {openHistory} from "../../history/history";
+import {toggleMenu} from "../../menus/menuToggle";
 import {flashcardMenuActions} from "../../card/flashcardMenu";
 import {syncGuide} from "../../sync/syncGuide";
 import {commandPanel} from "../../boot/globalEvent/command/panel";
@@ -29,6 +30,7 @@ export interface IMobileMainMenuItem {
     hidden?: () => boolean;
     /** 危险操作，追加警示样式 */
     warning?: boolean;
+    searchOnly?: boolean;
     /** 存在时渲染为 `<a>` 并在新标签页打开 */
     href?: () => string;
     /** 追加在标签之后的固定标记元素 */
@@ -117,6 +119,33 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
             },
         },
         {
+            id: "menuFlashcards",
+            icon: "iconRiffCard",
+            label: lang("riffCard"),
+            hidden: isReadonly,
+            click(app) {
+                closePanel();
+                toggleMenu({
+                    toggle: false,
+                    build: menu => flashcardMenuActions.forEach(action => menu.addItem({
+                        icon: action.icon, label: window.siyuan.languages[action.label], click: () => action.run(app),
+                    })),
+                    show: menu => menu.fullscreen("bottom"),
+                });
+            },
+        },
+        ...flashcardMenuActions.map(action => ({
+            id: action.id === "spaceRepetition" ? "menuCard" : `menuFlashcards-${action.id}`,
+            icon: action.icon,
+            label: lang(action.label),
+            searchOnly: true,
+            hidden: isReadonly,
+            click(app: App) {
+                closePanel();
+                action.run(app);
+            },
+        })),
+        {
             id: "menuCommand",
             icon: "iconTerminal",
             label: lang("commandPanel"),
@@ -156,20 +185,6 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
             },
         },
     ],
-}, {
-    id: "flashcards",
-    title: lang("riffCard"),
-    hidden: isReadonly,
-    entries: flashcardMenuActions.map(action => ({
-        id: action.id === "spaceRepetition" ? "menuCard" : `menuFlashcards-${action.id}`,
-        icon: action.icon,
-        label: lang(action.label),
-        hidden: isReadonly,
-        click(app) {
-            closePanel();
-            action.run(app);
-        },
-    })),
 }, {
     id: "create",
     title: lang("mobileMenuCreate"),
@@ -305,6 +320,7 @@ const renderMobileMainMenuEntryHTML = (entry: TMobileMainMenuEntry) => {
         return `<div id="${id}" class="fn__none"></div>`;
     }
     const className = ["b3-menu__item"];
+    if (entry.searchOnly) { className.push("config-search-hidden"); }
     if (entry.warning) {
         className.push("b3-menu__item--warning");
     }
@@ -316,7 +332,7 @@ const renderMobileMainMenuEntryHTML = (entry: TMobileMainMenuEntry) => {
     if (entry.href) {
         return `<a id="${entry.id}" class="${className.join(" ")}" href="${entry.href()}" target="_blank">${contentHTML}</a>`;
     }
-    return `<div id="${entry.id}" class="${className.join(" ")}">${contentHTML}</div>`;
+    return `<div id="${entry.id}" class="${className.join(" ")}"${entry.searchOnly ? ' data-menu-search-only="true"' : ""}>${contentHTML}</div>`;
 };
 
 const renderMobileMainMenuGroupHTML = (group: IMobileMainMenuGroup) =>

@@ -5,8 +5,8 @@ import type {
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 export const statisticsSections = {
-    study: "flashcardStatisticsStudy",
     curve: "flashcardStatisticsCurve",
+    study: "flashcardStatisticsStudy",
     durability: "flashcardStatisticsDurability",
     forecast: "flashcardUpcomingReviews",
     calendar: "flashcardStatisticsCalendar",
@@ -20,8 +20,8 @@ export type TStatisticsGranularity = "day" | "week" | "month";
 const dayMS = 86400000;
 const ratings = ["easy", "good", "hard", "again"] as const;
 const ratingColors = [2, 0, 3, 4];
-const reviewColors = ["--b3-theme-primary", "--b3-theme-on-surface", "--b3-card-success-color",
-    "--b3-card-warning-color", "--b3-card-error-color"];
+const chartColors = ["--b3-font-color10", "--b3-card-info-color", "--b3-theme-success", "--b3-theme-secondary",
+    "--b3-theme-error", "--b3-font-color9", "--b3-graph-heading-point", "--b3-font-color12", "--b3-theme-on-surface"];
 const referenceRecall = [100, 34, 28, 25, 25, 25, 25, 25, 25, 25, 25, 25, 24, 24, 24, 22, 21, 17, 15, 12, 4];
 
 interface IStatisticsSeries {
@@ -37,6 +37,8 @@ interface IStatisticsSeries {
 interface IStatisticsChart {
     title: string;
     labels?: string[];
+    donut?: boolean;
+    dateAxis?: boolean;
     series?: IStatisticsSeries[];
     calendar?: {start: string; end: string; data: [string, number][]};
     detail?: (index: number) => string;
@@ -82,17 +84,33 @@ export const renderStatisticsOverview = (stats: FlashcardV2StatisticsResult) => 
     const dashboard = stats.dashboard;
     const today = dashboard?.today;
     const due = (dashboard?.pastDue ?? 0) + (stats.futureDue?.[0]?.cards ?? 0);
-    return metricGrid([
-        [lang.flashcardDueCard, dashboard ? due : stats.overdue],
-        [lang.flashcardStatisticsTodayReviewed, today?.reviews ?? "—"],
-        [lang.flashcardAccuracy, stats.history.reviews ? percentText(stats.history.accuracy) : "—"],
-        [lang.flashcardStatisticsStreak, dashboard ? statisticsDayLabel(dashboard.consecutiveDays) : "—"],
-    ], "card__stats-kpis") + (today ? metricGrid([
-        [lang.flashcardReviewedCards, today.uniqueCards],
+    const history = stats.history;
+    const days = new Map((dashboard?.studyDays ?? []).map(day => [day.start, day.reviews]));
+    const recent = Array.from({length: 14}, (_, index) => days.get((today?.start ?? 0) - (13 - index) * dayMS) ?? 0);
+    const bars = (values: number[]) => {
+        const max = Math.max(1, ...values);
+        return `<span aria-hidden="true" class="card__stats-spark">${values.map(value =>
+            `<i style="--card-bar:${Math.round(value * 100 / max)}%"></i>`).join("")}</span>`;
+    };
+    const kpi = (label: string, value: string, note: string, graphic = "") =>
+        `<div><dt>${escapeHtml(label)}${graphic}</dt><dd>${escapeHtml(value)}</dd>${note ? `<small>${escapeHtml(note)}</small>` : ""}</div>`;
+    const progress = Math.round(100 * (today?.reviews ?? 0) / Math.max(1, due + (today?.reviews ?? 0)));
+    const ring = `<span aria-hidden="true" class="card__stats-ring" style="--card-progress:${progress}%"></span>`;
+    const pair = (label: string, value: number) => `${label} · ${number(value)}`;
+    const overview = `<dl class="card__stats-metrics card__stats-kpis">${[
+        kpi(lang.flashcardDueCard, number(dashboard ? due : stats.overdue), dashboard ? pair(lang.flashcardStatisticsOverdue, dashboard.pastDue) : "", dashboard ? ring : ""),
+        kpi(lang.flashcardStatisticsTodayReviewed, today ? number(today.reviews) : "—", today ? pair(lang.flashcardReviewedCards, today.uniqueCards) : "", bars(recent)),
+        kpi(lang.flashcardAccuracy, history.reviews ? percentText(history.accuracy) : "—", pair(lang.flashcardReviews, history.reviews)),
+        kpi(lang.flashcardStatisticsStreak, dashboard ? statisticsDayLabel(dashboard.consecutiveDays) : "—", "", bars(recent.map(value => value > 0 ? 1 : 0))),
+    ].join("")}</dl>`;
+    return overview + (today ? `<section class="card__stats-snapshot"><h3>${escapeHtml(new Date(today.start + 12 * 3600000).toLocaleDateString(undefined,
+        {month: "long", day: "numeric", weekday: "short"}))}</h3>` + metricGrid([
+        [lang.flashcardReviews, today.reviews], [lang.flashcardReviewedCards, today.uniqueCards],
+        [lang.flashcardAccuracy, today.reviews ? percentText(today.correct / today.reviews) : "—"],
         [lang.flashcardTotalReviewDuration, duration(today.durationKnown ? today.durationTotalMS : undefined)],
         [lang.flashcardAverageReviewDuration, duration(today.durationKnown ? today.durationTotalMS / today.durationKnown : undefined)],
         [lang.flashcardStatisticsOverdue, dashboard.pastDue],
-    ], "card__stats-today") : "");
+    ], "card__stats-today") + "</section>" : "");
 };
 
 export const statisticsBucketStart = (value: number, unit: TStatisticsGranularity, offset: number) => {
@@ -155,7 +173,7 @@ const studyChart = (stats: FlashcardV2StatisticsResult, options: IStatisticsView
             [lang.flashcardTotalReviewDuration, duration(point.durationKnown ? point.duration : undefined)],
         ]);
     };
-    return {title: lang.flashcardStatisticsStudy, labels: starts.map(start => dateText(start, options.offsetMinutes)),
+    return {title: lang.flashcardStatisticsStudy, dateAxis: true, labels: starts.map(start => dateText(start, options.offsetMinutes)),
         series, detail, selectedIndex: starts.length - 1};
 };
 
@@ -178,7 +196,7 @@ export const trimStatisticsDistribution = (points: FlashcardV2StatisticsDistribu
     return counts;
 };
 
-const renderRetentionByInterval = (stats: FlashcardV2StatisticsResult) => {
+const renderRetentionByInterval = (stats: FlashcardV2StatisticsResult, metrics: string) => {
     const lang = window.siyuan.languages;
     const rows = (stats.dashboard?.retention ?? []).map(point => {
         const label = point.maxDays === point.minDays ? statisticsDayLabel(point.minDays) :
@@ -190,7 +208,7 @@ const renderRetentionByInterval = (stats: FlashcardV2StatisticsResult) => {
 <div class="ft__on-surface">${escapeHtml(lang.flashcardStatisticsRetentionTip)}</div>
 <table class="card__stats-table"><thead><tr><th>${escapeHtml(lang.flashcardInterval)}</th>
 <th>${escapeHtml(lang.flashcardReviews)}</th><th>${escapeHtml(lang.flashcardTrueRetention)}</th></tr></thead>
-<tbody>${rows}</tbody></table></div>`;
+<tbody>${rows}</tbody></table>${metrics}</div>`;
 };
 
 export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IStatisticsViewOptions): {
@@ -217,7 +235,7 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
             const data = new Map((dashboard?.durability ?? []).map(point =>
                 [statisticsBucketStart(point.start, options.durabilityGranularity, options.offsetMinutes), point]));
             const points = starts.map(start => data.get(start));
-            return {charts: [{title: lang.flashcardStatisticsDurability, labels: starts.map(date),
+            return {charts: [{title: lang.flashcardStatisticsDurability, dateAxis: true, labels: starts.map(date),
                 series: (["learned", "days10", "days30", "days60", "days90"] as const).map((key, i) => ({
                     name: key === "learned" ? lang.flashcardReviewedCards : `≥ ${statisticsDayLabel(Number(key.slice(4)))}`,
                     data: points.map(point => point?.[key] ?? 0), color: i, type: "line",
@@ -225,7 +243,7 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
         }
         case "forecast": {
             const future = (stats.futureDue ?? []).slice(0, options.forecastDays);
-            return {charts: [{title: lang.flashcardUpcomingReviews, labels: future.map(point => date(point.start)),
+            return {charts: [{title: lang.flashcardUpcomingReviews, dateAxis: true, labels: future.map(point => date(point.start)),
                 series: [{name: lang.flashcardUpcomingReviews, data: future.map(point => point.cards), color: 0, stack: "due"},
                     {name: lang.flashcardStatisticsOverdue, data: future.map((_, i) => i === 0 ? dashboard?.pastDue ?? 0 : 0),
                         color: 4, stack: "due"}]}],
@@ -239,7 +257,7 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
             return {charts: [{title: lang.flashcardStatisticsCalendar, calendar: {
                 start: dateKey(start, options.offsetMinutes), end: dateKey(end, options.offsetMinutes),
                 data: calendar.map(point => [dateKey(point.start, options.offsetMinutes), point.reviews]),
-            }}, {title: lang.flashcardReviews, labels: (stats.series ?? []).map(point => date(point.start)),
+            }}, {title: lang.flashcardReviews, dateAxis: true, labels: (stats.series ?? []).map(point => date(point.start)),
                 series: [{name: lang.flashcardReviews, data: (stats.series ?? []).map(point => point.reviews), color: 0}]}]};
         }
         case "distribution": {
@@ -250,24 +268,37 @@ export const statisticsCharts = (stats: FlashcardV2StatisticsResult, options: IS
                 lang.flashcardStatisticsStrong, lang.flashcardLeeches, lang.flashcardSuspendedCards,
                 lang.flashcardPausedCards, lang.flashcardPendingEdits, lang.flashcardBuriedCards];
             const buckets = ["new", "learning", "weak", "strong", "leech", "suspended", "paused", "editLater", "buried"];
-            return {charts: fields.map(([title, values]) => ({title, labels: (values ?? []).map(point => point.label),
-                series: [{name: lang.riffCard, data: trimStatisticsDistribution(values ?? [], options.percentile), color: 0}]})),
-            details: dashboard ? metricGrid(buckets.map((bucket, i) => [labels[i], dashboard.cardBuckets?.[bucket] ?? 0])) : ""};
+            const counts = buckets.map(bucket => dashboard?.cardBuckets?.[bucket] ?? 0);
+            const distribution: IStatisticsChart = {title: lang.flashcardCard, donut: true, labels,
+                series: [{name: lang.riffCard, color: 0, data: counts}]};
+            return {charts: [distribution, ...fields.map(([title, values]) => ({title, labels: (values ?? []).map(point => point.label),
+                series: [{name: lang.riffCard, data: trimStatisticsDistribution(values ?? [], options.percentile), color: 0}]}))]};
         }
         case "retention": {
             const hours = stats.byHour ?? [];
-            return {charts: [{title: lang.flashcardStatisticsRetention, labels: ratings.map(ratingLabel),
-                series: [{name: lang.flashcardReviews, color: 0, data: ratings.map(rating => stats.history.ratings?.[rating] ?? 0)}]},
+            const stages = ["learning", "young", "mature"];
+            const counts = dashboard?.ratingsByStage;
+            const grouped: IStatisticsChart = counts ? {title: lang.flashcardStatisticsRetention,
+                labels: [lang.flashcardLearningCards, lang.flashcardStatsYoung, lang.flashcardStatsMature],
+                series: ratings.map((rating, i) => ({name: ratingLabel(rating), color: ratingColors[i],
+                    stack: "ratings", data: stages.map(stage => counts[stage]?.[rating] ?? 0)}))} :
+                {title: lang.flashcardStatisticsRetention, labels: ratings.map(ratingLabel),
+                    series: [{name: lang.flashcardReviews, color: 0, data: ratings.map(rating => stats.history.ratings?.[rating] ?? 0)}]};
+            const created = dashboard?.created ?? [];
+            return {charts: [grouped,
             {title: lang.flashcardReviewsByHour, labels: hours.map(hour => `${String(hour.hour).padStart(2, "0")}:00`),
                 series: [{name: lang.flashcardReviews, color: 0, data: hours.map(hour => hour.reviews)},
                     {name: lang.flashcardAccuracy, color: 2, data: hours.map(hour => percentValue(hour.retention)),
-                        type: "line", percent: true}]}], details: renderRetentionByInterval(stats) + metricGrid([
+                        type: "line", percent: true}]},
+            {title: lang.flashcardStatsCreated, dateAxis: true, labels: created.map(point => date(point.start)),
+                series: [{name: lang.flashcardStatsCreated, color: 2, data: created.map(point => point.cards)}]}],
+            details: renderRetentionByInterval(stats, metricGrid([
                 [lang.flashcardReviewedCards, stats.history.uniqueCards],
                 [lang.flashcardLapses, stats.history.lapses],
                 [lang.flashcardTrueRetention, stats.history.retentionReviews ? percentText(stats.history.trueRetention) : "—"],
                 [lang.flashcardKnownDurationReviews, stats.history.durationKnown],
                 [lang.flashcardUnknownDurationReviews, stats.history.durationUnknown],
-            ])};
+            ]))};
         }
     }
 };
@@ -297,32 +328,49 @@ ${labels.map((label, i) => `<tr><th scope="row">${escapeHtml(label)}</th>${serie
 
 export const statisticsChartOption = (element: HTMLElement, chart: IStatisticsChart) => {
     const style = getComputedStyle(element);
-    const colors = reviewColors.map(name => style.getPropertyValue(name).trim());
+    const ink = style.getPropertyValue("--b3-theme-on-surface").trim();
+    const colors = chartColors.map(name => style.getPropertyValue(name).trim());
     const border = style.getPropertyValue("--b3-border-color").trim();
     const locale = new Intl.Locale(document.documentElement.lang || navigator.language).language;
-    const common = {animation: false, backgroundColor: "transparent", textStyle: {color: colors[1], fontFamily: style.fontFamily},
+    const common = {animation: false, color: colors, backgroundColor: "transparent", textStyle: {color: ink, fontFamily: style.fontFamily},
         tooltip: {trigger: chart.calendar ? "item" : "axis", renderMode: "richText", textStyle: {fontFamily: style.fontFamily}}};
     if (chart.calendar) {
         return {...common, calendar: {range: [chart.calendar.start, chart.calendar.end], top: 30, left: 30, right: 12,
             cellSize: ["auto", 16], splitLine: {show: false}, itemStyle: {color: style.getPropertyValue("--b3-theme-surface"),
                 borderColor: style.getPropertyValue("--b3-theme-background")},
-            yearLabel: {show: false}, dayLabel: {nameMap: locale === "zh" ? "cn" : "en", color: colors[1]},
-            monthLabel: {nameMap: locale === "zh" ? "cn" : "en", color: colors[1]}}, visualMap: {show: false, min: 0,
+            yearLabel: {show: false}, dayLabel: {nameMap: locale === "zh" ? "cn" : "en", color: ink},
+            monthLabel: {nameMap: locale === "zh" ? "cn" : "en", color: ink}}, visualMap: {show: false, min: 0,
             max: Math.max(1, ...chart.calendar.data.map(([, count]) => count)), inRange: {color: [border, colors[0]]}},
         series: [{type: "heatmap", coordinateSystem: "calendar", data: chart.calendar.data}]};
     }
+    if (chart.donut) {
+        return {...common, tooltip: {...common.tooltip, trigger: "item"},
+            legend: {type: "scroll", bottom: 0, textStyle: {color: ink}},
+            series: [{type: "pie", radius: ["48%", "72%"], center: ["50%", "44%"], label: {show: false},
+                data: chart.labels.map((name, i) => ({name, value: chart.series[0].data[i]}))}]};
+    }
+    const denseDates = chart.dateAxis && chart.labels.length > 14;
+    const dateInterval = (index: number) => {
+        const capacity = Math.max(2, Math.floor((element.clientWidth - 100) / 42));
+        const step = Math.ceil(chart.labels.length / capacity);
+        return index % step === 0;
+    };
     const primaryPercent = chart.series.every(series => series.percent);
     const secondary = !primaryPercent && chart.series.some(series => series.percent);
     const axis = (asPercent: boolean) => ({type: "value", max: asPercent ? 100 : undefined, minInterval: 1,
-        axisLabel: {color: colors[1], formatter: asPercent ? "{value}%" : "{value}"},
+        axisLabel: {color: ink, formatter: asPercent ? "{value}%" : "{value}"},
         splitLine: {lineStyle: {color: border}}});
-    return {...common, grid: {top: 40, right: secondary ? 56 : 24, bottom: 28, left: 52},
-        legend: chart.series.length > 1 ? {type: "scroll", top: 8, textStyle: {color: colors[1]}} : undefined,
-        xAxis: {type: "category", data: chart.labels, axisLabel: {color: colors[1], hideOverlap: true},
+    return {...common, grid: {top: 40, right: secondary ? 56 : 24, bottom: denseDates ? 72 : 32, left: 52},
+        legend: chart.series.length > 1 ? {type: "scroll", top: 8, textStyle: {color: ink}} : undefined,
+        xAxis: {type: "category", data: chart.labels, axisLabel: {color: ink, rotate: denseDates ? 90 : 0,
+            interval: denseDates ? dateInterval : "auto", hideOverlap: true},
             axisLine: {lineStyle: {color: border}}},
         yAxis: secondary ? [axis(false), {...axis(true), splitLine: {show: false}}] : [axis(primaryPercent)],
         series: chart.series.map(series => ({name: series.name, data: series.data,
             type: series.type ?? "bar", stack: series.stack, yAxisIndex: secondary && series.percent ? 1 : 0,
-            itemStyle: {color: colors[series.color]}, lineStyle: {type: series.dashed ? "dashed" : "solid"},
-            showSymbol: false, barMaxWidth: 30}))};
+            itemStyle: {color: series.dashed ? ink : colors[series.color]},
+            lineStyle: {color: series.dashed ? ink : colors[series.color], type: series.dashed ? "dashed" : "solid",
+                opacity: series.dashed ? 0.5 : 1},
+            showSymbol: series.type === "line" && !series.dashed && chart.labels.length <= 24,
+            symbolSize: 4, barMaxWidth: 30}))};
 };

@@ -44,7 +44,7 @@ import {zoomOut} from "../../menus/protyle";
 import {preventScroll} from "../scroll/preventScroll";
 import {hideElements} from "../ui/hideElements";
 import {Constants} from "../../constants";
-import {renderFlashcardV2Badge} from "../../card/flashcardV2Badge";
+import {restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
 import {scrollCenter} from "../../util/highlightById";
 import {isMobile} from "../../util/functions";
 import {mathRender} from "../render/mathRender";
@@ -56,6 +56,7 @@ import {fetchSyncPost} from "../../util/fetch";
 import {setFold} from "../util/blockFold";
 import {highlightRender} from "../render/highlightRender";
 import {processRender} from "../util/processCode";
+import {renderImageActions} from "../render/imageActions";
 import {avRender} from "../render/av/render";
 import {blockRender} from "../render/blockRender";
 import dayjs from "dayjs";
@@ -1807,14 +1808,11 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             }
         }
         // 图片前删除到上一个文字块时，图片前有 zwsp
-        const flashcardSource = previousLastElement.getAttribute(Constants.DATA_FLASHCARD_SOURCE);
-        previousLastElement.insertAdjacentHTML("afterend", protyle.lute.SpinBlockDOM(previousLastElement.outerHTML));
-        previousLastElement = previousLastElement.nextElementSibling as HTMLElement;
-        previousLastElement.previousElementSibling.remove();
-        if (flashcardSource !== null && previousLastElement.getAttribute("data-node-id") === previousId) {
-            previousLastElement.setAttribute(Constants.DATA_FLASHCARD_SOURCE, flashcardSource);
-            renderFlashcardV2Badge(previousLastElement);
-        }
+        const source = previousLastElement;
+        source.insertAdjacentHTML("afterend", protyle.lute.SpinBlockDOM(source.outerHTML));
+        previousLastElement = source.nextElementSibling as HTMLElement;
+        source.remove();
+        restoreFlashcardV2Badges(source, [previousLastElement]);
         mathRender(getPreviousBlock(removeElement) as HTMLElement);
         const removeParentElement = removeElement.parentElement;
         // https://github.com/siyuan-note/siyuan/issues/12327
@@ -1834,6 +1832,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             data: previousLastElement.outerHTML,
             id: previousId,
         });
+        renderImageActions(previousLastElement);
     }
     if (undoFocusContext && undoOperations[0]) {
         undoOperations[0].context = undoFocusContext;

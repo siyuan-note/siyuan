@@ -197,7 +197,7 @@ func TestExportAttributeViewFilteredByPublishAccess(t *testing.T) {
 		t.Fatalf("publish reader lost the accessible row in markdown: %s", markdown)
 	}
 
-	stdHTML := ExportPreview(fixture.hostDocID, false, filter)
+	stdHTML := ExportPreview(fixture.hostDocID, false, RoleReader, filter)
 	if strings.Contains(stdHTML, "PRIVATE") {
 		t.Fatalf("publish reader received private attribute view content in preview: %s", stdHTML)
 	}

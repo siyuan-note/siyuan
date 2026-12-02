@@ -71,10 +71,11 @@ const render = (frontMode: string, stepOrder?: string[], selfCheck = false, edge
         source.indexOf("export const prepareFlashcardV2TypedAnswers"));
     const controller = runInNewContext(transpileModule(check + feedback + code +
         "\nprepareImageOcclusions(element, model, bindFlashcardV2ImageViewport, showExplanation);", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText, {
-        document: {createElement: () => new ElementStub()},
+        document: {createElement: () => new ElementStub(), createElementNS: () => new ElementStub()},
         window: {siyuan: {languages: {flashcardImageTarget: "Current answer", flashcardImageTargetTip: "Striped answer",
             flashcardPeekOtherMasks: "Uncover other areas", flashcardCoverOtherMasks: "Cover other areas"}}},
-        element: {querySelectorAll: () => [image], appendChild: (child: ElementStub) => parent.appendChild(child)}, model,
+        element: {querySelectorAll: () => [image], appendChild: (child: ElementStub) => parent.appendChild(child),
+            classList: parent.classList}, model,
         showExplanation: (id: string) => explanations.push(id),
         bindFlashcardV2ImageViewport: (_wrapper: unknown, _image: unknown, target: unknown) => {
             focus.push(target);
@@ -114,6 +115,10 @@ test("all-hidden mode marks every current shape accessibly and keeps other group
     controller.revealNext();
     assert.equal(label.removed, true);
     assert.ok(shapes.slice(0, 3).every(shape => shape.className.includes("--revealed") && shape.attributes["aria-hidden"] === "true"));
+    assert.ok(shapes.slice(0, 2).every(shape => shape.className.includes("--located")));
+    const outline = wrapper.children.find(child => child.className.includes("image-outline-shape"));
+    assert.equal(outline.children[0].attributes.points, "10,50 20,60 30,50");
+    assert.equal(outline.children[0].attributes["vector-effect"], "non-scaling-stroke");
     assert.doesNotMatch(shapes[3].className, /--revealed|fn__none/);
     controls.children[0].listeners.get("click")();
     assert.match(shapes[3].className, /fn__none/);
@@ -146,10 +151,12 @@ test("an ordered image card advances its focus and completes only after its fina
     assert.match(ellipse.className, /--target/);
     assert.doesNotMatch(rect.className, /--target|--revealed/);
     assert.equal(controller.revealNext(), false);
-    assert.match(ellipse.className, /--revealed/);
+    assert.match(ellipse.className, /--located/);
     assert.match(rect.className, /--target/);
     assert.equal(hint.textContent, "Striped answer 2 / 3");
     assert.equal(controller.revealNext(), false);
+    assert.doesNotMatch(ellipse.className, /--located/);
+    assert.match(rect.className, /--located/);
     assert.match(polygon.className, /--target/);
     assert.equal(controller.revealNext(), true);
     assert.equal(hint.removed, true);

@@ -39,6 +39,7 @@ type StatisticsRequest struct {
 	TimezoneOffsetMinutes int              `json:"timezoneOffsetMinutes"`
 	FutureDays            int              `json:"futureDays"`
 	Dashboard             bool             `json:"dashboard,omitempty"`
+	ActiveOnly            bool             `json:"activeOnly,omitempty"`
 
 	ValidateCards func(context.Context, []CardSearchResult) error `json:"-"`
 }
@@ -224,7 +225,7 @@ func normalizeStatisticsRequest(request StatisticsRequest) (StatisticsRequest, e
 
 func (projection *Projection) resolveStatisticsScope(ctx context.Context, request StatisticsRequest) (
 	[]CardSearchResult, map[string]struct{}, string, error) {
-	options := CardSearchOptions{Now: request.Now, IncludeInactive: true, IncludeSuspended: true,
+	options := CardSearchOptions{Now: request.Now, IncludeInactive: !request.ActiveOnly, IncludeSuspended: true,
 		IncludeBuried: true, IncludePaused: true}
 	var current []CardSearchResult
 	var err error
@@ -253,7 +254,7 @@ func (projection *Projection) resolveStatisticsScope(ctx context.Context, reques
 	if err != nil {
 		return nil, nil, "", err
 	}
-	if scope == "global" {
+	if scope == "global" && !request.ActiveOnly {
 		return current, nil, scope, nil
 	}
 	ids := make(map[string]struct{}, len(current))

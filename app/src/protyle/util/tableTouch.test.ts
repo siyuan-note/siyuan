@@ -158,7 +158,7 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         }
     };
     const pointer = (target: EventTarget, type: string, x = 0, y = 0, id = 1) => target.dispatchEvent(new PointerEvent(type,
-        {bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0, pointerId: id, pointerType: "touch"}));
+        {bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0, pointerId: id, pointerType: "touch", isPrimary: true}));
     const touchEvent = (target: Element, type: string, x = 60, y = 110, count = 1) => {
         const points = Array.from({length: count}, (_, identifier) => new Touch({identifier, target, clientX: x, clientY: y}));
         const event = new TouchEvent(type, {bubbles: true, cancelable: true, changedTouches: points,
@@ -842,9 +842,33 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         check.equal(middle.defaultPrevented, false, "narrow cell centers remain available for text editing");
         check.equal(f.touch("[data-action='width']"), null);
         cell.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true,
+            clientX: (rect.left + rect.right) / 2, clientY: rect.bottom}));
+        f.render();
+        check.ok(f.touch("[data-action='height']"), "an empty narrow cell exposes its row divider");
+        f.table.querySelectorAll("col").forEach(col => col.getBoundingClientRect = () => new DOMRect());
+        cell.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true,
             clientX: rect.right, clientY: (rect.top + rect.bottom) / 2}));
         f.render();
-        check.ok(f.touch("[data-action='width']"), "the narrow column divider can still be resized");
+        const width = f.touch("[data-action='width']");
+        check.ok(width, "the narrow column divider can still be resized");
+        pointer(width, "pointerdown", rect.right, rect.top + rect.height / 2);
+        pointer(document, "pointermove", rect.right + 70, rect.top + rect.height / 2);
+        pointer(document, "pointerup", rect.right + 70, rect.top + rect.height / 2);
+        check.equal(f.table.querySelector("col").style.width, `${Math.round(rect.width + 70)}px`);
+        f.dispose();
+    }
+    {
+        const f = fixture();
+        f.table.dir = "rtl";
+        const cell = f.cell(1, 0);
+        const rect = cell.getBoundingClientRect();
+        const y = rect.top + rect.height / 2;
+        cell.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true, clientX: rect.left, clientY: y}));
+        f.render();
+        pointer(f.touch("[data-action='width']"), "pointerdown", rect.left, y);
+        pointer(document, "pointermove", rect.left + 20, y);
+        pointer(document, "pointerup", rect.left + 20, y);
+        check.equal(f.table.querySelectorAll("col")[1].style.width, "110px", "the physical edge maps to the RTL column");
         f.dispose();
     }
     for (const kind of ["merged", "no-header", "disabled", "block", "link"]) {
@@ -877,8 +901,10 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         const initial = f.table.rows.length;
         const add = f.touch("[data-action='add-row']");
         pointer(add, "pointerdown", 150, 220);
-        pointer(document, "pointerup", 150, 220);
-        add.click();
+        pointer(document, "pointermove", 155, 223);
+        pointer(document, "pointerup", 155, 223);
+        check.equal(f.table.rows.length, initial + 1, "a slightly unsteady tap works without a synthesized click");
+        add.dispatchEvent(new MouseEvent("click", {bubbles: true, detail: 1}));
         check.equal(f.table.rows.length, initial + 1);
         f.core.startTouchSelection(f.cell(1, 0));
         f.render();
@@ -1851,6 +1877,20 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
     for (const [styleName, style] of Object.entries(layoutStyles)) {
         layoutStyle.textContent = style;
         mobile = styleName.startsWith("mobile/");
+        if (mobile) {
+            const f = fixture();
+            f.table.querySelectorAll("td, th").forEach(cell => cell.replaceChildren());
+            const [defaultCol, manualCol, autoCol] = f.table.querySelectorAll("col");
+            defaultCol.style.cssText = "min-width:60px";
+            manualCol.style.width = "32px";
+            autoCol.removeAttribute("style");
+            const [defaultCell, manualCell, autoCell] = f.table.rows[0].cells;
+            check.ok(defaultCell.clientWidth >= 3 * parseFloat(getComputedStyle(defaultCell).fontSize) + 16,
+                "default empty columns leave room for three characters and padding");
+            check.ok(manualCell.clientWidth <= 32, "explicit narrow widths are respected");
+            check.ok(autoCell.clientWidth < manualCell.clientWidth, "auto-fit columns still shrink to content");
+            f.dispose();
+        }
         for (const scaled of [false, true]) {
             const f = fixture(scaled);
             let table = f.table;

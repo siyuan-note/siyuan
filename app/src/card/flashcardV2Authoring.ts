@@ -6,6 +6,8 @@ import {focusByRange} from "../protyle/util/selectionOffsets";
 import {getContenteditableElement} from "../protyle/wysiwyg/getBlock";
 import {transaction, updateTransaction} from "../protyle/wysiwyg/transaction";
 import {isEncryptedBox} from "../util/pathName";
+import {fetchSyncPost} from "../util/fetch";
+import {showMessage} from "../dialog/message";
 import type {TFlashcardAuthoringMode} from "./flashcardV2AuthoringTypes";
 
 const hasContent = (fragment: DocumentFragment) =>
@@ -66,9 +68,9 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
         return;
     }
     const rootID = protyle.block.rootID;
-    const beforeHTML = block.outerHTML;
+    const beforeContent = editable.innerHTML;
     const isCurrent = () => block.isConnected && protyle.wysiwyg.element.contains(block) &&
-        protyle.block.rootID === rootID && block.outerHTML === beforeHTML;
+        protyle.block.rootID === rootID && editable.isConnected && editable.innerHTML === beforeContent;
     const leftRange = document.createRange();
     leftRange.selectNodeContents(editable);
     leftRange.setEnd(range.startContainer, range.startOffset);
@@ -82,18 +84,20 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
         siblings.findIndex(item => item.parentElement === child.parentElement) === index);
     const bindExisting = existing.length >= count;
     const blank = !hasContent(front) && !hasContent(back);
-    const apply = () => {
+    const apply = async () => {
+        await protyle.wysiwyg.flushPendingInput();
         if (!isCurrent()) {
             return;
         }
         const id = block.dataset.nodeId;
-        const updated = block.cloneNode(true) as HTMLElement;
+        const original = block.cloneNode(true) as HTMLElement;
+        getContenteditableElement(original).replaceChildren(front.cloneNode(true), back.cloneNode(true));
+        if (blank) { getContenteditableElement(original).append(document.createElement("wbr")); }
+        const updated = original.cloneNode(true) as HTMLElement;
         const content = getContenteditableElement(updated);
         const lang = window.siyuan.languages;
         const append: HTMLElement[] = [];
-        if (bindExisting) {
-            content.replaceChildren(front, back);
-        } else {
+        if (!bindExisting) {
             content.replaceChildren(hasContent(front) ? front : document.createTextNode(lang.flashcardChoiceQuestion));
             for (let index = 0; index < count; index++) {
                 const paragraph = genEmptyElement(false, false);
@@ -103,34 +107,81 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
                 append.push(paragraph);
             }
         }
-        const doOperations: IOperation[] = [{action: "update", id, data: updated.outerHTML}];
+        const doOperations: (IOperation & {data: string})[] = [{action: "update", id, data: updated.outerHTML}];
         for (const [index, paragraph] of append.entries()) {
             doOperations.push({action: "insert", id: paragraph.dataset.nodeId,
                 previousID: append[index - 1]?.dataset.nodeId || id, data: paragraph.outerHTML});
         }
         const undoOperations: IOperation[] = append.map(({dataset}) => ({action: "delete", id: dataset.nodeId}));
-        undoOperations.push({action: "update", id, data: beforeHTML});
+        undoOperations.push({action: "update", id, data: original.outerHTML});
         const ids = [id, ...(bindExisting ? existing : append).map(element => element.dataset.nodeId)];
-        const firstAnswerID = ids[1];
-        void Promise.resolve(transaction(protyle, doOperations, undoOperations, {
-            awaitResponse: true,
-            callback: () => {
-                if (protyle.block.rootID !== rootID) { return; }
-                const answer = protyle.wysiwyg.element.querySelector(`[data-node-id="${CSS.escape(firstAnswerID)}"]`);
-                if (answer) { focusBlock(answer); }
-                void import("./flashcardV2").then(({openFlashcardV2SourceMode}) => {
-                    if (protyle.block.rootID === rootID && protyle.element.isConnected) {
-                        openFlashcardV2SourceMode(ids, mode);
-                    }
-                });
-            },
-        })).catch(error => console.error("Flashcard source preparation failed", error));
+        const {openFlashcardV2SourceMode} = await import("./flashcardV2");
+        if (!isCurrent()) { return; }
+        const before = block.cloneNode(true) as HTMLElement;
+        editable.replaceChildren(...Array.from(content.childNodes, node => node.cloneNode(true)));
+        block.after(...append);
+        block.setAttribute(Constants.ATTRIBUTE_EDITING, "true");
+        const open = () => protyle.block.rootID === rootID && block.isConnected && protyle.wysiwyg.element.contains(block);
+        const expected = editable.innerHTML;
+        const replaceLocal = (restore: HTMLElement) => {
+            if (open() && editable.innerHTML === expected) {
+                append.forEach(paragraph => paragraph.remove());
+                editable.replaceChildren(...getContenteditableElement(restore).childNodes);
+                focusBlock(block);
+            }
+        };
+        try {
+            await transaction(protyle, doOperations, undoOperations, {awaitResponse: true});
+        } catch (error) {
+            replaceLocal(before);
+            block.removeAttribute(Constants.ATTRIBUTE_EDITING);
+            throw error;
+        }
+        let cancelled = false;
+        const cancel = async () => {
+            if (cancelled || bindExisting) { return; }
+            cancelled = true;
+            const doms = await fetchSyncPost("/api/block/getBlockDOMs", {ids});
+            if (doms.code !== 0 || doOperations.some(operation => {
+                const dom = doms.data[operation.id];
+                return !dom || protyle.lute.BlockDOM2StdMd(dom) !== protyle.lute.BlockDOM2StdMd(operation.data);
+            })) {
+                showMessage(lang.flashcardSaveFailed, 6000, "error");
+                return;
+            }
+            const previous = original.cloneNode(true) as HTMLElement;
+            replaceLocal(original);
+            if (open()) { block.setAttribute(Constants.ATTRIBUTE_EDITING, "true"); }
+            try {
+                await transaction(protyle, undoOperations, undefined, {awaitResponse: true});
+            } catch (error) {
+                if (open() && editable.innerHTML === getContenteditableElement(previous).innerHTML) {
+                    editable.replaceChildren(...Array.from(content.childNodes, node => node.cloneNode(true)));
+                    block.after(...append);
+                }
+                throw error;
+            } finally {
+                block.removeAttribute(Constants.ATTRIBUTE_EDITING);
+            }
+        };
+        const onCancel = () => { void cancel().catch(reportFailure); };
+        if (!open()) {
+            onCancel();
+            return;
+        }
+        focusBlock(bindExisting ? existing[0] : append[0]);
+        openFlashcardV2SourceMode(ids, mode, undefined, {isCurrent: open, cancelled: onCancel, failed: onCancel});
     };
+    const reportFailure = (error: unknown) => {
+        console.error("Flashcard source preparation failed", error);
+        showMessage(window.siyuan.languages.flashcardSaveFailed, 6000, "error");
+    };
+    const prepare = () => { void apply().catch(reportFailure); };
     if (blank || bindExisting) {
-        apply();
+        prepare();
     } else {
         confirmDialog({title: window.siyuan.languages.flashcardQA,
-            text: window.siyuan.languages.flashcardSplitParagraphTip, confirm: apply,
+            text: window.siyuan.languages.flashcardSplitParagraphTip, confirm: prepare,
             cancel: captureFlashcardSlashCancellation(protyle, block, range)});
     }
 };

@@ -5,24 +5,58 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isImportDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isImportDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
-const browserCases = async (source: string) => {
+const browserCases = async (source: string, imageActionsSource: string, imageEntrySource: string, badgeSource: string) => {
     const check = require("node:assert/strict");
     const noop = (): undefined => undefined;
     const root = document.createElement("div");
     root.className = "protyle-wysiwyg";
     root.contentEditable = "true";
-    document.body.append(root);
+    const editor = document.createElement("div");
+    editor.className = "protyle";
+    editor.append(root);
+    document.body.append(editor);
     const batches: {doOperations: IOperation[], undoOperations: IOperation[]}[] = [];
-    window.siyuan = {config: {editor: {markdown: {}}}, storage: {}} as any;
+    window.siyuan = {config: {editor: {markdown: {}}}, storage: {}, languages: {riffCard: "Flashcards"}} as any;
+    const constants = {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing", DATA_FLASHCARD_SOURCE: "data-flashcard-source"};
+    const load = (program: string, modules: Record<string, object>) => {
+        const exports = {};
+        new Function("exports", "require", program)(exports, (name: string) => modules[name] || {});
+        return exports;
+    };
+    const outlines: HTMLImageElement[] = [];
+    const openings: string[] = [];
+    const imageEntry = load(imageEntrySource, {
+        "../constants": {Constants: constants},
+        "../util/pathName": {isEncryptedBox: () => false},
+        "./flashcardV2ImageOutline": {
+            canShowFlashcardImageOutline: () => true,
+            showFlashcardImageOutline: (image: HTMLImageElement) => outlines.push(image),
+        },
+        "./flashcardV2": {
+            loadFlashcardV2ImageCandidates: async (): Promise<[]> => [],
+            openFlashcardV2ImageSource: (id: string) => openings.push(id),
+        },
+    });
+    const {renderImageActions} = load(imageActionsSource, {
+        "../../card/flashcardV2ImageEntry": imageEntry,
+        "../../config/entryVisibility/runtime": {isEntryVisible: () => true},
+        "../../util/pathName": {isEncryptedBox: () => false},
+        "../../asset/imageOCRStatus": {getImageOCRStatus: async () => true},
+    }) as typeof import("../render/imageActions");
+    const badge = load(badgeSource, {
+        "../constants": {Constants: constants},
+        "../util/pathName": {isEncryptedBox: () => false},
+    }) as typeof import("../../card/flashcardV2Badge");
     const dependencies = {
-        Constants: {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing"},
+        Constants: constants,
         dayjs: () => ({format: () => "20261105000000"}),
         transaction: (_protyle: unknown, doOperations: IOperation[], undoOperations: IOperation[]) => {
             batches.push({doOperations, undoOperations});
         },
         mathRender: noop, highlightRender: noop, hideElements: noop, blockRender: noop,
+        restoreFlashcardV2Badges: badge.restoreFlashcardV2Badges, renderImageActions,
         turnIntoTaskList: () => false, headingTurnIntoList: () => false,
         getBlockquoteContext: noop, isProtyleListItemFirstParagraph: () => false,
         normalizeSemanticInlineElements: noop,
@@ -200,10 +234,56 @@ const browserCases = async (source: string) => {
         }
     }
     check.deepEqual(failures, []);
-    return "Input superblock cases passed (23 scenarios)";
+    root.innerHTML = lute.Md2BlockDOM("![diagram](assets/diagram.png)");
+    const block = root.firstElementChild as HTMLElement;
+    const id = block.dataset.nodeId;
+    const savedHTML = block.outerHTML;
+    block.setAttribute(constants.DATA_FLASHCARD_SOURCE, "true");
+    renderImageActions(block);
+    const quickCreate = "[data-flashcard-image-action]";
+    const originalImage = block.querySelector("img");
+    check.ok(block.querySelector(quickCreate));
+    const text = document.createTextNode("121");
+    block.firstElementChild.append(text);
+    const range = document.createRange();
+    range.setStart(text, text.length);
+    range.collapse(true);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    const protyle = {lute, wysiwyg: {element: root, lastHTMLs: {[id]: savedHTML}},
+        hint: {render: noop}, toolbar: {showRender: noop}, block: {parentID: "document"},
+        options: {typewriterMode: false}, contentElement: root, scroll: {}};
+    batches.length = 0;
+    await input(protyle, block, range, true, new InputEvent("input", {inputType: "insertText"}));
+    const replacement = root.firstElementChild;
+    const image = replacement.querySelector("img");
+    check.ok(image && image !== originalImage, "typing after the image rebuilds it");
+    check.ok(replacement.querySelector("[data-flashcard-badge]"));
+    check.equal(replacement.querySelectorAll(quickCreate).length, 1);
+    check.ok(replacement.querySelector(".protyle-action__copy-image"));
+    image.parentElement.dispatchEvent(new Event("mouseenter"));
+    image.closest(".img").dispatchEvent(new PointerEvent("pointerenter", {pointerType: "mouse"}));
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.ok(replacement.querySelector(".protyle-action__ocr"));
+    check.deepEqual(outlines, [image]);
+    const caret = getSelection().getRangeAt(0).cloneRange();
+    caret.setStart(replacement.firstElementChild, 0);
+    check.match(caret.toString(), /121$/);
+    const update = batches[0].doOperations.find(operation => operation.id === id);
+    check.doesNotMatch(update.data, /data-flashcard-image-action|protyle-action__(copy-image|ocr)/);
+
+    const clone = replacement.cloneNode(true) as HTMLElement;
+    replacement.replaceWith(clone);
+    renderImageActions(clone);
+    renderImageActions(clone);
+    check.equal(clone.querySelectorAll(quickCreate).length, 1);
+    (clone.querySelector(quickCreate) as HTMLElement).click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.deepEqual(openings, [id], "a copied action receives exactly one click handler");
+    return "Input superblock and image actions passed";
 };
 
-test("input preserves a horizontal column when Lute emits multiple blocks", {timeout: 45000}, async () => {
+test("input preserves horizontal columns and restores image actions after Lute replaces the DOM", {timeout: 45000}, async () => {
     const extract = (file: string, names?: string[]) => {
         const source = createSourceFile(file, readFileSync(path.join(__dirname, file + ".ts"), "utf8"), ScriptTarget.Latest, true);
         if (names) {
@@ -227,7 +307,12 @@ test("input preserves a horizontal column when Lute emits multiple blocks", {tim
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-input-superblock-test-"));
     const script = path.join(temporary, "run.cjs");
     const lutePath = path.resolve(__dirname, "../../../stage/protyle/js/lute/lute.min.js");
-    const expression = `const __name = value => value; require(${JSON.stringify(lutePath)}); (${browserCases.toString()})(${JSON.stringify(source)})`;
+    const imageSources = ["../render/imageActions", "../../card/flashcardV2ImageEntry", "../../card/flashcardV2Badge"].map(file =>
+        transpileModule(readFileSync(path.join(__dirname, file + ".ts"), "utf8"), {
+            compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+        }).outputText);
+    const argsSource = [source, ...imageSources].map(value => JSON.stringify(value)).join(",");
+    const expression = `const __name = value => value; require(${JSON.stringify(lutePath)}); (${browserCases.toString()})(${argsSource})`;
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");
@@ -249,7 +334,7 @@ app.whenReady().then(async () => {
     try {
         const result = await promisify(execFile)(require("electron") as unknown as string, args,
             {env, timeout: 40000, windowsHide: true, maxBuffer: 1024 * 1024});
-        assert.match(result.stdout, /Input superblock cases passed/);
+        assert.match(result.stdout, /Input superblock and image actions passed/);
     } finally {
         assert.equal(path.dirname(path.resolve(temporary)), path.resolve(tmpdir()));
         assert.ok(path.basename(temporary).startsWith("siyuan-input-superblock-test-"));

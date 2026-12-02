@@ -1,6 +1,6 @@
 import {showMessage} from "../dialog/message";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
-import {hideTooltip, showTooltip} from "../dialog/tooltip";
+import {hideTooltip, isTooltipOpenFor, showTooltip} from "../dialog/tooltip";
 import {escapeAttr, escapeHtml} from "../util/escape";
 import {fetchPost} from "../util/fetch";
 import type {flashcardV2QueueBreakdown} from "./flashcardV2Queue";
@@ -38,7 +38,7 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
     let tooltip = false;
     let hidden = false;
 
-    const tooltipOpen = () => document.getElementById("tooltip")?.classList.contains("tooltip--flashcard-counter");
+    const tooltipOpen = () => isTooltipOpenFor(button);
     const renderDetails = (event?: MouseEvent) => {
         const selected = cardID();
         if (priorityCardID !== selected) {
@@ -68,10 +68,10 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
         }
     };
     const dismissTooltip = () => {
-        tooltip = false;
-        if (tooltipOpen()) {
+        if (tooltip && tooltipOpen()) {
             hideTooltip();
         }
+        tooltip = false;
     };
     const update = (value: QueueProgress) => {
         progress = value;

@@ -26,7 +26,7 @@ import {
     getTopAloneElement
 } from "./getBlock";
 import {Constants} from "../../constants";
-import {renderFlashcardV2Badge} from "../../card/flashcardV2Badge";
+import {renderFlashcardV2Badge, restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
 import {CALLOUT_PRESETS, type ICalloutPreset} from "./calloutType";
 import {blockRender} from "../render/blockRender";
 import {renderBlockDirection, syncBlockDirection} from "../render/blockDirection";
@@ -358,6 +358,7 @@ const promiseTransaction = (options: {
                     const replacementElement = item.nextElementSibling;
                     item.remove();
                     if (replacementElement) {
+                        restoreFlashcardV2Badges(item, [replacementElement]);
                         restoredSelectionModeElement = restoreBlockSelectionModeState(protyle.wysiwyg.element,
                             replacementElement, selectionModeState) || restoredSelectionModeElement;
                     }
@@ -900,10 +901,12 @@ const updateBlock = (updateElements: Element[], protyle: IProtyle, operation: Ex
             // 图标撤销后无法渲染
             protyle.lute.SpinBlockDOM(operation.data) : operation.data;
         const selectionModeState = captureBlockSelectionModeState(item);
-        disposeCustomBlocksInElement(item);
-        item.insertAdjacentHTML("afterend", getVisibleFoldHeadingHTML(data));
-        item = item.nextElementSibling;
-        item.previousElementSibling.remove();
+        const source = item;
+        disposeCustomBlocksInElement(source);
+        source.insertAdjacentHTML("afterend", getVisibleFoldHeadingHTML(data));
+        item = source.nextElementSibling;
+        source.remove();
+        restoreFlashcardV2Badges(source, [item], !isUndo);
         const restoredSelectionModeElement = restoreBlockSelectionModeState(protyle.wysiwyg.element, item,
             selectionModeState);
 

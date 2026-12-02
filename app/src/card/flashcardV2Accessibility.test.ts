@@ -8,7 +8,7 @@ import {flashcardV2FlagIcon} from "./flashcardV2Flag";
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
 const escapeAttr = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-test("the leading flag is a named native menu button visible on mouse and touch layouts", () => {
+test("the leading flag is a named native menu button on the wide table", () => {
     const line = source.split("\n").find(item => item.includes('data-type="flag"') && item.includes('data-menu="true"'));
     const html = runInNewContext("`" + line + "`", {
         result: {card: {flag: 2}}, flagDefinitions: [], escapeAttr,
@@ -30,7 +30,7 @@ test("the leading flag is a named native menu button visible on mouse and touch 
     assert.doesNotMatch(leading, /iconRiffCard/);
     const css = readFileSync("src/assets/scss/business/_card.scss", "utf8");
     assert.match(css, /\.card__v2-managed-leading > button:focus-visible,/);
-    assert.match(css, /\.card__v2-managed-card > button:focus-visible\s*\{\s*outline: 2px solid var\(--b3-theme-primary\)/);
+    assert.match(css, /\.card__manage-row-actions > button:focus-visible\s*\{\s*outline: 2px solid var\(--b3-theme-primary\)/);
 });
 
 test("direct flag menus clear a visible tooltip before positioning", () => {

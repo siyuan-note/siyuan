@@ -37,6 +37,7 @@ import {
     setEntryOrderValue,
 } from "../config/entryVisibility/runtime";
 import {TOP_BAR_ROOT_PATH} from "../config/entryVisibility/catalog";
+import {escapeAttr} from "../util/escape";
 
 const sendTrafficLightPosition = (zoom: number) => {
     /// #if !BROWSER
@@ -81,6 +82,9 @@ export const updateBarModeIcon = () => {
 
 export const initBar = (app: App) => {
     const toolbarElement = document.getElementById("toolbar");
+    const flashcardHotkey = updateHotkeyTip(window.siyuan.config.keymap.general.riffCard.custom);
+    const flashcardLabel = `${window.siyuan.languages.riffCard} ${flashcardHotkey}`.trim();
+    const flashcardTip = window.siyuan.languages.flashcardToolbarTip.replace("${hotkey}", flashcardHotkey ? " " + flashcardHotkey : "");
     toolbarElement.innerHTML = `
 <div id="${Constants.MENU_BAR_MAIN_MENU}" class="ariaLabel toolbar__item" aria-label="${window.siyuan.languages.mainMenu} ${updateHotkeyTip(window.siyuan.config.keymap.general.mainMenu.custom)}">
     <span class="toolbar__text">${getWorkspaceName()}</span>
@@ -92,7 +96,7 @@ export const initBar = (app: App) => {
 <button id="barDailyNote" data-topbar-entry="barDailyNote" class="ariaLabel toolbar__item${window.siyuan.config.readonly ? " fn__none" : ""}" aria-label="${window.siyuan.languages.dailyNote} ${updateHotkeyTip(window.siyuan.config.keymap.general.dailyNote.custom)}">
     <svg><use xlink:href="#iconCalendarPlus"></use></svg>
 </button>
-<button id="barRiffCard" data-topbar-entry="barRiffCard" class="ariaLabel toolbar__item${window.siyuan.config.readonly ? " fn__none" : ""}" aria-label="${window.siyuan.languages.riffCard} ${updateHotkeyTip(window.siyuan.config.keymap.general.riffCard.custom)}">
+<button id="barRiffCard" data-topbar-entry="barRiffCard" class="ariaLabel toolbar__item${window.siyuan.config.readonly ? " fn__none" : ""}" aria-label="${escapeAttr(flashcardTip)}">
     <svg><use xlink:href="#iconRiffCard"></use></svg>
 </button>
 <button id="barBack" data-topbar-entry="barBack" class="ariaLabel toolbar__item toolbar__item--disabled" aria-label="${window.siyuan.languages.goBack} ${updateHotkeyTip(window.siyuan.config.keymap.general.goBack.custom)}">
@@ -167,7 +171,7 @@ ${isInMobileApp() ? `<div id="barExit" data-topbar-entry="barExit" class="ft__er
                             const hideElement = document.getElementById(itemId);
                             const useElement = hideElement.querySelector("use");
                             const menuOptions: IMenu = {
-                                label: hideElement.getAttribute("aria-label"),
+                                label: itemId === "barRiffCard" ? flashcardLabel : hideElement.getAttribute("aria-label"),
                                 icon: itemId === "toolbarVIP" || itemId === "toolbarTitle" ? "iconAccount" :
                                     (useElement ? useElement.getAttribute("xlink:href").substring(1) : undefined),
                                 click: () => {

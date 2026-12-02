@@ -30,6 +30,25 @@ import (
 )
 
 const ankiConnectMaxMedia = 32 << 20
+const ankiConnectMediaTimeout = 15 * time.Second
+
+var ankiConnectMediaClient = &http.Client{
+	Timeout:   ankiConnectMediaTimeout,
+	Transport: util.NewOutboundTransport(ankiConnectMediaTimeout),
+	CheckRedirect: func(req *http.Request, via []*http.Request) error {
+		if len(via) > 3 {
+			return errors.New("too many media redirects")
+		}
+		return validateAnkiConnectMediaURL(req.URL)
+	},
+}
+
+func validateAnkiConnectMediaURL(u *url.URL) error {
+	if u.Hostname() == "" || u.User != nil || u.Scheme != "http" && u.Scheme != "https" {
+		return errors.New("invalid media URL")
+	}
+	return nil
+}
 
 var ankiConnectActions = []string{"version", "apiReflect", "multi", "deckNames", "deckNamesAndIds", "createDeck",
 	"modelNames", "modelFieldNames", "canAddNotes", "canAddNotesWithErrorDetail", "addNote", "addNotes", "notesInfo",
@@ -665,16 +684,14 @@ func (service *ankiConnectService) media(media apicontract.AnkiConnectMedia) (st
 		}
 		data, err = base64.StdEncoding.DecodeString(media.Data)
 	} else if media.URL != "" {
-		parsed, parseErr := url.Parse(media.URL)
-		if parseErr != nil || parsed.Host == "" || parsed.User != nil || parsed.Scheme != "http" && parsed.Scheme != "https" {
-			return "", errors.New("invalid media URL")
-		}
 		request, requestErr := http.NewRequestWithContext(service.ctx, http.MethodGet, media.URL, nil)
 		if requestErr != nil {
-			return "", requestErr
+			return "", errors.New("invalid media URL")
 		}
-		client := &http.Client{Timeout: 15 * time.Second}
-		response, requestErr := client.Do(request)
+		if err := validateAnkiConnectMediaURL(request.URL); err != nil {
+			return "", err
+		}
+		response, requestErr := ankiConnectMediaClient.Do(request)
 		if requestErr != nil {
 			return "", requestErr
 		}

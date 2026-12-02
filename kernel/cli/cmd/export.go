@@ -88,7 +88,7 @@ var exportPreviewCmd = &cobra.Command{
 			return nil
 		}
 
-		html := model.ExportPreview(id, false, nil)
+		html := model.ExportPreview(id, false, model.RoleAdministrator, nil)
 		return writeExportContent(html, output)
 	},
 }

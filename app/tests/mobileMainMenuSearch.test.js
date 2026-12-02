@@ -100,6 +100,10 @@ const browserCases = async ({css, modules, languages}) => {
             check.equal(dependencies.getMobileMainMenuHandler("menuMarkdownEditor"), undefined);
             check.ok(menu.querySelector("#menuTemplateManager"));
             check.ok(menu.querySelector("#menuCard"));
+            const flashcards = menu.querySelector('[data-menu-group="navigation"] #menuFlashcards');
+            const importer = menu.querySelector('[data-menu-group="navigation"] #menuFlashcards-anki[data-menu-search-only="true"]');
+            check.ok(flashcards && visible(flashcards));
+            check.ok(importer && !visible(importer));
             const toolbar = menu.querySelector(".toolbar");
             const input = menu.querySelector(".mobile-main-menu__search input");
             const open = menu.querySelector('[data-type="menu-search-open"]');
@@ -185,10 +189,10 @@ const browserCases = async ({css, modules, languages}) => {
             open.click();
             input.value = "Anki";
             input.dispatchEvent(new InputEvent("input"));
-            const importer = menu.querySelector('[data-menu-group="flashcards"] #menuFlashcards-anki');
             check.ok(visible(importer.closest("[data-menu-group]")) && visible(importer));
             check.equal(importer.textContent.trim(), languages.flashcardImportAnki);
             close.click();
+            check.ok(!visible(importer));
         }
     }
     check.ok(mounts > 0 && unmounts >= mounts);

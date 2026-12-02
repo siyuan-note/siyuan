@@ -128,17 +128,6 @@ export const shouldCreateListItemChildOnEnter = (isPrimaryBlock: boolean, isLast
                                                  isEmptyBlock: boolean) =>
     !isPrimaryBlock && isLastBlock && !isEmptyBlock;
 
-export const getFollowingOrderedListMarkerUpdates = (currentMarker: string, followingMarkers: string[]) => {
-    const currentIndex = Number.parseInt(currentMarker, 10);
-    if (Number.isNaN(currentIndex)) {
-        return followingMarkers.map((): undefined => undefined);
-    }
-    return followingMarkers.map((marker, index) => {
-        const expectedMarker = `${currentIndex + index + 2}.`;
-        return marker === expectedMarker ? undefined : expectedMarker;
-    });
-};
-
 export const getOrderedListMarkerUpdates = (markers: string[], startIndex?: number) => {
     if (markers.length === 0) {
         return [];

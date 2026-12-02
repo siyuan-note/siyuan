@@ -79,6 +79,7 @@ const browserCases = async (sources: Record<string, string>, entrySource: string
         getFocusedOrderedListInsertOperations: (): {doOperations: IOperation[], undoOperations: IOperation[]} =>
             ({doOperations: [], undoOperations: []}),
         updateListOrder() {}, blockRender() {}, processRender() {}, updateTransaction() {},
+        restoreFlashcardV2Badges() {}, renderImageActions() {},
         hasCodeBlockFence: () => false, transaction() {}, mathRender() {}, scrollCenter() {},
     };
     const {enter, softEnter} = new Function(...Object.keys(dependencies), entrySource +

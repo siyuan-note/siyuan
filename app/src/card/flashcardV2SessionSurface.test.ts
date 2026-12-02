@@ -369,42 +369,55 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     }
 });
 
-test("image clicks use the review fullscreen state and Escape exits it once", () => {
+test("image clicks use the review fullscreen state and reset the image fit", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const setup = source.slice(source.indexOf("const fullscreen = surface.querySelector"), source.indexOf("let outlineSourceOpen ="));
     const script = transpileModule(setup + "\nimageReview;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    for (const [desktop, alreadyFullscreen] of [[true, false], [true, true], [false, false]]) {
-        let fullscreen = alreadyFullscreen;
-        let escape: (event: object) => void;
-        let intercepted = 0;
-        let inlineEditing = false;
+    for (const desktop of [true, false]) {
+        let fullscreen = false;
+        let resets = 0;
+        let click: () => void;
         const review = runInNewContext(script, {
             surface: {
-                querySelector: () => desktop ? {setAttribute() {}, addEventListener() {}, focus() {}} : undefined,
+                querySelector: () => desktop ? {setAttribute() {}, addEventListener: (_type: string, listener: () => void) => { click = listener; }} : undefined,
                 classList: {contains: () => fullscreen},
             },
             window: {siyuan: {languages: {fullscreen: "Fullscreen", exitFullscreen: "Exit fullscreen"}}},
             restoreFullscreen: undefined,
             setFullscreen: (_element: object, enabled: boolean) => { fullscreen = enabled; },
-            inlineEditing: () => inlineEditing,
-            dialog: {element: {addEventListener: (_type: string, handler: typeof escape, capture: boolean) => {
-                assert.ok(capture);
-                escape = handler;
-            }}},
+            resetFlashcardV2ImageViewport: () => resets++,
         });
-        assert.equal(review.openFullscreen(), desktop && !alreadyFullscreen);
-        assert.equal(fullscreen, desktop);
+        assert.equal(review.openFullscreen(), desktop);
         assert.equal(review.openFullscreen(), false);
-        const event = {key: "Escape", preventDefault: () => { intercepted++; }, stopPropagation() {}};
-        inlineEditing = true;
-        escape(event);
-        assert.equal(intercepted, 0);
-        assert.equal(fullscreen, desktop);
-        inlineEditing = false;
-        escape(event);
-        escape(event);
-        assert.equal(intercepted, desktop ? 1 : 0);
+        click?.();
         assert.equal(fullscreen, false);
+        assert.equal(resets, desktop ? 2 : 0);
+    }
+});
+
+test("Escape prioritizes a dialog or source panel before leaving review fullscreen after focus is lost", () => {
+    const source = readFileSync("src/boot/globalEvent/keydown.ts", "utf8");
+    const start = source.indexOf("const topDialog = window.siyuan.dialogs");
+    const dispatch = transpileModule("(event => {\n" + source.slice(start, source.indexOf("// remove blockpopover", start)) + "})",
+        {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    for (const mode of ["dialog", "tab", "split", "window"]) {
+        let fullscreen = true;
+        const results: string[] = [];
+        const toggle = {click: () => { fullscreen = false; results.push("fullscreen"); }, focus: () => results.push("focus")};
+        const surface = {closest: (): null => null, classList: {contains: () => false}, querySelector: () => toggle, contains: () => true};
+        const querySelector = () => fullscreen ? surface : null;
+        const dialogs: {element: {querySelector: () => typeof surface | null}, destroy: () => void}[] =
+            mode === "dialog" ? [{element: {querySelector}, destroy: () => { results.push("review"); }}] : [];
+        const panels = [{targetElement: {}, element: {getAttribute: () => "false"}, destroy: () => { panels.pop(); results.push("panel"); }}];
+        dialogs.push({element: {querySelector: () => null}, destroy: () => { dialogs.pop(); results.push("popup"); }});
+        const escape = runInNewContext(dispatch, {window: {siyuan: {dialogs, blockPanels: panels}}, document: {querySelector}});
+        const event = {repeat: false, preventDefault() {}};
+        escape(event);
+        escape(event);
+        escape({...event, repeat: true});
+        escape(event);
+        escape(event);
+        assert.deepEqual(results, ["popup", "panel", "fullscreen", "focus", ...(mode === "dialog" ? ["review"] : [])]);
     }
 });
 

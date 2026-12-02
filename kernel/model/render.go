@@ -6,6 +6,7 @@ package model
 
 import (
 	"bytes"
+	"context"
 	"maps"
 	"regexp"
 	"slices"
@@ -321,6 +322,37 @@ func renderCleanBlockDOM(node *ast.Node, luteEngine *lute.Lute, visibleOnly bool
 
 func renderVisibleBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) string {
 	return renderBlockDOMByNodes(cleanRenderNodes(nodes, true), luteEngine)
+}
+
+func fillFlashcardSourceMarkers(nodes []*ast.Node, rootID string) (rootActive, loaded bool) {
+	blocks := map[string]*ast.Node{}
+	var blockIDs []string
+	if rootID != "" {
+		blockIDs = append(blockIDs, rootID)
+	}
+	for _, node := range nodes {
+		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+			if entering && n.IsBlock() && n.ID != "" {
+				blocks[n.ID] = n
+				blockIDs = append(blockIDs, n.ID)
+			}
+			return ast.WalkContinue
+		})
+	}
+	ids := FlashcardSourceBlockIDs(context.Background(), blockIDs)
+	if ids == nil {
+		return false, false
+	}
+	active := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		active[id] = true
+	}
+	for id, block := range blocks {
+		if marker := flashcardSourceMarker(active[id], block.IALAttr(NodeAttrRiffDecks) != ""); marker != "" {
+			block.SetIALAttr(nodeAttrFlashcardSource, marker)
+		}
+	}
+	return active[rootID], true
 }
 
 func renderBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) string {

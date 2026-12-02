@@ -7,7 +7,7 @@
 		"id": "20261122113000-hhra6d7",
 		"title": "База данных",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261201212918"
 	},
 	"Children": [
 		{
@@ -4490,7 +4490,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-mq4paxe",
-				"updated": "20261201155052"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4698,7 +4698,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-xk8iq53",
-				"updated": "20261128174235"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4777,7 +4777,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-f2c5qtd",
-				"updated": "20261122113000"
+				"updated": "20261201212918"
 			},
 			"Children": [
 				{
@@ -4819,11 +4819,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"ID_поля\"))}"
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"ID_поля_интервала\")) (value \"ID_поля\"))}"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " одновременно сдвигает начало и конец диапазона дат, сохраняя настройку только даты или точного времени."
+					"Data": " одновременно сдвигает начало и конец диапазона дат, сохраняя настройку только даты или точного времени. Число дней берётся из числового поля. При преобразовании дробная часть отбрасывается, поэтому значение 7,5 сдвигает диапазон на 7 дней."
 				}
 			]
 		},

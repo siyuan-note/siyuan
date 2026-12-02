@@ -270,7 +270,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
     const {AdaptiveDialog} = new Function("Dialog", "mobile", "return " + mobileRuntimeSource)(Dialog, mobile);
     const escape = load(sources.escape, {});
     const counter = load(sources.counter, {"../dialog/message": {showMessage() {}}, "../dialog/adaptiveDialog": {AdaptiveDialog},
-        "../dialog/tooltip": {showTooltip() {}, hideTooltip() {}}, "../util/escape": escape,
+        "../dialog/tooltip": {showTooltip() {}, hideTooltip() {}, isTooltipOpenFor: () => false}, "../util/escape": escape,
         "../util/fetch": {}, "./flashcardV2Study": {reviewStateLabel: state => state}});
     const render = new Function("Dialog", "AdaptiveDialog", "Constants", "escapeHtml", "flashcardV2ReviewCounterHTML",
         "flashcardV2DisclosureIcon",
@@ -477,7 +477,7 @@ const runFlashcardCases = async (dialogSource, cardSource, mobile, mobileRuntime
             "../util/pathName", "../protyle/util/resize", "../dialog/message", "../plugin/Menu",
             "../protyle/wysiwyg/transaction", "./flashcardMode", "../protyle/util/blockFold", "../plugin/EventBusCore",
             "./flashcardV2Session", "./flashcardV2", "./flashcardV2Query", "./flashcardLocate", "../util/hostCapabilities",
-            "./flashcardDeckName",
+            "./flashcardDeckName", "./flashcardV2Resume", "./flashcardV2Contract",
         ].map(name => [name, new Proxy({}, {get: (_target, key) => {
             if (key === "__esModule") return false;
             throw new Error(`Unexpected flashcard fixture dependency: ${name}.${String(key)}`);

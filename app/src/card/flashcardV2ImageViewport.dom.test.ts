@@ -10,13 +10,15 @@ import {compile} from "sass";
 
 const browserCase = async (source: string, regionSource: string, css: string) => {
     const style = document.createElement("style");
-    style.textContent = css + ".card__v2-image-preview-scroll{flex:none;width:600px;height:440px}" +
+    style.textContent = css + ".card__v2-image-preview-scroll{width:600px;height:200px}" +
         ".fn__none{display:none!important}.block__icon svg{width:14px;height:14px}";
     document.head.appendChild(style);
     const fixture = document.createElement("div");
     fixture.className = "card__v2-session";
-    fixture.innerHTML = '<div class="card__block" style="width:400px;height:280px"><span class="card__v2-image-occlusion">' +
-        '<img><span data-shape-id="target"></span><span data-shape-id="other"></span></span></div>';
+    fixture.innerHTML = '<div class="card__block" style="width:400px;height:280px">\u200b' +
+        '<span class="img" style="display:inline-flex;width:64px"><span class="card__v2-image-occlusion">' +
+        '<img style="width:64px"><span data-shape-id="target"></span><span data-shape-id="other"></span></span>' +
+        '<span class="protyle-action__title protyle-image-title--above">Diagram</span></span>\u200b</div>';
     document.body.appendChild(fixture);
     const layer = fixture.querySelector<HTMLElement>(".card__v2-image-occlusion");
     const img = layer.querySelector("img");
@@ -45,17 +47,22 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
             return {AdaptiveDialog: Dialog};
         }
         if (path.endsWith("constants")) {
-            return {Constants: {LOCAL_FLASHCARD: "local-flashcard"}};
+            return {Constants: {LOCAL_FLASHCARD: "local-flashcard", ZWSP: "\u200b"}};
         }
         if (path.endsWith("compatibility")) {
             return {setStorageVal: (_key: string, value: unknown) => { preferences.push(value); }};
         }
         return path.includes("flashcardV2ImageRegion") ? regionExports : {escapeAttr: (value: string) => value};
     });
-    const {bindFlashcardV2ImageViewport} = exports as typeof import("./flashcardV2ImageViewport");
+    const {bindFlashcardV2ImageViewport, resetFlashcardV2ImageViewport} = exports as typeof import("./flashcardV2ImageViewport");
     const view = bindFlashcardV2ImageViewport(layer, img, {left: .2, top: .25, right: .35, bottom: .4});
     const inline = fixture.querySelector<HTMLElement>(".card__v2-image-review-scroll");
     const initialFit = inline.style.getPropertyValue("--card-image-height");
+    const unstyled = !img.closest(".img") && img.offsetWidth > 64 && !inline.style.width &&
+        !fixture.querySelector(".card__block").textContent.includes("\u200b");
+    const captionRetained = inline.closest(".card__v2-image-review-frame").firstElementChild.textContent === "Diagram";
+    const centered = (inline.clientHeight - img.offsetHeight) / 2 === img.getBoundingClientRect().top - inline.getBoundingClientRect().top;
+    const narrowToolbar = view.controls.getBoundingClientRect().top >= inline.getBoundingClientRect().bottom;
     view.controls.querySelector<HTMLButtonElement>('[data-zoom="auto"]').click();
     const autoFocused = inline.hasAttribute("data-image-focused");
     img.click();
@@ -65,8 +72,7 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
     view.destroy();
     const closed = !document.querySelector(".card__v2-image-preview-scroll");
 
-    inline.replaceWith(layer);
-    view.controls.remove();
+    inline.closest(".card__v2-image-review-frame").replaceWith(layer);
     const cropped = bindFlashcardV2ImageViewport(layer, img, {left: .2, top: .25, right: .35, bottom: .4},
         {x: .1, y: .2, width: .5, height: .5});
     const frame = layer.parentElement;
@@ -82,8 +88,7 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
     const zoomed = [previewFrame.offsetWidth, previewFrame.offsetHeight];
     cropped.destroy();
 
-    frame.parentElement.replaceWith(layer);
-    cropped.controls.remove();
+    frame.closest(".card__v2-image-review-frame").replaceWith(layer);
     const originalMask = layer.querySelector('[data-shape-id="target"]');
     const face = document.createElement("div");
     fixture.style.width = "432px";
@@ -100,6 +105,10 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
         fullscreenRequests++;
         if (reviewFullscreen) { return false; }
         reviewFullscreen = true;
+        fixture.classList.add("fullscreen");
+        card.style.width = "760px";
+        card.style.height = "630px";
+        resetFlashcardV2ImageViewport(fixture);
         return true;
     }};
     const live = bindFlashcardV2ImageViewport(layer, img, undefined, undefined, review);
@@ -124,6 +133,24 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
     img.click();
     const fitOpensFullscreen = reviewFullscreen && fullscreenRequests === 1 && document.activeElement === liveViewport;
     const hasOnlyZoomControls = live.controls.querySelectorAll("[data-zoom]").length === 3;
+    const fullWidth = img.offsetWidth;
+    const wideToolbar = live.controls.getBoundingClientRect().left >= liveViewport.getBoundingClientRect().right &&
+        getComputedStyle(live.controls).flexDirection === "column";
+    live.controls.querySelector<HTMLButtonElement>('[data-zoom="in"]').click();
+    const cappedWidth = img.offsetWidth;
+    reviewFullscreen = false;
+    fixture.classList.remove("fullscreen");
+    card.style.width = "400px";
+    card.style.height = "280px";
+    resetFlashcardV2ImageViewport(fixture);
+    const resetFit = img.offsetWidth === beforeZoom && !liveViewport.hasAttribute("data-image-zoomed");
+    img.click();
+    const clickAfterReset = fullscreenRequests === 2;
+    reviewFullscreen = false;
+    fixture.classList.remove("fullscreen");
+    card.style.width = "400px";
+    card.style.height = "280px";
+    resetFlashcardV2ImageViewport(fixture);
     answer.style.height = "400px";
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const minimumHeight = liveViewport.clientHeight;
@@ -151,8 +178,18 @@ const browserCase = async (source: string, regionSource: string, css: string) =>
     toggle(secondReview).click();
     secondReview.view.destroy();
     secondReview.surface.remove();
+    window.siyuan.mobile = {} as typeof window.siyuan.mobile;
+    const mobile = startReview();
+    mobile.surface.firstElementChild.setAttribute("style", "width:760px;height:280px");
+    const mobileToolbar = mobile.view.controls.parentElement.hasAttribute("data-image-review-mobile") &&
+        getComputedStyle(mobile.view.controls).flexDirection === "row" &&
+        mobile.view.controls.querySelectorAll(".block__icon--touch.block__icon--large").length === 4;
+    mobile.view.destroy();
+    mobile.surface.remove();
     return {initialFit, autoFocused, maskedClone, originalStillMounted, closed, clip, inReview, enlarged, zoomed,
-        answerFits, liveMaskRetained, liveZoomed, draggedDoesNotRequestFullscreen, zoomedDoesNotRequestFullscreen, fitOpensFullscreen, hasOnlyZoomControls, minimumHeight, firstDefault, nextDefault, preferences};
+        unstyled, captionRetained, centered, narrowToolbar, wideToolbar, mobileToolbar, fullWidth, cappedWidth, resetFit, clickAfterReset,
+        answerFits, liveMaskRetained, liveZoomed, draggedDoesNotRequestFullscreen, zoomedDoesNotRequestFullscreen, fitOpensFullscreen,
+        hasOnlyZoomControls, minimumHeight, firstDefault, nextDefault, preferences};
 };
 
 test("the enlarged review image preserves both masks and the group crop", async () => {
@@ -191,8 +228,18 @@ test("the enlarged review image preserves both masks and the group crop", async 
         assert.equal(result.closed, true);
         assert.equal(result.clip, "hidden");
         assert.deepEqual(result.inReview, [120, 90, -24, -36]);
-        assert.deepEqual(result.enlarged, [120, 90, 2]);
-        assert.deepEqual(result.zoomed, [180, 135]);
+        assert.deepEqual(result.enlarged, [267, 200, 2]);
+        assert.deepEqual(result.zoomed, [360, 270]);
+        assert.equal(result.unstyled, true);
+        assert.equal(result.captionRetained, true);
+        assert.equal(result.centered, true);
+        assert.equal(result.narrowToolbar, true);
+        assert.equal(result.wideToolbar, true);
+        assert.equal(result.mobileToolbar, true);
+        assert.ok(result.fullWidth > 240 && result.fullWidth <= 720);
+        assert.equal(result.cappedWidth, 720);
+        assert.equal(result.resetFit, true);
+        assert.equal(result.clickAfterReset, true);
         assert.equal(result.answerFits, true);
         assert.equal(result.liveMaskRetained, true);
         assert.equal(result.liveZoomed, true);

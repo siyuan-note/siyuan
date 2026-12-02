@@ -1,15 +1,20 @@
 import {Dialog} from "../dialog";
-import {escapeHtml} from "../util/escape";
+import {destroyDialogBlockPanels} from "../block/panelOwnership";
+import {getIconByType} from "../editor/getIcon";
+import {escapeAttr, escapeHtml} from "../util/escape";
 import {fetchSyncPost} from "../util/fetch";
+import {genUUID} from "../util/genID";
 import {isEncryptedBox} from "../util/pathName";
+import {upDownHint} from "../util/upDownHint";
 
-type TExplanationCandidate = {id: string, content: string, hPath: string};
+type TExplanationCandidate = {id: string, content: string, hPath: string, icon: string};
 
 const searchExplanationBlocks = async (query: string): Promise<TExplanationCandidate[]> => {
     const result = await fetchSyncPost("/api/search/fullTextSearchBlock", {query, method: 0, groupBy: 0, pageSize: 32});
     if (result.code !== 0) { return []; }
     return (result.data?.blocks || []).flatMap(block => block?.box && !isEncryptedBox(block.box) ?
-        [{id: block.id, content: block.content || block.refText, hPath: block.hPath}] : []);
+        [{id: block.id, content: block.content || block.refText, hPath: block.hPath,
+            icon: getIconByType(block.type, block.subType) || "iconFile"}] : []);
 };
 
 const explanationText = (content: string) => window.DOMPurify.sanitize(content || "", {
@@ -52,28 +57,32 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
         const template = document.createElement("template");
         template.innerHTML = doc.data.content;
         const hPath = escapeHtml(path?.code === 0 && path.data ? path.data : `/${info.rootTitle}`);
-        const blocks = [{id: info.rootID, content: "", hPath}];
+        const blocks = [{id: info.rootID, content: "", hPath, icon: "iconFile"}];
         for (const node of template.content.querySelectorAll<HTMLElement>("[data-node-id][data-type^=Node]")) {
             if (node.parentElement?.closest('[data-type="NodeBlockQueryEmbed"]')) { continue; }
             const content = summarizeBlock(node);
             if (content) {
                 const text = document.createElement("span");
                 text.textContent = content;
-                blocks.push({id: node.dataset.nodeId, content: text.innerHTML, hPath});
+                blocks.push({id: node.dataset.nodeId, content: text.innerHTML, hPath,
+                    icon: getIconByType(node.dataset.type, node.dataset.subtype) || "iconFile"});
             }
         }
         return blocks;
     };
     const initial = loadInitial().catch((): TExplanationCandidate[] => []);
+    const listID = "image-explanation-" + genUUID();
     let inputTimer: number;
     let revision = 0;
     const dialog = new Dialog({
         title: lang.flashcardImageSearchExplanation,
-        width: "min(92vw, 520px)",
+        width: "min(88vw, 680px)",
+        containerClassName: "card__v2-image-search-dialog",
         content: `<div class="b3-dialog__content card__v2-image-search">
-    <input type="search" class="b3-text-field fn__block" aria-label="${lang.search}">
+    <input type="search" class="b3-text-field fn__block" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${listID}">
     <div class="b3-label__text" role="status"></div>
-    <div class="b3-list b3-list--background"></div>
+    <div class="b3-list b3-list--background" id="${listID}" role="listbox" aria-label="${escapeAttr(lang.search)}" hidden></div>
 </div>`,
         destroyCallback: () => {
             clearTimeout(inputTimer);
@@ -82,20 +91,37 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
     });
     const input = dialog.element.querySelector<HTMLInputElement>("input");
     const status = dialog.element.querySelector<HTMLElement>("[role=status]");
-    const list = dialog.element.querySelector(".b3-list");
+    const list = dialog.element.querySelector<HTMLElement>("[role=listbox]");
+    let active: HTMLElement;
+    const setActive = (next?: HTMLElement) => {
+        active?.setAttribute("aria-selected", "false");
+        active = next;
+        if (active) {
+            active.setAttribute("aria-selected", "true");
+            input.setAttribute("aria-activedescendant", active.id);
+        } else {
+            input.removeAttribute("aria-activedescendant");
+        }
+    };
     const render = (blocks: TExplanationCandidate[]) => {
-        for (const block of blocks) {
+        for (const [index, block] of blocks.entries()) {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "b3-list-item b3-list-item--two";
-            const title = document.createElement("span");
-            title.className = "b3-list-item__text";
+            button.id = `${listID}-${index}`;
+            button.tabIndex = -1;
+            button.setAttribute("role", "option");
+            button.setAttribute("aria-selected", "false");
+            button.innerHTML = `<span class="b3-list-item__first">
+    <svg class="b3-list-item__graphic popover__block" aria-hidden="true" data-popover-readonly="true"><use xlink:href="#${escapeAttr(block.icon)}"></use></svg>
+    <span class="b3-list-item__text"></span>
+</span><span class="b3-list-item__meta"></span>`;
+            button.querySelector("svg").dataset.id = block.id;
+            const title = button.querySelector(".b3-list-item__text");
             title.innerHTML = explanationText(block.content);
-            const path = document.createElement("span");
-            path.className = "b3-list-item__meta";
+            const path = button.querySelector(".b3-list-item__meta");
             path.innerHTML = explanationText(block.hPath);
             if (!title.textContent.trim()) { title.textContent = path.textContent || block.id; }
-            button.append(title, path);
             button.addEventListener("click", () => {
                 if (dialog.element.dataset.dialogClosing === "true") { return; }
                 dialog.destroy();
@@ -103,14 +129,25 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
             });
             list.append(button);
         }
-        status.textContent = list.firstElementChild ? "" : lang.emptyContent;
+        const first = list.firstElementChild as HTMLElement;
+        list.hidden = !first;
+        input.setAttribute("aria-expanded", String(!!first));
+        status.hidden = !!first;
+        status.textContent = first ? "" : lang.emptyContent;
+        first?.classList.add("b3-list-item--focus");
+        setActive(first);
     };
     const update = () => {
         if (dialog.element.dataset.dialogClosing === "true") { return; }
         const query = input.value.trim();
         const current = ++revision;
         clearTimeout(inputTimer);
+        destroyDialogBlockPanels(dialog.element);
+        setActive();
+        list.hidden = true;
+        input.setAttribute("aria-expanded", "false");
         list.replaceChildren();
+        status.hidden = false;
         status.textContent = lang.loading;
         const load = async () => {
             const blocks = await (query ? searchExplanationBlocks(query)
@@ -120,19 +157,19 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
         if (query) { inputTimer = window.setTimeout(() => { void load(); }, 160); }
         else { void load(); }
     };
-    input.addEventListener("input", update);
-    dialog.element.addEventListener("keydown", event => {
+    input.addEventListener("input", (event: InputEvent) => {
+        if (!event.isComposing) { update(); }
+    });
+    input.addEventListener("compositionend", update);
+    input.addEventListener("keydown", event => {
         if (event.isComposing || event.keyCode === 229) { return; }
-        const target = event.target as HTMLElement;
-        if (target !== input && !list.contains(target)) { return; }
-        if (event.key === "Enter" && target === input && list.firstElementChild) {
+        if (event.key === "Enter" && active) {
             event.preventDefault();
-            list.querySelector("button").click();
+            event.stopPropagation();
+            active.click();
         } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-            event.preventDefault();
-            const next = target === input ? event.key === "ArrowDown" ? list.firstElementChild : list.lastElementChild :
-                event.key === "ArrowDown" ? target.nextElementSibling : target.previousElementSibling;
-            ((next as HTMLElement) || input).focus();
+            const next = upDownHint(list, event);
+            if (next) { setActive(next); }
         }
     });
     input.focus();

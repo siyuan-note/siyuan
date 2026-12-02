@@ -498,39 +498,67 @@ export class Toolbar {
         const draftRange = document.createRange();
         draftRange.setStart(findDraftNode(range.startContainer), range.startOffset);
         draftRange.setEnd(findDraftNode(range.endContainer), range.endOffset);
+        const occlusionID = Lute.NewNodeID();
         this.range = draftRange;
         try {
-            this.setInlineMarkInBlock(protyle, "mark", "range", undefined, false);
+            this.setInlineMarkInBlock(protyle, "mark", "range", undefined, false, false, undefined, occlusionID);
         } finally {
             this.range = originalRange;
         }
-        if (!draftBlock.querySelector('span[data-type~="mark"]')) { return; }
+        if (!draftBlock.querySelector(`[data-occlusion-id="${occlusionID}"]`)) { return; }
 
         const isCurrent = () => protyle.block.rootID === rootID && this.getFlashcardClozeBlock(protyle, range) === block &&
             editable.isConnected && editable.innerHTML === previousContent;
-        const save = async (dom: string) => {
-            if (!isCurrent()) { return false; }
-            const template = document.createElement("template");
-            template.innerHTML = dom;
-            const draftContent = getContenteditableElement(template.content.firstElementChild);
+        let savedContent: string;
+        const canRestore = () => savedContent !== undefined && editable.isConnected && editable.innerHTML === savedContent &&
+            protyle.block.rootID === rootID && !protyle.disabled && !window.siyuan.config.readonly && !window.siyuan.isPublish;
+        const write = async (content: string, current: () => boolean, allowUndo: boolean) => {
+            if (!current()) { return false; }
             const update = block.cloneNode(true) as HTMLElement;
-            getContenteditableElement(update).replaceChildren(...draftContent.childNodes);
+            getContenteditableElement(update).innerHTML = content;
             update.setAttribute("updated", dayjs().format("YYYYMMDDHHmmss"));
+            const before = block.outerHTML;
+            block.setAttribute(Constants.ATTRIBUTE_EDITING, "true");
             let saved = false;
-            await transaction(protyle, [{action: "update", id: blockID, data: update.outerHTML}],
-                [{action: "update", id: blockID, data: block.outerHTML}], {
-                    awaitResponse: true,
-                    callback: () => { saved = true; },
-                });
-            if (saved && isCurrent()) {
-                editable.replaceChildren(...getContenteditableElement(update).childNodes);
+            try {
+                await transaction(protyle, [{action: "update", id: blockID, data: update.outerHTML}],
+                    allowUndo ? [{action: "update", id: blockID, data: before}] : undefined, {
+                        awaitResponse: true,
+                        callback: () => { saved = true; },
+                    });
+            } finally {
+                block.removeAttribute(Constants.ATTRIBUTE_EDITING);
+            }
+            if (saved && current()) {
+                const selection = window.getSelection();
+                const position = editable.contains(selection?.anchorNode) && editable.contains(selection?.focusNode) &&
+                    getSelectionOffset(editable, undefined, selection.getRangeAt(0), true);
+                editable.innerHTML = content;
                 block.setAttribute("updated", update.getAttribute("updated"));
+                if (position) {
+                    this.range = focusByOffset(editable, position.end, position.end, true, true) as Range;
+                }
             }
             return saved;
         };
+        const save = async (dom: string) => {
+            const template = document.createElement("template");
+            template.innerHTML = dom;
+            const content = getContenteditableElement(template.content.firstElementChild).innerHTML;
+            if (!await write(content, isCurrent, true)) { return false; }
+            savedContent = content;
+            return true;
+        };
+        const restore = async () => {
+            if (!await write(previousContent, canRestore, false)) { return false; }
+            savedContent = undefined;
+            return true;
+        };
         void import("../../card/flashcardV2").then(({openFlashcardV2SourceMode}) => {
             if (isCurrent()) {
-                openFlashcardV2SourceMode([blockID], "cloze", {blockID, dom: draftBlock.outerHTML, save});
+                openFlashcardV2SourceMode([blockID], "cloze", {
+                    blockID, occlusionID, dom: draftBlock.outerHTML, isCurrent, save, canRestore, restore,
+                });
             }
         }).catch(error => console.error("Flashcard selection failed", error));
     }
@@ -926,7 +954,7 @@ export class Toolbar {
 
     private setInlineMarkInBlock(protyle: IProtyle, type: string, action: "range" | "toolbar",
                                  textObj?: ITextOption, remove?: boolean, focusRange = true,
-                                 undoContext?: Record<string, string>) {
+                                 undoContext?: Record<string, string>, occlusionID?: string) {
         const nodeElement = hasClosestBlock(this.range.startContainer);
         if (!nodeElement || nodeElement.getAttribute("data-type") === "NodeCodeBlock") {
             return;
@@ -1098,7 +1126,7 @@ export class Toolbar {
                     for (let i = 0; i < attributes.length; i++) {
                         spanElement.setAttribute(attributes[i].name, attributes[i].value);
                     }
-                    spanElement.innerHTML = item.textContent;
+                    spanElement.textContent = item.textContent;
                     item.replaceWith(spanElement);
                 }
             });
@@ -1392,7 +1420,11 @@ export class Toolbar {
         }
         // 插入元素
         for (let i = newNodes.length - 1; i > -1; i--) {
-            this.range.insertNode(newNodes[i]);
+            const node = newNodes[i];
+            if (occlusionID && node instanceof HTMLElement && node.matches('span[data-type~="mark"]')) {
+                node.dataset.occlusionId = occlusionID;
+            }
+            this.range.insertNode(node);
         }
         if (newNodes.length === 1 && (newNodes[0].textContent === Constants.ZWSP ||
             (newNodes[0].nodeType !== Node.TEXT_NODE && hasSemanticInlineType(
@@ -1437,7 +1469,8 @@ export class Toolbar {
                     }
                 }
                 if (currentNode && currentNode.nodeType !== 3) {
-                    if (mergeSameInlineElement(currentNode, previousElement)) {
+                    if (currentNode.dataset.occlusionId === previousElement?.dataset?.occlusionId &&
+                        mergeSameInlineElement(currentNode, previousElement)) {
                         const currentType = (currentNode.getAttribute("data-type") || "").split(" ");
                         if (!currentType.includes("inline-math")) {
                             if (i === 0) {

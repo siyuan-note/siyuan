@@ -309,6 +309,19 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             await check('nativeDate.value === "1984-02-10" && nativeDate.selectionStart === 5 && nativeDate.selectionEnd === 7',
                 "Trusted number keys replace the year exactly once and advance to the month");
             await run("nativeDatePanel.close()");
+            for (const date of ["2027/1/2", "2027.1.2", "2027年1月2日", "2027-1-2"]) {
+                await run("window.nativeDate = nativeDatePanel.mount()[0]; nativeDate.focus()");
+                await run(date.includes(".") ? "nativeDate.setSelectionRange(0, 4)" : "nativeDate.select()");
+                for (const text of date) {
+                    if (text === "年") {
+                        await win.webContents.debugger.sendCommand("Input.imeSetComposition", {text, selectionStart: 1, selectionEnd: 1});
+                    }
+                    await win.webContents.debugger.sendCommand("Input.insertText", {text});
+                }
+                await check('nativeDatePanel.panel.querySelector(\'[aria-selected="true"] button[data-date="2027-01-02"]\')',
+                    "Typing a supported date positions the calendar: " + date);
+                await run("nativeDatePanel.close()");
+            }
             const typeDigit = async (key: string, includeKeyEvents: boolean) => {
                 // 在发送按键前开始监听，等待当前输入框处理相应的数字。
                 await run(`window.nativeInput = new Promise(resolve => {

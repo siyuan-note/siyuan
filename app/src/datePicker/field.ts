@@ -35,6 +35,7 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
     input.inputMode = "numeric";
     let editing: {value: string; index: number; start: number; end: number; mode: "selected" | "replace" | "append" | "finished"; digits?: string};
     let composing = false;
+    let compositionDateParts: string[];
     let pointerFocus = false;
 
     const labels = time ? ["HH", "mm"] : ["YYYY", "MM", "DD"];
@@ -155,6 +156,17 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         if (changed) { emit(undefined, inputType); }
         return true;
     };
+    const afterYear = () => !time && hasSelection() && editing.index === 1 && editing.mode === "replace";
+    const enterDateSeparator = ([year, month, day]: string[], separator: string) => {
+        // 显式分隔符切回文本输入，交给宿主校验完整日期；已有的月日可继续替换。
+        const prefix = year + separator;
+        const remainder = separator === "年" ? month + (day ? "月" + day + "日" : "") :
+            month + (day ? separator + day : "");
+        setDateInputDraft(input, prefix + remainder);
+        input.setSelectionRange(prefix.length, input.value.length);
+        editing = undefined;
+        emit(separator);
+    };
     const beforeInput = (event: InputEvent) => {
         if (!event.cancelable || event.isComposing) { return; }
         if (event.inputType === "insertFromPaste") {
@@ -169,9 +181,25 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         if (event.inputType !== "insertText") { return; }
         if (/^[0-9]$/.test(event.data || "") && editDigit(event.data)) {
             event.preventDefault();
+        } else if (afterYear() && /^[/.年]$/.test(event.data)) {
+            event.preventDefault();
+            enterDateSeparator(read().parts, event.data);
         } else if (hasSelection() && editing.mode === "replace" && event.data === (time ? ":" : "-")) {
             editing.digits = undefined;
             event.preventDefault();
+        } else if (!time && event.data === "-" && hasSelection() && editing.index === 1 && editing.mode === "append") {
+            const {parts, separator, suffix} = read();
+            parts[1] = parts[1].padStart(2, "0");
+            write(parts, 2, separator, suffix);
+            select(parts, 2, "replace");
+            event.preventDefault();
+            emit("-");
+        } else if (time && event.data === ":" && hasSelection() && editing.index === 1 && editing.mode === "finished") {
+            // 分钟输完后仍处于选中状态，显式输入冒号从秒开始编辑。
+            input.setRangeText(":", editing.end, input.value.length, "end");
+            editing = undefined;
+            event.preventDefault();
+            emit(":");
         }
     };
     const key = (event: KeyboardEvent) => {
@@ -205,7 +233,11 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             const date = parseDate(parts.map((part, i) => part.padStart(i === 0 ? 4 : 2, "0")).join(separator));
             if (date) {
                 const next = index === 2 ? addDays(date, step) : addMonths(date, step * (index === 0 ? 12 : 1));
-                if (next.year > 9999) { return; }
+                const bound = parseDate((step > 0 ? input.max : input.min).split(/[T ]/, 1)[0]);
+                if (bound && step * (dateToDays(next) - dateToDays(bound)) > 0) {
+                    event.preventDefault();
+                    return;
+                }
                 setDateInputDraft(input, formatDate(next));
             } else {
                 const [year, month] = parts.map(Number);
@@ -238,8 +270,16 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
     };
     const reset = () => { editing = undefined; pointerFocus = false; };
     const pointerDown = () => { editing = undefined; pointerFocus = true; };
-    const startComposition = () => { composing = true; reset(); };
-    const endComposition = () => { composing = false; };
+    const startComposition = () => {
+        compositionDateParts = afterYear() ? read().parts : undefined;
+        composing = true;
+        reset();
+    };
+    const endComposition = (event: CompositionEvent) => {
+        composing = false;
+        if (compositionDateParts && /^[/.年]$/.test(event.data)) { enterDateSeparator(compositionDateParts, event.data); }
+        compositionDateParts = undefined;
+    };
     input.addEventListener("beforeinput", beforeInput);
     input.addEventListener("keydown", key);
     input.addEventListener("pointerdown", pointerDown);
@@ -330,6 +370,10 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         return input;
     };
     const dateInput = options.type === "time" ? undefined : createInput(lang.date, "YYYY-MM-DD");
+    if (dateInput) {
+        dateInput.min = options.min || "";
+        dateInput.max = options.max || "";
+    }
     const timeInput = options.type === "date" ? undefined : createInput(lang.datePickerTime, "HH:mm[:ss[.SSS]]");
     const inputs = [dateInput, timeInput].filter((input): input is HTMLInputElement => !!input);
     const releaseSegments = options.hideFields || options.type === "time" ? [] : inputs.map(input =>

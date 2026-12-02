@@ -295,8 +295,8 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             time.addEventListener("compositionstart", onComposition);
             time.addEventListener("compositionend", onComposition);
             splitReleases.set(input, () => {
-                releaseTimeSegments();
                 const value = readInlineDateValue(input);
+                releaseTimeSegments();
                 if (input.parentElement === dateField) { element.replaceWith(input); }
                 else { element.remove(); }
                 splitInputs.delete(input);

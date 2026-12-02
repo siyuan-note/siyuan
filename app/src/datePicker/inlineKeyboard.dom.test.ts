@@ -240,6 +240,54 @@ test("a selected day shifts digits within the valid date range", browserOptions,
     }, "date");
 });
 
+test("date arrows respect the field's year range across 9999", browserOptions, async () => {
+    await runKeyboardCase("9999-12-31", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        const nextDay = async () => {
+            await webContents.executeJavaScript("dateCase.date.setSelectionRange(8, 10)");
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: "ArrowUp", windowsVirtualKeyCode: 38});
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: "ArrowUp", windowsVirtualKeyCode: 38});
+            return (await webContents.executeJavaScript("dateCase.inspect()")).value;
+        };
+        await webContents.executeJavaScript('dateCase.date.max = "9999-12-31"');
+        assert.equal(await nextDay(), "9999-12-31");
+        await webContents.executeJavaScript('dateCase.date.removeAttribute("max")');
+        assert.equal(await nextDay(), "10000-01-01");
+        return "";
+    }, "date");
+});
+
+test("typing an explicit time preserves seconds and milliseconds", browserOptions, async () => {
+    await runKeyboardCase("2026-11-13T09:45", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        await webContents.executeJavaScript("dateCase.time.focus(); dateCase.time.select()");
+        for (const text of "12:34:56.123") {
+            await webContents.debugger.sendCommand("Input.insertText", {text});
+        }
+        const result = await webContents.executeJavaScript("dateCase.inspect()");
+        assert.equal(result.value, "2026-11-13T12:34:56.123");
+        assert.equal(result.valid, true);
+        return "";
+    });
+});
+
+test("removing the inline picker preserves a valid compact time draft", browserOptions, async () => {
+    await runKeyboardCase("2026-11-13T09:45", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        await webContents.executeJavaScript("dateCase.time.focus(); dateCase.time.select()");
+        for (const text of "123") {
+            await webContents.debugger.sendCommand("Input.insertText", {text});
+        }
+        assert.equal((await webContents.executeJavaScript("dateCase.inspect()")).value, "2026-11-13T01:23");
+        assert.deepEqual(await webContents.executeJavaScript("dateCase.binding.destroy(); [dateCase.date.type, dateCase.date.value]"),
+            ["datetime-local", "2026-11-13T01:23"]);
+        return "";
+    });
+});
+
 test("inserting a full datetime splits it and preserves its precision when selecting another day", browserOptions, async () => {
     await runKeyboardCase("2026-11-13T10:23", async win => {
         const assert: typeof import("node:assert/strict") = require("node:assert/strict");

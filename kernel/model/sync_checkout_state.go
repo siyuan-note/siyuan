@@ -60,7 +60,7 @@ func (task *syncCheckoutTask) beginIndexing() {
 	task.indexing = true
 	task.message = Conf.Language(436)
 	task.revision = syncCheckoutRevision.Add(1)
-	task.broadcastLocked(0)
+	task.broadcastLocked(syncCheckoutProgressOnly)
 }
 
 func updateSyncCheckoutIndexMessage(message string) {
@@ -89,7 +89,7 @@ func GetSyncCheckout(appID, clientID string) apicontract.SyncCheckoutSnapshot {
 	if task := activeSyncCheckout.task; task != nil {
 		task.Lock()
 		defer task.Unlock()
-		state := task.snapshotLocked()
+		state := task.snapshotLocked(true)
 		result.Revision = state.Revision
 		for session, client := range task.clients {
 			app, _ := session.Get("app")
@@ -104,13 +104,16 @@ func GetSyncCheckout(appID, clientID string) apicontract.SyncCheckoutSnapshot {
 	return result
 }
 
-func (task *syncCheckoutTask) snapshotLocked() apicontract.SyncCheckoutState {
+func (task *syncCheckoutTask) snapshotLocked(includeRoots bool) apicontract.SyncCheckoutState {
 	state := apicontract.SyncCheckoutState{TaskID: task.id, Revision: task.revision, Phase: task.phase,
 		Blocking: task.phase != "background" && task.phase != "done", Canceling: task.canceling,
 		Current: task.progress.Written, Total: task.progress.Size, Message: task.message,
 		UpsertRootIDs: []string{}, RemoveRootIDs: []string{}}
 	if task.indexing {
 		state.Current, state.Total = 0, 0
+	}
+	if !includeRoots {
+		return state
 	}
 	roots := map[string]bool{}
 	if task.phase == "background" || task.phase == "done" {

@@ -167,14 +167,14 @@ func (task *syncCheckoutTask) push() {
 	defer task.Unlock()
 	p := task.progress
 	if task.indexing {
-		task.broadcastLocked(0)
+		task.broadcastLocked(syncCheckoutProgressOnly)
 		return
 	}
 	if p.Path == "" {
 		if task.message == "" {
 			task.message = Conf.Language(81)
 		}
-		task.broadcastLocked(0)
+		task.broadcastLocked(syncCheckoutProgressOnly)
 		return
 	}
 	// 首个文件和最终完成数量立即推送，其余变化合并到时间窗口，避免小文件造成消息洪泛。
@@ -194,7 +194,7 @@ func (task *syncCheckoutTask) push() {
 	task.message = msg
 	util.UpdateBootProgress(0, util.BootStageSyncing, p.Written, p.Size)
 	pushSyncStatusBar(msg)
-	task.broadcastLocked(0)
+	task.broadcastLocked(syncCheckoutProgressOnly)
 	if time.Since(task.lastLog) >= 5*time.Second || task.lastLogPath != p.Path || (p.Written == p.Size && task.lastLogBytes != p.Written) {
 		logging.LogInfof("sync checkout [file=%q, count=%d/%d, bytes=%d/%d, elapsed=%.2fs]", p.Path, p.Count, p.Total, p.Written, p.Size, elapsed.Seconds())
 		task.lastLog = time.Now()
@@ -203,9 +203,16 @@ func (task *syncCheckoutTask) push() {
 	}
 }
 
+const syncCheckoutProgressOnly = 1
+
 func (task *syncCheckoutTask) broadcastLocked(code int) {
-	for _, session := range util.SessionsByType("main") {
-		state := task.snapshotLocked()
+	sessions := util.SessionsByType("main")
+	if len(sessions) == 0 {
+		return
+	}
+	state := task.snapshotLocked(code != syncCheckoutProgressOnly)
+	for _, session := range sessions {
+		state.Token = ""
 		if client := task.clients[session]; client != nil {
 			state.Token = client.token
 		}

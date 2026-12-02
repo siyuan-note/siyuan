@@ -231,6 +231,8 @@ export const openSyncCheckoutProgress = () => {
     return true;
 };
 
+let recoveringTransition: Promise<void> | undefined;
+
 export const syncCheckoutProgress = (data: IWebSocketData) => {
     const incoming = data.data;
     if (typeof incoming?.taskID !== "string" || !incoming.taskID) return;
@@ -252,6 +254,11 @@ export const syncCheckoutProgress = (data: IWebSocketData) => {
         compact: same && (state.blocking || state.expanded) ? state.compact : true,
         expanded: same ? state.expanded : false};
     if (same && state.blocking && !next.blocking) {
+        // 进度帧省略文档清单；若漏收解除编辑保护的完整帧，从内核取回再刷新编辑器。
+        if (data.code === 1) {
+            recoveringTransition ??= reconcileSyncCheckout().finally(() => { recoveringTransition = undefined; });
+            return;
+        }
         finish({...state, revision: nextRevision, upsertRootIDs: next.upsertRootIDs, removeRootIDs: next.removeRootIDs}, next);
         return;
     }

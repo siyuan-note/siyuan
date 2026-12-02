@@ -470,8 +470,8 @@ github.com/siyuan-note/dejavu v0.0.0-20261127160330-089fd20309dd h1:O1N+7Q7KvU1a
 github.com/siyuan-note/dejavu v0.0.0-20261127160330-089fd20309dd/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
 github.com/siyuan-note/dejavu v0.0.0-20261201094347-0516e1d4ffff h1:ZdxwseMFoaoZ7y81JSJiAuTyc+vgjdk6mz2t+SUnZFc=
 github.com/siyuan-note/dejavu v0.0.0-20261201094347-0516e1d4ffff/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
-github.com/siyuan-note/dejavu v0.0.0-20261202102217-1a71925b23bf h1:wtGz1Abm4UmAM+eF0W8Yd9GbYw/keVOdLvCq3eKOQBI=
-github.com/siyuan-note/dejavu v0.0.0-20261202102217-1a71925b23bf/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
+github.com/siyuan-note/dejavu v0.0.0-20261202160025-c39017c54477 h1:E2P+YW56TSjlPCfaujR0XZIJw/e9ZpIKcoMSBV8SK4I=
+github.com/siyuan-note/dejavu v0.0.0-20261202160025-c39017c54477/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
 github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044 h1:b1/Q4DSREDvGh1/NbzR9873EKrjakdoUtsNlghWxUOI=
 github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044/go.mod h1:t6jXpJdrXzRsdQF+XGaw35f16JVZcDyIkk5/6//ywnY=
 github.com/siyuan-note/eventbus v0.0.0-20260530125927-d77c74260dce h1:356bfC3pucxXuYpZIwaQ3viVCbq5RbRuvBhb4xtoBR0=

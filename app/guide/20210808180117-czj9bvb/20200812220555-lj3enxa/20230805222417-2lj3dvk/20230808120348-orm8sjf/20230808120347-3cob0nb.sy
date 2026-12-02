@@ -6,7 +6,7 @@
 		"id": "20230808120347-3cob0nb",
 		"title": "数据同步",
 		"type": "doc",
-		"updated": "20261202181023"
+		"updated": "20261202233240"
 	},
 	"Children": [
 		{
@@ -1705,12 +1705,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230808120347-2ir9q3j",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "冲突场景"
+				}
+			]
+		},
+		{
+			"ID": "20261202233240-kurrstr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261202233240-kurrstr",
+				"updated": "20261202233240"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果上次同步后只有一台设备改过文件，即使文件的修改时间较早，也会保留这次编辑。"
 				}
 			]
 		},
@@ -1722,7 +1736,7 @@
 			},
 			"Properties": {
 				"id": "20230808120347-7b58yr8",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
@@ -1796,7 +1810,7 @@
 					},
 					"Properties": {
 						"id": "20230808120347-msh8db8",
-						"updated": "20221009104351"
+						"updated": "20261202233240"
 					},
 					"Children": [
 						{
@@ -1804,12 +1818,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120347-vbx3gpm",
-								"updated": "20221009104351"
+								"updated": "20261202233240"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "此时云端 a 文件会被 B 设备上的 a 覆盖，同时在 B 设备上生成之前 A 设备 a 的历史"
+									"Data": "同步会采用文件 a 的一个版本，另一个版本保存在设备 B 的数据历史中"
 								}
 							]
 						}

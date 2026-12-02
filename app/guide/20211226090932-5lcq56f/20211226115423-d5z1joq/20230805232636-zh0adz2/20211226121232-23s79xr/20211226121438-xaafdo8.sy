@@ -6,7 +6,7 @@
 		"id": "20211226121438-xaafdo8",
 		"title": "資料同步",
 		"type": "doc",
-		"updated": "20261202181023"
+		"updated": "20261202233240"
 	},
 	"Children": [
 		{
@@ -1708,12 +1708,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220703231640-y2kpysi",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "衝突場景"
+				}
+			]
+		},
+		{
+			"ID": "20261202233240-xwcm7b8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261202233240-xwcm7b8",
+				"updated": "20261202233240"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果上次同步後只有一台裝置改過檔案，即使檔案的修改時間較早，也會保留這次編輯。"
 				}
 			]
 		},
@@ -1725,7 +1739,7 @@
 			},
 			"Properties": {
 				"id": "20220703231640-9pkvgzl",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
@@ -1799,7 +1813,7 @@
 					},
 					"Properties": {
 						"id": "20220703231640-ytzbgh6",
-						"updated": "20221009104430"
+						"updated": "20261202233240"
 					},
 					"Children": [
 						{
@@ -1807,12 +1821,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220703231640-qqg6ca6",
-								"updated": "20221009104430"
+								"updated": "20261202233240"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "此時雲端 a 文件會被 B 設備上的 a 覆蓋，同時在 B 設備上生成之前 A 設備 a 的歷史"
+									"Data": "同步會採用檔案 a 的其中一個版本，另一個版本會儲存在裝置 B 的資料歷史中"
 								}
 							]
 						}

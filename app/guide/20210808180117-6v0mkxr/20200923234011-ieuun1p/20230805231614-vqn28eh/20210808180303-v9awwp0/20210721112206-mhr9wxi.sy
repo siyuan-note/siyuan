@@ -6,7 +6,7 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261202181022"
+		"updated": "20261202233240"
 	},
 	"Children": [
 		{
@@ -1759,12 +1759,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220703232421-8zpzkw4",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Conflict scenario"
+				}
+			]
+		},
+		{
+			"ID": "20261202233240-7bl63bn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261202233240-7bl63bn",
+				"updated": "20261202233240"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If only one device has changed a file since the last sync, its edit is kept even if the file has an older modification time."
 				}
 			]
 		},
@@ -1776,7 +1790,7 @@
 			},
 			"Properties": {
 				"id": "20220703232421-gmxxahn",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
@@ -1850,7 +1864,7 @@
 					},
 					"Properties": {
 						"id": "20220703232421-axvmpcs",
-						"updated": "20221009104451"
+						"updated": "20261202233240"
 					},
 					"Children": [
 						{
@@ -1858,12 +1872,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220703232421-r4nw5op",
-								"updated": "20221009104451"
+								"updated": "20261202233240"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "At this time, the cloud file a will be overwritten by a of the B device, and the history of the previous A device file a will be generated on the B device"
+									"Data": "One version of file a is synchronized. The other is saved in the data history on device B"
 								}
 							]
 						}

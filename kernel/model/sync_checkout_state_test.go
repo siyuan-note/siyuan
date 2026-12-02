@@ -205,6 +205,10 @@ func TestSyncCheckoutSnapshotKeepsMovedDocumentsAsUpserts(t *testing.T) {
 	checkout.upserts[newPath] = &entity.File{Path: newPath}
 	checkout.removes[oldPath] = &entity.File{Path: oldPath}
 	checkout.refreshedRoots = map[string]bool{rootID: false}
+	progress := checkout.snapshotLocked(false)
+	if len(progress.UpsertRootIDs)+len(progress.RemoveRootIDs) != 0 {
+		t.Fatalf("progress carried document lists: %+v", progress)
+	}
 	for _, phase := range []string{"applying", "background", "done"} {
 		checkout.phase = phase
 		state := GetSyncCheckout("", "").Task

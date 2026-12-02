@@ -812,16 +812,7 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 		}
 	}
 
-	// 工作空间/conf 目录（小写比较）
-	workspaceConfPrefix := strings.ToLower(filepath.Join(workspaceDir, "conf"))
-	if strings.HasPrefix(toCheckPathLower, workspaceConfPrefix) {
-		return true
-	}
-
-	// 只允许导出工作空间/temp/export 目录，不允许导出工作空间/temp 目录（小写比较）
-	workspaceTempExportPrefix := strings.ToLower(filepath.Join(workspaceDir, "temp", "export"))
-	workspaceTempPrefix := strings.ToLower(filepath.Join(workspaceDir, "temp"))
-	if strings.HasPrefix(toCheckPathLower, workspaceTempPrefix) && !strings.HasPrefix(toCheckPathLower, workspaceTempExportPrefix) {
+	if isPrivateWorkspacePath(workspaceDir, p) {
 		return true
 	}
 
@@ -875,6 +866,48 @@ func isSensitivePath(p string, htmlAsset bool) bool {
 		if strings.HasPrefix(toCheckNameLower, np) {
 			return true
 		}
+	}
+	return false
+}
+
+func isPrivateWorkspacePath(workspaceDir, p string) bool {
+	const sep = string(filepath.Separator)
+	clean := filepath.Clean(p)
+	rel, err := filepath.Rel(strings.ToLower(workspaceDir), strings.ToLower(clean))
+	if err != nil {
+		return false
+	}
+	first, rest, _ := strings.Cut(rel, sep)
+	if runtime.GOOS == "windows" {
+		// Win32 的尾部点、空格和流名称仍可能引用同一个私有目录。
+		first, _, _ = strings.Cut(first, ":")
+		first = strings.TrimRight(first, ". ")
+	}
+	switch first {
+	case "conf":
+		return true
+	case "temp":
+		export, descendants, _ := strings.Cut(rest, sep)
+		if export != "export" {
+			return true
+		}
+		exportDir := filepath.Join(workspaceDir, "temp", "export")
+		if clean == exportDir || strings.HasPrefix(clean, exportDir+sep) {
+			return false
+		}
+		// 大小写规则取决于实际卷及目录。只有两种拼写指向同一导出目录时才放行。
+		candidate := clean
+		if descendants != "" {
+			for range strings.SplitSeq(descendants, sep) {
+				candidate = filepath.Dir(candidate)
+			}
+		}
+		expected, err := os.Stat(exportDir)
+		if err != nil || !expected.IsDir() {
+			return true
+		}
+		actual, err := os.Stat(candidate)
+		return err != nil || !os.SameFile(expected, actual)
 	}
 	return false
 }

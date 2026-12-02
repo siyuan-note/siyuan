@@ -27,6 +27,33 @@ var errSyncCheckoutBusy = errors.New("sync checkout write admission is busy")
 var errSyncCheckoutTimeout = errors.New("sync checkout preparing: window confirmation timed out")
 var errSyncCheckoutUnsaved = errors.New("sync checkout preparing: window could not save pending edits")
 
+// 仓库事件仅更新发起操作的任务，其他仓库的快照或资源下载仍使用各自的消息通道。
+func repoProgressContext(repo *dejavu.Repo, ctx map[string]any) map[string]any {
+	activeSyncCheckout.Lock()
+	defer activeSyncCheckout.Unlock()
+	if task := activeSyncCheckout.task; task != nil && task.repo == repo {
+		ctx["syncCheckoutTask"] = task
+	}
+	return ctx
+}
+
+func pushRepoProgress(ctx map[string]any, message string) {
+	if task, ok := ctx["syncCheckoutTask"].(*syncCheckoutTask); ok {
+		task.Lock()
+		if !task.indexing && task.phase != "done" && (task.message != message || task.progress.Path != "") {
+			task.progress = dejavu.CheckoutProgress{}
+			task.sentProgress = dejavu.CheckoutProgress{}
+			task.message = message
+			// 后台上传沿用解除编辑保护时的版本，窗口只需刷新一次已改动的文档。
+			if task.phase != "background" {
+				task.revision = syncCheckoutRevision.Add(1)
+			}
+		}
+		task.Unlock()
+	}
+	util.ContextPushMsg(ctx, message)
+}
+
 func (task *syncCheckoutTask) beginIndexing() {
 	task.Lock()
 	defer task.Unlock()
@@ -296,6 +323,8 @@ func (task *syncCheckoutTask) completeApply() {
 	}
 	task.phase, task.revision = "background", syncCheckoutRevision.Add(1)
 	task.indexing = false
+	task.progress, task.sentProgress = dejavu.CheckoutProgress{}, dejavu.CheckoutProgress{}
+	task.message = Conf.Language(81)
 	task.broadcastLocked(0)
 	task.Unlock()
 }

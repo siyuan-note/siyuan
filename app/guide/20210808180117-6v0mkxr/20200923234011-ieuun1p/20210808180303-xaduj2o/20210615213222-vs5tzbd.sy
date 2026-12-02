@@ -2385,7 +2385,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Snapshot rollback pauses synchronization. If it fails before any files could have been changed, the original sync setting is restored and a full index rebuild is skipped. If files may already have been changed, synchronization stays paused and the error explains how to re-enable it; check the recovered data first. The error also includes the failed stage and available object details. The backup created before rollback is retained."
+					"Data": "Snapshot rollback pauses synchronization. After a successful rollback, the reloaded window shows a confirmation until you dismiss it. If it fails before any files could have been changed, the original sync setting is restored and a full index rebuild is skipped. If files may already have been changed, synchronization stays paused and the error explains how to re-enable it; check the recovered data first. The error also includes the failed stage and available object details. The backup created before rollback is retained."
 				}
 			]
 		},

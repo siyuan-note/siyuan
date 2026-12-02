@@ -665,7 +665,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Sync usually runs in the background. Click the rotating sync icon to see the current file, transfer speed, and estimated time remaining. The panel may still be updating the index after file transfer finishes."
+					"Data": "Sync usually runs in the background. Click the rotating sync icon to see the current stage. While a file is being restored, the speed and time estimate apply to that file. When synchronization moves on to indexing or uploading, the panel shows that stage instead."
 				}
 			]
 		},

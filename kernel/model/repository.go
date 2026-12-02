@@ -1445,7 +1445,8 @@ func checkoutRepo(id string) (err error) {
 	}
 	defer checkoutTask.finish(repo, &err)
 
-	util.PushEndlessProgress(Conf.Language(63))
+	progressContext := repoProgressContext(repo, map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToStatusBar})
+	pushRepoProgress(progressContext, Conf.Language(63))
 
 	CloseWatchAssets()
 	defer WatchAssets()
@@ -1463,6 +1464,7 @@ func checkoutRepo(id string) (err error) {
 		}
 		return checkoutRepoSnapshot(repo, id, func(checkoutErr error) {
 			release()
+			pushRepoProgress(progressContext, Conf.Language(35))
 			fullReindexWithTxFlush(false)
 			if checkoutErr != nil {
 				util.ReloadUI()
@@ -1470,7 +1472,9 @@ func checkoutRepo(id string) (err error) {
 			}
 			appendAgentRollbackEntries()
 			time.Sleep(time.Second)
-			task.AppendAsyncTaskWithDelay(task.ReloadUI, 1*time.Second, util.ReloadUI)
+			task.AppendAsyncTaskWithDelay(task.ReloadUI, time.Second, func() {
+				util.BroadcastByType("main", "reloadui", 0, "", map[string]any{"snapshotRolledBack": true})
+			})
 		})
 	})
 
@@ -1503,12 +1507,12 @@ func checkoutRepoSnapshot(repo *dejavu.Repo, id string, refresh func(error)) err
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
 	// 恢复会核对实际内容，备份也必须完整校验，保留随后可能被覆盖的当前数据。
-	if _, err := repo.IndexWithOptions("Backup before checkout", false,
-		map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToStatusBarAndProgress},
+	ctx := repoProgressContext(repo, map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToStatusBar})
+	if _, err := repo.IndexWithOptions("Backup before checkout", false, ctx,
 		dejavu.IndexOptions{FullCheck: true}); err != nil {
 		return &dejavu.CheckoutError{Stage: "backup", Err: err}
 	}
-	upserts, removes, err := repo.Checkout(id, map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToStatusBarAndProgress})
+	upserts, removes, err := repo.Checkout(id, ctx)
 	if err == nil || !repoCheckoutFailedBeforeApply(err) {
 		memorySyncSourcesChanged(&dejavu.MergeResult{Upserts: upserts, Removes: removes})
 		themes, icons := appearanceChangedPackages(&dejavu.MergeResult{Upserts: upserts, Removes: removes})
@@ -2027,6 +2031,12 @@ func pushSyncStatusBar(msg string) {
 	util.PushStatusBar(msg)
 }
 
+func reportSyncCompletion(start time.Time, err *error) {
+	if *err == nil {
+		pushSyncStatusBar(fmt.Sprintf(Conf.Language(149), time.Since(start).Seconds()))
+	}
+}
+
 func newSyncContext() map[string]any {
 	pushTarget := eventbus.CtxPushMsgToStatusBar
 	if syncStatusBarDisabled() {
@@ -2082,6 +2092,8 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	if err != nil {
 		return err
 	}
+	start := time.Now()
+	defer reportSyncCompletion(start, &err)
 	checkoutTask := startSyncCheckout(repo)
 	defer checkoutTask.finish(repo, &err)
 	if len(decisions) > 0 {
@@ -2093,7 +2105,6 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 		}
 	}
 	defer finishAssetDownloadRecovery(repo, &err)
-	start := time.Now()
 	indexStart := time.Now()
 	if len(decisions) > 0 {
 		err = indexRepoForSourceDecision(repo, false)
@@ -2114,7 +2125,7 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 
 	beforeSyncPetals := getPetals()
 
-	syncContext := newSyncContext()
+	syncContext := repoProgressContext(repo, newSyncContext())
 	cloudStart := time.Now()
 	if err = applySyncSourceDecision(syncContext, decisions); err != nil {
 		return
@@ -2134,7 +2145,6 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	}
 
 	resetAutoSyncErrors()
-	pushSyncStatusBar(fmt.Sprintf(Conf.Language(149), elapsed.Seconds()))
 	msg := fmt.Sprintf(Conf.Language(150), trafficStat.UploadFileCount, trafficStat.DownloadFileCount, trafficStat.UploadChunkCount, trafficStat.DownloadChunkCount, humanize.BytesCustomCeil(uint64(trafficStat.UploadBytes), 2), humanize.BytesCustomFloor(uint64(trafficStat.DownloadBytes+trafficStat.PeerDownloadBytes), 2))
 	msg = appendLANSyncTrafficStat(msg, trafficStat)
 	UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
@@ -2184,6 +2194,8 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 	}
 
 	logging.LogInfof("uploading data repo [device=%s, kernel=%s, provider=%d, mode=%s/%t]", Conf.System.Load().ID, KernelID, Conf.Sync.Load().Provider, "u", true)
+	start := time.Now()
+	defer reportSyncCompletion(start, &err)
 	checkoutTask := startSyncCheckout(repo)
 	defer checkoutTask.finish(repo, &err)
 	if len(decisions) > 0 {
@@ -2195,7 +2207,6 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 		}
 	}
 	defer finishAssetDownloadRecovery(repo, &err)
-	start := time.Now()
 	indexStart := time.Now()
 	if len(decisions) > 0 {
 		err = indexRepoForSourceDecision(repo, true)
@@ -2216,7 +2227,7 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 		return
 	}
 
-	syncContext := newSyncContext()
+	syncContext := repoProgressContext(repo, newSyncContext())
 	cloudStart := time.Now()
 	if err = applySyncSourceDecision(syncContext, decisions); err != nil {
 		return
@@ -2238,7 +2249,6 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 	}
 
 	resetAutoSyncErrors()
-	pushSyncStatusBar(fmt.Sprintf(Conf.Language(149), elapsed.Seconds()))
 	msg := fmt.Sprintf(Conf.Language(150), trafficStat.UploadFileCount, trafficStat.DownloadFileCount, trafficStat.UploadChunkCount, trafficStat.DownloadChunkCount, humanize.BytesCustomCeil(uint64(trafficStat.UploadBytes), 2), humanize.BytesCustomCeil(uint64(trafficStat.DownloadBytes+trafficStat.PeerDownloadBytes), 2))
 	msg = appendLANSyncTrafficStat(msg, trafficStat)
 	UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
@@ -2462,6 +2472,7 @@ func syncRepoWithContext(ctx context.Context, exit, byHand bool) (cloudPublished
 }
 
 func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, indexElapsed time.Duration, skipCloudPreflight bool, prefetchTraffic *dejavu.DownloadTrafficStat) (cloudPublished bool, err error) {
+	defer reportSyncCompletion(start, &err)
 	handleCloudError := cloudRepoErrorHandler()
 	defer func() { handleCloudError(err) }()
 	if !exit {
@@ -2471,7 +2482,7 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 	}
 	beforeSyncPetals := getPetals()
 
-	syncContext := newSyncContext()
+	syncContext := repoProgressContext(repo, newSyncContext())
 	if skipCloudPreflight {
 		// 启动同步已经读取过云端索引并预取了文件，锁内同步会再次校验最新版本。
 		syncContext["skipCloudPreflight"] = true
@@ -2502,7 +2513,6 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 	}
 
 	resetAutoSyncErrors()
-	pushSyncStatusBar(fmt.Sprintf(Conf.Language(149), elapsed.Seconds()))
 	msg := fmt.Sprintf(Conf.Language(150), trafficStat.UploadFileCount, trafficStat.DownloadFileCount, trafficStat.UploadChunkCount, trafficStat.DownloadChunkCount, humanize.BytesCustomCeil(uint64(trafficStat.UploadBytes), 2), humanize.BytesCustomCeil(uint64(trafficStat.DownloadBytes+trafficStat.PeerDownloadBytes), 2))
 	msg = appendLANSyncTrafficStat(msg, trafficStat)
 	UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
@@ -3024,9 +3034,6 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 		util.WaitForUILoaded()
 
 		time.Sleep(2 * time.Second)
-		if mode != "c" {
-			pushSyncStatusBar(fmt.Sprintf(Conf.Language(149), elapsed.Seconds()))
-		}
 
 		if 0 < mergeResult.ConflictCount() {
 			syConflict := false
@@ -3184,7 +3191,7 @@ func indexRepoBeforeCloudSync0(ctx context.Context, repo *dejavu.Repo) (beforeIn
 		checkChunks = false
 	}
 
-	afterIndex, err = repo.Index("[Sync] Cloud sync", checkChunks, newSyncContext())
+	afterIndex, err = repo.Index("[Sync] Cloud sync", checkChunks, repoProgressContext(repo, newSyncContext()))
 	if errors.Is(err, dejavu.ErrIndexFileChanged) {
 		logging.LogWarnf("index data repo before cloud sync aborted because files changed, retry once: %s", err)
 		afterIndex, err = retrySyncIndex(ctx, repo, checkChunks)
@@ -3344,7 +3351,7 @@ func subscribeRepoEvents() {
 	eventbus.Subscribe(eventbus.EvtIndexBeforeWalkData, func(context map[string]any, path string) {
 		msg := fmt.Sprintf(Conf.Language(158), path)
 		util.SetBootStage(util.BootStageIndexingDocuments)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 
 	indexWalkDataCount := 0
@@ -3352,33 +3359,33 @@ func subscribeRepoEvents() {
 		msg := fmt.Sprintf(Conf.Language(158), filepath.Base(path))
 		if 0 == indexWalkDataCount%1024 {
 			util.UpdateBootProgress(0, util.BootStageIndexingDocuments, int64(indexWalkDataCount+1), 0)
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 		indexWalkDataCount++
 	})
 	eventbus.Subscribe(eventbus.EvtIndexBeforeGetLatestFiles, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(159), 0, total)
 		util.UpdateBootProgress(0, util.BootStageIndexingDocuments, 0, int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 
 	eventbus.Subscribe(eventbus.EvtIndexGetLatestFile, func(context map[string]any, count int, total int) {
 		msg := fmt.Sprintf(Conf.Language(159), count, total)
 		if 0 == count%64 {
 			util.UpdateBootProgress(0, util.BootStageIndexingDocuments, int64(count), int64(total))
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 	eventbus.Subscribe(eventbus.EvtIndexUpsertFiles, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(160), 0, total)
 		util.UpdateBootProgress(0, util.BootStageIndexingDocuments, 0, int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtIndexUpsertFile, func(context map[string]any, count int, total int) {
 		msg := fmt.Sprintf(Conf.Language(160), count, total)
 		if 0 == count%32 {
 			util.UpdateBootProgress(0, util.BootStageIndexingDocuments, int64(count), int64(total))
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 
@@ -3387,105 +3394,105 @@ func subscribeRepoEvents() {
 		checkoutWalkCount.Store(0)
 		msg := fmt.Sprintf(Conf.Language(161), path)
 		util.SetBootStage(util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCheckoutWalkData, func(context map[string]any, path string) {
 		msg := fmt.Sprintf(Conf.Language(161), filepath.Base(path))
 		count := checkoutWalkCount.Add(1)
 		if repoProgressDue("checkout-walk", false) {
 			util.UpdateBootProgress(0, util.BootStageSyncing, count, 0)
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 	eventbus.Subscribe(eventbus.EvtCheckoutUpsertFiles, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(162), 0, total)
 		util.UpdateBootProgress(0, util.BootStageSyncing, 0, int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCheckoutUpsertFile, func(context map[string]any, count, total int) {
 		msg := fmt.Sprintf(Conf.Language(162), count, total)
 		util.UpdateBootProgress(repoBootIncrement(count, total), util.BootStageSyncing, int64(count), int64(total))
 		if repoProgressDue("checkout-upsert", count >= total) {
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 	eventbus.Subscribe(eventbus.EvtCheckoutRemoveFiles, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(163), 0, total)
 		util.UpdateBootProgress(0, util.BootStageSyncing, 0, int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 
 	eventbus.Subscribe(eventbus.EvtCheckoutRemoveFile, func(context map[string]any, count, total int) {
 		msg := fmt.Sprintf(Conf.Language(163), count, total)
 		util.UpdateBootProgress(repoBootIncrement(count, total), util.BootStageSyncing, int64(count), int64(total))
 		if repoProgressDue("checkout-remove", count >= total) {
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 
 	eventbus.Subscribe(eventbus.EvtCloudBeforeDownloadIndex, func(context map[string]any, id string) {
 		msg := fmt.Sprintf(Conf.Language(164), id[:7])
 		util.IncBootProgress(1, util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 
 	eventbus.Subscribe(eventbus.EvtCloudBeforeDownloadFiles, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(165), 0, total)
 		util.UpdateBootProgress(0, util.BootStageSyncing, 0, int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 
 	eventbus.Subscribe(eventbus.EvtCloudBeforeDownloadFile, func(context map[string]any, count, total int) {
 		msg := fmt.Sprintf(Conf.Language(165), count, total)
 		util.UpdateBootProgress(repoBootIncrement(count, total), util.BootStageSyncing, int64(count), int64(total))
 		if repoProgressDue("download-files", count >= total) {
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeDownloadChunks, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(166), 0, total)
 		util.UpdateBootProgress(0, util.BootStageSyncing, 0, int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeDownloadChunk, func(context map[string]any, count, total int) {
 		msg := fmt.Sprintf(Conf.Language(166), count, total)
 		util.UpdateBootProgress(repoBootIncrement(count, total), util.BootStageSyncing, int64(count), int64(total))
 		if repoProgressDue("download-chunks", count >= total) {
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeDownloadRef, func(context map[string]any, ref string) {
 		msg := fmt.Sprintf(Conf.Language(167), ref)
 		util.IncBootProgress(1, util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeUploadIndex, func(context map[string]any, id string) {
 		msg := fmt.Sprintf(Conf.Language(168), id[:7])
 		util.IncBootProgress(1, util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeUploadFiles, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(169), 0, total)
 		util.UpdateBootProgress(0, util.BootStageSyncing, 0, int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeUploadFile, func(context map[string]any, count, total int) {
 		msg := fmt.Sprintf(Conf.Language(169), count, total)
 		if 0 == count%8 {
 			util.UpdateBootProgress(0, util.BootStageSyncing, int64(count), int64(total))
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeUploadChunks, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(170), 0, total)
 		util.UpdateBootProgress(0, util.BootStageSyncing, 0, int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeUploadChunk, func(context map[string]any, count, total int) {
 		msg := fmt.Sprintf(Conf.Language(170), count, total)
 		if 0 == count%8 {
 			util.UpdateBootProgress(0, util.BootStageSyncing, int64(count), int64(total))
-			util.ContextPushMsg(context, msg)
+			pushRepoProgress(context, msg)
 		}
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeUploadRef, func(context map[string]any, ref string) {
@@ -3494,37 +3501,37 @@ func subscribeRepoEvents() {
 		}
 		msg := fmt.Sprintf(Conf.Language(171), ref)
 		util.SetBootStage(util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudLock, func(context map[string]any) {
 		msg := Conf.Language(186)
 		util.SetBootStage(util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudUnlock, func(context map[string]any) {
 		msg := Conf.Language(187)
 		util.SetBootStage(util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeUploadIndexes, func(context map[string]any) {
 		msg := Conf.Language(208)
 		util.SetBootStage(util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeUploadCheckIndex, func(context map[string]any) {
 		msg := Conf.Language(209)
 		util.SetBootStage(util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudBeforeFixObjects, func(context map[string]any, count, total int) {
 		msg := fmt.Sprintf(Conf.Language(210), count, total)
 		util.UpdateBootProgress(0, util.BootStageSyncing, int64(count), int64(total))
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudAfterFixObjects, func(context map[string]any) {
 		msg := Conf.Language(211)
 		util.SetBootStage(util.BootStageSyncing)
-		util.ContextPushMsg(context, msg)
+		pushRepoProgress(context, msg)
 	})
 	eventbus.Subscribe(eventbus.EvtCloudCorrupted, func() {
 		util.PushErrMsg(Conf.language(220), 30000)

@@ -4,6 +4,17 @@ import {getHostCapabilities, sanitizeKernelHTML} from "../util/hostCapabilities"
 import {progressLoading} from "./progress";
 import {fetchPost} from "../util/fetch";
 
+const rollbackNoticeKey = "siyuanSnapshotRolledBack";
+
+export const rememberSnapshotRollback = () => {
+    showMessage(window.siyuan.languages.rollbackCompleted, 0, "info", "snapshot-rolled-back");
+    try {
+        sessionStorage.setItem(rollbackNoticeKey, window.siyuan.config.system.workspaceDir);
+    } catch {
+        // 禁用会话存储时，当前窗口仍显示回滚结果。
+    }
+};
+
 export const initMessage = () => {
     const messageElement = document.getElementById("message");
     messageElement.innerHTML = '<div class="fn__flex-1"></div>';
@@ -47,6 +58,17 @@ export const initMessage = () => {
         showMessage(item.innerHTML, parseInt(item.getAttribute("data-timeout")), item.getAttribute("data-type"), item.getAttribute("data-message-id"));
         item.remove();
     });
+    try {
+        const workspace = sessionStorage.getItem(rollbackNoticeKey);
+        if (workspace) {
+            sessionStorage.removeItem(rollbackNoticeKey);
+            if (workspace === window.siyuan.config.system.workspaceDir) {
+                showMessage(window.siyuan.languages.rollbackCompleted, 0, "info", "snapshot-rolled-back");
+            }
+        }
+    } catch {
+        // 窗口可能没有访问会话存储的权限。
+    }
 };
 
 // type: info/error; timeout: 0 手动关闭；-1 永不关闭

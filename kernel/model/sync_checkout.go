@@ -23,6 +23,7 @@ import (
 
 type syncCheckoutTask struct {
 	sync.Mutex
+	repo                 *dejavu.Repo
 	id                   string
 	ctx                  context.Context
 	phase                string
@@ -73,7 +74,7 @@ func startSyncCheckout(repo *dejavu.Repo) *syncCheckoutTask {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	task := &syncCheckoutTask{
-		id: util.RandString(16), ctx: ctx, phase: "background", revision: syncCheckoutRevision.Add(1),
+		repo: repo, id: util.RandString(16), ctx: ctx, phase: "background", revision: syncCheckoutRevision.Add(1),
 		cancel: cancel, done: make(chan struct{}),
 		upserts: map[string]*entity.File{}, removes: map[string]*entity.File{},
 		beforePetals: getPetals(), previousNotebookConfs: map[string][]byte{},
@@ -170,7 +171,9 @@ func (task *syncCheckoutTask) push() {
 		return
 	}
 	if p.Path == "" {
-		task.message = Conf.Language(81)
+		if task.message == "" {
+			task.message = Conf.Language(81)
+		}
 		task.broadcastLocked(0)
 		return
 	}

@@ -20,9 +20,46 @@ import (
 	"github.com/olahol/melody"
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/entity"
+	"github.com/siyuan-note/eventbus"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestSyncCheckoutRepoEventsReplaceCompletedFileProgress(t *testing.T) {
+	task := prepareSyncCheckoutStateTest(t)
+	task.repo = &dejavu.Repo{}
+	task.phase = "applying"
+	task.progress = dejavu.CheckoutProgress{Path: "last.sy", Written: 100, Size: 100}
+	task.sentProgress = task.progress
+	util.Langs["en"][159] = "Indexing snapshot files %v/%v"
+	util.Langs["en"][169] = "Uploading files %v/%v"
+	ctx := repoProgressContext(task.repo, map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToNone})
+	other := repoProgressContext(&dejavu.Repo{}, map[string]any{})
+	eventbus.Publish(eventbus.EvtIndexBeforeGetLatestFiles, other, 4)
+	if state := GetSyncCheckout("", "").Task; state.Current != 100 {
+		t.Fatalf("unrelated repository replaced the current file: %+v", state)
+	}
+	previous := task.revision
+	eventbus.Publish(eventbus.EvtIndexBeforeGetLatestFiles, ctx, 4)
+	task.push()
+	state := GetSyncCheckout("", "").Task
+	if state.Current != 0 || state.Total != 0 || state.Revision <= previous || state.Message != "Indexing snapshot files 0/4" {
+		t.Fatalf("snapshot indexing retained stale file progress: %+v", state)
+	}
+	task.completeApply()
+	backgroundRevision := task.revision
+	eventbus.Publish(eventbus.EvtCloudBeforeUploadFiles, ctx, 20)
+	eventbus.Publish(eventbus.EvtCloudBeforeUploadFile, ctx, 8, 20)
+	task.push()
+	if state = GetSyncCheckout("", "").Task; state.Message != "Uploading files 8/20" || state.Total != 0 || state.Revision != backgroundRevision {
+		t.Fatalf("background upload lost its stage or restarted the editor refresh: %+v", state)
+	}
+	task.beginIndexing()
+	eventbus.Publish(eventbus.EvtCloudBeforeUploadFiles, ctx, 1)
+	if state = GetSyncCheckout("", "").Task; state.Message != Conf.Language(436) {
+		t.Fatalf("repository progress replaced document index recovery: %+v", state)
+	}
+}
 
 func TestSyncCheckoutIndexProgressSurvivesPeriodicPush(t *testing.T) {
 	task := prepareSyncCheckoutStateTest(t)

@@ -34,6 +34,7 @@ import (
 	"github.com/88250/lute/parse"
 	"github.com/88250/lute/render"
 	util2 "github.com/88250/lute/util"
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/riff"
@@ -1448,6 +1449,16 @@ func ImportData(zipPath string) (err error) {
 		return err
 	}
 	if err = RevokeAllTemplateHTTPPermissions(); err != nil {
+		return
+	}
+	var paths []string
+	if err = archiveWalk(tmpDataPath, func(name, _ string) error {
+		paths = append(paths, name)
+		return nil
+	}); err != nil {
+		return
+	}
+	if err = dejavu.ForgetFileObservations(util.RepoDir, paths); err != nil {
 		return
 	}
 	if err = util.CopyUserFile(tmpDataPath, util.DataDir); err != nil {

@@ -61,10 +61,10 @@ test("saving a global field preserves another draft and its conflict baseline", 
     assert.match(result, /draft-preserved/);
 });
 
-test("mobile global choices show all short-list options and scroll longer lists", {skip: !canRunBrowser, timeout: 45000}, async () => {
+test("desktop and mobile global choices show short lists and scroll longer lists", {skip: !canRunBrowser, timeout: 60000}, async () => {
     const sources = browserSources({panel: join(__dirname, "panel.ts"), library: join(__dirname, "library.ts")});
-    const css = compile(join(__dirname, "../assets/scss/mobile.scss"), {logger: Logger.silent}).css;
-    const result = await runBrowserCase(async (source, styles) => {
+    const verify = async (source: Record<string, string>, styles: string) => {
+        document.body.classList.add(source.platform);
         const style = document.createElement("style");
         style.textContent = styles;
         document.head.append(style);
@@ -87,6 +87,9 @@ test("mobile global choices show all short-list options and scroll longer lists"
             const last = select.options[count - 1].getBoundingClientRect();
             const box = select.getBoundingClientRect();
             if (last.top < box.top || last.bottom > box.bottom + 1 || box.right > innerWidth) throw new Error("Clipped option");
+            if (!select.options[count - 1].contains(document.elementFromPoint(last.left + 8, last.top + last.height / 2))) {
+                throw new Error("Last choice is unreachable");
+            }
             select.options[0].selected = false;
             if (read() !== '["1"]') throw new Error("Incorrect remaining selection");
             select.options[1].selected = false;
@@ -97,9 +100,13 @@ test("mobile global choices show all short-list options and scroll longer lists"
         const select = container.querySelector("select");
         select.selectedIndex = 0;
         if (select.selectedOptions[0].text !== "Empty" || read() !== "") throw new Error("Missing empty single choice");
-        return "mobile-choices-ok";
-    }, sources, css, {width: 320, height: 568});
-    assert.match(result, /mobile-choices-ok/);
+        return "choices-ok";
+    };
+    for (const [stylesheet, platform, width] of [["base", "body--windows", 960], ["mobile", "body--android", 320]] as const) {
+        const css = compile(join(__dirname, `../assets/scss/${stylesheet}.scss`), {logger: Logger.silent}).css;
+        const result = await runBrowserCase(verify, {...sources, platform}, css, {width, height: 568});
+        assert.match(result, /choices-ok/);
+    }
 });
 
 test("global date editor preserves date-only ranges and exact timestamps", {skip: !canRunBrowser, timeout: 45000}, async () => {

@@ -1830,6 +1830,8 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 			if err != nil {
 				return
 			}
+			// 属性事务提交后索引可能仍在队列中，先刷入再统计和分页。
+			sql.FlushQueue()
 			boxFilter, args := buildBoxesFilter(boxes, "a.")
 			pathFilter, pathArgs := buildPathsFilter(paths, "a.")
 			hidden, hiddenArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs(), "a.")

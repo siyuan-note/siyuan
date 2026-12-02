@@ -325,6 +325,29 @@ func TestGlobalAttributeRelationDeltasAndCreateUndo(t *testing.T) {
 	check(ids)
 }
 
+func TestGlobalAttributeSearchSeesPendingEdit(t *testing.T) {
+	f, _, _ := setupAttributeViewBindingUndoTest(t, false)
+	Conf.Search.Store(conf.NewSearch())
+	Conf.FileTree.Store(conf.NewFileTree())
+	field := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Phone", Type: "phone"}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, field)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	if err = SetBlockAttrs(f.sourceID, map[string]string{av.GlobalAttributeName(&field): `{"content":"+1 555 0192"}`}); err != nil {
+		t.Fatal(err)
+	}
+	query := fmt.Sprintf(`global-attributes {"filters":[{"field":"%s","operator":"eq","value":"+1 555 0192"}]}`, field.ID)
+	rows, count, _, _, _ := FullTextSearchBlock(BlockSearchOptions{Query: query, Method: 2, Page: 1, PageSize: 10})
+	if count != 1 || len(rows) != 1 || rows[0].ID != f.sourceID {
+		t.Fatalf("search immediately after saving: got %d matches, want %s", count, f.sourceID)
+	}
+}
+
 func TestGlobalAttributeSearchScopeAndPagination(t *testing.T) {
 	setupAttributeViewBindingUndoTest(t, false)
 	Conf.Search.Store(conf.NewSearch())

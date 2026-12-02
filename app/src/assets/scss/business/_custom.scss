@@ -121,6 +121,22 @@
     width: 100%;
   }
 
+  .b3-select[multiple] {
+    appearance: none;
+    field-sizing: fixed;
+    height: auto;
+    overflow-y: auto;
+    background-image: none;
+    padding-inline-end: 8px;
+
+    > option {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      margin-block: 0;
+      padding-block: 4px;
+    }
+  }
+
   .b3-button {
     max-width: 100%;
     white-space: normal;

@@ -104,7 +104,7 @@ func assetHashByLocalPath(linkDest, boxLocalPath, docDirLocalPath string) (ret s
 			if assetHash := cache.GetAssetHashByPath(linkDest); nil != assetHash {
 				ret = assetHash.Hash
 			} else {
-				ret, _ = util.GetEtag(lp)
+				ret, _ = util.GetEtagWithoutFatal(lp)
 				if "" != ret {
 					cache.SetAssetHash(ret, linkDest)
 				}

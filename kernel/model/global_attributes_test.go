@@ -196,7 +196,7 @@ func TestGlobalAttributeNumericSearchOnStoredValues(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	_, err = db.Exec("create table blocks(id text, updated text); create table attributes(block_id text, type text, name text, value text); insert into blocks values ('match','1'),('malformed','2'),('empty','3')")
+	_, err = db.Exec("create table blocks(id text primary key, updated text); create table attributes(block_id text, type text, name text, value text); insert into blocks values ('match','1'),('malformed','2'),('empty','3')")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,14 +207,18 @@ func TestGlobalAttributeNumericSearchOnStoredValues(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for op, want := range map[string]string{"eq": "match", "between": "match", "empty": "empty"} {
+	// 遗留的空块 ID 不影响“为空”判断，重复属性也不能增加命中数量。
+	if _, err = db.Exec("insert into attributes select block_id, type, name, value from attributes where block_id='match'; insert into attributes select null, type, name, value from attributes where block_id='match'"); err != nil {
+		t.Fatal(err)
+	}
+	for op, want := range map[string]string{"eq": "match", "between": "match", "empty": "empty", "present": "malformed,match"} {
 		statement, err := globalAttributeSearchSQL(`{"filters":[{"field":"`+field.ID+`","operator":"`+op+`","value":"0","end":"1"}]}`, c)
 		if err != nil {
 			t.Fatal(err)
 		}
-		var id, updated string
-		if err = db.QueryRow(statement).Scan(&id, &updated); err != nil || id != want {
-			t.Fatal(op, id, err)
+		var ids string
+		if err = db.QueryRow("select group_concat(id) from (" + statement + " order by id)").Scan(&ids); err != nil || ids != want {
+			t.Fatal(op, ids, err)
 		}
 	}
 }

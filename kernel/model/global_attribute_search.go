@@ -66,7 +66,7 @@ func globalAttributeSearchSQL(input string, catalog *apicontract.GlobalAttribute
 				matches = append(matches, "instr(',' || p.value || ',', "+quote(","+typ.ID+",")+") > 0")
 			}
 		}
-		conditions = append(conditions, "exists (select 1 from attributes p where p.block_id=a.id and p.type='b' and p.name="+quote(av.GlobalAttributeTypes)+" and ("+strings.Join(matches, " or ")+"))")
+		conditions = append(conditions, "a.id in (select p.block_id from attributes p where p.type='b' and p.name="+quote(av.GlobalAttributeTypes)+" and ("+strings.Join(matches, " or ")+"))")
 	}
 	for _, filter := range query.Filters {
 		field := av.GlobalAttributeFieldByID(catalog, filter.Field)
@@ -75,11 +75,15 @@ func globalAttributeSearchSQL(input string, catalog *apicontract.GlobalAttribute
 		}
 		typ := av.KeyType(field.Type)
 		expr := "p.value"
-		base := "select 1 from attributes p where p.block_id=a.id and p.type='b' and p.name=" + quote(av.GlobalAttributeName(field))
+		attribute := "p.type='b' and p.name=" + quote(av.GlobalAttributeName(field))
+		match := "a.id in (select p.block_id from attributes p where " + attribute
+		if filter.Operator == "empty" {
+			match = "exists (select 1 from attributes p where p.block_id=a.id and " + attribute
+		}
 		if typ == av.KeyTypeCreated || typ == av.KeyTypeUpdated {
 			column := "a." + field.Type
 			expr = "strftime('%s', substr(" + column + ",1,4)||'-'||substr(" + column + ",5,2)||'-'||substr(" + column + ",7,2)||' '||substr(" + column + ",9,2)||':'||substr(" + column + ",11,2)||':'||substr(" + column + ",13,2),'utc')*1000"
-			base = "select 1 where " + column + " <> ''"
+			match = "exists (select 1 where " + column + " <> ''"
 		} else if field.Attribute == "" {
 			switch typ {
 			case av.KeyTypeLocation:
@@ -99,7 +103,7 @@ func globalAttributeSearchSQL(input string, catalog *apicontract.GlobalAttribute
 			}
 		}
 		if filter.Operator == "empty" || filter.Operator == "present" {
-			condition := "exists (" + base + ")"
+			condition := match + ")"
 			if filter.Operator == "empty" {
 				condition = "not " + condition
 			}
@@ -160,7 +164,7 @@ func globalAttributeSearchSQL(input string, catalog *apicontract.GlobalAttribute
 		if field.Attribute == "" && typ != av.KeyTypeCreated && typ != av.KeyTypeUpdated {
 			predicate = "case when json_valid(p.value) then (" + predicate + ") else 0 end"
 		}
-		conditions = append(conditions, "exists ("+base+" and "+predicate+")")
+		conditions = append(conditions, match+" and "+predicate+")")
 	}
 	if len(conditions) == 0 {
 		return "", errors.New("missing global attribute filters")

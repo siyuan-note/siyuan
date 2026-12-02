@@ -6,6 +6,7 @@ package sql
 
 import (
 	"bytes"
+	"cmp"
 	"crypto/sha256"
 	"errors"
 	"fmt"
@@ -1535,7 +1536,17 @@ func filterByQuery(query string, collection av.Collection) {
 }
 
 // manualSort 处理用户手动排序。
-func manualSort(view *av.View, collection av.Collection) {
+// ManualAttributeViewItemIDs 只用主键确定现存条目的手工顺序，分页前无需生成其他单元格。
+func ManualAttributeViewItemIDs(attrView *av.AttributeView, view *av.View) []string {
+	primary := &av.AttributeView{KeyValues: []*av.KeyValues{attrView.GetBlockKeyValues()}}
+	items := generateAttrViewItems(primary, view)
+	filterNotFoundAttrViewItems(attrView, items, nil)
+	ids := slices.Collect(maps.Keys(items))
+	slices.SortFunc(ids, manualItemOrder(view))
+	return ids
+}
+
+func manualItemOrder(view *av.View) func(string, string) int {
 	itemIDs := view.ItemIDs
 	// 如果是分组视图，则需要根据分组项的顺序进行排序
 	if 0 < len(view.GroupItemIDs) {
@@ -1547,15 +1558,18 @@ func manualSort(view *av.View, collection av.Collection) {
 		sortItemIDs[itemID] = i
 	}
 
-	items := collection.GetItems()
-	sort.Slice(items, func(i, j int) bool {
-		iv := sortItemIDs[items[i].GetID()]
-		jv := sortItemIDs[items[j].GetID()]
-		if iv == jv {
-			return items[i].GetID() < items[j].GetID()
+	return func(a, b string) int {
+		if order := cmp.Compare(sortItemIDs[a], sortItemIDs[b]); order != 0 {
+			return order
 		}
-		return iv < jv
-	})
+		return strings.Compare(a, b)
+	}
+}
+
+func manualSort(view *av.View, collection av.Collection) {
+	compare := manualItemOrder(view)
+	items := collection.GetItems()
+	slices.SortFunc(items, func(a, b av.Item) int { return compare(a.GetID(), b.GetID()) })
 	collection.SetItems(items)
 }
 

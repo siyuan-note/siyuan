@@ -19,6 +19,19 @@ import (
 
 // 块值仅用于独立视图的当前渲染，历史视图不读取当前文档。
 func ProjectGlobalAttributes(view *av.AttributeView, rows bool, onlyBlockID string) error {
+	return projectGlobalAttributes(view, rows, onlyBlockID, nil)
+}
+
+// ProjectGlobalAttributePage 读取当前页绑定的块，字段定义和游离选项仍按整个数据库解析。
+func ProjectGlobalAttributePage(view *av.AttributeView, itemIDs []string) error {
+	selected := make(map[string]bool, len(itemIDs))
+	for _, id := range itemIDs {
+		selected[id] = true
+	}
+	return projectGlobalAttributes(view, true, "", selected)
+}
+
+func projectGlobalAttributes(view *av.AttributeView, rows bool, onlyBlockID string, selected map[string]bool) error {
 	if !view.HasGlobalAttributes() {
 		return nil
 	}
@@ -50,7 +63,7 @@ func ProjectGlobalAttributes(view *av.AttributeView, rows bool, onlyBlockID stri
 	}) {
 		blockItems := map[string][]string{}
 		for _, item := range primary.Values {
-			if item == nil || item.IsDetached || item.Block == nil || onlyBlockID != "" && item.Block.ID != onlyBlockID {
+			if item == nil || item.IsDetached || item.Block == nil || onlyBlockID != "" && item.Block.ID != onlyBlockID || selected != nil && !selected[item.BlockID] {
 				continue
 			}
 			blockItems[item.Block.ID] = append(blockItems[item.Block.ID], item.BlockID)

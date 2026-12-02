@@ -5250,7 +5250,7 @@ func (tx *Transaction) doRemoveAttrViewView(operation *Operation) (ret *TxErr) {
 		if bt := treenode.GetBlockTree(node.ID); nil != bt {
 			boxID = bt.BoxID
 		}
-		oldAttrs, e := setNodeAttrs0(node, attrs, boxID)
+		oldAttrs, e := setNodeAttrs0(tx, node, attrs, boxID)
 		if nil != e {
 			logging.LogErrorf("set node attrs failed: %s", e)
 			continue
@@ -5331,7 +5331,7 @@ func freezeOtherAttrViewBlockVisibleViews(attrView *av.AttributeView, currentBlo
 		}
 
 		boxID := tree.Box
-		oldAttrs, setErr := setNodeAttrs0(node, map[string]string{av.NodeAttrVisibleViewIDs: value}, boxID)
+		oldAttrs, setErr := setNodeAttrs0(nil, node, map[string]string{av.NodeAttrVisibleViewIDs: value}, boxID)
 		if nil != setErr {
 			return setErr
 		}
@@ -9823,7 +9823,7 @@ func updateBoundBlockAvsAttribute(avIDs []string, boxID string) {
 				attrs[av.NodeAttrViewNames] = avNames
 			}
 
-			oldAttrs, setErr := setNodeAttrs0(node, attrs, bt.BoxID)
+			oldAttrs, setErr := setNodeAttrs0(nil, node, attrs, bt.BoxID)
 			if nil != setErr {
 				continue
 			}

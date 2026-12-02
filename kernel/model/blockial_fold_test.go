@@ -16,7 +16,7 @@ func TestSetNodeAttrsClaimsFoldState(t *testing.T) {
 	node.SetIALAttr("fold", "1")
 	node.SetIALAttr("heading-fold", "1")
 
-	if _, err := setNodeAttrs0(node, map[string]string{"fold": "1"}, ""); nil != err {
+	if _, err := setNodeAttrs0(nil, node, map[string]string{"fold": "1"}, ""); nil != err {
 		t.Fatal(err)
 	}
 	if !treenode.IsSelfFolded(node) {
@@ -27,7 +27,7 @@ func TestSetNodeAttrsClaimsFoldState(t *testing.T) {
 	}
 
 	node.SetIALAttr("heading-fold", "1")
-	if _, err := setNodeAttrs0(node, map[string]string{"fold": ""}, ""); nil != err {
+	if _, err := setNodeAttrs0(nil, node, map[string]string{"fold": ""}, ""); nil != err {
 		t.Fatal(err)
 	}
 	if "" != node.IALAttr("fold") || "" != node.IALAttr("heading-fold") {

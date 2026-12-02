@@ -24,6 +24,89 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+func TestGlobalAttributePagesAndWholeViewOperations(t *testing.T) {
+	fixture, _, _ := setupAttributeViewBindingUndoTest(t, false)
+	field := apicontract.GlobalAttributeField{ID: ast.NewNodeID(), Name: "Weight", Type: "number"}
+	catalog, err := av.ReadGlobalAttributeCatalog("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog.Fields = append(catalog.Fields, field)
+	if _, err = av.SaveGlobalAttributeCatalog("", catalog); err != nil {
+		t.Fatal(err)
+	}
+	for id, number := range map[string]int{fixture.sourceID: 7, fixture.targetID: 2} {
+		tree, err := LoadTreeByBlockID(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		tree.Root.SetIALAttr(av.GlobalAttributeName(&field), fmt.Sprintf(`{"content":%d,"isNotEmpty":true}`, number))
+		if _, err = filesys.WriteTree(tree); err != nil {
+			t.Fatal(err)
+		}
+	}
+	database := av.NewAttributeView(ast.NewNodeID())
+	view := database.Views[0]
+	shared := addAttributeViewKey(database, view, av.NewKey(field.ID, field.Name, "", av.KeyTypeNumber), "")
+	shared.Key.GlobalID = field.ID
+	primary := database.GetBlockKeyValues()
+	var ids []string
+	for _, blockID := range []string{fixture.sourceID, "", ast.NewNodeID(), fixture.targetID, fixture.sourceID} {
+		rowID := ast.NewNodeID()
+		ids = append(ids, rowID)
+		primary.Values = append(primary.Values, &av.Value{ID: ast.NewNodeID(), BlockID: rowID, KeyID: primary.Key.ID, Type: av.KeyTypeBlock,
+			IsDetached: blockID == "", Block: &av.ValueBlock{ID: blockID, Content: "Row", RefSubtype: av.BlockRefSubtypeStatic}})
+	}
+	view.ItemIDs = slices.Clone(ids)
+	slices.Reverse(primary.Values)
+	shared.Values = []*av.Value{{ID: ast.NewNodeID(), BlockID: ids[1], KeyID: field.ID, Type: av.KeyTypeNumber, Number: &av.ValueNumber{Content: 11, IsNotEmpty: true}}}
+	render := func(page, total int, want ...float64) (*av.Table, *av.AttributeView) {
+		t.Helper()
+		if err := av.SaveAttributeView(database); err != nil {
+			t.Fatal(err)
+		}
+		result, source, err := RenderAttributeView("", database.ID, view.ID, "", page, 2, nil, false, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		table := av.TableFromViewable(result)
+		if table.RowCount != total || len(table.Rows) != len(want) {
+			t.Fatalf("page %d: total %d, rows %d", page, table.RowCount, len(table.Rows))
+		}
+		for i, row := range table.Rows {
+			if val := row.GetValue(field.ID); val == nil || val.Number == nil || val.Number.Content != want[i] {
+				t.Fatalf("page %d row %d: value %+v, want %v", page, i, val, want[i])
+			}
+		}
+		return table, source
+	}
+	first, source := render(1, 4, 7, 11)
+	if first.Rows[0].ID != ids[0] || source.GetValue(field.ID, ids[3]) != nil {
+		t.Fatal("the first page must follow manual order and only project its bound rows")
+	}
+	second, _ := render(2, 4, 2, 7)
+	if second.Rows[0].ID != ids[3] || second.Rows[1].ID != ids[4] {
+		t.Fatal("missing and duplicate bindings shifted the second page")
+	}
+	render(3, 4)
+	view.Sorts = []*av.ViewSort{{Column: field.ID, Order: av.SortOrderDesc}}
+	render(1, 4, 11, 7)
+	render(2, 4, 7, 2)
+	view.Sorts = nil
+	view.Filters = []*av.ViewFilter{{Column: field.ID, Operator: av.FilterOperatorIsLess, Value: &av.Value{Type: av.KeyTypeNumber, Number: &av.ValueNumber{Content: 5, IsNotEmpty: true}}}}
+	render(1, 1, 2)
+	view.Filters = nil
+	for _, column := range view.Table.Columns {
+		if column.ID == field.ID {
+			column.Calc = &av.FieldCalc{Operator: av.CalcOperatorSum}
+		}
+	}
+	table, _ := render(2, 4, 2, 7)
+	if calc := table.GetColumn(field.ID).Calc; calc == nil || calc.Result == nil || calc.Result.Number == nil || calc.Result.Number.Content != 27 {
+		t.Fatalf("sum across pages: %+v", calc)
+	}
+}
+
 func TestGlobalAttributeResolveBindingAndUndo(t *testing.T) {
 	f, view, tx := setupAttributeViewBindingUndoTest(t, false)
 	op := tx.DoOperations[0]

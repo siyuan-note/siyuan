@@ -349,7 +349,7 @@ func attrsAffectAvBlock(nameValues map[string]string) bool {
 }
 
 func setNodeAttrsWithTx(tx *Transaction, node *ast.Node, tree *parse.Tree, nameValues map[string]string) (err error) {
-	oldAttrs, err := setNodeAttrs0(node, nameValues, tree.Box)
+	oldAttrs, err := setNodeAttrs0(tx, node, nameValues, tree.Box)
 	if err != nil {
 		return
 	}
@@ -380,16 +380,16 @@ func setNodeAttrsWithTx(tx *Transaction, node *ast.Node, tree *parse.Tree, nameV
 	return
 }
 
-func setNodeAttrs0(node *ast.Node, nameValues map[string]string, boxID string) (oldAttrs map[string]string, err error) {
-	oldAttrs, err = setNodeAttrsData(node, nameValues, boxID)
+func setNodeAttrs0(tx *Transaction, node *ast.Node, nameValues map[string]string, boxID string) (oldAttrs map[string]string, err error) {
+	oldAttrs, err = setNodeAttrsData(tx, node, nameValues, boxID)
 	if err == nil && html.EscapeAttrVal(oldAttrs["tags"]) != node.IALAttr("tags") {
 		ReloadTag()
 	}
 	return
 }
 
-func setNodeAttrsData(node *ast.Node, nameValues map[string]string, boxID string) (oldAttrs map[string]string, err error) {
-	if err = validateGlobalBlockAttrs(nameValues, boxID); err != nil {
+func setNodeAttrsData(tx *Transaction, node *ast.Node, nameValues map[string]string, boxID string) (oldAttrs map[string]string, err error) {
+	if err = tx.validateGlobalBlockAttrs(nameValues, boxID); err != nil {
 		return
 	}
 	if node.DocumentTitle != nil {

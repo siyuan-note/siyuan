@@ -46,6 +46,19 @@ func TestGlobalAttributeSameIDNotebooks(t *testing.T) {
 		}
 	}
 	name := av.GlobalAttributeName(&field)
+	tx := &Transaction{}
+	publicDefs, err := tx.globalAttributeDefinitions(ordinary)
+	if err != nil || publicDefs.byID[field.ID].Name != "Public weight" {
+		t.Fatalf("ordinary field definitions: %v", err)
+	}
+	privateDefs, err := tx.globalAttributeDefinitions(box)
+	if err != nil || privateDefs.byID[field.ID].Name != "Private weight" || tx.globalAttributes[box] != nil {
+		t.Fatalf("private field definitions without a lease: %v", err)
+	}
+	otherPublic, err := tx.globalAttributeDefinitions("")
+	if err != nil || otherPublic != publicDefs {
+		t.Fatalf("ordinary notebooks must share definitions in one transaction: %v", err)
+	}
 	normalNode.SetIALAttr(name, "normal")
 	privateNode.SetIALAttr(name, "private")
 	for _, tree := range []*parse.Tree{normal, secret} {
@@ -65,8 +78,12 @@ func TestGlobalAttributeSameIDNotebooks(t *testing.T) {
 		}
 	}
 	ops := []*Operation{{Action: "setAttrs", ID: id, GlobalID: field.ID, Data: `{"custom-test-weight":"updated"}`, Context: map[string]any{"expectedGlobalAttrs": `{"custom-test-weight":"private"}`, "globalAttributeBox": box}}}
-	if err = PerformTxSync(&Transaction{DoOperations: ops}); err != nil {
+	tx.DoOperations = ops
+	if err = PerformTxSync(tx); err != nil {
 		t.Fatal(err)
+	}
+	if tx.globalAttributes != nil {
+		t.Fatal("completed transaction retained notebook definitions")
 	}
 	for box, want := range map[string]string{ordinary: "normal", box: "updated"} {
 		attrs, err := BlockAttributesInNotebook([]string{id}, box)

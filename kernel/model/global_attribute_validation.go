@@ -15,42 +15,76 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 )
 
-func validateGlobalBlockAttrs(attrs map[string]string, boxID string) error {
-	var catalog *apicontract.GlobalAttributeCatalog
+type globalAttributeDefinitions struct {
+	byID   map[string]*apicontract.GlobalAttributeField
+	byName map[string]*apicontract.GlobalAttributeField
+	types  map[string]bool
+}
+
+func (tx *Transaction) globalAttributeDefinitions(boxID string) (*globalAttributeDefinitions, error) {
+	if !IsEncryptedBox(boxID) {
+		boxID = ""
+	}
+	// 加密属性定义的复用期不能超过当前事务持有的笔记本租约。
+	cacheable := tx != nil && (boxID == "" || tx.sourceLeases[boxID])
+	if cacheable && tx.globalAttributes[boxID] != nil {
+		return tx.globalAttributes[boxID], nil
+	}
+	catalog, err := av.ReadGlobalAttributeCatalog(boxID)
+	if err != nil {
+		return nil, err
+	}
+	defs := &globalAttributeDefinitions{byID: make(map[string]*apicontract.GlobalAttributeField, len(catalog.Fields)),
+		byName: make(map[string]*apicontract.GlobalAttributeField, len(catalog.Fields)), types: make(map[string]bool, len(catalog.Types))}
+	for i := range catalog.Fields {
+		field := &catalog.Fields[i]
+		defs.byID[field.ID] = field
+		defs.byName[av.GlobalAttributeName(field)] = field
+	}
+	for _, typ := range catalog.Types {
+		defs.types[typ.ID] = true
+	}
+	if cacheable {
+		if tx.globalAttributes == nil {
+			tx.globalAttributes = map[string]*globalAttributeDefinitions{}
+		}
+		tx.globalAttributes[boxID] = defs
+	}
+	return defs, nil
+}
+
+func (tx *Transaction) validateGlobalBlockAttrs(attrs map[string]string, boxID string) error {
+	var defs *globalAttributeDefinitions
 	for name, raw := range attrs {
 		name = strings.ToLower(name)
 		if raw == "" || !strings.HasPrefix(name, av.GlobalAttributePrefix) {
 			continue
 		}
-		if catalog == nil {
-			if !IsEncryptedBox(boxID) {
-				boxID = ""
-			}
-			stored, err := av.ReadGlobalAttributeCatalog(boxID)
+		if defs == nil {
+			var err error
+			defs, err = tx.globalAttributeDefinitions(boxID)
 			if err != nil {
 				return err
 			}
-			catalog = &stored
 		}
 		if name == av.GlobalAttributeTypes {
 			for id := range strings.SplitSeq(raw, ",") {
-				if !slices.ContainsFunc(catalog.Types, func(t apicontract.GlobalAttributeType) bool { return t.ID == id }) {
+				if !defs.types[id] {
 					return errors.New("unknown global attribute type")
 				}
 			}
 			continue
 		}
 		if id, pin := strings.CutPrefix(name, av.GlobalAttributePrefix+"pin-"); pin {
-			if raw != "1" || av.GlobalAttributeFieldByID(catalog, id) == nil {
+			if raw != "1" || defs.byID[id] == nil {
 				return errors.New("invalid global attribute pin")
 			}
 			continue
 		}
-		fieldIndex := slices.IndexFunc(catalog.Fields, func(f apicontract.GlobalAttributeField) bool { return av.GlobalAttributeName(&f) == name })
-		if fieldIndex < 0 {
+		field := defs.byName[name]
+		if field == nil {
 			return errors.New("unknown global attribute field")
 		}
-		field := &catalog.Fields[fieldIndex]
 		if av.GlobalAttributeComputed(av.KeyType(field.Type)) {
 			return errors.New("computed global attribute is read-only")
 		}
@@ -84,15 +118,12 @@ func validateGlobalBlockAttrs(attrs map[string]string, boxID string) error {
 	return nil
 }
 
-func validateGlobalFieldTarget(id string, attrs map[string]string, node *ast.Node, boxID string) error {
-	if !IsEncryptedBox(boxID) {
-		boxID = ""
-	}
-	catalog, err := av.ReadGlobalAttributeCatalog(boxID)
+func (tx *Transaction) validateGlobalFieldTarget(id string, attrs map[string]string, node *ast.Node, boxID string) error {
+	defs, err := tx.globalAttributeDefinitions(boxID)
 	if err != nil {
 		return err
 	}
-	field := av.GlobalAttributeFieldByID(&catalog, id)
+	field := defs.byID[id]
 	if field == nil {
 		return errors.New("global attribute is unavailable in this notebook")
 	}

@@ -191,15 +191,33 @@ export const openAttributeLibrary = async (blockID: string, onField: (field: Att
     search.placeholder = lang.search;
     const list = document.createElement("div");
     form.append(search, list);
-    const render = () => {
-        list.replaceChildren();
-        const append = (entry: AttributeField | AttributeType, kind: "field" | "type") => {
-            if (!entry.name.toLowerCase().includes(search.value.toLowerCase())) {
-                return;
+    type LibraryRow = {name: string, element: HTMLElement};
+    const groups: {element: HTMLElement, rows: LibraryRow[], shown: LibraryRow[]}[] = [];
+    const filter = () => {
+        const query = search.value.toLowerCase();
+        for (const group of groups) {
+            const matches = query ? group.rows.filter(row => row.name.includes(query)) : group.rows;
+            group.element.hidden = matches.length === 0;
+            if (!matches.length || (matches.length === group.shown.length && matches.every((row, i) => row === group.shown[i]))) {
+                continue;
             }
+            group.element.replaceChildren(...matches.map(row => row.element));
+            group.element.style.setProperty("--global-attr-visible-rows", String(matches.length));
+            group.shown = matches;
+        }
+    };
+    const render = () => {
+        groups.length = 0;
+        const fields = catalog.fields.filter(field => !field.archived);
+        const counts = new Map<string, number>();
+        for (const entry of [...fields, ...catalog.types]) {
+            counts.set(entry.name, (counts.get(entry.name) || 0) + 1);
+        }
+        const fragment = document.createDocumentFragment();
+        const append = (entry: AttributeField | AttributeType, kind: "field" | "type") => {
             const row = document.createElement("div");
             row.className = "global-attr-list__row";
-            const sameName = [...catalog.fields.filter(f => !f.archived), ...catalog.types].filter(item => item.name === entry.name).length > 1;
+            const sameName = counts.get(entry.name) > 1;
             const label = sameName ? entry.name + " · " + ("type" in entry ? getColNameByType(entry.type) : lang.type) + " · " + entry.id.slice(-7) : entry.name;
             const choose = makeButton(label, () => {
                 dialog.destroy();
@@ -212,12 +230,22 @@ export const openAttributeLibrary = async (blockID: string, onField: (field: Att
             choose.className = "b3-button b3-button--text";
             choose.title = "type" in entry ? getColNameByType(entry.type) : lang.type;
             row.append(choose, makeButton(lang.edit, () => edit(kind, entry.id)));
-            list.append(row);
+            // Keep offscreen layout and filter updates bounded while preserving native scrolling and keyboard navigation.
+            let group = groups.at(-1);
+            if (!group || group.rows.length === 32) {
+                group = {element: document.createElement("div"), rows: [], shown: []};
+                group.element.className = "global-attr-list__group";
+                groups.push(group);
+                fragment.append(group.element);
+            }
+            group.rows.push({name: entry.name.toLowerCase(), element: row});
         };
-        catalog.fields.filter(field => !field.archived).forEach(field => append(field, "field"));
+        fields.forEach(field => append(field, "field"));
         if (onType) {
             catalog.types.forEach(type => append(type, "type"));
         }
+        filter();
+        list.replaceChildren(fragment);
     };
     const edit = (kind: "field" | "type", id = "") => editDefinition(blockID, catalog, kind, id, (updated, savedID) => {
         catalog = updated;
@@ -237,7 +265,7 @@ export const openAttributeLibrary = async (blockID: string, onField: (field: Att
     if (onType) {
         actions.append(makeButton(lang.globalNewType, () => edit("type")));
     }
-    search.addEventListener("input", render);
+    search.addEventListener("input", filter);
     render();
     dialog.focusWhenReady(() => search);
 };

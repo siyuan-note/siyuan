@@ -105,7 +105,7 @@ func setNodeAttrsWithTagDates(node *ast.Node, attrs map[string]string, box strin
 			}
 		}
 	}
-	old, err := setNodeAttrsData(node, attrs, box)
+	old, err := setNodeAttrsData(nil, node, attrs, box)
 	if err == nil && node.Type == ast.NodeDocument && old["tags"] != node.IALAttr("tags") {
 		after := collectBlockTagDates(node)[node.ID].dates
 		dates := reconcileBlockTagDates(before, after, time.Now().UnixMilli(), false)

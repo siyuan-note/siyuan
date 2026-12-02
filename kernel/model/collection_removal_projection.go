@@ -204,7 +204,7 @@ func (projection *collectionRemovalProjection) apply(operation *Operation) error
 				attrs["icon"] = filterBoxIcon(icon)
 			}
 		}
-		_, err = setNodeAttrsData(node, attrs, tree.Box)
+		_, err = setNodeAttrsData(nil, node, attrs, tree.Box)
 		return err
 	case "foldHeading":
 		treenode.SetSelfFolded(node, true)

@@ -299,6 +299,7 @@ func (e *TxErr) Code() int {
 }
 
 func performTx(tx *Transaction) (ret *TxErr) {
+	defer func() { tx.globalAttributes = nil }()
 	if 1 > len(tx.DoOperations) && tx.storedAutomation == nil {
 		return
 	}
@@ -2692,7 +2693,7 @@ func (tx *Transaction) doSetAttrs(operation *Operation) (ret *TxErr) {
 	}
 
 	if operation.GlobalID != "" {
-		if err = validateGlobalFieldTarget(operation.GlobalID, attrs, node, tree.Box); err != nil {
+		if err = tx.validateGlobalFieldTarget(operation.GlobalID, attrs, node, tree.Box); err != nil {
 			return &TxErr{code: TxErrCodePushMsg, id: id, msg: err.Error()}
 		}
 	}
@@ -2719,7 +2720,7 @@ func (tx *Transaction) doSetAttrs(operation *Operation) (ret *TxErr) {
 		}
 	}
 
-	if _, setErr := setNodeAttrs0(node, attrs, tree.Box); nil != setErr {
+	if _, setErr := setNodeAttrs0(tx, node, attrs, tree.Box); nil != setErr {
 		logging.LogErrorf("set attrs failed: %s", setErr)
 		return &TxErr{code: TxErrCodePushMsg, msg: setErr.Error(), id: id}
 	}
@@ -2763,7 +2764,7 @@ func (tx *Transaction) normalizeListItemFolds() (ret *TxErr) {
 		}
 
 		attrs := map[string]string{"fold": ""}
-		if _, err := setNodeAttrs0(node, attrs, candidate.tree.Box); nil != err {
+		if _, err := setNodeAttrs0(tx, node, attrs, candidate.tree.Box); nil != err {
 			logging.LogErrorf("normalize list item [%s] fold failed: %s", node.ID, err)
 			return &TxErr{code: TxErrCodePushMsg, msg: err.Error(), id: node.ID}
 		}
@@ -2978,6 +2979,7 @@ type transactionCompletion struct {
 }
 
 type Transaction struct {
+	globalAttributes        map[string]*globalAttributeDefinitions
 	deletedGlobalAttributes map[string]globalAttributeSnapshot
 
 	CollectionRemovalSourceVersions map[string]string `json:"collectionRemovalSourceVersions,omitempty"`

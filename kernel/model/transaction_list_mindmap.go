@@ -290,7 +290,7 @@ func (tx *Transaction) normalizeListMindmapMetadata() (ret *TxErr) {
 				return ast.WalkContinue
 			}
 			attrs := map[string]string{listMindmapMetadataAttr: next}
-			if _, err := setNodeAttrs0(node, attrs, tree.Box); err != nil {
+			if _, err := setNodeAttrs0(tx, node, attrs, tree.Box); err != nil {
 				ret = &TxErr{code: TxErrCodePushMsg, msg: err.Error(), id: node.ID}
 				return ast.WalkStop
 			}

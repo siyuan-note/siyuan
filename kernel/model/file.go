@@ -2848,7 +2848,7 @@ func buildCreateDocTree(boxID string, validation *createDocValidation, dom strin
 	}
 
 	for _, attrs := range attributes {
-		if _, err = setNodeAttrs0(tree.Root, attrs, boxID); err != nil {
+		if _, err = setNodeAttrs0(nil, tree.Root, attrs, boxID); err != nil {
 			return nil, err
 		}
 	}

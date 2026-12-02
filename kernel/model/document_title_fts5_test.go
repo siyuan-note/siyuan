@@ -244,7 +244,7 @@ func testDocumentTitleTransactionPersistence(t *testing.T, boxID string) {
 	if err = RenameDoc(boxID, tree.Path, "flattened"); err == nil {
 		t.Fatal("legacy rename overwrote rich source")
 	}
-	if _, err = setNodeAttrs0(current.Root, map[string]string{"title": "flattened"}, boxID); err == nil {
+	if _, err = setNodeAttrs0(nil, current.Root, map[string]string{"title": "flattened"}, boxID); err == nil {
 		t.Fatal("attribute write overwrote rich source")
 	}
 	if err = RenameDoc(boxID, tree.Path, treenode.ReadDocumentTitle(current.Root).Text); err != nil {

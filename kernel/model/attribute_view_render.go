@@ -675,18 +675,33 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 		}
 	}
 	filterContext, contextErr := resolveAttributeViewFilterContext(attrView, view, nodeID)
-	if attrView.HasGlobalAttributes() && !options.historicalSource && options.ScopeFilter == nil {
-		if err = sql.ProjectGlobalAttributes(attrView, !ignoreRows, ""); err != nil {
-			return nil, err
-		}
-		writable = false
-	}
 	if nil != contextErr {
 		err = contextErr
 		return
 	}
 	nested := options.Nested != nil && attrView.SubItems != nil && attrView.SubItems.Enabled && view.SubItemsDisplay == "nested" &&
 		(view.LayoutType == av.LayoutTypeTable || view.LayoutType == av.LayoutTypeList)
+	totalRows := -1
+	if attrView.HasGlobalAttributes() && !options.historicalSource && options.ScopeFilter == nil {
+		var ids []string
+		if !ignoreRows && !nested && query == "" && filterContext == nil && target == nil && targetGroupID == "" && options.RelationContext == nil {
+			ids, totalRows = globalAttributeManualPage(attrView, view, page, pageSize)
+		}
+		if ids == nil {
+			err = sql.ProjectGlobalAttributes(attrView, !ignoreRows, "")
+		} else {
+			err = sql.ProjectGlobalAttributePage(attrView, ids)
+			// 本页视图不能写入完整视图的渲染缓存，也不能修改持久化的分组范围。
+			source, scoped := *attrView, *view
+			source.RenderedViewables = map[string]av.Viewable{}
+			scoped.GroupItemIDs = ids
+			attrView, view, page = &source, &scoped, 1
+		}
+		if err != nil {
+			return nil, err
+		}
+		writable = false
+	}
 	if options.HTTPPreview.Prepare(attrView) && !ignoreRows {
 		previewView := *view
 		previewView.Sorts = nil
@@ -769,6 +784,9 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 		renderTargetItemID, renderContext, rowRenderContext, orderReuse.capture, filterContext)
 	if nil != err {
 		return
+	}
+	if totalRows >= 0 {
+		av.TableFromViewable(viewable).RowCount = totalRows
 	}
 	if deferTemplateValues {
 		sql.FillAttributeViewTemplateValuesForKeysWithContext(attrView, view, viewable.(av.Collection), templatePlan.deferred, renderContext)
@@ -1414,6 +1432,44 @@ func findAttributeViewTargetIndex(targetItemID string, length int, getID func(in
 		}
 	}
 	return -1
+}
+
+// globalAttributeManualPage 只在成员和顺序完全由主键决定时提前分页。筛选、统计和跨行字段依赖完整数据。
+func globalAttributeManualPage(database *av.AttributeView, view *av.View, page, pageSize int) ([]string, int) {
+	if (view.LayoutType != av.LayoutTypeTable && view.LayoutType != av.LayoutTypeList) || view.IsGroupView() ||
+		len(view.Groups) > 0 || view.GroupItemIDs != nil || view.GroupCalc != nil || len(view.Sorts) > 0 {
+		return nil, -1
+	}
+	// 新表默认带一个空 AND 组，空 OR 组则不会匹配任何条目。
+	for _, filter := range view.Filters {
+		if filter == nil || filter.Combination != av.FilterCombinationAnd || len(filter.Filters) > 0 {
+			return nil, -1
+		}
+	}
+	primary := database.GetBlockKeyValues()
+	if primary == nil {
+		return nil, -1
+	}
+	if start, end := getAttributeViewRenderRange(page, pageSize, -1, view.PageSize, len(primary.Values)); end-start == len(primary.Values) {
+		return nil, -1
+	}
+	for _, col := range view.GetTableLayout().Columns {
+		if col.Calc != nil && col.Calc.Operator != av.CalcOperatorNone {
+			return nil, -1
+		}
+	}
+	for _, kv := range database.KeyValues {
+		if kv.Key.Type == av.KeyTypeTemplate || kv.Key.Type == av.KeyTypeRelation || kv.Key.Type == av.KeyTypeRollup ||
+			kv.Key.Template != "" || kv.Key.RenderTemplate != "" {
+			return nil, -1
+		}
+	}
+	ids := sql.ManualAttributeViewItemIDs(database, view)
+	if len(ids) == 0 {
+		return []string{}, 0
+	}
+	start, end := getAttributeViewRenderRange(page, pageSize, -1, view.PageSize, len(ids))
+	return ids[start:end], len(ids)
 }
 
 func getAttributeViewRenderRange(page, pageSize, targetIndex, defaultPageSize, length int) (start, end int) {

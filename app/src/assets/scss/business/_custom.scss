@@ -156,6 +156,11 @@
   }
 }
 
+.global-attr-list__group {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(var(--global-attr-visible-rows) * 44px);
+}
+
 .global-attr-list__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

@@ -5,15 +5,18 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
@@ -1168,14 +1171,29 @@ func TestListDocsByPathHidesPasswordMetadataForPublishReader(t *testing.T) {
 // TestListDocTreeRangeHidesPasswordMetadataForPublishReader 验证文档树范围接口同样不会向未通过密码校验的
 // 发布读者返回命名、别名、备注和书签，标题与路径保持可用。
 func TestListDocTreeRangeHidesPasswordMetadataForPublishReader(t *testing.T) {
+	const child = "SIYUAN_TEST_FILETREE_RANGE_PUBLISH"
+	if os.Getenv(child) == "" {
+		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+		defer cancel()
+		command := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestListDocTreeRangeHidesPasswordMetadataForPublishReader$", "-test.v")
+		command.Env = append(os.Environ(), child+"=1")
+		if output, err := command.CombinedOutput(); err != nil {
+			t.Fatalf("document tree range subprocess failed: %v\n%s", err, output)
+		}
+		return
+	}
 	gin.SetMode(gin.TestMode)
 	box := documentPathAPIWorkspace(t)
-	// 范围接口会查询加密笔记本，需要独立的语句数据库；前序用例可能已关闭全局数据库
-	oldDBPath, oldQueueDir, oldReadOnly := util.DBPath, util.QueueDir, util.ReadOnly
-	util.DBPath, util.QueueDir, util.ReadOnly = filepath.Join(util.TempDir, "siyuan.db"),
-		filepath.Join(util.TempDir, "queue"), false
-	t.Cleanup(func() { util.DBPath, util.QueueDir, util.ReadOnly = oldDBPath, oldQueueDir, oldReadOnly })
+	util.DBPath = filepath.Join(util.TempDir, "siyuan.db")
+	util.HistoryDBPath = filepath.Join(util.TempDir, "history.db")
+	util.AssetContentDBPath = filepath.Join(util.TempDir, "asset_content.db")
+	util.QueueDir = filepath.Join(util.TempDir, "queue")
+	util.ReadOnly = false
 	sql.InitDatabase(true)
+	sql.InitHistoryDatabase(true)
+	if err := sql.InitAssetContentDatabase(true); err != nil {
+		t.Fatal(err)
+	}
 	t.Cleanup(sql.CloseDatabase)
 
 	const (

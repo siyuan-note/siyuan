@@ -7,6 +7,7 @@
 package model
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -46,15 +47,24 @@ func TestAssetWatcherSkipsOccupiedFile(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		handle, err := windows.CreateFile(path, windows.GENERIC_READ, 0, nil, windows.OPEN_EXISTING, windows.FILE_ATTRIBUTE_NORMAL, 0)
+		handle, err := windows.CreateFile(path, windows.GENERIC_READ|windows.GENERIC_WRITE,
+			windows.FILE_SHARE_READ|windows.FILE_SHARE_WRITE, nil, windows.OPEN_EXISTING, windows.FILE_ATTRIBUTE_NORMAL, 0)
 		if err != nil {
 			t.Fatal(err)
 		}
 		defer windows.CloseHandle(handle)
+		var lock windows.Overlapped
+		if err = windows.LockFileEx(handle, windows.LOCKFILE_EXCLUSIVE_LOCK|windows.LOCKFILE_FAIL_IMMEDIATELY, 0, 1, 0, &lock); err != nil {
+			t.Fatal(err)
+		}
+		defer windows.UnlockFileEx(handle, 0, 1, 0, &lock)
+		if _, err = os.ReadFile(occupied); !errors.Is(err, windows.ERROR_LOCK_VIOLATION) {
+			t.Fatalf("occupied fixture must reject reads with a lock violation, got %v", err)
+		}
 
 		assetWatchBatch{occupied: true, other: true}.flush()
 		if cache.GetAssetHash(old.Hash) != nil || cache.GetAssetHashByPath(assetPath) != nil {
-			t.Error("changed, unreadable file retained its old hash")
+			t.Error("unreadable file still has a cached hash")
 		}
 		if cache.GetAssetHashByPath("assets/other.bin") == nil {
 			t.Error("readable file in the same batch was not indexed")

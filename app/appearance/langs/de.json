@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Lernkarten${hotkey} (Linksklick zum Wiederholen oder zur Stapelauswahl. Rechtsklick öffnet das Menü)",
 	"flashcardClozeGroupCreated": "Lückengruppe erstellt",
 	"flashcardAdjustClozeGroup": "Anpassen",
 	"flashcardPauseImageGroups": "Aussetzen",

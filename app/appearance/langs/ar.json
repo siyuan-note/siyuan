@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "بطاقات تعليمية${hotkey} (انقر بزر الفأرة الأيسر للمراجعة أو لاختيار رزمة، وانقر بزر الفأرة الأيمن لفتح القائمة)",
 	"flashcardClozeGroupCreated": "تم إنشاء مجموعة إخفاء",
 	"flashcardAdjustClozeGroup": "ضبط",
 	"flashcardPauseImageGroups": "تعليق",

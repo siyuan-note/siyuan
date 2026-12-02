@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "แฟลชการ์ด${hotkey} (คลิกซ้ายเพื่อทบทวนหรือเลือกสำรับ คลิกขวาเพื่อเปิดเมนู)",
 	"flashcardClozeGroupCreated": "สร้างกลุ่มเติมคำแล้ว",
 	"flashcardAdjustClozeGroup": "ปรับ",
 	"flashcardPauseImageGroups": "พัก",

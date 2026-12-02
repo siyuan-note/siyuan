@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Kartičky${hotkey} (Kliknutím ľavým tlačidlom začnete opakovanie alebo vyberiete balíček. Pravé tlačidlo otvorí ponuku)",
 	"flashcardClozeGroupCreated": "Skupina medzier bola vytvorená",
 	"flashcardAdjustClozeGroup": "Upraviť",
 	"flashcardPauseImageGroups": "Pozastaviť",

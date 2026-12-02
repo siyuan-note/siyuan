@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "闪卡${hotkey}（左键复习或选择卡包，右键打开菜单）",
 	"flashcardClozeGroupCreated": "已创建挖空分组",
 	"flashcardAdjustClozeGroup": "调整",
 	"flashcardPauseImageGroups": "暂停",

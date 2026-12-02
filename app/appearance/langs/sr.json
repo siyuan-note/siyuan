@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Картице за учење${hotkey} (Левим кликом покрените понављање или изаберите шпил, а десним отворите мени)",
 	"flashcardClozeGroupCreated": "Група празнина је направљена",
 	"flashcardAdjustClozeGroup": "Подеси",
 	"flashcardPauseImageGroups": "Паузирај",

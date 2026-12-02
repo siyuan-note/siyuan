@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "フラッシュカード${hotkey}（左クリックで復習またはデッキを選択、右クリックでメニューを開く）",
 	"flashcardClozeGroupCreated": "穴埋めグループを作成しました",
 	"flashcardAdjustClozeGroup": "調整",
 	"flashcardPauseImageGroups": "停止",

@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Картки${hotkey} (Ліва кнопка — повторення або вибір колоди. Права кнопка відкриває меню)",
 	"flashcardClozeGroupCreated": "Групу пропусків створено",
 	"flashcardAdjustClozeGroup": "Налаштувати",
 	"flashcardPauseImageGroups": "Призупинити",

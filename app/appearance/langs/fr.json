@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Cartes flash${hotkey} (Clic gauche pour réviser ou choisir un paquet. Clic droit pour ouvrir le menu)",
 	"flashcardClozeGroupCreated": "Groupe de texte à trous créé",
 	"flashcardAdjustClozeGroup": "Ajuster",
 	"flashcardPauseImageGroups": "Suspendre",

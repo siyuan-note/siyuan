@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Fiszki${hotkey} (Lewy przycisk rozpoczyna powtórkę lub otwiera wybór talii. Prawy przycisk otwiera menu)",
 	"flashcardClozeGroupCreated": "Utworzono grupę luk",
 	"flashcardAdjustClozeGroup": "Dostosuj",
 	"flashcardPauseImageGroups": "Wstrzymaj",

@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Флеш-карточки${hotkey} (Левый щелчок — повторение или выбор колоды. Правый щелчок — открытие меню)",
 	"flashcardClozeGroupCreated": "Группа пропусков создана",
 	"flashcardAdjustClozeGroup": "Настроить",
 	"flashcardPauseImageGroups": "Приостановить",

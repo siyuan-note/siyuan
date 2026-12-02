@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "כרטיסונים${hotkey} (לחיצה שמאלית לחזרה או לבחירת חפיסה, לחיצה ימנית לפתיחת התפריט)",
 	"flashcardClozeGroupCreated": "קבוצת השלמה נוצרה",
 	"flashcardAdjustClozeGroup": "התאמה",
 	"flashcardPauseImageGroups": "השהיה",

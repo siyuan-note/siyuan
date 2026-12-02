@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Tarjetas flash${hotkey} (Clic izquierdo para repasar o elegir un mazo. Clic derecho para abrir el menú)",
 	"flashcardClozeGroupCreated": "Grupo de huecos creado",
 	"flashcardAdjustClozeGroup": "Ajustar",
 	"flashcardPauseImageGroups": "Suspender",

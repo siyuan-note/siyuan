@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Thẻ ghi nhớ${hotkey} (Nhấp chuột trái để ôn tập hoặc chọn bộ thẻ. Nhấp chuột phải để mở menu)",
 	"flashcardClozeGroupCreated": "Đã tạo nhóm chỗ trống",
 	"flashcardAdjustClozeGroup": "Điều chỉnh",
 	"flashcardPauseImageGroups": "Tạm dừng",

@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Kartu flash${hotkey} (Klik kiri untuk meninjau atau memilih dek. Klik kanan untuk membuka menu)",
 	"flashcardClozeGroupCreated": "Grup isian dibuat",
 	"flashcardAdjustClozeGroup": "Sesuaikan",
 	"flashcardPauseImageGroups": "Tangguhkan",

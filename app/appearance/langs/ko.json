@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "플래시카드${hotkey} (왼쪽 클릭으로 복습하거나 카드 묶음을 선택하고, 오른쪽 클릭으로 메뉴 열기)",
 	"flashcardClozeGroupCreated": "빈칸 그룹을 만들었습니다",
 	"flashcardAdjustClozeGroup": "조정",
 	"flashcardPauseImageGroups": "일시 중지",

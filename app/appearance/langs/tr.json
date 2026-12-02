@@ -1,4 +1,5 @@
 {
+	"flashcardToolbarTip": "Bilgi kartları${hotkey} (Tekrar etmek veya deste seçmek için sol tıklayın. Menüyü açmak için sağ tıklayın)",
 	"flashcardClozeGroupCreated": "Boşluk grubu oluşturuldu",
 	"flashcardAdjustClozeGroup": "Ayarla",
 	"flashcardPauseImageGroups": "Askıya al",

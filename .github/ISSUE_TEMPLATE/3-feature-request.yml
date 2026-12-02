@@ -1,5 +1,5 @@
 name: ✨ Request new features
-description: Come up with the features you expected
+description: Suggest a feature or an improvement to documentation or workflows
 body:
   - type: markdown
     attributes:
@@ -15,7 +15,7 @@ body:
       options:
         - label: I have searched the existing issues
           required: true
-        - label: This issue contains only one feature request
+        - label: This issue contains only one suggestion
           required: true
         - label: This request addresses a broadly applicable use case and does not involve overly specialized or personal customization
           required: true
@@ -23,7 +23,7 @@ body:
           required: true
   - type: textarea
     attributes:
-      label: What problem does this feature solve?
+      label: What problem does this suggestion address?
       description: |
         Please describe the problem and its application scenarios as clearly and accurately as possible.
     validations:

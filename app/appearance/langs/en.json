@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Cards from this source to process: ${affected}. Skipped due to conflicts: ${skipped}",
 	"flashcardBurySource": "Bury cards from this source",
 	"flashcardResetSource": "Reset cards from this source",
 	"flashcardRemoveSourceCards": "Remove cards from this source",

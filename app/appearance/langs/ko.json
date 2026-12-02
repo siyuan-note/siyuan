@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "같은 출처에서 처리할 카드: ${affected}장. 충돌로 건너뛸 카드: ${skipped}장",
 	"flashcardBurySource": "같은 출처의 카드 미루기",
 	"flashcardResetSource": "같은 출처의 카드 초기화",
 	"flashcardRemoveSourceCards": "같은 출처의 카드 제거",

@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Bu kaynaktan işlenecek kart sayısı: ${affected}. Çakışma nedeniyle atlanacak kart sayısı: ${skipped}",
 	"flashcardBurySource": "Bu kaynaktaki kartları ertele",
 	"flashcardResetSource": "Bu kaynaktaki kartları sıfırla",
 	"flashcardRemoveSourceCards": "Bu kaynaktaki kartları kaldır",

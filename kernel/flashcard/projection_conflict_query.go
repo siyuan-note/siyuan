@@ -14,51 +14,17 @@ import (
 
 // CardHasUnresolvedConflict 检查会影响评分、队列或管理语义的全部当前依赖冲突。
 func (projection *Projection) CardHasUnresolvedConflict(ctx context.Context, cardID string) (bool, error) {
-	var found int
-	err := projection.db.QueryRowContext(ctx, `SELECT 1 FROM cards c JOIN card_sources s ON s.id = c.source_id
-		JOIN entity_conflicts ec ON ec.resolved = 0 AND (
-			(ec.entity_type IN (?, ?) AND ec.entity_id = c.id) OR
-			(ec.entity_type = ? AND ec.entity_id = c.source_id) OR
-			(ec.entity_type = ? AND ec.entity_id = c.template_id) OR
-			(ec.entity_type = ? AND ec.entity_id = s.schema_id) OR
-			(ec.entity_type = ? AND ec.entity_id IN (
-				SELECT ref.id FROM card_source_refs ref WHERE ref.source_id = c.source_id
-			)) OR
-			(ec.entity_type = ? AND ec.entity_id =
-				`+effectivePresetSQL+`) OR
-			(ec.entity_type = ? AND ec.entity_id IN (
-				SELECT policy.id FROM study_policies policy
-				JOIN card_source_refs primary_ref ON primary_ref.id = s.primary_ref_id
-				LEFT JOIN block_metadata metadata ON metadata.block_id = primary_ref.entity_id
-				WHERE (policy.scope_type = 'document' AND (policy.scope_id = metadata.root_id OR
-					metadata.path LIKE '%/' || policy.scope_id || '/%')) OR
-					(policy.scope_type = 'notebook' AND policy.scope_id = metadata.notebook_id)
-			)) OR
-			(ec.entity_type = ? AND ec.entity_id IN (
-				SELECT assignment.id FROM tag_assignments assignment
-				WHERE (assignment.target_type = 'card' AND assignment.target_id = c.id) OR
-					(assignment.target_type = 'source' AND assignment.target_id = c.source_id)
-			)) OR
-			(ec.entity_type = ? AND ec.entity_id IN (
-				WITH RECURSIVE assigned_tags(id) AS (
-					SELECT assignment.tag_id FROM tag_assignments assignment
-					WHERE (assignment.target_type = 'card' AND assignment.target_id = c.id) OR
-						(assignment.target_type = 'source' AND assignment.target_id = c.source_id)
-					UNION
-					SELECT tag.parent_id FROM tags tag JOIN assigned_tags child ON tag.id = child.id
-					WHERE tag.parent_id <> ''
-				) SELECT id FROM assigned_tags
-			))
-		) WHERE c.id = ? LIMIT 1`, EntityCard, EntityReviewState, EntityCardSource, EntityCardTemplate,
-		EntityCardSchema, EntityCardSourceRef, EntitySchedulerPreset, EntityStudyPolicy, EntityTagAssignment,
-		EntityTag, cardID).Scan(&found)
+	conflict := unresolvedCardConflict()
+	var found bool
+	err := projection.db.QueryRowContext(ctx, "SELECT "+conflict.sql+` FROM cards c
+		JOIN card_sources s ON s.id = c.source_id WHERE c.id = ?`, append(conflict.args, cardID)...).Scan(&found)
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, nil
 	}
 	if err != nil {
 		return false, fmt.Errorf("query flashcard business conflict: %w", err)
 	}
-	return true, nil
+	return found, nil
 }
 
 func (projection *Projection) unresolvedConflictEntityIDs(ctx context.Context,

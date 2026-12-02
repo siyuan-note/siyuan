@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "บัตรจากแหล่งนี้ที่จะดำเนินการ: ${affected} ใบ ข้ามเนื่องจากข้อขัดแย้ง: ${skipped} ใบ",
 	"flashcardBurySource": "พักบัตรจากแหล่งนี้จนถึงวันพรุ่งนี้",
 	"flashcardResetSource": "รีเซ็ตบัตรจากแหล่งนี้",
 	"flashcardRemoveSourceCards": "นำบัตรจากแหล่งนี้ออก",

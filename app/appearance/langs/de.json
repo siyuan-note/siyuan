@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Zu verarbeitende Karten aus dieser Quelle: ${affected}. Wegen Konflikten übersprungen: ${skipped}",
 	"flashcardBurySource": "Karten dieser Quelle zurückstellen",
 	"flashcardResetSource": "Karten dieser Quelle zurücksetzen",
 	"flashcardRemoveSourceCards": "Karten dieser Quelle entfernen",

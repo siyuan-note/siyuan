@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "כרטיסים ממקור זה שיעובדו: ${affected}. כרטיסים שידולגו עקב התנגשויות: ${skipped}",
 	"flashcardBurySource": "דחיית כרטיסים ממקור זה",
 	"flashcardResetSource": "איפוס כרטיסים ממקור זה",
 	"flashcardRemoveSourceCards": "הסרת כרטיסים ממקור זה",

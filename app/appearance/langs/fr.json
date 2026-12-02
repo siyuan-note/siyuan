@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Cartes de cette source à traiter : ${affected}. Cartes ignorées en raison de conflits : ${skipped}",
 	"flashcardBurySource": "Reporter les cartes de cette source",
 	"flashcardResetSource": "Réinitialiser les cartes de cette source",
 	"flashcardRemoveSourceCards": "Retirer les cartes de cette source",

@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "इस स्रोत से संसाधित किए जाने वाले कार्ड: ${affected}। टकराव के कारण छोड़े जाने वाले कार्ड: ${skipped}",
 	"flashcardBurySource": "इस स्रोत के कार्ड टालें",
 	"flashcardResetSource": "इस स्रोत के कार्ड रीसेट करें",
 	"flashcardRemoveSourceCards": "इस स्रोत के कार्ड हटाएँ",

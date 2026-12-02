@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Liczba kart z tego źródła do przetworzenia: ${affected}. Liczba kart pominiętych z powodu konfliktów: ${skipped}",
 	"flashcardBurySource": "Odłóż karty z tego źródła",
 	"flashcardResetSource": "Zresetuj karty z tego źródła",
 	"flashcardRemoveSourceCards": "Usuń karty z tego źródła",

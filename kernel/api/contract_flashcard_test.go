@@ -59,7 +59,9 @@ func TestAPIContractFlashcardQueryCompatibility(t *testing.T) {
 }
 
 func TestAPIContractFlashcardSearchSerialization(t *testing.T) {
+	conflicted := true
 	item := model.FlashcardV2CardSearchResult{CardSearchResult: flashcardv2.CardSearchResult{
+		HasUnresolvedConflict: &conflicted,
 		Card: flashcardv2.Card{ID: "card", SourceID: "source", TemplateID: "template", VariantKey: "forward",
 			VariantData: json.RawMessage(`{"number":9007199254740993}`), GenerationStatus: flashcardv2.GenerationActive,
 			Flag: 2, PresetOverrideID: "preset", PriorityOverride: "learning", CreatedAt: 123, UpdatedAt: 456,

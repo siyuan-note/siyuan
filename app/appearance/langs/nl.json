@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Te verwerken kaarten uit deze bron: ${affected}. Overgeslagen wegens conflicten: ${skipped}",
 	"flashcardBurySource": "Kaarten uit deze bron uitstellen",
 	"flashcardResetSource": "Kaarten uit deze bron terugzetten",
 	"flashcardRemoveSourceCards": "Kaarten uit deze bron verwijderen",

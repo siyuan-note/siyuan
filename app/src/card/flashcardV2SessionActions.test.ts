@@ -25,8 +25,9 @@ const harness = (id: string) => {
     let item: {click: () => void};
     let confirm: () => void;
     let query: (response: unknown) => void;
-    let queryData: {query: {root: {field: string, value: string}}};
+    let queryData: {query: {root: {field: string, value: string}}, options: {includeConflicts: boolean}};
     let message = "";
+    let notice = "";
     const mutations: Array<{ids: string[], action: string}> = [];
     const history: string[] = [];
     const current = {card: {id: "card", sourceID: "source"}};
@@ -36,9 +37,11 @@ const harness = (id: string) => {
         lang: {flashcardReviewHistory: "Review history", removeCard: "Remove flashcard", selected: "Selected"},
         reviewActionTip: () => ({}), nextLocalDay: () => 86400000,
         escapeHtml: (value: string) => value,
+        showMessage: (value: string) => { notice = value; },
         openFlashcardV2CardHistory: (id: string) => history.push(id),
         window: {siyuan: {config: {readonly: false}, languages: {reset: "Reset", resetCardTip: "Reset ${x}",
-            flashcardSuspendSource: "Suspend source", flashcardSourceActionTip: "All cards from this source", riffCard: "Cards"}}},
+            flashcardSuspendSource: "Suspend source", flashcardSourceActionCounts: "Process ${affected}, skip ${skipped} due to conflicts",
+            flashcardLoadFailed: "Load failed", emptyContent: "Empty"}}},
         menu: {addItem: (value: typeof item) => { item = value; }},
         confirmDialog: (options: {text: string, confirm: () => void}) => {
             message = options.text;
@@ -51,7 +54,11 @@ const harness = (id: string) => {
     };
     runInNewContext(script, state);
     return {state, mutations, history, click: () => item.click(), confirm: () => confirm(), message: () => message,
-        query: (cards: string[]) => query({data: {cards: cards.map(id => ({card: {id, generationStatus: id === "deleted" ? "deleted" : "active"}}))}}), queryData: () => queryData};
+        notice: () => notice, queryData: () => queryData,
+        query: (ids: string[], conflicted: string[] = [], unknown: string[] = []) => query({data: {cards: ids.map(id => ({
+            card: {id, generationStatus: id === "deleted" ? "deleted" : "active"},
+            hasUnresolvedConflict: unknown.includes(id) ? undefined : conflicted.includes(id),
+        }))}})};
 };
 
 test("review reset requires confirmation and refuses a stale card or ended session", () => {
@@ -102,15 +109,28 @@ for (const [id, action] of [["BurySource", "bury"], ["SuspendSource", "suspend"]
         h.click();
         assert.equal(h.queryData().query.root.field, "sourceID");
         assert.equal(h.queryData().query.root.value, "source");
-        h.query(["card", "sibling-outside-current-deck", "deleted"]);
-        assert.match(h.message(), /All cards from this source/);
-        assert.match(h.message(), /Cards 2/);
+        assert.equal(h.queryData().options.includeConflicts, true);
+        h.query(["card", "sibling-outside-current-deck", "conflicted", "deleted"], ["conflicted", "deleted"]);
+        assert.equal(h.message(), "Process 2, skip 1 due to conflicts");
         assert.equal(h.mutations.length, 0);
         h.confirm();
         assert.deepEqual(Array.from(h.mutations[0].ids), ["card", "sibling-outside-current-deck"]);
         assert.equal(h.mutations[0].action, action);
     });
 }
+
+test("source actions explain when every card is skipped and refuse unknown conflict status", () => {
+    const h = harness("flashcardV2ResetSource");
+    h.click();
+    h.query(["card", "sibling"], ["card", "sibling"]);
+    assert.equal(h.notice(), "Process 0, skip 2 due to conflicts");
+    assert.equal(h.message(), "");
+    h.click();
+    h.query(["card"], [], ["card"]);
+    assert.equal(h.notice(), "Load failed");
+    assert.equal(h.message(), "");
+    assert.deepEqual(h.mutations, []);
+});
 
 test("source actions respect read-only mode before lookup and confirmation", () => {
     const h = harness("flashcardV2RemoveSourceCards");

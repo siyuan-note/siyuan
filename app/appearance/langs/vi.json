@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Số thẻ từ nguồn này sẽ được xử lý: ${affected}. Số thẻ bị bỏ qua do xung đột: ${skipped}",
 	"flashcardBurySource": "Hoãn các thẻ từ nguồn này",
 	"flashcardResetSource": "Đặt lại các thẻ từ nguồn này",
 	"flashcardRemoveSourceCards": "Gỡ các thẻ từ nguồn này",

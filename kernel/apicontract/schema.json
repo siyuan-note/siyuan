@@ -31188,6 +31188,9 @@
             }
           ]
         },
+        "hasUnresolvedConflict": {
+          "type": "boolean"
+        },
         "inheritedPriority": {
           "type": "string"
         },

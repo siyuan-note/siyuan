@@ -32,6 +32,7 @@ import {flushMobileSecondaryEditor, flushSecondaryEditorSave, registerMobileSeco
 import {registerEditorSave} from "../protyle/util/editorSave";
 import {openMobileReferencedBlock} from "../mobile/util/openReference";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
+import type {QueryFlashcardsData} from "../types/api";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
 import {isBrowser, isMobile} from "../util/functions";
 import {genUUID} from "../util/genID";
@@ -2140,18 +2141,29 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 let loaded = false;
                 void fetchPost("/api/flashcard/queryCards", {
                     query: {version: 1, root: {operator: "predicate", field: "sourceID", comparator: "equal", value: current.card.sourceID}},
-                    options: {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true, includePaused: true, limit: 1000000},
-                }, ({data}) => {
+                    options: {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true, includePaused: true,
+                        includeConflicts: true},
+                }, ({data}: {data: QueryFlashcardsData}) => {
                     loaded = true;
                     requestPending = false;
-                    const cards = data.cards as Pick<IFlashcardV2SessionQueueCard, "card">[];
-                    const cardIDs = cards.filter(({card}) => card.generationStatus !== "deleted").map(({card}) => card.id);
-                    if (!cardIDs.length || !isCurrent()) { return; }
+                    if (!isCurrent()) { return; }
                     const lang = window.siyuan.languages;
+                    const cards = data.cards.filter(({card}) => card.generationStatus !== "deleted");
+                    if (cards.some(card => typeof card.hasUnresolvedConflict !== "boolean")) {
+                        showMessage(lang.flashcardLoadFailed);
+                        return;
+                    }
+                    const cardIDs = cards.filter(card => !card.hasUnresolvedConflict).map(({card}) => card.id);
+                    const summary = lang.flashcardSourceActionCounts.replace("${affected}", String(cardIDs.length))
+                        .replace("${skipped}", String(cards.length - cardIDs.length));
+                    if (!cardIDs.length) {
+                        showMessage(cards.length ? summary : lang.emptyContent);
+                        return;
+                    }
                     const reason = {bury: "sourceBuried", suspend: "sourceSuspended", reset: "sourceReset", remove: "sourceRemoved"}[action];
                     confirmDialog({
                         title, confirmLabel: title, isDelete: action === "remove",
-                        text: `${escapeHtml(lang.flashcardSourceActionTip)}<div>${escapeHtml(lang.riffCard)} ${cardIDs.length}</div>`,
+                        text: escapeHtml(summary),
                         confirm: () => {
                             if (isCurrent() && !requestPending) {
                                 manageAndSkip(cardIDs, action, action === "bury" ? {buriedUntil: nextLocalDay(Date.now()), reason: "user"} : {}, reason);

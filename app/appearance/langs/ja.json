@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "同じソースのカードのうち、処理対象は ${affected} 枚、競合のためスキップするカードは ${skipped} 枚です",
 	"flashcardBurySource": "同じソースのカードを翌日まで保留",
 	"flashcardResetSource": "同じソースのカードをリセット",
 	"flashcardRemoveSourceCards": "同じソースのカードを削除",

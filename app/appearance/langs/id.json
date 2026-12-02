@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Kartu dari sumber ini yang akan diproses: ${affected}. Dilewati karena konflik: ${skipped}",
 	"flashcardBurySource": "Tunda kartu dari sumber ini",
 	"flashcardResetSource": "Atur ulang kartu dari sumber ini",
 	"flashcardRemoveSourceCards": "Hapus kartu dari sumber ini",

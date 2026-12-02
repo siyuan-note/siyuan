@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "将处理 ${affected} 张同源卡片，另有 ${skipped} 张因冲突跳过",
 	"flashcardBurySource": "搁置同源卡片",
 	"flashcardResetSource": "重置同源卡片",
 	"flashcardRemoveSourceCards": "移除同源卡片",

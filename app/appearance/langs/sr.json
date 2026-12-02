@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Број картица из овог извора за обраду: ${affected}. Број прескочених због сукоба: ${skipped}",
 	"flashcardBurySource": "Одложи картице из овог извора",
 	"flashcardResetSource": "Ресетуј картице из овог извора",
 	"flashcardRemoveSourceCards": "Уклони картице из овог извора",

@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "Карточек из этого источника для обработки: ${affected}. Будет пропущено из-за конфликтов: ${skipped}",
 	"flashcardBurySource": "Отложить карточки этого источника",
 	"flashcardResetSource": "Сбросить карточки этого источника",
 	"flashcardRemoveSourceCards": "Убрать карточки этого источника",

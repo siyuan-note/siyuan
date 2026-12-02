@@ -538,6 +538,17 @@ func TestUnresolvedReviewStateConflictIsExcludedFromSearch(t *testing.T) {
 	if err != nil || len(results) != 1 {
 		t.Fatalf("management search could not include conflicted card: count=%d err=%v", len(results), err)
 	}
+	source := predicateQuery("sourceID", QueryEqual, json.RawMessage(`"source-query-2"`))
+	results, err = store.Projection().SearchCards(ctx, &source, CardSearchOptions{Now: now, IncludeBuried: true, IncludeConflicts: true})
+	if err != nil || len(results) != 2 {
+		t.Fatalf("expected two sibling cards: %v, %v", results, err)
+	}
+	for _, result := range results {
+		conflicted := result.Card.ID == "card-query-4"
+		if result.HasUnresolvedConflict == nil || *result.HasUnresolvedConflict != conflicted {
+			t.Fatalf("unexpected conflict flag for %s", result.Card.ID)
+		}
+	}
 }
 
 func TestUnresolvedSourceConflictIsExcludedFromSearch(t *testing.T) {

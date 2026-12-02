@@ -1,4 +1,5 @@
 {
+	"flashcardSourceActionCounts": "البطاقات من هذا المصدر التي ستُعالَج: ${affected}. البطاقات التي ستُتخطّى بسبب التعارضات: ${skipped}",
 	"flashcardBurySource": "تأجيل بطاقات هذا المصدر",
 	"flashcardResetSource": "إعادة ضبط بطاقات هذا المصدر",
 	"flashcardRemoveSourceCards": "إزالة بطاقات هذا المصدر",

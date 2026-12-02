@@ -4,7 +4,6 @@ import {getFieldsByData} from "./view";
 import {shouldSubmitDateEdit} from "./dateSubmit";
 import {bindLunarDateEvent, getLunarDateHTML} from "./lunarDate";
 import {bindInlineDatePicker, getInlineDateType, getInlineDateValue, setInlineDateValue, validateInlineDateInput} from "../../../datePicker/inline";
-import {addDays, addMonths, formatDate, parseDate} from "../../../datePicker/model";
 
 export const getDateHTML = (cellElements: HTMLElement[], format?: TAVDateFormat) => {
     const cellValue = genCellValueByElement("date", cellElements[0]).date;
@@ -75,56 +74,6 @@ const normalizeDateDraft = (value: string) => {
     return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
 };
 
-const editDateSegment = (input: HTMLInputElement, event: KeyboardEvent) => {
-    if (input.type !== "text" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        !/^(?:Arrow(?:Up|Down|Left|Right)|\d)$/.test(event.key)) { return; }
-    const match = /^(\d{1,4})-(\d{1,2})-(\d{1,2})$/.exec(input.value);
-    if (!match) { return; }
-    const parts = match.slice(1);
-    const starts = [0, parts[0].length + 1, parts[0].length + parts[1].length + 2];
-    const index = input.selectionStart >= starts[2] ? 2 : input.selectionStart >= starts[1] ? 1 : 0;
-    const start = starts[index];
-    const end = start + parts[index].length;
-    if (input.selectionEnd > end) { return; }
-    const selected = input.selectionStart === start && input.selectionEnd === end;
-    const select = (part: number) => input.setSelectionRange(starts[part], starts[part] + parts[part].length);
-    if (selected && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
-        const next = index + (event.key === "ArrowLeft" ? -1 : 1);
-        if (next >= 0 && next < parts.length) {
-            event.preventDefault();
-            select(next);
-        }
-        return;
-    }
-    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-        const date = parseDate(normalizeDateDraft(input.value));
-        if (!date) { return; }
-        event.preventDefault();
-        const step = event.key === "ArrowUp" ? 1 : -1;
-        const next = index === 2 ? addDays(date, step) : addMonths(date, step * (index === 0 ? 12 : 1));
-        if (next.year > 9999) { return; }
-        input.value = formatDate(next);
-        const offset = [0, 5, 8][index];
-        input.setSelectionRange(offset, offset + (index === 0 ? 4 : 2));
-    } else {
-        const width = index === 0 ? 4 : 2;
-        const appending = parts[index].length < width && input.selectionStart === end;
-        if (!/^\d$/.test(event.key) || !(selected || appending)) { return; }
-        event.preventDefault();
-        const draft = (selected ? "" : parts[index]) + event.key;
-        const complete = draft.length === width || index === 1 && Number(draft) >= 2;
-        parts[index] = complete ? draft.padStart(width, "0") : draft;
-        input.value = parts.join("-");
-        const cursor = start + parts[index].length;
-        if (complete && index < parts.length - 1) {
-            input.setSelectionRange(cursor + 1, cursor + 1 + parts[index + 1].length);
-        } else {
-            input.setSelectionRange(cursor, cursor);
-        }
-    }
-    input.dispatchEvent(new Event("input", {bubbles: true}));
-};
-
 export const bindDateEvent = (options: {
     protyle: IProtyle,
     data: IAV,
@@ -191,7 +140,7 @@ export const bindDateEvent = (options: {
         }, options.cellElements, getFieldsByData(options.data));
     };
 
-    inputElements.forEach((item, index) => {
+    inputElements.forEach(item => {
         item.addEventListener("keydown", (event) => {
             if (event.key !== "Escape") {
                 event.stopPropagation();
@@ -199,7 +148,6 @@ export const bindDateEvent = (options: {
             if (event.defaultPrevented || event.isComposing || event.keyCode === 229) {
                 return;
             }
-            if (index < 2) { editDateSegment(item, event); }
             if (event.key === "Enter") {
                 dirty = true;
                 if (!validate()) { return; }

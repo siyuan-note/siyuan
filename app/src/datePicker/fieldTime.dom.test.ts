@@ -57,6 +57,17 @@ test("popup time drafts normalize on blur and commit while preserving constraint
             ok(precise.commit() === prefix + "11:22:33.456", "Explicit seconds and milliseconds are preserved");
             precise.destroy();
         }
+        for (const [digits, expected] of [["123", "01:23"], ["236", "02:36"], ["1234", "12:34"], ["10123", "10:23"]]) {
+            const field = modules.field.createDateField(host, {type: "datetime-local", value: "2026-11-12T09:45", languages});
+            const time = host.querySelector<HTMLInputElement>('.date-picker__fields input[placeholder^="HH:mm"]');
+            time.focus();
+            time.select();
+            for (const data of digits) {
+                time.dispatchEvent(new InputEvent("beforeinput", {bubbles: true, cancelable: true, inputType: "insertText", data}));
+            }
+            ok(field.commit() === "2026-11-12T" + expected && time.value === expected, "Popup confirms compact time and supports continued entry");
+            field.destroy();
+        }
         const calendar = modules.field.createDateField(host, {type: "datetime-local", value: "2026-11-12T10:00", languages});
         edit(host.querySelector<HTMLInputElement>('.date-picker__fields input[placeholder^="HH:mm"]'), "945");
         host.querySelector<HTMLButtonElement>('[data-date="2026-11-13"]').click();

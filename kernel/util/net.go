@@ -232,23 +232,27 @@ func SSRFSafeDialer(timeout time.Duration) *net.Dialer {
 			if err != nil {
 				return err
 			}
-			if ip := parseDialIP(host); nil != ip && isPrivateIP(ip) {
-				if isAlwaysBlockedIP(ip) {
-					if _, loaded := auditedAddresses.LoadOrStore(address, struct{}{}); !loaded {
-						logging.LogWarnf("Blocked connection to link-local or unspecified address [address=%s, network=%s]", address, network)
-					}
-					return fmt.Errorf("ip address [%s] is prohibited", host)
-				}
-				if _, loaded := auditedAddresses.LoadOrStore(address, struct{}{}); !loaded {
-					logging.LogWarnf("Establishing a connection to the private network [address=%s, network=%s]", address, network)
-				}
-				if SafeMode {
-					return fmt.Errorf("ip address [%s] is prohibited", host)
-				}
-			}
-			return nil
+			return checkOutboundIP(parseDialIP(host), network, address)
 		},
 	}
+}
+
+func checkOutboundIP(ip net.IP, network, address string) error {
+	if !isPrivateIP(ip) {
+		return nil
+	}
+	blocked := isAlwaysBlockedIP(ip) || SafeMode
+	if _, loaded := auditedAddresses.LoadOrStore(address, struct{}{}); !loaded {
+		if blocked {
+			logging.LogWarnf("Blocked connection to the private network [address=%s, network=%s]", address, network)
+		} else {
+			logging.LogWarnf("Establishing a connection to the private network [address=%s, network=%s]", address, network)
+		}
+	}
+	if blocked {
+		return fmt.Errorf("ip address [%s] is prohibited", ip)
+	}
+	return nil
 }
 
 // parseDialIP 解析拨号地址中的 IP，忽略 IPv6 区域标识（例如 fe80::1%eth0），

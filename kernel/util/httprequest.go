@@ -17,7 +17,6 @@ import (
 	"net/url"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/siyuan-note/httpclient"
@@ -62,16 +61,34 @@ func newSSRFSafeClient() *http.Client {
 type lookupIPAddrFunc func(context.Context, string) ([]net.IPAddr, error)
 
 type ssrfSafeTransport struct {
-	directTransport *http.Transport
-	lookupIPAddr    lookupIPAddrFunc
+	directTransport  *http.Transport
+	lookupIPAddr     lookupIPAddrFunc
+	checkProxyTarget func(ip net.IP, network, address string) error
 }
 
 func newSSRFSafeClientWithResolver(lookupIPAddr lookupIPAddrFunc) *http.Client {
-	directTransport := httpclient.NewTransport(false)
-	directTransport.Proxy = nil
-	directTransport.DialContext = ssrfSafeDialContext(30 * time.Second)
-	transport := &ssrfSafeTransport{directTransport: directTransport, lookupIPAddr: lookupIPAddr}
-	return &http.Client{Timeout: 30 * time.Second, Transport: &httpclient.UserAgentTransport{Base: transport}}
+	transport := newSSRFSafeTransport(ssrfSafeDialContext(30*time.Second), lookupIPAddr, func(ip net.IP, _, _ string) error {
+		if isPrivateIP(ip) {
+			return errors.New("access to private/internal IP is prohibited")
+		}
+		return nil
+	})
+	return &http.Client{Timeout: 30 * time.Second, Transport: transport}
+}
+
+// NewOutboundTransport 在直连和代理隧道中对实际目标执行内核安全模式的地址策略。
+func NewOutboundTransport(timeout time.Duration) http.RoundTripper {
+	return newSSRFSafeTransport(SSRFSafeDialer(timeout).DialContext, net.DefaultResolver.LookupIPAddr, checkOutboundIP)
+}
+
+func newSSRFSafeTransport(dialContext func(context.Context, string, string) (net.Conn, error),
+	lookupIPAddr lookupIPAddrFunc, checkProxyTarget func(ip net.IP, network, address string) error) http.RoundTripper {
+	direct := httpclient.NewTransport(false)
+	direct.Proxy = nil
+	direct.DialContext = dialContext
+	return &httpclient.UserAgentTransport{Base: &ssrfSafeTransport{
+		directTransport: direct, lookupIPAddr: lookupIPAddr, checkProxyTarget: checkProxyTarget,
+	}}
 }
 
 func (t *ssrfSafeTransport) RoundTrip(req *http.Request) (*http.Response, error) {
@@ -83,53 +100,23 @@ func (t *ssrfSafeTransport) RoundTrip(req *http.Request) (*http.Response, error)
 		return t.directTransport.RoundTrip(req)
 	}
 
-	targetAddr, err := t.resolvePublicTarget(req.Context(), req.URL)
+	targetAddr, err := t.resolveProxyTarget(req.Context(), req.URL)
 	if err != nil {
 		return nil, err
 	}
-	conn, reader, err := dialProxyTunnel(req.Context(), proxyURL, targetAddr)
-	if err != nil {
-		return nil, err
+	// 单次请求独占固定目标的隧道。标准传输层按原始主机验证 TLS，并在取消或提前关闭响应体时释放连接。
+	tunnel := &http.Transport{
+		DisableKeepAlives: true,
+		DialContext: func(context.Context, string, string) (net.Conn, error) {
+			return dialProxyTunnel(req.Context(), proxyURL, targetAddr)
+		},
 	}
-
-	if req.URL.Scheme == "https" {
-		if reader.Buffered() != 0 {
-			conn.Close()
-			return nil, errors.New("proxy returned unexpected tunnel data")
-		}
-		tlsConn := tls.Client(conn, &tls.Config{ServerName: req.URL.Hostname(), NextProtos: []string{"http/1.1"}})
-		if err = tlsConn.HandshakeContext(req.Context()); err != nil {
-			conn.Close()
-			return nil, err
-		}
-		conn = tlsConn
-		reader = bufio.NewReader(conn)
-	}
-
 	targetReq := req.Clone(req.Context())
-	targetReq.URL = cloneURL(req.URL)
-	targetReq.URL.Scheme = ""
-	targetReq.URL.Host = ""
-	targetReq.RequestURI = ""
 	targetReq.Header.Del("Proxy-Authorization")
-	if targetReq.Host == "" {
-		targetReq.Host = req.URL.Host
-	}
-	if err = targetReq.Write(conn); err != nil {
-		conn.Close()
-		return nil, err
-	}
-	resp, err := http.ReadResponse(reader, targetReq)
-	if err != nil {
-		conn.Close()
-		return nil, err
-	}
-	resp.Request = req
-	resp.Body = newConnectionReadCloser(req.Context(), resp.Body, conn)
-	return resp, nil
+	return tunnel.RoundTrip(targetReq)
 }
 
-func (t *ssrfSafeTransport) resolvePublicTarget(ctx context.Context, targetURL *url.URL) (string, error) {
+func (t *ssrfSafeTransport) resolveProxyTarget(ctx context.Context, targetURL *url.URL) (string, error) {
 	host := targetURL.Hostname()
 	port := targetURL.Port()
 	if port == "" {
@@ -143,13 +130,6 @@ func (t *ssrfSafeTransport) resolvePublicTarget(ctx context.Context, targetURL *
 		}
 	}
 
-	if ip := net.ParseIP(host); ip != nil {
-		if isPrivateIP(ip) {
-			return "", errors.New("access to private/internal IP is prohibited")
-		}
-		return net.JoinHostPort(ip.String(), port), nil
-	}
-
 	ips, err := t.lookupIPAddr(ctx, host)
 	if err != nil {
 		return "", errors.New("failed to resolve host: " + err.Error())
@@ -158,22 +138,17 @@ func (t *ssrfSafeTransport) resolvePublicTarget(ctx context.Context, targetURL *
 		return "", errors.New("host has no IP address: " + host)
 	}
 	for _, ipAddr := range ips {
-		if isPrivateIP(ipAddr.IP) {
-			return "", errors.New("access to private/internal IP is prohibited")
+		if err := t.checkProxyTarget(ipAddr.IP, "tcp", net.JoinHostPort(ipAddr.String(), port)); err != nil {
+			return "", err
 		}
 	}
-	return net.JoinHostPort(ips[0].IP.String(), port), nil
+	return net.JoinHostPort(ips[0].String(), port), nil
 }
 
-func cloneURL(src *url.URL) *url.URL {
-	ret := *src
-	return &ret
-}
-
-func dialProxyTunnel(ctx context.Context, proxyURL *url.URL, targetAddr string) (net.Conn, *bufio.Reader, error) {
+func dialProxyTunnel(ctx context.Context, proxyURL *url.URL, targetAddr string) (net.Conn, error) {
 	proxyAddr, err := proxyAddress(proxyURL)
 	if err != nil {
-		return nil, nil, err
+		return nil, err
 	}
 	dialer := &net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second}
 	if strings.EqualFold(proxyURL.Scheme, "socks5") || strings.EqualFold(proxyURL.Scheme, "socks5h") {
@@ -184,28 +159,27 @@ func dialProxyTunnel(ctx context.Context, proxyURL *url.URL, targetAddr string) 
 		}
 		socksDialer, err := golangProxy.SOCKS5("tcp", proxyAddr, auth, dialer)
 		if err != nil {
-			return nil, nil, err
+			return nil, err
 		}
 		contextDialer, ok := socksDialer.(golangProxy.ContextDialer)
 		if !ok {
-			return nil, nil, errors.New("SOCKS5 proxy does not support context dialing")
+			return nil, errors.New("SOCKS5 proxy does not support context dialing")
 		}
-		conn, err := contextDialer.DialContext(ctx, "tcp", targetAddr)
-		if err != nil {
-			return nil, nil, err
-		}
-		return conn, bufio.NewReader(conn), nil
+		return contextDialer.DialContext(ctx, "tcp", targetAddr)
 	}
 
 	conn, err := dialer.DialContext(ctx, "tcp", proxyAddr)
 	if err != nil {
-		return nil, nil, err
+		return nil, err
 	}
+	rawConn := conn
+	stop := context.AfterFunc(ctx, func() { rawConn.Close() })
+	defer stop()
 	if strings.EqualFold(proxyURL.Scheme, "https") {
 		tlsConn := tls.Client(conn, &tls.Config{ServerName: proxyURL.Hostname(), NextProtos: []string{"http/1.1"}})
 		if err = tlsConn.HandshakeContext(ctx); err != nil {
 			conn.Close()
-			return nil, nil, err
+			return nil, err
 		}
 		conn = tlsConn
 	}
@@ -223,20 +197,24 @@ func dialProxyTunnel(ctx context.Context, proxyURL *url.URL, targetAddr string) 
 	}
 	if err = connectReq.Write(conn); err != nil {
 		conn.Close()
-		return nil, nil, err
+		return nil, err
 	}
 	reader := bufio.NewReader(conn)
 	resp, err := http.ReadResponse(reader, connectReq)
 	if err != nil {
 		conn.Close()
-		return nil, nil, err
+		return nil, err
 	}
 	if resp.StatusCode != http.StatusOK {
-		resp.Body.Close()
 		conn.Close()
-		return nil, nil, fmt.Errorf("proxy CONNECT returned %s", resp.Status)
+		resp.Body.Close()
+		return nil, fmt.Errorf("proxy CONNECT returned %s", resp.Status)
 	}
-	return conn, reader, nil
+	if reader.Buffered() != 0 {
+		conn.Close()
+		return nil, errors.New("proxy returned unexpected tunnel data")
+	}
+	return conn, nil
 }
 
 func proxyAddress(proxyURL *url.URL) (string, error) {
@@ -254,35 +232,6 @@ func proxyAddress(proxyURL *url.URL) (string, error) {
 		}
 	}
 	return net.JoinHostPort(proxyURL.Hostname(), port), nil
-}
-
-type connectionReadCloser struct {
-	io.ReadCloser
-	conn      net.Conn
-	done      chan struct{}
-	closeOnce sync.Once
-	closeErr  error
-}
-
-func newConnectionReadCloser(ctx context.Context, body io.ReadCloser, conn net.Conn) *connectionReadCloser {
-	ret := &connectionReadCloser{ReadCloser: body, conn: conn, done: make(chan struct{})}
-	go func() {
-		select {
-		case <-ctx.Done():
-			conn.Close()
-		case <-ret.done:
-		}
-	}()
-	return ret
-}
-
-func (c *connectionReadCloser) Close() error {
-	c.closeOnce.Do(func() {
-		close(c.done)
-		c.closeErr = c.ReadCloser.Close()
-		c.conn.Close()
-	})
-	return c.closeErr
 }
 
 // HTTPRequest 发起一次通用 HTTP 调用，供智能体 http_request 工具使用。

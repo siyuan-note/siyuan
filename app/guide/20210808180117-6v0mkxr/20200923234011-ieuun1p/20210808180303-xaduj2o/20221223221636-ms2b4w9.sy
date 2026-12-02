@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261202182645"
+		"updated": "20261202192106"
 	},
 	"Children": [
 		{
@@ -668,7 +668,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20261202180722"
+				"updated": "20261202192106"
 			},
 			"Children": [
 				{
@@ -1265,12 +1265,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-haydwko",
-				"updated": "20261128173559"
+				"updated": "20261202192106"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The toolbar shows separate session progress for new and existing cards. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. Hover over the counts on desktop or tap them on mobile to see the breakdown. Click on desktop to hide or show the counts."
+					"Data": "The counter beside the review title shows separate progress for new and existing cards. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. Hover over the counts on desktop or tap them on mobile to see the breakdown. Click on desktop to hide or show the counts."
 				}
 			]
 		},

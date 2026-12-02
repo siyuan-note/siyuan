@@ -282,9 +282,14 @@
       }
     }
 
+    &-heading {
+      align-items: center;
+      gap: 4px;
+      max-inline-size: 100%;
+    }
+
     &-title {
-      flex: 1 1 0;
-      min-width: min(64px, 24%);
+      min-width: 0;
       padding-block: 8px;
       font-size: 16px;
     }
@@ -358,6 +363,7 @@
       padding-right: var(--card-inline-padding-right);
     }
 
+    &--complete [data-flashcard-counter],
     &--complete [data-review-queue-action] {
       display: none;
     }

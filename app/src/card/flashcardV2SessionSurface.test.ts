@@ -228,8 +228,9 @@ test("mobile and desktop review group marks, management and scheduling controls"
     }
     for (const markup of [render.mobile, render.desktop]) {
         const header = markup.slice(0, markup.indexOf("card__v2-session-breadcrumb"));
-        assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-title/);
-        assert.match(header, /data-flashcard-count[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
+        assert.match(header, /card__v2-session-heading">\s*<span data-flashcard-title[\s\S]*?<\/span>\s*<button data-flashcard-count><\/button>\s*<\/div>\s*<div data-flashcard-marks/);
+        assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-toolbar/);
+        assert.match(header, /data-flashcard-toolbar[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
         const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
         assert.match(footer, /data-type="undo-review"[\s\S]*data-type="study-later"[\s\S]*data-flashcard-action="ratings"[\s\S]*data-type="schedule"/);
         assert.doesNotMatch(markup, /data-type="review-placement"|data-type="skip"/);

@@ -786,10 +786,12 @@ const sessionContent = (mobile = false, name = "") => {
         (mobile ? "" : iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
     return `<div class="b3-dialog__content fn__flex-column card__v2-session">
 <div class="card__v2-session-header">
-<div data-flashcard-marks class="fn__flex card__v2-session-marks">${marks}</div>
-<span data-flashcard-title class="card__v2-session-title">${flashcardSessionTitle(name)}</span>
-<div data-flashcard-toolbar class="fn__flex card__v2-session-toolbar">
+<div class="fn__flex card__v2-session-heading">
+    <span data-flashcard-title class="card__v2-session-title">${flashcardSessionTitle(name)}</span>
     ${flashcardV2ReviewCounterHTML(mobile)}
+</div>
+<div data-flashcard-marks class="fn__flex card__v2-session-marks">${marks}</div>
+<div data-flashcard-toolbar class="fn__flex card__v2-session-toolbar">
     ${actions}
 </div>
 </div>
@@ -2638,7 +2640,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
                 const eventTarget = event.target as HTMLElement;
                 if ((event.key === "Enter" || event.key === " ") &&
-                    eventTarget.closest("[data-flashcard-explanation-link], [data-flashcard-path], .card__v2-session-path > summary, [data-flashcard-marks], [data-flashcard-toolbar] button, [data-review-queue-action], [data-flashcard-undo], button[data-zoom], [data-image-other-masks]")) {
+                    eventTarget.closest("[data-flashcard-explanation-link], [data-flashcard-path], .card__v2-session-path > summary, [data-flashcard-counter], [data-flashcard-marks], [data-flashcard-toolbar] button, [data-review-queue-action], [data-flashcard-undo], button[data-zoom], [data-image-other-masks]")) {
                     return;
                 }
                 const editing = Boolean(eventTarget.closest("input,textarea,select,[contenteditable=true]"));

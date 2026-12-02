@@ -4149,6 +4149,7 @@
 		"475": "Bijlage delen mislukt",
 		"476": "Opgeslagen in de galerij",
 		"477": "Opslaan in de galerij is mislukt",
-		"478": "De synchronisatiestatus in de cloud is gewijzigd. Probeer het opnieuw"
+		"478": "De synchronisatiestatus in de cloud is gewijzigd. Probeer het opnieuw",
+		"479": "De wachttijd voor de opslagbevestiging vóór de synchronisatie is verstreken. Breng het venster naar de voorgrond en probeer het opnieuw"
 	}
 }

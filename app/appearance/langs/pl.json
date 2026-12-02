@@ -4149,6 +4149,7 @@
 		"475": "Nie udało się udostępnić załącznika",
 		"476": "Zapisano w galerii",
 		"477": "Nie udało się zapisać w galerii",
-		"478": "Stan synchronizacji w chmurze uległ zmianie. Spróbuj ponownie"
+		"478": "Stan synchronizacji w chmurze uległ zmianie. Spróbuj ponownie",
+		"479": "Upłynął czas oczekiwania na potwierdzenie zapisu przed synchronizacją. Przenieś okno na pierwszy plan i spróbuj ponownie"
 	}
 }

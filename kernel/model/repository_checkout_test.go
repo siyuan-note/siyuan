@@ -273,7 +273,7 @@ func TestRepositoryCheckoutRejectsUnsavedEditor(t *testing.T) {
 	}
 	select {
 	case err = <-done:
-		if !errors.Is(err, dejavu.ErrIndexFileChanged) {
+		if !errors.Is(err, errSyncCheckoutUnsaved) {
 			t.Fatalf("unexpected preparation error: %v", err)
 		}
 	case <-time.After(5 * time.Second):

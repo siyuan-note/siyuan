@@ -447,7 +447,7 @@ func syncAdmission(boot, exit, byHand bool) (bool, string) {
 	if util.IsExiting.Load() {
 		return false, ""
 	}
-	if !boot && !exit && !byHand && bootSyncScheduled.Load() {
+	if !boot && !exit && !byHand && (bootSyncScheduled.Load() || time.Now().UnixMilli() < syncCheckoutRetryAt.Load()) {
 		return false, ""
 	}
 	confSyncReadSnapshot := Conf.LoadSync()
@@ -1024,6 +1024,10 @@ func formatRepoErrorMsg(err error) string {
 		msg = Conf.Language(23)
 	} else if errors.Is(err, errSyncCheckoutBusy) {
 		msg = Conf.Language(239)
+	} else if errors.Is(err, errSyncCheckoutTimeout) {
+		msg = Conf.Language(479)
+	} else if errors.Is(err, errSyncCheckoutUnsaved) {
+		msg = util.I18nTerm(Conf.Lang, "settingsPendingSaveError")
 	} else if errors.Is(err, dejavu.ErrIndexFileChanged) {
 		// 同步索引期间工作空间文件被修改，明确提示用户稍后重试 https://ld246.com/article/1789052153692
 		msg = Conf.Language(384)

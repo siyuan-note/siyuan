@@ -1482,7 +1482,7 @@ func checkoutRepo(id string) (err error) {
 func prepareRepoCheckout(repo *dejavu.Repo) (*syncCheckoutTask, error) {
 	checkout := startSyncCheckout(repo)
 	if checkout == nil {
-		return nil, checkoutPrepareRetry()
+		return nil, errSyncCheckoutBusy
 	}
 	// A full restore refreshes all indexes as one operation. Do not release the
 	// guard through incremental sync Applied callbacks or repeat a partial refresh.
@@ -2086,7 +2086,7 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	defer checkoutTask.finish(repo, &err)
 	if len(decisions) > 0 {
 		if checkoutTask == nil {
-			return checkoutPrepareRetry()
+			return errSyncCheckoutBusy
 		}
 		if err = checkoutTask.prepareApply(); err != nil {
 			return
@@ -2188,7 +2188,7 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 	defer checkoutTask.finish(repo, &err)
 	if len(decisions) > 0 {
 		if checkoutTask == nil {
-			return checkoutPrepareRetry()
+			return errSyncCheckoutBusy
 		}
 		if err = checkoutTask.prepareApply(); err != nil {
 			return

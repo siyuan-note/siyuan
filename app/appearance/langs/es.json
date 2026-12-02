@@ -4149,6 +4149,7 @@
 		"475": "No se pudo compartir el archivo adjunto",
 		"476": "Guardado en la galería",
 		"477": "No se pudo guardar en la galería",
-		"478": "El estado de la sincronización en la nube cambió. Vuelve a intentarlo"
+		"478": "El estado de la sincronización en la nube cambió. Vuelve a intentarlo",
+		"479": "Se agotó el tiempo de espera de la confirmación de guardado antes de sincronizar. Trae la ventana al primer plano y vuelve a intentarlo"
 	}
 }

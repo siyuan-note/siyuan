@@ -4149,6 +4149,7 @@
 		"475": "Anhang konnte nicht geteilt werden",
 		"476": "In der Galerie gespeichert",
 		"477": "Speichern in der Galerie fehlgeschlagen",
-		"478": "Der Synchronisierungsstand in der Cloud hat sich geändert. Bitte erneut versuchen"
+		"478": "Der Synchronisierungsstand in der Cloud hat sich geändert. Bitte erneut versuchen",
+		"479": "Zeitüberschreitung beim Warten auf die Speicherbestätigung vor der Synchronisierung. Hole das Fenster in den Vordergrund und versuche es erneut"
 	}
 }

@@ -6,7 +6,7 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261202181022"
 	},
 	"Children": [
 		{
@@ -471,7 +471,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-4pvea6y",
-				"updated": "20261201155052"
+				"updated": "20261202181022"
 			},
 			"Children": [
 				{
@@ -674,12 +674,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-fm1y55t",
-				"updated": "20261201155052"
+				"updated": "20261202181022"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A check mark means the last sync succeeded. An error mark means it failed or automatic sync is paused. A plain cloud means the result is unknown. On desktop, hover over the icon to see the time of the last successful sync."
+					"Data": "A check mark means the last sync succeeded. An error mark means it failed or automatic sync is paused. A plain cloud means the result is unknown. On desktop, hover over the icon to see the time of the last successful sync. If a window times out before confirming its edits are saved, bring it to the foreground. You can sync manually, or wait five minutes for automatic sync to become available again."
 				}
 			]
 		},

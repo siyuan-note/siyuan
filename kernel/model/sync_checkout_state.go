@@ -8,6 +8,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
 	"sync/atomic"
 	"time"
 
@@ -23,6 +24,8 @@ import (
 var syncCheckoutRevision atomic.Int64
 
 var errSyncCheckoutBusy = errors.New("sync checkout write admission is busy")
+var errSyncCheckoutTimeout = errors.New("sync checkout preparing: window confirmation timed out")
+var errSyncCheckoutUnsaved = errors.New("sync checkout preparing: window could not save pending edits")
 
 func (task *syncCheckoutTask) beginIndexing() {
 	task.Lock()
@@ -199,18 +202,29 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 		select {
 		case saved := <-task.confirmations:
 			if !saved {
-				return checkoutPrepareRetry()
+				return errSyncCheckoutUnsaved
 			}
 		case <-ctx.Done():
 			if task.ctx.Err() != nil {
 				return task.ctx.Err()
 			}
-			return checkoutPrepareRetry()
+			task.Lock()
+			var pending []string
+			for session, client := range task.clients {
+				if !client.confirmed {
+					app, _ := session.Get("app")
+					id, _ := session.Get("id")
+					pending = append(pending, fmt.Sprintf("app=%q id=%q", app, id))
+				}
+			}
+			task.Unlock()
+			sort.Strings(pending)
+			return fmt.Errorf("%w: %v", errSyncCheckoutTimeout, pending)
 		}
 	}
 	for _, current := range util.SessionsByType("main") {
 		if task.clients[current] == nil {
-			return checkoutPrepareRetry()
+			return errSyncCheckoutBusy
 		}
 	}
 	// 等待同步锁的写请求会持有读租约，不能反向等待；此次应用稍后重试。
@@ -231,10 +245,6 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 	}
 	task.push()
 	return task.ctx.Err()
-}
-
-func checkoutPrepareRetry() error {
-	return fmt.Errorf("%w: %s", dejavu.ErrIndexFileChanged, util.I18nTerm(Conf.Lang, "settingsPendingSaveError"))
 }
 
 // completeApply 在后续上传开始前完成本批索引恢复，并允许前端刷新后继续编辑。

@@ -4149,6 +4149,7 @@
 		"475": "Impossible de partager la pièce jointe",
 		"476": "Enregistré dans la galerie",
 		"477": "Impossible d’enregistrer dans la galerie",
-		"478": "L’état de la synchronisation dans le cloud a changé. Veuillez réessayer"
+		"478": "L’état de la synchronisation dans le cloud a changé. Veuillez réessayer",
+		"479": "Le délai de confirmation de l’enregistrement avant la synchronisation a expiré. Ramenez la fenêtre au premier plan et réessayez"
 	}
 }

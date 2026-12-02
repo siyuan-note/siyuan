@@ -4149,6 +4149,7 @@
 		"475": "Failed to share the attachment",
 		"476": "Saved to gallery",
 		"477": "Could not save to gallery",
-		"478": "The cloud sync state has changed. Please try again"
+		"478": "The cloud sync state has changed. Please try again",
+		"479": "Timed out waiting for a window to save before sync. Bring the window to the foreground and retry"
 	}
 }

@@ -262,7 +262,14 @@ export const syncCheckoutProgress = (data: IWebSocketData) => {
 
 // 仅使用内核当前状态恢复任务；已保存并阻断的窗口重载后重新读取文档，避免写回旧界面。
 export const reconcileSyncCheckout = async (clientID?: string, reconnect = false) => {
-    if (clientID) connection = {appID: Constants.SIYUAN_APPID, clientID};
+    if (clientID) {
+        if (!connection) {
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible") void reconcileSyncCheckout();
+            });
+        }
+        connection = {appID: Constants.SIYUAN_APPID, clientID};
+    }
     try {
         const response = await fetchSyncPost("/api/sync/getSyncCheckout", connection || {}, undefined, false);
         if (response.code !== 0) return;

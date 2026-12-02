@@ -32,6 +32,7 @@ func TestAutoSyncPauseExcludesTransientSyncChangesAndSourceDecisions(t *testing.
 		recordAutoSyncFailure(errors.Join(errors.New("network request stopped"), context.Canceled))
 		recordAutoSyncFailure(dejavu.ErrIndexFileChanged)
 		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", errSyncCheckoutBusy))
+		recordAutoSyncFailure(errSyncCheckoutUnsaved)
 		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", dejavu.ErrSyncSourceChanged))
 		recordAutoSyncFailure(dejavu.ErrSyncSourcePreviewChanged)
 		recordAutoSyncFailure(fmt.Errorf("wrapped: %w", dejavu.ErrCloudSyncChanged))
@@ -75,6 +76,16 @@ func TestAutoSyncPauseNotificationAndStatus(t *testing.T) {
 	util.StatusBarCfg.Store(status)
 	Conf.Sync.Load().Enabled, Conf.Sync.Load().Mode = true, 1
 	Conf.SetUser(&conf.User{UserId: "sync-test", UserSiYuanOneTimePayStatus: 1})
+	previousCheckoutRetry := syncCheckoutRetryAt.Swap(0)
+	t.Cleanup(func() { syncCheckoutRetryAt.Store(previousCheckoutRetry) })
+	recordAutoSyncFailure(fmt.Errorf("wrapped: %w", errSyncCheckoutTimeout))
+	if checkSync(false, false, false) || !checkSync(false, false, true) || !checkSync(false, true, false) {
+		t.Fatal("window timeout must delay automatic sync alone")
+	}
+	syncCheckoutRetryAt.Store(time.Now().Add(-time.Second).UnixMilli())
+	if !checkSync(false, false, false) {
+		t.Fatal("window timeout blocked retry after the delay")
+	}
 
 	push := melody.New()
 	connected := make(chan *melody.Session, 1)

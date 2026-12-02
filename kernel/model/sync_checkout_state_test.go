@@ -88,6 +88,29 @@ func TestSyncCheckoutPreparationCanCancelWhileLoading(t *testing.T) {
 	})
 }
 
+func TestSyncCheckoutTimeoutIdentifiesOnlyUnconfirmedWindows(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		task := prepareSyncCheckoutStateTest(t)
+		util.Langs["en"][479] = "Window confirmation timed out"
+		for _, id := range []string{"responded", "sleeping"} {
+			addBootSyncSession(t, id).Set("uiReady", true)
+		}
+		done := make(chan error, 1)
+		go func() { done <- task.prepareApply() }()
+		synctest.Wait()
+		token := GetSyncCheckout("boot-sync-test", "responded").Task.Token
+		if !ConfirmSyncCheckout(task.id, token, true) {
+			t.Fatal("ready window could not confirm")
+		}
+		err := <-done
+		if !errors.Is(err, errSyncCheckoutTimeout) || errors.Is(err, dejavu.ErrIndexFileChanged) ||
+			strings.Contains(err.Error(), "responded") || !strings.Contains(err.Error(), `id="sleeping"`) ||
+			!strings.Contains(formatRepoErrorMsg(err), "Window confirmation timed out") || task.releaseWrites != nil {
+			t.Fatalf("unexpected timeout or write admission: %v", err)
+		}
+	})
+}
+
 func TestSyncCheckoutPreparationRejectsReplacedConnection(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		task := prepareSyncCheckoutStateTest(t)
@@ -105,7 +128,7 @@ func TestSyncCheckoutPreparationRejectsReplacedConnection(t *testing.T) {
 		if !ConfirmSyncCheckout(task.id, state.Token, true) {
 			t.Fatal("pending confirmation was unexpectedly rejected")
 		}
-		if err := <-done; !errors.Is(err, dejavu.ErrIndexFileChanged) || task.releaseWrites != nil {
+		if err := <-done; !errors.Is(err, errSyncCheckoutBusy) || task.releaseWrites != nil {
 			t.Fatalf("the previous connection's confirmation bypassed the replacement window: %v", err)
 		}
 	})
@@ -264,7 +287,7 @@ func TestSyncCheckoutPreparationRejectsUnsavedWindowAndCancellation(t *testing.T
 			done := make(chan error, 1)
 			go func() { done <- task.prepareApply() }()
 			state := readSyncCheckoutState(t, connection)
-			want := dejavu.ErrIndexFileChanged
+			want := errSyncCheckoutUnsaved
 			if cancel {
 				CancelSyncCheckout(task.id)
 				want = context.Canceled

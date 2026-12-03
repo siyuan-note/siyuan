@@ -5,7 +5,7 @@ export const highlightSearchText = (text: string, keyword: string, caseSensitive
     if (terms.length === 0) {
         return escapeHtml(text);
     }
-    const pattern = new RegExp(terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), caseSensitive ? "g" : "gi");
+    const pattern = new RegExp(terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), caseSensitive ? "g" : "giu");
     let html = "";
     let offset = 0;
     // 在原始文本中匹配，分别转义片段，避免高亮破坏实体或插入 HTML。

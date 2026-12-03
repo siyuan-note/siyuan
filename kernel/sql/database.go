@@ -68,6 +68,9 @@ func init() {
 			if err := conn.RegisterFunc("regexp", regex, true); err != nil {
 				return err
 			}
+			if err := conn.RegisterFunc("search_casefold", search.FoldCase, true); err != nil {
+				return err
+			}
 			normalizeSearchText := func(text string, caseSensitive, hanSensitive int) string {
 				return search.NormalizeSearchText(text, 0 != caseSensitive, 0 != hanSensitive)
 			}

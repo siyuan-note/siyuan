@@ -201,7 +201,7 @@ func TestRootBlockExactMatchCondition(t *testing.T) {
 	}
 
 	condition, arg = rootBlockExactMatchCondition("Math%_\\", false)
-	if "content LIKE ? ESCAPE '\\' OR name LIKE ? ESCAPE '\\' OR (',' || alias || ',') LIKE ? ESCAPE '\\'" != condition || !reflect.DeepEqual(arg, []any{"Math\\%\\_\\\\", "Math\\%\\_\\\\", "%,Math\\%\\_\\\\,%"}) {
+	if "search_casefold(COALESCE(content, '')) = ? OR search_casefold(COALESCE(name, '')) = ? OR instr(',' || search_casefold(COALESCE(alias, '')) || ',', ?) > 0" != condition || !reflect.DeepEqual(arg, []any{"MATH%_\\", "MATH%_\\", ",MATH%_\\,"}) {
 		t.Fatalf("unexpected case-insensitive exact match: condition=%q arg=%q", condition, arg)
 	}
 }
@@ -221,8 +221,8 @@ func TestDocumentSearchDepthUsesIdentityPath(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for _, result := range [][]*Block{QueryRootBlockByCondition("1=1", "no exact match", 10),
-		QueryRootBlockByConditionInBox("1=1", "no exact match", 10, "box")} {
+	for _, result := range [][]*Block{QueryRootBlockByCondition("1=1", "no exact match", false, 10),
+		QueryRootBlockByConditionInBox("1=1", "no exact match", false, 10, "box")} {
 		if len(result) != 2 || result[0].ID != "literal" || result[1].ID != "nested" {
 			t.Fatalf("display title changed structural depth: %+v", result)
 		}
@@ -267,29 +267,36 @@ func TestQueryLikeEscape(t *testing.T) {
 
 func TestRootBlockExactMatchBeforeLimit(t *testing.T) {
 	testDB := createGraphTestBlocksTable(t)
-	for _, sensitive := range []bool{true, false} {
+	for _, tc := range []struct {
+		keyword   string
+		sensitive bool
+		wantID    string
+	}{
+		{"Логика%_\\'", true, "exact"},
+		{"логика%_\\'", false, "exact"},
+		{"логика%_\\'", true, "partial"},
+	} {
 		for _, field := range []string{"content", "name", "alias"} {
 			if _, err := testDB.Exec("DELETE FROM blocks"); err != nil {
 				t.Fatal(err)
 			}
-			keyword := "Math%_\\'"
-			value := keyword
+			value := "Логика%_\\'"
 			if field == "alias" {
 				value = "Other," + value + ",Last"
 			}
-			if _, err := testDB.Exec("INSERT INTO blocks (id, content, name, alias) VALUES ('partial', 'Higher Math', 'Higher Math', 'Higher Math')"); err != nil {
+			if _, err := testDB.Exec("INSERT INTO blocks (id, content, name, alias) VALUES ('partial', 'Higher Логика', 'Higher Логика', 'Higher Логика')"); err != nil {
 				t.Fatal(err)
 			}
 			if _, err := testDB.Exec("INSERT INTO blocks (id, "+field+") VALUES ('exact', ?)", value); err != nil {
 				t.Fatal(err)
 			}
-			condition, args := rootBlockExactMatchCondition(keyword, sensitive)
+			condition, args := rootBlockExactMatchCondition(tc.keyword, tc.sensitive)
 			var id string
 			if err := testDB.QueryRow("SELECT id FROM blocks ORDER BY CASE WHEN "+condition+" THEN 0 ELSE 1 END, rowid LIMIT 1", args...).Scan(&id); err != nil {
 				t.Fatal(err)
 			}
-			if id != "exact" {
-				t.Fatalf("exact %s match lost before limit (sensitive=%t): %s", field, sensitive, id)
+			if id != tc.wantID {
+				t.Fatalf("exact %s match before limit for %q (sensitive=%t): got %s, want %s", field, tc.keyword, tc.sensitive, id, tc.wantID)
 			}
 		}
 	}

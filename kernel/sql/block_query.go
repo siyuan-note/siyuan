@@ -20,6 +20,7 @@ import (
 	"github.com/emirpasic/gods/sets/hashset"
 	sqlparser2 "github.com/rqlite/sql"
 	"github.com/siyuan-note/logging"
+	"github.com/siyuan-note/siyuan/kernel/search"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 )
 
@@ -78,8 +79,8 @@ func queryBlockHashes(tx *sql.Tx, rootID string) (ret map[string]string, err err
 	return
 }
 
-func QueryRootBlockByCondition(condition, exactKeyword string, limit int, args ...any) (ret []*Block) {
-	exactCondition, exactArg := rootBlockExactMatchCondition(exactKeyword, caseSensitive.Load())
+func QueryRootBlockByCondition(condition, exactKeyword string, caseSensitive bool, limit int, args ...any) (ret []*Block) {
+	exactCondition, exactArg := rootBlockExactMatchCondition(exactKeyword, caseSensitive)
 	sqlStmt := "SELECT *, length(path) - length(replace(path, '/', '')) AS lv FROM blocks WHERE type = 'd' AND " + condition +
 		" ORDER BY CASE WHEN " + exactCondition + " THEN 0 ELSE 1 END ASC, box DESC, lv ASC LIMIT ?"
 	args = append(args, exactArg...)
@@ -102,8 +103,8 @@ func QueryRootBlockByCondition(condition, exactKeyword string, limit int, args .
 	return
 }
 
-func QueryRootBlockByConditionInBox(condition, exactKeyword string, limit int, boxID string, args ...any) (ret []*Block) {
-	exactCondition, exactArg := rootBlockExactMatchCondition(exactKeyword, caseSensitive.Load())
+func QueryRootBlockByConditionInBox(condition, exactKeyword string, caseSensitive bool, limit int, boxID string, args ...any) (ret []*Block) {
+	exactCondition, exactArg := rootBlockExactMatchCondition(exactKeyword, caseSensitive)
 	sqlStmt := "SELECT *, length(path) - length(replace(path, '/', '')) AS lv FROM blocks WHERE type = 'd' AND " + condition +
 		" ORDER BY CASE WHEN " + exactCondition + " THEN 0 ELSE 1 END ASC, box DESC, lv ASC LIMIT ?"
 	args = append(args, exactArg...)
@@ -127,21 +128,17 @@ func QueryRootBlockByConditionInBox(condition, exactKeyword string, limit int, b
 }
 
 func rootBlockExactMatchCondition(keyword string, sensitive bool) (condition string, args []any) {
-	if sensitive {
-		condition = "content = ? OR name = ?"
-		args = []any{keyword, keyword}
-	} else {
-		condition = "content LIKE ? ESCAPE '\\' OR name LIKE ? ESCAPE '\\'"
-		args = []any{escapeLikePattern(keyword), escapeLikePattern(keyword)}
+	condition = "content = ? OR name = ?"
+	alias := "alias"
+	if !sensitive {
+		condition = "search_casefold(COALESCE(content, '')) = ? OR search_casefold(COALESCE(name, '')) = ?"
+		alias = "search_casefold(COALESCE(alias, ''))"
+		keyword = search.FoldCase(keyword)
 	}
+	args = []any{keyword, keyword}
 	if "" != keyword && !strings.Contains(keyword, ",") {
-		if sensitive {
-			condition += " OR instr(',' || alias || ',', ?) > 0"
-			args = append(args, ","+keyword+",")
-		} else {
-			condition += " OR (',' || alias || ',') LIKE ? ESCAPE '\\'"
-			args = append(args, "%,"+escapeLikePattern(keyword)+",%")
-		}
+		condition += " OR instr(',' || " + alias + " || ',', ?) > 0"
+		args = append(args, ","+keyword+",")
 	}
 	return
 }

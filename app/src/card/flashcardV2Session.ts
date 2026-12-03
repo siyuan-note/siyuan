@@ -217,13 +217,12 @@ interface IFlashcardV2ReviewResult {
     schedulerVersion: string;
 }
 
-interface IFlashcardV2LastReview {
+export interface IFlashcardV2ReviewHistoryEntry {
     cardID: string;
     sourceID: string;
     sourceType: string;
     eventID: string;
-    index: number;
-    skippedSessionCardIDs: string[];
+    affectedSiblingIDs: string[];
     previousRating?: string;
 }
 
@@ -232,7 +231,7 @@ export interface IFlashcardV2SessionTransfer {
     index: number;
     queue: IFlashcardV2SessionQueueCard[];
     initialNewCardIDs?: string[];
-    lastReview?: IFlashcardV2LastReview;
+    reviewHistory?: IFlashcardV2ReviewHistoryEntry[];
     deferredCardIDs: string[];
     ratings: [string, string][];
     answer?: {reveals: number, values: Array<{value: string, checked: boolean}>};
@@ -768,10 +767,6 @@ const setReviewActionsEnabled = (dialog: IFlashcardSessionSurface, enabled: bool
         .forEach(button => { button.disabled = !enabled; });
 };
 
-const setUndoVisible = (dialog: IFlashcardSessionSurface, visible: boolean) => {
-    dialog.element.querySelector("[data-flashcard-undo]").classList.toggle("fn__none", !visible);
-};
-
 const finishSession = (sessionID: string, status: "completed" | "abandoned", callback?: () => void) => {
     return fetchPost("/api/flashcard/finishSession", {
         operationID: genUUID(),
@@ -838,7 +833,7 @@ const sessionContent = (mobile = false, name = "") => {
         iconButton("more", lang.more, "iconMore", 'aria-haspopup="menu"') +
         (mobile ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"') +
             iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
-    const undo = `<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel fn__none" aria-label="${lang.undo}"><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>`;
+    const undo = `<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAriaLabel(lang.undo)}" disabled><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>`;
     return `<div class="b3-dialog__content fn__flex-column card__v2-session">
 <div class="card__v2-session-header">
 ${mobile ? iconButton("review-info", lang.flashcardSessionProgress, "iconMenu", 'aria-expanded="false"') : `<div class="fn__flex card__v2-session-heading">
@@ -1465,7 +1460,17 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 window.clearInterval(waitingTimer);
                 waitingTimer = undefined;
             };
-            let lastReview = transfer?.lastReview;
+            const reviewHistory = [...(transfer?.reviewHistory ?? resume?.reviewHistory ?? [])];
+            let undoRequest: {operationID: string, reviewEventID: string, cardID: string, undoneAt: number};
+            let reviewDisposed = false;
+            let pendingReviewWrite: Promise<unknown>;
+            const trackReviewWrite = (operation: Promise<unknown>) => {
+                const pending = operation.finally(() => {
+                    if (pendingReviewWrite === pending) { pendingReviewWrite = undefined; }
+                });
+                pendingReviewWrite = pending;
+                return pending;
+            };
             let transferredAnswer = transfer?.answer;
             let restoringAnswer = false;
             let reveals = 0;
@@ -1481,7 +1486,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 const checkpoint: IFlashcardV2ReviewResume = {
                     version: 1, sessionID, reviewSetID, name, options: checkpointOptions,
                     cardID: queue[index]?.card.id, initialNewCardIDs: [...initialNewCardIDs],
-                    deferredCardIDs: [...deferredCardIDs], ratings: weakCards.snapshot(),
+                    deferredCardIDs: [...deferredCardIDs], ratings: weakCards.snapshot(), reviewHistory: [...reviewHistory],
                 };
                 if (replacement) {
                     replacement.checkpoint = checkpoint;
@@ -1566,8 +1571,10 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     renderGeneration++;
                     revealController?.destroy?.();
                     playbackController?.cancel();
-                    releaseLiveReview();
-                    if (!sessionFinished) {
+                    reviewDisposed = true;
+                    const finish = () => {
+                        releaseLiveReview();
+                        if (sessionFinished) { return; }
                         if (completedPending) {
                             finishSession(sessionID, "completed", () => emitSessionEnded("completed"));
                         } else if (bookmarkReview()) {
@@ -1576,6 +1583,11 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             void finishSession(sessionID, "abandoned", () => emitSessionEnded("abandoned"));
                         }
                         sessionFinished = true;
+                    };
+                    if (pendingReviewWrite) {
+                        void pendingReviewWrite.then(finish, finish);
+                    } else {
+                        finish();
                     }
                 },
             }, mount);
@@ -1637,6 +1649,22 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }, true);
             });
             releaseOpening();
+            const undoButton = dialog.element.querySelector<HTMLButtonElement>("[data-flashcard-undo]");
+            const updateUndoButton = () => {
+                undoButton.disabled = !reviewHistory.length || requestPending || !!retryManagedSkip ||
+                    sessionFinished || window.siyuan.config.readonly;
+            };
+            const invalidateUndo = (cardIDs: string[]) => {
+                const affected = new Set(cardIDs);
+                for (let i = reviewHistory.length - 1; i >= 0; i--) {
+                    const entry = reviewHistory[i];
+                    if (affected.has(entry.cardID) || entry.affectedSiblingIDs.some(id => affected.has(id))) {
+                        reviewHistory.splice(0, i + 1);
+                        break;
+                    }
+                }
+                updateUndoButton();
+            };
             const canUseReviewActions = () => !inlineEditing() && canUseFlashcardV2ReviewActions({
                 renderPending,
                 requestPending,
@@ -1812,6 +1840,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 clearWaiting();
                 requestPending = true;
                 renderPending = true;
+                updateUndoButton();
                 setReviewActionsEnabled(dialog, false);
                 const generation = ++renderGeneration;
                 const queueNow = Date.now();
@@ -1825,6 +1854,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     refreshed = true;
                     refreshFlashcardV2Queue(queue, reviewQueue(response.data.cards as IFlashcardV2SessionQueueCard[], queueNow));
                     requestPending = false;
+                    updateUndoButton();
                     const selection = selectFlashcardV2Queue(queue, Date.now(), deferredCardIDs);
                     index = selection.index < 0 ? queue.length : selection.index;
                     if (index < queue.length) {
@@ -1837,6 +1867,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }).finally(() => {
                     if (!refreshed && !sessionFinished && generation === renderGeneration) {
                         requestPending = false;
+                        updateUndoButton();
                         showWaiting(0);
                     }
                 });
@@ -1884,14 +1915,14 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         current.card.generationStatus !== "active" || before.repeatDue && !current.repeatDue) {
                         refreshFlashcardV2Queue(queue, refreshed);
                         requestPending = false;
-                        lastReview = undefined;
-                        setUndoVisible(dialog, false);
+                        invalidateUndo([before.card.id]);
                         advanced = true;
                         nextCard();
                     }
                 }).finally(() => {
                     if (!advanced) {
                         requestPending = false;
+                        updateUndoButton();
                     }
                 });
             };
@@ -1947,7 +1978,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 const cardID = reviewed.card.id;
                 const revision = reviewed.reviewState.stateRevisionID;
                 const alive = () => !sessionFinished && dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true";
-                const isCurrent = () => alive() && !window.siyuan.config.readonly && lastReview?.eventID === eventID &&
+                const isCurrent = () => alive() && !window.siyuan.config.readonly && reviewHistory.at(-1)?.eventID === eventID &&
                     queue.find(item => item.card.id === cardID)?.reviewState.stateRevisionID === revision;
                 const checkRevision = async () => {
                     if (!isCurrent()) { return false; }
@@ -2027,8 +2058,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         retryManagedSkip = undefined;
                         controls.forEach(({button, disabled}) => { button.disabled = disabled; });
                         requestPending = false;
-                        lastReview = undefined;
-                        setUndoVisible(dialog, false);
+                        invalidateUndo(cardIDs);
                         nextCard();
                     } catch (error) {
                         console.error("Flashcard session skip failed", error);
@@ -2084,6 +2114,9 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     updateManagedQueueCards(response.data);
                     setFlashcardV2FlagIcon(flagIcon, queue[index]?.card.flag);
                     requestPending = false;
+                    if (action !== "setFlag") {
+                        invalidateUndo(cardIDs);
+                    }
                 }).catch(error => console.error("Flashcard management failed", error)).finally(() => {
                     if (!managed) {
                         requestPending = false;
@@ -2160,9 +2193,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }, () => {
                     skipped = true;
                     queue[index].sessionCard.status = "skipped";
-                    lastReview = undefined;
-                    setUndoVisible(dialog, false);
                     requestPending = false;
+                    invalidateUndo([queue[index].card.id]);
                     nextCard();
                 }).catch(error => console.error("Flashcard skip failed", error)).finally(() => {
                     if (!skipped) {
@@ -2196,7 +2228,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             if (renderPending || completedPending || retryManagedSkip || !queue[index]) { return; }
                             requestPending = true;
                             const state: IFlashcardV2SessionTransfer = {
-                                sessionID, queue, index, lastReview, deferredCardIDs, ratings: weakCards.snapshot(),
+                                sessionID, queue, index, reviewHistory, deferredCardIDs, ratings: weakCards.snapshot(),
                                 initialNewCardIDs: [...initialNewCardIDs],
                                 answer: currentModel?.source.pluginNamespace ? undefined : {
                                     reveals, values: answerInputs().map(({value, checked}) => ({value, checked})),
@@ -2228,8 +2260,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 const isCurrent = () => alive() && queue[index]?.card.id === current.card.id;
                 requestPending = true;
                 void openFlashcardV2EditLater(current.card.id, () => {
-                    lastReview = undefined;
-                    setUndoVisible(dialog, false);
+                    invalidateUndo([current.card.id]);
                     nextCard();
                 }, isCurrent, {onClose: () => {
                     if (alive()) { dialog.element.focus({preventScroll: true}); }
@@ -2469,7 +2500,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     return true;
                 }
                 if (action === "undo") {
-                    if (lastReview) {
+                    if (!undoButton.disabled) {
                         (dialog.element.querySelector('[data-type="undo-review"]') as HTMLElement)?.click();
                     }
                     return true;
@@ -2481,6 +2512,66 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     handleReviewShortcut(event.detail);
                 }
             });
+            const undoPreviousRating = () => {
+                const undoing = reviewHistory.at(-1);
+                if (!undoing || requestPending || undoButton.disabled || sessionFinished || window.siyuan.config.readonly) { return; }
+                const undoIndex = queue.findIndex(item => item.card.id === undoing.cardID);
+                if (undoIndex < 0) { invalidateUndo([undoing.cardID]); return; }
+                requestPending = true;
+                updateUndoButton();
+                dismissLeechNotice?.();
+                if (undoRequest?.reviewEventID !== undoing.eventID) {
+                    undoRequest = {operationID: genUUID(), reviewEventID: undoing.eventID, cardID: undoing.cardID, undoneAt: Date.now()};
+                }
+                let undone = false;
+                return trackReviewWrite(fetchPost("/api/flashcard/undoReview", undoRequest, (response) => {
+                    undone = true;
+                    undoRequest = undefined;
+                    reviewHistory.pop();
+                    if (sessionFinished) {
+                        notifyFlashcardV2ReviewChange("flashcard-review-undone");
+                        return;
+                    }
+                    queue[undoIndex].sessionCard = response.data.sessionCard ||
+                        {...queue[undoIndex].sessionCard, status: "queued"};
+                    if (response.data.restoredState) {
+                        queue[undoIndex].reviewState = response.data.restoredState;
+                    }
+                    queue[undoIndex].repeatDue = queue[undoIndex].sessionCard.status === "reviewed" ?
+                        queue[undoIndex].reviewState.due : undefined;
+                    ((response.data.restoredSessionCardIDs as string[] | undefined) || []).forEach((cardID) => {
+                        const item = queue.find((candidate) => candidate.card.id === cardID);
+                        if (item) {
+                            item.sessionCard.status = "queued";
+                        }
+                    });
+                    index = undoIndex;
+                    weakCards.restore(undoing.cardID, undoing.previousRating);
+                    completedPending = false;
+                    requestPending = false;
+                    updateUndoButton();
+                    emitFlashcardV2Lifecycle(app, "flashcard-review-undone", {
+                        cardID: undoing.cardID,
+                        sourceID: undoing.sourceID,
+                        sourceType: undoing.sourceType,
+                        sessionID,
+                        reviewSetID,
+                        reviewMode: options.reviewMode,
+                        reviewEventID: undoing.eventID,
+                        eventID: response.data.event?.eventID,
+                        restoredState: response.data.restoredState,
+                        restoredSiblingIDs: response.data.restoredSiblingIDs,
+                        restoredSessionCardIDs: response.data.restoredSessionCardIDs,
+                        leechTagRemoved: response.data.leechTagRemoved,
+                    });
+                    if (!reviewDisposed) { renderCurrent(); }
+                }).finally(() => {
+                    if (!undone) {
+                        requestPending = false;
+                        updateUndoButton();
+                    }
+                }));
+            };
             let movingReview = false;
             dialog.element.addEventListener("dblclick", (event: MouseEvent) => {
                 const source = (event.target as Element).closest<HTMLElement>("[data-flashcard-reference]");
@@ -2527,6 +2618,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     requestPending = true;
                     dismissLeechNotice?.();
                     const reviewedAt = Date.now();
+                    updateUndoButton();
                     const reviewedIndex = index;
                     const front = dialog.element.querySelector<HTMLElement>("[data-flashcard-front]");
                     const text = front?.innerText.replace(/\s+/g, " ").trim() ||
@@ -2544,8 +2636,9 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         rating: ratingElement.dataset.rating,
                         answerResult: snapshotFlashcardV2AnswerResult(submittedAnswerResult),
                     });
+                    if (reviewDisposed) { return; }
                     let reviewed = false;
-                    void fetchPost("/api/flashcard/reviewCard", {
+                    void trackReviewWrite(fetchPost("/api/flashcard/reviewCard", {
                         operationID: genUUID(),
                         cardID: queue[index].card.id,
                         stateRevisionID: queue[index].reviewState.stateRevisionID,
@@ -2577,17 +2670,15 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                                 item.sessionCard.status = "skipped";
                             }
                         });
-                        lastReview = {
+                        reviewHistory.push({
                             cardID: queue[reviewedIndex].card.id,
                             sourceID: currentModel?.card.sourceID || queue[reviewedIndex].card.sourceID,
                             sourceType: currentModel?.source.sourceType || "",
                             eventID: result.event.eventID,
-                            index: reviewedIndex,
-                            skippedSessionCardIDs: result.skippedSessionCardIDs || [],
+                            affectedSiblingIDs: [...new Set([...(result.buriedSiblingIDs || []), ...(result.skippedSessionCardIDs || [])])],
                             previousRating: weakCards.record(queue[reviewedIndex].card.id, ratingElement.dataset.rating),
-                        };
+                        });
                         bookmarkReview(true);
-                        setUndoVisible(dialog, true);
                         requestPending = false;
                         emitFlashcardV2Lifecycle(app, "flashcard-review-rating-completed", {
                             cardID: currentModel?.card.id,
@@ -2606,6 +2697,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             presetRevisionID: result.presetRevisionID,
                             schedulerVersion: result.schedulerVersion,
                         });
+                        if (reviewDisposed) { return; }
                         const autoSuspended = !result.beforeState.suspended && !!result.afterState?.suspended;
                         if (result.leechTagged || autoSuspended) {
                             notifyLeech(reviewedCard, result.event.eventID, summary, result.leechTagged, autoSuspended);
@@ -2616,67 +2708,14 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         }
                         nextCard();
                     }).then(() => {
-                        if (!reviewed) {
+                        if (!reviewed && !reviewDisposed) {
                             return refreshQueueAfterFailedReview(reviewedIndex);
                         }
-                    });
+                    }));
                     return;
                 }
-                if (target.closest('[data-type="undo-review"]') && lastReview && !requestPending) {
-                    requestPending = true;
-                    dismissLeechNotice?.();
-                    const undoing = lastReview;
-                    let undone = false;
-                    void fetchPost("/api/flashcard/undoReview", {
-                        operationID: genUUID(),
-                        reviewEventID: undoing.eventID,
-                        cardID: undoing.cardID,
-                        undoneAt: Date.now(),
-                    }, (response) => {
-                        undone = true;
-                        if (sessionFinished) {
-                            notifyFlashcardV2ReviewChange("flashcard-review-undone");
-                            return;
-                        }
-                        queue[undoing.index].sessionCard = response.data.sessionCard ||
-                            {...queue[undoing.index].sessionCard, status: "queued"};
-                        if (response.data.restoredState) {
-                            queue[undoing.index].reviewState = response.data.restoredState;
-                        }
-                        queue[undoing.index].repeatDue = queue[undoing.index].sessionCard.status === "reviewed" ?
-                            queue[undoing.index].reviewState.due : undefined;
-                        undoing.skippedSessionCardIDs.forEach((cardID) => {
-                            const item = queue.find((candidate) => candidate.card.id === cardID);
-                            if (item) {
-                                item.sessionCard.status = "queued";
-                            }
-                        });
-                        index = undoing.index;
-                        weakCards.restore(undoing.cardID, undoing.previousRating);
-                        completedPending = false;
-                        lastReview = undefined;
-                        setUndoVisible(dialog, false);
-                        requestPending = false;
-                        emitFlashcardV2Lifecycle(app, "flashcard-review-undone", {
-                            cardID: undoing.cardID,
-                            sourceID: undoing.sourceID,
-                            sourceType: undoing.sourceType,
-                            sessionID,
-                            reviewSetID,
-                            reviewMode: options.reviewMode,
-                            reviewEventID: undoing.eventID,
-                            eventID: response.data.event?.eventID,
-                            restoredState: response.data.restoredState,
-                            restoredSiblingIDs: response.data.restoredSiblingIDs,
-                            restoredSessionCardIDs: response.data.restoredSessionCardIDs,
-                            leechTagRemoved: response.data.leechTagRemoved,
-                        });
-                        renderCurrent();
-                    }).then(() => {
-                        if (!undone) {
-                            requestPending = false;
-                        }
-                    });
+                if (target.closest('[data-type="undo-review"]')) {
+                    void undoPreviousRating();
                     return;
                 }
                 const practiceWeak = Boolean(target.closest('[data-type="practice-weak"]'));
@@ -2846,7 +2885,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             });
             dialog.element.setAttribute("tabindex", "-1");
             dialog.element.focus();
-            setUndoVisible(dialog, !!lastReview);
+            updateUndoButton();
             if (index < queue.length) {
                 renderCurrent();
             } else if (resumeSelection?.nextDue) {

@@ -307,7 +307,7 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
             const undo = surface.querySelector<HTMLButtonElement>("[data-flashcard-undo]");
             const later = surface.querySelector<HTMLButtonElement>('[data-type="study-later"]');
             const schedule = surface.querySelector('[data-type="schedule"]');
-            undo.classList.remove("fn__none");
+            if (!undo.disabled || undo.getBoundingClientRect().width < 44) { throw Error("Unavailable undo must keep its place"); }
             later.disabled = false;
             for (const revealed of [false, true]) {
                 surface.querySelector('[data-flashcard-action="reveal"]').classList.toggle("fn__none", revealed);
@@ -325,6 +325,9 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 }
                 const left = undo.getBoundingClientRect();
                 const right = later.getBoundingClientRect();
+                undo.disabled = !undo.disabled;
+                if (undo.getBoundingClientRect().left !== left.left || later.getBoundingClientRect().left !== right.left ||
+                    left.right >= right.left) { throw Error("Undo and queue controls moved"); }
                 if (right.width < 44 || Math.abs(right.height - left.height) > 1 || right.height < 40 ||
                     right.right > schedule.getBoundingClientRect().left + 1) { throw Error("Queue action hit area"); }
                 for (const y of [right.top + 3, right.bottom - 3]) {
@@ -501,7 +504,7 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     }
     assert.doesNotMatch(html, /data-type="toggle-outline"|data-flashcard-outline/);
     assert.doesNotMatch(toolbar, /data-type="undo-review"/);
-    assert.match(html, /class="card__v2-session-footer">\s*<button data-flashcard-undo data-type="undo-review"[^>]*fn__none[^>]*>[\s\S]*#iconLeft[\s\S]*data-flashcard-action="reveal"[\s\S]*data-flashcard-action="ratings"/);
+    assert.match(html, /class="card__v2-session-footer">\s*<button data-flashcard-undo data-type="undo-review"[^>]*disabled>[\s\S]*#iconLeft[\s\S]*data-flashcard-action="reveal"[\s\S]*data-flashcard-action="ratings"/);
     assert.equal(html.match(/data-type="undo-review"/g)?.length, 1);
     const withoutSpeech = runInNewContext(script,
         {flashcardV2ReviewCounterHTML: () => "", escapeHtml, escapeAriaLabel, window: {siyuan: {languages: {}}}});
@@ -720,7 +723,7 @@ test("real waiting completion chain clears the previous locate target and invali
         const globals: Record<string, unknown> = {
             due, queue: [{}], index: 0, completedPending: false, renderPending: false, renderGeneration: 7,
             options: {reviewMode: "normal"},
-            requestPending: false, waitingTimer: undefined, lastReview: undefined,
+            requestPending: false, waitingTimer: undefined,
             dialog: {element}, setFlashcardLocateBlockID, revealController: undefined,
             surface: {classList: {add: (name: string) => completionClasses.add(name)}},
             outline: {update: () => { outlineResets++; }}, clearWaiting: () => { waitingClears++; },
@@ -777,4 +780,69 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
     }
     assert.match(source, /sessionCompletionContent\(options.reviewMode\)/);
     assert.match(source, /sessionCompletionContent\(options.reviewMode,/);
+});
+
+test("undo walks this session's ratings in reverse and retries the same event after a failure", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf("const undoPreviousRating =");
+    const end = source.indexOf("let movingReview", start);
+    const script = transpileModule(source.slice(start, end) + "\nundoPreviousRating;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    const queue = ["first", "second", "sibling"].map(id => ({card: {id}, sessionCard: {status: "reviewed"}, reviewState: {}}));
+    queue[2].sessionCard.status = "skipped";
+    const history = [{cardID: "first", eventID: "review-1"}, {cardID: "second", eventID: "review-2", previousRating: "again"}];
+    const events: string[] = [];
+    const rendered: number[] = [];
+    const operations: string[] = [];
+    const requests: Array<{success: () => void, resolve: () => void}> = [];
+    let serial = 0;
+    const context = {
+        queue, reviewHistory: history, undoRequest: undefined as object | undefined, undoButton: {disabled: false},
+        sessionID: "round", reviewSetID: "deck", options: {reviewMode: "normal"}, app: {}, index: 2,
+        requestPending: false, sessionFinished: false, completedPending: true, dismissLeechNotice: () => {},
+        reviewDisposed: false, trackReviewWrite: (operation: Promise<unknown>) => operation,
+        window: {siyuan: {config: {readonly: false}}},
+        genUUID: () => String(++serial),
+        invalidateUndo: () => assert.fail("all rated cards are in the queue"),
+        weakCards: {restore(id: string, previous: string) {
+            if (id === "second") { assert.equal(previous, "again"); }
+        }},
+        updateUndoButton: () => { context.undoButton.disabled = context.requestPending || history.length === 0; },
+        renderCurrent: () => rendered.push(context.index),
+        emitFlashcardV2Lifecycle: (_app: unknown, type: string, detail: {reviewEventID: string}) => {
+            assert.equal(type, "flashcard-review-undone");
+            events.push(detail.reviewEventID);
+        },
+        fetchPost: (url: string, data: {operationID: string, cardID: string}, cb: (response: object) => void) => {
+            assert.equal(url, "/api/flashcard/undoReview");
+            operations.push(data.operationID);
+            return new Promise<void>(resolve => requests.push({resolve, success: () => cb({data: {
+                sessionCard: {status: "queued"}, restoredState: {due: 42},
+                restoredSessionCardIDs: data.cardID === "second" ? ["sibling"] : [],
+            }})}));
+        },
+    };
+    const undo = runInNewContext(script, context);
+    const failed = undo();
+    assert.equal(context.undoButton.disabled, true);
+    assert.equal(undo(), undefined);
+    requests[0].resolve();
+    await failed;
+    assert.equal(history.length, 2);
+    const second = undo();
+    requests[1].success();
+    requests[1].resolve();
+    await second;
+    assert.equal(queue[2].sessionCard.status, "queued");
+    assert.equal(context.undoButton.disabled, false);
+    const first = undo();
+    requests[2].success();
+    requests[2].resolve();
+    await first;
+    assert.deepEqual(operations, ["1", "1", "2"]);
+    assert.deepEqual(events, ["review-2", "review-1"]);
+    assert.deepEqual(rendered, [1, 0]);
+    assert.equal(context.undoButton.disabled, true);
+    assert.equal(undo(), undefined);
 });

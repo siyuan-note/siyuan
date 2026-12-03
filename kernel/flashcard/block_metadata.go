@@ -36,6 +36,49 @@ type blockMetadataSnapshot struct {
 	availability map[string]bool
 }
 
+// SourceValidationBlockIDs 同时检查指定卡源是否存在及其主引用，并收集需要检查笔记本边界的全部块引用。
+func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sourceIDs []string) ([]string, error) {
+	if len(sourceIDs) == 0 {
+		return nil, nil
+	}
+	ids, err := CanonicalJSON(sourceIDs)
+	if err != nil {
+		return nil, err
+	}
+	// 用卡源索引定位引用，避免对每个卡源遍历全部普通块引用。
+	rows, err := projection.db.QueryContext(ctx, `SELECT source.id IS NOT NULL, primary_ref.id IS NOT NULL, COALESCE(ref.entity_id, '')
+		FROM json_each(?) ids
+		LEFT JOIN card_sources source ON source.id = ids.value
+		LEFT JOIN card_source_refs primary_ref ON primary_ref.id = source.primary_ref_id AND primary_ref.source_id = source.id
+		LEFT JOIN card_source_refs ref INDEXED BY idx_card_source_refs_source
+			ON ref.source_id = source.id AND ref.entity_type = 'block' AND source.status <> 'orphaned'`,
+		string(ids))
+	if err != nil {
+		return nil, fmt.Errorf("query flashcard source references for validation: %w", err)
+	}
+	defer rows.Close()
+	var blockIDs []string
+	seen := make(map[string]struct{})
+	for rows.Next() {
+		var sourceFound, primaryFound bool
+		var blockID string
+		if err = rows.Scan(&sourceFound, &primaryFound, &blockID); err != nil {
+			return nil, err
+		}
+		if !sourceFound {
+			return nil, ErrEntityNotFound
+		}
+		if !primaryFound {
+			return nil, errors.New("flashcard source primary reference was not found")
+		}
+		if _, found := seen[blockID]; blockID != "" && !found {
+			seen[blockID] = struct{}{}
+			blockIDs = append(blockIDs, blockID)
+		}
+	}
+	return blockIDs, rows.Err()
+}
+
 func validateBlockMetadata(values []BlockMetadata) error {
 	seen := make(map[string]struct{}, len(values))
 	for _, value := range values {

@@ -6,6 +6,7 @@ package flashcard
 
 import (
 	"context"
+	"errors"
 	"testing"
 )
 
@@ -36,6 +37,13 @@ func TestReconcileSourceAvailabilityBatchesSourceAndCardRevisions(t *testing.T) 
 	before := len(store.journal.Batches())
 	if err = store.ReconcileSourceAvailability(ctx, dependencies, availability); err != nil {
 		t.Fatal(err)
+	}
+	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, append(created.SourceIDs, created.SourceIDs...))
+	if err != nil || len(blockIDs) != 1 || blockIDs[0] != "available" {
+		t.Fatalf("queue validation should check only active sources' blocks: %v, %v", blockIDs, err)
+	}
+	if _, err = store.Projection().SourceValidationBlockIDs(ctx, []string{"missing-source"}); !errors.Is(err, ErrEntityNotFound) {
+		t.Fatalf("queue validation accepted a missing source: %v", err)
 	}
 	batches := store.journal.Batches()
 	if len(batches) != before+1 || len(batches[before].Changes) != 4 {

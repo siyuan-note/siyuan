@@ -5,6 +5,7 @@
 package flashcard
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -280,7 +281,8 @@ func TestJournalSealsAndReloadsMultipleSegments(t *testing.T) {
 		t.Fatal(err)
 	}
 	for index := 1; index <= 3; index++ {
-		event := fixedEvent("test", "event-"+string(rune('0'+index)), "card-1", int64(index), `{}`)
+		event := fixedEvent("test", "event-"+string(rune('0'+index)), "card-1", int64(index),
+			`{"z":"<script>&你好","nested":{"z":1e-8,"a":{"order":9007199254740993}}}`)
 		if _, _, err = journal.Append("operation-"+string(rune('0'+index)),
 			[]Change{{Kind: RecordEvent, Event: &event}}); err != nil {
 			t.Fatal(err)
@@ -296,6 +298,18 @@ func TestJournalSealsAndReloadsMultipleSegments(t *testing.T) {
 	for _, path := range segmentPaths {
 		if strings.Contains(filepath.Base(path), "-open-") {
 			t.Fatalf("segment was not sealed: %s", path)
+		}
+		segment, err := loadSegment(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		canonical, err := CanonicalJSON(segment)
+		if err != nil {
+			t.Fatal(err)
+		}
+		actual, err := os.ReadFile(path)
+		if err != nil || !bytes.Equal(actual, append(canonical, '\n')) {
+			t.Fatalf("segment changed its canonical encoding: %v", err)
 		}
 	}
 	reopened, err := OpenJournal(root, "device-b", &JournalOptions{WriterID: testWriterB})

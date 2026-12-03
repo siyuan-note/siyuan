@@ -5,6 +5,8 @@
 package flashcard
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -87,6 +89,7 @@ type Journal struct {
 	nextSequence         uint64
 	active               *Segment
 	activePath           string
+	activeBatchJSON      []json.RawMessage
 	rawBatches           []OperationBatch
 	batches              []OperationBatch
 	operations           map[string]operationEntry
@@ -254,50 +257,16 @@ func (journal *Journal) Append(operationID string, changes []Change) (OperationB
 		journal.nextSequence--
 		return OperationBatch{}, false, err
 	}
-	if journal.active != nil {
-		exceeds, sizeErr := journal.activeWouldExceedLimit(batch)
-		if sizeErr != nil {
-			journal.nextSequence--
-			return OperationBatch{}, false, sizeErr
-		}
-		if exceeds {
-			journal.active.Sealed = true
-			if err = journal.sealActive(); err != nil {
-				journal.nextSequence--
-				return OperationBatch{}, false, err
-			}
-		}
+	encoded, err := CanonicalJSON(batch)
+	if err == nil {
+		err = journal.appendBatch(batch, encoded)
 	}
-	createdActive := false
-	if journal.active == nil {
-		journal.active = &Segment{
-			FormatVersion: FormatVersion,
-			SegmentID:     NewID(),
-			WriterID:      journal.writerID,
-			StartSequence: batch.Sequence,
-		}
-		journal.activePath = journal.openSegmentPath(journal.active)
-		createdActive = true
-	}
-	journal.active.Batches = append(journal.active.Batches, batch)
-	journal.active.EndSequence = batch.Sequence
-	if err = sealSegment(journal.active); err != nil {
-		journal.rollbackAppend(createdActive)
-		return OperationBatch{}, false, err
-	}
-	if err = journal.writeSegment(journal.activePath, journal.active); err != nil {
-		journal.rollbackAppend(createdActive)
+	if err != nil {
+		journal.nextSequence--
 		return OperationBatch{}, false, err
 	}
 	journal.registerBatch(batch)
 	if len(journal.active.Batches) >= journal.maxBatchesPerSegment {
-		journal.active.Sealed = true
-		if err = sealSegment(journal.active); err != nil {
-			return cloneBatch(batch), true, err
-		}
-		if err = journal.writeSegment(journal.activePath, journal.active); err != nil {
-			return cloneBatch(batch), true, err
-		}
 		if err = journal.sealActive(); err != nil {
 			return cloneBatch(batch), true, err
 		}
@@ -316,13 +285,6 @@ func (journal *Journal) Close() error {
 		journal.closed = true
 		return nil
 	}
-	journal.active.Sealed = true
-	if err := sealSegment(journal.active); err != nil {
-		return err
-	}
-	if err := journal.writeSegment(journal.activePath, journal.active); err != nil {
-		return err
-	}
 	if err := journal.sealActive(); err != nil {
 		return err
 	}
@@ -330,17 +292,42 @@ func (journal *Journal) Close() error {
 	return nil
 }
 
-func (journal *Journal) rollbackAppend(createdActive bool) {
-	journal.nextSequence--
-	if createdActive {
-		journal.active = nil
-		journal.activePath = ""
-		return
+func (journal *Journal) appendBatch(batch OperationBatch, data json.RawMessage) error {
+	segment := journal.active
+	if segment != nil {
+		candidate := *segment
+		candidate.Batches = append(candidate.Batches, batch)
+		candidate.EndSequence = batch.Sequence
+		encoded := append(journal.activeBatchJSON, data)
+		err := journal.writeSegment(journal.activePath, &candidate, encoded)
+		if err == nil {
+			journal.active = &candidate
+			journal.activeBatchJSON = encoded
+			return nil
+		}
+		if !errors.Is(err, errSegmentTooLarge) {
+			return err
+		}
+		if err = journal.sealActive(); err != nil {
+			return err
+		}
 	}
-	last := len(journal.active.Batches) - 1
-	journal.active.Batches = journal.active.Batches[:last]
-	journal.active.EndSequence = journal.active.Batches[last-1].Sequence
-	_ = sealSegment(journal.active)
+
+	segment = &Segment{
+		FormatVersion: FormatVersion,
+		SegmentID:     NewID(),
+		WriterID:      journal.writerID,
+		StartSequence: batch.Sequence,
+		EndSequence:   batch.Sequence,
+		Batches:       []OperationBatch{batch},
+	}
+	path := journal.openSegmentPath(segment)
+	encoded := []json.RawMessage{data}
+	if err := journal.writeSegment(path, segment, encoded); err != nil {
+		return err
+	}
+	journal.active, journal.activePath, journal.activeBatchJSON = segment, path, encoded
+	return nil
 }
 
 func (journal *Journal) sealActive() error {
@@ -348,18 +335,14 @@ func (journal *Journal) sealActive() error {
 		return nil
 	}
 	journal.active.Sealed = true
-	if err := sealSegment(journal.active); err != nil {
-		return err
-	}
-	if err := journal.writeSegment(journal.activePath, journal.active); err != nil {
+	if err := journal.writeSegment(journal.activePath, journal.active, journal.activeBatchJSON); err != nil {
 		return err
 	}
 	finalPath := journal.sealedSegmentPath(journal.active)
 	if err := os.Rename(journal.activePath, finalPath); err != nil {
 		return fmt.Errorf("seal flashcard segment: %w", err)
 	}
-	journal.active = nil
-	journal.activePath = ""
+	journal.active, journal.activePath, journal.activeBatchJSON = nil, "", nil
 	return nil
 }
 
@@ -691,47 +674,37 @@ func sealBatch(batch *OperationBatch) error {
 	return nil
 }
 
-func sealSegment(segment *Segment) error {
-	segment.Checksum = ""
-	value := *segment
-	digest, err := checksum(value)
+// 已验证的批次按规范 JSON 保存，追加时只重新编码分段外层和校验和。
+func (journal *Journal) writeSegment(path string, segment *Segment, batches []json.RawMessage) error {
+	fields := map[string]any{
+		"batches":       batches,
+		"checksum":      "",
+		"endSequence":   segment.EndSequence,
+		"formatVersion": segment.FormatVersion,
+		"sealed":        segment.Sealed,
+		"segmentID":     segment.SegmentID,
+		"startSequence": segment.StartSequence,
+		"writerID":      segment.WriterID,
+	}
+	data, err := json.Marshal(fields)
 	if err != nil {
-		return fmt.Errorf("checksum flashcard segment: %w", err)
+		return fmt.Errorf("encode flashcard segment checksum: %w", err)
 	}
-	segment.Checksum = digest
-	return nil
-}
-
-func (journal *Journal) writeSegment(path string, segment *Segment) error {
-	if err := validateSegment(segment); err != nil {
-		return fmt.Errorf("validate flashcard segment before writing: %w", err)
-	}
-	data, err := CanonicalJSON(segment)
+	digest := sha256.Sum256(data)
+	checksum := hex.EncodeToString(digest[:])
+	fields["checksum"] = checksum
+	data, err = json.Marshal(fields)
 	if err != nil {
 		return fmt.Errorf("encode flashcard segment: %w", err)
 	}
-	data = append(data, '\n')
-	if len(data) > journal.maxSegmentBytes {
+	if len(data)+1 > journal.maxSegmentBytes {
 		return errSegmentTooLarge
 	}
-	if err = filelock.WriteFile(path, data); err != nil {
+	if err = filelock.WriteFile(path, append(data, '\n')); err != nil {
 		return fmt.Errorf("write flashcard segment: %w", err)
 	}
+	segment.Checksum = checksum
 	return nil
-}
-
-func (journal *Journal) activeWouldExceedLimit(batch OperationBatch) (bool, error) {
-	candidate := *journal.active
-	candidate.Batches = append(append([]OperationBatch(nil), journal.active.Batches...), batch)
-	candidate.EndSequence = batch.Sequence
-	if err := sealSegment(&candidate); err != nil {
-		return false, err
-	}
-	data, err := CanonicalJSON(candidate)
-	if err != nil {
-		return false, err
-	}
-	return len(data)+1 > journal.maxSegmentBytes, nil
 }
 
 func (journal *Journal) segmentsDir() string {

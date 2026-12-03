@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261203143242"
+		"updated": "20261204003143"
 	},
 	"Children": [
 		{
@@ -1688,7 +1688,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261203143242"
+				"updated": "20261204003143"
 			},
 			"Children": [
 				{
@@ -1918,7 +1918,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261203143242"
+				"updated": "20261204003143"
 			},
 			"Children": [
 				{
@@ -1947,12 +1947,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-1o8q41x",
-				"updated": "20261203112606"
+				"updated": "20261204003143"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the left arrow at the bottom to undo the last rating. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card."
+					"Data": "Use the left arrow at the bottom to undo ratings from this session, starting with the most recent. The arrow is disabled when there is no rating to undo. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card."
 				}
 			]
 		},

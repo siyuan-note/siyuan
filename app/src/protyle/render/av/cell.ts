@@ -1780,7 +1780,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         });
     } else if (cellValue.type === "date") {
         const dataValue = cellValue ? cellValue.date : null;
-        text = `<span class="av__celltext" data-value='${JSON.stringify(dataValue)}'>`;
+        text = `<span class="av__celltext" data-value="${escapeHtmlTextAndAttr(JSON.stringify(dataValue))}">`;
         if (dataValue && dataValue.isNotEmpty) {
             text += escapeHtml(formatDateDisplay(dataValue.content, dateFormat, dataValue.isNotTime));
         }
@@ -1790,7 +1790,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         text += "</span>";
     } else if (isAVTimestampType(cellValue.type)) {
         const dataValue = cellValue ? cellValue[cellValue.type as "date"] : null;
-        text = `<span class="av__celltext" data-value='${JSON.stringify(dataValue)}'>`;
+        text = `<span class="av__celltext" data-value="${escapeHtmlTextAndAttr(JSON.stringify(dataValue))}">`;
         if (dataValue && dataValue.isNotEmpty) {
             text += escapeHtml(dataValue.formattedContent || formatDateValue(dataValue, dateFormat));
         }
@@ -1918,8 +1918,8 @@ const renderRollup = (cellValue: IAVCellValue, showIcon: boolean) => {
         text += `<svg class="av__checkbox"><use xlink:href="#icon${cellValue?.checkbox?.checked ? "Check" : "Uncheck"}"></use></svg><span class="fn__space"></span>`;
     } else if (isAVDateType(cellValue.type)) {
         const dataValue = cellValue ? cellValue[cellValue.type as "date"] : null;
-        if (dataValue.formattedContent) {
-            text = dataValue.formattedContent;
+        if (dataValue?.formattedContent) {
+            text = escapeHtml(dataValue.formattedContent);
         } else {
             if (dataValue && dataValue.isNotEmpty) {
                 text = formatDateDisplay(dataValue.content, "", dataValue.isNotTime);

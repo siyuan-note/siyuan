@@ -3,7 +3,11 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {ScriptTarget} from "typescript";
 import {loadModule} from "../../../testSupport/loadModule";
-import {getStoredCellValueByElement} from "./cellValue";
+import * as escape from "../../../util/escape";
+import * as capabilities from "./capabilities";
+import * as cellValue from "./cellValue";
+import * as dateFormat from "./dateFormat";
+import {DOMFixture} from "./testDOM";
 
 const mountDate = (requireExplicitChange = false) => {
     const inputs = Array.from({length: 4}, (_, index) => {
@@ -188,7 +192,7 @@ test("date cell routing forwards explicit batch intent without changing ordinary
         document: {querySelector: (): null => null}, getComputedStyle: () => ({}),
         require: (name: string) => ({
             "./host": {getAVHost: () => block},
-            "./cellValue": {getStoredCellValueByElement},
+            "./cellValue": {getStoredCellValueByElement: cellValue.getStoredCellValueByElement},
             "./capabilities": {isAVRichTextType: () => false, isAVSelectType: () => false},
             "./viewType": {isTableLikeView: () => false},
             "../../util/hasClosest": {hasClosestByClassName: (): null => null},
@@ -200,5 +204,52 @@ test("date cell routing forwards explicit batch intent without changing ordinary
         methods.popTextCell({} as IProtyle, [cell] as unknown as HTMLElement[], "date", {requireExplicitChange: explicit});
         assert.equal(received.at(-1).type, "date");
         assert.equal(received.at(-1).requireExplicitChange, explicit);
+    }
+});
+
+const dateRenderDependencies: Record<string, unknown> = {
+    "../../../util/escape": escape,
+    "./capabilities": capabilities,
+    "./cellValue": cellValue,
+    "./dateFormat": dateFormat,
+};
+const dateRenderSandbox = {
+    require: (id: string) => dateRenderDependencies[id] ?? {},
+    window: {siyuan: {languages: {empty: "Empty", copy: "Copy"}}},
+};
+const {genAVValueHTML} = loadModule<typeof import("./attributeValue")>(join(__dirname, "attributeValue.ts"), dateRenderSandbox);
+const {renderCell} = loadModule<typeof import("./cell")>(join(__dirname, "cell.ts"), dateRenderSandbox);
+
+test("date and timestamp rollups render stored display values as text", () => {
+    const host = new DOMFixture().createElement("div");
+    const date: IAVCellDateValue = {content: new Date(2026, 11, 4).getTime(), isNotEmpty: true, isNotTime: true};
+    for (const type of ["date", "created", "updated"] as const) {
+        for (const formattedContent of ["<b>December 4</b> & UTC", "2026-12-04 → 2026-12-05", ""]) {
+            const value: IAVCellValue = {type, [type]: {...date, formattedContent}};
+            const rollup: IAVCellValue = {type: "rollup", rollup: {contents: [value]}};
+            for (const html of [renderCell(rollup), genAVValueHTML(rollup)]) {
+                host.innerHTML = html;
+                const display = host.firstElementChild;
+                assert.equal(display.textContent, formattedContent || "2026-12-04");
+                assert.equal(display.children.length, 0);
+            }
+        }
+    }
+});
+
+test("date cell attributes preserve the complete JSON value for the editor", () => {
+    const host = new DOMFixture().createElement("div");
+    const date: IAVCellDateValue = {isNotEmpty: true, isNotTime: true, content: new Date(2026, 11, 4).getTime(),
+        formattedContent: "December's <b>4</b> &quot; \"UTC\""};
+    for (const type of ["date", "created", "updated"] as const) {
+        const value: IAVCellValue = {type, [type]: date};
+        const cells = type === "date" ? [renderCell(value), genAVValueHTML(value)] : [renderCell(value)];
+        for (const html of cells) {
+            host.innerHTML = html;
+            const cell = host.firstElementChild;
+            assert.deepEqual(JSON.parse(cell.getAttribute("data-value")), date);
+            assert.equal(cell.textContent, type === "date" ? "2026-12-04" : date.formattedContent);
+            assert.equal(cell.children.length, 0);
+        }
     }
 });

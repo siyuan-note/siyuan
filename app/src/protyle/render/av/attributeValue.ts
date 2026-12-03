@@ -105,8 +105,8 @@ const genAVRollupHTML = (value: IAVCellValue) => {
         case "date":
         case "updated":
         case "created":
-            if (dataValue.formattedContent) {
-                html = dataValue.formattedContent;
+            if (dataValue?.formattedContent) {
+                html = escapeHtml(dataValue.formattedContent);
             } else {
                 if (dataValue && dataValue.isNotEmpty) {
                     html = formatDateDisplay(dataValue.content, "", dataValue.isNotTime);
@@ -179,7 +179,7 @@ ${value.isDetached || !value.block.id ? `<button type="button" data-type="av-bin
             });
             break;
         case "date":
-            html = `<span class="av__celltext" data-value='${JSON.stringify(value[value.type])}' placeholder="${window.siyuan.languages.empty}">`;
+            html = `<span class="av__celltext" data-value="${escapeHtmlTextAndAttr(JSON.stringify(value.date))}" placeholder="${window.siyuan.languages.empty}">`;
             if (value[value.type] && value[value.type].isNotEmpty) {
                 html += escapeHtml(formatDateDisplay(value[value.type].content, dateFormat, value[value.type].isNotTime));
             }

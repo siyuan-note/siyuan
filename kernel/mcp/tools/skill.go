@@ -25,7 +25,7 @@ var SkillTool = &Tool{
 			"action": {Type: "string", Description: "Operation", Enum: []string{"load", "save", "install", "remove", "rename", "list", "status"}},
 			"name": {
 				Type:        "string",
-				Description: "Skill name. For load, use <skill-name> for instructions or <skill-name>/<relative-resource-path> for a bundled text resource. For status, use the exact workspace directory name (installation.name from list)",
+				Description: "Skill name. For load, use <skill-name> for instructions or <skill-name>/<relative-resource-path> for a bundled text resource. For status, use the exact workspace directory name (installation.name from list); returns changed file paths when a file baseline is available",
 			},
 			"content":  {Type: "string", Description: "SKILL.md full content with YAML frontmatter (for save)"},
 			"url":      {Type: "string", Description: "Skill source for install: 'owner/repo' shorthand (e.g. Tencent/WeChatReading), a full GitHub URL, a raw SKILL.md URL, or a release zip URL"},
@@ -371,7 +371,9 @@ func skillList(_ map[string]any) (CallToolResult, error) {
 		if s.Installation == nil {
 			sb.WriteString(" (installation: unknown)")
 		} else {
-			metadata, _ := json.Marshal(s.Installation)
+			installation := *s.Installation
+			installation.Files = nil
+			metadata, _ := json.Marshal(installation)
 			sb.WriteString(" (installation record, not current content verification: ")
 			sb.Write(metadata)
 			sb.WriteString(")")

@@ -6,7 +6,7 @@
 		"id": "20260804171000-aiagt01",
 		"title": "AI 智能体",
 		"type": "doc",
-		"updated": "20261203200019"
+		"updated": "20261203213611"
 	},
 	"Children": [
 		{
@@ -1555,7 +1555,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-y2pf92q",
-				"updated": "20261203200019"
+				"updated": "20261203213611"
 			},
 			"Children": [
 				{
@@ -1947,7 +1947,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261102182306-1riwqwy",
-				"updated": "20261203200019"
+				"updated": "20261203213611"
 			},
 			"Children": [
 				{
@@ -2163,12 +2163,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102182306-oav6ptj",
-				"updated": "20261203200019"
+				"updated": "20261203213611"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "重新安装前，可以请智能体将技能与安装记录比对。调用 skill.status 时使用工作空间中该技能的实际目录名。文件路径和内容与安装时一致则返回 clean，有差异则返回 dirty，没有可用的安装摘要则返回 unknown。要检查上游是否有更新，请自行比对版本，确认后重新安装。"
+					"Data": "重新安装前，可以请智能体将技能与安装记录比对。调用 skill.status 时使用工作空间中该技能的实际目录名。文件路径和内容与安装时一致则返回 clean，有差异则返回 dirty，没有可用的安装摘要则返回 unknown。安装记录包含文件摘要时，还会列出新增、修改和删除的文件。单文件安装的变更清单只覆盖 SKILL.md，目录状态仍反映整个目录。仅有目录摘要的旧记录会标记为 digest-only。要检查上游是否有更新，请自行比对版本，确认后重新安装。"
 				}
 			]
 		},

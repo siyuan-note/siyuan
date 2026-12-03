@@ -5,6 +5,7 @@
 package util
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -555,12 +556,15 @@ var skillsAddPattern = regexp.MustCompile(`(?:^|\s)([A-Za-z0-9][A-Za-z0-9._-]*/[
 type normalizedSkillSource struct {
 	repository  string
 	ref         string
+	commit      string
+	trackRef    string
 	subdir      string
 	downloadURL string // 实际 GET 的地址
 	isZip       bool   // 是否按 zip 解压处理（codeload / release zip / Content-Type 判定为 zip）
 	branch      string // codeload 分支，空表示无需回退；main 失败回退 master
 	treeRepo    string // GitHub tree URL 的仓库
 	treePath    string // 尚未拆分的引用/子目录，引用名可能包含 /
+	gitHubFile  string // 尚未拆分的引用和单文件路径
 }
 
 // InstallSkill 从 GitHub 仓库或直链下载并安装 skill 到 SkillsDir()。
@@ -579,10 +583,12 @@ func InstallSkill(rawURL string) (*InstallSkillResult, error) {
 
 	var data []byte
 	var contentType, subdir string
+	ctx, cancel := context.WithTimeout(context.Background(), skillGitHubInstallLookupTimeout)
+	defer cancel()
 	if src.treeRepo != "" {
-		data, contentType, subdir, err = downloadGitHubTreeSource(src, &src)
+		data, contentType, subdir, err = downloadGitHubTreeSource(ctx, src, &src)
 	} else {
-		data, contentType, err = downloadSkillSource(src, &src)
+		data, contentType, err = downloadSkillSource(ctx, src, &src)
 	}
 	if err != nil {
 		return nil, err
@@ -638,6 +644,8 @@ func normalizeSkillURL(raw string) (normalizedSkillSource, error) {
 			if fullSkillCommit.MatchString(parts[2]) {
 				src.ref = parts[2]
 				src.subdir = path.Dir(strings.Join(parts[3:], "/"))
+			} else {
+				src.gitHubFile = strings.Join(parts[2:], "/")
 			}
 		}
 		return src, nil
@@ -652,6 +660,7 @@ func codeloadSource(ownerRepo, branch string) normalizedSkillSource {
 	return normalizedSkillSource{
 		repository:  "https://github.com/" + ownerRepo,
 		ref:         branch,
+		trackRef:    "heads/" + branch,
 		downloadURL: "https://codeload.github.com/" + ownerRepo + "/zip/refs/heads/" + branch,
 		isZip:       true,
 		branch:      branch,
@@ -683,12 +692,15 @@ func normalizeGitHubURL(u *url.URL) (normalizedSkillSource, error) {
 		if parts[2] == "blob" {
 			// blob 指向单个文件，走 raw
 			rawPath := strings.Join(parts[4:], "/")
+			rawURL := url.URL{Scheme: "https", Host: "raw.githubusercontent.com", Path: "/" + ownerRepo + "/" + branch + "/" + rawPath}
 			src := normalizedSkillSource{
-				downloadURL: "https://raw.githubusercontent.com/" + ownerRepo + "/" + branch + "/" + rawPath,
+				downloadURL: rawURL.String(),
 				repository:  "https://github.com/" + ownerRepo,
 			}
 			if fullSkillCommit.MatchString(branch) {
 				src.ref, src.subdir = branch, path.Dir(rawPath)
+			} else if rawPath != "" {
+				src.gitHubFile = strings.Join(parts[3:], "/")
 			}
 			return src, nil
 		}
@@ -720,20 +732,21 @@ func normalizeGitHubURL(u *url.URL) (normalizedSkillSource, error) {
 
 // downloadGitHubTreeSource 从最长引用前缀开始尝试，兼容含 / 的分支、标签和提交。
 // 只有不存在的引用（404）才缩短前缀；其他下载错误不能改变安装范围。
-func downloadGitHubTreeSource(src normalizedSkillSource, resolved ...*normalizedSkillSource) ([]byte, string, string, error) {
+func downloadGitHubTreeSource(ctx context.Context, src normalizedSkillSource, resolved *normalizedSkillSource) ([]byte, string, string, error) {
 	parts := strings.Split(src.treePath, "/")
 	for end := len(parts); end > 0; end-- {
+		ref := strings.Join(parts[:end], "/")
 		candidate := normalizedSkillSource{
 			repository:  "https://github.com/" + src.treeRepo,
-			ref:         strings.Join(parts[:end], "/"),
-			downloadURL: "https://codeload.github.com/" + src.treeRepo + "/zip/" + url.PathEscape(strings.Join(parts[:end], "/")),
+			ref:         ref,
+			downloadURL: "https://codeload.github.com/" + src.treeRepo + "/zip/" + url.PathEscape(ref),
 			isZip:       true,
 		}
-		data, contentType, err := downloadSkillSource(candidate)
+		if !fullSkillCommit.MatchString(ref) {
+			candidate.trackRef = ref
+		}
+		data, contentType, err := downloadSkillSource(ctx, candidate, resolved)
 		if err == nil {
-			if len(resolved) > 0 {
-				*resolved[0] = candidate
-			}
 			return data, contentType, strings.Join(parts[end:], "/"), nil
 		}
 		var statusErr *skillDownloadStatusError
@@ -753,35 +766,45 @@ func (err *skillDownloadStatusError) Error() string {
 }
 
 // downloadSkillSource 下载 skill 源，返回字节、Content-Type
-func downloadSkillSource(src normalizedSkillSource, resolved ...*normalizedSkillSource) (data []byte, contentType string, err error) {
-	u, perr := url.Parse(src.downloadURL)
-	if perr != nil || u.Host == "" {
+func downloadSkillSource(ctx context.Context, src normalizedSkillSource, resolved *normalizedSkillSource) (data []byte, contentType string, err error) {
+	u, parseErr := url.Parse(src.downloadURL)
+	if parseErr != nil || u.Host == "" {
 		return nil, "", fmt.Errorf("invalid download URL: %s", src.downloadURL)
 	}
-	if cerr := CheckHostSSRF(u.Hostname()); cerr != nil {
-		return nil, "", cerr
+	if err = CheckHostSSRF(u.Hostname()); err != nil {
+		return nil, "", err
 	}
-
-	data, contentType, err = fetchBytes(src.downloadURL)
+	data, contentType, actual, err := downloadSkillCandidate(ctx, src)
 	if err == nil {
+		if resolved != nil {
+			*resolved = actual
+		}
 		return data, contentType, nil
 	}
-
-	// codeload main 分支 404 时回退 master
 	if src.isZip && src.branch == "main" {
-		ownerRepo := strings.TrimPrefix(strings.TrimPrefix(src.downloadURL, "https://codeload.github.com/"), "http://codeload.github.com/")
-		ownerRepo = strings.TrimSuffix(ownerRepo, "/zip/refs/heads/main")
-		fallback := codeloadSource(ownerRepo, "master")
-		data, contentType, ferr := fetchBytes(fallback.downloadURL)
-		if ferr != nil {
-			return nil, "", fmt.Errorf("download failed (tried main and master): %v", err)
+		if repo, ok := githubSkillRepository(src.repository); ok {
+			fallback := codeloadSource(repo, "master")
+			data, contentType, actual, fallbackErr := downloadSkillCandidate(ctx, fallback)
+			if fallbackErr != nil {
+				return nil, "", fmt.Errorf("download failed (tried main and master): %w", err)
+			}
+			if resolved != nil {
+				*resolved = actual
+			}
+			return data, contentType, nil
 		}
-		if len(resolved) > 0 {
-			*resolved[0] = fallback
-		}
-		return data, contentType, nil
 	}
 	return nil, "", err
+}
+
+func downloadSkillCandidate(ctx context.Context, src normalizedSkillSource) ([]byte, string, normalizedSkillSource, error) {
+	if downloadURL, pinned := pinGitHubSkillSource(ctx, src); downloadURL != "" {
+		if data, contentType, err := fetchBytes(downloadURL); err == nil {
+			return data, contentType, pinned, nil
+		}
+	}
+	data, contentType, err := fetchBytes(src.downloadURL)
+	return data, contentType, src, err
 }
 
 // fetchBytes 执行带大小限制的 GET

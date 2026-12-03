@@ -200,7 +200,7 @@ func TestSkillInstallationSourceAndFallback(t *testing.T) {
 		return &http.Response{StatusCode: status, Header: http.Header{"Content-Type": {"text/plain"}}, Body: io.NopCloser(strings.NewReader("body")), Request: req}, nil
 	})}
 	src = codeloadSource("foo/bar", "main")
-	if _, _, err := downloadSkillSource(src, &src); err != nil {
+	if _, _, err := downloadSkillSource(context.Background(), src, &src); err != nil {
 		t.Fatal(err)
 	}
 	if src.ref != "master" || !strings.HasSuffix(src.downloadURL, "/master") {

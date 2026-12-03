@@ -6,7 +6,7 @@
 		"id": "20260804171002-aiagt02",
 		"title": "AI 智能體",
 		"type": "doc",
-		"updated": "20261203213611"
+		"updated": "20261203225327"
 	},
 	"Children": [
 		{
@@ -1555,7 +1555,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-urd0q5n",
-				"updated": "20261203213611"
+				"updated": "20261203225327"
 			},
 			"Children": [
 				{
@@ -1947,7 +1947,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261102182306-xsba3zf",
-				"updated": "20261203213611"
+				"updated": "20261203225327"
 			},
 			"Children": [
 				{
@@ -2163,12 +2163,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102182306-7w0fcb0",
-				"updated": "20261203213611"
+				"updated": "20261203225327"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "重新安裝前，可以請代理程式比對技能與安裝記錄。呼叫 skill.status 時請使用工作空間中該技能的實際目錄名稱。檔案路徑及內容與安裝時相符會回傳 clean，有差異會回傳 dirty，缺少可用的安裝摘要會回傳 unknown。安裝記錄包含檔案摘要時，還會列出新增、修改及刪除的檔案。單檔安裝的變更清單只涵蓋 SKILL.md，目錄狀態仍反映整個目錄。僅有目錄摘要的舊記錄會標示為 digest-only。若要檢查上游是否有更新，請自行比對版本，確認後再重新安裝。"
+					"Data": "重新安裝前，可以請代理程式比對技能與安裝記錄。呼叫 skill.status 時請使用工作空間中該技能的實際目錄名稱。檔案路徑及內容與安裝時相符會回傳 clean，有差異會回傳 dirty，缺少可用的安裝摘要會回傳 unknown。安裝記錄包含檔案摘要時，還會列出新增、修改及刪除的檔案。單檔安裝的變更清單只涵蓋 SKILL.md，目錄狀態仍反映整個目錄。僅有目錄摘要的舊記錄會標示為 digest-only。若要查詢 GitHub 上游提交，可以請代理程式執行 skill.check-update。指定工作空間的技能目錄名稱可檢查單一技能，省略名稱即可檢查所有 GitHub 安裝記錄。上游提交相符會回傳 up-to-date，提交有變動會回傳 outdated，以固定提交安裝會回傳 pinned，無法比對時則會回傳 unknown。"
 				}
 			]
 		},

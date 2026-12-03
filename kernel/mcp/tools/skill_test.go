@@ -120,6 +120,33 @@ func TestSkillStatusChecksRecordedDirectoryOnDemand(t *testing.T) {
 	}
 }
 
+func TestSkillCheckUpdateReturnsSingleResultOrGitHubList(t *testing.T) {
+	root := setSkillToolTestEnvironment(t)
+	recordPath := filepath.Join(filepath.Dir(root), "skills.json")
+	writeSkillToolTestFile(t, recordPath, `{"version":1,"skills":{"legacy":{"repository":"https://github.com/foo/bar","ref":"main"},"local":{"url":"https://example.com/SKILL.md"},"pinned":{"repository":"https://github.com/foo/bar","ref":"0123456789abcdef0123456789abcdef01234567","commit":"0123456789abcdef0123456789abcdef01234567"}}}`)
+	result, err := skillHandler(map[string]any{"action": "check-update", "name": "pinned"})
+	var single util.SkillUpdateCheck
+	if err != nil || result.IsError || json.Unmarshal([]byte(result.Content[0].Text), &single) != nil ||
+		single.Name != "pinned" || single.Status != "pinned" {
+		t.Fatalf("pinned check: %+v, %v", result, err)
+	}
+	result, err = skillHandler(map[string]any{"action": "check-update"})
+	var list []util.SkillUpdateCheck
+	if err != nil || result.IsError || json.Unmarshal([]byte(result.Content[0].Text), &list) != nil ||
+		len(list) != 2 || list[0].Name != "legacy" || list[0].Status != "unknown" || list[1] != single {
+		t.Fatalf("GitHub checks: %+v, %v", result, err)
+	}
+	for _, args := range []map[string]any{
+		{"action": "check-update", "name": true},
+		{"action": "check-update", "name": "../pinned"},
+		{"action": "check-update", "source": "builtin"},
+	} {
+		if result, err = skillHandler(args); err != nil || !result.IsError {
+			t.Fatalf("accepted invalid check %+v: %+v, %v", args, result, err)
+		}
+	}
+}
+
 func TestBuiltinSkillRejectsForgedContextAndMutations(t *testing.T) {
 	root := setSkillToolTestEnvironment(t)
 	for _, action := range []string{"load", "save", "remove", "rename", "install"} {

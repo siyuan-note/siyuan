@@ -31,6 +31,7 @@ type SkillInstallation struct {
 	Ref           string                           `json:"ref,omitempty"`
 	Subdirectory  string                           `json:"subdirectory,omitempty"`
 	Commit        string                           `json:"commit,omitempty"`
+	TrackRef      string                           `json:"trackRef,omitempty"`
 	Digest        string                           `json:"digest"`
 	InstalledAt   string                           `json:"installedAt"`
 	SiYuanVersion string                           `json:"siyuanVersion"`
@@ -207,7 +208,9 @@ func installationSource(src normalizedSkillSource, subdir string) SkillInstallat
 		subdir = ""
 	}
 	ret := SkillInstallation{URL: u.String(), Repository: src.repository, Ref: src.ref, Subdirectory: subdir}
-	if fullSkillCommit.MatchString(src.ref) && src.branch == "" {
+	if fullSkillCommit.MatchString(src.commit) {
+		ret.Commit, ret.TrackRef = strings.ToLower(src.commit), src.trackRef
+	} else if fullSkillCommit.MatchString(src.ref) && src.trackRef == "" && src.branch == "" {
 		ret.Commit = strings.ToLower(src.ref)
 	}
 	return ret

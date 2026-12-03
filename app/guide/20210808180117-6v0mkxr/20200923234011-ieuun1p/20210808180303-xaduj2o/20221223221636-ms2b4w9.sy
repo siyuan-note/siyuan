@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261203112606"
+		"updated": "20261203143242"
 	},
 	"Children": [
 		{
@@ -259,7 +259,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-zktvfds",
-				"updated": "20261201172039"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -668,7 +668,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20261202192106"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -1265,12 +1265,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-haydwko",
-				"updated": "20261202192106"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The counter beside the review title shows separate progress for new and existing cards. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. Hover over the counts on desktop or tap them on mobile to see the breakdown. Click on desktop to hide or show the counts."
+					"Data": "The review counter shows separate progress for new and existing cards. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. Hover over the counts on desktop or tap them on mobile to see the breakdown. Click on desktop to hide or show the counts."
 				}
 			]
 		},
@@ -1302,7 +1302,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-sjii2f0",
-				"updated": "20261202180722"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -1316,7 +1316,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to save. With the pencil editor, edit all source blocks together in card order. After the entire answer is revealed, double-click a source block to edit just that block in the review surface. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. Tap the breadcrumb below the title on mobile to expand it. On desktop, click the review area outside the popover to save and close it."
+					"Data": " to save. With the pencil editor, edit all source blocks together in card order. After the entire answer is revealed, double-click a source block to edit just that block in the review surface. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. On desktop, click the review area outside the popover to save and close it."
 				}
 			]
 		},
@@ -1325,12 +1325,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103094358-8b81f5d",
-				"updated": "20261103094358"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, the review panel opens from the bottom and shows progress next to the title. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
+					"Data": "On mobile, tap the top-left button to expand or collapse the review counts and breadcrumb. Reveal the answer to see four equally wide rating buttons. Queue actions are on the row below. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
 				}
 			]
 		},
@@ -1688,7 +1688,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261203112606"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -1918,7 +1918,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261203112606"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -1975,12 +1975,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-xuit9cg",
-				"updated": "20261203112606"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the top left to set a flag, change card tags, or mark the card for later editing. The top right offers editing, read-aloud and more actions. On desktop, Open is beside the full-screen button. At the bottom right, the arrow beside the scheduling menu moves the card to the end of this session without changing its due date. The scheduling menu lets you skip the card for this session, set a due date, or reset its schedule. Under More at the top right, you can bury, suspend, reset, or remove cards from the same source, including cards in other decks. Before confirming, check how many cards will be changed and how many will be skipped because of unresolved conflicts. To remove the source itself, choose Remove card source and check the affected cards and their review counts before confirming. The session shows a notice when it buries sibling cards. During review, press E to edit after revealing all answers, or T to mark the card for later editing. In the editor or note dialog, press Ctrl+Enter (Cmd+Enter on macOS) to save and return to review. Outside the editing field, Esc closes the active editor before the review. When a leech is detected, the notice identifies the card just rated and offers Edit later and Suspend or Resume. Resuming keeps its grade and schedule. At the end of the session, Pending edits shows how many cards are waiting for editing."
+					"Data": "Use the toolbar to set a flag, change card tags, or mark the card for later editing. The top right offers editing, read-aloud and more actions. On desktop, Open is beside the full-screen button. At the bottom right, the arrow beside the scheduling menu moves the card to the end of this session without changing its due date. The scheduling menu lets you skip the card for this session, set a due date, or reset its schedule. Under More at the top right, you can bury, suspend, reset, or remove cards from the same source, including cards in other decks. Before confirming, check how many cards will be changed and how many will be skipped because of unresolved conflicts. To remove the source itself, choose Remove card source and check the affected cards and their review counts before confirming. Removing this source takes all cards it generated out of review. Restoring the source preserves their review history and schedule. The session shows a notice when it buries sibling cards. During review, press E to edit after revealing all answers, or T to mark the card for later editing. In the editor or note dialog, press Ctrl+Enter (Cmd+Enter on macOS) to save and return to review. Outside the editing field, Esc closes the active editor before the review. When a leech is detected, the notice identifies the card just rated and offers Edit later and Suspend or Resume. Resuming keeps its grade and schedule. At the end of the session, Pending edits shows how many cards are waiting for editing."
 				}
 			]
 		},

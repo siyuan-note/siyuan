@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Odstránením tohto zdroja sa všetky karty, ktoré z neho vznikli, vyradia z opakovania. Po obnovení zdroja si karty zachovajú históriu aj plán opakovania",
 	"flashcardReviewSuspend": "Pozastaviť",
 	"flashcardReviewBury": "Pochovať",
 	"flashcardReviewRemoveCard": "Odstrániť kartičku",

@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Ao remover esta fonte, todos os cartões gerados por ela saem da revisão. Ao restaurar a fonte, os cartões mantêm o histórico e o agendamento das revisões",
 	"flashcardReviewSuspend": "Suspender",
 	"flashcardReviewBury": "Enterrar",
 	"flashcardReviewRemoveCard": "Remover cartão",

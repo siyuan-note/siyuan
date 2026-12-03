@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "เมื่อนำแหล่งที่มานี้ออก บัตรทั้งหมดที่สร้างจากแหล่งนี้จะถูกนำออกจากการทบทวน เมื่อคืนค่าแหล่งที่มา บัตรจะยังคงมีประวัติและกำหนดการทบทวนเดิม",
 	"flashcardReviewSuspend": "พัก",
 	"flashcardReviewBury": "ฝัง",
 	"flashcardReviewRemoveCard": "ลบการ์ด",

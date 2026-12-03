@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Usunięcie tego źródła wyłącza z powtórek wszystkie utworzone z niego karty. Po przywróceniu źródła karty zachowują historię i harmonogram powtórek",
 	"flashcardReviewSuspend": "Wstrzymaj",
 	"flashcardReviewBury": "Zakop",
 	"flashcardReviewRemoveCard": "Usuń kartę",

@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "移除后，此卡源生成的所有卡片都将退出复习。恢复卡源后，卡片将沿用原有的复习记录和排期",
 	"flashcardReviewSuspend": "暂停",
 	"flashcardReviewBury": "搁置",
 	"flashcardReviewRemoveCard": "移除卡片",

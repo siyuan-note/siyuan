@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Уклањањем овог извора све картице направљене из њега искључују се из понављања. Када вратите извор, картице задржавају историју и распоред понављања",
 	"flashcardReviewSuspend": "Паузирај",
 	"flashcardReviewBury": "Привремено сакриј",
 	"flashcardReviewRemoveCard": "Уклони картицу",

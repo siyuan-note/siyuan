@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "このカードソースを削除すると、そこから生成されたすべてのカードが復習の対象から外れます。ソースを復元すると、元の復習履歴とスケジュールが引き継がれます",
 	"flashcardReviewSuspend": "一時停止",
 	"flashcardReviewBury": "埋める",
 	"flashcardReviewRemoveCard": "カードを削除",

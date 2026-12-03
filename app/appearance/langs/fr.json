@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Retirer cette source exclut de la révision toutes les cartes qu’elle a générées. Une fois la source restaurée, les cartes conservent leur historique et leur calendrier de révision",
 	"flashcardReviewSuspend": "Suspendre",
 	"flashcardReviewBury": "Enfouir",
 	"flashcardReviewRemoveCard": "Supprimer la carte",

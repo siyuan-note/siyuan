@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "इस स्रोत को हटाने पर इससे बने सभी कार्ड दोहराने के क्रम से बाहर हो जाएँगे। स्रोत को बहाल करने पर कार्ड का पिछला अभ्यास इतिहास और समय-सारणी बनी रहेगी",
 	"flashcardReviewSuspend": "निलंबित करें",
 	"flashcardReviewBury": "स्थगित करें",
 	"flashcardReviewRemoveCard": "कार्ड हटाएँ",

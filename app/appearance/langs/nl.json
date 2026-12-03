@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Als je deze bron verwijdert, worden alle kaarten die eruit zijn gemaakt uitgesloten van herhaling. Bij herstel van de bron behouden de kaarten hun herhalingsgeschiedenis en planning",
 	"flashcardReviewSuspend": "Opschorten",
 	"flashcardReviewBury": "Begraven",
 	"flashcardReviewRemoveCard": "Kaart verwijderen",

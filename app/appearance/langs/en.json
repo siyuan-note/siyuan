@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Removing this source takes all cards it generated out of review. Restoring the source preserves their review history and schedule",
 	"flashcardReviewSuspend": "Suspend",
 	"flashcardReviewBury": "Bury",
 	"flashcardReviewRemoveCard": "Remove card",

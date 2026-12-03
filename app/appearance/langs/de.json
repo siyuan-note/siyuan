@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Wenn du diese Kartenquelle entfernst, werden alle daraus erzeugten Karten von der Wiederholung ausgeschlossen. Nach dem Wiederherstellen der Quelle behalten die Karten ihren bisherigen Wiederholungsverlauf und Zeitplan",
 	"flashcardReviewSuspend": "Aussetzen",
 	"flashcardReviewBury": "Ausblenden",
 	"flashcardReviewRemoveCard": "Karte entfernen",

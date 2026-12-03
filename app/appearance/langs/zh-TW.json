@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "移除後，此卡源產生的所有卡片都會退出複習。還原卡源後，卡片會沿用原有的複習紀錄和排程",
 	"flashcardReviewSuspend": "暫停",
 	"flashcardReviewBury": "擱置",
 	"flashcardReviewRemoveCard": "移除卡片",

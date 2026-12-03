@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Khi xóa nguồn thẻ này, tất cả thẻ được tạo từ nguồn sẽ được đưa ra khỏi danh sách ôn tập. Khi khôi phục nguồn, các thẻ vẫn giữ lịch sử và lịch ôn tập",
 	"flashcardReviewSuspend": "Tạm dừng",
 	"flashcardReviewBury": "Tạm ẩn",
 	"flashcardReviewRemoveCard": "Xóa thẻ",

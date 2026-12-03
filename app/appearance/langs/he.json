@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "הסרת המקור מוציאה מחזרה את כל הכרטיסים שנוצרו ממנו. שחזור המקור שומר על היסטוריית החזרות ועל לוח הזמנים של הכרטיסים",
 	"flashcardReviewSuspend": "השהיה",
 	"flashcardReviewBury": "הטמנה",
 	"flashcardReviewRemoveCard": "הסרת כרטיס",

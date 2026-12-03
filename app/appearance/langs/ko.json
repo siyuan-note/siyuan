@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "이 카드 소스를 제거하면 여기에서 생성된 모든 카드가 복습 대상에서 제외됩니다. 소스를 복원하면 카드의 기존 복습 기록과 일정이 유지됩니다",
 	"flashcardReviewSuspend": "일시 중지",
 	"flashcardReviewBury": "묻기",
 	"flashcardReviewRemoveCard": "카드 제거",

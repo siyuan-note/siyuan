@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "عند إزالة مصدر البطاقات، تُستبعد جميع البطاقات التي أنشأها من المراجعة. عند استعادة المصدر، تحتفظ البطاقات بسجل المراجعة والجدول الزمني السابقين",
 	"flashcardReviewSuspend": "تعليق",
 	"flashcardReviewBury": "دفن",
 	"flashcardReviewRemoveCard": "إزالة البطاقة",

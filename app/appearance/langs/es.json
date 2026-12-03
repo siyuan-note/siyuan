@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Al quitar esta fuente, todas las tarjetas que generó quedan fuera del repaso. Al restaurarla, las tarjetas conservan su historial y su programación de repaso",
 	"flashcardReviewSuspend": "Suspender",
 	"flashcardReviewBury": "Enterrar",
 	"flashcardReviewRemoveCard": "Eliminar tarjeta",

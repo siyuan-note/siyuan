@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Menghapus sumber ini akan mengeluarkan semua kartu yang dihasilkannya dari sesi ulasan. Saat sumber dipulihkan, riwayat dan jadwal ulasan kartu tetap tersimpan",
 	"flashcardReviewSuspend": "Tangguhkan",
 	"flashcardReviewBury": "Tunda",
 	"flashcardReviewRemoveCard": "Hapus kartu",

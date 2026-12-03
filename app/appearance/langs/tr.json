@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Bu kaynak kaldırıldığında ürettiği tüm kartlar tekrardan çıkarılır. Kaynak geri yüklendiğinde kartların tekrar geçmişi ve programı korunur",
 	"flashcardReviewSuspend": "Askıya al",
 	"flashcardReviewBury": "Göm",
 	"flashcardReviewRemoveCard": "Kartı kaldır",

@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Rimuovendo questa fonte, tutte le schede che ha generato vengono escluse dal ripasso. Ripristinando la fonte, le schede mantengono la cronologia e la pianificazione dei ripassi",
 	"flashcardReviewSuspend": "Sospendi",
 	"flashcardReviewBury": "Seppellisci",
 	"flashcardReviewRemoveCard": "Rimuovi scheda",

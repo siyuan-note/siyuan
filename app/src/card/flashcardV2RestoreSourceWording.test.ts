@@ -14,7 +14,8 @@ test("removing a source lists its cards and review counts before a single source
     const run = runInNewContext(transpileModule(`${snippet}\nconfirmFlashcardSourceRemoval;`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {
-        window: {siyuan: {languages: {flashcardDirectionForward: "Forward", flashcardDirectionReverse: "Reverse", flashcardReviews: "Reviews"}}},
+        window: {siyuan: {languages: {flashcardDirectionForward: "Forward", flashcardDirectionReverse: "Reverse",
+            flashcardReviews: "Reviews", flashcardRemoveSourceTip: "Restoring the source preserves the schedule"}}},
         escapeAttr: (text: string) => text,
         escapeHtml: (text: string) => text,
         flashcardV2SourceTypeLabels: () => ({qa: "Q&A"}),
@@ -32,6 +33,7 @@ test("removing a source lists its cards and review counts before a single source
     assert.equal(requests.length, 1);
     assert.equal(requests[0].data.query.root.field, "sourceID");
     assert.equal(requests[0].data.query.root.value, "source");
+    assert.match(dialog.text, /Restoring the source preserves the schedule/);
     assert.match(dialog.text, /Forward<\/span><span>Reviews 3/);
     assert.match(dialog.text, /Reverse<\/span><span>Reviews 8/);
     assert.equal(await dialog.confirm(), true);

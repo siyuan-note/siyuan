@@ -1500,7 +1500,7 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
         }
     }
 
-    if (event.key === "Escape" && !event.isComposing) {
+    if (event.key === "Escape" && !event.isComposing && event.keyCode !== 229) {
         if (formatPainter.deactivate()) {
             event.preventDefault();
             return;
@@ -1543,6 +1543,25 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
         }
 
         const topDialog = window.siyuan.dialogs[window.siyuan.dialogs.length - 1];
+        const reviewSurface = topDialog?.element.matches("[data-flashcard-v2-review]") ? topDialog.element :
+            !topDialog && (document.activeElement as HTMLElement)?.closest<HTMLElement>("[data-flashcard-v2-review]");
+        const sourceEditor = [...window.siyuan.blockPanels].reverse().find(panel =>
+            panel.element?.hasAttribute("data-flashcard-source-editor") &&
+            (panel.element.contains(document.activeElement) || reviewSurface && reviewSurface.contains(panel.targetElement)));
+        const inlineEditor = reviewSurface && reviewSurface.querySelector(".card__v2-session--editing");
+        const editingField = (event.target as HTMLElement)?.closest("[contenteditable=true], input, textarea");
+        if (editingField && topDialog?.element.matches("[data-flashcard-source-editor]")) { return; }
+        if (sourceEditor || inlineEditor) {
+            if (!event.repeat && !editingField) {
+                if (sourceEditor) {
+                    sourceEditor.destroy();
+                } else {
+                    inlineEditor.querySelector<HTMLButtonElement>('[data-type="resume-review"]')?.click();
+                }
+                event.preventDefault();
+            }
+            return;
+        }
         const fullscreenReview = (topDialog?.element || document).querySelector(".card__v2-session.fullscreen");
         if (fullscreenReview && !fullscreenReview.closest(".fn__none, [hidden]") &&
             !fullscreenReview.classList.contains("card__v2-session--editing")) {

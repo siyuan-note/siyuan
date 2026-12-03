@@ -9,7 +9,6 @@
 }
 
 .card__manage-toolbar-secondary,
-.card__manage-batch,
 .card__manage-search {
   display: flex;
   align-items: center;
@@ -21,10 +20,6 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   min-inline-size: 0;
-}
-
-.card__manage-batch {
-  flex-wrap: wrap;
 }
 
 .card__manage-search {

@@ -64,8 +64,8 @@ func TestAnkiSuperBlockDOMKeepsContainerAndFieldIDs(t *testing.T) {
 		fieldID     = "20260811000001-field00"
 	)
 	engine := util.NewLute()
-	fieldDOM := ankiSuperBlockDOM(fieldID, engine.Md2BlockDOM("Answer", false), "")
-	tree := engine.BlockDOM2Tree(ankiSuperBlockDOM(containerID, fieldDOM, ` custom-anki-note-id="1"`))
+	fieldDOM := ankiSuperBlockDOM(fieldID, "col", engine.Md2BlockDOM("Answer", false), "")
+	tree := engine.BlockDOM2Tree(ankiSuperBlockDOM(containerID, "row", fieldDOM, ` custom-anki-note-id="1"`))
 	container := treenode.GetNodeInTree(tree, containerID)
 	field := treenode.GetNodeInTree(tree, fieldID)
 	if container == nil || container.Type != ast.NodeSuperBlock || field == nil || field.Type != ast.NodeSuperBlock {
@@ -83,9 +83,9 @@ func TestAnkiDescendantRejectsSiblingContainer(t *testing.T) {
 		fieldID           = "20260811000002-field00"
 	)
 	engine := util.NewLute()
-	tree := engine.BlockDOM2Tree(ankiSuperBlockDOM(firstContainerID,
-		ankiSuperBlockDOM(fieldID, engine.Md2BlockDOM("Answer", false), ""), "") +
-		ankiSuperBlockDOM(secondContainerID, engine.Md2BlockDOM("Other", false), ""))
+	tree := engine.BlockDOM2Tree(ankiSuperBlockDOM(firstContainerID, "row",
+		ankiSuperBlockDOM(fieldID, "col", engine.Md2BlockDOM("Answer", false), ""), "") +
+		ankiSuperBlockDOM(secondContainerID, "row", engine.Md2BlockDOM("Other", false), ""))
 	first := treenode.GetNodeInTree(tree, firstContainerID)
 	second := treenode.GetNodeInTree(tree, secondContainerID)
 	field := treenode.GetNodeInTree(tree, fieldID)

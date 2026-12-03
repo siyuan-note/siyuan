@@ -63,8 +63,8 @@ export class FlashcardV2WeakCards {
     }
 
     cards(queue: Array<{card: {id: string, generationStatus: string, editLater?: IFlashcardV2EditLater},
-        sessionCard: {status: string}}>): string[] {
-        return queue.filter((item) => item.card.generationStatus === "active" && !item.card.editLater &&
+        sessionCard: {status: string}, reviewState: {suspended: boolean}}>): string[] {
+        return queue.filter((item) => item.card.generationStatus === "active" && !item.card.editLater && !item.reviewState.suspended &&
             item.sessionCard.status === "reviewed" && ["again", "hard"].includes(this.ratings.get(item.card.id)))
             .map((item) => item.card.id);
     }

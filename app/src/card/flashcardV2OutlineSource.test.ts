@@ -59,34 +59,63 @@ test("session outline opens one foreground source editor and refreshes on return
     }
 });
 
-test("source editor enables heading scroll only for explicit outline navigation and cleans up on close", () => {
+test("source editor opens distinct blocks in card order, saves them on close and scrolls only for outline navigation", async () => {
     const start = source.indexOf("export const openFlashcardV2SourceEditor =");
     const end = source.indexOf("export const openFlashcardV2ReviewSession", start);
     const script = compile(source.slice(start, end).replace("export const", "const") + "\nopenFlashcardV2SourceEditor;");
-    let dialogOptions: {destroyCallback: () => void};
+    let dialogOptions: {content: string, beforeClose: () => boolean, destroyCallback: () => void};
     let protyleOptions: {blockId: string, action: string[]};
     let destroyed = 0;
     let returned = 0;
+    const mounted: string[] = [];
+    const flushed: string[] = [];
+    let failSave = false;
     const open = runInNewContext(script, {
         window: {siyuan: {languages: {edit: "Edit"}}}, isMobile: () => false,
+        escapeHtml: String, registerEditorSave: () => ({dispose() {}}), showMessage() {},
+        bindFlashcardV2EditorSaveKey: () => () => {},
+        flushSecondaryEditorSave: async (editor: {id: string}) => {
+            if (failSave) { throw new Error("save failed"); }
+            flushed.push(editor.id);
+        },
         Constants: {CB_GET_ALL: "all", CB_GET_FOCUS: "focus", CB_GET_SCROLL: "scroll"},
         Dialog: class {
-            element = {querySelector: () => ({replaceChildren() {}}), querySelectorAll: (): never[] => []};
+            element = {dataset: {}, querySelectorAll: () => Array.from(dialogOptions.content.matchAll(/card__v2-source-editor-body/g), () => ({}))};
             constructor(options: typeof dialogOptions) { dialogOptions = options; }
+            destroy() { if (dialogOptions.beforeClose()) { dialogOptions.destroyCallback(); } }
         },
         Protyle: class {
-            constructor(_app: unknown, _element: unknown, options: typeof protyleOptions) { protyleOptions = options; }
+            id: string;
+            constructor(_app: unknown, _element: unknown, options: typeof protyleOptions) {
+                protyleOptions = options;
+                this.id = options.blockId;
+                mounted.push(this.id);
+            }
+            isUploading() { return false; }
             resize() {}
             destroy() { destroyed++; }
         },
-    }) as (app: unknown, blockID: string, callback: () => void, locate?: boolean) => void;
-    open({}, "ordinary", () => { returned++; });
+    }) as typeof import("./flashcardV2Session").openFlashcardV2SourceEditor;
+    open(null, "ordinary", () => { returned++; });
     assert.deepEqual(Array.from(protyleOptions.action), ["all"]);
     dialogOptions.destroyCallback();
-    open({}, "heading", () => { returned++; }, true);
+    open(null, "heading", () => { returned++; }, true);
     assert.equal(protyleOptions.blockId, "heading");
     assert.deepEqual(Array.from(protyleOptions.action), ["all", "focus", "scroll"]);
     dialogOptions.destroyCallback();
     assert.equal(destroyed, 2);
     assert.equal(returned, 2);
+    const ref = (id: string, sort: number) => ({entityType: "block" as const, entityID: id, role: "back", sort});
+    open(null, "q", () => { returned++; }, false, [ref("a", 2), ref("q", 1), ref("a", 3)]);
+    assert.deepEqual(mounted.slice(2), ["q", "a"]);
+    failSave = true;
+    dialogOptions.beforeClose();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(destroyed, 2);
+    failSave = false;
+    dialogOptions.beforeClose();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(flushed, ["q", "a"]);
+    assert.equal(returned, 3);
+    assert.equal(destroyed, 4);
 });

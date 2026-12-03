@@ -4,7 +4,7 @@ import {closeSettingsWindow} from "../config/setting/windowContext";
 /// #else
 import {reloadMobileUI} from "../mobile/util/reloadUI";
 /// #endif
-import {hideMessage, showMessage} from "../dialog/message";
+import {hideMessage, rememberSnapshotRollback, showMessage} from "../dialog/message";
 import {fetchPost} from "./fetch";
 import {isBrowser} from "./functions";
 import {applySettingTask} from "../config/setting/taskBlocker";
@@ -102,6 +102,7 @@ export const processMessage = (response: IWebSocketData) => {
         /// #if !MOBILE
         if (closeSettingsWindow()) return false;
         /// #endif
+        if (response.data?.snapshotRolledBack === true) rememberSnapshotRollback();
         /// #if MOBILE
         void reloadMobileUI(!!response.data?.resetScroll);
         /// #else

@@ -1,6 +1,8 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
+import {compile, Logger} from "sass";
+import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {runInNewContext} from "node:vm";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
@@ -12,7 +14,7 @@ const breadcrumbGlobals = {
     breadcrumbItemContents: (item: {name: string}) => item.name ?
         `<span class="protyle-breadcrumb__text">${escapeHtml(item.name)}</span>` : "<svg></svg>",
     closeFlashcardPathPanels() {},
-    escapeAriaLabel, escapeAttr,
+    escapeAriaLabel, escapeAttr, escapeHtml,
     window: {siyuan: {config: {editor: {}}, languages: {_kernel: {16: "Document"}}}},
 };
 
@@ -92,6 +94,10 @@ test("document flashcards prepend nonempty plain and rich titles without assigni
             content: {
                 querySelectorAll: () => [{dataset: {nodeId: "paragraph"}}],
                 querySelector: () => ({
+                    classList: {add: (name: string) => {
+                        assert.equal(name, "h1");
+                        template.innerHTML = template.innerHTML.replace("<div ", '<div class="h1" ');
+                    }},
                     removeAttribute: (attribute: string) => {
                         assert.equal(attribute, "data-node-id");
                         template.innerHTML = template.innerHTML.replace(' data-node-id="document"', "");
@@ -116,11 +122,11 @@ test("document flashcards prepend nonempty plain and rich titles without assigni
                 }} : {code: -1};
             },
         }, "loadFlashcardV2DOMs");
-        await loadDOMs({schema: {builtinType: "block-flashcard"}}, [{entityID: blockID}], (doms: Record<string, string>) => {
+        await loadDOMs({schema: {builtinType: "block-flashcard"}, card: {}}, [{entityID: blockID}], (doms: Record<string, string>) => {
             rendered = doms[blockID];
         });
         assert.equal(requested, true);
-        assert.equal(rendered, (current.title && !current.empty ? current.title.replace(' data-node-id="document"', "") : "") + body);
+        assert.equal(rendered, (current.title && !current.empty ? current.title.replace(' data-node-id="document"', "").replace("<div ", '<div class="h1" ') : "") + body);
     }
 });
 
@@ -212,25 +218,37 @@ test("practice replaces a mounted session without closing its tab or leaving abo
         "cleanup-second", "remove-surface"]);
 });
 
-test("mobile review keeps progress in the header and actions above the footer", () => {
+test("mobile and desktop review group marks, management and scheduling controls", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const flashcardSessionTitle =");
     const end = source.indexOf("const renderFlashcardV2Card =", start);
     const render = runInNewContext(transpileModule(`${source.slice(start, end)}
         ({mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
-    }).outputText, {escapeHtml, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
-        flashcardV2DisclosureIcon: "<svg></svg>", window: {siyuan: {languages: {breadcrumb: "Breadcrumb"}}}});
+    }).outputText, {escapeHtml, escapeAriaLabel, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
+        window: {siyuan: {languages: {breadcrumb: "Breadcrumb"}}}});
+    assert.match(render.desktop, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
+    assert.match(render.desktop, /card__v2-session-heading">\s*<span data-flashcard-title[\s\S]*?<\/span>\s*<button data-flashcard-count><\/button>\s*<\/div>\s*<div data-flashcard-marks/);
     for (const markup of [render.mobile, render.desktop]) {
-        assert.match(markup, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
         assert.match(markup, /data-flashcard-front[\s\S]*class="fn__none" data-flashcard-inline-editor/);
         assert.match(markup, /data-flashcard-inline-actions[^>]*fn__none[^>]*>\s*<button data-type="resume-review"/);
     }
-    assert.match(render.desktop, /data-flashcard-count[\s\S]*data-type="flag"[\s\S]*card__v2-session-body/);
-    assert.doesNotMatch(render.desktop, /data-flashcard-mobile-actions|<details/);
-    assert.match(render.mobile, /<details[^>]+hidden>\s*<summary[^>]*><svg><\/svg>Breadcrumb<\/summary>\s*<div data-flashcard-path class="protyle-breadcrumb__bar">/);
-    assert.doesNotMatch(render.mobile.slice(0, render.mobile.indexOf("card__v2-session-body")), /data-type="flag"/);
-    assert.match(render.mobile, /data-flashcard-mobile-actions[\s\S]*data-type="flag"[^>]*block__icon--touch block__icon--large[\s\S]*data-type="more"[\s\S]*card__v2-session-footer/);
+    for (const markup of [render.mobile, render.desktop]) {
+        const header = markup.slice(0, markup.indexOf("card__v2-session-breadcrumb"));
+        assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-toolbar/);
+        assert.match(header, /data-flashcard-toolbar[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
+        const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
+        assert.match(footer, /data-flashcard-action="ratings"[\s\S]*data-type="study-later"[\s\S]*data-type="schedule"/);
+        assert.equal(footer.indexOf('data-type="undo-review"') < footer.indexOf('data-flashcard-action="ratings"'), markup === render.desktop);
+        assert.doesNotMatch(markup, /data-type="skip"/);
+    }
+    assert.match(render.desktop, /data-type="more"[\s\S]*data-type="review-placement"[^>]*aria-haspopup="menu"[\s\S]*data-type="review-fullscreen"/);
+    assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
+    assert.doesNotMatch(render.desktop, /<details/);
+    assert.match(render.mobile, /data-type="review-info"[^>]*aria-expanded="false"[\s\S]*data-flashcard-marks/);
+    assert.match(render.mobile, /data-flashcard-info[^>]*hidden>[\s\S]*data-flashcard-count[\s\S]*data-flashcard-path/);
+    assert.doesNotMatch(render.mobile, /#iconRiffCard/);
+    assert.match(render.mobile, /data-type="flag"[^>]*block__icon--touch block__icon--large/);
 
     const sheet = {initiallyExpanded: true};
     const create = loadSurface({AdaptiveDialog: class {
@@ -240,6 +258,85 @@ test("mobile review keeps progress in the header and actions above the footer", 
         }
     }});
     assert.ok(create({mobileSheet: sheet}).element);
+});
+
+test("mobile review keeps its toolbar in one row and its ratings above separate queue controls", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const counterSource = transpileModule(readFileSync("src/card/flashcardV2ReviewCounter.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    const counter = runInNewContext(counterSource + "\nexports;", {exports: {}, require: () => ({escapeAttr}),
+        window: {siyuan: {languages: {flashcardSessionProgress: "Review progress"}}}});
+    const render = loadSurface({...breadcrumbGlobals, flashcardSessionTitle: () => "", flashcardV2ReviewCounterHTML: counter.flashcardV2ReviewCounterHTML,
+        window: {speechSynthesis: {}, siyuan: {languages: JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"))}}}, "sessionContent");
+    const css = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (data, desktopStyles) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        for (const width of [850, 320, 375, 430]) {
+            const mobile = width < 850;
+            style.textContent = (width === 320 ? data.dark : data.light) + (mobile ? data.mobileStyles : desktopStyles);
+            document.body.style.setProperty("--b3-font-size", width === 430 ? "20px" : "16px");
+            document.body.classList.toggle("mobile-bottom-sheet-dialog", mobile);
+            document.body.innerHTML = mobile ? data.mobile : data.desktop;
+            const surface = document.querySelector<HTMLElement>(".card__v2-session");
+            surface.style.width = width + "px";
+            const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
+            if (mobile) {
+                const exports = {} as typeof import("./flashcardV2ReviewCounter");
+                new Function("exports", "require", data.counterSource)(exports, () => ({escapeHtml: String}));
+                Object.assign(window, {siyuan: {languages: {flashcardNewCard: "New", flashcardReviewCard: "Review"}}});
+                const bound = exports.bindFlashcardV2ReviewCounter(surface, true, () => undefined);
+                const panel = surface.querySelector<HTMLElement>("[data-flashcard-info]");
+                const toggle = header.querySelector<HTMLButtonElement>('[data-type="review-info"]');
+                if (!panel.hidden) { throw Error("Progress should start collapsed"); }
+                toggle.click();
+                bound.update({newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4}} as Parameters<typeof bound.update>[0]);
+                if (panel.hidden || toggle.getAttribute("aria-expanded") !== "true" || !panel.textContent.includes("New 1 / 3") ||
+                    !panel.textContent.includes("Review 2 / 4")) { throw Error("Expanded progress"); }
+                toggle.click();
+                if (!panel.hidden || toggle.getAttribute("aria-expanded") !== "false") { throw Error("Collapse progress"); }
+                bound.destroy();
+            }
+            if (mobile && (header.scrollWidth > width || ![...header.querySelectorAll("button")].every(button =>
+                Math.abs(button.getBoundingClientRect().top - header.querySelector("button").getBoundingClientRect().top) <= 1))) {
+                throw Error("Toolbar overflow at " + width);
+            }
+            surface.querySelectorAll("[data-rating-interval]").forEach(item => { item.textContent = "10 分钟"; });
+            let actionBottom: number;
+            const undo = surface.querySelector<HTMLButtonElement>("[data-flashcard-undo]");
+            const later = surface.querySelector<HTMLButtonElement>('[data-type="study-later"]');
+            const schedule = surface.querySelector('[data-type="schedule"]');
+            undo.classList.remove("fn__none");
+            later.disabled = false;
+            for (const revealed of [false, true]) {
+                surface.querySelector('[data-flashcard-action="reveal"]').classList.toggle("fn__none", revealed);
+                surface.querySelector('[data-flashcard-action="ratings"]').classList.toggle("fn__none", !revealed);
+                if (mobile) {
+                    const buttons = [...surface.querySelectorAll<HTMLButtonElement>(revealed ? "[data-rating]" : '[data-type="show"]')];
+                    const rects = buttons.map(button => button.getBoundingClientRect());
+                    const first = rects[0];
+                    const last = rects[rects.length - 1];
+                    if (last.right - first.left < width - 20 || rects.some(rect =>
+                        Math.abs(rect.width - first.width) > 1 || rect.top !== first.top)) { throw Error("Rating columns at " + width); }
+                    if (actionBottom !== undefined && Math.abs(first.bottom - actionBottom) > 1) { throw Error("Footer shifted at " + width); }
+                    actionBottom = first.bottom;
+                    if (later.getBoundingClientRect().top < first.bottom) { throw Error("Queue controls overlap ratings"); }
+                }
+                const left = undo.getBoundingClientRect();
+                const right = later.getBoundingClientRect();
+                if (right.width < 44 || Math.abs(right.height - left.height) > 1 || right.height < 40 ||
+                    right.right > schedule.getBoundingClientRect().left + 1) { throw Error("Queue action hit area"); }
+                for (const y of [right.top + 3, right.bottom - 3]) {
+                    if (!later.contains(document.elementFromPoint(right.left + 3, y))) { throw Error("Queue action hit test"); }
+                }
+            }
+        }
+        return "Layout verified";
+    }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile"), counterSource,
+        dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
+        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"));
+    assert.match(result, /Layout verified/);
 });
 
 test("review and preview use editor breadcrumbs and open visible entries before the answer is shown", () => {
@@ -259,8 +356,7 @@ test("review and preview use editor breadcrumbs and open visible entries before 
     let breadcrumb: (response: {data: {id: string, name: string}[]}) => void;
     let writes = 0;
     let html = "";
-    const disclosure = {tagName: "DETAILS", hidden: true};
-    const path = {parentElement: disclosure, get innerHTML() { return html; }, set innerHTML(value: string) { html = value; writes++; }};
+    const path = {get innerHTML() { return html; }, set innerHTML(value: string) { html = value; writes++; }};
     const unlock = runInNewContext(script, {
         model: {source: {sourceType: "block"}, template: {contextPolicy: {type: "block"}}},
         body: {insertAdjacentHTML: () => assert.fail("breadcrumb must stay in its own row")},
@@ -272,12 +368,11 @@ test("review and preview use editor breadcrumbs and open visible entries before 
             breadcrumb = callback;
         },
     });
-    assert.equal(disclosure.hidden, true);
+    assert.equal(path.innerHTML, "");
     breadcrumb({data: [{id: "answer", name: "Hidden answer"}, {id: "source", name: "Question"}]});
-    assert.equal(disclosure.hidden, true, "a path consisting entirely of concealed text has no disclosure");
+    assert.equal(path.innerHTML, "", "a fully concealed path stays empty");
     breadcrumb({data: [{id: "doc", name: "Notebook"}, {id: "answer", name: "Hidden answer"},
         {id: "parent", name: " Topic "}, {id: "source", name: "Question"}]});
-    assert.equal(disclosure.hidden, false);
     assert.match(path.innerHTML, /data-id="doc"[^>]*>[\s\S]*Notebook[\s\S]*protyle-breadcrumb__arrow[\s\S]*data-id="parent"[^>]*>[\s\S]*Topic/);
     assert.doesNotMatch(path.innerHTML, /Hidden answer|data-popover-readonly/);
     unlock();
@@ -291,7 +386,7 @@ test("review and preview use editor breadcrumbs and open visible entries before 
     assert.doesNotMatch(path.innerHTML, /Obsolete/);
 });
 
-test("a document flashcard keeps its root entry with or without a title and retains its node when revealed", () => {
+test("a document flashcard labels its root even when the breadcrumb response omits its name", () => {
     for (const name of ["Notes <example>", ""]) {
         let writes = 0;
         let html = "";
@@ -301,10 +396,58 @@ test("a document flashcard keeps its root entry with or without a title and reta
                 loaded({data: [{id: "document", type: "NodeDocument", name}]})}, "renderFlashcardV2Context");
         const unlock = render({source: {sourceType: "block"}, template: {}}, "document", [], [], {}, {}, path, () => true);
         assert.match(path.innerHTML, name ? /data-id="document"><span[^>]*>Notes &lt;example/ :
-            /data-id="document" aria-label="Document"><svg>/);
+            /data-id="document"><span[^>]*>Document<\/span>/);
         unlock();
         assert.equal(writes, 1);
     }
+});
+
+test("review breadcrumbs hide unnamed first-leaf duplicates and short answers while retaining named or later-item context", () => {
+    const node = (id: string, type: string, name = "") => ({
+        dataset: {nodeId: id, type}, getAttribute: () => name, contains: () => true,
+    });
+    const contents = {
+        duplicate: [node("duplicate", "NodeListItem"), node("quote", "NodeBlockquote"), node("front", "NodeParagraph")],
+        answerParent: [node("answerParent", "NodeMindmapItem"), node("answer", "NodeParagraph")],
+        named: [node("named", "NodeListItem", "Custom name"), node("front", "NodeParagraph")],
+        later: [node("later", "NodeListItem"), node("earlier", "NodeParagraph"), node("front", "NodeParagraph")],
+    };
+    const entry = (id: string, type: string, name: string) => ({id, type, name});
+    const breadcrumb = [
+        entry("doc", "NodeDocument", "Notebook"), entry("tabs", "NodeTabs", "All tab content"),
+        entry("tab", "NodeTabItem", "Important topic"), entry("duplicate", "NodeListItem", "Image OCR"),
+        entry("answerParent", "NodeMindmapItem", "27"), entry("answer", "NodeParagraph", "27"),
+        entry("named", "NodeListItem", "Custom name"), entry("later", "NodeListItem", "Earlier note"),
+    ];
+    const seen: string[] = [];
+    const path = {innerHTML: ""};
+    const render = loadSurface({
+        ...breadcrumbGlobals, flashcardV2PlainText: (value: string) => value.toLowerCase(),
+        document: {createElement: () => {
+            const template = {innerHTML: ""};
+            return {...template, content: {querySelectorAll: () => contents[template.innerHTML as keyof typeof contents] || []},
+                set innerHTML(value: string) { template.innerHTML = value; }};
+        }},
+        fetchPost: (url: string, request: {id?: string, ids?: string[], excludeTypes?: string[]}, loaded: (data: unknown) => void) => {
+            seen.push(url);
+            if (url.endsWith("Breadcrumb")) {
+                assert.equal(request.id, "front");
+                assert.deepEqual(Array.from(request.excludeTypes), []);
+                loaded({data: breadcrumb});
+            } else {
+                assert.deepEqual(Array.from(request.ids), ["duplicate", "answerParent", "named", "later"]);
+                loaded({data: Object.fromEntries(request.ids.map(id => [id, id]))});
+            }
+        },
+    }, "renderFlashcardV2Context");
+    const unlock = render({source: {sourceType: "qa"}, template: {contextPolicy: {breadcrumb: true, documentTitle: true}}},
+        "front", [{entityID: "answer"}], [], {answer: "27"}, {}, path, () => true);
+    assert.equal(seen.length, 2);
+    assert.match(path.innerHTML, /Important topic[\s\S]*Custom name[\s\S]*Earlier note/);
+    assert.doesNotMatch(path.innerHTML, /All tab content|Image OCR|>27</);
+    unlock();
+    assert.match(path.innerHTML, />27</);
+    assert.doesNotMatch(path.innerHTML, /All tab content|Image OCR/);
 });
 
 test("operable breadcrumb entries use the platform reference surface and reject obsolete anchors", () => {
@@ -348,12 +491,11 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     const markup = source.slice(source.indexOf("const flashcardSessionTitle ="), source.indexOf("const renderFlashcardV2Card ="));
     const script = transpileModule(`${markup}\nsessionContent();`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const html = runInNewContext(script, {
-        flashcardV2ReviewCounterHTML: () => "", escapeHtml,
+        flashcardV2ReviewCounterHTML: () => "", escapeHtml, escapeAriaLabel,
         window: {speechSynthesis: {}, siyuan: {languages: {flashcardFlag: "Flag", skip: "Skip"}}},
     }) as string;
-    const toolbar = html.slice(html.indexOf("data-flashcard-toolbar"), html.indexOf("card__v2-session-body"));
+    const toolbar = html.slice(html.indexOf("data-flashcard-marks"), html.indexOf("card__v2-session-body"));
     assert.match(toolbar, /<button data-type="flag"[^>]*block__icon--show[^>]*aria-label="Flag" aria-haspopup="menu"/);
-    assert.match(toolbar, /<button data-type="skip"[^>]*block__icon--show[^>]*aria-label="Skip"/);
     for (const action of ["read-aloud", "edit-source", "more"]) {
         assert.match(toolbar, new RegExp(`<button data-type="${action}" class="block__icon block__icon--show ariaLabel`));
     }
@@ -362,7 +504,7 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     assert.match(html, /class="card__v2-session-footer">\s*<button data-flashcard-undo data-type="undo-review"[^>]*fn__none[^>]*>[\s\S]*#iconLeft[\s\S]*data-flashcard-action="reveal"[\s\S]*data-flashcard-action="ratings"/);
     assert.equal(html.match(/data-type="undo-review"/g)?.length, 1);
     const withoutSpeech = runInNewContext(script,
-        {flashcardV2ReviewCounterHTML: () => "", escapeHtml, window: {siyuan: {languages: {}}}});
+        {flashcardV2ReviewCounterHTML: () => "", escapeHtml, escapeAriaLabel, window: {siyuan: {languages: {}}}});
     assert.match(withoutSpeech, /<button data-type="read-aloud"[^>]*class="[^"]*fn__none/);
     for (const rating of ["again", "hard", "good", "easy"]) {
         assert.match(html, new RegExp(`<button data-rating="${rating}"[^\\n]*<span class="card__v2-rating-label">[^<]*</span><span[^>]*data-rating-interval[^>]*></span></button>`));
@@ -406,10 +548,11 @@ test("Escape prioritizes a dialog or source panel before leaving review fullscre
         const toggle = {click: () => { fullscreen = false; results.push("fullscreen"); }, focus: () => results.push("focus")};
         const surface = {closest: (): null => null, classList: {contains: () => false}, querySelector: () => toggle, contains: () => true};
         const querySelector = () => fullscreen ? surface : null;
-        const dialogs: {element: {querySelector: () => typeof surface | null}, destroy: () => void}[] =
-            mode === "dialog" ? [{element: {querySelector}, destroy: () => { results.push("review"); }}] : [];
-        const panels = [{targetElement: {}, element: {getAttribute: () => "false"}, destroy: () => { panels.pop(); results.push("panel"); }}];
-        dialogs.push({element: {querySelector: () => null}, destroy: () => { dialogs.pop(); results.push("popup"); }});
+        const dialogs: {element: {querySelector: () => typeof surface | null, matches: () => boolean}, destroy: () => void}[] =
+            mode === "dialog" ? [{element: {querySelector, matches: () => false}, destroy: () => { results.push("review"); }}] : [];
+        const panels = [{targetElement: {}, element: {getAttribute: () => "false", hasAttribute: () => false},
+            destroy: () => { panels.pop(); results.push("panel"); }}];
+        dialogs.push({element: {querySelector: () => null, matches: () => false}, destroy: () => { dialogs.pop(); results.push("popup"); }});
         const escape = runInNewContext(dispatch, {window: {siyuan: {dialogs, blockPanels: panels}}, document: {querySelector}});
         const event = {repeat: false, preventDefault() {}};
         escape(event);
@@ -419,6 +562,62 @@ test("Escape prioritizes a dialog or source panel before leaving review fullscre
         escape(event);
         assert.deepEqual(results, ["popup", "panel", "fullscreen", "focus", ...(mode === "dialog" ? ["review"] : [])]);
     }
+});
+
+test("Escape exits the active review editor and leaves content-editing keys to the editor", () => {
+    const source = readFileSync("src/boot/globalEvent/keydown.ts", "utf8");
+    const start = source.indexOf("const topDialog = window.siyuan.dialogs");
+    const dispatch = transpileModule("(event => {\n" + source.slice(start, source.indexOf("// remove blockpopover", start)) + "})",
+        {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    for (const editing of ["inline", "panel"]) {
+        const results: string[] = [];
+        const control = {click: () => results.push("inline")};
+        const review = {matches: () => true, contains: () => true,
+            querySelector: () => editing === "inline" ? {querySelector: () => control} : undefined};
+        const dialogs = [{element: review, destroy: () => { results.push("review"); }}];
+        const blockPanels = editing === "panel" ? [{element: {hasAttribute: () => true, contains: () => true},
+            destroy: () => { results.push("panel"); }}] : [];
+        const escape = runInNewContext(dispatch, {window: {siyuan: {dialogs, blockPanels}}, document: {activeElement: {}}});
+        const event = {repeat: false, target: {closest: () => true}, preventDefault() {}};
+        escape(event);
+        assert.deepEqual(results, []);
+        escape({...event, target: {closest: () => false}});
+        assert.deepEqual(results, [editing]);
+    }
+});
+
+test("the save shortcut uses the primary modifier and yields to composition or a child editor", () => {
+    const source = readFileSync("src/card/flashcardV2Form.ts", "utf8");
+    const start = source.indexOf("export const bindFlashcardV2EditorSaveKey =");
+    const code = transpileModule(source.slice(start, source.indexOf("export const createFlashcardV2DisclosureTitle", start))
+        .replace("export const", "const") + "\nbindFlashcardV2EditorSaveKey(element, save);",
+    {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    let eventHandler: (event: object) => void;
+    let saves = 0;
+    let child = false;
+    const element = {
+        addEventListener: (_event: string, listener: typeof eventHandler, capture: boolean) => {
+            assert.equal(capture, true);
+            eventHandler = listener;
+        },
+        removeEventListener: () => { eventHandler = undefined; },
+    };
+    const release = runInNewContext(code, {element, save: () => saves++,
+        window: {siyuan: {}}, document: {querySelector: () => child}});
+    const plain = {key: "Enter", repeat: false, ctrlKey: false, metaKey: false, preventDefault() {}, stopPropagation() {}};
+    eventHandler(plain);
+    eventHandler({...plain, ctrlKey: true, isComposing: true});
+    eventHandler({...plain, ctrlKey: true, keyCode: 229});
+    eventHandler({...plain, ctrlKey: true, shiftKey: true});
+    child = true;
+    eventHandler({...plain, ctrlKey: true});
+    assert.equal(saves, 0);
+    child = false;
+    eventHandler({...plain, ctrlKey: true});
+    eventHandler({...plain, metaKey: true});
+    assert.equal(saves, 2);
+    release();
+    assert.equal(eventHandler, undefined);
 });
 
 test("clicking the review surface dismisses the source editor only after saving", async () => {
@@ -523,10 +722,12 @@ test("real waiting completion chain clears the previous locate target and invali
             options: {reviewMode: "normal"},
             requestPending: false, waitingTimer: undefined, lastReview: undefined,
             dialog: {element}, setFlashcardLocateBlockID, revealController: undefined,
+            surface: {classList: {add: (name: string) => completionClasses.add(name)}},
             outline: {update: () => { outlineResets++; }}, clearWaiting: () => { waitingClears++; },
             closeFlashcardPathPanels() {},
             setReviewActionsEnabled: () => {}, reviewProgress: () => ({}), reviewCounter: {update: () => {}},
             sessionCompletionContent: () => "Completed", weakCards: {cards: (): unknown[] => []},
+            updatePendingEditCount: () => {},
             nextCard: () => assert.fail("not due yet"), Date: {now: () => 1000},
             window: {setInterval: () => 1, siyuan: {languages: {
                 flashcardFinishSession: "Finish", loading: "Loading", flashcardWaitingDue: "Next in ${time}",
@@ -537,6 +738,7 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.equal(isCurrentFlashcardLocateTarget(element, previousBlock, element), false);
         assert.equal(outlineResets, 1);
         assert.equal(waitingClears, 1);
+        assert.ok(completionClasses.has("card__v2-session--complete"));
         assert.ok(completionClasses.has("card__v2-session-content--complete"));
         assert.equal(globals.renderGeneration, 8);
         assert.equal(globals.completedPending, false);

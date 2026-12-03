@@ -647,7 +647,37 @@ test("slash card commands ask before splitting and directly handle empty paragra
     });
 });
 
-const imageAndBadgeCase = async (imageSource: string, badgeSource: string, authoringSource: string) => {
+const mountBadgeMenu = (source: string) => {
+    const element = document.createElement("div");
+    element.classList.add("fn__none");
+    document.body.appendChild(element);
+    const menu = {
+        element,
+        data: undefined as Element,
+        addItem: (item: IMenu) => {
+            const button = document.createElement("button");
+            button.textContent = item.label;
+            element.appendChild(button);
+            return button;
+        },
+        popup: () => element.classList.remove("fn__none"),
+        remove: () => {
+            element.replaceChildren();
+            element.classList.add("fn__none");
+            menu.data = undefined;
+        },
+        resetPosition: () => {},
+    };
+    window.siyuan.menus = {menu} as unknown as typeof window.siyuan.menus;
+    const exports = {};
+    new Function("exports", source)(exports);
+    return exports;
+};
+
+const badgeMenuArgument = "(" + mountBadgeMenu.toString() + ")(" + JSON.stringify(authoringSource("../menus/menuToggle.ts")) + ")";
+
+const imageAndBadgeCase = async (imageSource: string, badgeSource: string, authoringSource: string, menuToggle: object) => {
+    const pending: Array<(items: IMenu[]) => void> = [];
     const root = document.createElement("div");
     root.className = "protyle";
     root.innerHTML = '<div class="protyle-wysiwyg"></div>';
@@ -738,8 +768,11 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
         "../util/imageURL": {isBrowserRenderableImagePath: () => true},
         "../util/pathName": {isEncryptedBox: (box: string) => box === "encrypted"},
         "./flashcardV2ImageEntry": {createFlashcardFromImage: (image: HTMLImageElement) => opened.push(image.dataset.src)},
-        "./flashcardV2": {openFlashcardV2BadgeMenu: (_anchor: Element, blocks: ReadonlyMap<string, Element>, writable: boolean) =>
-            menus.push([[...blocks.keys()], writable])},
+        "../menus/menuToggle": menuToggle,
+        "./flashcardV2": {getFlashcardV2BadgeMenuItems: (blocks: ReadonlyMap<string, Element>, writable: boolean) => {
+            menus.push([[...blocks.keys()], writable]);
+            return new Promise<IMenu[]>(resolve => pending.push(resolve));
+        }},
     };
     const imageModule = {};
     const badgeModule = {};
@@ -841,12 +874,25 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     const badges = editor.querySelectorAll<HTMLElement>("[data-flashcard-badge]");
     const badgeCount = badges.length;
     editor.addEventListener("click", event => handleFlashcardV2Badge(event, protyle));
+    const menu = window.siyuan.menus.menu.element;
+    badges[0].click();
+    const immediate = menu.textContent;
+    await new Promise(resolve => setTimeout(resolve, 0));
+    badges[0].click();
+    const dismissed = menu.classList.contains("fn__none");
     badges[0].click();
     await new Promise(resolve => setTimeout(resolve, 0));
+    pending[0]([{label: "Stale"}]);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const afterStaleResult = menu.textContent;
+    pending[1]([{label: "Preview"}]);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const loaded = menu.textContent;
     imageBlock.dataset.flashcardSource = "false";
     renderFlashcardV2Badge(imageBlock);
     return {
-        uploads, uploadSources, messages, opened, undos, menus, badgeCount, transactionSelections, unrelatedSelectionPreserved,
+        uploads, uploadSources, messages, opened, undos, menus, immediate, dismissed, afterStaleResult, loaded, badgeCount,
+        transactionSelections, unrelatedSelectionPreserved,
         remainingBadges: editor.querySelectorAll("[data-flashcard-badge]").length,
         original: editor.firstElementChild.textContent, stale: cancel.textContent,
         image: imageBlock.querySelector("img").dataset.src,
@@ -860,14 +906,15 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
 
 test("image slash upload preserves surrounding text and its document, and the source badge addresses that block", async () => {
     const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:{flashcardImageUploadHint:'image-only'," +
-        "uploadInsertTargetUnavailable:'stale-target',riffCard:'Cards'}};(" + imageAndBadgeCase.toString() + ")(" +
+        "uploadInsertTargetUnavailable:'stale-target',riffCard:'Cards',loading:'Loading...'}};(" + imageAndBadgeCase.toString() + ")(" +
         JSON.stringify(authoringSource("flashcardV2ImageUpload.ts")) + "," +
         JSON.stringify(authoringSource("flashcardV2Badge.ts")) + "," +
-        JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + ");");
+        JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," + badgeMenuArgument + ");");
     assert.deepEqual(result, {
         uploads: 5, uploadSources: ["drop", "drop", "file-picker", "paste", "drop"], messages: ["image-only", "stale-target"],
         opened: ["assets/diagram.png", "assets/diagram.png", "assets/diagram.png"],
-        undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [[["image-block"], true]],
+        undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [[["image-block"], true], [["image-block"], true]],
+        immediate: "Loading...", dismissed: true, afterStaleResult: "Loading...", loaded: "Preview",
         badgeCount: 1, remainingBadges: 0, transactionSelections: [null, "unrelated", null], unrelatedSelectionPreserved: true,
         original: "Keep  the text", stale: "/image", image: "assets/diagram.png", blankImage: "assets/diagram.png",
         pastedImage: "assets/diagram.png", pastePrevented: true,
@@ -877,7 +924,7 @@ test("image slash upload preserves surrounding text and its document, and the so
     });
 });
 
-const overlappingBadgeCase = async (badgeSource: string, css: string) => {
+const overlappingBadgeCase = async (badgeSource: string, css: string, menuToggle: object) => {
     const style = document.createElement("style");
     style.textContent = css;
     document.head.appendChild(style);
@@ -903,8 +950,11 @@ const overlappingBadgeCase = async (badgeSource: string, css: string) => {
     const modules = {
         "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source"}},
         "../util/pathName": {isEncryptedBox: () => false},
-        "./flashcardV2": {openFlashcardV2BadgeMenu: (_anchor: Element, blocks: ReadonlyMap<string, Element>) =>
-            menus.push([...blocks.keys()])},
+        "../menus/menuToggle": menuToggle,
+        "./flashcardV2": {getFlashcardV2BadgeMenuItems: (blocks: ReadonlyMap<string, Element>) => {
+            menus.push([...blocks.keys()]);
+            return [{label: "Preview"}];
+        }},
     };
     const exports = {};
     new Function("exports", "require", badgeSource)(exports, (name: keyof typeof modules) => modules[name]);
@@ -970,7 +1020,8 @@ test("overlapping list badges expose one hit target and keep other rows independ
         "src/assets/scss/business/_block.scss"].map(path => compile(path).css).join("\n");
     const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:" +
         "{riffCard:'Cards',flashcardBadgeBlockCount:'Card sources on ${count} blocks'}};(" +
-        overlappingBadgeCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + "," + JSON.stringify(css) + ");");
+        overlappingBadgeCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + "," +
+        JSON.stringify(css) + "," + badgeMenuArgument + ");");
     assert.deepEqual(result, {
         merged: [["Card sources on 2 blocks", "2"], ["Cards", ""]], split: [["Cards", ""], ["Cards", ""]],
         mergedWithItem: [["Card sources on 2 blocks", "2"], ["Cards", ""]], remaining: [["Cards", ""], ["Cards", ""]],

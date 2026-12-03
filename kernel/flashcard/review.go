@@ -219,8 +219,7 @@ func (store *Store) ReviewCard(ctx context.Context, request ReviewRequest) (Revi
 		}
 		stateRevisionID := OperationRevisionID(request.OperationID, EntityReviewState, card.ID)
 		after.StateRevisionID = stateRevisionID
-		if preset.LeechThreshold > 0 && int(after.Lapses) >= preset.LeechThreshold &&
-			(preset.LeechAction == "suspend" || preset.LeechAction == "tagAndSuspend") {
+		if suspendLeech(request.Rating, after.Lapses, preset) {
 			after.Suspended = true
 		}
 		updatedState := ReviewState{CardID: card.ID, ReviewStateSnapshot: after}
@@ -281,6 +280,11 @@ func (store *Store) ReviewCard(ctx context.Context, request ReviewRequest) (Revi
 	result.Event = event
 	sort.Strings(result.SkippedSessionCardIDs)
 	return result, nil
+}
+
+func suspendLeech(rating ReviewRating, lapses uint64, preset SchedulerPreset) bool {
+	return rating == ReviewAgain && preset.LeechThreshold > 0 && lapses >= uint64(preset.LeechThreshold) &&
+		(preset.LeechAction == "suspend" || preset.LeechAction == "tagAndSuspend")
 }
 
 func (store *Store) skipBuriedSessionSiblings(ctx context.Context, request ReviewRequest,

@@ -9,7 +9,7 @@ import {priorityLabel, reviewStateLabel} from "./flashcardV2Study";
 type QueueProgress = ReturnType<typeof flashcardV2QueueBreakdown>;
 
 export const flashcardV2ReviewCounterHTML = (mobile: boolean) => `<button type="button" data-flashcard-counter class="b3-button b3-button--text card__v2-queue-counter" ${mobile ? 'aria-haspopup="dialog"' : 'aria-pressed="false"'} aria-label="${escapeAttr(window.siyuan.languages.flashcardSessionProgress)}">
-<svg aria-hidden="true"><use xlink:href="#iconInfo"></use></svg><span data-flashcard-count></span></button>`;
+${mobile ? "" : '<svg aria-hidden="true"><use xlink:href="#iconInfo"></use></svg>'}<span data-flashcard-count></span></button>`;
 
 const reviewDetailsHTML = (progress: QueueProgress, priority?: string) => {
     const lang = window.siyuan.languages;
@@ -31,6 +31,14 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
     const count = button.querySelector<HTMLElement>("[data-flashcard-count]");
     const listeners = new AbortController();
     const options = {signal: listeners.signal};
+    if (mobile) {
+        const toggle = root.querySelector<HTMLButtonElement>('[data-type="review-info"]');
+        const panel = root.querySelector<HTMLElement>("[data-flashcard-info]");
+        toggle.addEventListener("click", () => {
+            panel.hidden = !panel.hidden;
+            toggle.setAttribute("aria-expanded", String(!panel.hidden));
+        }, options);
+    }
     let progress: QueueProgress;
     let priority: string;
     let priorityCardID: string;
@@ -76,10 +84,12 @@ export const bindFlashcardV2ReviewCounter = (root: HTMLElement, mobile: boolean,
     const update = (value: QueueProgress) => {
         progress = value;
         const {newCards, oldCards} = progress;
-        count.innerHTML = `<span class="ft__error">${newCards.position}</span> / <span class="ft__primary">${newCards.total}</span> + ` +
-            `<span class="ft__error">${oldCards.position}</span> / <span class="ft__success">${oldCards.total}</span>`;
-        count.classList.toggle("fn__none", hidden);
         const lang = window.siyuan.languages;
+        const newCount = `<span class="ft__error">${newCards.position}</span> / <span class="ft__primary">${newCards.total}</span>`;
+        const oldCount = `<span class="ft__error">${oldCards.position}</span> / <span class="ft__success">${oldCards.total}</span>`;
+        count.innerHTML = mobile ? `<span>${escapeHtml(lang.flashcardNewCard)} ${newCount}</span> <span>${escapeHtml(lang.flashcardReviewCard)} ${oldCount}</span>` :
+            newCount + " + " + oldCount;
+        count.classList.toggle("fn__none", hidden);
         button.setAttribute("aria-label", mobile ? lang.flashcardSessionProgress :
             (hidden ? lang.flashcardShowSessionCount : lang.flashcardHideSessionCount));
         button.setAttribute("aria-description", hidden ? "" :

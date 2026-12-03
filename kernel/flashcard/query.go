@@ -88,6 +88,7 @@ var queryFieldComparators = map[string]map[QueryComparator]struct{}{
 	"priority":         comparatorSet(QueryEqual, QueryNotEqual, QueryIn, QueryNotIn, QueryExists),
 	"presetID":         comparatorSet(QueryEqual, QueryNotEqual, QueryIn, QueryNotIn, QueryExists),
 	"blockID":          comparatorSet(QueryEqual, QueryNotEqual, QueryIn, QueryNotIn),
+	"primaryBlockID":   comparatorSet(QueryEqual, QueryNotEqual, QueryIn, QueryNotIn),
 	"notebookID":       comparatorSet(QueryEqual, QueryNotEqual, QueryIn, QueryNotIn),
 	"rootID":           comparatorSet(QueryEqual, QueryNotEqual, QueryIn, QueryNotIn),
 	"path":             comparatorSet(QueryEqual, QueryNotEqual, QueryContains, QueryStartsWith),

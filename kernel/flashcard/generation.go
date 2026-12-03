@@ -35,6 +35,7 @@ type GenerationRule struct {
 
 // ClozeGenerationConfig 保存稳定挖空、分组和组合变体。
 type ClozeGenerationConfig struct {
+	MarkReview *MarkReview      `json:"markReview,omitempty"`
 	Occlusions []ClozeOcclusion `json:"occlusions"`
 	Groups     []ClozeGroup     `json:"groups"`
 	Variants   []ClozeVariant   `json:"variants,omitempty"`
@@ -243,7 +244,17 @@ func EnumerateCardVariants(source CardSource, template CardTemplate) ([]Generate
 		if err != nil {
 			return nil, err
 		}
-		return []GeneratedVariant{{Key: rule.VariantKey, Data: data}}, nil
+		variants := []GeneratedVariant{{Key: rule.VariantKey, Data: data}}
+		if template.ID == legacyQuickTemplateID {
+			review, err := quickMarkReview(source.GenerationConfig)
+			if err != nil {
+				return nil, err
+			}
+			if review != nil {
+				return review.variants(variants, nil)
+			}
+		}
+		return variants, nil
 	case GenerationClozeGroups:
 		var config ClozeGenerationConfig
 		if err = decodeStrictJSON(source.GenerationConfig, &config); err != nil {
@@ -252,7 +263,11 @@ func EnumerateCardVariants(source CardSource, template CardTemplate) ([]Generate
 		if err = config.validate(); err != nil {
 			return nil, err
 		}
-		return enumerateClozeVariants(config)
+		variants, err := enumerateClozeVariants(config)
+		if err != nil || config.MarkReview == nil {
+			return variants, err
+		}
+		return config.MarkReview.variants(variants, &config)
 	case GenerationOrderedSingle, GenerationOrderedCards:
 		var config OrderedGenerationConfig
 		if err = decodeStrictJSON(source.GenerationConfig, &config); err != nil {
@@ -590,6 +605,11 @@ func reconcileResultFromBatch(batch OperationBatch, sourceID string, updatedAt i
 }
 
 func (config *ClozeGenerationConfig) validate() error {
+	if config.MarkReview != nil {
+		if err := config.MarkReview.validate(); err != nil {
+			return err
+		}
+	}
 	if len(config.Occlusions) == 0 || len(config.Groups) == 0 {
 		return errors.New("cloze generation requires occlusions and groups")
 	}

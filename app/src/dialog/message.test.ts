@@ -13,7 +13,9 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     let finish: () => void;
     let reject: (error: Error) => void;
     let requests = 0;
+    const session = new Map<string, string>();
     const dependencies = {
+        sessionStorage: {setItem: session.set.bind(session), getItem: session.get.bind(session), removeItem: session.delete.bind(session)},
         genUUID: () => "test-message", Constants: {SIYUAN_VERSION: "test"}, progressLoading: () => {},
         getHostCapabilities: () => ({remoteKernel: !ownsKernel, ownsKernel}),
         sanitizeKernelHTML: (value: string) => value,
@@ -27,9 +29,9 @@ const cases = async (source: string, styles: string[], themes: string[], notific
             });
         },
     };
-    const api = new Function(...Object.keys(dependencies), source + "return {initMessage, showMessage};")(
+    const api = new Function(...Object.keys(dependencies), source + "return {initMessage, showMessage, rememberSnapshotRollback};")(
         ...Object.values(dependencies));
-    window.siyuan = {zIndex: 0, languages: {}} as unknown as typeof window.siyuan;
+    window.siyuan = {zIndex: 0, languages: {rollbackCompleted: "Rollback completed"}, config: {system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
     const message = document.createElement("div");
     message.id = "message";
     document.body.append(message);
@@ -293,6 +295,18 @@ const cases = async (source: string, styles: string[], themes: string[], notific
             frame.remove();
         }
     }
+    api.rememberSnapshotRollback();
+    api.initMessage();
+    check.match(message.textContent, /Rollback completed/);
+    const rollbackNotice = message.querySelector('[data-id="snapshot-rolled-back"]');
+    rollbackNotice.querySelector(".b3-snackbar__close").dispatchEvent(new MouseEvent("click", {bubbles: true}));
+    check.ok(rollbackNotice.classList.contains("b3-snackbar--hide"));
+    api.initMessage();
+    check.doesNotMatch(message.textContent, /Rollback completed/);
+    api.rememberSnapshotRollback();
+    window.siyuan.config.system.workspaceDir = "/other";
+    api.initMessage();
+    check.doesNotMatch(message.textContent, /Rollback completed/);
     return "update-message-ok";
 };
 

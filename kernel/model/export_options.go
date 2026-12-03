@@ -12,6 +12,7 @@ type ExportRenderOptions struct {
 	PreserveTaskMarkers                                                bool
 	AVPublishFilter                                                    AVExportPublishFilter
 	AccessCheckers                                                     []EmbedBlockAccessChecker
+	BlockPublishAccess                                                 *BlockDOMPublishAccess
 }
 
 func exportRenderOptions(opts *ExportOptions) ExportRenderOptions {

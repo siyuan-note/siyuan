@@ -85,6 +85,9 @@ func TestReaderPublishBlockProjections(t *testing.T) {
 		privateParentID  = "20261122000005-blkbmk2"
 		privateChildID   = "20261122000006-blkbmk3"
 		privateChildText = "RESTRICTED_CHILD_MARKER"
+		sectionBodyID    = "20261122000007-blkbmk4"
+		sectionBodyText  = "RESTRICTED_SECTION_BODY"
+		siblingHeadingID = "20261122000008-hdgbmk3"
 	)
 
 	box := &model.Box{ID: boxID}
@@ -109,12 +112,18 @@ func TestReaderPublishBlockProjections(t *testing.T) {
 	heading.AppendChild(inlineMemo())
 	hiddenHeading := &ast.Node{Type: ast.NodeHeading, ID: hiddenID, HeadingLevel: 2}
 	hiddenHeading.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(hiddenText)})
+	sectionBody := treenode.NewParagraph(sectionBodyID)
+	sectionBody.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(sectionBodyText)})
+	siblingHeading := &ast.Node{Type: ast.NodeHeading, ID: siblingHeadingID, HeadingLevel: 2}
+	siblingHeading.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("Available section")})
 	paragraph := treenode.NewParagraph(blockID)
 	paragraph.SetIALAttr("bookmark", "label")
 	paragraph.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(visibleText)})
 	paragraph.AppendChild(inlineMemo())
 	tree.Root.AppendChild(heading)
 	tree.Root.AppendChild(hiddenHeading)
+	tree.Root.AppendChild(sectionBody)
+	tree.Root.AppendChild(siblingHeading)
 	tree.Root.AppendChild(paragraph)
 	privateParent := &ast.Node{Type: ast.NodeBlockquote, ID: privateParentID}
 	privateParent.SetIALAttr("id", privateParentID)
@@ -247,6 +256,31 @@ func TestReaderPublishBlockProjections(t *testing.T) {
 	}
 	if !strings.Contains(adminOutline, memoCanary) {
 		t.Fatalf("administrator outline must keep inline memo content: %s", adminOutline)
+	}
+
+	copyMarkdown := func(role model.Role, id string) string {
+		t.Helper()
+		response := post(role, "/api/lute/copyStdMarkdown", fmt.Sprintf(`{"id":%q}`, id), copyStdMarkdown)
+		var data struct{ Data string }
+		if err := json.Unmarshal([]byte(response), &data); err != nil {
+			t.Fatal(err)
+		}
+		return data.Data
+	}
+	if markdown := copyMarkdown(model.RoleReader, docID); !strings.Contains(markdown, visibleText) ||
+		strings.Contains(markdown, hiddenText) || strings.Contains(markdown, sectionBodyText) || strings.Contains(markdown, privateChildText) {
+		t.Fatalf("reader Markdown did not match document permissions: %q", markdown)
+	}
+	for _, id := range []string{hiddenID, sectionBodyID, privateChildID} {
+		if markdown := copyMarkdown(model.RoleReader, id); markdown != "" {
+			t.Fatalf("reader Markdown for restricted block %s = %q, want empty", id, markdown)
+		}
+	}
+	if markdown := copyMarkdown(model.RoleReader, siblingHeadingID); !strings.Contains(markdown, visibleText) {
+		t.Fatalf("reader Markdown is missing the visible section: %q", markdown)
+	}
+	if markdown := copyMarkdown(model.RoleAdministrator, docID); !strings.Contains(markdown, sectionBodyText) {
+		t.Fatalf("administrator Markdown is missing the restricted section: %q", markdown)
 	}
 
 	model.Conf.Editor.Load().HeadingNumber = true

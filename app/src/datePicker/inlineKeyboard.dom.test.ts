@@ -1,123 +1,349 @@
-import * as assert from "node:assert/strict";
 import {join} from "node:path";
 import test from "node:test";
+import type {BrowserWindow} from "electron";
 import {browserSources, canRunBrowser, runBrowserCase} from "./test/browser";
 
-test("split datetime accepts native keyboard and clipboard input while keeping canonical values and calendar focus", {
-    timeout: 45000, skip: !canRunBrowser,
-}, async () => {
-    const sources = browserSources(Object.fromEntries(["model", "yearInput", "field", "inline"].map(name => [name, join(__dirname, name + ".ts")])));
-    const result = await runBrowserCase(async source => {
-        const modules: Record<string, any> = {};
-        for (const name of ["model", "yearInput", "field", "inline"]) {
-            const exports = modules[name] = {};
-            new Function("exports", "require", source[name])(exports, (path: string) => modules[path.split("/").at(-1)]);
-        }
-        document.body.innerHTML = '<input id="date" type="datetime-local" step="any" value="2026-11-11T09:35:27.123"><div id="calendar"></div>';
-        const input = document.querySelector<HTMLInputElement>("#date");
-        const host = document.querySelector<HTMLElement>("#calendar");
-        const events: unknown[] = [];
-        const binding = modules.inline.bindInlineDatePicker(host, input, {languages: {invalid: "Invalid", date: "Date", month: "Month", year: "Year"},
-            onChange: (_input: unknown, state: unknown) => events.push(state)});
-        Object.assign(window, {dateCase: {input, host, binding, events, ...modules.inline}});
-        input.focus();
-        const time = document.querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
-        Object.assign((window as any).dateCase, {time});
-        if (input.value !== "2026-11-11" || time.value !== "09:35:27.123" || input.placeholder !== "YYYY-MM-DD" || time.placeholder !== "HH:mm") { throw Error("Separate initial date and time"); }
-        input.setSelectionRange(0, 4, "backward");
-        binding.update();
-        if (input.selectionStart !== 0 || input.selectionEnd !== 4 || input.selectionDirection !== "backward") { throw Error("Update preserves selection"); }
-        modules.inline.setInlineDateValue(input, "2026-11-12T10:45:27.123");
-        if (input.selectionStart !== 0 || input.selectionEnd !== 4 || input.selectionDirection !== "backward") { throw Error("Changed date preserves selection"); }
-        input.value = "2026-11-";
-        input.dispatchEvent(new CompositionEvent("compositionstart", {bubbles: true}));
-        binding.update();
-        if (input.value !== "2026-11-" || binding.validate()) { throw Error("IME draft preserved and blocked"); }
-        input.dispatchEvent(new CompositionEvent("compositionend", {bubbles: true}));
-        modules.inline.setInlineDateValue(input, "");
-        input.focus();
-        return "ready";
-    }, sources, "", {interact: async win => {
-        const {clipboard, ClipboardItem} = require("electron");
-        const clipboardItems = await clipboard.read();
-        const canRestoreClipboard = clipboardItems.every((item: import("electron").ClipboardItem) => item.types.length > 0);
-        const originalClipboard = canRestoreClipboard ? await Promise.all(clipboardItems.map(async (item: import("electron").ClipboardItem) =>
-            new ClipboardItem(Object.fromEntries(await Promise.all(item.types.map(async type => [type, await item.getType(type)])))))) : [];
-        let writtenClipboard: string;
-        try {
-        const check = async (expression: string, message: string) => {
-            for (let attempt = 0; attempt < 10; attempt++) {
-                if (await win.webContents.executeJavaScript(expression)) { return; }
-                await new Promise(resolve => setTimeout(resolve, 20));
-            }
-            throw Error(message + ": " + await win.webContents.executeJavaScript("JSON.stringify({value:dateCase.input.value,active:document.activeElement?.outerHTML})"));
-        };
-        const clickDay = async (date: string) => {
-            const point = await win.webContents.executeJavaScript(`(() => {const r=dateCase.host.querySelector('button[data-date="${date}"]').getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()`);
-            win.webContents.sendInputEvent({type: "mouseMove", ...point});
-            win.webContents.sendInputEvent({type: "mouseDown", button: "left", clickCount: 1, ...point});
-            win.webContents.sendInputEvent({type: "mouseUp", button: "left", clickCount: 1, ...point});
-        };
-        for (const key of "2026-11-13") {
-            win.webContents.sendInputEvent({type: "keyDown", keyCode: key});
-            win.webContents.sendInputEvent({type: "char", keyCode: key});
-            win.webContents.sendInputEvent({type: "keyUp", keyCode: key});
-        }
-        await check('dateCase.input.value === "2026-11-13" && !dateCase.binding.validate()', "Half filled date cannot save");
-        win.webContents.sendInputEvent({type: "keyDown", keyCode: "Tab"});
-        win.webContents.sendInputEvent({type: "keyUp", keyCode: "Tab"});
-        await check('document.activeElement === dateCase.time && dateCase.binding.isActive() && !dateCase.events.some(e=>e.kind === "change")', "Tab stays in the group without commit");
-        let timeDraft = "";
-        for (const key of "1045") {
-            win.webContents.sendInputEvent({type: "keyDown", keyCode: key});
-            win.webContents.sendInputEvent({type: "char", keyCode: key});
-            win.webContents.sendInputEvent({type: "keyUp", keyCode: key});
-            timeDraft += key;
-            await check(`dateCase.time.value === ${JSON.stringify(timeDraft)}`, "Each native digit preserves the unfinished draft");
-            await win.webContents.executeJavaScript("dateCase.binding.update()");
-            await check(`dateCase.time.value === ${JSON.stringify(timeDraft)}`, "Constraint refresh does not normalize an active time draft");
-        }
-        await check('dateCase.getInlineDateValue(dateCase.input) === "2026-11-13T10:45" && dateCase.binding.validate()', "Independent time completes canonical value");
-        await check('dateCase.time.value === "1045"', "Native digit typing leaves the draft untouched before commit");
-        await clickDay("2026-11-14");
-        await check('dateCase.getInlineDateValue(dateCase.input) === "2026-11-14T10:45"', "First click after native typing selects immediately");
-        await win.webContents.executeJavaScript("dateCase.input.focus()");
-        win.webContents.sendInputEvent({type: "keyDown", keyCode: "Down", modifiers: ["alt"]});
-        win.webContents.sendInputEvent({type: "keyUp", keyCode: "Down", modifiers: ["alt"]});
-        await check("dateCase.host.contains(document.activeElement)", "AltDown focuses the current calendar after real blur change");
-        win.webContents.sendInputEvent({type: "keyDown", keyCode: "Right"});
-        win.webContents.sendInputEvent({type: "keyUp", keyCode: "Right"});
-        win.webContents.sendInputEvent({type: "keyDown", keyCode: "Return"});
-        win.webContents.sendInputEvent({type: "char", keyCode: "\r"});
-        win.webContents.sendInputEvent({type: "keyUp", keyCode: "Return"});
-        await check('dateCase.getInlineDateValue(dateCase.input) === "2026-11-15T10:45"', "Keyboard calendar selection retains time");
-        for (const value of ["2026-11-14T12:34:56.123", "2026-11-14 12:34:56.123"]) {
-            await win.webContents.executeJavaScript("dateCase.input.focus(); dateCase.input.select()");
-            if (canRestoreClipboard) {
-                await clipboard.writeText(value);
-                writtenClipboard = value;
-                win.webContents.paste();
-            } else {
-                console.log("Native clipboard paste not run: existing clipboard formats cannot be restored safely");
-                win.webContents.insertText(value);
-            }
-            await check('dateCase.getInlineDateValue(dateCase.input) === "2026-11-14T12:34:56.123" && dateCase.binding.validate()', "Clipboard canonical value and precision");
-            await win.webContents.executeJavaScript("dateCase.binding.update()");
-            await check('dateCase.input.value === "2026-11-14" && dateCase.time.value === "12:34:56.123"', "Clipboard distributes both visible components");
-        }
-        await clickDay("2026-11-15");
-        await check('dateCase.getInlineDateValue(dateCase.input) === "2026-11-15T12:34:56.123"', "Choosing a day retains seconds and milliseconds");
-        await win.webContents.executeJavaScript('dateCase.input.value="2026-02-31 12:00"; dateCase.input.dispatchEvent(new Event("input",{bubbles:true}))');
-        await check('dateCase.input.value === "2026-02-31 12:00" && !dateCase.binding.validate()', "Invalid draft remains visible");
-        await win.webContents.executeJavaScript('dateCase.setInlineDateValue(dateCase.input, ""); dateCase.binding.update()');
-        await check('dateCase.binding.validate() && dateCase.getInlineDateValue(dateCase.input) === ""', "Clear remains empty");
-        return "native datetime cases passed";
-        } finally {
-            if (writtenClipboard !== undefined && await clipboard.readText() === writtenClipboard) {
-                if (originalClipboard.length) { await clipboard.write(originalClipboard); }
-                else { clipboard.clear(); }
-            }
-        }
+const browserOptions = {timeout: 45000, skip: !canRunBrowser};
+const sources = () => browserSources({
+    model: join(__dirname, "model.ts"),
+    yearInput: join(__dirname, "yearInput.ts"),
+    field: join(__dirname, "field.ts"),
+    inline: join(__dirname, "inline.ts"),
+});
+
+type InlineDateModule = typeof import("./inline");
+
+async function mountInlineDate(source: Record<string, string>) {
+    const modules: Record<string, object> = {};
+    for (const name of ["model", "yearInput", "field", "inline"]) {
+        const exports = modules[name] = {};
+        new Function("exports", "require", source[name])(exports, (path: string) => modules[path.split("/").at(-1)]);
+    }
+    const {bindInlineDatePicker, getInlineDateValue, setInlineDateValue} = modules.inline as InlineDateModule;
+    const languages = {invalid: "Invalid", date: "Date", datePickerTime: "Time", month: "Month", year: "Year"};
+    const date = document.createElement("input");
+    const calendar = document.createElement("div");
+    date.type = source.type;
+    date.step = "any";
+    date.value = source.initialValue;
+    date.style.font = "18px monospace";
+    document.body.append(date, calendar);
+    let changes = 0;
+    const binding = bindInlineDatePicker(calendar, date, {languages, onChange: (_input, event) => {
+        if (event.kind === "change") { changes++; }
     }});
-    assert.match(result, /native datetime cases passed/);
+    const time = document.querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
+    date.focus();
+
+    const inspect = () => ({
+        date: date.value,
+        time: time?.value,
+        value: getInlineDateValue(date),
+        valid: binding.validate(),
+        changes,
+        focus: document.activeElement === date ? "date" : document.activeElement === time ? "time" :
+            calendar.contains(document.activeElement) ? "calendar" : "outside",
+        active: binding.isActive(),
+        dateSelection: [date.selectionStart, date.selectionEnd],
+        timeSelection: time && [time.selectionStart, time.selectionEnd],
+        direction: date.selectionDirection,
+    });
+    const center = (element: Element) => {
+        const rect = element.getBoundingClientRect();
+        return {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2};
+    };
+    const monthPoint = () => {
+        const style = getComputedStyle(date);
+        const measure = document.createElement("canvas").getContext("2d");
+        measure.font = style.font;
+        return {
+            x: date.getBoundingClientRect().left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth) +
+                measure.measureText("2026-1").width,
+            y: center(date).y,
+        };
+    };
+    Object.assign(window, {dateCase: {date, time, binding, inspect, monthPoint,
+        calendarDayPoint: (day: string) => center(calendar.querySelector('button[data-date="' + day + '"]')),
+        setValue: (value: string) => setInlineDateValue(date, value),
+    }});
+    return "";
+}
+
+const runKeyboardCase = (initialValue: string, interact: (win: BrowserWindow) => Promise<string>, type = "datetime-local") =>
+    runBrowserCase(mountInlineDate, {...sources(), initialValue, type}, "", {interact});
+
+test("typing a date advances to time and choosing a calendar day keeps that time", browserOptions, async () => {
+    await runKeyboardCase("", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        const read = () => webContents.executeJavaScript("dateCase.inspect()");
+        for (const digit of "20261113") {
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: digit, text: digit});
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: digit});
+        }
+        const afterDay = await read();
+        assert.equal(afterDay.date, "2026-11-13");
+        assert.equal(afterDay.valid, false);
+        assert.equal(afterDay.focus, "time");
+        assert.equal(afterDay.active, true);
+        assert.equal(afterDay.changes, 0);
+        assert.deepEqual(await webContents.executeJavaScript("[dateCase.time.type, dateCase.time.inputMode]"), ["text", "numeric"]);
+
+        for (const [digit, draft] of [["1", "01:mm"], ["0", "10:mm"], ["1", "10:01"], ["2", "10:12"], ["3", "10:23"]]) {
+            await webContents.debugger.sendCommand("Input.insertText", {text: digit});
+            assert.equal((await read()).time, draft, "Time segment after typing " + digit);
+            await webContents.executeJavaScript("dateCase.binding.update()");
+            assert.equal((await read()).time, draft, "Constraint refresh preserves " + draft);
+        }
+        const completed = await read();
+        assert.equal(completed.value, "2026-11-13T10:23");
+        assert.equal(completed.valid, true);
+        assert.equal(completed.focus, "time");
+
+        const point = await webContents.executeJavaScript('dateCase.calendarDayPoint("2026-11-14")');
+        await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", button: "left", clickCount: 1, ...point});
+        await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", button: "left", clickCount: 1, ...point});
+        assert.equal((await read()).value, "2026-11-14T10:23", "First click after typing selects the day");
+
+        await webContents.executeJavaScript("dateCase.date.focus()");
+        const press = async (key: string, windowsVirtualKeyCode: number, modifiers = 0) => {
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key, windowsVirtualKeyCode, modifiers});
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key, windowsVirtualKeyCode, modifiers});
+        };
+        await press("ArrowDown", 40, 1);
+        assert.equal((await read()).focus, "calendar", "Alt+Down focuses the current calendar after blur");
+        await press("ArrowRight", 39);
+        await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: "Enter", windowsVirtualKeyCode: 13, text: "\r"});
+        await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: "Enter", windowsVirtualKeyCode: 13});
+        assert.equal((await read()).value, "2026-11-15T10:23");
+        return "";
+    });
+});
+
+test("time segments support compact confirmation and roll a selected minute", browserOptions, async () => {
+    await runKeyboardCase("2026-11-13T09:45", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        const read = () => webContents.executeJavaScript("dateCase.inspect()");
+        const typeTime = async (digits: string) => {
+            await webContents.executeJavaScript("dateCase.time.focus(); dateCase.time.select()");
+            for (const text of digits) {
+                await webContents.debugger.sendCommand("Input.insertText", {text});
+            }
+        };
+        for (const [digits, expected] of [["123", "01:23"], ["236", "02:36"], ["945", "09:45"], ["1234", "12:34"]]) {
+            await typeTime(digits);
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: "Enter", windowsVirtualKeyCode: 13});
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: "Enter", windowsVirtualKeyCode: 13});
+            const confirmed = await read();
+            assert.equal(confirmed.time, expected, "Enter confirms " + digits);
+            assert.equal(confirmed.valid, true);
+        }
+
+        await typeTime("123");
+        await webContents.executeJavaScript("dateCase.time.blur()");
+        const blurred = await read();
+        assert.equal(blurred.time, "01:23");
+        assert.equal(blurred.valid, true);
+        await webContents.executeJavaScript("dateCase.time.focus(); dateCase.time.setSelectionRange(3, 5)");
+        await webContents.debugger.sendCommand("Input.insertText", {text: "4"});
+        assert.equal((await read()).value, "2026-11-13T01:34");
+
+        await webContents.executeJavaScript('dateCase.setValue("2026-11-13T10:12"); dateCase.time.focus(); dateCase.time.setSelectionRange(3, 5)');
+        await webContents.debugger.sendCommand("Input.insertText", {text: "3"});
+        assert.equal((await read()).value, "2026-11-13T10:23");
+
+        await webContents.executeJavaScript('dateCase.setValue("2026-11-13T12:34:56.123"); dateCase.time.setSelectionRange(3, 5)');
+        for (const text of "569") {
+            await webContents.debugger.sendCommand("Input.insertText", {text});
+        }
+        const afterOverflow = await read();
+        assert.equal(afterOverflow.time, "12:56:56.123");
+        assert.equal(afterOverflow.valid, true);
+        return "";
+    });
+});
+
+test("date segments keep their width when navigated, cleared and edited", browserOptions, async () => {
+    await runKeyboardCase("2026-11-29T10:12", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        const read = () => webContents.executeJavaScript("dateCase.inspect()");
+        const press = async (key: string, windowsVirtualKeyCode: number, modifiers = 0) => {
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key, windowsVirtualKeyCode, modifiers});
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key, windowsVirtualKeyCode, modifiers});
+        };
+        assert.deepEqual((await read()).dateSelection, [0, 4], "Date focus selects the year");
+        const month = await webContents.executeJavaScript("dateCase.monthPoint()");
+        await webContents.executeJavaScript("dateCase.time.focus()");
+        await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", button: "left", clickCount: 1, ...month});
+        await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", button: "left", clickCount: 1, ...month});
+        assert.deepEqual((await read()).dateSelection, [5, 7], "Clicking the month selects it");
+        await press("ArrowLeft", 37);
+        await press("Tab", 9);
+        const monthSelection = await read();
+        assert.equal(monthSelection.focus, "date");
+        assert.deepEqual(monthSelection.dateSelection, [5, 7], "Tab moves to the month");
+
+        await press("Delete", 46);
+        const clearedMonth = await read();
+        assert.equal(clearedMonth.date, "2026-MM-29");
+        assert.equal(clearedMonth.time, "10:12");
+        assert.equal(clearedMonth.valid, false);
+        await press("ArrowRight", 39);
+        assert.deepEqual((await read()).dateSelection, [8, 10], "Right arrow selects the day after a blank month");
+        await press("ArrowUp", 38);
+        assert.equal((await read()).date, "2026-MM-30");
+
+        await press("Tab", 9);
+        const hour = await read();
+        assert.equal(hour.focus, "time");
+        assert.deepEqual(hour.timeSelection, [0, 2]);
+        await press("Tab", 9, 8);
+        const day = await read();
+        assert.equal(day.focus, "date");
+        assert.deepEqual(day.dateSelection, [8, 10]);
+        await press("ArrowRight", 39);
+        await press("ArrowRight", 39);
+        await press("Backspace", 8);
+        const clearedMinute = await read();
+        assert.equal(clearedMinute.date, "2026-MM-30");
+        assert.equal(clearedMinute.time, "10:mm");
+        assert.equal(clearedMinute.valid, false);
+
+        await webContents.executeJavaScript('dateCase.setValue("2026-11-29T10:12"); dateCase.date.focus(); dateCase.date.setSelectionRange(0, 4)');
+        await webContents.debugger.sendCommand("Input.insertText", {text: "2"});
+        await press("Tab", 9);
+        await webContents.debugger.sendCommand("Input.insertText", {text: "1"});
+        await press("Tab", 9);
+        await webContents.debugger.sendCommand("Input.insertText", {text: "1"});
+        const shortDate = await read();
+        assert.equal(shortDate.date, "0002-01-01");
+        assert.deepEqual(shortDate.dateSelection, [8, 10]);
+        assert.equal(shortDate.valid, false);
+        return "";
+    });
+});
+
+test("a selected day shifts digits within the valid date range", browserOptions, async () => {
+    await runKeyboardCase("2026-02-12", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        await webContents.executeJavaScript("dateCase.date.setSelectionRange(8, 10)");
+        await webContents.debugger.sendCommand("Input.insertText", {text: "3"});
+        const shifted = await webContents.executeJavaScript("dateCase.inspect()");
+        assert.equal(shifted.value, "2026-02-23");
+        assert.equal(shifted.valid, true);
+        await webContents.debugger.sendCommand("Input.insertText", {text: "9"});
+        assert.equal((await webContents.executeJavaScript("dateCase.inspect()")).value, "2026-02-23");
+        return "";
+    }, "date");
+});
+
+test("date arrows respect the field's year range across 9999", browserOptions, async () => {
+    await runKeyboardCase("9999-12-31", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        const nextDay = async () => {
+            await webContents.executeJavaScript("dateCase.date.setSelectionRange(8, 10)");
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: "ArrowUp", windowsVirtualKeyCode: 38});
+            await webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: "ArrowUp", windowsVirtualKeyCode: 38});
+            return (await webContents.executeJavaScript("dateCase.inspect()")).value;
+        };
+        await webContents.executeJavaScript('dateCase.date.max = "9999-12-31"');
+        assert.equal(await nextDay(), "9999-12-31");
+        await webContents.executeJavaScript('dateCase.date.removeAttribute("max")');
+        assert.equal(await nextDay(), "10000-01-01");
+        return "";
+    }, "date");
+});
+
+test("typing an explicit time preserves seconds and milliseconds", browserOptions, async () => {
+    await runKeyboardCase("2026-11-13T09:45", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        await webContents.executeJavaScript("dateCase.time.focus(); dateCase.time.select()");
+        for (const text of "12:34:56.123") {
+            await webContents.debugger.sendCommand("Input.insertText", {text});
+        }
+        const result = await webContents.executeJavaScript("dateCase.inspect()");
+        assert.equal(result.value, "2026-11-13T12:34:56.123");
+        assert.equal(result.valid, true);
+        return "";
+    });
+});
+
+test("removing the inline picker preserves a valid compact time draft", browserOptions, async () => {
+    await runKeyboardCase("2026-11-13T09:45", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        await webContents.executeJavaScript("dateCase.time.focus(); dateCase.time.select()");
+        for (const text of "123") {
+            await webContents.debugger.sendCommand("Input.insertText", {text});
+        }
+        assert.equal((await webContents.executeJavaScript("dateCase.inspect()")).value, "2026-11-13T01:23");
+        assert.deepEqual(await webContents.executeJavaScript("dateCase.binding.destroy(); [dateCase.date.type, dateCase.date.value]"),
+            ["datetime-local", "2026-11-13T01:23"]);
+        return "";
+    });
+});
+
+test("inserting a full datetime splits it and preserves its precision when selecting another day", browserOptions, async () => {
+    await runKeyboardCase("2026-11-13T10:23", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const {webContents} = win;
+        const read = () => webContents.executeJavaScript("dateCase.inspect()");
+        for (const text of ["2026-11-14T12:34:56.123", "2026-11-14 12:34:56.123"]) {
+            await webContents.executeJavaScript("dateCase.date.focus(); dateCase.date.select()");
+            await webContents.debugger.sendCommand("Input.insertText", {text});
+            const inserted = await read();
+            assert.equal(inserted.value, "2026-11-14T12:34:56.123");
+            assert.equal(inserted.valid, true);
+            await webContents.executeJavaScript("dateCase.binding.update()");
+            const refreshed = await read();
+            assert.equal(refreshed.date, "2026-11-14");
+            assert.equal(refreshed.time, "12:34:56.123");
+        }
+        const point = await webContents.executeJavaScript('dateCase.calendarDayPoint("2026-11-15")');
+        await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mousePressed", button: "left", clickCount: 1, ...point});
+        await webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseReleased", button: "left", clickCount: 1, ...point});
+        assert.equal((await read()).value, "2026-11-15T12:34:56.123");
+        return "";
+    });
+});
+
+test("an inline refresh preserves selection and blocks unfinished or invalid drafts", browserOptions, async () => {
+    await runKeyboardCase("2026-11-11T09:35:27.123", async win => {
+        const assert: typeof import("node:assert/strict") = require("node:assert/strict");
+        const run = (script: string) => win.webContents.executeJavaScript(script);
+        const read = () => run("dateCase.inspect()");
+        const initial = await read();
+        assert.equal(initial.date, "2026-11-11");
+        assert.equal(initial.time, "09:35:27.123");
+        assert.deepEqual(await run("[dateCase.date.placeholder, dateCase.time.placeholder]"), ["YYYY-MM-DD", "HH:mm"]);
+
+        await run('dateCase.date.setSelectionRange(0, 4, "backward"); dateCase.binding.update()');
+        const refreshed = await read();
+        assert.deepEqual(refreshed.dateSelection, [0, 4]);
+        assert.equal(refreshed.direction, "backward");
+        await run('dateCase.setValue("2026-11-12T10:45:27.123")');
+        const updated = await read();
+        assert.deepEqual(updated.dateSelection, [0, 4]);
+        assert.equal(updated.direction, "backward");
+
+        await run('dateCase.date.value = "2026-11-"; dateCase.date.dispatchEvent(new CompositionEvent("compositionstart", {bubbles: true})); dateCase.binding.update()');
+        const composing = await read();
+        assert.equal(composing.date, "2026-11-");
+        assert.equal(composing.valid, false);
+        await run('dateCase.date.dispatchEvent(new CompositionEvent("compositionend", {bubbles: true}))');
+        await run('dateCase.date.value = "2026-02-31 12:00"; dateCase.date.dispatchEvent(new Event("input", {bubbles: true}))');
+        const invalid = await read();
+        assert.equal(invalid.date, "2026-02-31 12:00");
+        assert.equal(invalid.valid, false);
+        await run('dateCase.setValue(""); dateCase.binding.update()');
+        const cleared = await read();
+        assert.equal(cleared.value, "");
+        assert.equal(cleared.valid, true);
+        return "";
+    });
 });

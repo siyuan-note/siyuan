@@ -107,24 +107,25 @@ type FlashcardReviewState struct {
 }
 
 type FlashcardSearchResult struct {
-	Card              FlashcardCard        `json:"card"`
-	ReviewState       FlashcardReviewState `json:"reviewState"`
-	SourceType        string               `json:"sourceType"`
-	SourceStatus      string               `json:"sourceStatus"`
-	SourcePriority    string               `json:"sourcePriority"`
-	InheritedPriority string               `json:"inheritedPriority"`
-	DefaultPresetID   string               `json:"defaultPresetID"`
-	CardTagIDs        []string             `json:"cardTagIDs"`
-	SourceTagIDs      []string             `json:"sourceTagIDs"`
-	EffectiveTagIDs   []string             `json:"effectiveTagIDs"`
-	EffectivePriority string               `json:"effectivePriority"`
-	EffectivePresetID string               `json:"effectivePresetID"`
-	SourceNotebookID  string               `json:"sourceNotebookID,omitempty"`
-	SourceRootID      string               `json:"sourceRootID,omitempty"`
-	SourcePath        string               `json:"sourcePath,omitempty"`
-	SourceAvailable   bool                 `json:"sourceAvailable"`
-	SourceBlockID     string               `json:"sourceBlockID,omitempty"`
-	SourceTitle       string               `json:"sourceTitle,omitempty"`
+	Card                  FlashcardCard        `json:"card"`
+	ReviewState           FlashcardReviewState `json:"reviewState"`
+	SourceType            string               `json:"sourceType"`
+	SourceStatus          string               `json:"sourceStatus"`
+	SourcePriority        string               `json:"sourcePriority"`
+	InheritedPriority     string               `json:"inheritedPriority"`
+	DefaultPresetID       string               `json:"defaultPresetID"`
+	CardTagIDs            []string             `json:"cardTagIDs"`
+	SourceTagIDs          []string             `json:"sourceTagIDs"`
+	EffectiveTagIDs       []string             `json:"effectiveTagIDs"`
+	EffectivePriority     string               `json:"effectivePriority"`
+	EffectivePresetID     string               `json:"effectivePresetID"`
+	SourceNotebookID      string               `json:"sourceNotebookID,omitempty"`
+	SourceRootID          string               `json:"sourceRootID,omitempty"`
+	SourcePath            string               `json:"sourcePath,omitempty"`
+	SourceAvailable       bool                 `json:"sourceAvailable"`
+	SourceBlockID         string               `json:"sourceBlockID,omitempty"`
+	SourceTitle           string               `json:"sourceTitle,omitempty"`
+	HasUnresolvedConflict *bool                `json:"hasUnresolvedConflict,omitempty" api:"optional"`
 }
 
 type QueryFlashcardsData struct {

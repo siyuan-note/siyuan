@@ -91,6 +91,7 @@ var SetFlashcardEditLater = define[SetFlashcardEditLaterRequest, FlashcardEditLa
 	"setFlashcardEditLater", "/api/flashcard/setCardEditLater", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // QueryFlashcards 可按到期、复习次数、间隔、难度或稳定度排序，再做分页。同值按卡片 ID 排序；按卡源分组时不使用按列排序。
+// primaryBlockID 匹配主来源块；blockID 匹配任一引用块。includeConflicts 为 true 时，每张卡片返回 hasUnresolvedConflict。
 var QueryFlashcards = define[QueryFlashcardsRequest, QueryFlashcardsData](
 	"queryFlashcards", "/api/flashcard/queryCards", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
@@ -737,6 +738,7 @@ var CopyFile = define[CopyFileRequest, Null]("copyFile", "/api/file/copyFile", A
 // 实际文档写入在同一文件锁内重新校验现有源，保留请求字节；附件和插件文件不按文档格式解释。
 var PutFile = define[PutFileRequest, Null]("putFile", "/api/file/putFile", AuthenticatedAccess|AdminAccess|WritableAccess, FormBody, ResponseOptions{AdditionalCodes: []int{-3, 400, 403, 500}}, "POST")
 
+// GetFile 对发布读者禁止读取原始 .sy 文件，文档内容可通过发布文档接口查看。
 var GetFile = define[FilePathRequest, BinaryContent]("getFile", "/api/file/getFile", AuthenticatedAccess, JSONBody,
 	ResponseOptions{Output: BinaryOutput, ErrorStatus: 202, AdditionalCodes: []int{-3, 403, 404, 409, 500, 503}}, "POST")
 
@@ -784,6 +786,7 @@ var GetLocalGraph = define[LocalGraphRequest, LocalGraphData]("getLocalGraph", "
 var RefreshBacklink = define[RefreshBacklinkRequest, Null]("refreshBacklink", "/api/ref/refreshBacklink", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // 提及数量提示使用可选请求头 X-SiYuan-App-ID 定向；无标识时广播，发布读者不发送提示。
+// GetBackmentionDoc 对发布读者隐藏备忘内容，提及搜索不匹配备忘。
 var GetBackmentionDoc = define[BackmentionDocumentRequest, BacklinkContextData]("getBackmentionDoc", "/api/ref/getBackmentionDoc", AuthenticatedAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}}, "POST")
 
 // sourceFilter.database 在父块合并前按来源块的数据库字段筛选，不修改原数据库视图。
@@ -791,11 +794,13 @@ var GetBackmentionDoc = define[BackmentionDocumentRequest, BacklinkContextData](
 // blockSort 为 0（默认）时保持正文顺序，1 按匹配引用的锚文本自然升序，2 为自然降序，其他值回退正文顺序。
 // 条目取首个匹配引用的锚文本并去除首尾空白；排序键相同时保持正文顺序，无锚文本的条目在两个方向均置后。
 // 来源文档内部把整篇文档条目展开为可独立排序的引用，恢复正文顺序时重新合并；排序模式参与上下文版本哈希。
+// GetBacklinkDoc 对发布读者隐藏备忘内容，反链搜索不匹配备忘。
 var GetBacklinkDoc = define[BacklinkDocumentRequest, BacklinkContextData]("getBacklinkDoc", "/api/ref/getBacklinkDoc", AuthenticatedAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}}, "POST")
 
 // 提及数量提示使用可选请求头 X-SiYuan-App-ID 定向；无标识时广播，发布读者不发送提示。
 // 可选 sourceFilter.database 按单个数据库的字段筛选反链及数量，不影响提及或数据库原视图。
 // 发布读者无法访问目标块时返回空列表、空笔记本 ID 和零计数。
+// GetBacklink2 的发布读者筛选只匹配读者可见的内容。
 var GetBacklink2 = define[BacklinkListRequest, BacklinkListData]("getBacklink2", "/api/ref/getBacklink2", AuthenticatedAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}, DataOnError: true}, "POST")
 
 // 返回实际绑定反链来源的数据库名称及字段元数据，不返回条目值。
@@ -803,11 +808,13 @@ var GetBacklink2 = define[BacklinkListRequest, BacklinkListData]("getBacklink2",
 var GetBacklinkDatabases = define[BacklinkDatabasesRequest, []*BacklinkDatabase]("getBacklinkDatabases", "/api/ref/getBacklinkDatabases", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}}, "POST")
 
 // sourceFilter.database 在完整结果分页前求值，快照绑定全部筛选条件；原分页、排序和访问检查保持不变。
+// GetGlobalBacklinks 的发布读者筛选只匹配读者可见的内容。
 var GetGlobalBacklinks = define[GlobalBacklinkListRequest, GlobalBacklinkListData]("getGlobalBacklinks", "/api/ref/getGlobalBacklinks", AuthenticatedAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}}, "POST")
 
 // 数据库条件与列表快照一致，不修改来源数据或原数据库视图。
 // 必需的 snapshot 与最多 20 个属于该快照的块 ids 返回可独立编辑的块正文，保留面包屑和数据库引用信息。
 // 返回前重新检查来源权限并持有加密笔记本请求租约；发布阅读者不能读取加密笔记本。
+// GetGlobalBacklinkContexts 对发布读者隐藏块备注和行级备注。
 var GetGlobalBacklinkContexts = define[GlobalBacklinkContextRequest, GlobalBacklinkContextData]("getGlobalBacklinkContexts", "/api/ref/getGlobalBacklinkContexts", AuthenticatedAccess, JSONBody, ResponseOptions{AdditionalCodes: []int{1}}, "POST")
 
 var ContinueImportSY = define[ContinueImportSYRequest, ImportDocumentData]("continueImportSY", "/api/import/continueImportSY", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
@@ -827,6 +834,7 @@ var CancelObsidianVaultTask = define[ObsidianTaskRequest, *ObsidianVaultTask]("c
 // 多段内容保留在同一列表项内；多次引用共享目标，标签匹配忽略大小写，重复定义引用第一个匹配项。
 // 未定义的脚注不生成块引用，代码和转义的脚注文本保持原样；反链复用块引用索引。
 // 根据编辑器 mathDelimiterCompatibility 设置兼容 \(...\)、\[...\]，默认开启；保存和导出仍使用既有公式格式。
+// ImportStdMd 仅读取选定文件夹内的文件，单文件导入的相对资源限定在该文件所在目录。
 var ImportStdMd = define[ImportMarkdownRequest, Null]("importStdMd", "/api/import/importStdMd", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // 旧 Data.zip 入口仍拒绝覆盖已有加密笔记本，也拒绝加密来源覆盖同 ID 的普通笔记本。
@@ -923,9 +931,11 @@ var UpdateEmbedBlock = define[UpdateEmbedBlockRequest, Null]("updateEmbedBlock",
 var FullTextSearchAssetContent = define[SearchAssetContentRequest, SearchAssetContentData]("fullTextSearchAssetContent", "/api/search/fullTextSearchAssetContent", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
 
 // GetEmbedBlock 返回的文档面包屑项可附带 documentTitle，name 保留完整路径；标题不受路径分隔符影响。
+// 发布读者的嵌入块不包含备忘内容。
 var GetEmbedBlock = define[GetEmbedBlockRequest, EmbedBlocksData]("getEmbedBlock", "/api/search/getEmbedBlock", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
 
 // SearchEmbedBlock 返回的文档面包屑项可附带 documentTitle，供客户端按偏好显示独立标题或完整 name 路径。
+// 发布读者的嵌入块不包含备忘内容。
 var SearchEmbedBlock = define[SearchEmbedBlockRequest, EmbedBlocksData]("searchEmbedBlock", "/api/search/searchEmbedBlock", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
 
 // method 缺省或为 null 时使用文本替换，支持文本（0）、查询语法（1）和正则表达式（3）。
@@ -2300,6 +2310,11 @@ var AIMemoryCapabilities = define[EmptyRequest, AIMemoryCapabilitiesData]("capab
 var PreviewAdvancedFlashcardSource = define[FlashcardV2AdvancedPreviewRequest, FlashcardV2AdvancedPreviewData](
 	"previewAdvancedFlashcardSource", "/api/flashcard/previewAdvancedSource", AuthenticatedAccess|AdminAccess,
 	StructJSONBody, ResponseOptions{}, "POST")
+
+// ChangeFlashcardMarkReview 更改单个文本块的标记复习方式。individual 逐个练习，together 一起揭晓。
+// 省略 confirmation 可预览保留（含恢复）、新建、停用的卡片数；提交须使用同次预览的确认值和 updatedAt。
+// 停用卡片保留历史与排期，标记身份匹配时可恢复。仅支持打开的普通笔记本。
+var ChangeFlashcardMarkReview = define[FlashcardMarkReviewRequest, FlashcardMarkReviewResult]("changeFlashcardMarkReview", "/api/flashcard/changeMarkReview", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // ReorderAdvancedFlashcardSource 仅接受内置有序卡源的完整 StepID 排列，保留主引用、步骤身份和卡片状态。
 // 卡源及现存卡片的顺序数据在单一批次更新，不增删卡片、不改变排期和历史；不激活旧数据迁移。

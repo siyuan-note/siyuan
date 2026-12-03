@@ -18,7 +18,7 @@ import (
 
 // 将通过来源过滤的整篇文档条目展开为可独立排序的引用，保留列表项和标题等局部上下文。
 func expandBacklinkDocumentEntries(blocks []*Block, refs []*sql.Ref, defRootID string, keywords []string,
-	boxID string, originalRefBlockIDs map[string]string, mode int, filters ...*BacklinkSourceFilter) []*Block {
+	boxID string, originalRefBlockIDs map[string]string, mode int, includeMemos bool, filters ...*BacklinkSourceFilter) []*Block {
 	if mode != 1 && mode != 2 {
 		return blocks
 	}
@@ -34,7 +34,7 @@ func expandBacklinkDocumentEntries(blocks []*Block, refs []*sql.Ref, defRootID s
 				documentRefs = append(documentRefs, ref)
 			}
 		}
-		entries, _, _, mappings := buildLinkRefsInBoxWithDocumentGrouping(defRootID, removeDuplicatedRefs(documentRefs), keywords, boxID, false, filters...)
+		entries, _, _, mappings := buildLinkRefsInBoxWithDocumentGrouping(defRootID, removeDuplicatedRefs(documentRefs), keywords, boxID, false, includeMemos, filters...)
 		maps.Copy(originalRefBlockIDs, mappings)
 		result = append(result, entries...)
 	}

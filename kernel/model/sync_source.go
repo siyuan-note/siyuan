@@ -130,7 +130,7 @@ func indexRepoForSourceDecision(repo *dejavu.Repo, upload bool) (err error) {
 	if err = processAssetDownloadRecovery(repo, true); err != nil {
 		return
 	}
-	_, err = repo.IndexWithOptions("[Sync] Confirm changed source", true, newSyncContext(), dejavu.IndexOptions{FullCheck: true})
+	_, err = repo.IndexWithOptions("[Sync] Confirm changed source", true, repoProgressContext(repo, newSyncContext()), dejavu.IndexOptions{FullCheck: true})
 	return
 }
 

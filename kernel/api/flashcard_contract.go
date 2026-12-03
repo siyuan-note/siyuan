@@ -132,6 +132,7 @@ func flashcardSearchData(results []model.FlashcardV2CardSearchResult) (apicontra
 			EffectivePriority: result.EffectivePriority, EffectivePresetID: result.EffectivePresetID,
 			SourceNotebookID: result.SourceNotebookID, SourceRootID: result.SourceRootID, SourcePath: result.SourcePath,
 			SourceAvailable: result.SourceAvailable, SourceBlockID: result.SourceBlockID, SourceTitle: result.SourceTitle,
+			HasUnresolvedConflict: result.HasUnresolvedConflict,
 		}
 	}
 	return data, nil

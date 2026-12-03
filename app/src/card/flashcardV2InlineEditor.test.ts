@@ -10,7 +10,7 @@ const source = transpileModule(readFileSync("src/card/flashcardV2InlineEditor.ts
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-test("the review and inline edit use the same horizontal padding at any editor width", () => {
+test("inline edits use review padding and keep the document title separate from body padding", () => {
     const paddingSource = readFileSync("src/protyle/ui/initUI.ts", "utf8");
     const start = paddingSource.indexOf("export const setPadding =");
     const end = paddingSource.indexOf("    let paddingLeft", start);
@@ -21,17 +21,17 @@ test("the review and inline edit use the same horizontal padding at any editor w
     assert.match(styles, /\.card__v2-inline-layout \{\s*padding-left: var\(--card-inline-padding-left\);\s*padding-right: var\(--card-inline-padding-right\);/);
     const cssValue = (name: string) => styles.match(new RegExp(name + ": ([0-9]+)px;"))[1];
     const getPadding = () => ({left: 180, right: 180, top: 16, bottom: 16});
-    for (const isInline of [true, false]) {
+    for (const [isInline, title, top] of [[true, false, 16], [true, false, 27], [true, true, 27], [false, false, 27]] as const) {
         const result = runInNewContext(script, {
             protyle: {
-                options: {action: []}, element: {parentElement: {matches: () => isInline}},
+                options: {action: [], render: {title}}, element: {parentElement: {matches: () => isInline}},
                 preview: {updatePadding() {}}, contentElement: {dataset: {paddingMode: "responsive"}},
             },
             Constants: {CB_GET_HISTORY: "history"},
-            getComputedStyle: () => ({getPropertyValue: cssValue}),
+            getComputedStyle: () => ({getPropertyValue: (name: string) => name === "--card-inline-padding-top" ? top + "px" : cssValue(name)}),
             getPadding,
         }) as {padding: ReturnType<typeof getPadding>, responsivePadding: boolean};
-        assert.deepEqual({...result.padding}, isInline ? {left: 24, right: 16, top: 0, bottom: 16} : getPadding());
+        assert.deepEqual({...result.padding}, isInline ? {left: 24, right: 16, top: title ? 0 : top, bottom: 16} : getPadding());
         assert.equal(result.responsivePadding, !isInline);
     }
 });
@@ -45,9 +45,13 @@ class ElementFixture {
     inert = false;
     disabled = false;
     onclick: () => void;
+    parentElement?: ElementFixture;
+    attrs = new Map<string, string>();
+    style = {setProperty: (name: string, value: string) => this.attrs.set(name, value)};
+    setAttribute(name: string, value: string) { this.attrs.set(name, value); }
     focus() {}
-    appendChild(child: ElementFixture) { this.children.set("child", child); }
-    remove() {}
+    appendChild(child: ElementFixture) { child.parentElement = this; this.children.set("child", child); }
+    remove() { this.parentElement = undefined; }
     querySelector(selector: string) { return this.children.get(selector); }
     querySelectorAll() { return this.children.values(); }
     contains(target: ElementFixture) { return this === target || [...this.children.values()].includes(target); }
@@ -62,11 +66,13 @@ const createFixture = () => {
     const actions = new ElementFixture();
     const cover = new ElementFixture();
     const header = new ElementFixture();
+    const info = new ElementFixture();
     const resumeButton = new ElementFixture();
     surface.children.set("[data-flashcard-inline-editor]", host);
     surface.children.set("[data-flashcard-inline-actions]", actions);
     surface.children.set("[data-flashcard-face]", cover);
     surface.children.set(".card__v2-session-header", header);
+    surface.children.set("[data-flashcard-info]", info);
     actions.children.set('[data-type="resume-review"]', resumeButton);
     const container = new ElementFixture();
     container.children.set(".card__v2-session", surface);
@@ -74,9 +80,13 @@ const createFixture = () => {
     let selected = false;
     let uploaded = false;
     let openChild = false;
+    let ready: () => void;
     class Protyle {
         readonly protyle = {};
-        constructor(_app: unknown, _mount: unknown, options: {blockId: string}) { calls.push(`open:${options.blockId}`); }
+        constructor(_app: unknown, _mount: unknown, options: {blockId: string, after: () => void}) {
+            ready = options.after;
+            calls.push(`open:${options.blockId}`);
+        }
         isUploading() { return uploaded; }
         destroy() { calls.push("destroy"); }
     }
@@ -92,17 +102,19 @@ const createFixture = () => {
         "../protyle": {Protyle},
         "../protyle/render/av/editorSession": {hasAVEditorSession: () => openChild},
         "../protyle/util/editorSave": {registerEditorSave: () => ({dispose: () => calls.push("dispose-save")})},
+        "./flashcardV2Form": {bindFlashcardV2EditorSaveKey: () => () => { calls.push("unbind-save-key"); }},
     };
     runInNewContext(source, {
         exports: moduleExports,
         require: (path: string) => deps[path],
         Element: ElementFixture,
         document: {createElement: () => mount},
+        getComputedStyle: () => ({paddingTop: "27px"}),
         console: {error() {}},
         window: {getSelection: () => ({isCollapsed: !selected}),
             siyuan: {languages: {uploading: "uploading", settingsPendingSaveError: "failed"}}},
     });
-    return {calls, moduleExports, mount, cover, header, resumeButton,
+    return {calls, moduleExports, mount, cover, header, info, resumeButton, host, ready: () => ready(),
         setFlush: (next: typeof flush) => { flush = next; },
         setSelected: (value: boolean) => { selected = value; },
         setUploaded: (value: boolean) => { uploaded = value; },
@@ -116,7 +128,7 @@ const createFixture = () => {
     };
 };
 
-test("inline editing only accepts one original block or one cloze paragraph", () => {
+test("single-click editing only accepts one original block or one cloze paragraph", () => {
     const {moduleExports} = createFixture();
     const front = new ElementFixture();
     const sourceBlock = new ElementFixture();
@@ -176,10 +188,31 @@ test("inline edit leaves links, media, form controls and text selections to thei
     target.blocked = false;
     f.setSelected(true);
     assert.equal(click(), false);
+    assert.equal(click({type: "dblclick"}), true);
+    target.blocked = true;
+    assert.equal(click({type: "dblclick"}), false);
+    target.blocked = false;
     f.setSelected(false);
     assert.equal(click({ctrlKey: true}), false);
     assert.equal(click({button: 1}), false);
     assert.equal(click({target: new ElementFixture()}), false);
+});
+
+test("revealed question and answer wrappers resolve to their own source and exclude nested or missing references", () => {
+    const {moduleExports} = createFixture();
+    const model = {source: {sourceType: "multi-line"}, references: ["q", "a"].map(entityID => ({entityID, entityType: "block"}))} as IFlashcardV2RenderModel;
+    const wrapper = (id: string, nested = false, loaded = true) => ({
+        dataset: {flashcardReference: id}, parentElement: {closest: () => nested}, querySelector: () => loaded,
+    });
+    const nodes = [wrapper("q"), wrapper("a"), wrapper("q", true), wrapper("unknown"), wrapper("a", false, false)];
+    const face = {querySelectorAll: () => nodes} as unknown as HTMLElement;
+    const targets = moduleExports.revealedFlashcardSources(model, face);
+    assert.deepEqual(Array.from(targets.values()), ["q", "a"]);
+    model.source.sourceType = "anki";
+    assert.equal(moduleExports.revealedFlashcardSources(model, face).size, 0);
+    const session = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    assert.match(session, /if \(!rendered\.requiresReveal\) \{ enableRevealedSources\(\); \}/);
+    assert.match(session, /if \(complete\) \{[^]*?enableRevealedSources\(\);[^]*?setActionsVisible\(dialog, complete\)/);
 });
 
 test("desktop and mobile keep the edit open until saving succeeds and only resume once", async () => {
@@ -188,8 +221,15 @@ test("desktop and mobile keep the edit open until saving succeeds and only resum
         f.open(mobile);
         const active = f.getActive();
         assert.ok(active);
+        assert.equal(f.cover.classes.has("fn__none"), false);
+        assert.equal(f.cover.inert, true);
+        assert.equal(f.host.attrs.get("--card-inline-padding-top"), "27px");
+        assert.equal(f.host.attrs.get("aria-busy"), "true");
+        f.ready();
+        assert.equal(f.host.attrs.get("aria-busy"), "false");
         assert.equal(f.cover.classes.has("fn__none"), true);
         assert.equal(f.header.inert, true);
+        assert.equal(f.info.inert, true);
         f.setOpenChild(true);
         assert.equal(await active.close(true), false);
         f.setOpenChild(false);
@@ -215,7 +255,18 @@ test("desktop and mobile keep the edit open until saving succeeds and only resum
         assert.equal(f.getActive(), undefined);
         assert.equal(f.cover.classes.has("fn__none"), false);
         assert.equal(f.header.inert, false);
+        assert.equal(f.info.inert, false);
         assert.equal(f.calls.filter(call => call === "resume").length, 1);
         assert.deepEqual(f.calls.slice(-3), ["unregister", "destroy", "resume"]);
     }
+});
+
+test("an editor closed while loading cannot hide the restored card", async () => {
+    const f = createFixture();
+    f.open(false);
+    f.setFlush(() => Promise.resolve());
+    await f.getActive().close(true);
+    f.ready();
+    assert.equal(f.cover.inert, false);
+    assert.equal(f.cover.classes.has("fn__none"), false);
 });

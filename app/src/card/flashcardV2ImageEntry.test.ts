@@ -9,7 +9,7 @@ test("image entry only opens sources for the current block and asset", async () 
     const candidates = source.slice(source.indexOf("const loadFlashcardV2AdvancedCandidates ="),
         source.indexOf("const flashcardV2ImageSource ="));
     const imageEntry = source.slice(source.indexOf("export const openFlashcardV2ImageSource ="),
-        source.indexOf("export const openFlashcardV2BadgeMenu ="));
+        source.indexOf("export const getFlashcardV2BadgeMenuItems ="));
     const code = transpileModule((candidates + imageEntry).replaceAll("export const", "const") +
         '\nopenFlashcardV2ImageSource("block", "assets/image.png");', {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
     const card = (sourceID: string, assetID: string, blockID: string, sourceStatus = "active") =>

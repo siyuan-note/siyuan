@@ -1,4 +1,5 @@
 import {Constants} from "../constants";
+import {toggleMenu} from "../menus/menuToggle";
 import {isEncryptedBox} from "../util/pathName";
 
 const sourceSelector = `[data-node-id][${Constants.DATA_FLASHCARD_SOURCE}="true"]`;
@@ -127,11 +128,31 @@ export const handleFlashcardV2Badge = (event: MouseEvent, protyle: IProtyle) => 
         const isCurrent = () => badge.isConnected && badgeSources.get(badge) === sources &&
             Array.from(sources).every(([id, source]) => source.isConnected && source.matches(sourceSelector) &&
                 source.getAttribute("data-node-id") === id);
-        void import("./flashcardV2").then(({openFlashcardV2BadgeMenu}) => {
-            if (isCurrent()) {
-                openFlashcardV2BadgeMenu(badge, sources, !protyle.disabled && !window.siyuan.config.readonly, isCurrent);
+        void toggleMenu({target: badge, build: async (menu, session) => {
+            const lang = window.siyuan.languages;
+            const loading = menu.addItem({label: lang.loading, disabled: true});
+            session.show(() => {
+                const rect = badge.getBoundingClientRect();
+                menu.popup({x: rect.left, y: rect.bottom, h: rect.height, w: rect.width, target: badge}, session.isCurrent);
+            });
+            let items: IMenu[];
+            try {
+                const {getFlashcardV2BadgeMenuItems} = await import("./flashcardV2");
+                if (!session.isCurrent()) { return; }
+                items = isCurrent() ? await getFlashcardV2BadgeMenuItems(sources,
+                    !protyle.disabled && !window.siyuan.config.readonly, isCurrent) : [];
+            } catch {
+                items = [{label: lang.flashcardLoadFailed, disabled: true}];
             }
-        });
+            if (!session.isCurrent()) { return; }
+            if (!isCurrent()) {
+                menu.remove();
+                return;
+            }
+            loading.remove();
+            items.forEach(item => menu.addItem(item));
+            menu.resetPosition();
+        }});
     }
     return true;
 };

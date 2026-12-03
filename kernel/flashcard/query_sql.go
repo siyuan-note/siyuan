@@ -37,22 +37,23 @@ type CardSearchOptions struct {
 
 // CardSearchResult 返回卡片、共享复习状态和当前卡源配置。
 type CardSearchResult struct {
-	Card              Card        `json:"card"`
-	ReviewState       ReviewState `json:"reviewState"`
-	SourceType        string      `json:"sourceType"`
-	SourceStatus      string      `json:"sourceStatus"`
-	SourcePriority    string      `json:"sourcePriority"`
-	InheritedPriority string      `json:"inheritedPriority"`
-	DefaultPresetID   string      `json:"defaultPresetID"`
-	CardTagIDs        []string    `json:"cardTagIDs"`
-	SourceTagIDs      []string    `json:"sourceTagIDs"`
-	EffectiveTagIDs   []string    `json:"effectiveTagIDs"`
-	EffectivePriority string      `json:"effectivePriority"`
-	EffectivePresetID string      `json:"effectivePresetID"`
-	SourceNotebookID  string      `json:"sourceNotebookID,omitempty"`
-	SourceRootID      string      `json:"sourceRootID,omitempty"`
-	SourcePath        string      `json:"sourcePath,omitempty"`
-	SourceAvailable   bool        `json:"sourceAvailable"`
+	Card                  Card        `json:"card"`
+	ReviewState           ReviewState `json:"reviewState"`
+	SourceType            string      `json:"sourceType"`
+	SourceStatus          string      `json:"sourceStatus"`
+	SourcePriority        string      `json:"sourcePriority"`
+	InheritedPriority     string      `json:"inheritedPriority"`
+	DefaultPresetID       string      `json:"defaultPresetID"`
+	CardTagIDs            []string    `json:"cardTagIDs"`
+	SourceTagIDs          []string    `json:"sourceTagIDs"`
+	EffectiveTagIDs       []string    `json:"effectiveTagIDs"`
+	EffectivePriority     string      `json:"effectivePriority"`
+	EffectivePresetID     string      `json:"effectivePresetID"`
+	SourceNotebookID      string      `json:"sourceNotebookID,omitempty"`
+	SourceRootID          string      `json:"sourceRootID,omitempty"`
+	SourcePath            string      `json:"sourcePath,omitempty"`
+	SourceAvailable       bool        `json:"sourceAvailable"`
+	HasUnresolvedConflict *bool       `json:"hasUnresolvedConflict,omitempty"`
 }
 
 // ReviewSetCardPage 返回复习集合并成员后的稳定分页和未分页总数。
@@ -205,7 +206,7 @@ func (projection *Projection) SearchCards(ctx context.Context, query *QueryAST,
 		offset = 0
 		order = "c.source_id, c.id"
 	}
-	return projection.searchCardsWithFilter(ctx, where, args, order, limit, offset)
+	return projection.searchCardsWithFilter(ctx, where, args, order, limit, offset, options.IncludeConflicts)
 }
 
 func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]string, []any, error) {
@@ -240,7 +241,15 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 		where = append(where, effectivePrioritySQL+" <> 'paused'")
 	}
 	if !options.IncludeConflicts {
-		where = append(where, `NOT EXISTS (SELECT 1 FROM entity_conflicts ec
+		conflict := unresolvedCardConflict()
+		where = append(where, "NOT "+conflict.sql)
+		args = append(args, conflict.args...)
+	}
+	return where, args, nil
+}
+
+func unresolvedCardConflict() compiledQuery {
+	return compiledQuery{sql: `EXISTS (SELECT 1 FROM entity_conflicts ec
 			WHERE ec.resolved = 0 AND (
 				(ec.entity_type IN (?, ?) AND ec.entity_id = c.id) OR
 				(ec.entity_type = ? AND ec.entity_id = c.source_id) OR
@@ -250,7 +259,7 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 					SELECT ref.id FROM card_source_refs ref WHERE ref.source_id = c.source_id
 				)) OR
 				(ec.entity_type = ? AND ec.entity_id =
-					`+effectivePresetSQL+`) OR
+					` + effectivePresetSQL + `) OR
 				(ec.entity_type = ? AND ec.entity_id IN (
 					SELECT policy.id FROM study_policies policy
 					JOIN card_source_refs primary_ref ON primary_ref.id = s.primary_ref_id
@@ -274,11 +283,8 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 						WHERE tag.parent_id <> ''
 					) SELECT id FROM assigned_tags
 				))
-			))`)
-		args = append(args, EntityCard, EntityReviewState, EntityCardSource, EntityCardTemplate, EntityCardSchema,
-			EntityCardSourceRef, EntitySchedulerPreset, EntityStudyPolicy, EntityTagAssignment, EntityTag)
-	}
-	return where, args, nil
+			))`, args: []any{EntityCard, EntityReviewState, EntityCardSource, EntityCardTemplate, EntityCardSchema,
+		EntityCardSourceRef, EntitySchedulerPreset, EntityStudyPolicy, EntityTagAssignment, EntityTag}}
 }
 
 func (projection *Projection) searchCardSourcePage(ctx context.Context, where []string, args []any,
@@ -307,11 +313,15 @@ func (projection *Projection) searchCardSourcePage(ctx context.Context, where []
 }
 
 func (projection *Projection) searchCardsWithFilter(ctx context.Context, where []string, args []any, order string,
-	limit, offset int) ([]CardSearchResult, error) {
+	limit, offset int, includeConflicts bool) ([]CardSearchResult, error) {
+	conflict := compiledQuery{sql: "NULL"}
+	if includeConflicts {
+		conflict = unresolvedCardConflict()
+	}
 	statement := `SELECT ce.payload, se.payload, s.source_type, s.status, s.priority, ` + inheritedPrioritySQL +
 		`, ` + sourcePresetSQL + `, ` + effectivePrioritySQL + `, COALESCE(` + primaryBlockNotebookSQL +
 		`, ''), COALESCE(` + primaryBlockPathSQL + `, ''), COALESCE(` + primaryBlockRootSQL + `, ''), ` +
-		sourceAvailableSQL + `,
+		sourceAvailableSQL + ", " + conflict.sql + `,
 		COALESCE((SELECT json_group_array(tag_id) FROM (
 			SELECT ta.tag_id FROM tag_assignments ta WHERE ta.target_type = 'card' AND ta.target_id = c.id
 			ORDER BY ta.tag_id
@@ -321,7 +331,8 @@ func (projection *Projection) searchCardsWithFilter(ctx context.Context, where [
 			ORDER BY ta.tag_id
 		)), '[]')
 		` + cardSearchFromSQL + ` WHERE ` + strings.Join(where, " AND ") + ` ORDER BY ` + order + ` LIMIT ? OFFSET ?`
-	queryArgs := append([]any{EntityCard, EntityReviewState}, args...)
+	queryArgs := append(conflict.args, EntityCard, EntityReviewState)
+	queryArgs = append(queryArgs, args...)
 	queryArgs = append(queryArgs, limit, offset)
 	rows, err := projection.db.QueryContext(ctx, statement, queryArgs...)
 	if err != nil {
@@ -336,7 +347,7 @@ func (projection *Projection) searchCardsWithFilter(ctx context.Context, where [
 		if err = rows.Scan(&cardPayload, &statePayload, &result.SourceType, &result.SourceStatus, &result.SourcePriority,
 			&result.InheritedPriority, &result.DefaultPresetID, &result.EffectivePriority,
 			&result.SourceNotebookID, &result.SourcePath, &result.SourceRootID, &result.SourceAvailable,
-			&cardTagIDs, &sourceTagIDs); err != nil {
+			&result.HasUnresolvedConflict, &cardTagIDs, &sourceTagIDs); err != nil {
 			return nil, fmt.Errorf("scan flashcard search result: %w", err)
 		}
 		if err = decodeStrictJSON(cardPayload, &result.Card); err != nil {
@@ -684,7 +695,7 @@ func compileQueryPredicate(expression *QueryExpression, now int64) (compiledQuer
 	if expression.Field == "tagID" {
 		return compileTagPredicate(expression)
 	}
-	if expression.Field == "blockID" {
+	if expression.Field == "blockID" || expression.Field == "primaryBlockID" {
 		return compileBlockPredicate(expression)
 	}
 	if expression.Field == "content" {
@@ -858,6 +869,15 @@ func compileBlockPredicate(expression *QueryExpression) (compiledQuery, error) {
 	comparison, err := compileColumnComparison("ref.entity_id", comparator, values)
 	if err != nil {
 		return compiledQuery{}, err
+	}
+	if expression.Field == "primaryBlockID" {
+		operator := " IN "
+		if negated {
+			operator = " NOT IN "
+		}
+		return compiledQuery{sql: "c.source_id" + operator + `(SELECT src.id FROM card_source_refs ref
+			JOIN card_sources src ON src.primary_ref_id = ref.id AND src.id = ref.source_id
+			WHERE ref.entity_type = 'block' AND ` + comparison.sql + ")", args: comparison.args}, nil
 	}
 	exists := "EXISTS"
 	if negated {

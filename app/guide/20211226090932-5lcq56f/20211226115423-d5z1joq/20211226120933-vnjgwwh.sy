@@ -7,7 +7,7 @@
 		"id": "20211226120933-vnjgwwh",
 		"title": "搜索進階",
 		"type": "doc",
-		"updated": "20261128142554"
+		"updated": "20261203143030"
 	},
 	"Children": [
 		{
@@ -163,7 +163,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193945-7pjioog",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -177,7 +177,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613193945-f8wb78d",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -209,7 +209,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定。預設關閉，即搜尋 "
+					"Data": " 中設定。預設關閉，以關鍵字搜尋 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -227,7 +227,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 結果相同。開啟後搜尋將嚴格區分大小寫。切換該選項後需等待索引重建完成方可生效。"
+					"Data": "​ 的結果相同。啟用後，關鍵字搜尋會區分大小寫。切換此選項後，須等索引重建完成才會生效。正則搜尋是否區分大小寫由表達式決定，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(?i)hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可以匹配 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},

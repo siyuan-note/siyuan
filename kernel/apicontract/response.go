@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"mime"
 	"net/http"
 	"slices"
@@ -18,10 +19,17 @@ type BinaryContent struct {
 	Status      int
 	ContentType string
 	Bytes       []byte
+	Reader      io.ReadCloser
+	Size        int64
 }
 
 func SuccessBinary(contentType string, data []byte) Response[BinaryContent] {
 	return Response[BinaryContent]{binary: &BinaryContent{ContentType: contentType, Bytes: data}}
+}
+
+func SuccessBinaryReader(contentType string, size int64, reader io.ReadCloser) Response[BinaryContent] {
+	response := Response[BinaryContent]{binary: &BinaryContent{ContentType: contentType, Size: size, Reader: reader}}
+	return WithAfterWrite(response, func() { _ = reader.Close() })
 }
 
 func (r Response[Data]) Binary() *BinaryContent { return r.binary }

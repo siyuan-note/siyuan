@@ -6,7 +6,7 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261202233240"
 	},
 	"Children": [
 		{
@@ -471,7 +471,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-4pvea6y",
-				"updated": "20261201155052"
+				"updated": "20261202181022"
 			},
 			"Children": [
 				{
@@ -665,7 +665,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Sync usually runs in the background. Click the rotating sync icon to see the current file, transfer speed, and estimated time remaining. The panel may still be updating the index after file transfer finishes."
+					"Data": "Sync usually runs in the background. Click the rotating sync icon to see the current stage. While a file is being restored, the speed and time estimate apply to that file. When synchronization moves on to indexing or uploading, the panel shows that stage instead."
 				}
 			]
 		},
@@ -674,12 +674,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-fm1y55t",
-				"updated": "20261201155052"
+				"updated": "20261202181022"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A check mark means the last sync succeeded. An error mark means it failed or automatic sync is paused. A plain cloud means the result is unknown. On desktop, hover over the icon to see the time of the last successful sync."
+					"Data": "A check mark means the last sync succeeded. An error mark means it failed or automatic sync is paused. A plain cloud means the result is unknown. On desktop, hover over the icon to see the time of the last successful sync. If a window times out before confirming its edits are saved, bring it to the foreground. You can sync manually, or wait five minutes for automatic sync to become available again."
 				}
 			]
 		},
@@ -1759,12 +1759,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220703232421-8zpzkw4",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Conflict scenario"
+				}
+			]
+		},
+		{
+			"ID": "20261202233240-7bl63bn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261202233240-7bl63bn",
+				"updated": "20261202233240"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If only one device has changed a file since the last sync, its edit is kept even if the file has an older modification time."
 				}
 			]
 		},
@@ -1776,7 +1790,7 @@
 			},
 			"Properties": {
 				"id": "20220703232421-gmxxahn",
-				"updated": "20261016111431"
+				"updated": "20261202233240"
 			},
 			"Children": [
 				{
@@ -1850,7 +1864,7 @@
 					},
 					"Properties": {
 						"id": "20220703232421-axvmpcs",
-						"updated": "20221009104451"
+						"updated": "20261202233240"
 					},
 					"Children": [
 						{
@@ -1858,12 +1872,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220703232421-r4nw5op",
-								"updated": "20221009104451"
+								"updated": "20261202233240"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "At this time, the cloud file a will be overwritten by a of the B device, and the history of the previous A device file a will be generated on the B device"
+									"Data": "One version of file a is synchronized. The other is saved in the data history on device B"
 								}
 							]
 						}

@@ -54,7 +54,7 @@ func TestSyncProviderS3(s3 *conf.S3) (kind, msg string) {
 
 	client := newS3ProbeClient(candidate)
 	// 探针放在数据分块前缀下：同步每次都会写入与列举该前缀，权限判定更有代表性；
-	// .s 不是十六进制对象前缀，并遵循清理流程按对象 ID 前两字符拆分目录的规则。
+	// 云端清理能按专用名称识别遗留探针。
 	probePrefix := "objects/.s/siyuan-probe-" + util.RandString(16) + "-"
 	probeKey := probePrefix + "probe"
 	if _, err := client.UploadBytes(probeKey, []byte("siyuan"), true); nil != err {
@@ -106,7 +106,7 @@ func newS3ProbeClient(s3 *conf.S3) cloud.Cloud {
 // syncProbeFailure 区分可确定的配置错误与网络、服务端不可达，无法判定时归为后者以免误报配置问题。
 func syncProbeFailure(err error) (kind, msg string) {
 	if errors.Is(err, cloud.ErrCloudAuthFailed) || errors.Is(err, cloud.ErrCloudForbidden) ||
-		errors.Is(err, cloud.ErrCloudObjectNotFound) {
+		errors.Is(err, cloud.ErrCloudObjectNotFound) || errors.Is(err, cloud.ErrCloudCheckFailed) {
 		return SyncProbeConfig, err.Error()
 	}
 	var responseErr interface{ HTTPStatusCode() int }

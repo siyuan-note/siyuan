@@ -29,6 +29,7 @@ type GlobalBacklinkQuery struct {
 	ID, Notebook, Keyword string
 	Sort                  int
 	ContainChildren       bool
+	ForPublish            bool
 	SourceFilter          *BacklinkSourceFilter
 }
 
@@ -182,7 +183,7 @@ func collectGlobalBacklinks(query GlobalBacklinkQuery, accessible func(string) b
 		for _, block := range sql.GetBlocksInBox(ids[start:min(start+512, len(ids))], query.Notebook) {
 			if block != nil && accessible(block.RootID) {
 				value := fromSQLBlock(block, "", 0)
-				if matchBacklinkKeyword(value, strings.Fields(query.Keyword)) {
+				if matchBacklinkKeyword(value, strings.Fields(query.Keyword), !query.ForPublish) {
 					blocks = append(blocks, value)
 					contents[block.ID] = strings.TrimSpace(block.Content)
 				}
@@ -361,7 +362,7 @@ func GetGlobalBacklinkContexts(query GlobalBacklinkQuery, token string, ids []st
 				avTargetsByRoot[location.RootID] = avTargets
 			}
 		}
-		item := buildBacklink(renderID, tree, originalRefBlockIDs, nil, false, luteEngine, avTargets)
+		item := buildBacklink(renderID, tree, originalRefBlockIDs, nil, false, luteEngine, avTargets, query.ForPublish)
 		if item == nil {
 			return items, true, nil
 		}

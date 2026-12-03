@@ -32,6 +32,7 @@ import (
 	"github.com/siyuan-note/riff"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/search"
 	"github.com/siyuan-note/siyuan/kernel/sql"
@@ -302,7 +303,7 @@ func SearchDocs(keyword string, flashcard bool, excludeIDs []string) (ret []map[
 				}
 			}
 		}
-		appendBlocks(sql.QueryRootBlockByCondition(condition, exactKeyword, limit, args...))
+		appendBlocks(sql.QueryRootBlockByCondition(condition, exactKeyword, confSearchSnapshot.CaseSensitive, limit, args...))
 		if len(ret) >= limit {
 			return ret[:limit]
 		}
@@ -310,7 +311,7 @@ func SearchDocs(keyword string, flashcard bool, excludeIDs []string) (ret []map[
 			if !IsEncryptedBox(boxID) {
 				continue
 			}
-			appendBlocks(sql.QueryRootBlockByConditionInBox(condition, exactKeyword, limit-len(ret), boxID, args...))
+			appendBlocks(sql.QueryRootBlockByConditionInBox(condition, exactKeyword, confSearchSnapshot.CaseSensitive, limit-len(ret), boxID, args...))
 			if len(ret) >= limit {
 				break
 			}
@@ -342,7 +343,7 @@ func SearchDocs(keyword string, flashcard bool, excludeIDs []string) (ret []map[
 				}
 			}
 
-			condition, args := buildSearchDocsCondition(keywords, excludeIDs, confSearchSnapshot.Name, confSearchSnapshot.Alias, confSearchSnapshot.Memo)
+			condition, args := buildSearchDocsCondition(keywords, excludeIDs, confSearchSnapshot)
 			rootBlocks = queryRootBlocks(condition, keyword, confSearchSnapshot.Limit, args...)
 		} else {
 			for _, box := range boxes {
@@ -407,11 +408,11 @@ type searchDocResult struct {
 
 func containsSearchDocKeyword(value string, keywords []string, caseSensitive bool) bool {
 	if !caseSensitive {
-		value = strings.ToLower(value)
+		value = search.FoldCase(value)
 	}
 	for _, keyword := range keywords {
 		if !caseSensitive {
-			keyword = strings.ToLower(keyword)
+			keyword = search.FoldCase(keyword)
 		}
 		if strings.Contains(value, keyword) {
 			return true
@@ -441,28 +442,40 @@ func isExactSearchDocBlockMatch(block *sql.Block, keyword string, caseSensitive 
 	return false
 }
 
-func buildSearchDocsCondition(keywords, excludeIDs []string, searchName, searchAlias, searchMemo bool) (condition string, args []any) {
+func buildSearchDocsCondition(keywords, excludeIDs []string, settings *conf.Search) (condition string, args []any) {
+	fields := []string{"hpath"}
+	if settings.Name {
+		fields = append(fields, "name")
+	}
+	if settings.Alias {
+		fields = append(fields, "alias")
+	}
+	if settings.Memo {
+		fields = append(fields, "memo")
+	}
+	if !settings.CaseSensitive {
+		for i, field := range fields {
+			fields[i] = "search_casefold(COALESCE(" + field + ", ''))"
+		}
+	}
+
 	var ret strings.Builder
 	for i, keyword := range keywords {
-		pattern := "%" + escapeSearchDocLikePattern(keyword) + "%"
-		ret.WriteString("(hpath LIKE ? ESCAPE '\\'")
-		args = append(args, pattern)
-		if searchName {
-			ret.WriteString(" OR name LIKE ? ESCAPE '\\'")
-			args = append(args, pattern)
-		}
-		if searchAlias {
-			ret.WriteString(" OR alias LIKE ? ESCAPE '\\'")
-			args = append(args, pattern)
-		}
-		if searchMemo {
-			ret.WriteString(" OR memo LIKE ? ESCAPE '\\'")
-			args = append(args, pattern)
-		}
-		ret.WriteString(")")
-		if i < len(keywords)-1 {
+		if i > 0 {
 			ret.WriteString(" AND ")
 		}
+		if !settings.CaseSensitive {
+			keyword = search.FoldCase(keyword)
+		}
+		ret.WriteByte('(')
+		for j, field := range fields {
+			if j > 0 {
+				ret.WriteString(" OR ")
+			}
+			ret.WriteString("instr(" + field + ", ?) > 0")
+			args = append(args, keyword)
+		}
+		ret.WriteByte(')')
 	}
 	for _, excludeID := range excludeIDs {
 		ret.WriteString(" AND path NOT LIKE ? ESCAPE '\\'")

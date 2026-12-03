@@ -1332,10 +1332,24 @@ func validateFlashcardV2HistoricalOcclusions(source flashcardv2.CardSource, refe
 	getDOM func(string) string) error {
 	var ids []string
 	switch source.SourceType {
+	case "block":
+		var config struct {
+			MarkReview *flashcardv2.MarkReview `json:"markReview"`
+		}
+		if err := json.Unmarshal(source.GenerationConfig, &config); err != nil {
+			return err
+		}
+		if config.MarkReview == nil {
+			return nil
+		}
+		ids = config.MarkReview.MarkIDs
 	case "cloze":
 		var config flashcardv2.ClozeGenerationConfig
 		if err := json.Unmarshal(source.GenerationConfig, &config); err != nil {
 			return err
+		}
+		if config.MarkReview != nil {
+			ids = append(ids, config.MarkReview.MarkIDs...)
 		}
 		for _, occlusion := range config.Occlusions {
 			ids = append(ids, occlusion.ID)

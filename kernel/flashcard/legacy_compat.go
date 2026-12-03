@@ -414,6 +414,18 @@ func (store *Store) AddLegacyQuickCards(ctx context.Context, operationID, deckID
 				Status: "active"}); err != nil {
 			return nil, err
 		}
+		ids, converted, findErr := store.projection.markReviewQuickCards(ctx, sourceID)
+		if findErr != nil {
+			return nil, findErr
+		}
+		if converted {
+			for _, id := range ids {
+				if err = store.appendQuickMembership(ctx, &mutations, reviewSet.ID, id, updatedAt); err != nil {
+					return nil, err
+				}
+			}
+			continue
+		}
 		cardRevision, found, findErr := store.projection.CurrentEntity(ctx, EntityCard, cardID)
 		if findErr != nil {
 			return nil, findErr
@@ -445,17 +457,8 @@ func (store *Store) AddLegacyQuickCards(ctx context.Context, operationID, deckID
 			mutations = append(mutations, legacyMutation(EntityReviewState, cardID, stateRevision, stateFound,
 				updatedAt, state))
 		}
-		membershipID := DeterministicID("legacy-review-set-membership", reviewSet.ID, cardID)
-		membershipRevision, membershipFound, membershipErr := store.projection.CurrentEntity(ctx,
-			EntityReviewSetMembership, membershipID)
-		if membershipErr != nil {
-			return nil, membershipErr
-		}
-		if !membershipFound || membershipRevision.Deleted {
-			membership := ReviewSetMembership{ID: membershipID, ReviewSetID: reviewSet.ID, CardID: cardID,
-				Mode: MembershipInclude}
-			mutations = append(mutations, legacyMutation(EntityReviewSetMembership, membershipID,
-				membershipRevision, membershipFound, updatedAt, membership))
+		if err = store.appendQuickMembership(ctx, &mutations, reviewSet.ID, cardID, updatedAt); err != nil {
+			return nil, err
 		}
 	}
 	if len(mutations) != 0 {
@@ -464,6 +467,22 @@ func (store *Store) AddLegacyQuickCards(ctx context.Context, operationID, deckID
 		}
 	}
 	return store.projection.LegacyQuickCards(ctx, deckID)
+}
+
+func (store *Store) appendQuickMembership(ctx context.Context, mutations *[]EntityMutation, reviewSetID, cardID string, updatedAt int64) error {
+	membershipID := DeterministicID("legacy-review-set-membership", reviewSetID, cardID)
+	membershipRevision, membershipFound, membershipErr := store.projection.CurrentEntity(ctx,
+		EntityReviewSetMembership, membershipID)
+	if membershipErr != nil {
+		return membershipErr
+	}
+	if !membershipFound || membershipRevision.Deleted {
+		membership := ReviewSetMembership{ID: membershipID, ReviewSetID: reviewSetID, CardID: cardID,
+			Mode: MembershipInclude}
+		*mutations = append(*mutations, legacyMutation(EntityReviewSetMembership, membershipID,
+			membershipRevision, membershipFound, updatedAt, membership))
+	}
+	return nil
 }
 
 // RemoveLegacyQuickCards 从一个或全部旧复习集中移除指定块对应的快速卡。

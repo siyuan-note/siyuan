@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -51,6 +52,8 @@ func TestAPIContractGetFileTransport(t *testing.T) {
 		{"file.json", `{"nested":[1,true,null]}`, "application/json"},
 		{"file.html", "<p>sample</p>", "text/html"},
 		{"file.bin", "\x00\xff\x01\x02", "application/octet-stream"},
+		{"no-extension", "plain text", "text/plain"},
+		{"empty.txt", "", "text/plain"},
 	} {
 		if err := os.WriteFile(filepath.Join(util.WorkspaceDir, entry.name), []byte(entry.content), 0644); err != nil {
 			t.Fatal(err)
@@ -62,7 +65,8 @@ func TestAPIContractGetFileTransport(t *testing.T) {
 			t.Fatalf("raw response changed: %d %v %q", recorder.Code, recorder.Header(), recorder.Body.String())
 		}
 		headers := recorder.Header()
-		if headers.Get("Content-Disposition") != "attachment" || headers.Get("X-Content-Type-Options") != "nosniff" ||
+		if headers.Get("Content-Length") != strconv.Itoa(len(entry.content)) ||
+			headers.Get("Content-Disposition") != "attachment" || headers.Get("X-Content-Type-Options") != "nosniff" ||
 			headers.Get("Content-Security-Policy") != "sandbox; default-src 'none'; frame-ancestors 'none'" {
 			t.Fatalf("unsafe raw file response headers: %v", headers)
 		}
@@ -84,6 +88,39 @@ func TestAPIContractGetFileTransport(t *testing.T) {
 		if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil || recorder.Code != 202 || response.Code != entry.code {
 			t.Fatalf("file failure changed: %d %s, %v", recorder.Code, recorder.Body.String(), err)
 		}
+	}
+}
+
+type fileChunkRecorder struct {
+	*httptest.ResponseRecorder
+	largestWrite int
+}
+
+func (r *fileChunkRecorder) Write(data []byte) (int, error) {
+	r.largestWrite = max(r.largestWrite, len(data))
+	return r.ResponseRecorder.Write(data)
+}
+
+func TestAPIContractGetFileStreamsContents(t *testing.T) {
+	originalWorkspace, originalData := util.WorkspaceDir, util.DataDir
+	util.WorkspaceDir = t.TempDir()
+	util.DataDir = filepath.Join(util.WorkspaceDir, "data")
+	t.Cleanup(func() { util.WorkspaceDir, util.DataDir = originalWorkspace, originalData })
+
+	data := bytes.Repeat([]byte("file chunk contents\n"), 8192)
+	if err := os.WriteFile(filepath.Join(util.WorkspaceDir, "download.txt"), data, 0644); err != nil {
+		t.Fatal(err)
+	}
+	engine := gin.New()
+	engine.Use(func(c *gin.Context) { c.Set(model.RoleContextKey, model.RoleAdministrator) })
+	engine.POST("/api/file/getFile", getFile)
+	recorder := &fileChunkRecorder{ResponseRecorder: httptest.NewRecorder()}
+	engine.ServeHTTP(recorder, httptest.NewRequest("POST", "/api/file/getFile", strings.NewReader(`{"path":"download.txt"}`)))
+	if recorder.Code != 200 || !bytes.Equal(recorder.Body.Bytes(), data) {
+		t.Fatalf("download status %d, body length %d, want 200 and %d bytes", recorder.Code, recorder.Body.Len(), len(data))
+	}
+	if recorder.largestWrite > 64*1024 {
+		t.Fatalf("download wrote %d bytes at once", recorder.largestWrite)
 	}
 }
 

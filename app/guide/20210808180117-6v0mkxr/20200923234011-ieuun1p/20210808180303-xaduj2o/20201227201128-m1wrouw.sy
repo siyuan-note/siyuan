@@ -632,7 +632,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " through unchanged, otherwise a remote client may be treated as a local administrator"
+									"Data": " through unchanged, otherwise a remote client may be treated as a local administrator. If the proxy connects to the kernel from a non-loopback IP address, set "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_TRUSTED_PROXY_IPS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to the proxy IP address in the kernel environment and restart SiYuan. Separate multiple proxy IP addresses with commas"
 								}
 							],
 							"Properties": {

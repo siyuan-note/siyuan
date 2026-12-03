@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261202135146"
+		"updated": "20261203143242"
 	},
 	"Children": [
 		{
@@ -259,7 +259,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-zktvfds",
-				"updated": "20261201172039"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -274,7 +274,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-cejt9yo",
-				"updated": "20261201172039"
+				"updated": "20261202175101"
 			},
 			"Children": [
 				{
@@ -582,12 +582,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128115453-epoi4tr",
-				"updated": "20261130192948"
+				"updated": "20261202175101"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select the flashcard icon beside the source block to preview its cards, pause or resume individual cards, or open advanced card source settings. For a question-and-answer source, you can also switch between forward, reverse and bidirectional cards. To create a new advanced card source using the same blocks, select New. If the badge lists multiple sources, first choose the source whose blocks you want to reuse. When a list and its first paragraph share a badge position, the number on the badge shows how many blocks it represents. Open it to choose a card source."
+					"Data": "Select the flashcard icon beside the source block to preview its cards, pause or resume individual cards, or open advanced card source settings. For a question-and-answer source, you can also switch between forward, reverse and bidirectional cards. To create a new advanced card source using the same blocks, select New. If the badge lists multiple sources, first choose the source whose blocks you want to reuse. When a list and its first paragraph share a badge position, the number on the badge shows how many blocks it represents. In the menu, card types with the same number belong to the same block."
 				}
 			]
 		},
@@ -668,7 +668,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20261201172039"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -1265,12 +1265,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-haydwko",
-				"updated": "20261128173559"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The toolbar shows separate session progress for new and existing cards. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. Hover over the counts on desktop or tap them on mobile to see the breakdown. Click on desktop to hide or show the counts."
+					"Data": "The review counter shows separate progress for new and existing cards. Cards are grouped by their state when the session starts and stay in that group after ratings in this session. Hover over the counts on desktop or tap them on mobile to see the breakdown. Click on desktop to hide or show the counts."
 				}
 			]
 		},
@@ -1302,7 +1302,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-sjii2f0",
-				"updated": "20261201172039"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -1316,7 +1316,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to save. With the pencil editor, use the buttons at the top to switch between question and answer blocks. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. Tap the breadcrumb below the title on mobile to expand it. On desktop, click the review area outside the popover to save and close it."
+					"Data": " to save. With the pencil editor, edit all source blocks together in card order. After the entire answer is revealed, double-click a source block to edit just that block in the review surface. A single source block opens in a popover on desktop or a drawer on mobile. The breadcrumb opens the source document or its parent blocks. On desktop, click the review area outside the popover to save and close it."
 				}
 			]
 		},
@@ -1325,12 +1325,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103094358-8b81f5d",
-				"updated": "20261103094358"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, the review panel opens from the bottom and shows progress next to the title. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
+					"Data": "On mobile, tap the top-left button to expand or collapse the review counts and breadcrumb. Reveal the answer to see four equally wide rating buttons. Queue actions are on the row below. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
 				}
 			]
 		},
@@ -1590,7 +1590,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261001005456-gruu00a",
-				"updated": "20261128165438"
+				"updated": "20261202200233"
 			},
 			"Children": [
 				{
@@ -1674,12 +1674,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261001005456-xfxhk7b",
-				"updated": "20261001005456"
+				"updated": "20261202200233"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Supported operations include model and deck queries, deck creation, duplicate checks, individual and batch note creation, note queries, field updates, and media storage. Updates preserve existing card identities and review history. HTML is converted to SiYuan blocks with scripts and custom styles removed. Media accepts Base64 data or HTTP URLs; local file paths, AnkiWeb synchronization, and Anki review control are not supported. Note searches support text, fields, deck, note, tag, nid, and boolean combinations."
+					"Data": "Supported operations include model and deck queries, deck creation, duplicate checks, individual and batch note creation, note queries, field updates, and media storage. Updates preserve existing card identities and review history. When APKG import or AnkiConnect creates a note, its fields appear from top to bottom in model order. Preview and review use the front and back card templates. HTML is converted to SiYuan blocks with scripts and custom styles removed. Media accepts Base64 data or HTTP URLs; local file paths, AnkiWeb synchronization, and Anki review control are not supported. Note searches support text, fields, deck, note, tag, nid, and boolean combinations."
 				}
 			]
 		},
@@ -1688,7 +1688,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261201173238"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -1918,7 +1918,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261201111234"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
@@ -1947,12 +1947,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-1o8q41x",
-				"updated": "20261130191518"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the toolbar to flag or skip the current card. On mobile, these actions are above the answer and rating buttons on the right. Use the left arrow at the bottom to undo the last rating. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card."
+					"Data": "Use the left arrow at the bottom to undo the last rating. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card."
 				}
 			]
 		},
@@ -1975,12 +1975,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-xuit9cg",
-				"updated": "20261128173559"
+				"updated": "20261203143242"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, the review toolbar can switch to full screen. The session shows a notice when it buries sibling cards."
+					"Data": "Use the toolbar to set a flag, change card tags, or mark the card for later editing. The top right offers editing, read-aloud and more actions. On desktop, Open is beside the full-screen button. At the bottom right, the arrow beside the scheduling menu moves the card to the end of this session without changing its due date. The scheduling menu lets you skip the card for this session, set a due date, or reset its schedule. Under More at the top right, you can bury, suspend, reset, or remove cards from the same source, including cards in other decks. Before confirming, check how many cards will be changed and how many will be skipped because of unresolved conflicts. To remove the source itself, choose Remove card source and check the affected cards and their review counts before confirming. Removing this source takes all cards it generated out of review. Restoring the source preserves their review history and schedule. The session shows a notice when it buries sibling cards. During review, press E to edit after revealing all answers, or T to mark the card for later editing. In the editor or note dialog, press Ctrl+Enter (Cmd+Enter on macOS) to save and return to review. Outside the editing field, Esc closes the active editor before the review. When a leech is detected, the notice identifies the card just rated and offers Edit later and Suspend or Resume. Resuming keeps its grade and schedule. At the end of the session, Pending edits shows how many cards are waiting for editing."
 				}
 			]
 		},
@@ -2017,7 +2017,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-7btd5hr",
-				"updated": "20261201113544"
+				"updated": "20261202204834"
 			},
 			"Children": [
 				{
@@ -2152,12 +2152,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-vyhj3h5",
-				"updated": "20261202135146"
+				"updated": "20261202204834"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The management view remembers its filters for each entry point. When no deck is selected, use Save on the toolbar to name the current filters and reuse them as a deck. Tags can match any or all selected values. To remove a card source, click the flashcard badge beside its source block and choose “Remove card source.” Before confirming, check the affected cards and their review counts in the confirmation."
+					"Data": "The management view remembers its filters for each entry point. When no deck is selected, use Save on the toolbar to name the current filters and reuse them as a deck. Tags can match any or all selected values. To remove a card source, click the flashcard badge beside its source block and choose “Remove card source.” Before confirming, check the affected cards and their review counts in the confirmation. For a block or inline cloze flashcard based on a single marked paragraph or heading, choose “Change review mode” from the block’s flashcard badge or the source row’s More menu. You can reveal all marks together or review each one separately. The confirmation shows how many cards will be kept or restored, created, and retired. Source tags and presets stay in place. New questions start as new cards. Switching back restores the schedule and history of matching cards."
 				}
 			]
 		},
@@ -2180,7 +2180,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-oqprs3i",
-				"updated": "20261201173238"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
@@ -2195,12 +2195,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-5lf4q4q",
-				"updated": "20261201155052"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In card management, tick the cards you want to change. Select all covers only the cards already loaded. Loading more keeps your selection, while changing the filter or sort clears it. Choose an action under Manage and confirm. On desktop you can also right-click the selection."
+					"Data": "In card management, tick the cards you want to change. Select all covers only the cards already loaded. Loading more keeps your selection, while changing the filter or sort clears it. Choose an action under Manage. Flags apply immediately. Choosing tags or a due date opens the corresponding dialog. On desktop you can also right-click the selection."
 				}
 			]
 		},
@@ -2209,7 +2209,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-aoy16s7",
-				"updated": "20261201172039"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
@@ -2228,7 +2228,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Bury card"
+					"TextMarkTextContent": "Bury"
 				},
 				{
 					"Type": "NodeText",
@@ -2237,7 +2237,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Suspend until manually resumed"
+					"TextMarkTextContent": "Suspend"
 				},
 				{
 					"Type": "NodeText",
@@ -2250,7 +2250,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201173238-iiddyrc",
-				"updated": "20261201173238"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
@@ -2300,7 +2300,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose the suspend action, and confirm."
+					"Data": ", then choose the suspend action."
 				}
 			]
 		},
@@ -2309,7 +2309,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-nc5mjmg",
-				"updated": "20261201172039"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
@@ -2350,16 +2350,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Confirm"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to apply the change. It will disappear from the suspended list."
+					"Data": ". It will disappear from the suspended list."
 				}
 			]
 		},
@@ -2396,12 +2387,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-62yhzuv",
-				"updated": "20261201155052"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Resetting cards requires a second confirmation. During review, open More to see the current card’s history or remove it and continue reviewing."
+					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Check the number of selected cards before confirming removal or reset. During review, open More to see the current card’s history or remove it and continue reviewing."
 				}
 			]
 		},

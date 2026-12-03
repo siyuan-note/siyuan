@@ -77,22 +77,6 @@ test("management starts ungrouped and saves explicit grouping choices without ch
     assert.deepEqual(writes, [true, false]);
 });
 
-test("batch labels distinguish configuration steps from direct actions", () => {
-    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const start = source.indexOf("batchApply.textContent =");
-    const snippet = source.slice(start, source.indexOf(";", start) + 1);
-    for (const reviewSetID of ["", "set"]) {
-        for (const batchAction of ["", "tags", "setDue", "membership", "suspend", "reset", "setFlag:1"]) {
-            const batchApply = {textContent: ""};
-            runInNewContext(snippet, {batchApply, batchAction, reviewSetID,
-                window: {siyuan: {languages: {next: "Next", confirm: "Confirm"}}}});
-            const configures = ["tags", "setDue"].includes(batchAction) ||
-                (batchAction === "membership" && reviewSetID === "");
-            assert.equal(batchApply.textContent, configures ? "Next" : "Confirm");
-        }
-    }
-});
-
 test("new requests invalidate older responses and closure permanently prevents revival", () => {
     const view = new FlashcardV2ManagementView();
     const first = view.request();
@@ -214,7 +198,7 @@ test("review set batches stay scoped, resolve one title per source, and advance 
     }
 });
 
-test("management reuses its dialog and keeps grouped actions behind the explicit apply step", () => {
+test("management reuses its dialog and groups batch commands in the menu", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const management = source.slice(source.indexOf("const openFlashcardV2ReviewSetCards ="),
         source.indexOf("export const openFlashcardV2Management ="));
@@ -230,7 +214,7 @@ test("management reuses its dialog and keeps grouped actions behind the explicit
     assert.match(management, /owner\.dialog\.element\.querySelector\("\.card__v2-management"\)\.outerHTML = content/);
     assert.match(management, /if \(!isCurrent\(\)\) \{ return; \}/);
     const reload = management.slice(management.indexOf("const reloadPage ="),
-        management.indexOf("const openBatchMenu =", management.indexOf("const reloadPage =")));
+        management.indexOf("const applyBatchAction =", management.indexOf("const reloadPage =")));
     assert.match(reload, /owner\.view\.refresh\(\)/);
     assert.doesNotMatch(reload, /signal\.aborted/);
     assert.doesNotMatch(management, /<select data-type="batchAction"/);
@@ -241,15 +225,15 @@ test("management reuses its dialog and keeps grouped actions behind the explicit
 
 test("batch reset waits for confirmation and only submits selected cards in the loaded list", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const start = source.indexOf('if (type === "batchApply")');
-    const end = source.indexOf("                if (!item)", start);
-    const script = transpileModule(`(() => {${source.slice(start, end)}})();`, {
+    const start = source.indexOf("const applyBatchAction =");
+    const end = source.indexOf("const openBatchMenu =", start);
+    const script = transpileModule(`${source.slice(start, end)}\napplyBatchAction("reset");`, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
     let confirm: () => void;
     const requests: unknown[] = [];
     runInNewContext(script, {
-        type: "batchApply", batchAction: "reset",
+        isBatchPending: () => false,
         owner: {}, listenerOptions: {signal: {aborted: false}},
         dialog: {element: {isConnected: true, dataset: {}}},
         createFlashcardV2Operation: () => () => ({operationID: "operation", changedAt: 1000}),
@@ -273,26 +257,6 @@ test("batch reset waits for confirmation and only submits selected cards in the 
     assert.equal(request.action, "reset");
 });
 
-test("an open batch menu cannot mutate controls after its page has been replaced", () => {
-    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const start = source.indexOf("const option = (value: string, label: string): IMenu");
-    const end = source.indexOf("                toggleMenu(", start);
-    const script = transpileModule(`let batchAction = ""; ${source.slice(start, end)}\noption("reset", "Reset");`, {
-        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
-    }).outputText;
-    const controller = new AbortController();
-    const target = {textContent: "Manage"};
-    let refreshes = 0;
-    const option = runInNewContext(script, {
-        target, listenerOptions: {signal: controller.signal},
-        refreshSelection: () => { refreshes++; },
-    }) as {click: () => void};
-    controller.abort();
-    option.click();
-    assert.equal(target.textContent, "Manage");
-    assert.equal(refreshes, 0);
-});
-
 test("management exposes toolbar actions directly and keeps flag settings outside the selection", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf('<div class="card__v2-management-tools">');
@@ -308,7 +272,9 @@ test("management exposes toolbar actions directly and keeps flag settings outsid
             assert.ok(visible.includes("cleanup") && visible.includes("conflicts") && visible.includes("flagDefinitions"));
             assert.equal(visible.includes("saveReviewSet"), !reviewSetID);
             assert.equal(visible.includes("scopePolicy"), !!policyScope);
-            assert.ok(html.indexOf('data-type="flagDefinitions"') < html.indexOf("data-management-batch"));
+            assert.ok(!visible.includes("batchMenu"));
+            assert.ok(html.indexOf('data-type="flagDefinitions"') < html.indexOf('data-type="batchMenu"'));
+            assert.doesNotMatch(html, /data-type="batchApply"/);
             assert.doesNotMatch(html, /managementMore|managementTab/);
         }
     }
@@ -460,7 +426,8 @@ test("the source preview ignores a superseded request and a response after the m
 const managementRenderers = () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const script = source.slice(source.indexOf("const managedCardMetrics ="),
-        source.indexOf("const setFlashcardV2ReviewSetMembership ="));
+        source.indexOf("export const confirmFlashcardSourceRemoval =")) +
+        source.slice(source.indexOf("const renderManagedCard ="), source.indexOf("const setFlashcardV2ReviewSetMembership ="));
     return runInNewContext(transpileModule(script + "\n[managedCardHeader, renderManagedCards];", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {

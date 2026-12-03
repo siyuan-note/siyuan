@@ -16,9 +16,16 @@ const resumeFixture = (persist?: (value: IFlashcardV2ReviewResume | null) => Pro
     const api = {} as typeof import("./flashcardV2Resume");
     const dependencies = {
         "../constants": {Constants: {LOCAL_FLASHCARD_RESUME: "resume"}},
-        "../protyle/util/compatibility": {setStorageVal: (_key: string, value: IFlashcardV2ReviewResume | null) => {
+        "../protyle/util/compatibility": {setStorageVal: (_key: string, value: IFlashcardV2ReviewResume) => {
+            assert.ok(value);
             writes.push(value);
             return persist?.(value);
+        }},
+        "../util/fetch": {fetchSyncPost: (endpoint: string, {keys}: {keys: string[]}) => {
+            assert.equal(endpoint, "/api/storage/removeLocalStorageVals");
+            assert.deepEqual(Array.from(keys), ["resume"]);
+            writes.push(null);
+            return persist?.(null);
         }},
         "./flashcardV2Queue": {selectFlashcardV2Queue},
     };
@@ -52,6 +59,7 @@ test("only a closed checkpoint is offered and ending a previous session preserve
     assert.deepEqual(api.readFlashcardV2ReviewResume(), second);
     await flushWrites();
     api.clearFlashcardV2ReviewResume(second.sessionID);
+    assert.equal(Object.hasOwn(storage, "resume"), false);
     assert.equal(api.readFlashcardV2ReviewResume(), undefined);
     await flushWrites();
     assert.deepEqual(writes, [first, second, null]);

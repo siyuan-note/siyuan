@@ -30,5 +30,5 @@ func retrySyncIndex(ctx context.Context, repo *dejavu.Repo, checkChunks bool) (*
 		return nil, err
 	}
 	defer syncIndexPutFile.Release(1)
-	return repo.Index("[Sync] Cloud sync", checkChunks, newSyncContext())
+	return repo.Index("[Sync] Cloud sync", checkChunks, repoProgressContext(repo, newSyncContext()))
 }

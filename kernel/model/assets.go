@@ -225,14 +225,15 @@ func HandleAssetsChangeEvent(assetAbsPath string) {
 	indexAssetContent(assetAbsPath)
 	removeAssetThumbnail(assetAbsPath)
 
-	hash, err := util.GetEtag(assetAbsPath)
+	p := strings.TrimPrefix(assetAbsPath, util.DataDir)
+	p = strings.TrimPrefix(filepath.ToSlash(p), "/")
+	hash, err := util.GetEtagWithoutFatal(assetAbsPath)
 	if nil != err {
+		cache.RemoveAssetHashByPath(p)
 		logging.LogErrorf("calc asset [%s] hash failed: %s", assetAbsPath, err)
-	} else {
-		p := strings.TrimPrefix(assetAbsPath, util.DataDir)
-		p = strings.TrimPrefix(filepath.ToSlash(p), "/")
-		cache.SetAssetHash(hash, p)
+		return
 	}
+	cache.SetAssetHash(hash, p)
 }
 
 func removeAssetThumbnail(assetAbsPath string) {

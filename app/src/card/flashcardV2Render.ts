@@ -906,6 +906,10 @@ export const flashcardV2OcclusionIDForReference = (reference: IFlashcardV2Source
 
 export const buildFlashcardV2OcclusionPlan = (model: IFlashcardV2RenderModel): IFlashcardV2OcclusionPlan | undefined => {
     const variant = model.card.variantData || {};
+    if (variant.mode === "reviewMarks" && Array.isArray(variant.occlusionIDs) &&
+        (model.source.sourceType === "block" || model.source.sourceType === "cloze")) {
+        return {steps: [variant.occlusionIDs.filter((id): id is string => typeof id === "string")], persistent: []};
+    }
     if (model.source.sourceType === "cloze") {
         const config = model.source.generationConfig as IClozeGenerationConfig;
         if (!Array.isArray(config?.occlusions) || !Array.isArray(variant.groupIDs)) {
@@ -1228,5 +1232,9 @@ export const prepareFlashcardV2Reveal = (element: Element, model: IFlashcardV2Re
         return prepareMultiLineAnswers(element, model);
     }
     const plan = buildFlashcardV2OcclusionPlan(model);
+    if (model.card.variantData?.mode === "reviewMarks" && plan &&
+        !plan.steps.flat().every(id => findOcclusionElements(element, id).length > 0)) {
+        return;
+    }
     return plan ? prepareTextOcclusions(element, plan) : undefined;
 };

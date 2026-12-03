@@ -6,7 +6,7 @@
 		"id": "20260804171004-aiagt03",
 		"title": "AI Agent",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261202180048"
 	},
 	"Children": [
 		{
@@ -618,7 +618,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170041-m6wpz84",
-				"updated": "20261024164212"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
@@ -632,12 +632,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170042-d73n5cg",
-				"updated": "20261024164212"
+				"updated": "20261202180048"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Local-only reads and searches usually run immediately. Operations that create, modify, move, delete or import data, or send network requests, display confirmation cards according to capability settings. The cards identify possible local writes, data egress and external charges. Click a block ID in the card's arguments to open the corresponding block. Online search, web fetching, the cloud inbox and online Bazaar queries send requests externally; direct web fetching and HTTP requests may also save downloads in the workspace. A cost flag means a paid service may be involved, not that every call necessarily incurs a charge. Downloading on-demand assets or preparing a snapshot before a write may also contact the sync provider and write local resources. If local writes, data egress or charges are added after confirmation, the call is stopped and must be confirmed again with the current configuration."
+					"Data": "Local-only reads and searches usually run immediately. Operations that create, modify, move, delete or import data, or send network requests, display confirmation cards according to capability settings. The cards identify possible local writes, data egress and external charges. Check the action and its parameters first. Expand the raw parameters to inspect the full JSON. Click a block ID to open the corresponding block. Online search, web fetching, the cloud inbox and online Bazaar queries send requests externally; direct web fetching and HTTP requests may also save downloads in the workspace. A cost flag means a paid service may be involved, not that every call necessarily incurs a charge. Downloading on-demand assets or preparing a snapshot before a write may also contact the sync provider and write local resources. If local writes, data egress or charges are added after confirmation, the call is stopped and must be confirmed again with the current configuration."
 				}
 			]
 		},

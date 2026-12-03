@@ -16,9 +16,14 @@ import {focusByRange} from "../util/selectionOffsets";
 import {closeSubElement} from "./subElementLifecycle";
 import {escapeHtml} from "../../util/escape";
 import {isMobile} from "../../util/functions";
+import {getIconByType} from "../../editor/getIcon";
+
+export const isAVCellBlockTypeEditor = (protyle: IProtyle) =>
+    protyle.lite && protyle.element.classList.contains("av__richtext-host");
 
 const context = (protyle: IProtyle, range = protyle.toolbar.range) => ({
     editor: protyle.wysiwyg.element, range, lite: protyle.lite,
+    avCell: isAVCellBlockTypeEditor(protyle),
     disabled: protyle.disabled || window.siyuan.config.readonly,
 });
 
@@ -45,6 +50,14 @@ export const updateBlockTypeButton = (protyle: IProtyle, button: HTMLElement, ra
     }
     const selection = getBlockTypeSelection(protyle, range);
     button.dataset.entryUnavailable = selection ? "false" : "true";
+    button.setAttribute("aria-label", window.siyuan.languages.turnInto);
+    if (selection && isAVCellBlockTypeEditor(protyle)) {
+        if (!button.querySelector("use")) {
+            button.innerHTML = '<svg aria-hidden="true"><use></use></svg>';
+        }
+        button.querySelector("use").setAttribute("href", "#" + getIconByType(selection.type, selection.subtype));
+        return;
+    }
     const label = selection ? window.siyuan.languages[getBlockTypeKey(selection.block)] : window.siyuan.languages.turnInto;
     const labelElement = button.querySelector(".protyle-toolbar__select-label");
     if (labelElement) {
@@ -52,7 +65,6 @@ export const updateBlockTypeButton = (protyle: IProtyle, button: HTMLElement, ra
     } else {
         button.textContent = label;
     }
-    button.setAttribute("aria-label", window.siyuan.languages.turnInto);
 };
 
 export const openBlockTypeMenu = (protyle: IProtyle, button: HTMLElement, snapshot: TTextBlockSelection,
@@ -113,7 +125,8 @@ export const openBlockTypeMenu = (protyle: IProtyle, button: HTMLElement, snapsh
             }
             document.addEventListener("selectionchange", selectionChanged);
             document.addEventListener("pointerdown", movedOutside, true);
-            getBlockTypeOptions(snapshot.block).forEach(option => {
+            const availableOptions = () => getBlockTypeOptions(snapshot.block, isAVCellBlockTypeEditor(protyle));
+            availableOptions().forEach(option => {
                 const label = window.siyuan.languages[option.lang];
                 const reason = option.disabled ? window.siyuan.languages.blockTypeParentChange : "";
                 menu.addItem({
@@ -127,7 +140,7 @@ export const openBlockTypeMenu = (protyle: IProtyle, button: HTMLElement, snapsh
                         if (changedSelection || !valid()) {
                             return;
                         }
-                        const current = getBlockTypeOptions(snapshot.block).find(item => item.key === option.key);
+                        const current = availableOptions().find(item => item.key === option.key);
                         if (!current || current.disabled || current.current) {
                             return;
                         }
@@ -157,9 +170,11 @@ export const openBlockTypeMenu = (protyle: IProtyle, button: HTMLElement, snapsh
 export class BlockType extends ToolbarItem {
     constructor(protyle: IProtyle, item: IMenuItem) {
         super(protyle, item);
-        this.element.classList.add("protyle-toolbar__select");
+        if (!isAVCellBlockTypeEditor(protyle)) {
+            this.element.classList.add("protyle-toolbar__select");
+            this.element.innerHTML = '<span class="protyle-toolbar__select-label"></span><svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg>';
+        }
         this.element.dataset.entryUnavailable = "true";
-        this.element.innerHTML = '<span class="protyle-toolbar__select-label"></span><svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg>';
         this.element.setAttribute("aria-haspopup", "menu");
         this.element.setAttribute("data-menu", "true");
         this.element.addEventListener("mousedown", event => event.preventDefault());

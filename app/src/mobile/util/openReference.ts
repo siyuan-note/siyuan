@@ -23,6 +23,8 @@ interface ReferenceOrigin {
     onClose?: () => void;
     readOnly?: boolean;
     title?: string;
+    focusOnOpen?: boolean;
+    bindKeys?: (element: HTMLElement, close: () => void) => void;
 }
 
 interface ReferenceSheet {
@@ -150,12 +152,15 @@ export const openMobileReferencedBlock = async (origin: ReferenceOrigin, blockId
             },
         });
         dialog.element.classList.add("mobile-reference-dialog");
+        origin.bindKeys?.(dialog.element, () => { void dialog.close(); });
+        const action: TProtyleAction[] = [blockId === response.data.rootID ? Constants.CB_GET_CONTEXT : Constants.CB_GET_ALL];
+        if (origin.focusOnOpen) { action.push(Constants.CB_GET_FOCUS); }
         const editor = new Protyle(origin.app, dialog.element.querySelector(".mobile-reference-editor"), {
             blockId,
             rootId: response.data.rootID,
             notebookId: response.data.box,
             databaseAttr: true,
-            action: [blockId === response.data.rootID ? Constants.CB_GET_CONTEXT : Constants.CB_GET_ALL],
+            action,
             render: {
                 scroll: true,
                 gutter: !origin.readOnly,

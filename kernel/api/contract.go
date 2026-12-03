@@ -132,7 +132,11 @@ func contractHandler[Request, Data any](endpoint apicontract.Endpoint[Request, D
 				return
 			}
 			if content := response.Binary(); content != nil {
-				c.Data(status, content.ContentType, content.Bytes)
+				if content.Reader != nil {
+					c.DataFromReader(status, content.Size, content.ContentType, io.LimitReader(content.Reader, content.Size), nil)
+				} else {
+					c.Data(status, content.ContentType, content.Bytes)
+				}
 				return
 			}
 			if endpoint.Definition().FastJSON {

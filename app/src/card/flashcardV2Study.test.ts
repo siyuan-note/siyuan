@@ -46,17 +46,18 @@ test("selected practice includes the whole explicit selection without changing n
     assert.throws(() => flashcardV2SubsetOptions("", undefined, [], "normal"));
 });
 
-const queued = (id: string, status = "reviewed", generationStatus = "active") => ({
-    card: {id, generationStatus}, sessionCard: {status},
+const queued = (id: string, status = "reviewed", generationStatus = "active", suspended = false) => ({
+    card: {id, generationStatus}, sessionCard: {status}, reviewState: {suspended},
 });
 
 test("weak practice uses the last accepted rating and excludes skipped or unavailable cards", () => {
     const tracker = new FlashcardV2WeakCards();
     const queue = [queued("a"), queued("b"), queued("c"), queued("unseen", "queued"),
         queued("deleted", "reviewed", "deleted"), queued("skipped", "skipped"),
+        queued("suspended", "reviewed", "active", true),
         {card: {id: "pending", generationStatus: "active", editLater: {note: "", updatedAt: 1}},
-            sessionCard: {status: "reviewed"}}];
-    ["a", "b", "deleted", "skipped", "pending"].forEach((id) => tracker.record(id, "again"));
+            sessionCard: {status: "reviewed"}, reviewState: {suspended: false}}];
+    ["a", "b", "deleted", "skipped", "pending", "suspended"].forEach((id) => tracker.record(id, "again"));
     tracker.record("c", "hard");
     tracker.record("a", "good");
     assert.deepEqual(tracker.cards(queue), ["b", "c"]);

@@ -215,18 +215,18 @@ func UpdateEmbedBlock(id, content string) (err error) {
 }
 
 func GetEmbedBlock(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool) (ret []*EmbedBlock) {
-	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, true, "")
-}
-
-func GetEmbedBlockInBox(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool, boxID string) (ret []*EmbedBlock) {
-	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, true, boxID)
-}
-
-func GetEmbedBlockForPublish(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool) (ret []*EmbedBlock) {
 	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, false, "")
 }
 
-func getEmbedBlock(embedBlockID string, includeIDs []string, headingMode int, breadcrumb, updateIndex bool, boxID string) (ret []*EmbedBlock) {
+func GetEmbedBlockInBox(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool, boxID string) (ret []*EmbedBlock) {
+	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, false, boxID)
+}
+
+func GetEmbedBlockForPublish(embedBlockID string, includeIDs []string, headingMode int, breadcrumb bool) (ret []*EmbedBlock) {
+	return getEmbedBlock(embedBlockID, includeIDs, headingMode, breadcrumb, true, "")
+}
+
+func getEmbedBlock(embedBlockID string, includeIDs []string, headingMode int, breadcrumb, forPublish bool, boxID string) (ret []*EmbedBlock) {
 	validIDs := validEmbedBlockIDs(includeIDs, 1024)
 	var sqlBlocks []*sql.Block
 	if boxID != "" {
@@ -251,7 +251,7 @@ func getEmbedBlock(embedBlockID string, includeIDs []string, headingMode int, br
 		return m[sqlBlocks[i].ID] < m[sqlBlocks[j].ID]
 	})
 
-	ret = buildEmbedBlock(embedBlockID, []string{}, headingMode, breadcrumb, "", sqlBlocks, updateIndex, boxID)
+	ret = buildEmbedBlock(embedBlockID, []string{}, headingMode, breadcrumb, "", sqlBlocks, forPublish, boxID)
 	return
 }
 
@@ -312,16 +312,16 @@ func GetQueryEmbedStatement(embedBlockID string) (stmt, boxID string, err error)
 // SearchEmbedBlockInBox 与 SearchEmbedBlock 一致，但按 boxID 路由 SQL 到加密 content db。
 // 加密笔记本的嵌入块查询走独立加密库（全局 siyuan.db 不含加密数据），boxID 为空时落回全局库。
 func SearchEmbedBlockInBox(embedBlockID, stmt string, excludeIDs []string, headingMode int, breadcrumb bool, boxID string) (ret []*EmbedBlock) {
-	return searchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID, true)
+	return searchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID, false)
 }
 
 func SearchEmbedBlockForPublish(embedBlockID, stmt string, excludeIDs []string, headingMode int, breadcrumb bool,
 	boxID string) (ret []*EmbedBlock) {
-	return searchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID, false)
+	return searchEmbedBlockInBox(embedBlockID, stmt, excludeIDs, headingMode, breadcrumb, boxID, true)
 }
 
 func searchEmbedBlockInBox(embedBlockID, stmt string, excludeIDs []string, headingMode int, breadcrumb bool, boxID string,
-	updateIndex bool) (ret []*EmbedBlock) {
+	forPublish bool) (ret []*EmbedBlock) {
 	confSearchSnapshot := Conf.LoadSearch()
 
 	var sqlBlocks []*sql.Block
@@ -330,12 +330,12 @@ func searchEmbedBlockInBox(embedBlockID, stmt string, excludeIDs []string, headi
 	} else {
 		sqlBlocks = sql.SelectBlocksRawStmtNoParse(stmt, confSearchSnapshot.Limit)
 	}
-	ret = buildEmbedBlock(embedBlockID, excludeIDs, headingMode, breadcrumb, treenode.GetEmbedBlockRefID(stmt), sqlBlocks, updateIndex, boxID)
+	ret = buildEmbedBlock(embedBlockID, excludeIDs, headingMode, breadcrumb, treenode.GetEmbedBlockRefID(stmt), sqlBlocks, forPublish, boxID)
 	return
 }
 
 func buildEmbedBlock(embedBlockID string, excludeIDs []string, headingMode int, breadcrumb bool, embedBlockRefID string,
-	sqlBlocks []*sql.Block, updateIndex bool, boxID string) (ret []*EmbedBlock) {
+	sqlBlocks []*sql.Block, forPublish bool, boxID string) (ret []*EmbedBlock) {
 	var tmp []*sql.Block
 	for _, b := range sqlBlocks {
 		if "query_embed" == b.Type { // 嵌入块不再嵌入
@@ -367,7 +367,7 @@ func buildEmbedBlock(embedBlockID string, excludeIDs []string, headingMode int, 
 	}
 
 	for _, sb := range sqlBlocks {
-		block, blockPaths := getEmbeddedBlock(trees, sb, headingMode, breadcrumb)
+		block, blockPaths := getEmbeddedBlock(trees, sb, headingMode, breadcrumb, forPublish)
 		if nil == block {
 			continue
 		}
@@ -378,7 +378,7 @@ func buildEmbedBlock(embedBlockID string, excludeIDs []string, headingMode int, 
 		})
 	}
 
-	if updateIndex {
+	if !forPublish {
 		// 嵌入块支持搜索 https://github.com/siyuan-note/siyuan/issues/7112
 		task.AppendTaskWithTimeout(task.DatabaseIndexEmbedBlock, 30*time.Second, updateEmbedBlockContent, embedBlockID, ret, boxID)
 	}

@@ -19,6 +19,7 @@ import {bindIOSTouchCaret} from "./touchCaret";
 import {usesNativeTextMenu} from "./nativeTextMenu";
 import {bindListMarkerCaret} from "./listMarkerCaret";
 import {clearTouchBlockSelection} from "./touchBlockSelection";
+import {getSuperBlockColumnResize} from "../../block/superBlockResize";
 import {isDirectMathClick} from "../util/mathClick";
 import {
     beforePaste,
@@ -1561,36 +1562,27 @@ export class WYSIWYG {
                     !nextElement || sbElement.getAttribute("data-sb-layout") !== "col") {
                     return;
                 }
+                const resize = getSuperBlockColumnResize(sbElement, target, previousElement, nextElement);
+                if (!resize) {
+                    return;
+                }
                 hideElements(["gutter"], protyle);
                 this.tableControl?.setHidden(true);
+                const columns = [previousElement, nextElement];
+                const oldStyles = columns.map(column => column.getAttribute("style"));
                 const oldHTMLs = {
                     prev: previousElement.outerHTML,
                     next: nextElement.outerHTML,
                 };
                 const x = event.clientX;
-                const sbWidth = sbElement.clientWidth;
-                // 使用 getBoundingClientRect 获取精确浮点宽度，避免 clientWidth（整数取整）作为
-                // 拖拽起始值带入累积误差
-                const oldLeftWidth = previousElement.getBoundingClientRect().width;
-                const oldRightWidth = nextElement.getBoundingClientRect().width;
-                // 读取手柄实际占用宽度（width + margin），这才是子块间的真实间距，用于 calc 补偿避免换行
-                const handleStyle = getComputedStyle(target);
-                const gapPx = target.offsetWidth + parseFloat(handleStyle.marginLeft) + parseFloat(handleStyle.marginRight);
-                const minWidth = 20;
-                // @ts-ignore
-                previousElement.style.webkitUserModify = "read-only";
-                // @ts-ignore
-                nextElement.style.webkitUserModify = "read-only";
+                columns.forEach(column => column.style.setProperty("-webkit-user-modify", "read-only"));
                 // 为所有子块创建右上角百分比提示
                 const sbChildren = Array.from(sbElement.querySelectorAll(":scope > [data-node-id]")) as HTMLElement[];
-                const gapHalve = gapPx / 2 + 1;
-                const tips: { el: HTMLElement, child: HTMLElement }[] = [];
-                sbChildren.forEach(child => {
-                    child.style.position = "relative";
+                const tips = sbChildren.map(child => {
                     const tip = document.createElement("span");
                     tip.className = "sb__resize-tip protyle-icon protyle-icon--first protyle-icon--last";
                     child.appendChild(tip);
-                    tips.push({el: tip, child});
+                    return tip;
                 });
                 // 份额池：每个子块占 100 的份额（一位小数），总和恒为 100
                 // 从子块实测宽度按比例分配，与 calc 百分比无关（calc 含 gap 补偿，坐标系不同）
@@ -1609,82 +1601,52 @@ export class WYSIWYG {
                 const leftIdx = sbChildren.indexOf(previousElement);
                 const rightIdx = sbChildren.indexOf(nextElement);
                 const updateTips = () => {
-                    tips.forEach(({el}, i) => {
-                        el.textContent = `${(shares[i] / 10).toFixed(1)}%`;
+                    tips.forEach((tip, i) => {
+                        tip.textContent = `${(shares[i] / 10).toFixed(1)}%`;
                     });
                 };
-                // 记录最终拖拽宽度，供 mouseup 精确计算百分比，避免从 clientWidth（整数取整）
-                // 反推导致每次拖拽累积误差
-                let finalLeft = oldLeftWidth;
-                let finalRight = oldRightWidth;
                 updateTips();
                 documentSelf.onmousemove = (moveEvent: MouseEvent) => {
-                    // 左右两块等量交换宽度，不影响其他子块
-                    const delta = moveEvent.clientX - x;
-                    let newLeftWidth = oldLeftWidth + delta;
-                    let newRightWidth = oldRightWidth - delta;
-                    // 限制最小宽度，避免塌陷
-                    if (newLeftWidth < minWidth) {
-                        newLeftWidth = minWidth;
-                        newRightWidth = oldLeftWidth + oldRightWidth - minWidth;
-                    }
-                    if (newRightWidth < minWidth) {
-                        newRightWidth = minWidth;
-                        newLeftWidth = oldLeftWidth + oldRightWidth - minWidth;
-                    }
-                    finalLeft = newLeftWidth;
-                    finalRight = newRightWidth;
-                    previousElement.style.width = newLeftWidth + "px";
-                    previousElement.style.flex = "none";
-                    nextElement.style.width = newRightWidth + "px";
-                    nextElement.style.flex = "none";
+                    const widths = resize.getWidths(resize.getShift(moveEvent.clientX - x));
+                    columns.forEach((column, i) => {
+                        column.style.width = widths[i] + "px";
+                        column.style.flex = "none";
+                    });
                     // 更新份额池：左块份额 = 当前宽度 / 子块总宽度 × 1000，右块 = 1000 - 左块 - 其他块份额
                     // 分母用子块宽度之和（不含手柄），与 mousedown 初始化一致
-                    const newLeftShare = Math.max(1, Math.round(newLeftWidth / totalWidth * 1000));
+                    const newLeftShare = Math.max(1, Math.round(widths[0] / totalWidth * 1000));
                     const othersSum = shares.reduce((s, p, i) => i === leftIdx || i === rightIdx ? s : s + p, 0);
                     shares[leftIdx] = newLeftShare;
                     shares[rightIdx] = Math.max(1, 1000 - othersSum - newLeftShare);
                     updateTips();
                 };
                 documentSelf.onmouseup = (mouseupEvent) => {
-                    tips.forEach(({child, el}) => {
-                        el.remove();
-                        // 还原 position（若子块原本无 position 则清除）
-                        if (!child.getAttribute("style") || child.style.position === "relative") {
-                            child.style.position = "";
+                    tips.forEach(tip => tip.remove());
+                    columns.forEach((column, i) => {
+                        const style = oldStyles[i];
+                        if (style === null) {
+                            column.removeAttribute("style");
+                        } else {
+                            column.setAttribute("style", style);
                         }
                     });
-                    // @ts-ignore
-                    previousElement.style.webkitUserModify = "";
-                    // @ts-ignore
-                    nextElement.style.webkitUserModify = "";
                     documentSelf.onmousemove = null;
                     documentSelf.onmouseup = null;
                     documentSelf.ondragstart = null;
                     documentSelf.onselectstart = null;
                     documentSelf.onselect = null;
                     this.tableControl?.setHidden(false);
-                    // 仅点击未拖拽，不产生 transaction，避免无意义的更新
-                    if (Math.abs(x - mouseupEvent.clientX) <= 0) {
+                    const shift = resize.getShift(mouseupEvent.clientX - x);
+                    if (shift === 0) {
                         return;
                     }
-                    // 只调整左右两块（手柄两侧），其他子块不动，避免影响未拖拽的块
-                    // 使用 mousemove 记录的精确实时宽度（finalLeft/finalRight）反推百分比，
-                    // gapHalve 已含 +1px 余量防止亚像素换行，无需再用 *99 缩放（会造成累积收缩）
-                    let leftPct = Math.round((finalLeft + gapHalve) / sbWidth * 1000) / 10;
-                    let rightPct = Math.round((finalRight + gapHalve) / sbWidth * 1000) / 10;
-                    // 防溢出：两块百分比之和超过 99.5% 时等比压缩到 99%，留 1% 缓冲防换行
-                    const sumPct = leftPct + rightPct;
-                    if (sumPct > 99.5) {
-                        const scale = 99 / sumPct;
-                        leftPct = Math.round(leftPct * scale * 10) / 10;
-                        rightPct = Math.round(rightPct * scale * 10) / 10;
-                    }
                     const updated = dayjs().format("YYYYMMDDHHmmss");
-                    previousElement.style.width = `calc(${leftPct}% - ${gapHalve}px)`;
-                    nextElement.style.width = `calc(${rightPct}% - ${gapHalve}px)`;
-                    previousElement.setAttribute("updated", updated);
-                    nextElement.setAttribute("updated", updated);
+                    const widths = resize.getStyles(shift);
+                    columns.forEach((column, i) => {
+                        column.style.width = widths[i];
+                        column.style.flex = "none";
+                        column.setAttribute("updated", updated);
+                    });
                     // 合并为单个 transaction，确保撤销时两侧宽度同时恢复
                     transaction(protyle, [
                         {

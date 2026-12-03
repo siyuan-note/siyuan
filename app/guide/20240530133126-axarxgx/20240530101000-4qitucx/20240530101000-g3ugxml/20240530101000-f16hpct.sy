@@ -663,7 +663,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " をそのまま転送しないでください。転送すると、リモートクライアントがローカル管理者として扱われる可能性があります"
+									"Data": " をそのまま転送しないでください。転送すると、リモートクライアントがローカル管理者として扱われる可能性があります。プロキシがループバック以外の IP アドレスからカーネルに接続する場合は、カーネルの環境変数 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_TRUSTED_PROXY_IPS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " にプロキシの IP アドレスを設定し、SiYuan を再起動します。複数のプロキシ IP アドレスはカンマで区切ります"
 								}
 							],
 							"Properties": {

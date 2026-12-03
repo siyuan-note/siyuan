@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/88250/lute/ast"
+	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -54,6 +55,10 @@ func copyDataImportFile(source, target string) (err error) {
 		return
 	}
 	defer input.Close()
+	info, err := input.Stat()
+	if err != nil {
+		return err
+	}
 	output, err := os.CreateTemp(filepath.Dir(target), ".data-import-*.tmp")
 	if err != nil {
 		return
@@ -69,6 +74,9 @@ func copyDataImportFile(source, target string) (err error) {
 		return
 	}
 	if err = output.Close(); err != nil {
+		return
+	}
+	if err = os.Chtimes(output.Name(), time.Time{}, info.ModTime()); err != nil {
 		return
 	}
 	return os.Rename(output.Name(), target)
@@ -141,6 +149,9 @@ func applyDataImport(directory, install string, write func(string, string) error
 		operation.Dirs = append(operation.Dirs, directory)
 	}
 	sort.Strings(operation.Dirs)
+	if err = operation.forgetFileObservations(); err != nil {
+		return err
+	}
 	if err = writeDataImportJSON(filepath.Join(directory, "operation.json"), operation); err != nil {
 		return err
 	}
@@ -222,6 +233,14 @@ func rollbackDataImport(directory string, operation *dataImportOperation) error 
 		return err
 	}
 	return nil
+}
+
+func (operation *dataImportOperation) forgetFileObservations() error {
+	paths := make([]string, 0, len(operation.Files))
+	for _, entry := range operation.Files {
+		paths = append(paths, entry.Path)
+	}
+	return dejavu.ForgetFileObservations(util.RepoDir, paths)
 }
 
 // recoverDataImports 在挂载和同步前补偿未完成的批次，成功批次的原件和恢复材料继续保留。

@@ -3,6 +3,20 @@ import {genUUID} from "../util/genID";
 
 export const flashcardV2DisclosureIcon = "<svg class=\"b3-list-item__arrow\" aria-hidden=\"true\"><use xlink:href=\"#iconRight\"></use></svg>";
 
+export const bindFlashcardV2EditorSaveKey = (element: HTMLElement, save: () => void) => {
+    const listener = (event: KeyboardEvent) => {
+        if (event.key !== "Enter" || event.repeat || event.isComposing || event.keyCode === 229 ||
+            event.defaultPrevented || event.altKey || event.shiftKey || event.ctrlKey === event.metaKey ||
+            window.siyuan.menus?.menu?.element?.matches(":not(.fn__none)") ||
+            document.querySelector(".av__panel:not(.fn__none), .protyle-util:not(.fn__none)")) { return; }
+        event.preventDefault();
+        event.stopPropagation();
+        save();
+    };
+    element.addEventListener("keydown", listener, true);
+    return () => element.removeEventListener("keydown", listener, true);
+};
+
 export const createFlashcardV2DisclosureTitle = (label: string) => {
     const summary = document.createElement("summary");
     summary.innerHTML = flashcardV2DisclosureIcon;

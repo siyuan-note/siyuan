@@ -30918,6 +30918,60 @@
       ],
       "additionalProperties": false
     },
+    "FlashcardMarkReviewRequestInput": {
+      "type": "object",
+      "properties": {
+        "blockID": {
+          "type": "string"
+        },
+        "confirmation": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "sourceID": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "blockID",
+        "mode",
+        "sourceID",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardMarkReviewResult": {
+      "type": "object",
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "confirmation": {
+          "type": "string"
+        },
+        "created": {
+          "type": "integer"
+        },
+        "kept": {
+          "type": "integer"
+        },
+        "retired": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "applied",
+        "created",
+        "kept",
+        "retired"
+      ],
+      "additionalProperties": false
+    },
     "FlashcardQueryExpressionFieldsInput": {
       "type": "object",
       "properties": {
@@ -31223,6 +31277,9 @@
               "type": "null"
             }
           ]
+        },
+        "hasUnresolvedConflict": {
+          "type": "boolean"
         },
         "inheritedPriority": {
           "type": "string"
@@ -172416,6 +172473,86 @@
         ]
       },
       "output": "directJSON"
+    },
+    {
+      "method": "POST",
+      "path": "/api/flashcard/changeMarkReview",
+      "handler": "changeFlashcardMarkReview",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "structJSON",
+      "request": {
+        "$ref": "#/$defs/FlashcardMarkReviewRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/FlashcardMarkReviewResult"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
     },
     {
       "method": "POST",

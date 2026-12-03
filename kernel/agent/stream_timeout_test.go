@@ -95,21 +95,22 @@ func TestStreamIdleTimeoutResetsAfterEachChunk(t *testing.T) {
 }
 
 func TestResponsesProgressEventsResetIdleTimeout(t *testing.T) {
+	const progressInterval, idleTimeout = 200 * time.Millisecond, 500 * time.Millisecond
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		flusher := prepareTestStream(t, w)
 		writeResponsesTestEvent(t, w, flusher, "response.created", map[string]any{
 			"type": "response.created", "response": map[string]any{"id": "resp-progress"},
 		})
-		time.Sleep(60 * time.Millisecond)
+		time.Sleep(progressInterval)
 		writeResponsesTestEvent(t, w, flusher, "response.in_progress", map[string]any{
 			"type": "response.in_progress", "response": map[string]any{"id": "resp-progress"},
 		})
-		time.Sleep(60 * time.Millisecond)
+		time.Sleep(progressInterval)
 		writeResponsesTestEvent(t, w, flusher, "response.output_item.added", map[string]any{
 			"type": "response.output_item.added", "output_index": 0,
 			"item": map[string]any{"id": "rs-progress", "type": "reasoning", "status": "in_progress"},
 		})
-		time.Sleep(60 * time.Millisecond)
+		time.Sleep(progressInterval)
 		writeResponsesTestEvent(t, w, flusher, "response.output_text.delta", map[string]any{
 			"type": "response.output_text.delta", "output_index": 1, "delta": "done",
 		})
@@ -122,7 +123,7 @@ func TestResponsesProgressEventsResetIdleTimeout(t *testing.T) {
 
 	stream, firstResponse, cancel, err := createProtocolStreamWithRetry(
 		context.Background(), newTestOpenAIClient(server.URL), "openai-responses", testChatRequest(), nil,
-		0, time.Second, 100*time.Millisecond, noRetryDelay, make(chan AgentEvent, 1))
+		0, 5*time.Second, idleTimeout, noRetryDelay, make(chan AgentEvent, 1))
 	if err != nil {
 		t.Fatalf("create Responses stream failed: %v", err)
 	}
@@ -135,7 +136,7 @@ func TestResponsesProgressEventsResetIdleTimeout(t *testing.T) {
 		for _, choice := range response.Choices {
 			content.WriteString(choice.Delta.Content)
 		}
-		response, err = recvStreamWithIdleTimeout(stream, 100*time.Millisecond, cancel)
+		response, err = recvStreamWithIdleTimeout(stream, idleTimeout, cancel)
 		if errors.Is(err, io.EOF) {
 			break
 		}

@@ -14,6 +14,11 @@
     color: var(--b3-theme-on-surface);
   }
 
+  button:focus-visible {
+    outline: 2px solid var(--b3-theme-primary);
+    outline-offset: -2px;
+  }
+
   table {
     border-collapse: collapse;
     margin-top: 8px;
@@ -36,32 +41,27 @@
 .av__chart-settings {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin: 8px 0;
+  gap: 4px clamp(4px, 1.75%, 12px);
+  margin-block: 8px;
+}
 
-  label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    max-width: 100%;
-    color: var(--b3-theme-on-surface);
-  }
+.av__chart-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 2px 5px;
+  max-inline-size: min(100%, 16em);
+  text-align: start;
+  white-space: nowrap;
 
-  button {
-    display: block;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  svg {
+    inline-size: .7em;
+    block-size: .7em;
   }
+}
 
-  @media (pointer: coarse) {
-    button {
-      min-height: 36px;
-    }
-  }
+.av__chart-caption {
+  grid-column: 1 / -1;
 }
 
 .av__chart-pages {

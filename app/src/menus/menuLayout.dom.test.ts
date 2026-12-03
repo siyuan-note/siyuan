@@ -25,13 +25,12 @@ const browserCases = async (sources: Record<string, string>, css: string,
             updateHotkeyTip: (value: string) => value},
         "util/functions": {isMobile: () => mobile},
         "layout/getTopBarHeight": {getTopBarHeight: () => 32},
-        constants: {Constants: {TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap",
+        constants: {Constants: {TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap", KEYCODELIST: {38: "↑", 40: "↓"},
             CUSTOM_SY_EMBED_BREADCRUMB_PARENT_PATH: "custom-sy-embed-breadcrumb-parent-path"}},
         "protyle/render/blockRender": {blockRender() {}},
         "protyle/undo": {electronUndo() {}},
         "util/escape": {escapeAttr: (value: string) => value || "", escapeHtml: (value: string) => value || "",
             escapeHtmlTextAndAttr: (value: string) => value || ""},
-        "menus/menuKeyboard": {setMenuInputCurrent() {}},
         "plugin/EventBusCore": {forEachPluginSubscriber() {}},
         "mobile/util/keyboardToolbar": {activeBlur() {}},
         "block/popoverLifecycle": {setPopoverMenuOpen() {}},
@@ -125,7 +124,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     document.head.append(style);
     Object.assign(window, {siyuan: {languages: {back: "Back"}, zIndex: 0, storage: {}, config: {appearance: {}},
         mobile: {size: {portrait: {height1: innerHeight}}}, menus: {}}});
-    const {Menu, MenuItem, markMenuInnerScroll}: typeof import("./Menu") = load("menus/Menu");
+    const {Menu, MenuItem, bindMenuKeydown, markMenuInnerScroll}: typeof import("./Menu") = load("menus/Menu");
     const {Menu: PluginMenu}: typeof import("../plugin/Menu") = load("plugin/Menu");
     const settle = async () => {
         for (let i = 0; i < 3; i++) {
@@ -305,6 +304,20 @@ const browserCases = async (sources: Record<string, string>, css: string,
     await settle();
     fitsViewport(anchored.element);
     check.ok(anchored.element.getBoundingClientRect().bottom <= rect.top + .5);
+    const arrowKey = (event: KeyboardEvent) => { if (bindMenuKeydown(event)) { event.preventDefault(); } };
+    window.addEventListener("keydown", arrowKey);
+    const items = anchored.element.querySelectorAll<HTMLButtonElement>(".b3-menu__item");
+    anchor.focus();
+    anchor.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", keyCode: 40, bubbles: true}));
+    check.equal(document.activeElement, anchor, "navigating from the trigger keeps focus outside the menu");
+    items[1].focus();
+    check.equal(anchored.element.querySelector(".b3-menu__item--current"), items[1], "tab focus updates the keyboard selection");
+    items[0].focus();
+    items[0].dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", keyCode: 40, bubbles: true}));
+    check.equal(document.activeElement, items[1], "focus follows the highlighted button");
+    items[1].dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowUp", keyCode: 38, bubbles: true}));
+    check.equal(document.activeElement, items[0]);
+    window.removeEventListener("keydown", arrowKey);
     dispose(anchored);
     anchor.remove();
 
@@ -1021,7 +1034,7 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     timeout: 45000,
 }, async () => {
     const sources = Object.fromEntries(["menus/Menu", "menus/menuPosition", "menus/menuMouseScroll", "menus/menuGroup", "menus/sheetOpen", "menus/sheetActions", "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState",
-        "util/setPosition", "util/zIndex", "protyle/util/hasClosest", "plugin/Menu", "menus/overlayOwnership", "protyle/render/av/openMenuPanel", "protyle/render/av/cellPanelPosition", "protyle/render/av/renderData", "protyle/render/av/viewVisibility",
+        "util/setPosition", "util/zIndex", "protyle/util/hasClosest", "plugin/Menu", "menus/menuKeyboard", "menus/overlayOwnership", "protyle/render/av/openMenuPanel", "protyle/render/av/cellPanelPosition", "protyle/render/av/renderData", "protyle/render/av/viewVisibility",
         "asset/pdf/viewerTemplate", "asset/pdf/secondary_toolbar.js", "protyle/render/av/calendar/undated", "protyle/gutter/embedBreadcrumbMenu",
         "layout/dock/agent/AgentSessionPanel", "protyle/render/listMindmap/appearance"].map(name => [name,
         transpileModule(readFileSync(path.join(__dirname, "..", name.endsWith(".js") ? name : name + ".ts"), "utf8"), {
@@ -1072,6 +1085,8 @@ app.whenReady().then(async () => {
         event.sender.sendInputEvent({type, x, y, button: "left", clickCount: 1}));
     try {
         await win.loadURL("about:blank");
+        win.webContents.debugger.attach("1.3");
+        await win.webContents.debugger.sendCommand("Emulation.setFocusEmulationEnabled", {enabled: true});
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(source)}));
         win.destroy();
         app.exit(0);

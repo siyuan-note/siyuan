@@ -1,9 +1,10 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
+import {compile, Logger} from "sass";
 import {browserSources, canRunBrowser, runBrowserCase} from "../../../datePicker/test/browser";
 
-const chartCases = async (sources: Record<string, string>) => {
+const chartCases = async (sources: Record<string, string>, css: string) => {
     const check = (value: unknown, message: string) => { if (!value) { throw Error(message); } };
     const lib = {exports: {} as typeof window.echarts};
     new Function("module", "exports", sources.library)(lib, lib.exports);
@@ -15,23 +16,35 @@ const chartCases = async (sources: Record<string, string>) => {
     element.style.width = "310px";
     document.body.append(element);
     const style = document.createElement("style");
-    style.textContent = "siyuan-av-chart {display:block;height:220px;width:100%}";
+    style.textContent = css;
     document.head.append(style);
     const actions: Array<{data: IAVChartSettings; avID: string; blockID: string; viewID: string}> = [];
     let options: IMenu[] = [];
     const noop = () => {};
+    const sharedMenu = {element: document.createElement("div"), data: undefined as Element};
+    Object.assign(window.siyuan, {menus: {menu: sharedMenu}});
+    let closeMenu = noop;
     let stored: IAV;
     let mobile = false;
+    const escape = {} as typeof import("../../../util/escape");
+    new Function("exports", sources.escape)(escape);
     const deps: Record<string, unknown> = {
         "../../../constants": {Constants: {ATTRIBUTE_V_SCROLL: "vscroll", ZWSP: ""}},
         "../../../util/functions": {isMobile: () => mobile},
-        "../../../plugin/Menu": {Menu: class {addItem(item: IMenu) { options.push(item); }}},
-        "../../../menus/menuToggle": {toggleMenu: ({build}: {build: (menu: unknown, session: {show: () => void}) => void}) => {
-            options = []; build({}, {show: noop});
+        "../../../plugin/Menu": {Menu: class {
+            element = sharedMenu.element;
+            constructor(name: string, close: () => void) {
+                this.element.dataset.name = name;
+                closeMenu = () => { this.element.classList.add("fn__none"); close(); };
+            }
+            addItem(item: IMenu) { options.push(item); }
+            open() { this.element.classList.remove("fn__none"); }
         }},
-        "../../../util/escape": {escapeHtml: (value: string) => {
-            const span = document.createElement("span"); span.textContent = value; return span.innerHTML;
+        "../../../menus/menuToggle": {toggleMenu: ({target, build}: {target: Element; build: (menu: unknown, session: {show: (render: () => void) => void}) => void}) => {
+            sharedMenu.data = target;
+            options = []; build(sharedMenu, {show: render => render()});
         }},
+        "../../../util/escape": escape,
         "../../util/echarts": {loadECharts: async () => {}},
         "../../wysiwyg/transaction": {transaction: (_p: unknown, next: typeof actions, prev: typeof actions) => actions.push(...next, ...prev)},
         "./capabilities": {isAVDateType: (type: string) => type === "date", isAVSelectType: (type: string) => type === "select"},
@@ -43,22 +56,42 @@ const chartCases = async (sources: Record<string, string>) => {
     const api = {} as typeof import("./chart");
     new Function("exports", "require", sources.chart)(api, (name: string) => deps[name]);
     const points = [{name: "<category>", value: 2}, {name: "", value: 0}];
+    const fieldName = 'A long <field> with "quotes" & other characters';
     const data = {id: "database", viewID: "view", viewType: "chart", view: {
         chart: {type: "bar", groupKeyID: "status", dateUnit: "month", aggregate: "count", numberKeyID: "amount"},
-        chartPoints: points, columns: [{id: "status", type: "select", name: "Status"}, {id: "amount", type: "number", name: "Amount"}],
+        chartPoints: points, columns: [{id: "status", type: "select", name: fieldName}, {id: "amount", type: "number", name: "Amount"}],
     }} as unknown as IAV;
     const view = data.view as IAVTable;
     const protyle = {options: {}, wysiwyg: {element: document.body}} as IProtyle;
     const draw = () => api.renderDatabaseChart(element, protyle, data);
     const tick = () => new Promise(resolve => setTimeout(resolve, 35));
     draw();
-    element.querySelector<HTMLButtonElement>('[data-chart-setting="type"]').click();
+    const group = element.querySelector<HTMLButtonElement>('[data-chart-setting="groupKeyID"]');
+    check(group.title === fieldName && group.textContent.includes(fieldName) && !group.querySelector("field"), "full field name survives in label and tooltip");
+    check(group.getAttribute("aria-haspopup") === "menu" && group.getAttribute("aria-expanded") === "false" &&
+        group.querySelector("svg")?.getAttribute("aria-hidden") === "true", "selector exposes its closed menu and hides its decorative arrow");
+    const value = group.querySelector<HTMLElement>(".ft__on-background");
+    check(value.scrollWidth > value.clientWidth && getComputedStyle(value).whiteSpace === "nowrap", "long field stays on one line beside its arrow");
+    for (const type of ["keydown", "keyup"]) {
+        const editorKey = (event: Event) => event.preventDefault();
+        element.addEventListener(type, editorKey);
+        for (const key of ["Tab", "Enter", " "]) {
+            check(group.dispatchEvent(new KeyboardEvent(type, {key, bubbles: true, cancelable: true})), key + " keeps its native button action");
+        }
+        element.removeEventListener(type, editorKey);
+    }
+    element.querySelector<HTMLElement>('[data-chart-setting="type"] .av__chart-caption').click();
+    check(options.length === 3 && options[0].checked, "clicking the caption opens the menu at the selected chart type");
     mobile = true;
     window.siyuan.mobile = {editor: {protyle}} as typeof window.siyuan.mobile;
     const replacement = element.cloneNode(false) as HTMLElement;
     element.replaceWith(replacement);
     api.renderDatabaseChart(replacement, protyle, data);
+    const replacementButton = replacement.querySelector<HTMLButtonElement>('[data-chart-setting="type"]');
+    check(replacementButton.getAttribute("aria-expanded") === "true", "mobile redraw retains the open menu state");
     options[1].click(undefined, undefined);
+    closeMenu();
+    check(replacementButton.getAttribute("aria-expanded") === "false", "closing the sheet updates the replacement control");
     replacement.replaceWith(element);
     mobile = false;
     check(actions[0]?.data.type === "line" && actions[1]?.data.type === "bar" && actions.every(action =>
@@ -104,6 +137,12 @@ const chartCases = async (sources: Record<string, string>) => {
     view.chartPoints = [];
     draw();
     check(element.textContent.includes(window.siyuan.languages.emptyContent), "empty result");
+    view.columns = [];
+    draw();
+    const disabled = element.querySelector<HTMLButtonElement>('[data-chart-setting="groupKeyID"]');
+    const previousOptions = options;
+    disabled.querySelector("span").dispatchEvent(new MouseEvent("click", {bubbles: true}));
+    check(disabled.disabled && options === previousOptions, "a disabled selector's caption cannot open a menu");
     view.chart.groupKeyID = "deleted";
     window.siyuan.isPublish = true;
     draw();
@@ -112,8 +151,9 @@ const chartCases = async (sources: Record<string, string>) => {
 };
 
 test("database charts render three series, retain undo and dispose canvases", {skip: !canRunBrowser}, async () => {
-    const sources = browserSources({chart: "src/protyle/render/av/chart.ts"});
+    const sources = browserSources({chart: "src/protyle/render/av/chart.ts", escape: "src/util/escape.ts"});
     sources.library = readFileSync("stage/protyle/js/echarts/echarts.min.js", "utf8");
     sources.languages = readFileSync("appearance/langs/en.json", "utf8");
-    assert.match(await runBrowserCase(chartCases, sources, "", {width: 360}), /database chart passed/);
+    const css = compile("src/assets/scss/mobile.scss", {logger: Logger.silent}).css;
+    assert.match(await runBrowserCase(chartCases, sources, css, {width: 360}), /database chart passed/);
 });

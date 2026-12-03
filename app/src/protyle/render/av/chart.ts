@@ -2,7 +2,7 @@ import {Constants} from "../../../constants";
 import {isMobile} from "../../../util/functions";
 import {Menu} from "../../../plugin/Menu";
 import {toggleMenu} from "../../../menus/menuToggle";
-import {escapeHtml} from "../../../util/escape";
+import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {loadECharts} from "../../util/echarts";
 import {transaction} from "../../wysiwyg/transaction";
 import {isAVDateType, isAVSelectType} from "./capabilities";
@@ -153,9 +153,20 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
     const configured = controls.every(control => control.choices.some(choice => choice.value === view.chart[control.key]));
     const points = view.chartPoints || [];
     const cannotShowPie = view.chart.type === "pie" && (points.some(point => point.value < 0) || points.every(point => point.value === 0));
+    const focusKey = block.querySelector<HTMLButtonElement>("[data-chart-setting]:focus-visible")?.dataset.chartSetting;
+    const menuName = (key: string) => `av-chart-${block.dataset.nodeId}-${data.viewID}-${key}`;
+    const sharedMenu = window.siyuan.menus?.menu;
+    const openName = sharedMenu && !sharedMenu.element.classList.contains("fn__none") &&
+        (isMobile() || (sharedMenu.data instanceof Element && block.contains(sharedMenu.data))) ? sharedMenu.element.dataset.name : undefined;
     const settingsHTML = editable ? controls.map(control => {
         const selected = control.choices.find(choice => choice.value === view.chart[control.key]);
-        return `<label>${escapeHtml(control.label)} <button type="button" class="b3-button b3-button--outline" data-chart-setting="${control.key}"${control.choices.length ? "" : " disabled"}>${escapeHtml(selected?.label || lang.calcOperatorNone)}</button></label>`;
+        const value = selected?.label || lang.calcOperatorNone;
+        return `<button type="button" class="av__chart-setting block__icon block__icon--show block__icon--touch block__icon--tap"
+            data-chart-setting="${control.key}" aria-haspopup="menu" aria-expanded="${openName === menuName(control.key)}" title="${escapeHtmlTextAndAttr(value)}"${control.choices.length ? "" : " disabled"}>
+            <span class="av__chart-caption ft__smaller fn__ellipsis">${escapeHtml(control.label)}</span>
+            <span class="ft__on-background fn__ellipsis">${escapeHtml(value)}</span>
+            <svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg>
+        </button>`;
     }).join("") : "";
     const table = configured && points.length ? `<details${cannotShowPie ? " open" : ""}><summary>${escapeHtml(lang.statistics)}</summary>
         <table><thead><tr><th>${escapeHtml(lang.group)}</th><th>${escapeHtml(lang.calc)}</th></tr></thead><tbody></tbody></table></details>` : "";
@@ -175,9 +186,9 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
         const format = new Intl.NumberFormat(window.siyuan.config.lang, {maximumSignificantDigits: 15});
         if (points.length > pageSize) {
             details.insertAdjacentHTML("beforeend", `<div class="av__chart-pages">
-                <button type="button" class="b3-button b3-button--outline" data-page="-1">${escapeHtml(lang.previousLabel)}</button>
+                <button type="button" class="block__icon block__icon--show block__icon--touch block__icon--tap" data-page="-1">${escapeHtml(lang.previousLabel)}</button>
                 <span aria-live="polite"></span>
-                <button type="button" class="b3-button b3-button--outline" data-page="1">${escapeHtml(lang.nextLabel)}</button></div>`);
+                <button type="button" class="block__icon block__icon--show block__icon--touch block__icon--tap" data-page="1">${escapeHtml(lang.nextLabel)}</button></div>`);
             details.querySelector(".av__chart-pages").addEventListener("click", event => {
                 const button = (event.target as Element).closest<HTMLButtonElement>("[data-page]");
                 if (button && !button.disabled) {
@@ -207,21 +218,44 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
     if (!message) {
         details.before(createPlot(databaseChartOption(view.chart.type, points, view.chart.aggregate)));
     }
+    // 原生控件使用浏览器的遍历和激活行为，外层编辑器不应挪动正文光标。
+    const keepControlKey = (event: KeyboardEvent) => {
+        if (!event.altKey && !event.ctrlKey && !event.metaKey && ["Tab", "Enter", " "].includes(event.key) &&
+            (event.target as Element).closest("button, summary")) {
+            event.stopPropagation();
+        }
+    };
+    body.addEventListener("keydown", keepControlKey);
+    body.addEventListener("keyup", keepControlKey);
     body.addEventListener("click", event => {
         event.stopPropagation();
         const button = (event.target as Element).closest<HTMLButtonElement>("[data-chart-setting]");
-        if (!editable || !button) {
+        if (!editable || !button || button.disabled) {
             return;
         }
         const control = controls.find(item => item.key === button.dataset.chartSetting);
         toggleMenu({target: button, build: (_menu, session) => {
-            const menu = new Menu();
+            // 移动端收起键盘会重绘编辑器，通过块 ID 找回仍在显示此数据库的载体。
+            const getCarrier = () => {
+                const owner = !block.isConnected && isMobile() ? window.siyuan.mobile?.editor?.protyle || protyle : protyle;
+                const carrier = block.isConnected ? block : owner.wysiwyg?.element.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(block.dataset.nodeId)}"][data-av-id="${CSS.escape(data.id)}"]`);
+                return {owner, carrier};
+            };
+            const menu = new Menu(menuName(control.key), () => {
+                const {carrier} = getCarrier();
+                const trigger = carrier && getAVData(carrier)?.viewID === data.viewID &&
+                    carrier.querySelector<HTMLButtonElement>(`[data-chart-setting="${control.key}"]`);
+                if (trigger) {
+                    trigger.setAttribute("aria-expanded", "false");
+                    if (!isMobile() && (document.activeElement === document.body || menu.element.contains(document.activeElement))) {
+                        trigger.focus({preventScroll: true});
+                    }
+                }
+            });
             control.choices.forEach(({value, label}) => menu.addItem({
                 iconHTML: "", label: escapeHtml(label), checked: view.chart[control.key] === value,
                 click: () => {
-                    // 移动端收起键盘会重绘编辑器，通过块 ID 找回仍在显示同一视图的载体。
-                    const owner = !block.isConnected && isMobile() ? window.siyuan.mobile?.editor?.protyle || protyle : protyle;
-                    const carrier = block.isConnected ? block : owner.wysiwyg?.element.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(block.dataset.nodeId)}"][data-av-id="${CSS.escape(data.id)}"]`);
+                    const {owner, carrier} = getCarrier();
                     const current = carrier && getAVData(carrier);
                     if (!carrier?.isConnected || owner.disabled || current?.id !== data.id || current.viewID !== data.viewID || current.viewType !== "chart") {
                         return;
@@ -243,7 +277,11 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
                 } else {
                     const rect = button.getBoundingClientRect();
                     menu.open({x: rect.left, y: rect.bottom, h: rect.height, target: button});
+                    const item = menu.element.querySelector(".b3-menu__checked")?.closest("button") ||
+                        menu.element.querySelector<HTMLButtonElement>(".b3-menu__item");
+                    item?.focus();
                 }
+                button.setAttribute("aria-expanded", "true");
             });
         }});
     });
@@ -251,5 +289,8 @@ export const renderDatabaseChart = (block: HTMLElement, protyle: IProtyle, data:
     setAVData(block, data);
     bindAvSearch({blockElement: block, query, isSearching, selection, onChange: () => updateSearch(block, protyle)});
     finishAVLocate(block, protyle, data);
+    if (focusKey) {
+        body.querySelector<HTMLButtonElement>(`[data-chart-setting="${CSS.escape(focusKey)}"]`)?.focus({preventScroll: true});
+    }
     cb?.(data);
 };

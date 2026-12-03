@@ -545,7 +545,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click "
+					"Data": "For WebDAV, click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Refresh"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cloud sync directory"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to list the directories at the address entered in the dialog, then select the directory you want to test. Click "
 				},
 				{
 					"Type": "NodeTextMark",

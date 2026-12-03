@@ -1922,6 +1922,10 @@ export type ListNotebooksData = { "boxDocEnabled": boolean; "notebooks": Array<N
 
 export type ListNotebooksRequestInput = { "flashcard"?: boolean | null; };
 
+export type ListSyncProviderWebDAVDirsData = { "dirs": Array<string>; };
+
+export type ListSyncProviderWebDAVDirsRequestInput = { "webdav": SyncWebDAVInput; };
+
 export type LivePhotoColor = { "fullRange": boolean; "matrix": number; "primaries": number; "transfer": number; };
 
 export type LivePhotoFrameRequestInput = { "id": string; "index": number; };
@@ -2502,7 +2506,7 @@ export type SetSyncLocalRequestInput = { "local": SyncLocalInput; };
 
 export type SetSyncS3RequestInput = { "s3": SyncS3Input; };
 
-export type SetSyncWebDAVRequestInput = { "webdav": SyncWebDAVInput; };
+export type SetSyncWebDAVRequestInput = { "cloudName"?: string | null; "webdav": SyncWebDAVInput; };
 
 export type SetVariablesRequestInput = { "items"?: Array<SettingVariableInput | null> | null; };
 
@@ -9341,6 +9345,17 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
     };
+    /**
+     * 使用请求中的 WebDAV 草稿列出可作为云端同步目录的直属目录，返回排序后的名称。
+     * 不读取已保存的同步配置，不写入云端；空目录返回空数组。
+     */
+    "/api/sync/listSyncProviderWebDAVDirs": {
+        request: ListSyncProviderWebDAVDirsRequestInput;
+        response: { "code": 0; "data": ListSyncProviderWebDAVDirsData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
     "/api/sync/performBootSync": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1 | 1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -9464,6 +9479,7 @@ export interface APIPOSTRoutes {
      * 保存有效的 HTTP(S) 地址；地址不能为空，省略协议时含点域名使用 HTTPS，IP 和单标签主机使用 HTTP。
      * 显式协议保持不变，保留协议占位符兼容。
      * 用户名和密码允许为空以支持匿名访问；校验失败保留原配置，更换来源仍须补齐资源和历史快照。
+     * cloudName 可省略或传 null，保留当前目录；WebDAV 为当前提供商时可指定目录，目录与连接配置一次保存。
      */
     "/api/sync/setSyncProviderWebDAV": {
         request: SetSyncWebDAVRequestInput;

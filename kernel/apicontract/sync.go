@@ -96,6 +96,14 @@ type TestSyncProviderWebDAVRequest struct {
 	CloudName string     `json:"cloudName" api:"optional"`
 }
 
+type ListSyncProviderWebDAVDirsRequest struct {
+	WebDAV SyncWebDAV `json:"webdav"`
+}
+
+type ListSyncProviderWebDAVDirsData struct {
+	Dirs []string `json:"dirs" api:"nonnullable"`
+}
+
 type TestSyncProviderLocalRequest struct {
 	Local SyncLocal `json:"local"`
 }
@@ -187,6 +195,7 @@ type SetSyncS3Request struct {
 }
 type SetSyncWebDAVRequest struct {
 	WebDAV      SyncWebDAV `json:"webdav"`
+	CloudName   *string    `json:"cloudName" api:"optional,nullable"`
 	configError error
 }
 type SetSyncLocalRequest struct {
@@ -364,6 +373,11 @@ func init() {
 		}
 		r.WebDAV, r.configError = legacyJSONValue[SyncWebDAV](fields["webdav"])
 		r.configError = syncConfigError(r.configError, "WebDAV")
+		if value := fields["cloudName"]; len(value) != 0 {
+			if err = json.Unmarshal(value, &r.CloudName); err != nil {
+				return r, err
+			}
+		}
 		return r, nil
 	}
 	SetSyncProviderLocal.decodeRequest = func(reader io.Reader) (r SetSyncLocalRequest, err error) {

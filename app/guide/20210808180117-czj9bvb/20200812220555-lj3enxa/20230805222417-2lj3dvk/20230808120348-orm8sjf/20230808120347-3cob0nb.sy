@@ -531,7 +531,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存前可点击 "
+					"Data": "配置 WebDAV 时，可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "云端同步目录"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下点击 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "刷新"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，列出当前填写的地址下的目录，再选中要测试的目录。保存前可点击 "
 				},
 				{
 					"Type": "NodeTextMark",

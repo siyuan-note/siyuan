@@ -108,6 +108,59 @@ func TestSyncSourcePreviewThroughWriteAdmission(t *testing.T) {
 	dataImportAccess.Unlock()
 }
 
+func TestSyncSourceWebDAVSettingsSaveBindsLegacySource(t *testing.T) {
+	_, repo, _ := prepareAssetDownloadRepoTest(t)
+	if err := repo.EnsureAllAssets(nil); err != nil {
+		t.Fatal(err)
+	}
+	id, _, err := repo.AssetDownloadChanges()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = repo.AcknowledgeAssetDownloadChanges(id); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.Remove(filepath.Join(repo.Path, "sync-source.json")); err != nil {
+		t.Fatal(err)
+	}
+	UpdateSyncConf(func(s *conf.Sync) {
+		s.Provider = conf.ProviderWebDAV
+		s.WebDAV = &conf.WebDAV{Endpoint: "https://dav.example/old/"}
+	})
+	if err = os.WriteFile(filepath.Join(util.DataDir, "new.txt"), []byte("local content"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	draft := &conf.WebDAV{Endpoint: "https://dav.example/new/"}
+	name := "bad/path"
+	if err = SetSyncProviderWebDAVWithDirectory(draft, &name); err == nil {
+		t.Fatal("invalid directory was accepted")
+	}
+	if sync := Conf.Sync.Load(); sync.CloudName != "main" || sync.WebDAV.Endpoint != "https://dav.example/old/" {
+		t.Fatalf("invalid directory partially changed configuration: %q, %q", sync.CloudName, sync.WebDAV.Endpoint)
+	}
+	name = "data-notes"
+	if err = SetSyncProviderWebDAVWithDirectory(draft, &name); err != nil {
+		t.Fatal(err)
+	}
+	if sync := Conf.Sync.Load(); sync.CloudName != name || sync.WebDAV.Endpoint != draft.Endpoint {
+		t.Fatalf("valid selection was not saved with the endpoint: %q, %q", sync.CloudName, sync.WebDAV.Endpoint)
+	}
+	backup, err := repo.Latest()
+	if err != nil || backup.Memo != "Backup before changing sync source" {
+		t.Fatalf("backup missing: %v %v", backup, err)
+	}
+	if got := repoSnapshotTestContent(t, repo, backup.ID, "/new.txt"); got != "local content" {
+		t.Fatalf("backup content %q", got)
+	}
+	current, err := newRepository()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if changed, err := current.SyncSourceChanged(); err != nil || !changed {
+		t.Fatalf("legacy WebDAV switch not guarded: %v %v", changed, err)
+	}
+}
+
 func TestSyncSourceIdentity(t *testing.T) {
 	c := &cloud.Conf{Dir: "main", Server: "server", UserID: "user", S3: &cloud.ConfS3{Endpoint: "https://s3", Bucket: "notes"},
 		WebDAV: &cloud.ConfWebDAV{Endpoint: "https://dav", Username: "user"}, Local: &cloud.ConfLocal{Endpoint: "/cloud"}}

@@ -560,7 +560,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存前に "
+					"Data": "WebDAV を設定する場合は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "クラウド同期ディレクトリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "再読み込み"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押して入力したアドレスのディレクトリを一覧表示し、テストするディレクトリを選択します。保存前に "
 				},
 				{
 					"Type": "NodeTextMark",

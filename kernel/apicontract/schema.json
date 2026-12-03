@@ -41729,6 +41729,33 @@
       },
       "additionalProperties": false
     },
+    "ListSyncProviderWebDAVDirsData": {
+      "type": "object",
+      "properties": {
+        "dirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "dirs"
+      ],
+      "additionalProperties": false
+    },
+    "ListSyncProviderWebDAVDirsRequestInput": {
+      "type": "object",
+      "properties": {
+        "webdav": {
+          "$ref": "#/$defs/SyncWebDAVInput"
+        }
+      },
+      "required": [
+        "webdav"
+      ],
+      "additionalProperties": false
+    },
     "LivePhotoColor": {
       "type": "object",
       "properties": {
@@ -54627,6 +54654,16 @@
     "SetSyncWebDAVRequestInput": {
       "type": "object",
       "properties": {
+        "cloudName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "webdav": {
           "$ref": "#/$defs/SyncWebDAVInput"
         }
@@ -194676,6 +194713,85 @@
                 "enum": [
                   -1,
                   1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/sync/listSyncProviderWebDAVDirs",
+      "handler": "listSyncProviderWebDAVDirs",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/ListSyncProviderWebDAVDirsRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/ListSyncProviderWebDAVDirsData"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
                 ]
               },
               "data": {

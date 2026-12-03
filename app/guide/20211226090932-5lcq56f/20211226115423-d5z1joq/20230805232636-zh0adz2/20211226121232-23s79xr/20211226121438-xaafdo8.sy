@@ -531,7 +531,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儲存前可點選 "
+					"Data": "設定 WebDAV 時，可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "雲端同步目錄"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下點選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重新整理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，列出目前填寫的位址下的目錄，再選取要測試的目錄。儲存前可點選 "
 				},
 				{
 					"Type": "NodeTextMark",

@@ -40,7 +40,9 @@ const setup = (provider = 2, mobile = false, manualRules = false) => {
     const status = {textContent: "", classList: {toggle() {} }};
     let warningHidden = true;
     const warning = {classList: {toggle: (_name: string, hidden: boolean) => { warningHidden = hidden; }}};
-    const buttons = Object.fromEntries(["save", "cancel", "clear", "test"].map(action => [action, {
+    const cloudDir = {value: "main", innerHTML: "", disabled: false, getAttribute: (): null => null};
+    const buttons = Object.fromEntries((provider === 3 ? ["save", "cancel", "clear", "test", "listWebDAVDirs"] :
+        ["save", "cancel", "clear", "test"]).map(action => [action, {
         disabled: false, callback: () => {}, addEventListener(_event: string, callback: () => void) {this.callback = callback;},
         getAttribute(name: string) { return name === "data-action" ? action : null; },
         querySelector: (selector: string) => selector === "span" ? {textContent: ""} : null,
@@ -49,12 +51,13 @@ const setup = (provider = 2, mobile = false, manualRules = false) => {
         querySelector(selector: string) {
             if (selector === ".b3-dialog__container") { return {focus() {}}; }
             if (selector === '[data-type="sync-config-error"]') { return status; }
+            if (selector === "#syncWebDAVCloudDir") { return provider === 3 ? cloudDir : null; }
             if (selector === "#sync-endpoint-warning") { return provider === 2 ? warning : null; }
             if (selector === '[aria-invalid="true"]') { return Object.values(inputs).find(input => input.attributes["aria-invalid"] === "true"); }
             if (selector.startsWith('[data-action="')) { return buttons[selector.slice(14, -2)] || null; }
             return inputs[selector.slice(1)] || errors[selector.slice(1)] || null;
         },
-        querySelectorAll: () => [...Object.values(inputs), ...Object.values(buttons)],
+        querySelectorAll: () => [...Object.values(inputs), ...Object.values(buttons), ...(provider === 3 ? [cloudDir] : [])],
         addEventListener(name: string, callback: (event: unknown) => void) {events[name] = callback;},
         setAttribute() {},
     };
@@ -105,7 +108,11 @@ const setup = (provider = 2, mobile = false, manualRules = false) => {
             if (name === "../util/configApi") {
                 return {config: {set: (path: string, value: unknown, applied: () => void) => {
                     const key = path.split(".")[1];
-                    return new Promise((resolve, reject) => requests.push({url: "/api/setting/patch", data: {sync: {[key]: value}}, resolve, reject}))
+                    const webDAVSave = key === "webdav";
+                    return new Promise((resolve, reject) => requests.push({
+                        url: webDAVSave ? "/api/sync/setSyncProviderWebDAV" : "/api/setting/patch",
+                        data: webDAVSave ? value : {sync: {[key]: value}}, resolve, reject,
+                    }))
                         .then((response: any) => {
                             if (response.code === 0) {
                                 Object.assign(sync, response.data);
@@ -127,13 +134,14 @@ const setup = (provider = 2, mobile = false, manualRules = false) => {
                 })};
             }
             if (name === "../../util/functions") { return {isMobile: () => mobile}; }
+            if (name === "../../util/escape") { return {escapeHtml, escapeHtmlTextAndAttr}; }
             if (name === "../../util/needSubscribe") { return {isPaidUser: () => true, needSubscribe: () => false}; }
             if (name === "../../sync/syncGuide") { return syncGuide; }
             return {};
         },
     });
     exports.open(root);
-    return {inputs, sync, config, requests, ruleRequests, rules, refreshRules: () => rulesTimer?.(), confirmations, buttons, status, root, events, enabled, cloudList,
+    return {inputs, sync, config, requests, ruleRequests, rules, refreshRules: () => rulesTimer?.(), confirmations, buttons, status, root, events, enabled, cloudList, cloudDir,
         options: () => dialogOptions, close: () => dialog.destroy(), closed: () => closed,
         click: (action: string) => buttons[action].callback(), input: () => events.input({}),
         warningHidden: () => warningHidden};
@@ -181,11 +189,12 @@ for (const provider of [2, 3, 4]) {
         ui.click("save");
         await settle();
         assert.equal(ui.requests.length, 1);
-        assert.equal(ui.requests[0].data.sync[key].endpoint, "new.example.com");
+        const draft = provider === 3 ? ui.requests[0].data.webdav : ui.requests[0].data.sync[key];
+        assert.equal(draft.endpoint, "new.example.com");
         assert.equal(ui.buttons.save.disabled, true);
         ui.close();
         assert.equal(ui.closed(), 0);
-        ui.requests[0].resolve({code: 0, data: {[key]: {...ui.requests[0].data.sync[key], endpoint: "https://new.example.com"}}});
+        ui.requests[0].resolve({code: 0, data: {[key]: {...draft, endpoint: "https://new.example.com"}}});
         await settle();
         assert.equal(ui.sync[key].endpoint, "https://new.example.com");
         assert.equal(ui.closed(), 1);
@@ -352,6 +361,47 @@ for (const mobile of [false,true]) {
             assert.equal(ui.closed(),0);
         });
     }
+}
+
+for (const mobile of [false, true]) {
+    test(`WebDAV lists and tests the draft directory before saving it with the provider (mobile=${mobile})`, async () => {
+        const ui = setup(3, mobile);
+        assert.match(ui.options().content, /id="syncWebDAVCloudDir"/);
+        assert.match(ui.options().content, /<option value="main">main<\/option>/);
+        ui.inputs.endpoint.value = "https://new.example.com/dav/";
+        ui.inputs.username.value = "draft-user";
+        ui.click("listWebDAVDirs");
+        await settle();
+        assert.equal(ui.requests[0].url, "/api/sync/listSyncProviderWebDAVDirs");
+        assert.equal(ui.requests[0].data.webdav.endpoint, "https://new.example.com/dav/");
+        assert.equal(ui.requests[0].data.webdav.username, "draft-user");
+        ui.requests[0].resolve({code: 0, data: {dirs: ["data-notes", "other&notes"]}});
+        await settle();
+        assert.match(ui.cloudDir.innerHTML, /other&amp;notes/);
+        assert.equal(ui.cloudDir.value, "main");
+        assert.equal(ui.sync.cloudName, "main");
+
+        ui.cloudDir.value = "data-notes";
+        ui.events.input({target: ui.cloudDir});
+        ui.click("test");
+        await settle();
+        assert.equal(ui.requests[1].data.cloudName, "data-notes");
+        ui.requests[1].resolve({code: 0, data: {kind: "config", msg: "HTTP 405"}});
+        await settle();
+        assert.match(ui.status.textContent, /data-notes.*HTTP 405/);
+        assert.equal(ui.sync.cloudName, "main");
+
+        ui.click("save");
+        await settle();
+        const save = ui.requests[2];
+        assert.equal(save.url, "/api/sync/setSyncProviderWebDAV");
+        assert.equal(save.data.webdav.endpoint, "https://new.example.com/dav/");
+        assert.equal(save.data.cloudName, "data-notes");
+        save.resolve({code: 0, data: save.data});
+        await settle();
+        assert.equal(ui.sync.cloudName, "data-notes");
+        assert.equal(ui.closed(), 1);
+    });
 }
 
 test("test connection waits for kernel rules before validating the draft", async () => {

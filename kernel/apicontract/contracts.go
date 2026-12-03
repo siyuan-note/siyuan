@@ -1058,6 +1058,7 @@ var SetSyncProviderS3 = define[SetSyncS3Request, SyncS3Data]("setSyncProviderS3"
 // SetSyncProviderWebDAV 保存有效的 HTTP(S) 地址；地址不能为空，省略协议时含点域名使用 HTTPS，IP 和单标签主机使用 HTTP。
 // 显式协议保持不变，保留协议占位符兼容。
 // 用户名和密码允许为空以支持匿名访问；校验失败保留原配置，更换来源仍须补齐资源和历史快照。
+// cloudName 可省略或传 null，保留当前目录；WebDAV 为当前提供商时可指定目录，目录与连接配置一次保存。
 var SetSyncProviderWebDAV = define[SetSyncWebDAVRequest, SyncWebDAVData]("setSyncProviderWebDAV", "/api/sync/setSyncProviderWebDAV", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "sync"}}, "POST")
 
 // SetSyncProviderLocal 在解析绝对路径前拒绝空白地址，避免将其当作内核工作目录保存。
@@ -1087,6 +1088,10 @@ var TestSyncProviderS3 = define[TestSyncProviderS3Request, TestSyncProviderS3Dat
 // cloudName 可省略；指定时在该云端目录的 siyuan/repo 下探测，省略时使用独占的随机云端目录并尽力删除。
 // 上传失败后同样尝试清理；删除失败只记脱敏日志，不改变探测结果。需要集合查询、目录创建、读写和删除权限。
 var TestSyncProviderWebDAV = define[TestSyncProviderWebDAVRequest, TestSyncProviderS3Data]("testSyncProviderWebDAV", "/api/sync/testSyncProviderWebDAV", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+
+// ListSyncProviderWebDAVDirs 使用请求中的 WebDAV 草稿列出可作为云端同步目录的直属目录，返回排序后的名称。
+// 不读取已保存的同步配置，不写入云端；空目录返回空数组。
+var ListSyncProviderWebDAVDirs = define[ListSyncProviderWebDAVDirsRequest, ListSyncProviderWebDAVDirsData]("listSyncProviderWebDAVDirs", "/api/sync/listSyncProviderWebDAVDirs", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 
 // TestSyncProviderLocal 只探测候选配置：端点必须是已有目录且不能与工作空间重叠。
 // 在独占临时目录中写入、读回比对并尽力删除探针，不读取或保存同步配置；kind 沿用 S3 的 ok/config/network 语义。

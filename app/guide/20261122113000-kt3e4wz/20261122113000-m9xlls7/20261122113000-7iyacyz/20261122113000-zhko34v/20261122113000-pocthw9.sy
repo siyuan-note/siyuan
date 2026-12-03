@@ -531,7 +531,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Перед сохранением можно нажать "
+					"Data": "Для WebDAV нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обновить"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в поле "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Директория облачной синхронизации"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы получить список каталогов по введённому адресу. Выберите каталог, который хотите проверить. Перед сохранением можно нажать "
 				},
 				{
 					"Type": "NodeTextMark",

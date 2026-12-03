@@ -80,6 +80,7 @@ func TestReaderSearchWithoutBlockMemo(t *testing.T) {
 		blockID    = "20261120000002-blkmemo"
 		missingID  = "20261120000003-missing"
 		memoCanary = "READER_BLOCK_MEMO_CANARY_4c1d"
+		inlineMemo = "READER_INLINE_MEMO_CANARY_9d2e"
 	)
 
 	box := &model.Box{ID: boxID}
@@ -96,6 +97,8 @@ func TestReaderSearchWithoutBlockMemo(t *testing.T) {
 	paragraph.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("broken reference")})
 	paragraph.AppendChild(&ast.Node{Type: ast.NodeTextMark, TextMarkType: "block-ref", TextMarkBlockRefID: missingID,
 		TextMarkBlockRefSubtype: "s", TextMarkTextContent: "missing"})
+	paragraph.AppendChild(&ast.Node{Type: ast.NodeTextMark, TextMarkType: "inline-memo", TextMarkInlineMemoContent: inlineMemo,
+		TextMarkTextContent: "marked text"})
 	tree.Root.AppendChild(paragraph)
 	if _, err := filesys.WriteTree(tree); err != nil {
 		t.Fatalf("write tree: %v", err)
@@ -259,41 +262,52 @@ func TestReaderSearchWithoutBlockMemo(t *testing.T) {
 	}
 
 	const kramdownPath = "/api/block/getBlockKramdown"
-	kramdownOf := func(role model.Role, label string) string {
+	kramdownOf := func(role model.Role, body, label string) string {
 		t.Helper()
-		data := dataOf(call(role, kramdownPath, blockBody, getBlockKramdown), label)
+		data := dataOf(call(role, kramdownPath, body, getBlockKramdown), label)
 		kramdown, ok := data["kramdown"].(string)
 		if !ok {
 			t.Fatalf("%s returned no kramdown: %#v", label, data)
 		}
 		return kramdown
 	}
-	readerKramdown := kramdownOf(model.RoleReader, "reader getBlockKramdown")
-	if strings.Contains(readerKramdown, memoCanary) {
-		t.Fatalf("reader received the block memo in kramdown: %s", readerKramdown)
-	}
-	if !strings.Contains(readerKramdown, "broken reference") {
-		t.Fatalf("reader kramdown lost visible content: %s", readerKramdown)
-	}
-	adminKramdown := kramdownOf(model.RoleAdministrator, "administrator getBlockKramdown")
-	if !strings.Contains(adminKramdown, memoCanary) || !strings.Contains(adminKramdown, "broken reference") {
-		t.Fatalf("administrator kramdown lost visible content or memo: %s", adminKramdown)
-	}
-
-	kramdownsOf := func(role model.Role, label string) string {
+	kramdownsOf := func(role model.Role, body, label string) string {
 		t.Helper()
-		data := dataOf(call(role, "/api/block/getBlockKramdowns", batchBody, getBlockKramdowns), label)
+		data := dataOf(call(role, "/api/block/getBlockKramdowns", body, getBlockKramdowns), label)
 		kramdown, ok := data[blockID].(string)
 		if !ok {
 			t.Fatalf("%s returned no kramdown for %s: %#v", label, blockID, data)
 		}
 		return kramdown
 	}
-	if readerKramdowns := kramdownsOf(model.RoleReader, "reader getBlockKramdowns"); strings.Contains(readerKramdowns, memoCanary) || !strings.Contains(readerKramdowns, "broken reference") {
-		t.Fatalf("reader getBlockKramdowns content is wrong: %s", readerKramdowns)
-	}
-	if adminKramdowns := kramdownsOf(model.RoleAdministrator, "administrator getBlockKramdowns"); !strings.Contains(adminKramdowns, memoCanary) || !strings.Contains(adminKramdowns, "broken reference") {
-		t.Fatalf("administrator getBlockKramdowns content is wrong: %s", adminKramdowns)
+	for _, mode := range []string{"default", "md", "textmark"} {
+		t.Run("kramdown "+mode, func(t *testing.T) {
+			for _, endpoint := range []struct {
+				name, body string
+				read       func(model.Role, string, string) string
+			}{
+				{"getBlockKramdown", blockBody, kramdownOf},
+				{"getBlockKramdowns", batchBody, kramdownsOf},
+			} {
+				body := endpoint.body
+				if mode != "default" {
+					body = strings.TrimSuffix(body, "}") + fmt.Sprintf(`,"mode":%q}`, mode)
+				}
+				reader := endpoint.read(model.RoleReader, body, "reader "+endpoint.name)
+				if strings.Contains(reader, memoCanary) || strings.Contains(reader, inlineMemo) {
+					t.Errorf("reader %s retained private memo content", endpoint.name)
+				}
+				admin := endpoint.read(model.RoleAdministrator, body, "administrator "+endpoint.name)
+				if !strings.Contains(admin, memoCanary) || !strings.Contains(admin, inlineMemo) {
+					t.Errorf("administrator %s lost private memo content", endpoint.name)
+				}
+				for _, result := range []string{reader, admin} {
+					if !strings.Contains(result, "broken reference") || !strings.Contains(result, "marked text") {
+						t.Errorf("%s lost visible content", endpoint.name)
+					}
+				}
+			}
+		})
 	}
 
 	const backlinkPath = "/api/ref/getBacklink2"

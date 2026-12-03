@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Rimuovendo questa fonte, tutte le schede che ha generato vengono escluse dal ripasso. Ripristinando la fonte, le schede mantengono la cronologia e la pianificazione dei ripassi",
 	"avChartBar": "Grafico a colonne",
 	"avChartLine": "Grafico a linee",
 	"avChartPie": "Grafico a torta",
@@ -3141,7 +3142,7 @@
 	"searchLimit1": "Se ci sono molti dati, non configurare un valore troppo elevato, il valore predefinito è <code class='fn__code'>64</code>",
 	"searchLimit2": "Questo elemento di configurazione influisce su tutte le funzioni di ricerca, come la ricerca del riferimento al blocco, la cronologia dei file, il blocco di incorporazione, il pannello delle schede e la funzione di query dei blocchi/query degli span",
 	"searchCaseSensitive": "Distinzione maiuscole/minuscole",
-	"searchCaseSensitive1": "Dopo l'abilitazione, tutte le funzioni di ricerca distingueranno tra maiuscole e minuscole",
+	"searchCaseSensitive1": "Se attiva, la ricerca per parola chiave distingue tra maiuscole e minuscole. Nelle espressioni regolari la distinzione dipende dal modello. Ad esempio, <code>(?i)hello</code> trova anche <code>Hello</code>",
 	"searchHanSensitive": "Distinguere cinese semplificato/tradizionale",
 	"searchHanSensitive1": "Dopo l'abilitazione, tutte le funzioni di ricerca distingueranno i caratteri cinesi semplificati da quelli tradizionali",
 	"toggleWin": "Nascondi/Mostra Finestra",

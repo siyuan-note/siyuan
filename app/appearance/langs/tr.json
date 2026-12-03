@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Bu kaynak kaldırıldığında ürettiği tüm kartlar tekrardan çıkarılır. Kaynak geri yüklendiğinde kartların tekrar geçmişi ve programı korunur",
 	"avChartBar": "Sütun grafiği",
 	"avChartLine": "Çizgi grafiği",
 	"avChartPie": "Pasta grafiği",
@@ -3141,7 +3142,7 @@
 	"searchLimit1": "Veri çoksa bu değeri çok yüksek ayarlama, varsayılan <code class='fn__code'>64</code>",
 	"searchLimit2": "Bu ayar, blok referansı arama, dosya geçmişi, gömülü blok sorgusu, sekme paneli ve şablon sorguları gibi tüm arama işlevlerini etkiler",
 	"searchCaseSensitive": "Büyük/küçük harfe duyarlı",
-	"searchCaseSensitive1": "Etkinleştirildiğinde tüm aramalar büyük/küçük harfe duyarlı olur",
+	"searchCaseSensitive1": "Bu seçenek açıkken anahtar kelime aramalarında büyük ve küçük harf ayrımı yapılır. Düzenli ifade aramalarında bu ayrımı desen belirler. Örneğin <code>(?i)hello</code> ifadesi <code>Hello</code> ile de eşleşir",
 	"searchHanSensitive": "Basitleştirilmiş/Geleneksel Çince ayır",
 	"searchHanSensitive1": "Etkinleştirildiğinde tüm arama işlevleri Basitleştirilmiş ve Geleneksel Çince karakterleri ayırt eder",
 	"toggleWin": "Pencereyi göster/gizle",

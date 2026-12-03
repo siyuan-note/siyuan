@@ -2,7 +2,7 @@ import {bindFlashcardV2ImageViewport, resetFlashcardV2ImageViewport, type IFlash
 import {setFullscreen} from "../protyle/breadcrumb/action";
 import {breadcrumbArrow, breadcrumbItemContents} from "../protyle/breadcrumb/item";
 import {bindFlashcardV2ReviewCounter, flashcardV2ReviewCounterHTML} from "./flashcardV2ReviewCounter";
-import {bindFlashcardV2EditorSaveKey, flashcardV2DisclosureIcon} from "./flashcardV2Form";
+import {bindFlashcardV2EditorSaveKey} from "./flashcardV2Form";
 import {Dialog} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
@@ -516,10 +516,6 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
             closeFlashcardPathPanels(pathElement);
             pathElement.innerHTML = html;
             pathHTML = html;
-            const pathContainer = pathElement.parentElement;
-            if (pathContainer?.tagName === "DETAILS") {
-                pathContainer.hidden = !html;
-            }
         }
     };
     const showContext = () => {
@@ -842,21 +838,22 @@ const sessionContent = (mobile = false, name = "") => {
         iconButton("more", lang.more, "iconMore", 'aria-haspopup="menu"') +
         (mobile ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"') +
             iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
+    const undo = `<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel fn__none" aria-label="${lang.undo}"><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>`;
     return `<div class="b3-dialog__content fn__flex-column card__v2-session">
 <div class="card__v2-session-header">
-<div class="fn__flex card__v2-session-heading">
+${mobile ? iconButton("review-info", lang.flashcardSessionProgress, "iconMenu", 'aria-expanded="false"') : `<div class="fn__flex card__v2-session-heading">
     <span data-flashcard-title class="card__v2-session-title">${flashcardSessionTitle(name)}</span>
-    ${flashcardV2ReviewCounterHTML(mobile)}
-</div>
+    ${flashcardV2ReviewCounterHTML(false)}
+</div>`}
 <div data-flashcard-marks class="fn__flex card__v2-session-marks">${marks}</div>
 <div data-flashcard-toolbar class="fn__flex card__v2-session-toolbar">
     ${actions}
 </div>
 </div>
-${mobile ? `<details class="card__v2-session-breadcrumb card__v2-session-path card__v2-disclosure" hidden>
-    <summary class="b3-button b3-button--text">${flashcardV2DisclosureIcon}${escapeHtml(window.siyuan.languages.breadcrumb)}</summary>
-    <div data-flashcard-path class="protyle-breadcrumb__bar"></div>
-</details>` : `<div class="protyle-breadcrumb card__v2-session-breadcrumb">
+${mobile ? `<div data-flashcard-info class="card__v2-session-info" hidden>
+    ${flashcardV2ReviewCounterHTML(true)}
+    <div class="card__v2-session-breadcrumb card__v2-session-path"><div data-flashcard-path class="protyle-breadcrumb__bar"></div></div>
+</div>` : `<div class="protyle-breadcrumb card__v2-session-breadcrumb">
     <div data-flashcard-path class="protyle-breadcrumb__bar protyle-breadcrumb__bar--nowrap"></div>
 </div>`}
 <div class="fn__flex fn__flex-1 card__v2-session-body">
@@ -877,9 +874,9 @@ ${mobile ? `<details class="card__v2-session-breadcrumb card__v2-session-path ca
     <button data-type="retry-skip" class="b3-button b3-button--outline">${window.siyuan.languages.retry}</button>
 </div>
 <div class="card__v2-session-footer">
-<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel fn__none" aria-label="${window.siyuan.languages.undo}"><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>
+${mobile ? "" : undo}
 <div data-flashcard-action="reveal" class="fn__flex card__action card__v2-session-actions">
-    <button data-type="show" class="b3-button b3-button--text" disabled><div class="card__icon">👀</div>${window.siyuan.languages.cardShowAnswer}</button>
+    <button data-type="show" class="b3-button ${mobile ? "b3-button--outline" : "b3-button--text"}" disabled>${mobile ? "" : '<div class="card__icon">👀</div>'}${lang.cardShowAnswer}</button>
 
 </div>
 <div data-flashcard-action="ratings" class="fn__flex card__action card__v2-session-actions fn__none">
@@ -894,6 +891,7 @@ ${mobile ? `<details class="card__v2-session-breadcrumb card__v2-session-path ca
 <div data-flashcard-action="finish" class="fn__flex card__action card__v2-session-actions fn__none">
     <button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
 </div>
+${mobile ? undo : ""}
 ${iconButton("study-later", lang.flashcardStudyLaterTip, "iconRight", "data-review-queue-action disabled")}
 ${iconButton("schedule", lang.flashcardReviewSchedule, "iconMore", 'data-review-queue-action aria-haspopup="menu" disabled')}
 </div>
@@ -934,12 +932,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
     const answerElement = dialog.element.querySelector("[data-flashcard-answer]") as HTMLElement;
     closeFlashcardPathPanels(dialog.element);
     if (!preview) {
-        const pathContainer = pathElement.parentElement;
-        pathContainer.classList.remove("fn__none");
-        if (pathContainer.tagName === "DETAILS") {
-            pathContainer.hidden = true;
-            pathContainer.removeAttribute("open");
-        }
+        pathElement.parentElement.classList.remove("fn__none");
     }
     pathElement.replaceChildren();
     contextElement.classList.add("fn__none");
@@ -1816,9 +1809,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 closeFlashcardPathPanels(dialog.element);
                 const pathElement = dialog.element.querySelector("[data-flashcard-path]");
                 pathElement.replaceChildren();
-                if (pathElement.parentElement.tagName === "DETAILS") {
-                    pathElement.parentElement.hidden = true;
-                }
                 clearWaiting();
                 requestPending = true;
                 renderPending = true;
@@ -2836,7 +2826,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     return;
                 }
                 if ((event.key === "Enter" || event.key === " ") &&
-                    eventTarget.closest("[data-flashcard-explanation-link], [data-flashcard-path], .card__v2-session-path > summary, [data-flashcard-counter], [data-flashcard-marks], [data-flashcard-toolbar] button, [data-review-queue-action], [data-flashcard-undo], button[data-zoom], [data-image-other-masks]")) {
+                    eventTarget.closest("[data-flashcard-explanation-link], [data-flashcard-path], [data-type=review-info], [data-flashcard-counter], [data-flashcard-marks], [data-flashcard-toolbar] button, [data-review-queue-action], [data-flashcard-undo], button[data-zoom], [data-image-other-masks]")) {
                     return;
                 }
                 const editing = Boolean(eventTarget.closest("input,textarea,select,[contenteditable=true]"));

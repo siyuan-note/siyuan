@@ -1097,7 +1097,7 @@ export const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: (
     const changedAt = Date.now();
     confirmDialog({
         title: lang.flashcardRemoveSource,
-        text: `<p>${escapeHtml(cards[0].sourceTitle || cards[0].sourceBlockID || sourceID)}</p><p>${escapeHtml(lang.flashcardSourceActionTip)}</p><ul class="card__v2-remove-source-cards">${rows}</ul>`,
+        text: `<p>${escapeHtml(cards[0].sourceTitle || cards[0].sourceBlockID || sourceID)}</p><p>${escapeHtml(lang.flashcardRemoveSourceTip)}</p><ul class="card__v2-remove-source-cards">${rows}</ul>`,
         isDelete: true,
         confirmLabel: lang.remove,
         confirm: async () => {

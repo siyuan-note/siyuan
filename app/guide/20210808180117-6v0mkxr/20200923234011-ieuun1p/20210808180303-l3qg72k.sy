@@ -7,7 +7,7 @@
 		"id": "20210808180303-l3qg72k",
 		"title": "Advanced search",
 		"type": "doc",
-		"updated": "20261128142554"
+		"updated": "20261203143030"
 	},
 	"Children": [
 		{
@@ -177,7 +177,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193423-4fjlvrg",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -191,7 +191,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613193423-qw5e4r0",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -223,7 +223,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Disabled by default, meaning searching "
+					"Data": ". This setting is off by default, so keyword searches for "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -241,7 +241,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ returns the same results. When enabled, search strictly differentiates case. After toggling this option, you must wait for index rebuilding to complete before it takes effect."
+					"Data": "​ return the same results. Enable it to make keyword searches case sensitive. When you change this setting, wait for the index to rebuild. Regex searches follow the pattern’s own case rules. For example, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(?i)hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " also matches "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

@@ -6555,12 +6555,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-et2zg1h",
-				"updated": "20261201155052"
+				"updated": "20261203142941"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In a desktop table or list, select a primary key or text cell and start typing. Enter starts a paragraph or list item. Shift+Enter inserts a line break. Press Ctrl+Enter (Cmd+Enter on macOS) to save and close, or to move to the next cell when entering a range. Double-click an image in the field to preview it and browse the other images in that field."
+					"Data": "In a desktop table or list, select a primary key or text cell and start typing. Enter starts a paragraph or list item. Shift+Enter inserts a line break. Press Ctrl+Enter (Cmd+Enter on macOS) to save and close, or to move to the next cell when entering a range. Double-click an image in the field to preview it and browse the other images in that field. To change a heading back to a paragraph, select some text in that heading and click its block icon on the floating toolbar. On mobile, place the caret in the heading and tap its block icon on the keyboard toolbar. Choose the paragraph block type."
 				}
 			]
 		},

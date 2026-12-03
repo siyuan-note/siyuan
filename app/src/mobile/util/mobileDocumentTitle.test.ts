@@ -155,6 +155,7 @@ const browserCases = async (sources: Record<string, string>) => {
         const rect = range.getBoundingClientRect();
         return {left: rect.left, top: rect.top};
     }};
+    modules["./BlockType"] = {isAVCellBlockTypeEditor: () => false};
     const {Toolbar} = load(sources.toolbar);
     const contentToolbar = Object.assign(Object.create(Toolbar.prototype), {subElement: document.createElement("div"),
         element: document.createElement("div"), LINE_HEIGHT: 30, clearSubElement() { this.subElement.replaceChildren(); }});

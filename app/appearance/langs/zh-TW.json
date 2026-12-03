@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "移除後，此卡源產生的所有卡片都會退出複習。還原卡源後，卡片會沿用原有的複習紀錄和排程",
 	"avChartBar": "長條圖",
 	"avChartLine": "折線圖",
 	"avChartPie": "圓餅圖",
@@ -3141,7 +3142,7 @@
 	"searchLimit1": "如果資料量較大，該值請勿配置過大，預設為 <code class='fn__code'>64</code>",
 	"searchLimit2": "該配置項影響所有涉及搜索的功能，例如：區塊引用搜索、文件歷史、查詢嵌入區塊、標籤面板和範本函數 queryBlocks/querySpans",
 	"searchCaseSensitive": "區分大小寫",
-	"searchCaseSensitive1": "啟用後所有搜索相關功能將區分大小寫",
+	"searchCaseSensitive1": "啟用後，關鍵字搜尋會區分大小寫。正則搜尋是否區分大小寫由表達式決定，例如 <code>(?i)hello</code> 可以匹配 <code>Hello</code>",
 	"searchHanSensitive": "區分中文簡繁體",
 	"searchHanSensitive1": "啟用後所有搜索相關功能將區分中文簡繁體",
 	"toggleWin": "隱藏/顯示視窗",

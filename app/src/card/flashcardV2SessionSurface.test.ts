@@ -226,25 +226,28 @@ test("mobile and desktop review group marks, management and scheduling controls"
         ({mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {escapeHtml, escapeAriaLabel, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
-        flashcardV2DisclosureIcon: "<svg></svg>", window: {siyuan: {languages: {breadcrumb: "Breadcrumb"}}}});
+        window: {siyuan: {languages: {breadcrumb: "Breadcrumb"}}}});
+    assert.match(render.desktop, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
+    assert.match(render.desktop, /card__v2-session-heading">\s*<span data-flashcard-title[\s\S]*?<\/span>\s*<button data-flashcard-count><\/button>\s*<\/div>\s*<div data-flashcard-marks/);
     for (const markup of [render.mobile, render.desktop]) {
-        assert.match(markup, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
         assert.match(markup, /data-flashcard-front[\s\S]*class="fn__none" data-flashcard-inline-editor/);
         assert.match(markup, /data-flashcard-inline-actions[^>]*fn__none[^>]*>\s*<button data-type="resume-review"/);
     }
     for (const markup of [render.mobile, render.desktop]) {
         const header = markup.slice(0, markup.indexOf("card__v2-session-breadcrumb"));
-        assert.match(header, /card__v2-session-heading">\s*<span data-flashcard-title[\s\S]*?<\/span>\s*<button data-flashcard-count><\/button>\s*<\/div>\s*<div data-flashcard-marks/);
         assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-toolbar/);
         assert.match(header, /data-flashcard-toolbar[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
         const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
-        assert.match(footer, /data-type="undo-review"[\s\S]*data-flashcard-action="ratings"[\s\S]*data-type="study-later"[\s\S]*data-type="schedule"/);
+        assert.match(footer, /data-flashcard-action="ratings"[\s\S]*data-type="study-later"[\s\S]*data-type="schedule"/);
+        assert.equal(footer.indexOf('data-type="undo-review"') < footer.indexOf('data-flashcard-action="ratings"'), markup === render.desktop);
         assert.doesNotMatch(markup, /data-type="skip"/);
     }
     assert.match(render.desktop, /data-type="more"[\s\S]*data-type="review-placement"[^>]*aria-haspopup="menu"[\s\S]*data-type="review-fullscreen"/);
     assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
     assert.doesNotMatch(render.desktop, /<details/);
-    assert.match(render.mobile, /<details[^>]+hidden>\s*<summary[^>]*><svg><\/svg>Breadcrumb<\/summary>\s*<div data-flashcard-path class="protyle-breadcrumb__bar">/);
+    assert.match(render.mobile, /data-type="review-info"[^>]*aria-expanded="false"[\s\S]*data-flashcard-marks/);
+    assert.match(render.mobile, /data-flashcard-info[^>]*hidden>[\s\S]*data-flashcard-count[\s\S]*data-flashcard-path/);
+    assert.doesNotMatch(render.mobile, /#iconRiffCard/);
     assert.match(render.mobile, /data-type="flag"[^>]*block__icon--touch block__icon--large/);
 
     const sheet = {initiallyExpanded: true};
@@ -257,20 +260,50 @@ test("mobile and desktop review group marks, management and scheduling controls"
     assert.ok(create({mobileSheet: sheet}).element);
 });
 
-test("the queue arrow has the undo hit area beside scheduling on desktop and mobile", {
+test("mobile review keeps its toolbar in one row and its ratings above separate queue controls", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
-    const render = loadSurface({...breadcrumbGlobals, flashcardSessionTitle: () => "", flashcardV2ReviewCounterHTML: () => "",
-        flashcardV2DisclosureIcon: ""}, "sessionContent");
+    const counterSource = transpileModule(readFileSync("src/card/flashcardV2ReviewCounter.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    const counter = runInNewContext(counterSource + "\nexports;", {exports: {}, require: () => ({escapeAttr}),
+        window: {siyuan: {languages: {flashcardSessionProgress: "Review progress"}}}});
+    const render = loadSurface({...breadcrumbGlobals, flashcardSessionTitle: () => "", flashcardV2ReviewCounterHTML: counter.flashcardV2ReviewCounterHTML,
+        window: {speechSynthesis: {}, siyuan: {languages: JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"))}}}, "sessionContent");
     const css = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (data, desktopStyles) => {
         const style = document.head.appendChild(document.createElement("style"));
-        for (const mobile of [false, true]) {
-            style.textContent = mobile ? data.mobileStyles : desktopStyles;
+        for (const width of [850, 320, 375, 430]) {
+            const mobile = width < 850;
+            style.textContent = (width === 320 ? data.dark : data.light) + (mobile ? data.mobileStyles : desktopStyles);
+            document.body.style.setProperty("--b3-font-size", width === 430 ? "20px" : "16px");
             document.body.classList.toggle("mobile-bottom-sheet-dialog", mobile);
             document.body.innerHTML = mobile ? data.mobile : data.desktop;
             const surface = document.querySelector<HTMLElement>(".card__v2-session");
-            surface.style.width = mobile ? "375px" : "850px";
+            surface.style.width = width + "px";
+            const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
+            if (mobile) {
+                const exports = {} as typeof import("./flashcardV2ReviewCounter");
+                new Function("exports", "require", data.counterSource)(exports, () => ({escapeHtml: String}));
+                Object.assign(window, {siyuan: {languages: {flashcardNewCard: "New", flashcardReviewCard: "Review"}}});
+                const bound = exports.bindFlashcardV2ReviewCounter(surface, true, () => undefined);
+                const panel = surface.querySelector<HTMLElement>("[data-flashcard-info]");
+                const toggle = header.querySelector<HTMLButtonElement>('[data-type="review-info"]');
+                if (!panel.hidden) { throw Error("Progress should start collapsed"); }
+                toggle.click();
+                bound.update({newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4}} as Parameters<typeof bound.update>[0]);
+                if (panel.hidden || toggle.getAttribute("aria-expanded") !== "true" || !panel.textContent.includes("New 1 / 3") ||
+                    !panel.textContent.includes("Review 2 / 4")) { throw Error("Expanded progress"); }
+                toggle.click();
+                if (!panel.hidden || toggle.getAttribute("aria-expanded") !== "false") { throw Error("Collapse progress"); }
+                bound.destroy();
+            }
+            if (mobile && (header.scrollWidth > width || ![...header.querySelectorAll("button")].every(button =>
+                Math.abs(button.getBoundingClientRect().top - header.querySelector("button").getBoundingClientRect().top) <= 1))) {
+                throw Error("Toolbar overflow at " + width);
+            }
+            surface.querySelectorAll("[data-rating-interval]").forEach(item => { item.textContent = "10 分钟"; });
+            let actionBottom: number;
             const undo = surface.querySelector<HTMLButtonElement>("[data-flashcard-undo]");
             const later = surface.querySelector<HTMLButtonElement>('[data-type="study-later"]');
             const schedule = surface.querySelector('[data-type="schedule"]');
@@ -279,6 +312,17 @@ test("the queue arrow has the undo hit area beside scheduling on desktop and mob
             for (const revealed of [false, true]) {
                 surface.querySelector('[data-flashcard-action="reveal"]').classList.toggle("fn__none", revealed);
                 surface.querySelector('[data-flashcard-action="ratings"]').classList.toggle("fn__none", !revealed);
+                if (mobile) {
+                    const buttons = [...surface.querySelectorAll<HTMLButtonElement>(revealed ? "[data-rating]" : '[data-type="show"]')];
+                    const rects = buttons.map(button => button.getBoundingClientRect());
+                    const first = rects[0];
+                    const last = rects[rects.length - 1];
+                    if (last.right - first.left < width - 20 || rects.some(rect =>
+                        Math.abs(rect.width - first.width) > 1 || rect.top !== first.top)) { throw Error("Rating columns at " + width); }
+                    if (actionBottom !== undefined && Math.abs(first.bottom - actionBottom) > 1) { throw Error("Footer shifted at " + width); }
+                    actionBottom = first.bottom;
+                    if (later.getBoundingClientRect().top < first.bottom) { throw Error("Queue controls overlap ratings"); }
+                }
                 const left = undo.getBoundingClientRect();
                 const right = later.getBoundingClientRect();
                 if (right.width < 44 || Math.abs(right.height - left.height) > 1 || right.height < 40 ||
@@ -289,7 +333,9 @@ test("the queue arrow has the undo hit area beside scheduling on desktop and mob
             }
         }
         return "Layout verified";
-    }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile")}, css("base"));
+    }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile"), counterSource,
+        dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
+        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"));
     assert.match(result, /Layout verified/);
 });
 
@@ -310,8 +356,7 @@ test("review and preview use editor breadcrumbs and open visible entries before 
     let breadcrumb: (response: {data: {id: string, name: string}[]}) => void;
     let writes = 0;
     let html = "";
-    const disclosure = {tagName: "DETAILS", hidden: true};
-    const path = {parentElement: disclosure, get innerHTML() { return html; }, set innerHTML(value: string) { html = value; writes++; }};
+    const path = {get innerHTML() { return html; }, set innerHTML(value: string) { html = value; writes++; }};
     const unlock = runInNewContext(script, {
         model: {source: {sourceType: "block"}, template: {contextPolicy: {type: "block"}}},
         body: {insertAdjacentHTML: () => assert.fail("breadcrumb must stay in its own row")},
@@ -323,12 +368,11 @@ test("review and preview use editor breadcrumbs and open visible entries before 
             breadcrumb = callback;
         },
     });
-    assert.equal(disclosure.hidden, true);
+    assert.equal(path.innerHTML, "");
     breadcrumb({data: [{id: "answer", name: "Hidden answer"}, {id: "source", name: "Question"}]});
-    assert.equal(disclosure.hidden, true, "a path consisting entirely of concealed text has no disclosure");
+    assert.equal(path.innerHTML, "", "a fully concealed path stays empty");
     breadcrumb({data: [{id: "doc", name: "Notebook"}, {id: "answer", name: "Hidden answer"},
         {id: "parent", name: " Topic "}, {id: "source", name: "Question"}]});
-    assert.equal(disclosure.hidden, false);
     assert.match(path.innerHTML, /data-id="doc"[^>]*>[\s\S]*Notebook[\s\S]*protyle-breadcrumb__arrow[\s\S]*data-id="parent"[^>]*>[\s\S]*Topic/);
     assert.doesNotMatch(path.innerHTML, /Hidden answer|data-popover-readonly/);
     unlock();

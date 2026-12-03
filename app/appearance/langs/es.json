@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Al quitar esta fuente, todas las tarjetas que generó quedan fuera del repaso. Al restaurarla, las tarjetas conservan su historial y su programación de repaso",
 	"avChartBar": "Gráfico de columnas",
 	"avChartLine": "Gráfico de líneas",
 	"avChartPie": "Gráfico circular",
@@ -3141,7 +3142,7 @@
 	"searchLimit1": "Si la cantidad de datos es grande, no configure el valor demasiado grande, el valor por defecto es <code class='fn__code'>64</code>",
 	"searchLimit2": "Este elemento de configuración afecta a todas las funciones relacionadas con las búsquedas, como la búsqueda de referencias de bloques, el historial de archivos, el bloque de incrustación de consultas, el panel de pestañas y la función de plantilla queryBlocks/querySpans",
 	"searchCaseSensitive": "Distingue mayúsculas y minúsculas",
-	"searchCaseSensitive1": "Después de habilitarlo, todas las funciones relacionadas con la búsqueda distinguirán entre mayúsculas y minúsculas",
+	"searchCaseSensitive1": "Al activar esta opción, la búsqueda por palabra clave distingue entre mayúsculas y minúsculas. En las expresiones regulares, el patrón controla esta distinción. Por ejemplo, <code>(?i)hello</code> coincide con <code>Hello</code>",
 	"searchHanSensitive": "Distinguir chino simplificado/tradicional",
 	"searchHanSensitive1": "Al habilitarlo, todas las funciones de búsqueda distinguirán entre caracteres chinos simplificados y tradicionales",
 	"toggleWin": "Ocultar/Mostrar Ventana",

@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Khi xóa nguồn thẻ này, tất cả thẻ được tạo từ nguồn sẽ được đưa ra khỏi danh sách ôn tập. Khi khôi phục nguồn, các thẻ vẫn giữ lịch sử và lịch ôn tập",
 	"avChartBar": "Biểu đồ cột",
 	"avChartLine": "Biểu đồ đường",
 	"avChartPie": "Biểu đồ tròn",
@@ -3141,7 +3142,7 @@
 	"searchLimit1": "Nếu lượng dữ liệu lớn không nên cấu hình giá trị quá lớn, mặc định là <code class='fn__code'>64</code>",
 	"searchLimit2": "Tùy chọn này áp dụng cho mọi chức năng tìm kiếm, như tìm tham chiếu khối, lịch sử tệp, khối nhúng truy vấn, bảng thẻ và các hàm mẫu queryBlocks/querySpans",
 	"searchCaseSensitive": "Phân biệt chữ hoa chữ thường",
-	"searchCaseSensitive1": "Khi được bật, tất cả các chức năng liên quan đến tìm kiếm sẽ phân biệt chữ hoa chữ thường",
+	"searchCaseSensitive1": "Khi bật tùy chọn này, tìm kiếm theo từ khóa sẽ phân biệt chữ hoa và chữ thường. Khi tìm bằng biểu thức chính quy, cách phân biệt phụ thuộc vào mẫu. Ví dụ, <code>(?i)hello</code> cũng khớp với <code>Hello</code>",
 	"searchHanSensitive": "Phân biệt tiếng Trung giản thể và phồn thể",
 	"searchHanSensitive1": "Khi được bật, tất cả các chức năng liên quan đến tìm kiếm sẽ phân biệt giữa các ký tự tiếng Trung giản thể và phồn thể",
 	"toggleWin": "Ẩn/Hiện cửa sổ",

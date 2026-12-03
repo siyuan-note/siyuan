@@ -3,6 +3,7 @@ export interface ITextBlockContext {
     range: Range;
     disabled: boolean;
     lite: boolean;
+    avCell?: boolean;
 }
 
 export interface IBlockTypeOption {
@@ -18,10 +19,10 @@ export interface IBlockTypeOption {
 const elementOf = (node: Node) => node?.nodeType === 1 ? node as Element : node?.parentElement;
 
 // 仅识别实际承载文字的子块，不把容器标题或跨块选区提升为父块。
-export const getTextSelectionBlock = ({editor, range, disabled, lite}: ITextBlockContext): HTMLElement | undefined => {
-    if (disabled || lite || !editor?.isConnected || editor.dataset.readonly === "true" || !range || range.collapsed ||
+export const getTextSelectionBlock = ({editor, range, disabled, lite, avCell}: ITextBlockContext): HTMLElement | undefined => {
+    if (disabled || (lite && !avCell) || !editor?.isConnected || editor.dataset.readonly === "true" || !range ||
         !range.startContainer.isConnected || !range.endContainer.isConnected ||
-        !range.toString().replace(/[\u200b-\u200f\u2060-\u2064\ufeff]/g, "").trim() ||
+        (range.collapsed ? !avCell : !range.toString().replace(/[\u200b-\u200f\u2060-\u2064\ufeff]/g, "").trim()) ||
         editor.querySelector(".protyle-wysiwyg--select")) {
         return;
     }
@@ -47,7 +48,7 @@ export const getTextSelectionBlock = ({editor, range, disabled, lite}: ITextBloc
 export const getBlockTypeKey = (block: HTMLElement) => block.dataset.type === "NodeHeading" ?
     `heading${block.dataset.subtype?.slice(1)}` : "paragraph";
 
-export const getBlockTypeOptions = (block: HTMLElement): IBlockTypeOption[] => {
+export const getBlockTypeOptions = (block: HTMLElement, headingsOnly = false): IBlockTypeOption[] => {
     if (!["NodeParagraph", "NodeHeading"].includes(block.dataset.type)) {
         return [];
     }
@@ -56,16 +57,17 @@ export const getBlockTypeOptions = (block: HTMLElement): IBlockTypeOption[] => {
     // 包装唯一子块会触发既有转换器取消超级块；带列宽的子块也不能在包装时丢失外层布局。
     const changesParent = parent?.classList.contains("sb") &&
         (parent.querySelectorAll(":scope > [data-node-id]").length === 1 || !!block.style.width || !!block.style.flex);
-    return [{key: "paragraph", lang: "paragraph", icon: "iconParagraph", type: "Blocks2Ps" as const},
+    const textOptions = [{key: "paragraph", lang: "paragraph", icon: "iconParagraph", type: "Blocks2Ps" as const},
         ...[1, 2, 3, 4, 5, 6].map(level => ({
             key: `heading${level}`, lang: `heading${level}`, icon: `iconH${level}`, type: "Blocks2Hs" as const, level,
-        })),
+        }))];
+    return (headingsOnly ? textOptions : [...textOptions,
         {key: "list", lang: "list", icon: "iconList", type: "Blocks2ULs" as const},
         {key: "orderedList", lang: "ordered-list", icon: "iconOrderedList", type: "Blocks2OLs" as const},
         {key: "check", lang: "check", icon: "iconCheck", type: "Blocks2TLs" as const},
         {key: "quote", lang: "quote", icon: "iconQuote", type: "Blocks2Blockquote" as const},
         {key: "callout", lang: "callout", icon: "iconCallout", type: "Blocks2Callout" as const},
-    ].map(option => ({...option, current: option.key === current,
+    ]).map(option => ({...option, current: option.key === current,
         disabled: Boolean(changesParent && !["Blocks2Ps", "Blocks2Hs"].includes(option.type))}));
 };
 

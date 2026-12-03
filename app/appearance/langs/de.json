@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Wenn du diese Kartenquelle entfernst, werden alle daraus erzeugten Karten von der Wiederholung ausgeschlossen. Nach dem Wiederherstellen der Quelle behalten die Karten ihren bisherigen Wiederholungsverlauf und Zeitplan",
 	"avChartBar": "Säulendiagramm",
 	"avChartLine": "Liniendiagramm",
 	"avChartPie": "Kreisdiagramm",
@@ -3141,7 +3142,7 @@
 	"searchLimit1": "Wenn die Datenmenge groß ist, konfigurieren Sie den Wert nicht zu groß, der Standard liegt bei <code class='fn__code'>64</code>",
 	"searchLimit2": "Dieses Konfigurationselement betrifft alle suchbezogenen Funktionen wie Blockreferenzsuche, Dateihistorie, Abfrage eingebetteter Blöcke, Tab-Panel, und Template-Funktion AbfrageBlocks/AbfrageSpans",
 	"searchCaseSensitive": "Groß/Kleinschreibung beachten",
-	"searchCaseSensitive1": "Nach Aktivierung sind alle suchbezogenen Funktionen groß-/kleinschreibungssensitiv.",
+	"searchCaseSensitive1": "Bei aktivierter Option unterscheidet die Schlüsselwortsuche zwischen Groß- und Kleinschreibung. Bei regulären Ausdrücken bestimmt das Muster den Abgleich. So findet <code>(?i)hello</code> auch <code>Hello</code>",
 	"searchHanSensitive": "Vereinfachtes/Traditionelles Chinesisch unterscheiden",
 	"searchHanSensitive1": "Nach Aktivierung unterscheiden alle suchbezogenen Funktionen zwischen vereinfachten und traditionellen chinesischen Zeichen",
 	"toggleWin": "Fenster ausblenden/anzeigen",

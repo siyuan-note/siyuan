@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Odstránením tohto zdroja sa všetky karty, ktoré z neho vznikli, vyradia z opakovania. Po obnovení zdroja si karty zachovajú históriu aj plán opakovania",
 	"avChartBar": "Stĺpcový graf",
 	"avChartLine": "Čiarový graf",
 	"avChartPie": "Koláčový graf",
@@ -3141,7 +3142,7 @@
 	"searchLimit1": "Ak je množstvo dát veľké, nenastavujte príliš veľkú hodnotu, predvolené je <code class='fn__code'>64</code>",
 	"searchLimit2": "Ovplyvňuje všetky funkcie vyhľadávania a dopytov",
 	"searchCaseSensitive": "Rozlišovať veľké/malé písmená",
-	"searchCaseSensitive1": "Všetky hľadania budú brať do úvahy veľkosť písma",
+	"searchCaseSensitive1": "Po zapnutí tejto možnosti vyhľadávanie podľa kľúčových slov rozlišuje veľké a malé písmená. Pri regulárnych výrazoch o tom rozhoduje vzor. Napríklad <code>(?i)hello</code> nájde aj <code>Hello</code>",
 	"searchHanSensitive": "Rozlišovať zjednodušenú/tradičnú čínštinu",
 	"searchHanSensitive1": "Po zapnutí budú všetky funkcie vyhľadávania rozlišovať zjednodušené a tradičné čínske znaky",
 	"toggleWin": "Skryť/Zobraziť okno",

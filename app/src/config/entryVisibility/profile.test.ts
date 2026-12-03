@@ -64,7 +64,7 @@ test("mobile toolbar contexts expose relevant entries and hide caret references 
     assert.equal(inputKeys.includes("strong"), false);
     assert.ok(selectionKeys.includes("strong") && selectionKeys.includes("block-ref"));
     assert.equal(selectionKeys.some(key => key.startsWith("mobile-")), false);
-    assert.equal(selectionKeys.includes("block-type"), false);
+    assert.ok(selectionKeys.includes("block-type") && inputKeys.includes("block-type"));
     for (const template of ["full", "simple"] as const) {
         for (const [path, expected] of [[`${input}.block-ref`, false], [`${selection}.block-ref`, true]] as const) {
             const node = getEntryCatalogNode(path);

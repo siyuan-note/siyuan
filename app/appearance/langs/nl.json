@@ -1,4 +1,5 @@
 {
+	"flashcardRemoveSourceTip": "Als je deze bron verwijdert, worden alle kaarten die eruit zijn gemaakt uitgesloten van herhaling. Bij herstel van de bron behouden de kaarten hun herhalingsgeschiedenis en planning",
 	"avChartBar": "Kolomdiagram",
 	"avChartLine": "Lijndiagram",
 	"avChartPie": "Cirkeldiagram",
@@ -3141,7 +3142,7 @@
 	"searchLimit1": "Als de hoeveelheid gegevens groot is, stel de waarde niet te hoog in; de standaardwaarde is <code class='fn__code'>64</code>",
 	"searchLimit2": "Deze instelling beïnvloedt alle zoekgerelateerde functies, zoals blokref-zoekopdracht, bestandsgeschiedenis, query-invoegblok, tagpaneel en sjabloonfunctie queryBlocks/querySpans",
 	"searchCaseSensitive": "Hoofdlettergevoelig",
-	"searchCaseSensitive1": "Alle zoekfuncties hoofdlettergevoelig",
+	"searchCaseSensitive1": "Schakel deze optie in om bij het zoeken op trefwoord onderscheid te maken tussen hoofdletters en kleine letters. Bij reguliere expressies bepaalt het patroon dit onderscheid. Zo vindt <code>(?i)hello</code> ook <code>Hello</code>",
 	"searchHanSensitive": "Vereenvoudigd/Traditioneel Chinees onderscheiden",
 	"searchHanSensitive1": "Na inschakeling onderscheiden alle zoekfuncties vereenvoudigde en traditionele Chinese tekens",
 	"toggleWin": "Venster tonen/verbergen",

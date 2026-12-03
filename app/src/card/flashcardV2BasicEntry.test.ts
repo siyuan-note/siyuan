@@ -36,26 +36,47 @@ test("card creation offers block cards and preserves the question-answer handler
     }
 });
 
-test("repeated block card creation only adds cards on both storage paths", () => {
+test("quick creation toggles card sources and reports removal or empty content", () => {
     const source = readFileSync("src/card/makeCard.ts", "utf8");
     const snippet = source.slice(source.indexOf("const createBlockFlashcards"), source.indexOf("const flashcardCreationMenuItems"));
-    const compiled = transpileModule(snippet + '\ncreateBlockFlashcards(["block"]); createBlockFlashcards(["block"]);', {
+    const compiled = transpileModule(snippet + '\ncreateBlockFlashcards(["block"]); createBlockFlashcards(["block"]); createBlockFlashcards(["block"]);', {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     for (const state of ["Legacy", "Active"]) {
         const actions: unknown[] = [];
+        const messages: string[] = [];
+        const badgeStates: (string | undefined)[] = [];
+        let badge: string | undefined;
+        const block = {
+            setAttribute: (_name: string, value: string) => { badge = value; },
+            removeAttribute: () => { badge = undefined; },
+            hasAttribute: () => false,
+        };
+        const changes = [
+            {action: "created", cardIDs: ["card"], markedBlockIDs: ["block"]},
+            {action: "removed", cardIDs: ["card"], markedBlockIDs: ["block"]},
+            {action: "created", cardIDs: [], markedBlockIDs: []},
+        ];
         runInNewContext(compiled, {
             Constants: {QUICK_DECK_ID: "built-in"}, genUUID: () => "operation",
+            CSS: {escape: (id: string) => id}, document: {querySelectorAll: () => [block]},
+            renderFlashcardV2Badge: () => badgeStates.push(badge),
+            window: {siyuan: {languages: {quickMakeCardCanceled: "Removed", quickMakeCardEmpty: "Empty"}}},
+            showMessage: (message: string) => messages.push(message),
             transaction: (_protyle: unknown, ops: {action: string}[]) => actions.push(ops[0].action),
             fetchPost: (url: string, data: {toggle?: boolean}, completed: (response: unknown) => void) => {
                 if (url !== "/api/flashcard/getMigrationStatus") {
                     assert.equal(url, "/api/flashcard/createQuickSources");
                     actions.push(data.toggle);
+                    completed({data: changes.shift()});
+                } else {
+                    completed({data: {state}});
                 }
-                completed({data: {state, cardIDs: ["card"]}});
             },
         });
-        assert.deepEqual(actions, state === "Legacy" ? ["addFlashcards", "addFlashcards"] : [false, false]);
+        assert.deepEqual(actions, state === "Legacy" ? ["addFlashcards", "addFlashcards", "addFlashcards"] : [true, true, true]);
+        assert.deepEqual(messages, state === "Legacy" ? [] : ["Removed", "Empty"]);
+        assert.deepEqual(badgeStates, state === "Legacy" ? [] : ["true", "true", undefined]);
     }
 });
 

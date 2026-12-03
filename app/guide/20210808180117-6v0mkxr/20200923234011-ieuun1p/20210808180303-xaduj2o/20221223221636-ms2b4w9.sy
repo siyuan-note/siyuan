@@ -541,7 +541,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". A yellow line appears beside the source block. When you turn an entire document into a block flashcard, its title appears above the content during review."
+					"Data": ". A yellow line appears beside the source block. In the card-source system, choose Block flashcard again to remove the quick source. Choose it once more to restore the same cards, schedules, and review history. Sources created manually from the same block stay active. When you select several blocks, the action removes quick sources only if they are all active. Otherwise, it creates or restores the missing quick sources. When you turn an entire document into a block flashcard, its title appears above the content during review."
 				}
 			]
 		},

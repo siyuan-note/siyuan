@@ -55,7 +55,7 @@ const createBlockFlashcards = (blockIDs: string[]) => {
             operationID: genUUID(),
             blockIDs,
             createdAt: Date.now(),
-            toggle: false,
+            toggle: true,
         }, (response) => {
             if (response.data.markedBlockIDs) {
                 const marked = new Set(response.data.markedBlockIDs);
@@ -73,8 +73,10 @@ const createBlockFlashcards = (blockIDs: string[]) => {
                     });
                 }
             }
-            if (response.data.cardIDs.length === 0) {
-                showMessage(window.siyuan.languages.emptyContent);
+            if (response.data.action === "removed") {
+                showMessage(window.siyuan.languages.quickMakeCardCanceled);
+            } else if (response.data.cardIDs.length === 0) {
+                showMessage(window.siyuan.languages.quickMakeCardEmpty);
             }
         });
     });

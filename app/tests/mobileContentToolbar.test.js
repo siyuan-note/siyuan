@@ -7,7 +7,7 @@ const runCases = async () => {
     const assert = require("node:assert/strict");
     const errors = [];
     window.addEventListener("error", event => errors.push(event.message));
-    window.siyuan = {zIndex: 0, languages: {}, menus: {menu: {
+    window.siyuan = {zIndex: 0, languages: {}, config: {readonly: false}, menus: {menu: {
         element: document.createElement("div"), remove() { this.data = undefined; }, fullscreen() {},
     }}};
     const commands = [];
@@ -107,6 +107,29 @@ const runCases = async () => {
     marked.block.classList.add("protyle-wysiwyg--select");
     await click(marked, "select");
     assertTextSelection(marked);
+
+    const av = createEditor(false);
+    av.protyle.lite = true;
+    av.protyle.element = document.createElement("div");
+    av.protyle.element.className = "av__richtext-host";
+    av.protyle.block = {rootID: "doc"};
+    av.block.dataset.type = "NodeHeading";
+    av.block.dataset.subtype = "h3";
+    av.toolbar.showContent(av.protyle, av.range, av.block);
+    await click(av, "more");
+    await click(av, "back");
+    assert.equal(av.toolbar.subElement.querySelector('[data-action="block-type"] use').getAttribute("xlink:href"), "#iconH3");
+    await click(av, "block-type");
+    assert.equal(window.contentBlockTypeTarget.block, av.block);
+    assert.equal(window.contentBlockTypeTarget.range.toString(), "lph");
+    const keyboardButton = document.createElement("button");
+    av.range.collapse(true);
+    window.updateContentBlockButton(av.protyle, keyboardButton, av.range);
+    assert.equal(keyboardButton.dataset.entryUnavailable, "false");
+    assert.equal(keyboardButton.querySelector("use").href.baseVal, "#iconH3");
+    av.block.dataset.type = "NodeParagraph";
+    window.updateContentBlockButton(av.protyle, keyboardButton, av.range);
+    assert.equal(keyboardButton.querySelector("use").href.baseVal, "#iconParagraph");
 
     // 双击文字选区复用内容工具栏，折叠选区、数据库与块多选不触发。
     for (const table of [false, true]) {
@@ -298,6 +321,12 @@ const runElectron = async () => {
             "const isNotEditBlock = () => false;",
             "const isIOSDevice = () => window.contentToolbarIOS === true;",
             extract("protyle/wysiwyg/nativeTextMenu", ["usesNativeTextMenu"]),
+            extract("protyle/toolbar/BlockType", ["isAVCellBlockTypeEditor", "context", "getBlockTypeSelection", "updateBlockTypeButton"]),
+            "window.updateContentBlockButton = updateBlockTypeButton;",
+            read("protyle/toolbar/blockTypeCore"),
+            extract("editor/getIcon", ["getIconByType"]),
+            'const isEntryVisible = () => true; const getMobileToolbarContextPath = () => "mobile-selection";',
+            "const escapeAttr = text => text; const openBlockTypeMenu = (_editor, _button, snapshot) => { window.contentBlockTypeTarget = snapshot; };",
             "const contentMenu = (protyle, node) => protyle.toolbar.showContent(protyle, getSelection().getRangeAt(0), node);",
             read("protyle/util/hasClosest"),
             read("protyle/wysiwyg/blockSelection"),

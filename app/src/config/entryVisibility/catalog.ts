@@ -562,7 +562,7 @@ const toolbarBuiltinNodeMap = new Map(toolbarBuiltinChildren.map((item) => [item
 const mobileToolbarContexts = (children: IEntryCatalogNode[]) => MOBILE_TOOLBAR_CONTEXT_KEYS.map((key) => {
     const selection = key === "mobile-selection";
     const entries = children.filter(item => item.type === "separator" || item.key.startsWith("plugin:") ||
-        (selection ? MOBILE_TOOLBAR_NAMES.includes(item.key) && item.key !== "block-type" :
+        (selection ? MOBILE_TOOLBAR_NAMES.includes(item.key) :
             item.key.startsWith("mobile-") || ["block-type", "block-ref"].includes(item.key)))
         .map(item => !selection && item.key === "block-ref" ? {...item,
             defaultVisible: () => false, customDefaultVisible: false} : item);

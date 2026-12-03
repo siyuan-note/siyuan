@@ -143,7 +143,7 @@ const applyKeyboardToolbarEntries = (element: HTMLElement, toolbar: Array<string
                 protyle.wysiwyg.element.closest(".protyle-title__rich")) {
                 return false;
             }
-            if (hasText && (name === "block-type" || MOBILE_TOOLBAR_ACTION_NAMES.includes(name))) {
+            if (hasText && MOBILE_TOOLBAR_ACTION_NAMES.includes(name)) {
                 return false;
             }
             if (name === "agentQuote") {
@@ -157,7 +157,7 @@ const applyKeyboardToolbarEntries = (element: HTMLElement, toolbar: Array<string
                 return !!protyle?.toolbar.getFlashcardClozeBlock(protyle, range);
             }
             if (name === "block-type") {
-                return !!range && !!getBlockTypeSelection(protyle, range);
+                return !!range && (!hasText || protyle.lite) && !!getBlockTypeSelection(protyle, range);
             }
             if (name === "outdent" || name === "indent") {
                 return !!nodeElement?.parentElement.classList.contains("li") || !!inCode && hasText;

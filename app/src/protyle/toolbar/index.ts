@@ -1,6 +1,6 @@
 import {toggleMenu} from "../../menus/menuToggle";
 import {Divider} from "./Divider";
-import {BlockType, updateBlockTypeButton} from "./BlockType";
+import {BlockType, getBlockTypeSelection, isAVCellBlockTypeEditor, openBlockTypeMenu, updateBlockTypeButton} from "./BlockType";
 import {prepareInlineElementBoundaryMutation} from "../util/inlineElementBoundary";
 import {renderMultiSelectToolbar, updateMultiSelectToolbar} from "../../mobile/util/multiSelectToolbar";
 import {selectAllLoadedBlocks} from "../wysiwyg/blockSelection";
@@ -84,7 +84,9 @@ import {closeSubElement, SELECTION_TOOLBAR_SUB_ELEMENT_SOURCE} from "./subElemen
 import {mobileEditorSearchInput, mobileEditorSheetActions, openMobileEditorSheet} from "./mobileEditorSheet";
 import {createNewFileSelectionContext, isNewFileSelectionValid} from "../../util/newFileSelection";
 import {getDefaultToolbar, getToolbarEntryId, markPluginToolbarEntries} from "./defaults";
-import {applyToolbarEntryVisibility} from "../../config/entryVisibility/runtime";
+import {applyToolbarEntryVisibility, isEntryVisible} from "../../config/entryVisibility/runtime";
+import {getMobileToolbarContextPath} from "../../config/entryVisibility/mobileToolbarContext";
+import {getIconByType} from "../../editor/getIcon";
 import {refreshToolbarCatalog} from "../../config/entryVisibility/catalog";
 import {emitToPlugins, forEachPluginSubscriber, hasPluginSubscriber} from "../../plugin/EventBusCore";
 import {getSelectionElementAvailableHeight, getSelectionElementY} from "./selectionElementPosition";
@@ -255,9 +257,9 @@ export class Toolbar {
         const mindmap = protyle.element.closest(".mindmap-view");
         const protyleRect = (mindmap || cellEditor?.parentElement.closest(".protyle") ||
             protyle.element).getBoundingClientRect();
-        // 标题片段只包住文字，浮层需要使用窗口空间避让选区。
+        // 标题和数据库单元格片段可能只有一行，浮层使用窗口空间避让选区。
         const viewportBoundary = element.dataset.positionBoundary === "viewport" ||
-            !!protyle.element.closest(".protyle-title__rich");
+            !!protyle.element.closest(".protyle-title__rich, .av__richtext-host");
         const topBoundary = Math.max(getTopBarHeight(), viewportBoundary ? 8 : protyleRect.top + 30);
         const bottomBoundary = viewportBoundary ? window.innerHeight - 8 :
             Math.min(protyleRect.bottom, window.innerHeight);
@@ -2745,6 +2747,12 @@ export class Toolbar {
         let html = "";
         const hasCopy = stripSemanticMarkersFromRangeText(range).split(Constants.ZWSP).join("") !== "" ||
             (range.cloneContents().childNodes[0] as HTMLElement)?.classList?.contains("emoji");
+        const avBlock = isAVCellBlockTypeEditor(protyle) && isEntryVisible(`${getMobileToolbarContextPath(hasCopy)}.block-type`) &&
+            getBlockTypeSelection(protyle, range);
+        if (avBlock) {
+            const icon = getIconByType(avBlock.type, avBlock.subtype);
+            html += `<button class="keyboard__action" data-action="block-type" aria-haspopup="menu" aria-label="${escapeAttr(window.siyuan.languages.turnInto)}"><svg><use xlink:href="#${escapeAttr(icon)}"></use></svg></button>`;
+        }
         if (hasCopy) {
             html += `<button class="keyboard__action" data-action="copy" aria-label="${window.siyuan.languages.copy}"><svg><use xlink:href="#iconCopy"></use></svg></button>`;
             if (!protyle.disabled) {
@@ -2792,7 +2800,13 @@ export class Toolbar {
                 return;
             }
             const action = btnElemen.getAttribute("data-action");
-            if (action === "copy") {
+            if (action === "block-type" && avBlock) {
+                const selection = window.getSelection();
+                const current = selection?.rangeCount && getBlockTypeSelection(protyle, selection.getRangeAt(0));
+                if (current && current.block === avBlock.block) {
+                    openBlockTypeMenu(protyle, btnElemen, current);
+                }
+            } else if (action === "copy") {
                 focusByRange(getEditorRange(nodeElement));
                 document.execCommand("copy");
                 this.subElement.classList.add("fn__none");

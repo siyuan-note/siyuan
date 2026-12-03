@@ -32,7 +32,7 @@ const setup = (mobile = false) => {
     const editorFocus = {};
     const protyle = {block: {rootID: "doc"}, wysiwyg: {element: {contains: (element: unknown) => element === editorFocus}}, toolbar: {range,
         element: {classList: {add: (): void => undefined}}, subElement: {classList: {add: (): void => undefined}}},
-        disabled: false, lite: false} as unknown as IProtyle;
+        disabled: false, lite: false, element: {classList: {contains: (name: string) => classes.has(name)}}} as unknown as IProtyle;
     const snapshot = {block, range};
     const items: IMenu[] = [];
     const transactions: Record<string, unknown>[] = [];
@@ -76,8 +76,8 @@ const setup = (mobile = false) => {
         "../../plugin/Menu": {Menu: FakeMenu},
         "./ToolbarItem": {ToolbarItem: class {}},
         "./blockTypeCore": {
-            getTextSelectionBlock: (context: {disabled: boolean, lite: boolean}) =>
-                context.disabled || context.lite || !state.valid ? undefined : block,
+            getTextSelectionBlock: (context: {disabled: boolean, lite: boolean, avCell: boolean}) =>
+                context.disabled || (context.lite && !context.avCell) || !state.valid ? undefined : block,
             captureTextBlockSelection: () => snapshot,
             isTextBlockSelectionValid: () => state.valid,
             getBlockTypeOptions, isSameTextRange,
@@ -91,6 +91,7 @@ const setup = (mobile = false) => {
         "./subElementLifecycle": {closeSubElement: (): void => undefined},
         "../../util/escape": {escapeHtml: (value: string) => value},
         "../../util/functions": {isMobile: () => state.mobile},
+        "../../editor/getIcon": {},
     };
     const document = {
         activeElement: undefined as unknown,
@@ -148,6 +149,23 @@ test("type actions pass exactly one explicit child and never invoke shortcut or 
         assert.equal(operation.getOperations, undefined);
         assert.equal(fixture.state.restored, 0);
         assert.equal(fixture.listeners.size, 0);
+    }
+});
+
+test("database cell block menus convert only the current heading or paragraph", () => {
+    for (const mobile of [true, false]) {
+        const fixture = setup(mobile);
+        fixture.protyle.lite = true;
+        fixture.classes.add("av__richtext-host");
+        fixture.block.dataset.type = "NodeHeading";
+        fixture.block.dataset.subtype = "h3";
+        fixture.open();
+        assert.deepEqual(fixture.items.map(item => item.label), ["paragraph", "heading1", "heading2", "heading3", "heading4", "heading5", "heading6"]);
+        assert.equal(fixture.items[3].checked, true);
+        fixture.click("paragraph");
+        assert.equal(fixture.transactions.length, 1);
+        assert.equal(fixture.transactions[0].type, "Blocks2Ps");
+        assert.equal((fixture.transactions[0].selectsElement as Element[])[0], fixture.block);
     }
 });
 

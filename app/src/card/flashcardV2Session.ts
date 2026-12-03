@@ -454,6 +454,7 @@ const loadFlashcardV2DOMs = (model: IFlashcardV2RenderModel, references: IFlashc
                         if (title) {
                             // 标题片段用于复习，点击时不能按正文块进入原地编辑。
                             title.removeAttribute("data-node-id");
+                            title.classList.add("h1");
                             doms[blockID] = title.outerHTML + doms[blockID];
                         }
                     }).catch(() => {}).then(() => callback(doms));
@@ -839,7 +840,8 @@ const sessionContent = (mobile = false, name = "") => {
     const actions = iconButton("edit-source", lang.edit, "iconEdit", 'aria-keyshortcuts="E" disabled') +
         iconButton("read-aloud", lang.flashcardReadAloud, "iconPlay", "", typeof window.speechSynthesis === "undefined") +
         iconButton("more", lang.more, "iconMore", 'aria-haspopup="menu"') +
-        (mobile ? "" : iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
+        (mobile ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"') +
+            iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
     return `<div class="b3-dialog__content fn__flex-column card__v2-session">
 <div class="card__v2-session-header">
 <div class="fn__flex card__v2-session-heading">
@@ -876,7 +878,6 @@ ${mobile ? `<details class="card__v2-session-breadcrumb card__v2-session-path ca
 </div>
 <div class="card__v2-session-footer">
 <button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel fn__none" aria-label="${window.siyuan.languages.undo}"><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>
-${iconButton("study-later", lang.flashcardStudyLaterTip, "iconRight", "data-review-queue-action disabled")}
 <div data-flashcard-action="reveal" class="fn__flex card__action card__v2-session-actions">
     <button data-type="show" class="b3-button b3-button--text" disabled><div class="card__icon">👀</div>${window.siyuan.languages.cardShowAnswer}</button>
 
@@ -893,6 +894,7 @@ ${iconButton("study-later", lang.flashcardStudyLaterTip, "iconRight", "data-revi
 <div data-flashcard-action="finish" class="fn__flex card__action card__v2-session-actions fn__none">
     <button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
 </div>
+${iconButton("study-later", lang.flashcardStudyLaterTip, "iconRight", "data-review-queue-action disabled")}
 ${iconButton("schedule", lang.flashcardReviewSchedule, "iconMore", 'data-review-queue-action aria-haspopup="menu" disabled')}
 </div>
 </div>`;
@@ -2340,7 +2342,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             });
                             menu.addSeparator();
                             const buried = (current.reviewState.buriedUntil || 0) > Date.now();
-                            const buryLabel = buried ? lang.flashcardUnbury : lang.flashcardBury;
+                            const buryLabel = buried ? lang.flashcardUnbury : lang.flashcardReviewBury;
                             menu.addItem({
                                 id: "flashcardV2Bury",
                                 label: buryLabel,
@@ -2357,12 +2359,12 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             });
                             menu.addItem({id: "flashcardV2BurySource", label: lang.flashcardBurySource, icon: "iconClock",
                                 disabled: window.siyuan.config.readonly, click: () => manageSource(current, "bury", lang.flashcardBurySource)});
+                            const suspendLabel = current.reviewState.suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend;
                             menu.addItem({
                                 id: "flashcardV2Suspend",
                                 icon: current.reviewState.suspended ? "iconPlay" : "iconPause",
-                                label: current.reviewState.suspended ? window.siyuan.languages.flashcardResumeReview :
-                                    window.siyuan.languages.flashcardSuspendUntilResumed,
-                                ...reviewActionTip(lang.flashcardSuspendUntilResumed, current.reviewState.suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspendTip),
+                                label: suspendLabel,
+                                ...reviewActionTip(suspendLabel, current.reviewState.suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspendTip),
                                 click: () => current.reviewState.suspended ?
                                     manageWithoutSkipping([current.card.id], "resume", {}) :
                                     manageAndSkip([current.card.id], "suspend", {}, "userSuspended"),
@@ -2377,8 +2379,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             menu.addItem({
                                 id: "flashcardV2RemoveCard",
                                 icon: "iconTrashcan",
-                                label: lang.removeCard,
-                                ...reviewActionTip(lang.removeCard, lang.flashcardReviewRemoveTip),
+                                label: lang.flashcardReviewRemoveCard,
+                                ...reviewActionTip(lang.flashcardReviewRemoveCard, lang.flashcardReviewRemoveTip),
                                 disabled: window.siyuan.config.readonly,
                                 click: () => {
                                     const canRemove = () => !window.siyuan.config.readonly && !sessionFinished && !requestPending &&
@@ -2386,9 +2388,9 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                                         queue[index]?.card.id === current.card.id;
                                     if (!canRemove()) { return; }
                                     confirmDialog({
-                                        title: lang.removeCard,
+                                        title: lang.flashcardReviewRemoveCard,
                                         text: `${escapeHtml(lang.selected)} 1`,
-                                        confirmLabel: lang.removeCard,
+                                        confirmLabel: lang.flashcardReviewRemoveCard,
                                         isDelete: true,
                                         confirm: () => {
                                             if (canRemove()) {
@@ -2400,6 +2402,20 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             });
                             menu.addItem({id: "flashcardV2RemoveSourceCards", label: lang.flashcardRemoveSourceCards, icon: "iconTrashcan",
                                 disabled: window.siyuan.config.readonly, click: () => manageSource(current, "remove", lang.flashcardRemoveSourceCards)});
+                            menu.addItem({id: "flashcardV2RemoveSource", label: lang.flashcardRemoveSource, icon: "iconTrashcan",
+                                disabled: window.siyuan.config.readonly, click: async () => {
+                                    const canRemove = () => canUseReviewActions() && !window.siyuan.config.readonly &&
+                                        dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true" &&
+                                        queue[index]?.card.id === current.card.id;
+                                    if (!canRemove()) { return; }
+                                    const {confirmFlashcardSourceRemoval} = await import("./flashcardV2");
+                                    await confirmFlashcardSourceRemoval(current.card.sourceID, () => {
+                                        notifyFlashcardV2ReviewChange("flashcard-review-card-removed");
+                                        if (!canRemove()) { return; }
+                                        const siblings = queue.filter(item => item.card.sourceID === current.card.sourceID);
+                                        skipManagedSessionCards(siblings.map(item => item.card.id), "sourceRemoved");
+                                    }, undefined, canRemove);
+                                }});
                             if (!dialog.mount && outline.available()) {
                                 menu.addItem({
                                     id: "flashcardV2WorkspaceOutline",
@@ -2407,9 +2423,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                                     label: lang.outline,
                                     click: () => outline.toggle(),
                                 });
-                            }
-                            if (!mobile && dialog.move) {
-                                menu.addItem({icon: "iconOpen", label: lang.openBy, submenu: placementItems()});
                             }
                         }
                         if (isMobile()) {
@@ -2491,7 +2504,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 if (sourcePanel && !target.closest('[data-type="edit-source"]')) {
                     if (requestPending) { return; }
                     const reviewAction = target.closest(
-                        '[data-rating], [data-type="schedule"], [data-type="card-tags"], [data-type="edit-later"], [data-type="flag"], [data-type="study-later"], [data-type="undo-review"], [data-type="more"]');
+                        '[data-rating], [data-type="schedule"], [data-type="card-tags"], [data-type="edit-later"], [data-type="flag"], [data-type="study-later"], [data-type="undo-review"], [data-type="more"], [data-type="review-placement"]');
                     requestPending = true;
                     try {
                         await sourcePanel.close();
@@ -2715,6 +2728,19 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
                 if (target.closest('[data-type="edit-later"]')) { editCurrentLater(); return; }
                 if (target.closest('[data-type="card-tags"]') && canUseReviewActions()) { queryCurrentCardTags(); return; }
+                const placement = target.closest<HTMLElement>('[data-type="review-placement"]');
+                if (placement && dialog.move && canUseReviewActions()) {
+                    toggleMenu({
+                        target: placement,
+                        build: (_menu, session) => {
+                            const menu = new Menu();
+                            placementItems().forEach(item => menu.addItem(item));
+                            const rect = placement.getBoundingClientRect();
+                            session.show(() => menu.open({x: rect.left, y: rect.bottom}));
+                        },
+                    });
+                    return;
+                }
                 const more = target.closest<HTMLElement>('[data-type="more"], [data-type="schedule"]');
                 if (more && canUseReviewActions()) {
                     openCurrentManagementMenu(more, more.dataset.type === "schedule");

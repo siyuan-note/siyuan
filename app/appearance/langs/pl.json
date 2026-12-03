@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Wstrzymaj",
+	"flashcardReviewBury": "Zakop",
+	"flashcardReviewRemoveCard": "Usuń kartę",
 	"flashcardLeechTagged": "Oznaczono jako trudną kartę",
 	"flashcardLeechSuspended": "Trudna karta została automatycznie wstrzymana",
 	"flashcardLeechTaggedSuspended": "Oznaczono i wstrzymano trudną kartę",

@@ -1075,7 +1075,7 @@ ${!grouped && "sortable" in column ? `<button type="button" data-type="sortColum
     }).join("")}</li>`;
 };
 
-const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: () => void, signal?: AbortSignal,
+export const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: () => void, signal?: AbortSignal,
     canRemove = () => true) => {
     if (!canRemove()) { return; }
     const lang = window.siyuan.languages;

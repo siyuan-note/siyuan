@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Askıya al",
+	"flashcardReviewBury": "Göm",
+	"flashcardReviewRemoveCard": "Kartı kaldır",
 	"flashcardLeechTagged": "Zor kart olarak işaretlendi",
 	"flashcardLeechSuspended": "Zor kart otomatik olarak askıya alındı",
 	"flashcardLeechTaggedSuspended": "Zor kart olarak işaretlendi ve askıya alındı",

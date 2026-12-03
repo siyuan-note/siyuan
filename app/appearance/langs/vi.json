@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Tạm dừng",
+	"flashcardReviewBury": "Tạm ẩn",
+	"flashcardReviewRemoveCard": "Xóa thẻ",
 	"flashcardLeechTagged": "Đã đánh dấu là thẻ khó",
 	"flashcardLeechSuspended": "Đã tự động tạm dừng thẻ khó",
 	"flashcardLeechTaggedSuspended": "Đã đánh dấu và tạm dừng thẻ khó",

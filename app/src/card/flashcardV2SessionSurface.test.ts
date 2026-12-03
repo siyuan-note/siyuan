@@ -1,6 +1,8 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
+import {compile, Logger} from "sass";
+import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {runInNewContext} from "node:vm";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
@@ -92,6 +94,10 @@ test("document flashcards prepend nonempty plain and rich titles without assigni
             content: {
                 querySelectorAll: () => [{dataset: {nodeId: "paragraph"}}],
                 querySelector: () => ({
+                    classList: {add: (name: string) => {
+                        assert.equal(name, "h1");
+                        template.innerHTML = template.innerHTML.replace("<div ", '<div class="h1" ');
+                    }},
                     removeAttribute: (attribute: string) => {
                         assert.equal(attribute, "data-node-id");
                         template.innerHTML = template.innerHTML.replace(' data-node-id="document"', "");
@@ -120,7 +126,7 @@ test("document flashcards prepend nonempty plain and rich titles without assigni
             rendered = doms[blockID];
         });
         assert.equal(requested, true);
-        assert.equal(rendered, (current.title && !current.empty ? current.title.replace(' data-node-id="document"', "") : "") + body);
+        assert.equal(rendered, (current.title && !current.empty ? current.title.replace(' data-node-id="document"', "").replace("<div ", '<div class="h1" ') : "") + body);
     }
 });
 
@@ -232,10 +238,11 @@ test("mobile and desktop review group marks, management and scheduling controls"
         assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-toolbar/);
         assert.match(header, /data-flashcard-toolbar[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
         const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
-        assert.match(footer, /data-type="undo-review"[\s\S]*data-type="study-later"[\s\S]*data-flashcard-action="ratings"[\s\S]*data-type="schedule"/);
-        assert.doesNotMatch(markup, /data-type="review-placement"|data-type="skip"/);
+        assert.match(footer, /data-type="undo-review"[\s\S]*data-flashcard-action="ratings"[\s\S]*data-type="study-later"[\s\S]*data-type="schedule"/);
+        assert.doesNotMatch(markup, /data-type="skip"/);
     }
-    assert.match(render.desktop, /data-type="more"[\s\S]*data-type="review-fullscreen"/);
+    assert.match(render.desktop, /data-type="more"[\s\S]*data-type="review-placement"[^>]*aria-haspopup="menu"[\s\S]*data-type="review-fullscreen"/);
+    assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
     assert.doesNotMatch(render.desktop, /<details/);
     assert.match(render.mobile, /<details[^>]+hidden>\s*<summary[^>]*><svg><\/svg>Breadcrumb<\/summary>\s*<div data-flashcard-path class="protyle-breadcrumb__bar">/);
     assert.match(render.mobile, /data-type="flag"[^>]*block__icon--touch block__icon--large/);
@@ -248,6 +255,42 @@ test("mobile and desktop review group marks, management and scheduling controls"
         }
     }});
     assert.ok(create({mobileSheet: sheet}).element);
+});
+
+test("the queue arrow has the undo hit area beside scheduling on desktop and mobile", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const render = loadSurface({...breadcrumbGlobals, flashcardSessionTitle: () => "", flashcardV2ReviewCounterHTML: () => "",
+        flashcardV2DisclosureIcon: ""}, "sessionContent");
+    const css = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (data, desktopStyles) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        for (const mobile of [false, true]) {
+            style.textContent = mobile ? data.mobileStyles : desktopStyles;
+            document.body.classList.toggle("mobile-bottom-sheet-dialog", mobile);
+            document.body.innerHTML = mobile ? data.mobile : data.desktop;
+            const surface = document.querySelector<HTMLElement>(".card__v2-session");
+            surface.style.width = mobile ? "375px" : "850px";
+            const undo = surface.querySelector<HTMLButtonElement>("[data-flashcard-undo]");
+            const later = surface.querySelector<HTMLButtonElement>('[data-type="study-later"]');
+            const schedule = surface.querySelector('[data-type="schedule"]');
+            undo.classList.remove("fn__none");
+            later.disabled = false;
+            for (const revealed of [false, true]) {
+                surface.querySelector('[data-flashcard-action="reveal"]').classList.toggle("fn__none", revealed);
+                surface.querySelector('[data-flashcard-action="ratings"]').classList.toggle("fn__none", !revealed);
+                const left = undo.getBoundingClientRect();
+                const right = later.getBoundingClientRect();
+                if (right.width < 44 || Math.abs(right.height - left.height) > 1 || right.height < 40 ||
+                    right.right > schedule.getBoundingClientRect().left + 1) { throw Error("Queue action hit area"); }
+                for (const y of [right.top + 3, right.bottom - 3]) {
+                    if (!later.contains(document.elementFromPoint(right.left + 3, y))) { throw Error("Queue action hit test"); }
+                }
+            }
+        }
+        return "Layout verified";
+    }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile")}, css("base"));
+    assert.match(result, /Layout verified/);
 });
 
 test("review and preview use editor breadcrumbs and open visible entries before the answer is shown", () => {

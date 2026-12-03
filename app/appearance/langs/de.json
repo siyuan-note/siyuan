@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Aussetzen",
+	"flashcardReviewBury": "Ausblenden",
+	"flashcardReviewRemoveCard": "Karte entfernen",
 	"flashcardLeechTagged": "Als Problemkarte markiert",
 	"flashcardLeechSuspended": "Problemkarte automatisch pausiert",
 	"flashcardLeechTaggedSuspended": "Problemkarte markiert und pausiert",

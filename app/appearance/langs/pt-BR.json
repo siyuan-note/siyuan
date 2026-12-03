@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Suspender",
+	"flashcardReviewBury": "Enterrar",
+	"flashcardReviewRemoveCard": "Remover cartão",
 	"flashcardLeechTagged": "Marcado como cartão difícil",
 	"flashcardLeechSuspended": "Cartão difícil suspenso automaticamente",
 	"flashcardLeechTaggedSuspended": "Cartão marcado como difícil e suspenso",

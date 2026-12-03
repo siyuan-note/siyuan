@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Opschorten",
+	"flashcardReviewBury": "Begraven",
+	"flashcardReviewRemoveCard": "Kaart verwijderen",
 	"flashcardLeechTagged": "Gemarkeerd als moeilijke kaart",
 	"flashcardLeechSuspended": "Moeilijke kaart automatisch gepauzeerd",
 	"flashcardLeechTaggedSuspended": "Moeilijke kaart gemarkeerd en gepauzeerd",

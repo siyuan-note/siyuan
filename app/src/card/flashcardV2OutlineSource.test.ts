@@ -73,13 +73,14 @@ test("source editor opens distinct blocks in card order, saves them on close and
     const open = runInNewContext(script, {
         window: {siyuan: {languages: {edit: "Edit"}}}, isMobile: () => false,
         escapeHtml: String, registerEditorSave: () => ({dispose() {}}), showMessage() {},
+        bindFlashcardV2EditorSaveKey: () => () => {},
         flushSecondaryEditorSave: async (editor: {id: string}) => {
             if (failSave) { throw new Error("save failed"); }
             flushed.push(editor.id);
         },
         Constants: {CB_GET_ALL: "all", CB_GET_FOCUS: "focus", CB_GET_SCROLL: "scroll"},
         Dialog: class {
-            element = {querySelectorAll: () => Array.from(dialogOptions.content.matchAll(/card__v2-source-editor-body/g), () => ({}))};
+            element = {dataset: {}, querySelectorAll: () => Array.from(dialogOptions.content.matchAll(/card__v2-source-editor-body/g), () => ({}))};
             constructor(options: typeof dialogOptions) { dialogOptions = options; }
             destroy() { if (dialogOptions.beforeClose()) { dialogOptions.destroyCallback(); } }
         },

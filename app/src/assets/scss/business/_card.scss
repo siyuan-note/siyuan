@@ -64,7 +64,8 @@
     }
   }
 
-  .card__v2-session-footer > [data-flashcard-undo] {
+  .card__v2-session-footer > [data-flashcard-undo],
+  .card__v2-session-footer > [data-type="study-later"] {
     margin-block: 8px;
   }
 
@@ -350,6 +351,21 @@
       }
     }
 
+    &--editing &-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+
+      > [data-flashcard-face],
+      > [data-flashcard-inline-editor] {
+        grid-area: 1 / 1;
+      }
+
+      > [data-flashcard-inline-editor][aria-busy="true"] {
+        visibility: hidden;
+      }
+    }
+
     [data-flashcard-inline-source] {
       cursor: text;
     }
@@ -386,10 +402,14 @@
       display: flex;
       align-items: center;
 
-      > [data-flashcard-undo] {
+      > [data-flashcard-undo],
+      > [data-type="study-later"] {
         align-self: stretch;
         min-inline-size: 44px;
         justify-content: center;
+      }
+
+      > [data-flashcard-undo] {
         margin-inline-start: 8px;
       }
 
@@ -413,12 +433,6 @@
         white-space: normal;
         word-break: normal;
         overflow-wrap: anywhere;
-      }
-
-      &[data-flashcard-action="reveal"] > [data-type="study-later"] {
-        flex: 0 1 auto;
-        inline-size: auto;
-        max-inline-size: 33.333%;
       }
     }
   }

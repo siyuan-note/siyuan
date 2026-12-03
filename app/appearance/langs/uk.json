@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Призупинити",
+	"flashcardReviewBury": "Приховати до завтра",
+	"flashcardReviewRemoveCard": "Видалити картку",
 	"flashcardLeechTagged": "Картку позначено як складну",
 	"flashcardLeechSuspended": "Складну картку автоматично призупинено",
 	"flashcardLeechTaggedSuspended": "Картку позначено як складну та призупинено",

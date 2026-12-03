@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Suspend",
+	"flashcardReviewBury": "Bury",
+	"flashcardReviewRemoveCard": "Remove card",
 	"flashcardLeechTagged": "Marked as a leech",
 	"flashcardLeechSuspended": "Leech automatically suspended",
 	"flashcardLeechTaggedSuspended": "Marked as a leech and suspended",

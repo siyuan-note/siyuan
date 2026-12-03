@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Приостановить",
+	"flashcardReviewBury": "Скрыть до завтра",
+	"flashcardReviewRemoveCard": "Удалить карточку",
 	"flashcardLeechTagged": "Карточка отмечена как трудная",
 	"flashcardLeechSuspended": "Трудная карточка автоматически приостановлена",
 	"flashcardLeechTaggedSuspended": "Карточка отмечена как трудная и приостановлена",

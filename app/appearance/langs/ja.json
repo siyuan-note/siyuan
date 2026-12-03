@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "一時停止",
+	"flashcardReviewBury": "埋める",
+	"flashcardReviewRemoveCard": "カードを削除",
 	"flashcardLeechTagged": "苦手カードとしてマークしました",
 	"flashcardLeechSuspended": "苦手カードを自動で一時停止しました",
 	"flashcardLeechTaggedSuspended": "苦手カードとしてマークし、一時停止しました",

@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261203111349"
+		"updated": "20261203112606"
 	},
 	"Children": [
 		{
@@ -1688,7 +1688,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261203111349"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
@@ -1918,7 +1918,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261202203025"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
@@ -1947,12 +1947,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-1o8q41x",
-				"updated": "20261130191518"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the toolbar to flag or skip the current card. On mobile, these actions are above the answer and rating buttons on the right. Use the left arrow at the bottom to undo the last rating. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card."
+					"Data": "Use the left arrow at the bottom to undo the last rating. Double-click a regular image to enlarge it. Flags are named by color by default. Clear a custom flag name to restore its color name. Use the tag dialog during review to create tags. Confirm to assign the selected tags to the current card."
 				}
 			]
 		},
@@ -1975,12 +1975,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-xuit9cg",
-				"updated": "20261202203025"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the top left to set a flag, change card tags, or mark the card for later editing. The top right offers editing, read-aloud, more actions, and full screen on desktop. At the bottom, the right arrow moves the card to the end of this session. The scheduling menu lets you skip the card for this session, set a due date, or reset its schedule. Under More at the top right, you can bury, suspend, reset, or remove cards from the same source, including cards in other decks. Before confirming, check how many cards will be changed and how many will be skipped because of unresolved conflicts. The session shows a notice when it buries sibling cards. During review, press E to edit after revealing all answers, or T to mark the card for later editing. In the editor or note dialog, press Ctrl+Enter (Cmd+Enter on macOS) to save and return to review. Outside the editing field, Esc closes the active editor before the review. When a leech is detected, the notice identifies the card just rated and offers Edit later and Suspend or Resume. Resuming keeps its grade and schedule. At the end of the session, Pending edits shows how many cards are waiting for editing."
+					"Data": "Use the top left to set a flag, change card tags, or mark the card for later editing. The top right offers editing, read-aloud and more actions. On desktop, Open is beside the full-screen button. At the bottom right, the arrow beside the scheduling menu moves the card to the end of this session without changing its due date. The scheduling menu lets you skip the card for this session, set a due date, or reset its schedule. Under More at the top right, you can bury, suspend, reset, or remove cards from the same source, including cards in other decks. Before confirming, check how many cards will be changed and how many will be skipped because of unresolved conflicts. To remove the source itself, choose Remove card source and check the affected cards and their review counts before confirming. The session shows a notice when it buries sibling cards. During review, press E to edit after revealing all answers, or T to mark the card for later editing. In the editor or note dialog, press Ctrl+Enter (Cmd+Enter on macOS) to save and return to review. Outside the editing field, Esc closes the active editor before the review. When a leech is detected, the notice identifies the card just rated and offers Edit later and Suspend or Resume. Resuming keeps its grade and schedule. At the end of the session, Pending edits shows how many cards are waiting for editing."
 				}
 			]
 		},
@@ -2180,7 +2180,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-oqprs3i",
-				"updated": "20261203111349"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
@@ -2209,7 +2209,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-aoy16s7",
-				"updated": "20261201172039"
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
@@ -2228,7 +2228,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Bury card"
+					"TextMarkTextContent": "Bury"
 				},
 				{
 					"Type": "NodeText",
@@ -2237,7 +2237,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Suspend until manually resumed"
+					"TextMarkTextContent": "Suspend"
 				},
 				{
 					"Type": "NodeText",

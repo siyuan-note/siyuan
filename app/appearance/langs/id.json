@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Tangguhkan",
+	"flashcardReviewBury": "Tunda",
+	"flashcardReviewRemoveCard": "Hapus kartu",
 	"flashcardLeechTagged": "Ditandai sebagai kartu sulit",
 	"flashcardLeechSuspended": "Kartu sulit ditangguhkan otomatis",
 	"flashcardLeechTaggedSuspended": "Kartu ditandai sulit dan ditangguhkan",

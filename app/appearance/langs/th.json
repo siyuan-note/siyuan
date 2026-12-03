@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "พัก",
+	"flashcardReviewBury": "ฝัง",
+	"flashcardReviewRemoveCard": "ลบการ์ด",
 	"flashcardLeechTagged": "ทำเครื่องหมายเป็นการ์ดที่ทบทวนยากแล้ว",
 	"flashcardLeechSuspended": "พักการ์ดที่ทบทวนยากโดยอัตโนมัติแล้ว",
 	"flashcardLeechTaggedSuspended": "ทำเครื่องหมายและพักการ์ดที่ทบทวนยากแล้ว",

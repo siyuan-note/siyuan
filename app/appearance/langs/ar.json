@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "تعليق",
+	"flashcardReviewBury": "دفن",
+	"flashcardReviewRemoveCard": "إزالة البطاقة",
 	"flashcardLeechTagged": "وُسمت البطاقة بأنها صعبة",
 	"flashcardLeechSuspended": "أُوقفت البطاقة الصعبة تلقائيًا",
 	"flashcardLeechTaggedSuspended": "وُسمت البطاقة بأنها صعبة وأُوقفت",

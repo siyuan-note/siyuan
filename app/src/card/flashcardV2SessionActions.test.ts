@@ -22,7 +22,7 @@ const harness = (id: string) => {
     const script = transpileModule(helpers + action, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
-    let item: {click: () => void};
+    let item: {click: () => void | Promise<void>};
     let confirm: () => void;
     let query: (response: unknown) => void;
     let queryData: {query: {root: {field: string, value: string}}, options: {includeConflicts: boolean}};
@@ -34,7 +34,17 @@ const harness = (id: string) => {
     const state = {
         current, queue: [current], index: 0, sessionFinished: false, requestPending: false,
         dialog: {element: {isConnected: true, dataset: {}}},
-        lang: {flashcardReviewHistory: "Review history", removeCard: "Remove flashcard", selected: "Selected"},
+        lang: {flashcardReviewHistory: "Review history", flashcardReviewRemoveCard: "Remove card", selected: "Selected"},
+        canUseReviewActions: () => !state.requestPending && !state.sessionFinished,
+        require: (path: string) => {
+            assert.equal(path, "./flashcardV2");
+            return {confirmFlashcardSourceRemoval: (id: string, saved: () => void, _signal: unknown, canRemove: () => boolean) => {
+                assert.equal(id, "source");
+                confirm = () => { if (canRemove()) { saved(); } };
+            }};
+        },
+        notifyFlashcardV2ReviewChange: (type: string) => history.push(type),
+        skipManagedSessionCards: (ids: string[], action: string) => mutations.push({ids, action}),
         reviewActionTip: () => ({}), nextLocalDay: () => 86400000,
         escapeHtml: (value: string) => value,
         showMessage: (value: string) => { notice = value; },
@@ -101,6 +111,25 @@ test("removing a card requires confirmation and affects only that card", () => {
     stale.state.queue = [{card: {id: "another", sourceID: "source"}}];
     stale.confirm();
     assert.equal(stale.mutations.length, 0);
+});
+
+test("confirmed source removal skips only that source in the active queue", async () => {
+    const h = harness("flashcardV2RemoveSource");
+    h.state.queue.push({card: {id: "sibling", sourceID: "source"}}, {card: {id: "other", sourceID: "different"}});
+    await h.click();
+    assert.equal(h.mutations.length, 0);
+    h.state.window.siyuan.config.readonly = true;
+    h.confirm();
+    assert.equal(h.mutations.length, 0);
+    h.state.window.siyuan.config.readonly = false;
+    h.state.index = 2;
+    h.confirm();
+    assert.equal(h.mutations.length, 0);
+    h.state.index = 0;
+    h.confirm();
+    assert.deepEqual(h.history, ["flashcard-review-card-removed"]);
+    assert.equal(h.mutations[0].action, "sourceRemoved");
+    assert.deepEqual(Array.from(h.mutations[0].ids), ["card", "sibling"]);
 });
 
 for (const [id, action] of [["BurySource", "bury"], ["SuspendSource", "suspend"], ["ResetSource", "reset"], ["RemoveSourceCards", "remove"]]) {

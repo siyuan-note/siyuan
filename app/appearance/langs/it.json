@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Sospendi",
+	"flashcardReviewBury": "Seppellisci",
+	"flashcardReviewRemoveCard": "Rimuovi scheda",
 	"flashcardLeechTagged": "Scheda segnata come difficile",
 	"flashcardLeechSuspended": "Scheda difficile sospesa automaticamente",
 	"flashcardLeechTaggedSuspended": "Scheda segnata come difficile e sospesa",

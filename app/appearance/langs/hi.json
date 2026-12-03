@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "निलंबित करें",
+	"flashcardReviewBury": "स्थगित करें",
+	"flashcardReviewRemoveCard": "कार्ड हटाएँ",
 	"flashcardLeechTagged": "कार्ड को कठिन चिह्नित किया गया",
 	"flashcardLeechSuspended": "कठिन कार्ड अपने आप निलंबित हुआ",
 	"flashcardLeechTaggedSuspended": "कार्ड को कठिन चिह्नित करके निलंबित किया गया",

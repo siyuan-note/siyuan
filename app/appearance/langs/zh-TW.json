@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "暫停",
+	"flashcardReviewBury": "擱置",
+	"flashcardReviewRemoveCard": "移除卡片",
 	"flashcardLeechTagged": "已標記為疑難卡片",
 	"flashcardLeechSuspended": "已觸發疑難並自動暫停",
 	"flashcardLeechTaggedSuspended": "已標記為疑難卡片並暫停",

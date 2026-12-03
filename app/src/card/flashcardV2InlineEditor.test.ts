@@ -10,7 +10,7 @@ const source = transpileModule(readFileSync("src/card/flashcardV2InlineEditor.ts
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-test("the review and inline edit use the same horizontal padding at any editor width", () => {
+test("inline edits use review padding and keep the document title separate from body padding", () => {
     const paddingSource = readFileSync("src/protyle/ui/initUI.ts", "utf8");
     const start = paddingSource.indexOf("export const setPadding =");
     const end = paddingSource.indexOf("    let paddingLeft", start);
@@ -21,17 +21,17 @@ test("the review and inline edit use the same horizontal padding at any editor w
     assert.match(styles, /\.card__v2-inline-layout \{\s*padding-left: var\(--card-inline-padding-left\);\s*padding-right: var\(--card-inline-padding-right\);/);
     const cssValue = (name: string) => styles.match(new RegExp(name + ": ([0-9]+)px;"))[1];
     const getPadding = () => ({left: 180, right: 180, top: 16, bottom: 16});
-    for (const isInline of [true, false]) {
+    for (const [isInline, title, top] of [[true, false, 16], [true, false, 27], [true, true, 27], [false, false, 27]] as const) {
         const result = runInNewContext(script, {
             protyle: {
-                options: {action: []}, element: {parentElement: {matches: () => isInline}},
+                options: {action: [], render: {title}}, element: {parentElement: {matches: () => isInline}},
                 preview: {updatePadding() {}}, contentElement: {dataset: {paddingMode: "responsive"}},
             },
             Constants: {CB_GET_HISTORY: "history"},
-            getComputedStyle: () => ({getPropertyValue: cssValue}),
+            getComputedStyle: () => ({getPropertyValue: (name: string) => name === "--card-inline-padding-top" ? top + "px" : cssValue(name)}),
             getPadding,
         }) as {padding: ReturnType<typeof getPadding>, responsivePadding: boolean};
-        assert.deepEqual({...result.padding}, isInline ? {left: 24, right: 16, top: 0, bottom: 16} : getPadding());
+        assert.deepEqual({...result.padding}, isInline ? {left: 24, right: 16, top: title ? 0 : top, bottom: 16} : getPadding());
         assert.equal(result.responsivePadding, !isInline);
     }
 });
@@ -45,9 +45,13 @@ class ElementFixture {
     inert = false;
     disabled = false;
     onclick: () => void;
+    parentElement?: ElementFixture;
+    attrs = new Map<string, string>();
+    style = {setProperty: (name: string, value: string) => this.attrs.set(name, value)};
+    setAttribute(name: string, value: string) { this.attrs.set(name, value); }
     focus() {}
-    appendChild(child: ElementFixture) { this.children.set("child", child); }
-    remove() {}
+    appendChild(child: ElementFixture) { child.parentElement = this; this.children.set("child", child); }
+    remove() { this.parentElement = undefined; }
     querySelector(selector: string) { return this.children.get(selector); }
     querySelectorAll() { return this.children.values(); }
     contains(target: ElementFixture) { return this === target || [...this.children.values()].includes(target); }
@@ -74,9 +78,13 @@ const createFixture = () => {
     let selected = false;
     let uploaded = false;
     let openChild = false;
+    let ready: () => void;
     class Protyle {
         readonly protyle = {};
-        constructor(_app: unknown, _mount: unknown, options: {blockId: string}) { calls.push(`open:${options.blockId}`); }
+        constructor(_app: unknown, _mount: unknown, options: {blockId: string, after: () => void}) {
+            ready = options.after;
+            calls.push(`open:${options.blockId}`);
+        }
         isUploading() { return uploaded; }
         destroy() { calls.push("destroy"); }
     }
@@ -99,11 +107,12 @@ const createFixture = () => {
         require: (path: string) => deps[path],
         Element: ElementFixture,
         document: {createElement: () => mount},
+        getComputedStyle: () => ({paddingTop: "27px"}),
         console: {error() {}},
         window: {getSelection: () => ({isCollapsed: !selected}),
             siyuan: {languages: {uploading: "uploading", settingsPendingSaveError: "failed"}}},
     });
-    return {calls, moduleExports, mount, cover, header, resumeButton,
+    return {calls, moduleExports, mount, cover, header, resumeButton, host, ready: () => ready(),
         setFlush: (next: typeof flush) => { flush = next; },
         setSelected: (value: boolean) => { selected = value; },
         setUploaded: (value: boolean) => { uploaded = value; },
@@ -210,6 +219,12 @@ test("desktop and mobile keep the edit open until saving succeeds and only resum
         f.open(mobile);
         const active = f.getActive();
         assert.ok(active);
+        assert.equal(f.cover.classes.has("fn__none"), false);
+        assert.equal(f.cover.inert, true);
+        assert.equal(f.host.attrs.get("--card-inline-padding-top"), "27px");
+        assert.equal(f.host.attrs.get("aria-busy"), "true");
+        f.ready();
+        assert.equal(f.host.attrs.get("aria-busy"), "false");
         assert.equal(f.cover.classes.has("fn__none"), true);
         assert.equal(f.header.inert, true);
         f.setOpenChild(true);
@@ -240,4 +255,14 @@ test("desktop and mobile keep the edit open until saving succeeds and only resum
         assert.equal(f.calls.filter(call => call === "resume").length, 1);
         assert.deepEqual(f.calls.slice(-3), ["unregister", "destroy", "resume"]);
     }
+});
+
+test("an editor closed while loading cannot hide the restored card", async () => {
+    const f = createFixture();
+    f.open(false);
+    f.setFlush(() => Promise.resolve());
+    await f.getActive().close(true);
+    f.ready();
+    assert.equal(f.cover.inert, false);
+    assert.equal(f.cover.classes.has("fn__none"), false);
 });

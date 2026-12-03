@@ -83,9 +83,13 @@ export const openFlashcardV2InlineEditor = (options: {
     const resumeButton = actions.querySelector<HTMLButtonElement>('[data-type="resume-review"]');
     const cover = surface.querySelector<HTMLElement>("[data-flashcard-face]");
     const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
+    const front = cover.querySelector<HTMLElement>("[data-flashcard-front]");
+    host.style.setProperty("--card-inline-padding-top", getComputedStyle(front).paddingTop);
     const setEditing = (editing: boolean) => {
         surface.classList.toggle("card__v2-session--editing", editing);
-        cover.classList.toggle("fn__none", editing);
+        cover.inert = editing;
+        cover.classList.toggle("fn__none", false);
+        host.setAttribute("aria-busy", String(editing));
         host.classList.toggle("fn__none", !editing);
         actions.classList.toggle("fn__none", !editing);
         header.inert = editing;
@@ -94,6 +98,11 @@ export const openFlashcardV2InlineEditor = (options: {
     resumeButton.focus({preventScroll: true});
     const editor = new Protyle(options.app, mount, {
         blockId: options.blockID,
+        after: () => {
+            if (mount.parentElement !== host) { return; }
+            cover.classList.toggle("fn__none", true);
+            host.setAttribute("aria-busy", "false");
+        },
         action: [Constants.CB_GET_ALL, Constants.CB_GET_FOCUS],
         render: {gutter: true, breadcrumb: false, title: !!options.documentTitle, background: false, scroll: false},
         typewriterMode: false,

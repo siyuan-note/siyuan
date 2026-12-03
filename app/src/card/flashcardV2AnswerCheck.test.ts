@@ -66,7 +66,7 @@ test("actual review reveal still exposes answer and manual ratings after checker
         pluginAnswerController: {check: () => { throw new Error("plugin failed"); }},
         choiceController: undefined, typedAnswerController: undefined,
         showMessage: () => calls.push("warning"),
-        window: {siyuan: {languages: {flashcardAnswerCheckFailed: "failed"}}},
+        window: {siyuan: {config: {readonly: false}, languages: {flashcardAnswerCheckFailed: "failed"}}},
         showFlashcardAnswer: () => calls.push("flipped"),
         playbackController: undefined,
         emitFlashcardV2Lifecycle: () => calls.push("revealed-event"),

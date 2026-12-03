@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "Паузирај",
+	"flashcardReviewBury": "Привремено сакриј",
+	"flashcardReviewRemoveCard": "Уклони картицу",
 	"flashcardLeechTagged": "Картица је означена као тешка",
 	"flashcardLeechSuspended": "Тешка картица је аутоматски паузирана",
 	"flashcardLeechTaggedSuspended": "Картица је означена као тешка и паузирана",

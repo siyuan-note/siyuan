@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "השהיה",
+	"flashcardReviewBury": "הטמנה",
+	"flashcardReviewRemoveCard": "הסרת כרטיס",
 	"flashcardLeechTagged": "הכרטיס סומן כקשה",
 	"flashcardLeechSuspended": "הכרטיס הקשה הושהה אוטומטית",
 	"flashcardLeechTaggedSuspended": "הכרטיס סומן כקשה והושהה",

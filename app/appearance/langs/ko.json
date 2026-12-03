@@ -1,4 +1,7 @@
 {
+	"flashcardReviewSuspend": "일시 중지",
+	"flashcardReviewBury": "묻기",
+	"flashcardReviewRemoveCard": "카드 제거",
 	"flashcardLeechTagged": "어려운 카드로 표시했습니다",
 	"flashcardLeechSuspended": "어려운 카드를 자동으로 일시 중지했습니다",
 	"flashcardLeechTaggedSuspended": "어려운 카드로 표시하고 일시 중지했습니다",

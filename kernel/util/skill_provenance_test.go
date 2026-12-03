@@ -117,7 +117,7 @@ func TestSkillInstallationLifecycle(t *testing.T) {
 	if infos[0].Installation.Name != "renamed" || infos[0].Installation.Digest != installed.Digest {
 		t.Fatal("rename lost binding")
 	}
-	root, err := openManagedSkillsRoot()
+	root, err := openManagedSkillsRoot(true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -312,7 +312,7 @@ func TestSkillInstallationStaleDestinationAndCreation(t *testing.T) {
 	if _, err := installFromSingleSkillMD([]byte("---\nname: target\n---\nbody"), SkillInstallation{}); err != nil {
 		t.Fatal(err)
 	}
-	root, err := openManagedSkillsRoot()
+	root, err := openManagedSkillsRoot(true)
 	if err != nil {
 		t.Fatal(err)
 	}

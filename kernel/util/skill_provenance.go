@@ -40,6 +40,13 @@ type SkillInstallationInfo struct {
 	Installation *SkillInstallation `json:"installation"`
 }
 
+type SkillInstallationStatus struct {
+	Name            string `json:"name"`
+	Status          string `json:"status"`
+	InstalledDigest string `json:"installedDigest,omitempty"`
+	CurrentDigest   string `json:"currentDigest,omitempty"`
+}
+
 type skillInstallations struct {
 	Version int                          `json:"version"`
 	Skills  map[string]SkillInstallation `json:"skills"`
@@ -97,7 +104,50 @@ func DiscoverSkillInstallations(enabledUserSkills []string) ([]SkillInstallation
 	return ret, nil
 }
 
+func CheckSkillInstallation(name string) (SkillInstallationStatus, error) {
+	ret := SkillInstallationStatus{Name: name, Status: "unknown"}
+	if err := validateSkillName(name); err != nil {
+		return ret, err
+	}
+	skillManagementLock.Lock()
+	defer skillManagementLock.Unlock()
+
+	root, err := openManagedSkillsRoot(false)
+	if err != nil {
+		return ret, err
+	}
+	defer root.Close()
+	skill, err := openSkillDigestDirectory(root, name)
+	if err != nil {
+		return ret, err
+	}
+	defer skill.Close()
+
+	installations, err := readSkillInstallations()
+	if err != nil {
+		return ret, err
+	}
+	installation := installations.Skills[name]
+	if !skillDigestV1.MatchString(installation.Digest) {
+		return ret, nil
+	}
+
+	ret.CurrentDigest, err = digestSkillDirectory(skill)
+	if err != nil {
+		return ret, err
+	}
+	ret.InstalledDigest = installation.Digest
+	ret.Status = "clean"
+	if ret.CurrentDigest != ret.InstalledDigest {
+		ret.Status = "dirty"
+	}
+	return ret, nil
+}
+
+const skillDigestV1Prefix = "sha256-v1:"
+
 var fullSkillCommit = regexp.MustCompile(`^[a-fA-F0-9]{40}$`)
+var skillDigestV1 = regexp.MustCompile(`^` + skillDigestV1Prefix + `[a-f0-9]{64}$`)
 
 func installationSource(src normalizedSkillSource, subdir string) SkillInstallation {
 	u, _ := url.Parse(src.downloadURL)
@@ -119,11 +169,49 @@ func installationSource(src normalizedSkillSource, subdir string) SkillInstallat
 	return ret
 }
 
-// 长度前缀消除路径和内容拼接歧义，WalkDir 的字典序与时间戳无关。
+func openSkillDigestDirectory(root *os.Root, name string) (*os.Root, error) {
+	expected, err := root.Lstat(name)
+	if err != nil {
+		return nil, err
+	}
+	if !expected.IsDir() {
+		return nil, errors.New("skill is not a regular directory")
+	}
+	skill, err := root.OpenRoot(name)
+	if err != nil {
+		return nil, err
+	}
+	actual, err := skill.Stat(".")
+	if err != nil {
+		skill.Close()
+		return nil, err
+	}
+	if !os.SameFile(expected, actual) {
+		skill.Close()
+		return nil, errors.New("skill directory changed while opening it")
+	}
+	return skill, nil
+}
+
 func skillInstallationDigest(dir string) (string, error) {
+	root, err := os.OpenRoot(filepath.Dir(dir))
+	if err != nil {
+		return "", err
+	}
+	defer root.Close()
+	skill, err := openSkillDigestDirectory(root, filepath.Base(dir))
+	if err != nil {
+		return "", err
+	}
+	defer skill.Close()
+	return digestSkillDirectory(skill)
+}
+
+// 长度前缀消除路径和内容拼接歧义，WalkDir 的字典序与时间戳无关。
+func digestSkillDirectory(root *os.Root) (string, error) {
 	h := sha256.New()
 	h.Write([]byte("siyuan-skill-directory-v1\x00"))
-	err := filepath.WalkDir(dir, func(p string, entry fs.DirEntry, err error) error {
+	err := fs.WalkDir(root.FS(), ".", func(p string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
@@ -135,17 +223,12 @@ func skillInstallationDigest(dir string) (string, error) {
 			return err
 		}
 		if !info.Mode().IsRegular() {
-			return errors.New("skill installation contains a non-regular file")
+			return errors.New("skill directory contains a non-regular file")
 		}
-		rel, err := filepath.Rel(dir, p)
-		if err != nil {
-			return err
-		}
-		rel = filepath.ToSlash(rel)
-		binary.Write(h, binary.BigEndian, uint64(len(rel)))
-		h.Write([]byte(rel))
+		binary.Write(h, binary.BigEndian, uint64(len(p)))
+		h.Write([]byte(p))
 		binary.Write(h, binary.BigEndian, uint64(info.Size()))
-		f, err := os.Open(p)
+		f, err := root.Open(p)
 		if err != nil {
 			return err
 		}
@@ -158,14 +241,14 @@ func skillInstallationDigest(dir string) (string, error) {
 			return closeErr
 		}
 		if n != info.Size() {
-			return errors.New("skill changed while recording installation")
+			return errors.New("skill changed while computing its digest")
 		}
 		return nil
 	})
 	if err != nil {
 		return "", err
 	}
-	return fmt.Sprintf("sha256-v1:%x", h.Sum(nil)), nil
+	return fmt.Sprintf("%s%x", skillDigestV1Prefix, h.Sum(nil)), nil
 }
 
 // 先清除旧绑定再修改目录；中断或失败最多丢失来源，不会把新内容归到旧安装。

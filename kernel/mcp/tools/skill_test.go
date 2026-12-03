@@ -6,6 +6,7 @@ package tools
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
@@ -39,6 +40,65 @@ func TestSkillListInstallationRecords(t *testing.T) {
 	result, err = skillList(nil)
 	if err != nil || !result.IsError {
 		t.Fatalf("corrupt record hidden: %+v %v", result, err)
+	}
+}
+
+func TestSkillStatusChecksRecordedDirectoryOnDemand(t *testing.T) {
+	root := setSkillToolTestEnvironment(t)
+	callStatus := func(name string) CallToolResult {
+		t.Helper()
+		result, err := skillHandler(map[string]any{"action": "status", "name": name})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result
+	}
+	for _, name := range []string{"", "../sample", "sample"} {
+		if result := callStatus(name); !result.IsError {
+			t.Fatalf("accepted absent or invalid skill %q: %+v", name, result)
+		}
+	}
+	if _, err := os.Stat(root); !os.IsNotExist(err) {
+		t.Fatalf("checking missing skill created storage: %v", err)
+	}
+
+	const digest = "sha256-v1:84edf682b87865e4b600152ca00ede1ab3d170235b909b6173ac27edd7daee17"
+	manifest := filepath.Join(root, "sample", "SKILL.md")
+	resource := filepath.Join(root, "sample", "references", "example.txt")
+	writeSkillToolTestFile(t, manifest, "---\nname: sample\n---\nbody")
+	writeSkillToolTestFile(t, resource, "old")
+	checkStatus := func(want string) util.SkillInstallationStatus {
+		t.Helper()
+		result := callStatus("sample")
+		var status util.SkillInstallationStatus
+		if result.IsError || len(result.Content) != 1 ||
+			json.Unmarshal([]byte(result.Content[0].Text), &status) != nil ||
+			status.Name != "sample" || status.Status != want {
+			t.Fatalf("status = %+v, want %s", result, want)
+		}
+		return status
+	}
+	if status := checkStatus("unknown"); status.InstalledDigest != "" || status.CurrentDigest != "" {
+		t.Fatalf("reported digest without a baseline: %+v", status)
+	}
+
+	recordPath := filepath.Join(filepath.Dir(root), "skills.json")
+	// 使用 v1 摘要夹具验证现有安装记录无需迁移。
+	record := `{"version":1,"skills":{"sample":{"name":"sample","digest":"` + digest + `"}}}`
+	writeSkillToolTestFile(t, recordPath, record)
+	if status := checkStatus("clean"); status.InstalledDigest != digest || status.CurrentDigest != digest {
+		t.Fatalf("digest mismatch: %+v", status)
+	}
+	writeSkillToolTestFile(t, resource, "new")
+	if status := checkStatus("dirty"); status.InstalledDigest != digest || status.CurrentDigest == "" || status.CurrentDigest == digest {
+		t.Fatalf("resource edit did not change current digest: %+v", status)
+	}
+	if err := os.Remove(manifest); err != nil {
+		t.Fatal(err)
+	}
+	checkStatus("dirty")
+	if current, err := os.ReadFile(recordPath); err != nil || string(current) != record {
+		t.Fatalf("status changed the installation record: %q, %v", current, err)
 	}
 }
 

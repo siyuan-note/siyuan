@@ -34,7 +34,7 @@ import {markFlashcardV2SourceBlock} from "./flashcardV2Badge";
 import {readFlashcardV2RenderModel} from "./flashcardV2Render";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
 import {
-    bindFlashcardManagementColumns, flashcardManagementColumns, flashcardManagementSortColumns,
+    bindFlashcardManagementColumns, countFlashcardManagementPage, flashcardManagementColumns, flashcardManagementSortColumns,
     normalizeFlashcardManagementColumns, renderFlashcardManagementTagTree,
     type IFlashcardManagementColumnLayout, type TFlashcardManagementSort,
 } from "./flashcardV2ManagementLayout";
@@ -579,8 +579,9 @@ const managementStateShortcuts = (filters: IFlashcardManagementFilters) => {
     const activeFilters = managementStateFilters.filter(key => !!filters[key]);
     return buttons.map(([key, value, label]) => {
         const active = key ? filters[key] === value : activeFilters.length === 0;
-        return '<button type="button" data-type="stateShortcut" data-filter-key="' + key + '" data-filter-value="' + value +
-            '" class="b3-button b3-button--outline b3-button--wrap" aria-pressed="' + active + '">' + escapeHtml(label) + "</button>";
+        const countKey = key === "leech" ? "tag:" + FLASHCARD_LEECH_TAG_ID : "status:" + (key === "reviewState" ? value : key || "all");
+        return `<button type="button" data-type="stateShortcut" data-filter-key="${key}" data-filter-value="${value}"
+ class="b3-button b3-button--text" aria-pressed="${active}" title="${escapeAttr(label)}"><span>${escapeHtml(label)}</span><small data-sidebar-count="${countKey}"></small></button>`;
     }).join("");
 };
 
@@ -1070,7 +1071,7 @@ ${columns.map(({key}) => {
         const order = sort?.sortBy === key ? sort.sortDescending ? "desc" : "asc" : "";
         const sortLabel = escapeAttr(order ? lang[column.label] + " - " + lang[order] : lang[column.label]);
         return `<div data-management-column="${key}" data-management-cell="${key}" draggable="true" title="${sortLabel}">
-${!grouped && "sortable" in column ? `<button type="button" data-type="sortColumn" data-sort-key="${key}" class="b3-button b3-button--text" aria-pressed="${!!order}" aria-label="${sortLabel}">${label}${order ? `<svg aria-hidden="true"><use xlink:href="#icon${order === "asc" ? "Up" : "Down"}"></use></svg>` : ""}</button>` : `<span>${key === "flag" ? "" : label}</span>`}
+${!grouped && "sortable" in column ? `<button type="button" data-type="sortColumn" data-sort-key="${key}" class="b3-button b3-button--text" aria-pressed="${!!order}" aria-label="${sortLabel}"><span>${label}</span>${order ? `<svg aria-hidden="true"><use xlink:href="#icon${order === "asc" ? "Up" : "Down"}"></use></svg>` : ""}</button>` : `<span>${key === "flag" ? "" : label}</span>`}
 <button type="button" class="card__manage-column-grip" data-resize-column aria-label="${escapeAttr(lang.width + " - " + lang[column.label])}" aria-keyshortcuts="ArrowLeft ArrowRight Alt+ArrowLeft Alt+ArrowRight"></button></div>`;
     }).join("")}</li>`;
 };
@@ -1558,13 +1559,13 @@ const flashcardTagPath = (tag: IFlashcardTag, tags: Map<string, IFlashcardTag>) 
     return names.join(" / ");
 };
 
-const renderFlashcardTagChoices = (tags: IFlashcardTag[], selected: Set<string>, mixed: Set<string> = new Set()) => {
+const renderFlashcardTagChoices = (tags: IFlashcardTag[], selected: Set<string>, mixed: Set<string> = new Set(), definitionsOnly = false) => {
     const byID = new Map(tags.map((tag) => [tag.id, tag]));
     return [...tags].sort((left, right) => flashcardTagPath(left, byID).localeCompare(flashcardTagPath(right, byID)))
-        .map((tag) => `<div class="b3-list-item b3-list-item--narrow card__v2-tag-choice${isMobile() ? "" : " b3-list-item--hide-action"}" data-id="${escapeAttr(tag.id)}"${mixed.has(tag.id) ? " data-mixed=\"true\"" : ""}>
+        .map((tag) => `<div class="b3-list-item b3-list-item--narrow card__v2-tag-choice" data-id="${escapeAttr(tag.id)}"${mixed.has(tag.id) ? " data-mixed=\"true\"" : ""}>
 <span class="b3-list-item__text">${escapeHtml(flashcardTagPath(tag, byID))}</span>
-<input class="b3-switch" type="checkbox" value="${escapeAttr(tag.id)}" aria-label="${escapeAttr(flashcardTagPath(tag, byID))}" aria-checked="${mixed.has(tag.id) ? "mixed" : selected.has(tag.id)}"${selected.has(tag.id) ? " checked" : ""}>
-<span data-type="editTag" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></span>
+${definitionsOnly ? "" : `<input class="b3-switch" type="checkbox" value="${escapeAttr(tag.id)}" aria-label="${escapeAttr(flashcardTagPath(tag, byID))}" aria-checked="${mixed.has(tag.id) ? "mixed" : selected.has(tag.id)}"${selected.has(tag.id) ? " checked" : ""}>`}
+<button type="button" data-type="editTag" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.edit)}"><svg aria-hidden="true"><use xlink:href="#iconEdit"></use></svg></button>
 </div>`).join("");
 };
 
@@ -1666,7 +1667,7 @@ const renderFlashcardInheritedTags = (tags: IFlashcardTag[], inheritedTagIDs: re
 <div class="ft__breakword">${escapeHtml(window.siyuan.languages.flashcardInheritedTags)}: ${names.length ? names.map(escapeHtml).join("; ") : escapeHtml(window.siyuan.languages.empty)}</div>`;
 };
 
-export const openFlashcardV2Tags = (targetType: "source" | "card", targetID: string | string[], selectedTagIDs: string[],
+export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions", targetID: string | string[], selectedTagIDs: string[],
     callback: () => void,
     initialAssignments?: Readonly<Record<string, readonly string[]>>, inheritedTagIDs?: readonly string[],
     canOpen = () => true) => {
@@ -1679,6 +1680,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card", targetID: str
         }
         const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardTag));
         const tags = revisions.map((revision) => revision.payload);
+        const definitionsOnly = targetType === "definitions";
         const targetIDs = [...new Set(Array.isArray(targetID) ? targetID : [targetID])];
         const assignments = Object.fromEntries(targetIDs.map((id) =>
             [id, [...(initialAssignments ? initialAssignments[id] || [] : selectedTagIDs)]]));
@@ -1691,7 +1693,8 @@ export const openFlashcardV2Tags = (targetType: "source" | "card", targetID: str
         let closed = false;
         let createOperationFor = createFlashcardV2Operation();
         const dialog = new Dialog({
-            title: targetType === "source" ? window.siyuan.languages.flashcardSourceTags : window.siyuan.languages.flashcardCurrentCardTags,
+            title: definitionsOnly ? window.siyuan.languages.flashcardTagSettings :
+                targetType === "source" ? window.siyuan.languages.flashcardSourceTags : window.siyuan.languages.flashcardCurrentCardTags,
             beforeClose: () => dialog.element.getAttribute("aria-busy") !== "true",
             destroyCallback: () => {
                 closed = true;
@@ -1704,15 +1707,15 @@ export const openFlashcardV2Tags = (targetType: "source" | "card", targetID: str
             height: "70vh",
             content: `<div class="b3-dialog__content card__v2-panel">
 ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashcardInheritedTags(tags, inheritedTagIDs)}</div>`}
-<div data-tag-list class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${renderFlashcardTagChoices(tags, selected, mixed)}</div>
+<div data-tag-list class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly)}</div>
 <details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.newTag}</span></summary>
 <div class="card__v2-panel-toolbar"><input class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.newTag}">
 <button data-type="createTag" class="b3-button b3-button--outline"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button></div>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardParentTag}</div><select data-type="createTagParent" class="b3-select fn__block">${flashcardTagParentOptions(tags)}</select></label>
 </details></div>
 <div class="b3-dialog__action">
-    <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
-    <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
+    <button class="b3-button b3-button--cancel">${definitionsOnly ? window.siyuan.languages.close : window.siyuan.languages.cancel}</button>
+    ${definitionsOnly ? "" : `<div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>`}
 </div>`,
         });
         const unavailable = () => closed || !dialog.element.isConnected ||
@@ -1744,7 +1747,7 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
                 return;
             }
             dialog.element.querySelector("[data-tag-list]").innerHTML =
-                renderFlashcardTagChoices(tags, selected, mixed);
+                renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly);
             if (inheritedTagIDs !== undefined) {
                 dialog.element.querySelector("[data-inherited-tags]").innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs);
             }
@@ -1834,9 +1837,11 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
                 const revision = readFlashcardV2Revision(saveResponse.data, isFlashcardTag);
                 revisions.push(revision);
                 tags.push(revision.payload);
-                selected.add(tagID);
-                mixed.delete(tagID);
-                changes.set(tagID, true);
+                if (!definitionsOnly) {
+                    selected.add(tagID);
+                    mixed.delete(tagID);
+                    changes.set(tagID, true);
+                }
                 input.value = "";
             }, undefined, undefined, undefined, 30000).finally(() => {
                 release();
@@ -1848,6 +1853,9 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
         });
         const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
         buttons[0].addEventListener("click", () => dialog.destroy());
+        if (definitionsOnly) {
+            return;
+        }
         buttons[1].addEventListener("click", () => {
             if (unavailable()) {
                 return;
@@ -2370,9 +2378,13 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             owner.collapsedSections ??= new Set<string>();
             const shown = () => lang.flashcardCardsShown.replace("${count}", total === undefined ?
                 cards.length.toLocaleString() : `${cards.length.toLocaleString()} / ${total.toLocaleString()}`);
-            const section = (key: string, title: string, contents: string) =>
-                `<button type="button" class="b3-button b3-button--text card__manage-section" data-section-toggle="${key}">${escapeHtml(title)}</button>
-<div data-section-panel="${key}">${contents}</div>`;
+            const sidebarID = Lute.NewNodeID();
+            const section = (key: string, title: string, contents: string, settings?: {type: string; label: string}) =>
+                `<div class="card__manage-section-header">
+<button type="button" class="b3-button b3-button--text card__manage-section" data-section-toggle="${key}" aria-controls="${sidebarID}-${key}">
+<svg aria-hidden="true"><use xlink:href="#iconRight"></use></svg><span>${escapeHtml(title)}</span></button>
+${settings && !window.siyuan.config.readonly ? `<button type="button" data-type="${settings.type}" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(settings.label)}"><svg aria-hidden="true"><use xlink:href="#iconSettings"></use></svg></button>` : ""}
+</div><div id="${sidebarID}-${key}" data-section-panel="${key}">${contents}</div>`;
             const content = `<div class="b3-dialog__content fn__flex-column card__v2-management" data-card-layout="${owner.layout || "table"}" data-answer-visible="${owner.showAnswer}">
 <div class="card__v2-management-toolbar">
 <div class="card__v2-management-tools">
@@ -2380,13 +2392,14 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
 ${filters.editLater !== "true" && availableFlashcardV2ReviewResume() ? `<button type="button" data-type="managementResume" class="b3-button b3-button--outline">${escapeHtml(lang.flashcardResumePreviousReview)}</button>` : ""}
 <button data-type="filter" class="b3-button b3-button--outline">${window.siyuan.languages.filter}${filterCount === 0 ? "" : ` (${filterCount})`}</button>
 <button data-type="statistics" class="b3-button b3-button--outline">${window.siyuan.languages.statistics}</button>
-${reviewSetID === "" ? `<button data-type="saveReviewSet" class="b3-button b3-button--outline ariaLabel" aria-label="${escapeAttr(lang.flashcardSaveFilterAsDeck)}">${escapeHtml(lang.save)}</button>` : ""}
-<button data-type="cleanup" class="b3-button b3-button--outline">${escapeHtml(lang.flashcardCleanup)}</button>
-<button data-type="conflicts" class="b3-button b3-button--outline">${escapeHtml(lang.conflict)}</button>
-${policyScope ? `<button data-type="scopePolicy" class="b3-button b3-button--outline">${escapeHtml(lang.config)}</button>` : ""}
+${reviewSetID === "" ? `<button data-type="saveReviewSet" data-compact-tool class="b3-button b3-button--outline ariaLabel" aria-label="${escapeAttr(lang.flashcardSaveFilterAsDeck)}">${escapeHtml(lang.save)}</button>` : ""}
+<button data-type="cleanup" data-compact-tool class="b3-button b3-button--outline" title="${escapeAttr(lang.flashcardCleanupScanTip)}" aria-description="${escapeAttr(lang.flashcardCleanupScanTip)}">${escapeHtml(lang.flashcardCleanup)}</button>
+<button data-type="conflicts" data-compact-tool class="b3-button b3-button--outline" title="${escapeAttr(lang.flashcardConflictTip)}" aria-description="${escapeAttr(lang.flashcardConflictTip)}">${escapeHtml(lang.conflict)}</button>
+${policyScope ? `<button data-type="scopePolicy" data-compact-tool class="b3-button b3-button--outline">${escapeHtml(lang.config)}</button>` : ""}
+<button data-type="managementMore" data-menu="true" type="button" class="b3-button b3-button--outline card__manage-more" aria-haspopup="menu">
+${escapeHtml(lang.more)}<svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg></button>
 </div>
 <div class="card__manage-toolbar-secondary">
-<button type="button" data-type="flagDefinitions" class="b3-button b3-button--outline">${escapeHtml(lang.flashcardFlagSettings)}</button>
 <button data-type="batchMenu" class="b3-button b3-button--outline fn__none" aria-haspopup="menu" disabled>${escapeHtml(lang.manage)}</button>
 <label class="card__manage-search${filters.content ? " card__manage-search--active" : ""}">
 <svg aria-hidden="true"><use xlink:href="#iconSearch"></use></svg>
@@ -2416,13 +2429,13 @@ ${escapeHtml(String(label))}<svg aria-label="${escapeAttr(lang.remove)}"><use xl
 ${filters.buried === "true" ? `<div class="b3-label__text">${window.siyuan.languages.flashcardBuriedCardsTip}</div>` : ""}
 <div class="card__manage-workspace">
 <aside class="card__manage-sidebar">
-${section("flags", lang.flashcardFlag, `<div class="card__manage-flags">${Array.from({length: 8}, (_, flag) => {
-        const label = flashcardV2FlagLabel(flag, flagDefinitions);
-        return `<button data-type="managementFlagFilter" data-flag="${flag}" type="button" class="b3-button b3-button--text" aria-pressed="${filters.flag === String(flag)}" title="${escapeAttr(label)}"><svg aria-hidden="true"${flashcardFlagStyle(flag)}><use xlink:href="#${flashcardV2FlagIcon(flag)}"></use></svg><span>${escapeHtml(label)}</span><small data-sidebar-count></small></button>`;
-    }).join("")}</div>`)}
 ${section("decks", lang.flashcardReviewSet, `<div class="card__manage-decks" data-management-decks role="group" aria-label="${escapeAttr(lang.flashcardReviewSet)}"></div>`)}
 ${section("status", lang.cardStatus, `<div class="card__manage-statuses">${managementStateShortcuts(filters)}</div>`)}
-${section("tags", lang.tag, managementOptions.tags.length ? renderFlashcardManagementTagTree(managementOptions.tags, selection, owner.expandedTags, lang.tag) : `<span class="ft__on-surface">${escapeHtml(lang.emptyContent)}</span>`)}
+${section("flags", lang.flashcardFlag, `<div class="card__manage-flags">${Array.from({length: 8}, (_, flag) => {
+        const label = flashcardV2FlagLabel(flag, flagDefinitions);
+        return `<button data-type="managementFlagFilter" data-flag="${flag}" type="button" class="b3-button b3-button--text" aria-pressed="${filters.flag === String(flag)}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}"><svg aria-hidden="true"${flashcardFlagStyle(flag)}><use xlink:href="#${flashcardV2FlagIcon(flag)}"></use></svg><span>${escapeHtml(label)}</span><small data-sidebar-count="flag:${flag}"></small></button>`;
+    }).join("")}</div>`, {type: "flagDefinitions", label: lang.flashcardFlagSettings})}
+${section("tags", lang.tag, managementOptions.tags.length ? renderFlashcardManagementTagTree(managementOptions.tags, selection, owner.expandedTags, lang.tag) : `<span class="ft__on-surface">${escapeHtml(lang.emptyContent)}</span>`, {type: "tagDefinitions", label: lang.flashcardTagSettings})}
 <label class="card__v2-checkbox"><input data-type="group" type="checkbox"${grouped ? " checked" : ""}><span>${escapeHtml(lang.flashcardGroupBySource)}</span></label>
 </aside>
 <div class="card__v2-management-content">
@@ -2463,29 +2476,33 @@ ${escapeHtml(lang.more)}</button></li></ul>
             const listenerOptions = owner.view.bind();
             const list = dialog.element.querySelector<HTMLElement>(".card__v2-management-list");
             const management = dialog.element.querySelector<HTMLElement>(".card__v2-management");
-            const flagCounts = new Array<number>(8).fill(0);
-            const updateFlagCounts = (added: IFlashcardSearchResult[]) => {
-                added.forEach(result => flagCounts[result.card.flag || 0]++);
-                management.querySelectorAll<HTMLElement>("[data-sidebar-count]").forEach(element => {
-                    const count = flagCounts[Number(element.parentElement.dataset.flag)].toLocaleString();
-                    element.textContent = nextOffset === undefined ? count : "≥" + count;
-                    element.title = lang.flashcardCardsShown.replace("${count}", count);
+            const sidebarCounts = new Map<string, number>();
+            const countElements = management.querySelectorAll<HTMLElement>("[data-sidebar-count]");
+            const updateSidebarCounts = (added: IFlashcardSearchResult[]) => {
+                countFlashcardManagementPage(sidebarCounts, added, now);
+                countElements.forEach(element => {
+                    const count = (sidebarCounts.get(element.dataset.sidebarCount) ?? 0).toLocaleString();
+                    const label = nextOffset === undefined ? count : "≥" + count;
+                    element.textContent = label;
+                    element.title = lang.flashcardCardsShown.replace("${count}", label);
                 });
             };
-            updateFlagCounts(cards);
-            const sectionButtons = management.querySelectorAll<HTMLButtonElement>("[data-section-toggle]");
+            updateSidebarCounts(cards);
+            const sidebar = management.querySelector<HTMLElement>(".card__manage-sidebar");
+            const sectionButtons = sidebar.querySelectorAll<HTMLButtonElement>("[data-section-toggle]");
+            const compactSidebar = () => getComputedStyle(sidebar).getPropertyValue("--card-compact-sidebar").trim() === "1";
             const updateSections = () => {
-                const compact = management.clientWidth <= 720;
+                const compact = compactSidebar();
                 sectionButtons.forEach(button => {
                     const key = button.dataset.sectionToggle;
                     const expanded = compact ? owner.compactSection === key : !owner.collapsedSections.has(key);
                     button.setAttribute("aria-expanded", String(expanded));
-                    (button.nextElementSibling as HTMLElement).hidden = !expanded;
+                    (button.parentElement.nextElementSibling as HTMLElement).hidden = !expanded;
                 });
             };
             sectionButtons.forEach(button => button.addEventListener("click", () => {
                 const key = button.dataset.sectionToggle;
-                if (management.clientWidth <= 720) { owner.compactSection = owner.compactSection === key ? "" : key; }
+                if (compactSidebar()) { owner.compactSection = owner.compactSection === key ? "" : key; }
                 else if (!owner.collapsedSections.delete(key)) { owner.collapsedSections.add(key); }
                 updateSections();
             }, listenerOptions));
@@ -2982,6 +2999,22 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     reloadPage();
                     return;
                 }
+                if (type === "managementMore") {
+                    toggleMenu({target, build: (_menu, session) => {
+                        const menu = new Menu();
+                        management.querySelectorAll<HTMLButtonElement>("[data-compact-tool]").forEach(button => {
+                            const item = menu.addItem({label: escapeHtml(button.getAttribute("aria-label") || button.textContent.trim()),
+                                click: () => button.click()});
+                            if (button.title) {
+                                item.title = button.title;
+                                item.setAttribute("aria-description", button.title);
+                            }
+                        });
+                        const rect = target.getBoundingClientRect();
+                        session.show(() => isMobile() ? menu.fullscreen() : menu.open({x: rect.left, y: rect.bottom}));
+                    }});
+                    return;
+                }
                 if (type === "managementTagChoice") {
                     changeFilters({...filters, tagID: undefined, tagIDs: selection.includes(target.dataset.tagId) ?
                         undefined : [target.dataset.tagId], tagMatch: undefined, tagScope: undefined});
@@ -3149,6 +3182,11 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 if (type === "flagDefinitions") {
                     openFlashcardV2FlagDefinitions(managementOptions.flagDefinitions, reloadPage);
+                    return;
+                }
+                if (type === "tagDefinitions") {
+                    openFlashcardV2Tags("definitions", [], [], reloadPage, undefined, undefined,
+                        () => target.isConnected && !listenerOptions.signal.aborted && !window.siyuan.config.readonly);
                     return;
                 }
                 if (type === "group") {
@@ -3546,7 +3584,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         cards.push(card);
                     }
                     nextOffset = page.nextOffset;
-                    updateFlagCounts(added);
+                    updateSidebarCounts(added);
                     total = page.total;
                     management.querySelector("[data-management-count]").textContent = shown();
                     owner.loadedPages++;

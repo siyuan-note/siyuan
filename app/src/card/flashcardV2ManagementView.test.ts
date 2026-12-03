@@ -6,8 +6,8 @@ import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
-import {flashcardManagementColumns, normalizeFlashcardManagementColumns, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
-import {escapeHtml} from "../util/escape";
+import {countFlashcardManagementPage, flashcardManagementColumns, normalizeFlashcardManagementColumns, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
+import {escapeAttr, escapeHtml} from "../util/escape";
 
 const surface = (inside = true) => {
     let focused = "";
@@ -257,7 +257,7 @@ test("batch reset waits for confirmation and only submits selected cards in the 
     assert.equal(request.action, "reset");
 });
 
-test("management exposes toolbar actions directly and keeps flag settings outside the selection", () => {
+test("management exposes desktop actions and puts flag and tag settings beside their filters", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf('<div class="card__v2-management-tools">');
     const tools = source.slice(start, source.indexOf('<label class="card__manage-search', start));
@@ -269,22 +269,29 @@ test("management exposes toolbar actions directly and keeps flag settings outsid
                 availableFlashcardV2ReviewResume: () => false});
             const buttons = [...html.matchAll(/<button[^>]*data-type="([^"]+)"[^>]*>/g)];
             const visible = buttons.filter(([tag]) => !tag.includes("fn__none")).map(([, type]) => type);
-            assert.ok(visible.includes("cleanup") && visible.includes("conflicts") && visible.includes("flagDefinitions"));
+            assert.ok(visible.includes("cleanup") && visible.includes("conflicts") && visible.includes("managementMore"));
+            for (const [type, tip] of [["cleanup", lang.flashcardCleanupScanTip], ["conflicts", lang.flashcardConflictTip]]) {
+                const action = buttons.find(([, buttonType]) => buttonType === type)[0];
+                assert.ok(action.includes(`title="${escapeAttr(tip)}"`));
+                assert.ok(action.includes(`aria-description="${escapeAttr(tip)}"`));
+            }
             assert.equal(visible.includes("saveReviewSet"), !reviewSetID);
             assert.equal(visible.includes("scopePolicy"), !!policyScope);
             assert.ok(!visible.includes("batchMenu"));
-            assert.ok(html.indexOf('data-type="flagDefinitions"') < html.indexOf('data-type="batchMenu"'));
+            assert.doesNotMatch(html, /flagDefinitions|tagDefinitions/);
             assert.doesNotMatch(html, /data-type="batchApply"/);
-            assert.doesNotMatch(html, /managementMore|managementTab/);
+            assert.doesNotMatch(html, /managementTab/);
         }
     }
     assert.match(source, /if \(owner\.filterKey && !isMobile\(\)\)[\s\S]*?header\.insertAdjacentHTML\("afterend", [\s\S]*?data-type="managementTab"[^>]*aria-label="\$\{escapeAttr\(lang\.openInNewTab\)\}"[^>]*>\s*<svg/);
     const aside = source.indexOf('<aside class="card__manage-sidebar">');
     const sidebar = source.slice(aside, source.indexOf("</aside>", aside));
-    assert.deepEqual([...sidebar.matchAll(/\$\{section\("([^"]+)"/g)].map(match => match[1]), ["flags", "decks", "status", "tags"]);
+    assert.deepEqual([...sidebar.matchAll(/\$\{section\("([^"]+)"/g)].map(match => match[1]), ["decks", "status", "flags", "tags"]);
+    assert.match(sidebar, /section\("flags"[\s\S]*?type: "flagDefinitions"/);
+    assert.match(sidebar, /section\("tags"[^\n]*type: "tagDefinitions"/);
 });
 
-test("status shortcuts keep their query values and form three rows on desktop and mobile", {
+test("status shortcuts form matching count rows on desktop and a two-column grid on mobile", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
@@ -292,7 +299,7 @@ test("status shortcuts keep their query values and form three rows on desktop an
     const languages = JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"));
     const buttons = runInNewContext(transpileModule(script + '\nmanagementStateShortcuts({reviewState: "review", suspended: "true"});', {
         compilerOptions: {target: ScriptTarget.ES2021},
-    }).outputText, {window: {siyuan: {languages}}, escapeHtml});
+    }).outputText, {window: {siyuan: {languages}}, escapeAttr, escapeHtml, FLASHCARD_LEECH_TAG_ID: "leech"});
     const styles = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (data, desktopCSS) => {
         const style = document.head.appendChild(document.createElement("style"));
@@ -301,18 +308,31 @@ test("status shortcuts keep their query values and form three rows on desktop an
         view.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar"><div data-section-panel="status">' +
             '<div class="card__manage-statuses">' + data.buttons + "</div></div></aside></div>";
         const buttons = Array.from(view.querySelectorAll("button"));
-        for (const width of [1180, 375]) {
+        buttons.forEach(button => button.querySelector("small").textContent = "≥1,234");
+        for (const width of [1180, 375, 320]) {
             style.textContent = width < 720 ? data.mobileCSS : desktopCSS;
             view.style.width = width + "px";
+            const columns = width < 720 ? 2 : 1;
             const rects = buttons.map(button => button.getBoundingClientRect());
             for (const [i, rect] of rects.entries()) {
-                if (!rect.width || !rect.height || rect.top !== rects[i - i % 3].top || rect.left !== rects[i % 3].left ||
-                    i >= 3 && rect.top < rects[i - 3].bottom || buttons[i].scrollWidth > buttons[i].clientWidth + 1) {
+                const count = buttons[i].querySelector("small").getBoundingClientRect();
+                const firstCount = buttons[i % columns].querySelector("small").getBoundingClientRect();
+                if (!rect.width || !rect.height || rect.top !== rects[i - i % columns].top || rect.left !== rects[i % columns].left ||
+                    i >= columns && rect.top < rects[i - columns].bottom || buttons[i].scrollWidth > buttons[i].clientWidth + 1 ||
+                    Math.abs(count.right - firstCount.right) > 1 || count.right > rect.right) {
                     throw new Error("Misaligned status at width " + width + ", index " + i);
                 }
             }
         }
-        return JSON.stringify(buttons.map(button => [button.textContent, button.dataset.filterKey,
+        style.textContent = desktopCSS;
+        view.style.width = "1180px";
+        document.documentElement.dataset.uiDensity = "compact";
+        const compact = buttons.slice(0, 4).map(button => button.getBoundingClientRect());
+        if (compact[0].top !== compact[2].top || compact[3].top <= compact[0].top ||
+            compact[0].left !== compact[3].left || buttons[0].querySelector("small").getBoundingClientRect().width) {
+            throw new Error("Compact status shortcuts should form three columns without counts");
+        }
+        return JSON.stringify(buttons.map(button => [button.querySelector("span").textContent, button.dataset.filterKey,
             button.dataset.filterValue, button.getAttribute("aria-pressed")]));
     }, {buttons, mobileCSS: styles("mobile")}, styles("base"));
     assert.deepEqual(JSON.parse(result.trim()), [
@@ -320,6 +340,24 @@ test("status shortcuts keep their query values and form three rows on desktop an
         ["学习", "reviewState", "learning", "false"], ["重学", "reviewState", "relearning", "false"], ["疑难", "leech", "true", "false"],
         ["待编辑", "editLater", "true", "false"], ["已暂停", "suspended", "true", "true"], ["已搁置", "buried", "true", "false"],
     ]);
+});
+
+test("sidebar counts accumulate across pages and match independent status and effective tag filters", () => {
+    const counts = new Map<string, number>();
+    countFlashcardManagementPage(counts, [{card: {flag: 3, editLater: {}},
+        reviewState: {state: "review", suspended: true, buriedUntil: 23},
+        effectiveTagIDs: ["tag-a", "tag-a", "leech"]}], 20);
+    countFlashcardManagementPage(counts, [{card: {flag: 0},
+        reviewState: {state: "new", suspended: false, buriedUntil: 20}, effectiveTagIDs: ["tag-a", "tag-b"]}], 20);
+    assert.equal(counts.get("status:all"), 2);
+    for (const state of ["review", "new", "suspended", "buried", "editLater"]) {
+        assert.equal(counts.get("status:" + state), 1);
+    }
+    assert.equal(counts.get("flag:0"), 1);
+    assert.equal(counts.get("flag:3"), 1);
+    assert.equal(counts.get("tag:tag-a"), 2);
+    assert.equal(counts.get("tag:tag-b"), 1);
+    assert.equal(counts.get("tag:leech"), 1);
 });
 
 
@@ -473,7 +511,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     }
     assert.doesNotMatch(renderHeader(true, undefined, columns), /data-type="sortColumn"/);
     const sortableHeader = renderHeader(false, sort, columns);
-    assert.match(sortableHeader, /data-sort-key="due"[^>]*aria-pressed="true"[^>]*>Due<svg aria-hidden="true"/);
+    assert.match(sortableHeader, /data-sort-key="due"[^>]*aria-pressed="true"[^>]*><span>Due<\/span><svg aria-hidden="true"/);
     assert.doesNotMatch(sortableHeader, /b3-button--wrap/);
 });
 
@@ -550,7 +588,22 @@ test("management gallery reserves its footer and the table keeps status badges i
             }
         }
         management.dataset.cardLayout = "table";
-        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px repeat(5, 64px) 72px");
+        management.style.width = "380px";
+        style.textContent = data.mobileCSS;
+        for (const fontSize of ["", "24px"]) {
+            row.style.fontSize = fontSize;
+            const checkbox = bounds('[data-type="selectCard"]');
+            const prompt = bounds("[data-card-front]");
+            const answer = bounds("[data-card-back]");
+            if (Math.abs((checkbox.top + checkbox.bottom - prompt.top - prompt.bottom) / 2) > 1 ||
+                !answer.height || answer.top < prompt.bottom) {
+                throw new Error("Narrow table checkbox is not centered on the prompt");
+            }
+        }
+        row.style.fontSize = "";
+        management.style.width = "1280px";
+        style.textContent = desktopCSS;
+        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px 98px repeat(4, 64px) 72px");
         ["flag", "front", "status", "due", "kind", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
             management.style.setProperty("--flashcard-column-" + key, String(i + 2)));
         management.style.setProperty("--flashcard-management-width", "820px");
@@ -573,9 +626,10 @@ test("management gallery reserves its footer and the table keeps status badges i
             range.selectNodeContents(node);
             return range.getBoundingClientRect().right;
         };
-        if (Math.abs(edge(header.querySelector('[data-sort-key="reps"]').firstChild) -
-            edge(row.querySelector('[data-management-cell="reps"]').firstChild)) > 1) {
-            throw new Error("Sort indicator displaces the numeric header");
+        const reps = header.querySelector('[data-sort-key="reps"] > span');
+        const value = row.querySelector('[data-management-cell="reps"]').firstChild;
+        if (reps.scrollWidth > reps.clientWidth || Math.abs(edge(reps) - edge(value)) > 1) {
+            throw new Error(`Misaligned numeric header: label ${edge(reps)}, value ${edge(value)}, width ${reps.clientWidth}/${reps.scrollWidth}`);
         }
         return "Layout verified";
     }, {header, rows, mobileCSS: styles("mobile")}, styles("base"));

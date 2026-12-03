@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "比較發生衝突的閃卡資料，選擇要保留的版本",
+	"flashcardTagSettings": "標籤設定",
 	"syncManualPreview": "本機 ${local} 個檔案，雲端 ${cloud} 個檔案。上傳將傳送 ${upload} 個檔案。下載預計覆寫 ${overwrite} 個、刪除 ${remove} 個本機檔案",
 	"flashcardRemoveSourceTip": "移除後，此卡源產生的所有卡片都會退出複習。還原卡源後，卡片會沿用原有的複習紀錄和排程",
 	"flashcardReviewSuspend": "暫停",

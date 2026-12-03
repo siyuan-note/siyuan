@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "Porównaj sprzeczne wersje fiszek i wybierz wersję do zachowania",
+	"flashcardTagSettings": "Ustawienia tagów",
 	"syncManualPreview": "Lokalnie: ${local} plików. W chmurze: ${cloud} plików. Przesłanych zostanie ${upload} plików. Pobranie prawdopodobnie nadpisze ${overwrite} plików lokalnych i usunie ${remove}",
 	"flashcardRemoveSourceTip": "Usunięcie tego źródła wyłącza z powtórek wszystkie utworzone z niego karty. Po przywróceniu źródła karty zachowują historię i harmonogram powtórek",
 	"flashcardReviewSuspend": "Wstrzymaj",

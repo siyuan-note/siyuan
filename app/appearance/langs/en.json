@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "Compare conflicting flashcard versions and choose which to keep",
+	"flashcardTagSettings": "Tag settings",
 	"syncManualPreview": "Local: ${local} files. Cloud: ${cloud} files. Upload will send ${upload} files. Download is expected to overwrite ${overwrite} local files and delete ${remove}",
 	"flashcardRemoveSourceTip": "Removing this source takes all cards it generated out of review. Restoring the source preserves their review history and schedule",
 	"flashcardReviewSuspend": "Suspend",

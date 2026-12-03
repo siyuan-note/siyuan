@@ -2065,7 +2065,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. Open Spaced Repetition from the main menu or its shortcut to continue an unfinished review in the current workspace or start a new round if none is available. On desktop, right-click the flashcard icon on the toolbar to review all cards, choose decks, or open cards marked Edit later. Use Preferred deck in the same menu to choose the deck started by a left-click. A left-click opens the deck picker when no preferred deck is available. To resume an interrupted review, choose Resume last review in the deck picker, toolbar menu, or card management. The workspace restores the previous queue and progress and checks whether each card is still available. Open in New Tab keeps card management or statistics open while you switch documents. In card management, the Open in New Tab icon is at the top right. Use the toolbar to check for invalid flashcards, view conflicts, or rename flags in Flag settings."
+					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. Open Spaced Repetition from the main menu or its shortcut to continue an unfinished review in the current workspace or start a new round if none is available. On desktop, right-click the flashcard icon on the toolbar to review all cards, choose decks, or open cards marked Edit later. Use Preferred deck in the same menu to choose the deck started by a left-click. A left-click opens the deck picker when no preferred deck is available. To resume an interrupted review, choose Resume last review in the deck picker, toolbar menu, or card management. The workspace restores the previous queue and progress and checks whether each card is still available. Open in New Tab keeps card management or statistics open while you switch documents. In card management, the Open in New Tab icon is at the top right. Use the toolbar to check for invalid flashcards or view conflicts. On narrow screens, these actions are under More. Use the settings buttons beside the Flags and Tags headings to rename flags or create, rename, and move flashcard tags."
 				}
 			]
 		},
@@ -2116,7 +2116,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deck counts show the number of cards in each deck. Flag counts reflect the loaded results; ≥ indicates that more results are available. The list shows the prompt and answer in one column. Open card details to see the parent block. On a narrow screen, tap a filter heading to expand it. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
+					"Data": "Deck counts show the number of cards in each deck. Status, flag, and tag counts reflect the loaded results. The ≥ sign indicates that more results are available. The list shows the prompt and answer in one column. Open card details to see the parent block. Compact mode arranges status and flag filters in columns on desktop. On a narrow screen, tap a filter heading to expand it and collapse the previous group. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
 				},
 				{
 					"Type": "NodeTextMark",

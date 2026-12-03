@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "比较发生冲突的闪卡数据，选择要保留的版本",
+	"flashcardTagSettings": "标签设置",
 	"syncManualPreview": "本地 ${local} 个文件，云端 ${cloud} 个文件。上传将发送 ${upload} 个文件。下载预计覆盖 ${overwrite} 个、删除 ${remove} 个本地文件",
 	"flashcardRemoveSourceTip": "移除后，此卡源生成的所有卡片都将退出复习。恢复卡源后，卡片将沿用原有的复习记录和排期",
 	"flashcardReviewSuspend": "暂停",

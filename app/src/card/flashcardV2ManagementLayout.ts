@@ -6,7 +6,7 @@ export const flashcardManagementColumns = [
     {key: "status", label: "cardStatus", width: 110, min: 62},
     {key: "due", label: "flashcardDueCard", width: 86, min: 60, sortable: true},
     {key: "kind", label: "type", width: 100, min: 60},
-    {key: "reps", label: "flashcardReviews", width: 58, min: 50, sortable: true},
+    {key: "reps", label: "flashcardReviews", width: 98, min: 94, sortable: true},
     {key: "interval", label: "flashcardInterval", width: 58, min: 48, sortable: true},
     {key: "difficulty", label: "flashcardDifficulty", width: 65, min: 50, sortable: true},
     {key: "stability", label: "flashcardStability", width: 66, min: 54, sortable: true},
@@ -158,11 +158,30 @@ export const renderFlashcardManagementTagTree = (tags: {id: string; name: string
     const render = (nodes: typeof tags): string => nodes.map(({id, name}) => {
         if (rendered.has(id)) { return ""; }
         rendered.add(id);
-        const button = `<button type="button" class="b3-button b3-button--text card__manage-tag" data-type="managementTagChoice" data-tag-id="${escapeAttr(id)}" aria-pressed="${active.has(id)}">${escapeHtml(name)}</button>`;
+        const button = `<button type="button" class="b3-button b3-button--text card__manage-tag" data-type="managementTagChoice" data-tag-id="${escapeAttr(id)}" aria-pressed="${active.has(id)}" title="${escapeAttr(name)}"><span>${escapeHtml(name)}</span><small data-sidebar-count="tag:${escapeAttr(id)}"></small></button>`;
         const nested = render(children.get(id) ?? []);
         return nested ? `<li class="card__manage-tag-branch">${button}<details data-management-tag="${escapeAttr(id)}"${expanded.has(id) || ancestors.has(id) ? " open" : ""}><summary aria-label="${escapeAttr(name)}"></summary><ul>${nested}</ul></details></li>` : `<li>${button}</li>`;
     }).join("");
     const roots = render(children.get("") ?? []);
     const detached = render(tags.filter(tag => !rendered.has(tag.id)));
     return `<ul class="card__manage-tag-tree" aria-label="${escapeAttr(label)}">${roots}${detached}</ul>`;
+};
+
+export const countFlashcardManagementPage = (counts: Map<string, number>, cards: ReadonlyArray<{
+    card: {flag: number; editLater?: unknown};
+    reviewState: {state: string; suspended: boolean; buriedUntil?: number};
+    effectiveTagIDs: string[];
+}>, now: number) => {
+    const increment = (key: string) => counts.set(key, (counts.get(key) ?? 0) + 1);
+    for (const {card, reviewState, effectiveTagIDs} of cards) {
+        increment("status:all");
+        increment("status:" + reviewState.state);
+        increment("flag:" + (card.flag || 0));
+        if (card.editLater) { increment("status:editLater"); }
+        if (reviewState.suspended) { increment("status:suspended"); }
+        if (reviewState.buriedUntil > now) { increment("status:buried"); }
+        for (const tag of new Set(effectiveTagIDs)) {
+            increment("tag:" + tag);
+        }
+    }
 };

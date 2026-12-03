@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "השוו בין גרסאות מתנגשות של כרטיסיות ובחרו איזו מהן לשמור",
+	"flashcardTagSettings": "הגדרות תגיות",
 	"syncManualPreview": "מקומי: ${local} קבצים. בענן: ${cloud} קבצים. בהעלאה יישלחו ${upload} קבצים. ההורדה צפויה להחליף ${overwrite} קבצים מקומיים ולמחוק ${remove}",
 	"flashcardRemoveSourceTip": "הסרת המקור מוציאה מחזרה את כל הכרטיסים שנוצרו ממנו. שחזור המקור שומר על היסטוריית החזרות ועל לוח הזמנים של הכרטיסים",
 	"flashcardReviewSuspend": "השהיה",

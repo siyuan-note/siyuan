@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "Porovnajte konfliktné verzie kartičiek a vyberte verziu, ktorú chcete ponechať",
+	"flashcardTagSettings": "Nastavenia štítkov",
 	"syncManualPreview": "Lokálne: ${local} súborov. V cloude: ${cloud} súborov. Odoslaním sa prenesie ${upload} súborov. Pri sťahovaní sa predpokladá prepísanie ${overwrite} a odstránenie ${remove} lokálnych súborov",
 	"flashcardRemoveSourceTip": "Odstránením tohto zdroja sa všetky karty, ktoré z neho vznikli, vyradia z opakovania. Po obnovení zdroja si karty zachovajú históriu aj plán opakovania",
 	"flashcardReviewSuspend": "Pozastaviť",

@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "So sánh các phiên bản thẻ ghi nhớ bị xung đột và chọn phiên bản cần giữ",
+	"flashcardTagSettings": "Cài đặt thẻ",
 	"syncManualPreview": "Trên thiết bị: ${local} tệp. Trên đám mây: ${cloud} tệp. Tải lên sẽ gửi ${upload} tệp. Tải xuống dự kiến ghi đè ${overwrite} tệp và xóa ${remove} tệp trên thiết bị",
 	"flashcardRemoveSourceTip": "Khi xóa nguồn thẻ này, tất cả thẻ được tạo từ nguồn sẽ được đưa ra khỏi danh sách ôn tập. Khi khôi phục nguồn, các thẻ vẫn giữ lịch sử và lịch ôn tập",
 	"flashcardReviewSuspend": "Tạm dừng",

@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "Comparez les versions en conflit des cartes mémoire et choisissez celle à conserver",
+	"flashcardTagSettings": "Paramètres des étiquettes",
 	"syncManualPreview": "Fichiers locaux : ${local}. Fichiers dans le cloud : ${cloud}. L’envoi transférera ${upload} fichiers. Le téléchargement devrait écraser ${overwrite} fichiers locaux et en supprimer ${remove}",
 	"flashcardRemoveSourceTip": "Retirer cette source exclut de la révision toutes les cartes qu’elle a générées. Une fois la source restaurée, les cartes conservent leur historique et leur calendrier de révision",
 	"flashcardReviewSuspend": "Suspendre",

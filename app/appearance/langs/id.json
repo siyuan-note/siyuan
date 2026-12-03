@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "Bandingkan versi kartu belajar yang berkonflik dan pilih versi yang akan disimpan",
+	"flashcardTagSettings": "Pengaturan tag",
 	"syncManualPreview": "Lokal: ${local} berkas. Cloud: ${cloud} berkas. Pengunggahan akan mengirim ${upload} berkas. Pengunduhan diperkirakan menimpa ${overwrite} berkas lokal dan menghapus ${remove}",
 	"flashcardRemoveSourceTip": "Menghapus sumber ini akan mengeluarkan semua kartu yang dihasilkannya dari sesi ulasan. Saat sumber dipulihkan, riwayat dan jadwal ulasan kartu tetap tersimpan",
 	"flashcardReviewSuspend": "Tangguhkan",

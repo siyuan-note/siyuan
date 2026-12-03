@@ -1,4 +1,6 @@
 {
+	"flashcardConflictTip": "競合しているフラッシュカードのバージョンを比較し、残すバージョンを選びます",
+	"flashcardTagSettings": "タグ設定",
 	"syncManualPreview": "ローカルに ${local} ファイル、クラウドに ${cloud} ファイルあります。アップロードでは ${upload} ファイルを送信します。ダウンロードではローカルの ${overwrite} ファイルを上書きし、${remove} ファイルを削除する見込みです",
 	"flashcardRemoveSourceTip": "このカードソースを削除すると、そこから生成されたすべてのカードが復習の対象から外れます。ソースを復元すると、元の復習履歴とスケジュールが引き継がれます",
 	"flashcardReviewSuspend": "一時停止",

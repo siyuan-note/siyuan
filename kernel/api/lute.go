@@ -40,8 +40,10 @@ var copyStdMarkdown = contractHandler(apicontract.CopyStdMarkdown, func(c *gin.C
 	avPublishFilter := model.NewAVExportPublishFilter(c)
 	var publishAccess model.PublishAccess
 	var accessChecker model.EmbedBlockAccessChecker
+	var blockPublishAccess *model.BlockDOMPublishAccess
 	if isReadOnlyRole {
 		publishAccess = model.GetPublishAccess()
+		blockPublishAccess = model.NewBlockDOMPublishAccess(c, "")
 		accessChecker = func(blockID string) bool {
 			return model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, blockID)
 		}
@@ -54,6 +56,7 @@ var copyStdMarkdown = contractHandler(apicontract.CopyStdMarkdown, func(c *gin.C
 			ImgTag:                     imgTag,
 			AVPublishFilter:            avPublishFilter,
 			AccessCheckers:             []model.EmbedBlockAccessChecker{accessChecker},
+			BlockPublishAccess:         blockPublishAccess,
 		},
 	})
 	if isReadOnlyRole {

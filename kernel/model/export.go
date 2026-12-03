@@ -2303,6 +2303,13 @@ func processPDFLinkEmbedAssets(pdfCtx *model.Context, assetDests []string, boxID
 func ExportStdMarkdown(id string, opts *ExportOptions) string {
 	config := resolveExportOptions(opts)
 	formatOpts := exportRenderOptions(opts)
+	access := formatOpts.BlockPublishAccess
+	if access != nil {
+		if !access.allowsRoot(id) || !access.allowsID(id) {
+			return ""
+		}
+		config.InlineMemo = false
+	}
 
 	var ret string
 	if exportErr := withExportReadLockByBlockID(id, func() error {
@@ -2312,7 +2319,17 @@ func ExportStdMarkdown(id string, opts *ExportOptions) string {
 			return nil
 		}
 
-		tree := prepareExportTree(bt)
+		tree, err := filesys.LoadTree(bt.BoxID, bt.Path, NewLute())
+		if err != nil {
+			return err
+		}
+		if access != nil {
+			filterPublishMarkdownBlocks(tree.Root, access.allowsID)
+			if "d" != bt.Type && treenode.GetNodeInTree(tree, bt.ID) == nil {
+				return nil
+			}
+		}
+		tree = selectExportTree(tree, bt)
 		cloudAssetsBase := ""
 		if IsSubscriber() {
 			cloudAssetsBase = util.GetCloudAssetsServer() + Conf.GetUser().UserId + "/"
@@ -2364,6 +2381,31 @@ func ExportStdMarkdown(id string, opts *ExportOptions) string {
 		return ""
 	}
 	return ret
+}
+
+func filterPublishMarkdownBlocks(parent *ast.Node, allowsID func(string) bool) {
+	for node := parent.FirstChild; node != nil; {
+		next := node.Next
+		if node.IsBlock() && !allowsID(node.ID) {
+			if node.Type == ast.NodeHeading {
+				children := treenode.HeadingChildren(node)
+				if len(children) > 0 {
+					next = children[len(children)-1].Next
+				}
+			}
+			if next != nil && next.Type == ast.NodeKramdownBlockIAL {
+				next = next.Next
+			}
+			for node != next {
+				following := node.Next
+				node.Unlink()
+				node = following
+			}
+		} else {
+			filterPublishMarkdownBlocks(node, allowsID)
+		}
+		node = next
+	}
 }
 
 // ExportOptions 为单次导出提供的临时选项，缺省字段（nil）使用全局 Conf.Export 的值。

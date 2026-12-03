@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "苦手カードとしてマークしました",
+	"flashcardLeechSuspended": "苦手カードを自動で一時停止しました",
+	"flashcardLeechTaggedSuspended": "苦手カードとしてマークし、一時停止しました",
+	"flashcardLeechEditSuspendedTip": "後で編集に追加しても一時停止は続きます",
+	"flashcardPendingEditsCount": "編集待ち (${count})",
 	"flashcardMarkReview": "復習方法を変更",
 	"flashcardMarksTogether": "すべてのマークを一緒に表示",
 	"flashcardMarksIndividually": "マークを個別に復習",

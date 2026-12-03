@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Oznaczono jako trudną kartę",
+	"flashcardLeechSuspended": "Trudna karta została automatycznie wstrzymana",
+	"flashcardLeechTaggedSuspended": "Oznaczono i wstrzymano trudną kartę",
+	"flashcardLeechEditSuspendedTip": "Edycja później pozostawia kartę wstrzymaną",
+	"flashcardPendingEditsCount": "Oczekujące edycje (${count})",
 	"flashcardMarkReview": "Zmień sposób powtarzania",
 	"flashcardMarksTogether": "Odsłoń wszystkie zaznaczenia razem",
 	"flashcardMarksIndividually": "Powtarzaj każde zaznaczenie osobno",

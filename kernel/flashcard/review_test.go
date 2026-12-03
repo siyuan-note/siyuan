@@ -223,6 +223,64 @@ func TestReviewCardAddsStableLeechTagAtThreshold(t *testing.T) {
 	}
 }
 
+func TestReviewLeechSuspendOnlyOnAgain(t *testing.T) {
+	for _, action := range []string{"suspend", "tagAndSuspend"} {
+		t.Run(action, func(t *testing.T) {
+			ctx := context.Background()
+			store := newGenerationTestStore(t, ctx)
+			defer store.Close()
+			const createdAt = int64(1786431600000)
+			preset := testSchedulerPreset("preset-leech-suspend", false, false)
+			preset.LeechAction = action
+			source := testGenerationSource("source-leech-suspend", "schema-leech-suspend", "qa", json.RawMessage(`{}`))
+			source.DefaultPresetID = preset.ID
+			template := testGenerationTemplate("template-leech-suspend", source.SchemaID, GenerationStatic, "front", true)
+			applyGenerationEntities(t, ctx, store, "setup-leech-suspend", createdAt,
+				testGenerationSchema(source.SchemaID, []string{template.ID}), template, source, preset)
+			if _, err := store.ReconcileSourceCards(ctx, "reconcile-leech-suspend", source.ID, createdAt); err != nil {
+				t.Fatal(err)
+			}
+			cardID := GeneratedCardID(source.ID, template.ID, "front")
+			current, found, err := store.Projection().CurrentEntity(ctx, EntityReviewState, cardID)
+			if err != nil || !found {
+				t.Fatalf("review state: %v, %v", found, err)
+			}
+			state := ReviewState{CardID: cardID, ReviewStateSnapshot: ReviewStateSnapshot{
+				State: "review", Due: createdAt, LastReview: createdAt - 86400000, Stability: 10, Difficulty: 5,
+				ScheduledDays: 10, Reps: 10, Lapses: 7,
+				StateRevisionID: OperationRevisionID("seed-leech", EntityReviewState, cardID),
+			}}
+			if _, err = store.MutateEntities(ctx, "seed-leech", []EntityMutation{{
+				EntityType: EntityReviewState, EntityID: cardID, ExpectedRevisionID: current.RevisionID,
+				UpdatedAt: createdAt + 1, Payload: mustRawJSON(t, state),
+			}}); err != nil {
+				t.Fatal(err)
+			}
+			first, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review-leech-again", CardID: cardID, Rating: ReviewAgain,
+				ReviewedAt: createdAt + 60000, ReviewMode: "normal"})
+			if err != nil || first.AfterState == nil || !first.AfterState.Suspended || first.LeechTagged != (action == "tagAndSuspend") {
+				t.Fatalf("leech action: %+v, %v", first, err)
+			}
+			resumed, err := store.ManageCards(ctx, CardManagementRequest{OperationID: "resume-leech", CardIDs: []string{cardID},
+				Action: CardActionResume, ChangedAt: createdAt + 60001,
+				ExpectedStateRevisions: map[string]string{cardID: first.AfterState.StateRevisionID}})
+			if err != nil || resumed.States[cardID].Due != first.AfterState.Due ||
+				resumed.States[cardID].LastReview != first.AfterState.LastReview || resumed.States[cardID].Suspended {
+				t.Fatalf("resume did not preserve the review: %+v, %v", resumed, err)
+			}
+			for i, rating := range []ReviewRating{ReviewHard, ReviewGood, ReviewEasy} {
+				previous := resumed.States[cardID].ReviewStateSnapshot
+				result, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review-leech-" + string(rating),
+					CardID: cardID, Rating: rating, ReviewedAt: max(previous.Due, createdAt+60002+int64(i)), ReviewMode: "normal"})
+				if err != nil || result.AfterState == nil || result.AfterState.Suspended || result.LeechTagged {
+					t.Fatalf("successful rating %s suspended a resumed leech: %+v, %v", rating, result, err)
+				}
+				resumed.States[cardID] = ReviewState{CardID: cardID, ReviewStateSnapshot: *result.AfterState}
+			}
+		})
+	}
+}
+
 func TestNormalReviewRejectsMissingSiblingDayBoundary(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

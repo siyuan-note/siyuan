@@ -10,6 +10,7 @@ import {Protyle} from "../protyle";
 import {hasAVEditorSession} from "../protyle/render/av/editorSession";
 import {registerEditorSave} from "../protyle/util/editorSave";
 import type {IFlashcardV2RenderModel, IFlashcardV2SourceReference} from "./flashcardV2Render";
+import {bindFlashcardV2EditorSaveKey} from "./flashcardV2Form";
 
 export const flashcardV2InlineSource = (model: IFlashcardV2RenderModel, frontReferences: IFlashcardV2SourceReference[],
                                        front: HTMLElement, sourceID: string) => {
@@ -101,6 +102,7 @@ export const openFlashcardV2InlineEditor = (options: {
     const unregister = options.registerEditor?.(editor);
     const save = options.mobile ? undefined : registerEditorSave(editor.protyle);
     const isCurrent = () => inlineEditors.get(surface) === inlineEditor;
+    const releaseSaveKey = bindFlashcardV2EditorSaveKey(surface, () => { void inlineEditor.close(true); });
     let closing: Promise<boolean> | undefined;
     const inlineEditor: IFlashcardV2InlineEditor = {
         close(resume) {
@@ -143,6 +145,7 @@ export const openFlashcardV2InlineEditor = (options: {
         },
         destroy() {
             inlineEditors.delete(surface);
+            releaseSaveKey();
             save?.dispose();
             unregister?.();
             resumeButton.onclick = null;

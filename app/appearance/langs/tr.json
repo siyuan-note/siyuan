@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Zor kart olarak işaretlendi",
+	"flashcardLeechSuspended": "Zor kart otomatik olarak askıya alındı",
+	"flashcardLeechTaggedSuspended": "Zor kart olarak işaretlendi ve askıya alındı",
+	"flashcardLeechEditSuspendedTip": "Daha sonra düzenlemek kartı askıda bırakır",
+	"flashcardPendingEditsCount": "Bekleyen düzenlemeler (${count})",
 	"flashcardMarkReview": "Tekrar biçimini değiştir",
 	"flashcardMarksTogether": "Tüm vurguları birlikte göster",
 	"flashcardMarksIndividually": "Her vurguyu ayrı ayrı tekrarla",

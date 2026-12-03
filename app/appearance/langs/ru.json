@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Карточка отмечена как трудная",
+	"flashcardLeechSuspended": "Трудная карточка автоматически приостановлена",
+	"flashcardLeechTaggedSuspended": "Карточка отмечена как трудная и приостановлена",
+	"flashcardLeechEditSuspendedTip": "Отложенное редактирование сохраняет паузу",
+	"flashcardPendingEditsCount": "Ожидают редактирования (${count})",
 	"flashcardMarkReview": "Изменить способ повторения",
 	"flashcardMarksTogether": "Раскрывать все выделения вместе",
 	"flashcardMarksIndividually": "Повторять каждое выделение отдельно",

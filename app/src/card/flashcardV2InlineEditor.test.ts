@@ -92,6 +92,7 @@ const createFixture = () => {
         "../protyle": {Protyle},
         "../protyle/render/av/editorSession": {hasAVEditorSession: () => openChild},
         "../protyle/util/editorSave": {registerEditorSave: () => ({dispose: () => calls.push("dispose-save")})},
+        "./flashcardV2Form": {bindFlashcardV2EditorSaveKey: () => () => { calls.push("unbind-save-key"); }},
     };
     runInNewContext(source, {
         exports: moduleExports,

@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Ditandai sebagai kartu sulit",
+	"flashcardLeechSuspended": "Kartu sulit ditangguhkan otomatis",
+	"flashcardLeechTaggedSuspended": "Kartu ditandai sulit dan ditangguhkan",
+	"flashcardLeechEditSuspendedTip": "Edit nanti membiarkan kartu tetap ditangguhkan",
+	"flashcardPendingEditsCount": "Edit tertunda (${count})",
 	"flashcardMarkReview": "Ubah cara mengulas",
 	"flashcardMarksTogether": "Tampilkan semua sorotan sekaligus",
 	"flashcardMarksIndividually": "Ulas setiap sorotan secara terpisah",

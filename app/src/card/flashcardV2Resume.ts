@@ -1,5 +1,6 @@
 import {Constants} from "../constants";
 import {setStorageVal} from "../protyle/util/compatibility";
+import {fetchSyncPost} from "../util/fetch";
 import {selectFlashcardV2Queue} from "./flashcardV2Queue";
 import type {IFlashcardV2ReviewSessionOptions} from "./flashcardV2Session";
 
@@ -39,12 +40,20 @@ export const trackOpenFlashcardV2Review = (sessionID: string) => {
     return () => { openSessions.delete(sessionID); };
 };
 
-const writeCheckpoint = (value: IFlashcardV2ReviewResume | null) => {
+const writeCheckpoint = (value?: IFlashcardV2ReviewResume) => {
     const key = Constants.LOCAL_FLASHCARD_RESUME;
-    window.siyuan.storage[key] = value;
+    if (value) {
+        window.siyuan.storage[key] = value;
+    } else {
+        delete window.siyuan.storage[key];
+    }
     checkpointWrite = checkpointWrite.then(async () => {
         if (window.siyuan.storage[key] === value) {
-            await setStorageVal(key, value);
+            if (value) {
+                await setStorageVal(key, value);
+            } else {
+                await fetchSyncPost("/api/storage/removeLocalStorageVals", {keys: [key]});
+            }
         }
     }).catch(error => console.error("Saving flashcard review progress failed", error));
 };
@@ -53,7 +62,7 @@ export const saveFlashcardV2ReviewResume = (value: IFlashcardV2ReviewResume) => 
 
 export const clearFlashcardV2ReviewResume = (sessionID: string) => {
     if (readFlashcardV2ReviewResume()?.sessionID === sessionID) {
-        writeCheckpoint(null);
+        writeCheckpoint();
     }
 };
 

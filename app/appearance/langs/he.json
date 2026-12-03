@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "הכרטיס סומן כקשה",
+	"flashcardLeechSuspended": "הכרטיס הקשה הושהה אוטומטית",
+	"flashcardLeechTaggedSuspended": "הכרטיס סומן כקשה והושהה",
+	"flashcardLeechEditSuspendedTip": "עריכה מאוחר יותר משאירה את הכרטיס מושהה",
+	"flashcardPendingEditsCount": "עריכות ממתינות (${count})",
 	"flashcardMarkReview": "שינוי שיטת החזרה",
 	"flashcardMarksTogether": "חשיפת כל ההדגשות יחד",
 	"flashcardMarksIndividually": "חזרה על כל הדגשה בנפרד",

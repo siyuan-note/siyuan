@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "وُسمت البطاقة بأنها صعبة",
+	"flashcardLeechSuspended": "أُوقفت البطاقة الصعبة تلقائيًا",
+	"flashcardLeechTaggedSuspended": "وُسمت البطاقة بأنها صعبة وأُوقفت",
+	"flashcardLeechEditSuspendedTip": "التحرير لاحقًا لا يستأنف المراجعة",
+	"flashcardPendingEditsCount": "بانتظار التحرير (${count})",
 	"flashcardMarkReview": "تغيير طريقة المراجعة",
 	"flashcardMarksTogether": "كشف جميع المواضع المميزة معًا",
 	"flashcardMarksIndividually": "مراجعة كل موضع مميز على حدة",

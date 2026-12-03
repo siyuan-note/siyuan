@@ -172,7 +172,7 @@ const setup = (readonly = false, deferSheetOpen = false) => {
         "../../dialog": {Dialog: DialogMock},
         "../../dialog/message": {showMessage: (value: string) => messages.push(value)},
         "../../util/escape": {escapeHtml: (value: string) => value.replace(/</g, "&lt;").replace(/>/g, "&gt;")},
-        "../../constants": {Constants: {CB_GET_ALL: "all", CB_GET_CONTEXT: "context"}},
+        "../../constants": {Constants: {CB_GET_ALL: "all", CB_GET_CONTEXT: "context", CB_GET_FOCUS: "focus"}},
         "../../protyle": {Protyle: ProtyleMock},
         "../../protyle/util/editorSave": saveAPI,
         "../../protyle/render/av/editorSession": editorSessionAPI,
@@ -250,16 +250,20 @@ const setup = (readonly = false, deferSheetOpen = false) => {
         disposedBindings: () => disposedBindings};
 };
 
-test("the reference drawer can return to a flashcard after saving without a source editor", async () => {
+test("the reference drawer focuses flashcard content and returns after the bound save action", async () => {
     const fixture = setup();
     let closed = 0;
     let activeCard = true;
+    let save: () => void;
     const opening = fixture.openMobileReferencedBlock({
         app: fixture.source.app, isCurrent: () => activeCard, onClose: () => { closed++; },
+        focusOnOpen: true, bindKeys: (_element, close) => { save = close; },
     }, "card-block");
     fixture.answer(0);
     await opening;
     assert.equal(fixture.editors[0].options.blockId, "card-block");
+    assert.deepEqual(Array.from(fixture.editors[0].options.action), ["all", "focus"]);
+    save();
     await fixture.dialogs[0].close();
     assert.equal(fixture.editors[0].destroyed, 1);
     fixture.finishDestroy();

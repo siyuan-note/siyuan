@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "已標記為疑難卡片",
+	"flashcardLeechSuspended": "已觸發疑難並自動暫停",
+	"flashcardLeechTaggedSuspended": "已標記為疑難卡片並暫停",
+	"flashcardLeechEditSuspendedTip": "標記為稍後編輯後，卡片仍維持暫停",
+	"flashcardPendingEditsCount": "待編輯（${count}）",
 	"flashcardMarkReview": "變更複習方式",
 	"flashcardMarksTogether": "一起揭曉所有標記",
 	"flashcardMarksIndividually": "逐一複習標記",

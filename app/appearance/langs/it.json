@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Scheda segnata come difficile",
+	"flashcardLeechSuspended": "Scheda difficile sospesa automaticamente",
+	"flashcardLeechTaggedSuspended": "Scheda segnata come difficile e sospesa",
+	"flashcardLeechEditSuspendedTip": "Modificare in seguito lascia la scheda sospesa",
+	"flashcardPendingEditsCount": "Modifiche in sospeso (${count})",
 	"flashcardMarkReview": "Cambia modalità di ripasso",
 	"flashcardMarksTogether": "Rivela tutte le evidenziazioni insieme",
 	"flashcardMarksIndividually": "Ripassa ogni evidenziazione separatamente",

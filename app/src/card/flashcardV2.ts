@@ -3654,6 +3654,20 @@ export const openFlashcardV2PendingEdits = () => {
         0, {editLater: "true"}, undefined, false));
 };
 
+export const countFlashcardV2PendingEdits = async (isCurrent: () => boolean) => {
+    const query = flashcardManagementQuery({editLater: "true"}, true);
+    const options = {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true,
+        includePaused: true, includeConflicts: true, limit: 200};
+    const seen = new Set<string>();
+    for (let offset = 0; isCurrent(); offset += options.limit) {
+        const response = await fetchSyncPost("/api/flashcard/queryCards", {query, options: {...options, offset}});
+        if (response.code !== 0 || !isCurrent()) { return; }
+        const cards = response.data.cards;
+        cards.forEach(({card}) => { seen.add(card.id); });
+        if (cards.length < options.limit) { return seen.size; }
+    }
+};
+
 export const openFlashcardV2ManagementByNotebook = (notebookID: string) => {
     ensureFlashcardV2(() => openFlashcardManagement("", window.siyuan.languages.flashcardManageCards, `notebook:${notebookID}`, {notebookID}));
 };

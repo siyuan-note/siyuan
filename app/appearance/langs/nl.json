@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Gemarkeerd als moeilijke kaart",
+	"flashcardLeechSuspended": "Moeilijke kaart automatisch gepauzeerd",
+	"flashcardLeechTaggedSuspended": "Moeilijke kaart gemarkeerd en gepauzeerd",
+	"flashcardLeechEditSuspendedTip": "Later bewerken houdt de kaart gepauzeerd",
+	"flashcardPendingEditsCount": "Openstaande bewerkingen (${count})",
 	"flashcardMarkReview": "Herhaalmodus wijzigen",
 	"flashcardMarksTogether": "Alle markeringen tegelijk tonen",
 	"flashcardMarksIndividually": "Elke markering afzonderlijk herhalen",

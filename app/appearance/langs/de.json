@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Als Problemkarte markiert",
+	"flashcardLeechSuspended": "Problemkarte automatisch pausiert",
+	"flashcardLeechTaggedSuspended": "Problemkarte markiert und pausiert",
+	"flashcardLeechEditSuspendedTip": "Später bearbeiten lässt die Karte pausiert",
+	"flashcardPendingEditsCount": "Ausstehende Bearbeitungen (${count})",
 	"flashcardMarkReview": "Wiederholungsmodus ändern",
 	"flashcardMarksTogether": "Alle Markierungen zusammen aufdecken",
 	"flashcardMarksIndividually": "Jede Markierung einzeln wiederholen",

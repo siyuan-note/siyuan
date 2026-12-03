@@ -62,6 +62,7 @@ export class BlockPanel {
     private canShow: () => boolean;
     private readOnly?: boolean;
     private onClose?: () => void;
+    private focusOnOpen?: boolean;
 
     // x,y 和 targetElement 二选一必传
     constructor(options: {
@@ -75,6 +76,7 @@ export class BlockPanel {
         canShow?: () => boolean,
         readOnly?: boolean,
         onClose?: () => void,
+        focusOnOpen?: boolean,
         backlink?: {blockId: string, rootId: string, notebookId: string},
     }) {
         this.id = genUUID();
@@ -88,6 +90,7 @@ export class BlockPanel {
         this.canShow = options.canShow;
         this.readOnly = options.readOnly;
         this.onClose = options.onClose;
+        this.focusOnOpen = options.focusOnOpen;
 
         this.element = document.createElement("div");
         this.element.classList.add("block__popover");
@@ -473,6 +476,9 @@ export class BlockPanel {
 
             if (loadPlan.useBacklinkContext) {
                 action.push(Constants.CB_GET_BACKLINK);
+            }
+            if (this.focusOnOpen) {
+                action.push(Constants.CB_GET_FOCUS);
             }
             let isInitialRender = true;
             const editor = new Protyle(this.app, editorElement, {

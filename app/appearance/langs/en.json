@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Marked as a leech",
+	"flashcardLeechSuspended": "Leech automatically suspended",
+	"flashcardLeechTaggedSuspended": "Marked as a leech and suspended",
+	"flashcardLeechEditSuspendedTip": "Editing later leaves the card suspended",
+	"flashcardPendingEditsCount": "Pending edits (${count})",
 	"flashcardMarkReview": "Change review mode",
 	"flashcardMarksTogether": "Reveal all marks together",
 	"flashcardMarksIndividually": "Review each mark separately",

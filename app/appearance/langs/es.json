@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Marcada como tarjeta problemática",
+	"flashcardLeechSuspended": "Tarjeta problemática suspendida automáticamente",
+	"flashcardLeechTaggedSuspended": "Tarjeta problemática marcada y suspendida",
+	"flashcardLeechEditSuspendedTip": "Editar más tarde mantiene la tarjeta suspendida",
+	"flashcardPendingEditsCount": "Ediciones pendientes (${count})",
 	"flashcardMarkReview": "Cambiar el modo de repaso",
 	"flashcardMarksTogether": "Revelar todas las marcas juntas",
 	"flashcardMarksIndividually": "Repasar cada marca por separado",

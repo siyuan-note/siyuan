@@ -12,7 +12,7 @@ const breadcrumbGlobals = {
     breadcrumbItemContents: (item: {name: string}) => item.name ?
         `<span class="protyle-breadcrumb__text">${escapeHtml(item.name)}</span>` : "<svg></svg>",
     closeFlashcardPathPanels() {},
-    escapeAriaLabel, escapeAttr,
+    escapeAriaLabel, escapeAttr, escapeHtml,
     window: {siyuan: {config: {editor: {}}, languages: {_kernel: {16: "Document"}}}},
 };
 
@@ -299,7 +299,7 @@ test("review and preview use editor breadcrumbs and open visible entries before 
     assert.doesNotMatch(path.innerHTML, /Obsolete/);
 });
 
-test("a document flashcard keeps its root entry with or without a title and retains its node when revealed", () => {
+test("a document flashcard labels its root even when the breadcrumb response omits its name", () => {
     for (const name of ["Notes <example>", ""]) {
         let writes = 0;
         let html = "";
@@ -309,10 +309,58 @@ test("a document flashcard keeps its root entry with or without a title and reta
                 loaded({data: [{id: "document", type: "NodeDocument", name}]})}, "renderFlashcardV2Context");
         const unlock = render({source: {sourceType: "block"}, template: {}}, "document", [], [], {}, {}, path, () => true);
         assert.match(path.innerHTML, name ? /data-id="document"><span[^>]*>Notes &lt;example/ :
-            /data-id="document" aria-label="Document"><svg>/);
+            /data-id="document"><span[^>]*>Document<\/span>/);
         unlock();
         assert.equal(writes, 1);
     }
+});
+
+test("review breadcrumbs hide unnamed first-leaf duplicates and short answers while retaining named or later-item context", () => {
+    const node = (id: string, type: string, name = "") => ({
+        dataset: {nodeId: id, type}, getAttribute: () => name, contains: () => true,
+    });
+    const contents = {
+        duplicate: [node("duplicate", "NodeListItem"), node("quote", "NodeBlockquote"), node("front", "NodeParagraph")],
+        answerParent: [node("answerParent", "NodeMindmapItem"), node("answer", "NodeParagraph")],
+        named: [node("named", "NodeListItem", "Custom name"), node("front", "NodeParagraph")],
+        later: [node("later", "NodeListItem"), node("earlier", "NodeParagraph"), node("front", "NodeParagraph")],
+    };
+    const entry = (id: string, type: string, name: string) => ({id, type, name});
+    const breadcrumb = [
+        entry("doc", "NodeDocument", "Notebook"), entry("tabs", "NodeTabs", "All tab content"),
+        entry("tab", "NodeTabItem", "Important topic"), entry("duplicate", "NodeListItem", "Image OCR"),
+        entry("answerParent", "NodeMindmapItem", "27"), entry("answer", "NodeParagraph", "27"),
+        entry("named", "NodeListItem", "Custom name"), entry("later", "NodeListItem", "Earlier note"),
+    ];
+    const seen: string[] = [];
+    const path = {innerHTML: ""};
+    const render = loadSurface({
+        ...breadcrumbGlobals, flashcardV2PlainText: (value: string) => value.toLowerCase(),
+        document: {createElement: () => {
+            const template = {innerHTML: ""};
+            return {...template, content: {querySelectorAll: () => contents[template.innerHTML as keyof typeof contents] || []},
+                set innerHTML(value: string) { template.innerHTML = value; }};
+        }},
+        fetchPost: (url: string, request: {id?: string, ids?: string[], excludeTypes?: string[]}, loaded: (data: unknown) => void) => {
+            seen.push(url);
+            if (url.endsWith("Breadcrumb")) {
+                assert.equal(request.id, "front");
+                assert.deepEqual(Array.from(request.excludeTypes), []);
+                loaded({data: breadcrumb});
+            } else {
+                assert.deepEqual(Array.from(request.ids), ["duplicate", "answerParent", "named", "later"]);
+                loaded({data: Object.fromEntries(request.ids.map(id => [id, id]))});
+            }
+        },
+    }, "renderFlashcardV2Context");
+    const unlock = render({source: {sourceType: "qa"}, template: {contextPolicy: {breadcrumb: true, documentTitle: true}}},
+        "front", [{entityID: "answer"}], [], {answer: "27"}, {}, path, () => true);
+    assert.equal(seen.length, 2);
+    assert.match(path.innerHTML, /Important topic[\s\S]*Custom name[\s\S]*Earlier note/);
+    assert.doesNotMatch(path.innerHTML, /All tab content|Image OCR|>27</);
+    unlock();
+    assert.match(path.innerHTML, />27</);
+    assert.doesNotMatch(path.innerHTML, /All tab content|Image OCR/);
 });
 
 test("operable breadcrumb entries use the platform reference surface and reject obsolete anchors", () => {
@@ -413,10 +461,11 @@ test("Escape prioritizes a dialog or source panel before leaving review fullscre
         const toggle = {click: () => { fullscreen = false; results.push("fullscreen"); }, focus: () => results.push("focus")};
         const surface = {closest: (): null => null, classList: {contains: () => false}, querySelector: () => toggle, contains: () => true};
         const querySelector = () => fullscreen ? surface : null;
-        const dialogs: {element: {querySelector: () => typeof surface | null}, destroy: () => void}[] =
-            mode === "dialog" ? [{element: {querySelector}, destroy: () => { results.push("review"); }}] : [];
-        const panels = [{targetElement: {}, element: {getAttribute: () => "false"}, destroy: () => { panels.pop(); results.push("panel"); }}];
-        dialogs.push({element: {querySelector: () => null}, destroy: () => { dialogs.pop(); results.push("popup"); }});
+        const dialogs: {element: {querySelector: () => typeof surface | null, matches: () => boolean}, destroy: () => void}[] =
+            mode === "dialog" ? [{element: {querySelector, matches: () => false}, destroy: () => { results.push("review"); }}] : [];
+        const panels = [{targetElement: {}, element: {getAttribute: () => "false", hasAttribute: () => false},
+            destroy: () => { panels.pop(); results.push("panel"); }}];
+        dialogs.push({element: {querySelector: () => null, matches: () => false}, destroy: () => { dialogs.pop(); results.push("popup"); }});
         const escape = runInNewContext(dispatch, {window: {siyuan: {dialogs, blockPanels: panels}}, document: {querySelector}});
         const event = {repeat: false, preventDefault() {}};
         escape(event);
@@ -426,6 +475,62 @@ test("Escape prioritizes a dialog or source panel before leaving review fullscre
         escape(event);
         assert.deepEqual(results, ["popup", "panel", "fullscreen", "focus", ...(mode === "dialog" ? ["review"] : [])]);
     }
+});
+
+test("Escape exits the active review editor and leaves content-editing keys to the editor", () => {
+    const source = readFileSync("src/boot/globalEvent/keydown.ts", "utf8");
+    const start = source.indexOf("const topDialog = window.siyuan.dialogs");
+    const dispatch = transpileModule("(event => {\n" + source.slice(start, source.indexOf("// remove blockpopover", start)) + "})",
+        {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    for (const editing of ["inline", "panel"]) {
+        const results: string[] = [];
+        const control = {click: () => results.push("inline")};
+        const review = {matches: () => true, contains: () => true,
+            querySelector: () => editing === "inline" ? {querySelector: () => control} : undefined};
+        const dialogs = [{element: review, destroy: () => { results.push("review"); }}];
+        const blockPanels = editing === "panel" ? [{element: {hasAttribute: () => true, contains: () => true},
+            destroy: () => { results.push("panel"); }}] : [];
+        const escape = runInNewContext(dispatch, {window: {siyuan: {dialogs, blockPanels}}, document: {activeElement: {}}});
+        const event = {repeat: false, target: {closest: () => true}, preventDefault() {}};
+        escape(event);
+        assert.deepEqual(results, []);
+        escape({...event, target: {closest: () => false}});
+        assert.deepEqual(results, [editing]);
+    }
+});
+
+test("the save shortcut uses the primary modifier and yields to composition or a child editor", () => {
+    const source = readFileSync("src/card/flashcardV2Form.ts", "utf8");
+    const start = source.indexOf("export const bindFlashcardV2EditorSaveKey =");
+    const code = transpileModule(source.slice(start, source.indexOf("export const createFlashcardV2DisclosureTitle", start))
+        .replace("export const", "const") + "\nbindFlashcardV2EditorSaveKey(element, save);",
+    {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    let eventHandler: (event: object) => void;
+    let saves = 0;
+    let child = false;
+    const element = {
+        addEventListener: (_event: string, listener: typeof eventHandler, capture: boolean) => {
+            assert.equal(capture, true);
+            eventHandler = listener;
+        },
+        removeEventListener: () => { eventHandler = undefined; },
+    };
+    const release = runInNewContext(code, {element, save: () => saves++,
+        window: {siyuan: {}}, document: {querySelector: () => child}});
+    const plain = {key: "Enter", repeat: false, ctrlKey: false, metaKey: false, preventDefault() {}, stopPropagation() {}};
+    eventHandler(plain);
+    eventHandler({...plain, ctrlKey: true, isComposing: true});
+    eventHandler({...plain, ctrlKey: true, keyCode: 229});
+    eventHandler({...plain, ctrlKey: true, shiftKey: true});
+    child = true;
+    eventHandler({...plain, ctrlKey: true});
+    assert.equal(saves, 0);
+    child = false;
+    eventHandler({...plain, ctrlKey: true});
+    eventHandler({...plain, metaKey: true});
+    assert.equal(saves, 2);
+    release();
+    assert.equal(eventHandler, undefined);
 });
 
 test("clicking the review surface dismisses the source editor only after saving", async () => {
@@ -535,6 +640,7 @@ test("real waiting completion chain clears the previous locate target and invali
             closeFlashcardPathPanels() {},
             setReviewActionsEnabled: () => {}, reviewProgress: () => ({}), reviewCounter: {update: () => {}},
             sessionCompletionContent: () => "Completed", weakCards: {cards: (): unknown[] => []},
+            updatePendingEditCount: () => {},
             nextCard: () => assert.fail("not due yet"), Date: {now: () => 1000},
             window: {setInterval: () => 1, siyuan: {languages: {
                 flashcardFinishSession: "Finish", loading: "Loading", flashcardWaitingDue: "Next in ${time}",

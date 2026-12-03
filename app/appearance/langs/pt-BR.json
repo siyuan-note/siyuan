@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Marcado como cartão difícil",
+	"flashcardLeechSuspended": "Cartão difícil suspenso automaticamente",
+	"flashcardLeechTaggedSuspended": "Cartão marcado como difícil e suspenso",
+	"flashcardLeechEditSuspendedTip": "Editar depois mantém o cartão suspenso",
+	"flashcardPendingEditsCount": "Edições pendentes (${count})",
 	"flashcardMarkReview": "Alterar modo de revisão",
 	"flashcardMarksTogether": "Revelar todas as marcações juntas",
 	"flashcardMarksIndividually": "Revisar cada marcação separadamente",

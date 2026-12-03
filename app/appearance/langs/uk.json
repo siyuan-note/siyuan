@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Картку позначено як складну",
+	"flashcardLeechSuspended": "Складну картку автоматично призупинено",
+	"flashcardLeechTaggedSuspended": "Картку позначено як складну та призупинено",
+	"flashcardLeechEditSuspendedTip": "Редагування пізніше залишає картку призупиненою",
+	"flashcardPendingEditsCount": "Очікують редагування (${count})",
 	"flashcardMarkReview": "Змінити спосіб повторення",
 	"flashcardMarksTogether": "Відкривати всі виділення разом",
 	"flashcardMarksIndividually": "Повторювати кожне виділення окремо",

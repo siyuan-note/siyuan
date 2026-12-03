@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Označené ako náročná karta",
+	"flashcardLeechSuspended": "Náročná karta bola automaticky pozastavená",
+	"flashcardLeechTaggedSuspended": "Náročná karta bola označená a pozastavená",
+	"flashcardLeechEditSuspendedTip": "Úprava neskôr ponechá kartu pozastavenú",
+	"flashcardPendingEditsCount": "Čakajúce úpravy (${count})",
 	"flashcardMarkReview": "Zmeniť spôsob opakovania",
 	"flashcardMarksTogether": "Odhaliť všetky zvýraznenia naraz",
 	"flashcardMarksIndividually": "Opakovať každé zvýraznenie samostatne",

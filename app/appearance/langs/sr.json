@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Картица је означена као тешка",
+	"flashcardLeechSuspended": "Тешка картица је аутоматски паузирана",
+	"flashcardLeechTaggedSuspended": "Картица је означена као тешка и паузирана",
+	"flashcardLeechEditSuspendedTip": "Уређивање касније оставља картицу паузираном",
+	"flashcardPendingEditsCount": "Измене на чекању (${count})",
 	"flashcardMarkReview": "Промени начин понављања",
 	"flashcardMarksTogether": "Откриј све ознаке заједно",
 	"flashcardMarksIndividually": "Понављај сваку ознаку засебно",

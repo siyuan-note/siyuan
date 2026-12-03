@@ -164,8 +164,7 @@ func (store *Store) resolveReviewConflictLocked(ctx context.Context, cardID stri
 		if err != nil {
 			return false, errReviewConflictDeferred
 		}
-		if input.LeechThreshold > 0 && int(current.Lapses) >= input.LeechThreshold &&
-			(input.LeechAction == "suspend" || input.LeechAction == "tagAndSuspend") {
+		if suspendLeech(payload.Rating, current.Lapses, preset) {
 			current.Suspended = true
 		}
 		current.StateRevisionID = DeterministicID("review-conflict-step", event.EventID)

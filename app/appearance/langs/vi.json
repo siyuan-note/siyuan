@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "Đã đánh dấu là thẻ khó",
+	"flashcardLeechSuspended": "Đã tự động tạm dừng thẻ khó",
+	"flashcardLeechTaggedSuspended": "Đã đánh dấu và tạm dừng thẻ khó",
+	"flashcardLeechEditSuspendedTip": "Chỉnh sửa sau vẫn giữ thẻ ở trạng thái tạm dừng",
+	"flashcardPendingEditsCount": "Chờ chỉnh sửa (${count})",
 	"flashcardMarkReview": "Đổi cách ôn tập",
 	"flashcardMarksTogether": "Hiện tất cả phần đánh dấu cùng lúc",
 	"flashcardMarksIndividually": "Ôn từng phần đánh dấu riêng",

@@ -1,4 +1,9 @@
 {
+	"flashcardLeechTagged": "ทำเครื่องหมายเป็นการ์ดที่ทบทวนยากแล้ว",
+	"flashcardLeechSuspended": "พักการ์ดที่ทบทวนยากโดยอัตโนมัติแล้ว",
+	"flashcardLeechTaggedSuspended": "ทำเครื่องหมายและพักการ์ดที่ทบทวนยากแล้ว",
+	"flashcardLeechEditSuspendedTip": "การแก้ไขภายหลังจะคงสถานะพักการ์ดไว้",
+	"flashcardPendingEditsCount": "รอแก้ไข (${count})",
 	"flashcardMarkReview": "เปลี่ยนวิธีทบทวน",
 	"flashcardMarksTogether": "เปิดข้อความที่เน้นทั้งหมดพร้อมกัน",
 	"flashcardMarksIndividually": "ทบทวนข้อความที่เน้นทีละจุด",

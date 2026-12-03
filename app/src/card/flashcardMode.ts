@@ -52,8 +52,10 @@ export const revealFlashcardAfterUnfold = (options: {
     return true;
 };
 
+const MARK_SELECTOR = "span[data-type~=\"mark\"]";
+const MARK_CONTINUATION_CLASS = "card__block-mark-continuation";
 const FLASHCARD_ANSWERS: Array<[keyof FlashcardCreationConfig, string, string]> = [
-    ["mark", "card__block--hidemark", "span[data-type~=\"mark\"]"],
+    ["mark", "card__block--hidemark", MARK_SELECTOR],
     ["list", "card__block--hideli", ".list[custom-riff-decks] .li > .list, .li[custom-riff-decks] > .list, " +
         "[data-flashcard-block-card] > .list .li > .list, [data-flashcard-block-card] > .li > .list"],
     ["superBlock", "card__block--hidesb", ":scope > .sb[custom-riff-decks] > div:nth-of-type(n+2):not(.protyle-attr), " +
@@ -86,11 +88,21 @@ export const shouldShowFlashcardRatingsImmediately = (hasProgressiveReveal: bool
     hasRenderedAnswer: boolean) => !hasProgressiveReveal && !hasInternalAnswer && !hasRenderedAnswer;
 
 export const showFlashcardAnswer = (element: Element) => {
+    if (element.classList.contains("card__block--hidemark")) {
+        element.querySelectorAll(`.${MARK_CONTINUATION_CLASS}`).forEach(mark => mark.classList.remove(MARK_CONTINUATION_CLASS));
+    }
     element.classList.remove(...FLASHCARD_HIDE_CLASSES);
 };
 
 export const hideFlashcardAnswer = (element: Element, config: FlashcardCreationConfig) => {
     showFlashcardAnswer(element);
+    if (config.mark) {
+        element.querySelectorAll(MARK_SELECTOR).forEach(mark => {
+            if (mark.previousSibling === mark.previousElementSibling && mark.previousElementSibling?.matches(MARK_SELECTOR)) {
+                mark.classList.add(MARK_CONTINUATION_CLASS);
+            }
+        });
+    }
     FLASHCARD_ANSWERS.forEach(([key, className]) => {
         if (config[key]) {
             element.classList.add(className);

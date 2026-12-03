@@ -248,6 +248,10 @@
         font-size: initial;
         font-weight: bold;
       }
+
+      &.card__block-mark-continuation::before {
+        content: none;
+      }
     }
 
     &--hideli .list[custom-riff-decks] .li > .list,

@@ -5,10 +5,10 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {compile} from "sass";
 
-const browserCase = async (source: string, luteSource: string, reviewCSS: string, previewSource: string) => {
+const browserCase = async (source: string, luteSource: string, reviewCSS: string, previewSource: string, modeSource: string) => {
     const check: typeof assert = require("node:assert/strict");
     const insert = (text: string) => require("electron").ipcRenderer.invoke("insert-review-text", text);
     new Function(luteSource)();
@@ -68,6 +68,28 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     const style = document.createElement("style");
     style.textContent = reviewCSS;
     document.head.append(style);
+    const mode = {} as typeof import("./flashcardMode");
+    new Function("exports", modeSource)(mode);
+    const card = document.createElement("div");
+    const lute = Lute.New();
+    lute.SetProtyleWYSIWYG(true);
+    lute.SetMark(true);
+    card.innerHTML = lute.Md2BlockDOM("==Marked $x$ text== and ==another mark==\n\n==Separate paragraph==");
+    document.body.append(card);
+    const marks = [...card.querySelectorAll("span[data-type~=mark]")];
+    check.equal(marks.length, 5);
+    check.ok(marks[1].matches("[data-type~=inline-math]"));
+    const original = card.textContent;
+    const placeholders = () => marks.map(mark => getComputedStyle(mark, "::before").content !== "none");
+    mode.hideFlashcardAnswer(card, {blockquote: false, callout: false, heading: false, list: false, mark: true, superBlock: false});
+    check.deepEqual(placeholders(), [true, false, false, true, true]);
+    check.ok(marks.every(mark => getComputedStyle(mark).fontSize === "0px"));
+    mode.showFlashcardAnswer(card);
+    check.deepEqual(placeholders(), [false, false, false, false, false]);
+    check.equal(card.textContent, original);
+    check.equal(card.querySelector(".card__block-mark-continuation"), null);
+    card.remove();
+
     const layout = document.createElement("div");
     layout.className = "card__block";
     layout.style.cssText = "max-width:230px;font:26px/1.5 sans-serif;--b3-font-size-editor:26px;--b3-theme-primary-lightest:pink";
@@ -111,7 +133,7 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     return "Read-only flashcard surfaces verified";
 };
 
-test("review content stays read-only and previews visible ordinary images", {
+test("review content stays read-only, groups adjacent mark placeholders, and previews visible ordinary images", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -131,7 +153,10 @@ test("review content stays read-only and previews visible ordinary images", {
     const luteSource = readFileSync("stage/protyle/js/lute/lute.min.js", "utf8");
     const reviewCSS = ["src/assets/scss/business/_card.scss", "src/assets/scss/component/_text-field.scss"]
         .map(file => compile(file).css).join("\n");
-    const contents = `const __name = value => value; (${browserCase.toString()})(${JSON.stringify(source)}, ${JSON.stringify(luteSource)}, ${JSON.stringify(reviewCSS)}, ${JSON.stringify(preview)})`;
+    const mode = transpileModule(readFileSync("src/card/flashcardMode.ts", "utf8"),
+        {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText;
+    const args = [source, luteSource, reviewCSS, preview, mode].map(arg => JSON.stringify(arg)).join(", ");
+    const contents = `const __name = value => value; (${browserCase.toString()})(${args})`;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-review-read-only-"));
     const script = path.join(temporary, "run.cjs");
     writeFileSync(script, `const {app, BrowserWindow, ipcMain} = require("electron");

@@ -157,7 +157,8 @@ test("ordered and grouped cloze previews leave mark visibility to their reveal c
             model: {source: {sourceType}, card: {variantData: {mode}}}, revealController: hasController ? {} : undefined,
             hasFlashcardAnswer, hideFlashcardAnswer,
             frontElement: {querySelector: () => ({})},
-            contentElement: {classList: {add: (name: string) => classes.add(name),
+            contentElement: {querySelectorAll: (): Element[] => [], classList: {add: (name: string) => classes.add(name),
+                contains: (name: string) => classes.has(name),
                 remove: (...names: string[]) => names.forEach(name => classes.delete(name))}},
         });
         assert.equal(classes.has("card__block--hidemark"), legacyMask, String(sourceType));

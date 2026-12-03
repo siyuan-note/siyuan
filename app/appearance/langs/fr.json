@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Diagramme en colonnes",
+	"avChartLine": "Courbe",
+	"avChartPie": "Diagramme circulaire",
+	"avChartSelectFields": "Sélectionnez des champs disponibles pour le regroupement et le calcul",
+	"avChartPieValues": "Un diagramme circulaire exige des valeurs positives ou nulles, dont au moins une strictement positive",
 	"flashcardReviewSuspend": "Suspendre",
 	"flashcardReviewBury": "Enfouir",
 	"flashcardReviewRemoveCard": "Supprimer la carte",
@@ -3658,6 +3663,7 @@
 		"quit": "Quitter le programme"
 	},
 	"_attrView": {
+		"chart": "Chart",
 		"showRelatedDatabaseView": "Afficher le tableau lié",
 		"relatedDatabaseViewInfo": "Affiche les entrées liées par ce champ dans le panneau de base de données ou le panneau d’entrée indépendant pour les consulter et les modifier directement.",
 		"relatedDatabaseView": "Vue de la base de données liée",

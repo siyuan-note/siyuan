@@ -1566,7 +1566,7 @@ func changeAttrViewLayout(attrView *av.AttributeView, view *av.View, newLayout a
 	}
 
 	switch newLayout {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeGallery, av.LayoutTypeKanban:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart, av.LayoutTypeGallery, av.LayoutTypeKanban:
 	default:
 		return av.ErrWrongLayoutType
 	}
@@ -1578,6 +1578,7 @@ func changeAttrViewLayout(attrView *av.AttributeView, view *av.View, newLayout a
 	targetExists := newLayout == av.LayoutTypeTable && view.Table != nil ||
 		newLayout == av.LayoutTypeList && view.List != nil ||
 		newLayout == av.LayoutTypeCalendar && view.Calendar != nil ||
+		newLayout == av.LayoutTypeChart && view.Chart != nil ||
 		newLayout == av.LayoutTypeGallery && view.Gallery != nil ||
 		newLayout == av.LayoutTypeKanban && view.Kanban != nil
 	defer func() {
@@ -1588,11 +1589,24 @@ func changeAttrViewLayout(attrView *av.AttributeView, view *av.View, newLayout a
 			}
 		}
 	}()
-	if oldLayout == av.LayoutTypeCalendar && view.Name == av.GetAttributeViewI18n(string(oldLayout)) {
+	if (oldLayout == av.LayoutTypeCalendar || oldLayout == av.LayoutTypeChart) && view.Name == av.GetAttributeViewI18n(string(oldLayout)) {
 		view.Name = av.GetAttributeViewI18n(string(newLayout))
 	}
 
 	switch newLayout {
+	case av.LayoutTypeChart:
+		if view.Name == av.GetAttributeViewI18n(string(oldLayout)) {
+			view.Name = av.GetAttributeViewI18n("chart")
+		}
+		if view.Chart == nil {
+			view.Chart = newAttributeViewChartSettings(attrView)
+		}
+		if view.Table == nil {
+			view.Table = av.NewLayoutTable()
+			for _, id := range oldFields {
+				view.Table.Columns = append(view.Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: id}})
+			}
+		}
 	case av.LayoutTypeCalendar:
 		if view.Name == av.GetAttributeViewI18n(string(oldLayout)) {
 			view.Name = av.GetAttributeViewI18n("calendar")
@@ -1677,7 +1691,7 @@ func setAttrViewWrapField(operation *Operation) (err error) {
 
 	allFieldWrap := operation.Data.(bool)
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		view.GetTableLayout().WrapField = allFieldWrap
 		for _, col := range view.GetTableLayout().Columns {
 			col.Wrap = allFieldWrap
@@ -5335,6 +5349,8 @@ func (tx *Transaction) doDuplicateAttrViewView(operation *Operation) (ret *TxErr
 
 	var view *av.View
 	switch masterView.LayoutType {
+	case av.LayoutTypeChart:
+		view = av.NewChartView()
 	case av.LayoutTypeCalendar:
 		view = av.NewCalendarView()
 	case av.LayoutTypeList:
@@ -5444,7 +5460,7 @@ func addAttrViewViewNamed(avID, viewID, blockID, name string, layout av.LayoutTy
 	// 表格类布局之间复制字段时保留列宽和对齐，其他来源只带字段顺序。
 	var tableColumns []*av.ViewTableColumn
 	switch firstView.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		if table := firstView.GetTableLayout(); nil != table {
 			tableColumns = table.Columns
 		}
@@ -5452,6 +5468,12 @@ func addAttrViewViewNamed(avID, viewID, blockID, name string, layout av.LayoutTy
 
 	var view *av.View
 	switch layout {
+	case av.LayoutTypeChart:
+		view = av.NewChartView()
+		view.Chart = newAttributeViewChartSettings(attrView)
+		for _, id := range fieldIDs {
+			view.Table.Columns = append(view.Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: id}})
+		}
 	case av.LayoutTypeCalendar:
 		view = av.NewCalendarView()
 		view.Calendar = newAttributeViewCalendarLayout(attrView, fieldIDs)
@@ -5487,6 +5509,13 @@ func addAttrViewViewNamed(avID, viewID, blockID, name string, layout av.LayoutTy
 	if nil == node {
 		logging.LogErrorf("get node by block ID [%s] failed", blockID)
 		return
+	}
+	if layout == av.LayoutTypeChart {
+		source := attrView.GetView(node.IALAttr(av.NodeAttrView))
+		if source == nil {
+			source = firstView
+		}
+		view.Filters = av.CloneFilters(source.Filters)
 	}
 	visibleViewIDs := attrView.GetVisibleViewIDs(node.IALAttr(av.NodeAttrVisibleViewIDs))
 	visibleViewIDs = append(visibleViewIDs, viewID)
@@ -6324,7 +6353,7 @@ func setAttributeViewColumnCalc(operation *Operation) (err error) {
 
 	calc := &av.FieldCalc{}
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		if err = gulu.JSON.UnmarshalJSON(data, calc); err != nil {
 			return
 		}
@@ -7307,7 +7336,7 @@ func setAttributeViewColWrap(operation *Operation) (err error) {
 	newWrap := operation.Data.(bool)
 	allFieldWrap := true
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		for _, column := range view.GetTableLayout().Columns {
 			if column.ID == operation.ID {
 				column.Wrap = newWrap
@@ -7413,7 +7442,7 @@ func setAttributeViewFieldsHidden(attrView *av.AttributeView, keyID string, view
 
 func getAttributeViewField(view *av.View, keyID string) (ret *av.BaseField) {
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		if nil == view.GetTableLayout() {
 			return
 		}
@@ -7711,7 +7740,7 @@ func sortAttributeViewViewKey(view *av.View, keyID, previousKeyID string) (err e
 	}
 	var curIndex, previousIndex int
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		var col *av.ViewTableColumn
 		for i, column := range view.GetTableLayout().Columns {
 			if column.ID == keyID {

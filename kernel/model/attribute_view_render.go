@@ -609,7 +609,7 @@ func newAttributeViewWithLayout(avID string, initialLayout av.LayoutType) (ret *
 	ret = av.NewAttributeView(avID)
 	applyAttributeViewIconDefaults(ret.Views[0])
 	switch initialLayout {
-	case av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeGallery, av.LayoutTypeKanban:
+	case av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart, av.LayoutTypeGallery, av.LayoutTypeKanban:
 	default:
 		return
 	}
@@ -709,6 +709,13 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 		renderContext.HistoricalAttributeViewID = attrView.ID
 	}
 	defer renderContext.PushTemplateErrors()
+	if view.LayoutType == av.LayoutTypeChart && !ignoreRows && query == "" && filterContext == nil && options.ScopeFilter == nil &&
+		options.RelationContext == nil && !options.historicalSource && view.GroupItemIDs == nil && !hasAttrViewFilterConditions(view.Filters) {
+		chart := sql.RenderViewWithContext(attrView, view, "", true, renderContext).(*av.Chart)
+		if handled, aggregateErr := chart.AggregateDetachedValues(attrView); handled {
+			return chart, aggregateErr
+		}
+	}
 	var orderReuse *attributeViewOrderReuse
 	if options.HTTPPreview == nil && options.ScopeFilter == nil && !ignoreRows && strings.TrimSpace(query) == "" && filterContext == nil && target == nil && targetGroupID == "" && options.RelationContext == nil {
 		orderReuse = planAttributeViewOrderReuse(attrView, view, nodeID, writable)
@@ -773,7 +780,7 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 	}
 
 	// 渲染分组视图。当 ignoreRows 时若有已生成的分组则渲染元数据供面板使用，无分组则跳过（生成分组需要行数据）
-	if view.LayoutType != av.LayoutTypeCalendar && (!ignoreRows || len(view.Groups) > 0) {
+	if view.LayoutType != av.LayoutTypeCalendar && view.LayoutType != av.LayoutTypeChart && (!ignoreRows || len(view.Groups) > 0) {
 		err = renderAttributeViewGroups(viewable, attrView, view, query, page, pageSize, groupPaging, groupRenderSource,
 			ignoreRows, writable, target, targetGroupID, renderContext, rowRenderContext, filterContext)
 	}
@@ -1318,6 +1325,9 @@ func renderViewableInstanceWithOrder(viewable av.Viewable, view *av.View, attrVi
 		if collection, ok := viewable.(av.Collection); ok {
 			timing.Count("rows_filtered", int64(collection.CountItems()))
 		}
+	}
+	if chart, ok := viewable.(*av.Chart); ok {
+		return -1, 0, chart.AggregateRows()
 	}
 	timing.Stage("sort")
 	av.Sort(viewable, attrView)

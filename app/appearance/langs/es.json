@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Gráfico de columnas",
+	"avChartLine": "Gráfico de líneas",
+	"avChartPie": "Gráfico circular",
+	"avChartSelectFields": "Selecciona campos disponibles para agrupar y calcular el gráfico",
+	"avChartPieValues": "El gráfico circular requiere valores no negativos y al menos un valor positivo",
 	"flashcardReviewSuspend": "Suspender",
 	"flashcardReviewBury": "Enterrar",
 	"flashcardReviewRemoveCard": "Eliminar tarjeta",
@@ -3658,6 +3663,7 @@
 		"quit": "Salir de la aplicación"
 	},
 	"_attrView": {
+		"chart": "Gráfico",
 		"showRelatedDatabaseView": "Mostrar tabla relacionada",
 		"relatedDatabaseViewInfo": "Muestra las entradas vinculadas mediante este campo en el panel de base de datos o en el panel independiente de la entrada para verlas y editarlas directamente.",
 		"relatedDatabaseView": "Vista de la base de datos relacionada",

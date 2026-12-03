@@ -32,7 +32,7 @@ func (err *MissingLayoutError) Error() string {
 	return fmt.Sprintf("%s layout missing in view [%s]", err.Type, err.ViewID)
 }
 
-// ValidateLayouts 统一校验日历和列表布局，拒绝损坏数据并保留原始文件。
+// ValidateLayouts 统一校验布局，拒绝损坏数据并保留原始文件。
 func (attrView *AttributeView) ValidateLayouts() error {
 	return attrView.validateLayouts(false)
 }
@@ -41,6 +41,11 @@ func (attrView *AttributeView) validateLayouts(recovery bool) error {
 	attrView.restoreLegacyMapColumns()
 	if err := attrView.validateCalendarLayouts(recovery); err != nil {
 		return err
+	}
+	for _, view := range attrView.Views {
+		if err := view.validateChartLayout(); err != nil {
+			return err
+		}
 	}
 	return attrView.validateListLayouts(recovery)
 }
@@ -106,7 +111,7 @@ type BaseInstance struct {
 // 表格、列表和日历共用表格布局的基础设置。
 func (view *View) GetBaseLayout() *BaseLayout {
 	switch view.LayoutType {
-	case LayoutTypeTable, LayoutTypeList, LayoutTypeCalendar:
+	case LayoutTypeTable, LayoutTypeList, LayoutTypeCalendar, LayoutTypeChart:
 		if table := view.GetTableLayout(); nil != table {
 			return table.BaseLayout
 		}

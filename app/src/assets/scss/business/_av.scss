@@ -1,5 +1,82 @@
 @use "block";
 
+.av__chart {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  details {
+    margin: 8px 0;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--b3-theme-on-surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    margin-top: 8px;
+    max-width: 100%;
+  }
+
+  td, th {
+    padding: 4px 12px;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--b3-border-color);
+    text-align: start;
+
+    &:last-child {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.av__chart-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 8px 0;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--b3-theme-on-surface);
+  }
+
+  button {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (pointer: coarse) {
+    button {
+      min-height: 36px;
+    }
+  }
+}
+
+.av__chart-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.av__chart-plot {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 40vh, 400px);
+}
+
 .av__lunar-editor {
   width: 340px;
   max-width: 100%;

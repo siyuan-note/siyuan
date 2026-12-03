@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Säulendiagramm",
+	"avChartLine": "Liniendiagramm",
+	"avChartPie": "Kreisdiagramm",
+	"avChartSelectFields": "Verfügbare Felder für die Gruppierung und Berechnung auswählen",
+	"avChartPieValues": "Ein Kreisdiagramm benötigt nichtnegative Werte und mindestens einen positiven Wert",
 	"flashcardReviewSuspend": "Aussetzen",
 	"flashcardReviewBury": "Ausblenden",
 	"flashcardReviewRemoveCard": "Karte entfernen",
@@ -3658,6 +3663,7 @@
 		"quit": "Anwendung beenden"
 	},
 	"_attrView": {
+		"chart": "Diagramm",
 		"showRelatedDatabaseView": "Verknüpfte Tabelle anzeigen",
 		"relatedDatabaseViewInfo": "Zeigt die über dieses Feld verknüpften Einträge im Datenbankbereich oder im eigenständigen Eintragsbereich zum direkten Anzeigen und Bearbeiten an.",
 		"relatedDatabaseView": "Ansicht der verknüpften Datenbank",

@@ -1,4 +1,9 @@
 {
+	"avChartBar": "柱状图",
+	"avChartLine": "折线图",
+	"avChartPie": "饼图",
+	"avChartSelectFields": "请选择可用的分组字段和统计字段",
+	"avChartPieValues": "饼图需要所有数值非负，且至少有一个正值",
 	"flashcardReviewSuspend": "暂停",
 	"flashcardReviewBury": "搁置",
 	"flashcardReviewRemoveCard": "移除卡片",
@@ -3658,6 +3663,7 @@
 		"quit": "退出程序"
 	},
 	"_attrView": {
+		"chart": "图表",
 		"showRelatedDatabaseView": "显示关联表格",
 		"relatedDatabaseViewInfo": "在数据库面板或独立条目面板中显示此字段关联的条目，可直接查看和编辑",
 		"relatedDatabaseView": "关联数据库视图",

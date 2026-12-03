@@ -134,7 +134,7 @@ export const renderGallery = async (options: {
     applyAVRenderContext(options.blockElement, data);
     reconcileSubItems(options.blockElement, options.protyle, data, resetData.query.trim());
     prepareAVLocate(options.blockElement, data, resetData);
-    if (isTableLikeView(data.viewType) || data.viewType === "calendar") {
+    if (isTableLikeView(data.viewType) || data.viewType === "calendar" || data.viewType === "chart") {
         await avRender(options.blockElement, options.protyle, options.cb, options.renderAll, data, options.automaticRefresh, renderToken);
         return;
     }

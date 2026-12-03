@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Стубичасти графикон",
+	"avChartLine": "Линијски графикон",
+	"avChartPie": "Кружни графикон",
+	"avChartSelectFields": "Изаберите доступна поља за груписање и израчунавање података графикона",
+	"avChartPieValues": "Кружни графикон захтева ненегативне вредности од којих је бар једна позитивна",
 	"flashcardReviewSuspend": "Паузирај",
 	"flashcardReviewBury": "Привремено сакриј",
 	"flashcardReviewRemoveCard": "Уклони картицу",
@@ -3658,6 +3663,7 @@
 		"quit": "Ugasi aplikaciju"
 	},
 	"_attrView": {
+		"chart": "Grafikon",
 		"showRelatedDatabaseView": "Прикажи повезану табелу",
 		"relatedDatabaseViewInfo": "Прикажите ставке повезане преко овог поља у панелу базе података или засебном панелу ставке, где их можете директно прегледати и уређивати.",
 		"relatedDatabaseView": "Поглед повезане базе података",

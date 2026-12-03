@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Grafico a colonne",
+	"avChartLine": "Grafico a linee",
+	"avChartPie": "Grafico a torta",
+	"avChartSelectFields": "Seleziona i campi disponibili per raggruppare e calcolare i dati",
+	"avChartPieValues": "Un grafico a torta richiede valori non negativi e almeno un valore positivo",
 	"flashcardReviewSuspend": "Sospendi",
 	"flashcardReviewBury": "Seppellisci",
 	"flashcardReviewRemoveCard": "Rimuovi scheda",
@@ -3658,6 +3663,7 @@
 		"quit": "Esci dall'applicazione"
 	},
 	"_attrView": {
+		"chart": "Grafico",
 		"showRelatedDatabaseView": "Mostra tabella correlata",
 		"relatedDatabaseViewInfo": "Mostra le voci collegate tramite questo campo nel pannello del database o nel pannello autonomo della voce, per visualizzarle e modificarle direttamente.",
 		"relatedDatabaseView": "Vista del database collegato",

@@ -117,7 +117,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数据库用于按字段管理条目。条目可以绑定已有内容块，也可以独立存在。同一组数据可通过表格、列表、日历、看板和卡片视图呈现，各视图可分别设置布局、过滤和排序。"
+					"Data": "数据库用于按字段管理条目。条目可以绑定已有内容块，也可以独立存在。表格、列表、日历、看板、卡片和图表视图共享同一组条目，各视图可独立设置筛选条件。"
 				}
 			]
 		},
@@ -1857,6 +1857,67 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-q1gyiy3",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261203123101-q1gyiy3",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "图表视图"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-ygtasg7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-ygtasg7",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "添加视图"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "图表"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，为当前数据库添加一张图表。选择柱状图、折线图或饼图，再按文本、单选、多选或日期字段分组。例如，按状态统计任务数，或按完成日期逐月查看趋势。"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-5eyc2nj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-5eyc2nj",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每张图表使用自己的筛选条件，统计所有页中符合条件的记录，并随源数据更新。可以统计记录数，也可以对数字字段求和或取平均值。空数值跳过，零参与计算。多选字段的每个已选项各计一次，日期分组跳过没有日期的记录。若字段被删除，可在图表上方重新选择。分组较多时，柱状图和折线图可拖动滑块查看其他分组，饼图将较小的扇区合并为「其他」。展开统计表可查看所有分组。"
 				}
 			]
 		},

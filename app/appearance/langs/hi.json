@@ -1,4 +1,9 @@
 {
+	"avChartBar": "स्तंभ चार्ट",
+	"avChartLine": "रेखा चार्ट",
+	"avChartPie": "पाई चार्ट",
+	"avChartSelectFields": "समूह बनाने और चार्ट की गणना करने के लिए उपलब्ध फ़ील्ड चुनें",
+	"avChartPieValues": "पाई चार्ट के लिए सभी मान शून्य या उससे अधिक और कम से कम एक मान धनात्मक होना चाहिए",
 	"flashcardReviewSuspend": "निलंबित करें",
 	"flashcardReviewBury": "स्थगित करें",
 	"flashcardReviewRemoveCard": "कार्ड हटाएँ",
@@ -3658,6 +3663,7 @@
 		"quit": "एप्लिकेशन से बाहर निकलें"
 	},
 	"_attrView": {
+		"chart": "चार्ट",
 		"showRelatedDatabaseView": "संबंधित तालिका दिखाएँ",
 		"relatedDatabaseViewInfo": "इस फ़ील्ड से जुड़ी प्रविष्टियाँ डेटाबेस पैनल या स्वतंत्र आइटम पैनल में दिखाएँ, जहाँ आप उन्हें सीधे देख और संपादित कर सकते हैं।",
 		"relatedDatabaseView": "संबंधित डेटाबेस दृश्य",

@@ -117,7 +117,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Databases organize entries into fields. An entry can be bound to an existing content block or exist independently. Table, list, calendar, kanban, and gallery views present the same data with their own layout, filtering, and sorting settings."
+					"Data": "Databases organize entries into fields. An entry can be bound to an existing content block or exist independently. Table, list, calendar, kanban, gallery, and chart views share the same entries and can have separate filters."
 				}
 			]
 		},
@@ -1857,6 +1857,67 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-f8u72q8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261203123101-f8u72q8",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Chart View"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-yshw0eo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-yshw0eo",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add View"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Chart"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to add a chart to this database. Choose a bar, line, or pie chart, then group by a text, single-select, multi-select, or date field. For example, count tasks by status, or group their completion dates by month to see a trend."
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-fzjizyc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-fzjizyc",
+				"updated": "20261203123101"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Each chart uses its own filters and includes all matching records across pages. Source edits update the chart. Count records, or sum or average a numeric field. Empty numbers are skipped and zero is included. Each selected option counts once per record. Undated entries are skipped in date groups. If a field is removed, choose a replacement above the chart. With many groups, bar and line charts provide a slider, and pie charts combine smaller slices under Other. Expand the statistics table to see every group."
 				}
 			]
 		},

@@ -92,7 +92,7 @@ const getLocalAVLocateData = (data: IAV | undefined, request: IAVLocateRequest) 
         return;
     }
     const findTarget = (view: IAVTable | IAVGallery | IAVKanban, groupID = "") => {
-        const items = isTableLikeView(data.viewType) || data.viewType === "calendar" ? (view as IAVTable).rows : (view as IAVGallery | IAVKanban).cards;
+        const items = isTableLikeView(data.viewType) || data.viewType === "calendar" || data.viewType === "chart" ? (view as IAVTable).rows : (view as IAVGallery | IAVKanban).cards;
         const localIndex = items?.findIndex(item => item.id === request.itemID) ?? -1;
         if (localIndex < 0) {
             return;
@@ -326,7 +326,7 @@ export const prepareAVLocate = (blockElement: HTMLElement, data: IAV, resetData:
     if (request.viewID && request.previousViewID !== undefined && request.viewID !== request.previousViewID) {
         clearSelect(["row", "galleryItem"], blockElement);
     }
-    if (data.viewType === "calendar") {
+    if (data.viewType === "calendar" || data.viewType === "chart") {
         return;
     }
     const key = data.target.groupID || "all";

@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Bar chart",
+	"avChartLine": "Line chart",
+	"avChartPie": "Pie chart",
+	"avChartSelectFields": "Select available fields to group and calculate the chart",
+	"avChartPieValues": "A pie chart needs nonnegative values and at least one positive value",
 	"flashcardReviewSuspend": "Suspend",
 	"flashcardReviewBury": "Bury",
 	"flashcardReviewRemoveCard": "Remove card",
@@ -3658,6 +3663,7 @@
 		"quit": "Quit application"
 	},
 	"_attrView": {
+		"chart": "Chart",
 		"showRelatedDatabaseView": "Show related table",
 		"relatedDatabaseViewInfo": "Show entries linked through this field in the database panel or standalone item panel, where you can view and edit them directly.",
 		"relatedDatabaseView": "Related database view",

@@ -1,4 +1,9 @@
 {
+	"avChartBar": "תרשים עמודות",
+	"avChartLine": "תרשים קו",
+	"avChartPie": "תרשים עוגה",
+	"avChartSelectFields": "יש לבחור שדות זמינים לקיבוץ הנתונים ולחישוב התרשים",
+	"avChartPieValues": "תרשים עוגה דורש ערכים שאינם שליליים ולפחות ערך חיובי אחד",
 	"flashcardReviewSuspend": "השהיה",
 	"flashcardReviewBury": "הטמנה",
 	"flashcardReviewRemoveCard": "הסרת כרטיס",
@@ -3658,6 +3663,7 @@
 		"quit": "צא מהאפליקציה"
 	},
 	"_attrView": {
+		"chart": "תרשים",
 		"showRelatedDatabaseView": "הצגת טבלה מקושרת",
 		"relatedDatabaseViewInfo": "הצגת הרשומות המקושרות דרך שדה זה בלוח מסד הנתונים או בלוח הרשומה העצמאי, לצפייה ולעריכה ישירה.",
 		"relatedDatabaseView": "תצוגת מסד הנתונים המקושר",

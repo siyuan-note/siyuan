@@ -1,4 +1,9 @@
 {
+	"avChartBar": "棒グラフ",
+	"avChartLine": "折れ線グラフ",
+	"avChartPie": "円グラフ",
+	"avChartSelectFields": "グループ分けと集計に使うフィールドを選択してください",
+	"avChartPieValues": "円グラフには 0 以上の値が必要で、少なくとも 1 つは正の値にしてください",
 	"flashcardReviewSuspend": "一時停止",
 	"flashcardReviewBury": "埋める",
 	"flashcardReviewRemoveCard": "カードを削除",
@@ -3658,6 +3663,7 @@
 		"quit": "アプリケーションを終了"
 	},
 	"_attrView": {
+		"chart": "チャート",
 		"showRelatedDatabaseView": "関連テーブルを表示",
 		"relatedDatabaseViewInfo": "このフィールドで関連付けられた項目をデータベースパネルまたは独立した項目パネルに表示し、その場で確認・編集できます。",
 		"relatedDatabaseView": "関連データベースのビュー",

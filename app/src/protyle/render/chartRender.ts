@@ -148,17 +148,18 @@ export const refreshChartTheme = (element: Element) => {
     if (element.closest('[data-protyle-lite-render="safe"]') || typeof window.echarts === "undefined") {
         return;
     }
+    const selector = '[data-subtype="echarts"], siyuan-av-chart';
     let echartsElements: HTMLElement[] | NodeListOf<HTMLElement> = [];
-    if (element.matches('[data-subtype="echarts"]')) {
+    if (element.matches(selector)) {
         echartsElements = [element as HTMLElement];
     } else {
-        echartsElements = element.querySelectorAll<HTMLElement>('[data-subtype="echarts"]');
+        echartsElements = element.querySelectorAll<HTMLElement>(selector);
     }
     echartsElements.forEach((item) => {
         if (item.closest('[data-protyle-lite-render="safe"], .mindmap-view__preview-block')) {
             return;
         }
-        const chartElement = item.querySelector<HTMLElement>("[_echarts_instance_]");
+        const chartElement = item.matches("siyuan-av-chart[_echarts_instance_]") ? item : item.querySelector<HTMLElement>("[_echarts_instance_]");
         if (!chartElement) {
             return;
         }

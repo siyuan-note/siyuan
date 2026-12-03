@@ -1,4 +1,9 @@
 {
+	"avChartBar": "แผนภูมิแท่ง",
+	"avChartLine": "แผนภูมิเส้น",
+	"avChartPie": "แผนภูมิวงกลม",
+	"avChartSelectFields": "เลือกฟิลด์ที่ใช้ได้เพื่อจัดกลุ่มและคำนวณข้อมูลแผนภูมิ",
+	"avChartPieValues": "แผนภูมิวงกลมต้องใช้ค่าที่ไม่ติดลบและมีค่าบวกอย่างน้อยหนึ่งค่า",
 	"flashcardReviewSuspend": "พัก",
 	"flashcardReviewBury": "ฝัง",
 	"flashcardReviewRemoveCard": "ลบการ์ด",
@@ -3658,6 +3663,7 @@
 		"quit": "ออก"
 	},
 	"_attrView": {
+		"chart": "แผนภูมิ",
 		"showRelatedDatabaseView": "แสดงตารางที่เชื่อมโยง",
 		"relatedDatabaseViewInfo": "แสดงรายการที่เชื่อมโยงผ่านฟิลด์นี้ในแผงฐานข้อมูลหรือแผงรายการแบบแยก เพื่อดูและแก้ไขได้โดยตรง",
 		"relatedDatabaseView": "มุมมองฐานข้อมูลที่เชื่อมโยง",

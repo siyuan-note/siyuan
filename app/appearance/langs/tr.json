@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Sütun grafiği",
+	"avChartLine": "Çizgi grafiği",
+	"avChartPie": "Pasta grafiği",
+	"avChartSelectFields": "Gruplama ve hesaplama için kullanılabilir alanları seçin",
+	"avChartPieValues": "Pasta grafiği için değerler negatif olmamalı ve en az biri pozitif olmalıdır",
 	"flashcardReviewSuspend": "Askıya al",
 	"flashcardReviewBury": "Göm",
 	"flashcardReviewRemoveCard": "Kartı kaldır",
@@ -3658,6 +3663,7 @@
 		"quit": "Uygulamadan çık"
 	},
 	"_attrView": {
+		"chart": "Grafik",
 		"showRelatedDatabaseView": "İlişkili tabloyu göster",
 		"relatedDatabaseViewInfo": "Bu alan üzerinden bağlanan kayıtları doğrudan görüntüleyip düzenlemek için veritabanı panelinde veya bağımsız kayıt panelinde gösterin.",
 		"relatedDatabaseView": "İlişkili veritabanı görünümü",

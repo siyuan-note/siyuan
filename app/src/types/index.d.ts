@@ -29,7 +29,7 @@ type TEventBus = "ws-main" | "sync-start" | "sync-end" | "sync-fail" |
     "kernel-plugin-state-change" |
     "before-show-tooltip" | "before-hide-tooltip" |
     "common-menu-open" | "common-menu-closed"
-type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar";
+type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar" | "chart";
 type TAVAlign = "" | "left" | "center" | "right"
 type TAVDateFormat = "" | "full" | "month-day-year" | "day-month-year" | "year-month-day" | "lunar"
 type TAVCol = import("./av").AVKeyType;
@@ -1357,7 +1357,19 @@ interface IAVCalendarRange {
 }
 
 // 表格、列表和日历共用行列结构，布局由 viewType 区分。
+interface IAVChartSettings {
+    type: "bar" | "line" | "pie";
+    groupKeyID: string;
+    dateUnit: "day" | "month" | "year";
+    aggregate: "count" | "sum" | "average";
+    numberKeyID: string;
+}
+
 interface IAVTable extends IAVView {
+    /** 图表视图持久化字段 ID，缺失或类型变化时保留绑定以支持撤销。 */
+    chart?: IAVChartSettings;
+    /** 按视图筛选及访问范围聚合全部记录，独立于分页。图表视图不返回源行。 */
+    chartPoints?: Array<{name: string; value: number; samples?: number}>;
     /** 仅日历布局返回的持久化字段设置。 */
     calendar?: IAVCalendarSettings;
     /** 回显本次请求的日期范围，省略范围的请求不返回此字段。 */

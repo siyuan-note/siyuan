@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Diagram batang",
+	"avChartLine": "Diagram garis",
+	"avChartPie": "Diagram lingkaran",
+	"avChartSelectFields": "Pilih kolom yang tersedia untuk mengelompokkan dan menghitung data diagram",
+	"avChartPieValues": "Diagram lingkaran memerlukan nilai nonnegatif dengan setidaknya satu nilai positif",
 	"flashcardReviewSuspend": "Tangguhkan",
 	"flashcardReviewBury": "Tunda",
 	"flashcardReviewRemoveCard": "Hapus kartu",
@@ -3658,6 +3663,7 @@
 		"quit": "Keluar aplikasi"
 	},
 	"_attrView": {
+		"chart": "Bagan",
 		"showRelatedDatabaseView": "Tampilkan tabel terkait",
 		"relatedDatabaseViewInfo": "Tampilkan entri yang ditautkan melalui bidang ini di panel basis data atau panel item mandiri untuk dilihat dan diedit langsung.",
 		"relatedDatabaseView": "Tampilan basis data terkait",

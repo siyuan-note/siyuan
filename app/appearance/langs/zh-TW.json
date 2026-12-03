@@ -1,4 +1,9 @@
 {
+	"avChartBar": "長條圖",
+	"avChartLine": "折線圖",
+	"avChartPie": "圓餅圖",
+	"avChartSelectFields": "請選擇可用的分組欄位和統計欄位",
+	"avChartPieValues": "圓餅圖的數值須大於或等於零，且至少有一個正值",
 	"flashcardReviewSuspend": "暫停",
 	"flashcardReviewBury": "擱置",
 	"flashcardReviewRemoveCard": "移除卡片",
@@ -3658,6 +3663,7 @@
 		"quit": "退出程序"
 	},
 	"_attrView": {
+		"chart": "圖表",
 		"showRelatedDatabaseView": "顯示關聯表格",
 		"relatedDatabaseViewInfo": "在資料庫面板或獨立條目面板中顯示此欄位關聯的條目，可直接查看和編輯",
 		"relatedDatabaseView": "關聯資料庫視圖",

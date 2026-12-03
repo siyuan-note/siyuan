@@ -1,4 +1,9 @@
 {
+	"avChartBar": "막대그래프",
+	"avChartLine": "꺾은선그래프",
+	"avChartPie": "원그래프",
+	"avChartSelectFields": "그룹화 및 집계에 사용할 수 있는 필드를 선택하세요",
+	"avChartPieValues": "원그래프에는 0 이상의 값이 필요하며 하나 이상은 양수여야 합니다",
 	"flashcardReviewSuspend": "일시 중지",
 	"flashcardReviewBury": "묻기",
 	"flashcardReviewRemoveCard": "카드 제거",
@@ -3658,6 +3663,7 @@
 		"quit": "애플리케이션 종료"
 	},
 	"_attrView": {
+		"chart": "차트",
 		"showRelatedDatabaseView": "연결된 표 표시",
 		"relatedDatabaseViewInfo": "이 필드로 연결된 항목을 데이터베이스 패널 또는 독립 항목 패널에 표시하여 바로 확인하고 편집할 수 있습니다.",
 		"relatedDatabaseView": "연결된 데이터베이스 보기",

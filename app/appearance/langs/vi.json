@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Biểu đồ cột",
+	"avChartLine": "Biểu đồ đường",
+	"avChartPie": "Biểu đồ tròn",
+	"avChartSelectFields": "Chọn các trường có sẵn để nhóm và tính toán dữ liệu biểu đồ",
+	"avChartPieValues": "Biểu đồ tròn cần các giá trị không âm và ít nhất một giá trị dương",
 	"flashcardReviewSuspend": "Tạm dừng",
 	"flashcardReviewBury": "Tạm ẩn",
 	"flashcardReviewRemoveCard": "Xóa thẻ",
@@ -3658,6 +3663,7 @@
 		"quit": "Thoát khỏi ứng dụng"
 	},
 	"_attrView": {
+		"chart": "Biểu đồ",
 		"showRelatedDatabaseView": "Hiển thị bảng liên quan",
 		"relatedDatabaseViewInfo": "Hiển thị các mục được liên kết qua trường này trong bảng điều khiển cơ sở dữ liệu hoặc bảng điều khiển của mục riêng. Bạn có thể xem và chỉnh sửa các mục ngay tại đó.",
 		"relatedDatabaseView": "Chế độ xem cơ sở dữ liệu liên quan",

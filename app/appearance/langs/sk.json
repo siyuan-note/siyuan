@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Stĺpcový graf",
+	"avChartLine": "Čiarový graf",
+	"avChartPie": "Koláčový graf",
+	"avChartSelectFields": "Vyberte dostupné polia na zoskupenie a výpočet údajov grafu",
+	"avChartPieValues": "Koláčový graf vyžaduje nezáporné hodnoty a aspoň jednu kladnú hodnotu",
 	"flashcardReviewSuspend": "Pozastaviť",
 	"flashcardReviewBury": "Pochovať",
 	"flashcardReviewRemoveCard": "Odstrániť kartičku",
@@ -3658,6 +3663,7 @@
 		"quit": "Ukončiť aplikáciu"
 	},
 	"_attrView": {
+		"chart": "Graf",
 		"showRelatedDatabaseView": "Zobraziť prepojenú tabuľku",
 		"relatedDatabaseViewInfo": "Zobrazí položky prepojené cez toto pole na paneli databázy alebo samostatnom paneli položky, kde ich môžete priamo prezerať a upravovať.",
 		"relatedDatabaseView": "Pohľad prepojenej databázy",

@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Gráfico de colunas",
+	"avChartLine": "Gráfico de linhas",
+	"avChartPie": "Gráfico de pizza",
+	"avChartSelectFields": "Selecione os campos disponíveis para agrupar e calcular os dados do gráfico",
+	"avChartPieValues": "O gráfico de pizza exige valores não negativos e pelo menos um valor positivo",
 	"flashcardReviewSuspend": "Suspender",
 	"flashcardReviewBury": "Enterrar",
 	"flashcardReviewRemoveCard": "Remover cartão",
@@ -3658,6 +3663,7 @@
 		"quit": "Sair do aplicativo"
 	},
 	"_attrView": {
+		"chart": "Gráfico",
 		"showRelatedDatabaseView": "Mostrar tabela relacionada",
 		"relatedDatabaseViewInfo": "Mostre as entradas vinculadas por este campo no painel do banco de dados ou no painel independente do item para visualizá-las e editá-las diretamente.",
 		"relatedDatabaseView": "Visualização do banco de dados relacionado",

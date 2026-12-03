@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Wykres kolumnowy",
+	"avChartLine": "Wykres liniowy",
+	"avChartPie": "Wykres kołowy",
+	"avChartSelectFields": "Wybierz dostępne pola do grupowania i obliczeń",
+	"avChartPieValues": "Wykres kołowy wymaga wartości nieujemnych i co najmniej jednej wartości dodatniej",
 	"flashcardReviewSuspend": "Wstrzymaj",
 	"flashcardReviewBury": "Zakop",
 	"flashcardReviewRemoveCard": "Usuń kartę",
@@ -3658,6 +3663,7 @@
 		"quit": "Zamknij aplikację"
 	},
 	"_attrView": {
+		"chart": "Wykres",
 		"showRelatedDatabaseView": "Pokaż powiązaną tabelę",
 		"relatedDatabaseViewInfo": "Pokaż wpisy powiązane przez to pole w panelu bazy danych lub osobnym panelu wpisu, aby można je było bezpośrednio przeglądać i edytować.",
 		"relatedDatabaseView": "Widok powiązanej bazy danych",

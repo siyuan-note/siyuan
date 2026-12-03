@@ -5,7 +5,9 @@
 package apicontract
 
 type AVTable struct {
-	Nested *AVNestedResult `json:"nested,omitempty"`
+	Nested      *AVNestedResult  `json:"nested,omitempty"`
+	Chart       *AVChartSettings `json:"chart,omitempty" api:"optional"`
+	ChartPoints []AVChartPoint   `json:"chartPoints,omitempty" api:"optional"`
 	// 仅日历布局返回字段绑定及一周起始日；创建、更新系统时间作为只读日期源。
 	Calendar *AVCalendarSettings `json:"calendar,omitempty" api:"optional"`
 	// 回显本次请求的日期范围，省略范围的请求不返回此字段。
@@ -462,7 +464,7 @@ type AVViewData struct {
 	Name             string `json:"name" api:"optional,nullable"`
 	Desc             string `json:"desc" api:"optional,nullable"`
 	HideAttrViewName bool   `json:"hideAttrViewName" api:"optional,nullable"`
-	Type             string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar"`
+	Type             string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
 	PageSize         int    `json:"pageSize" api:"optional,nullable"`
 }
 
@@ -539,8 +541,9 @@ type AVView struct {
 	Filters           []*AVViewFilter           `json:"filters,omitempty" api:"optional,nullable"`
 	Sorts             []*AVViewSort             `json:"sorts,omitempty" api:"optional,nullable"`
 	PageSize          int                       `json:"pageSize" api:"optional,nullable"`
-	LayoutType        string                    `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar"`
+	LayoutType        string                    `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
 	Table             *AVLayoutTable            `json:"table,omitempty" api:"optional,nullable"`
+	Chart             *AVChartSettings          `json:"chart,omitempty" api:"optional,nullable"`
 	Calendar          *AVLayoutCalendar         `json:"calendar,omitempty" api:"optional,nullable"`
 	List              *AVLayoutTable            `json:"list,omitempty" api:"optional,nullable"`
 	Gallery           *AVLayoutGallery          `json:"gallery,omitempty" api:"optional,nullable"`
@@ -635,7 +638,7 @@ type AVAttributeViewFieldView struct {
 	ID     string `json:"id" api:"optional,nullable"`
 	Icon   string `json:"icon" api:"optional,nullable"`
 	Name   string `json:"name" api:"optional,nullable"`
-	Type   string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar"`
+	Type   string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
 	Hidden bool   `json:"hidden" api:"optional,nullable"`
 }
 
@@ -644,7 +647,7 @@ type AVAvSearchResult struct {
 	AvName     string              `json:"avName" api:"optional,nullable"`
 	ViewName   string              `json:"viewName" api:"optional,nullable"`
 	ViewID     string              `json:"viewID" api:"optional,nullable"`
-	ViewLayout string              `json:"viewLayout" api:"optional,nullable,enum=|table|list|gallery|kanban|calendar"`
+	ViewLayout string              `json:"viewLayout" api:"optional,nullable,enum=|table|list|gallery|kanban|calendar|chart"`
 	BlockID    string              `json:"blockID" api:"optional,nullable"`
 	HPath      string              `json:"hPath" api:"optional,nullable"`
 	Matched    bool                `json:"matched,omitempty" api:"optional,nullable"`

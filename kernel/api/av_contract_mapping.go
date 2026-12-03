@@ -34,6 +34,13 @@ func avContractView(value av.Viewable) apicontract.AVViewInstance {
 	switch view := value.(type) {
 	case *av.Table:
 		return apicontract.NewAVTableInstance(toContractAVTable(view))
+	case *av.Chart:
+		table := toContractAVTable(view.Table)
+		table.Chart = toContractAVChartSettings(&view.Settings)
+		table.ChartPoints = avContractSlice(view.Points, func(p av.ChartPoint) apicontract.AVChartPoint {
+			return apicontract.AVChartPoint{Name: p.Name, Value: p.Value, Samples: p.Samples}
+		})
+		return apicontract.NewAVTableInstance(table)
 	case *av.Calendar:
 		return apicontract.NewAVTableInstance(toContractAVTable(view.Table))
 	case *av.List:
@@ -46,6 +53,14 @@ func avContractView(value av.Viewable) apicontract.AVViewInstance {
 		return apicontract.AVViewInstance{}
 	}
 }
+func toContractAVChartSettings(value *av.ChartSettings) *apicontract.AVChartSettings {
+	if value == nil {
+		return nil
+	}
+	return &apicontract.AVChartSettings{Type: value.Type, GroupKeyID: value.GroupKeyID, DateUnit: value.DateUnit,
+		Aggregate: value.Aggregate, NumberKeyID: value.NumberKeyID}
+}
+
 func toContractAVTable(value *av.Table) *apicontract.AVTable {
 	if value == nil {
 		return nil
@@ -1080,6 +1095,7 @@ func toContractAVView(value *av.View) *apicontract.AVView {
 		LayoutType:        string(value.LayoutType),
 		Table:             toContractAVLayoutTable(value.Table),
 		List:              toContractAVLayoutTable(value.List),
+		Chart:             toContractAVChartSettings(value.Chart),
 		Calendar:          toContractAVLayoutCalendar(value.Calendar),
 		Gallery:           toContractAVLayoutGallery(value.Gallery),
 		Kanban:            toContractAVLayoutKanban(value.Kanban),

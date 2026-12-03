@@ -1,4 +1,9 @@
 {
+	"avChartBar": "Kolomdiagram",
+	"avChartLine": "Lijndiagram",
+	"avChartPie": "Cirkeldiagram",
+	"avChartSelectFields": "Selecteer beschikbare velden voor groepering en berekening",
+	"avChartPieValues": "Een cirkeldiagram vereist niet-negatieve waarden en minstens één positieve waarde",
 	"flashcardReviewSuspend": "Opschorten",
 	"flashcardReviewBury": "Begraven",
 	"flashcardReviewRemoveCard": "Kaart verwijderen",
@@ -3658,6 +3663,7 @@
 		"quit": "Applicatie afsluiten"
 	},
 	"_attrView": {
+		"chart": "Grafiek",
 		"showRelatedDatabaseView": "Gerelateerde tabel tonen",
 		"relatedDatabaseViewInfo": "Toon de via dit veld gekoppelde items in het databasepaneel of het zelfstandige itempaneel, waar u ze direct kunt bekijken en bewerken.",
 		"relatedDatabaseView": "Weergave van gekoppelde database",

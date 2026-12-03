@@ -1,4 +1,9 @@
 {
+	"avChartBar": "مخطط أعمدة",
+	"avChartLine": "مخطط خطي",
+	"avChartPie": "مخطط دائري",
+	"avChartSelectFields": "اختر حقولاً متاحة لتجميع بيانات المخطط وحسابها",
+	"avChartPieValues": "يتطلب المخطط الدائري قيماً غير سالبة وقيمة موجبة واحدة على الأقل",
 	"flashcardReviewSuspend": "تعليق",
 	"flashcardReviewBury": "دفن",
 	"flashcardReviewRemoveCard": "إزالة البطاقة",
@@ -3658,6 +3663,7 @@
 		"quit": "خروج من التطبيق"
 	},
 	"_attrView": {
+		"chart": "رسم بياني",
 		"showRelatedDatabaseView": "إظهار الجدول المرتبط",
 		"relatedDatabaseViewInfo": "اعرض العناصر المرتبطة بهذا الحقل في لوحة قاعدة البيانات أو لوحة العنصر المستقلة لعرضها وتحريرها مباشرة.",
 		"relatedDatabaseView": "عرض قاعدة البيانات المرتبطة",

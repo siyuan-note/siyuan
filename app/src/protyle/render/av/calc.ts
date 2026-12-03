@@ -7,7 +7,7 @@ import {hasClosestBlock, hasClosestByClassName} from "../../util/hasClosest";
 import {fetchSyncPost} from "../../../util/fetch";
 import {getFieldsByData} from "./view";
 import {Constants} from "../../../constants";
-import {escapeAttr, escapeHtml} from "../../../util/escape";
+import {escapeAttr, escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {getAVTemplateHTML} from "./attributeValue";
 
 const calcItem = (options: {
@@ -525,81 +525,64 @@ export const getCalcValue = (column: IAVColumn) => {
     if (!column.calc || !column.calc.result) {
         return "";
     }
-    let resultCalc: any = column.calc.result.number;
-    if (column.calc.operator === "Earliest" || column.calc.operator === "Latest" ||
-        (column.calc.operator === "Range" && isAVDateType(column.type))) {
-        resultCalc = column.calc.result[column.type as "date"];
-    } else if (column.calc.operator === "Template") {
-        // 自定义模板统计：数字输出走 number，文本输出走 text
-        resultCalc = column.calc.result.number || column.calc.result.text;
+    const {operator, result} = column.calc;
+    if (operator === "Template") {
+        if (!result.number && !result.text) {
+            return "";
+        }
+        const content = result.number ? escapeHtmlTextAndAttr(result.number.formattedContent ?? result.number.content ?? "") :
+            getAVTemplateHTML(result.text.content);
+        return `<span>${content}</span><small>${window.siyuan.languages.calcResultTemplate}</small>`;
     }
-    let value = "";
-    switch (column.calc.operator) {
+    const resultCalc = operator === "Earliest" || operator === "Latest" || (operator === "Range" && isAVDateType(column.type)) ?
+        result[column.type as "date" | "created" | "updated"] : result.number;
+    if (!resultCalc) {
+        return "";
+    }
+    const display = `<span>${escapeHtmlTextAndAttr(resultCalc.formattedContent ?? "")}</span>`;
+    switch (operator) {
         case "Count all":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultCountAll}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultCountAll}</small>`;
         case "Count values":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultCountValues}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultCountValues}</small>`;
         case "Count unique values":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultCountUniqueValues}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultCountUniqueValues}</small>`;
         case "Count empty":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultCountEmpty}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultCountEmpty}</small>`;
         case "Count not empty":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultCountNotEmpty}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultCountNotEmpty}</small>`;
         case "Percent empty":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultPercentEmpty}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultPercentEmpty}</small>`;
         case "Percent not empty":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultPercentNotEmpty}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultPercentNotEmpty}</small>`;
         case "Percent unique values":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultPercentUniqueValues}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultPercentUniqueValues}</small>`;
         case "Sum":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultSum}</small>`;
-            break;
-        case  "Average":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultAverage}</small>`;
-            break;
-        case  "Median":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultMedian}</small>`;
-            break;
-        case  "Min":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultMin}</small>`;
-            break;
-        case  "Max":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultMax}</small>`;
-            break;
-        case  "Range":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcResultRange}</small>`;
-            break;
-        case  "Earliest":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcOperatorEarliest}</small>`;
-            break;
-        case  "Latest":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.calcOperatorLatest}</small>`;
-            break;
-        case  "Checked":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.checked}</small>`;
-            break;
-        case  "Unchecked":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.unchecked}</small>`;
-            break;
-        case  "Percent checked":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.percentChecked}</small>`;
-            break;
-        case  "Percent unchecked":
-            value = `<span>${resultCalc.formattedContent}</span><small>${window.siyuan.languages.percentUnchecked}</small>`;
-            break;
-        case  "Template":
-            value = `<span>${getAVTemplateHTML(resultCalc.formattedContent ?? resultCalc.content)}</span><small>${window.siyuan.languages.calcResultTemplate}</small>`;
-            break;
+            return `${display}<small>${window.siyuan.languages.calcResultSum}</small>`;
+        case "Average":
+            return `${display}<small>${window.siyuan.languages.calcResultAverage}</small>`;
+        case "Median":
+            return `${display}<small>${window.siyuan.languages.calcResultMedian}</small>`;
+        case "Min":
+            return `${display}<small>${window.siyuan.languages.calcResultMin}</small>`;
+        case "Max":
+            return `${display}<small>${window.siyuan.languages.calcResultMax}</small>`;
+        case "Range":
+            return `${display}<small>${window.siyuan.languages.calcResultRange}</small>`;
+        case "Earliest":
+            return `${display}<small>${window.siyuan.languages.calcOperatorEarliest}</small>`;
+        case "Latest":
+            return `${display}<small>${window.siyuan.languages.calcOperatorLatest}</small>`;
+        case "Checked":
+            return `${display}<small>${window.siyuan.languages.checked}</small>`;
+        case "Unchecked":
+            return `${display}<small>${window.siyuan.languages.unchecked}</small>`;
+        case "Percent checked":
+            return `${display}<small>${window.siyuan.languages.percentChecked}</small>`;
+        case "Percent unchecked":
+            return `${display}<small>${window.siyuan.languages.percentUnchecked}</small>`;
     }
-    return value;
+    return "";
 };
 
 export const getNameByOperator = (operator: string, isRollup: boolean) => {

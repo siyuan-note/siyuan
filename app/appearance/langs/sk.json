@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Lokálne: ${local} súborov. V cloude: ${cloud} súborov. Odoslaním sa prenesie ${upload} súborov. Pri sťahovaní sa predpokladá prepísanie ${overwrite} a odstránenie ${remove} lokálnych súborov",
 	"flashcardRemoveSourceTip": "Odstránením tohto zdroja sa všetky karty, ktoré z neho vznikli, vyradia z opakovania. Po obnovení zdroja si karty zachovajú históriu aj plán opakovania",
 	"flashcardReviewSuspend": "Pozastaviť",
 	"flashcardReviewBury": "Pochovať",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ Nahrať lokálnu snímku",
 	"uploadData2CloudTip": "Vytvoriť snímku a nahrať ju do cloudu",
 	"downloadDataFromCloud": "⬇️ Stiahnuť cloudovú snímku",
-	"downloadDataFromCloudTip": "Stiahnuť poslednú snímku z cloudu a zlúčiť ju s lokálnymi dátami",
+	"downloadDataFromCloudTip": "Snímka z cloudu nahradí lokálne synchronizované údaje a môže odstrániť súbory, ktoré sú iba na tomto zariadení",
 	"targetBlockID": "ID cieľového bloku",
 	"transferBlockRefTip": "Preniesť všetky odkazy z tohto bloku na cieľový blok",
 	"transferBlockRef": "Preniesť referenciu",

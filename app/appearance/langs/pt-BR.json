@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Arquivos locais: ${local}. Arquivos na nuvem: ${cloud}. O envio transferirá ${upload} arquivos. O download deve sobrescrever ${overwrite} arquivos locais e excluir ${remove}",
 	"flashcardRemoveSourceTip": "Ao remover esta fonte, todos os cartões gerados por ela saem da revisão. Ao restaurar a fonte, os cartões mantêm o histórico e o agendamento das revisões",
 	"flashcardReviewSuspend": "Suspender",
 	"flashcardReviewBury": "Enterrar",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ Enviar instantâneo de dados local",
 	"uploadData2CloudTip": "Gerar um instantâneo de dados e depois enviar para a nuvem",
 	"downloadDataFromCloud": "⬇️ Baixar instantâneo de dados da nuvem",
-	"downloadDataFromCloudTip": "Baixar o último instantâneo de dados da nuvem e mesclar com os dados locais",
+	"downloadDataFromCloudTip": "O snapshot da nuvem substitui os dados locais sincronizados e pode excluir arquivos que existem apenas neste dispositivo",
 	"targetBlockID": "ID do Bloco Alvo",
 	"transferBlockRefTip": "Transferir todas as referências deste bloco para o bloco alvo",
 	"transferBlockRef": "Transferir Referência",

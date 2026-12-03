@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Trên thiết bị: ${local} tệp. Trên đám mây: ${cloud} tệp. Tải lên sẽ gửi ${upload} tệp. Tải xuống dự kiến ghi đè ${overwrite} tệp và xóa ${remove} tệp trên thiết bị",
 	"flashcardRemoveSourceTip": "Khi xóa nguồn thẻ này, tất cả thẻ được tạo từ nguồn sẽ được đưa ra khỏi danh sách ôn tập. Khi khôi phục nguồn, các thẻ vẫn giữ lịch sử và lịch ôn tập",
 	"flashcardReviewSuspend": "Tạm dừng",
 	"flashcardReviewBury": "Tạm ẩn",
@@ -2714,7 +2715,7 @@
 	"uploadData2Cloud": "⬆️ Tải bản chụp nhanh dữ liệu cục bộ lên",
 	"uploadData2CloudTip": "Tạo bản chụp nhanh dữ liệu cục bộ rồi tải lên đám mây",
 	"downloadDataFromCloud": "⬇️ Tải bản chụp nhanh dữ liệu từ đám mây xuống",
-	"downloadDataFromCloudTip": "Tải bản chụp nhanh dữ liệu mới nhất từ đám mây và hợp nhất với dữ liệu cục bộ. Nếu có xung đột tệp, ưu tiên bản trên đám mây",
+	"downloadDataFromCloudTip": "Bản chụp nhanh trên đám mây thay thế dữ liệu đồng bộ cục bộ và có thể xóa các tệp chỉ có trên thiết bị này",
 	"targetBlockID": "ID khối đích",
 	"transferBlockRefTip": "Chuyển tất cả các tham chiếu từ khối này sang khối đích",
 	"transferBlockRef": "Chuyển tham chiếu",

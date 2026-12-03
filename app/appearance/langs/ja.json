@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "ローカルに ${local} ファイル、クラウドに ${cloud} ファイルあります。アップロードでは ${upload} ファイルを送信します。ダウンロードではローカルの ${overwrite} ファイルを上書きし、${remove} ファイルを削除する見込みです",
 	"flashcardRemoveSourceTip": "このカードソースを削除すると、そこから生成されたすべてのカードが復習の対象から外れます。ソースを復元すると、元の復習履歴とスケジュールが引き継がれます",
 	"flashcardReviewSuspend": "一時停止",
 	"flashcardReviewBury": "埋める",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ ローカルデータスナップショットをアップロード",
 	"uploadData2CloudTip": "データスナップショットを生成してクラウドにアップロードします",
 	"downloadDataFromCloud": "⬇️ クラウドデータスナップショットをダウンロード",
-	"downloadDataFromCloudTip": "最新のクラウドデータスナップショットをダウンロードしてローカルデータにマージします",
+	"downloadDataFromCloudTip": "クラウドのスナップショットでローカルの同期対象データを置き換えます。この端末にのみ存在するファイルは削除されることがあります",
 	"targetBlockID": "ターゲットブロック ID",
 	"transferBlockRefTip": "このブロックからターゲットブロックにすべての参照を転送します",
 	"transferBlockRef": "参照の転送",

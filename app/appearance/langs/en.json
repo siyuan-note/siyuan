@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Local: ${local} files. Cloud: ${cloud} files. Upload will send ${upload} files. Download is expected to overwrite ${overwrite} local files and delete ${remove}",
 	"flashcardRemoveSourceTip": "Removing this source takes all cards it generated out of review. Restoring the source preserves their review history and schedule",
 	"flashcardReviewSuspend": "Suspend",
 	"flashcardReviewBury": "Bury",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ Upload local data snapshot",
 	"uploadData2CloudTip": "Generate a data snapshot and then upload it to the cloud",
 	"downloadDataFromCloud": "⬇️ Download cloud data snapshot",
-	"downloadDataFromCloudTip": "Download the latest cloud data snapshot and merge it into local data",
+	"downloadDataFromCloudTip": "The cloud snapshot replaces local synced data and may delete files that exist only on this device",
 	"targetBlockID": "Target Block ID",
 	"transferBlockRefTip": "Transfer all references from this block to the target block",
 	"transferBlockRef": "Transfer Reference",

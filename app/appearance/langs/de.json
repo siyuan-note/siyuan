@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Lokal: ${local} Dateien. Cloud: ${cloud} Dateien. Beim Hochladen werden ${upload} Dateien übertragen. Beim Herunterladen werden voraussichtlich ${overwrite} lokale Dateien überschrieben und ${remove} gelöscht",
 	"flashcardRemoveSourceTip": "Wenn du diese Kartenquelle entfernst, werden alle daraus erzeugten Karten von der Wiederholung ausgeschlossen. Nach dem Wiederherstellen der Quelle behalten die Karten ihren bisherigen Wiederholungsverlauf und Zeitplan",
 	"flashcardReviewSuspend": "Aussetzen",
 	"flashcardReviewBury": "Ausblenden",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ Lokalen Datensnapshot hochladen",
 	"uploadData2CloudTip": "Erzeugen Sie einen Datensnapshot und laden Sie ihn dann in die Cloud hoch.",
 	"downloadDataFromCloud": "⬇️ Cloud-Datensnapshot herunterladen",
-	"downloadDataFromCloudTip": "Laden Sie den neuesten Cloud-Datensnapshot herunter und fügen Sie ihn in lokale Daten ein.",
+	"downloadDataFromCloudTip": "Der Cloud-Datensnapshot ersetzt die lokalen synchronisierten Daten. Dateien, die nur lokal vorhanden sind, können gelöscht werden",
 	"targetBlockID": "Zielblock-ID",
 	"transferBlockRefTip": "Übertragen Sie alle Referenzen von diesem Block auf den Zielblock.",
 	"transferBlockRef": "Referenz übertragen",

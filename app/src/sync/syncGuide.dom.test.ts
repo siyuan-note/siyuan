@@ -78,7 +78,8 @@ const browserCases = async (sources: string[], styles: string[]) => {
                 (name: string) => dependencies[name] || {},
                 {siyuan: {config, languages: new Proxy({}, {get: (_target, name) => name === "_kernel" ?
                     {464: "Review the latest preview and choose again"} : name === "syncSourcePreview" ?
-                    "Local ${local}; cloud ${cloud}; ${device}; upload ${upload}; overwrite ${overwrite}; remove ${remove}" : String(name)})}}, document);
+                    "Local ${local}; cloud ${cloud}; ${device}; upload ${upload}; overwrite ${overwrite}; remove ${remove}" :
+                    name === "syncManualPreview" ? "Manual: ${local} local; ${cloud} cloud; overwrite ${overwrite}; remove ${remove}" : String(name)})}}, document);
             guide.syncGuide();
             if (initializeKey) {
                 document.querySelectorAll<HTMLInputElement>(".b3-text-field").forEach(input => { input.value = "test"; });
@@ -243,25 +244,40 @@ const browserCases = async (sources: string[], styles: string[]) => {
             config.sync.mode = 3;
             guide.syncGuide();
             check.equal(requests[0].url, "/api/sync/getSyncSourceState");
-            requests.shift().reply({code: 0, data: {pending: false, source: ""}});
+            const manualState = {pending: false, source: "same-source", localID: "local", cloudID: "cloud",
+                localFiles: 12, cloudFiles: 10, overwriteFiles: 1, removeFiles: 2};
+            requests.shift().reply({code: 0, data: manualState});
+            check.match(document.body.textContent, /Manual: 12 local; 10 cloud; overwrite 1; remove 2/);
             document.querySelector<HTMLInputElement>(`input[name="upload"][value="${!mobile}"]`).checked = true;
             const manualConfirm = document.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button")[1];
             manualConfirm.click();
             manualConfirm.click();
             check.equal(requests.length, 1);
             check.equal(requests[0].url, "/api/sync/performSync");
-            check.deepEqual(requests[0].data, {upload: !mobile});
+            check.deepEqual(requests[0].data, {upload: !mobile, source: "same-source", localID: "local", cloudID: "cloud"});
             check.equal(requests[0].headers["X-Siyuan-Sync-Notice"], "2");
             check.equal(manualConfirm.isConnected, false, "manual sync leaves the editor usable while the request is pending");
-            requests.shift().reply({code: -1, msg: "Sync unavailable", data: {closeTimeout: 5000}});
+            requests.shift().reply({code: 2, msg: "", data: null});
             await new Promise(resolve => setTimeout(resolve, 0));
-            check.equal(manualConfirm.isConnected, false);
+            check.equal(requests[0].url, "/api/sync/getSyncSourceState");
+            requests.shift().reply({code: 0, data: {...manualState, localID: "new-local", localFiles: 13, removeFiles: 3}});
+            await new Promise(resolve => setTimeout(resolve, 0));
+            check.match(document.body.textContent, /Manual: 13 local; 10 cloud; overwrite 1; remove 3/);
+            check.equal(document.querySelector('input[name="upload"]:checked'), null);
+            check.equal(requests.length, 0);
+            document.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button")[0].click();
+
+            guide.syncGuide();
+            requests.shift().reply({code: 0, data: {...manualState, cloudID: "", cloudFiles: 0, overwriteFiles: 0, removeFiles: 0}});
+            check.equal(requests.length, 0, "a manual upload to empty storage requires confirmation");
+            check.match(document.body.textContent, /Manual: 12 local; 0 cloud; overwrite 0; remove 0/);
+            check.equal(document.querySelector<HTMLInputElement>('input[name="upload"][value="false"]').disabled, true);
         }
     }
     return "Sync setup directory cases passed";
 };
 
-test("sync setup, stale previews, and error notifications work on desktop and mobile", {
+test("sync setup, manual and changed-source previews, and error notifications work on desktop and mobile", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     // 样式编译和临时目录清理计入父测试，浏览器仍受独立的执行期限约束。
     timeout: 65000,

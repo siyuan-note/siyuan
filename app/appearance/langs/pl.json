@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Lokalnie: ${local} plików. W chmurze: ${cloud} plików. Przesłanych zostanie ${upload} plików. Pobranie prawdopodobnie nadpisze ${overwrite} plików lokalnych i usunie ${remove}",
 	"flashcardRemoveSourceTip": "Usunięcie tego źródła wyłącza z powtórek wszystkie utworzone z niego karty. Po przywróceniu źródła karty zachowują historię i harmonogram powtórek",
 	"flashcardReviewSuspend": "Wstrzymaj",
 	"flashcardReviewBury": "Zakop",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ Prześlij lokalny zrzut danych",
 	"uploadData2CloudTip": "Wygeneruj zrzut danych, a następnie prześlij go do chmury",
 	"downloadDataFromCloud": "⬇️ Pobierz zrzut danych z chmury",
-	"downloadDataFromCloudTip": "Pobierz najnowszy zrzut danych z chmury i scal go z lokalnymi danymi",
+	"downloadDataFromCloudTip": "Migawka z chmury zastępuje zsynchronizowane dane lokalne i może usunąć pliki istniejące tylko na tym urządzeniu",
 	"targetBlockID": "Docelowy identyfikator bloku",
 	"transferBlockRefTip": "Przenieś wszystkie odniesienia z tego bloku do docelowego bloku",
 	"transferBlockRef": "Przenieś odniesienie",

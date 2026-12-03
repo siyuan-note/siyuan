@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Локално: ${local} датотека. У облаку: ${cloud} датотека. Отпремањем ће се послати ${upload} датотека. Очекује се да преузимање препише ${overwrite} и избрише ${remove} локалних датотека",
 	"flashcardRemoveSourceTip": "Уклањањем овог извора све картице направљене из њега искључују се из понављања. Када вратите извор, картице задржавају историју и распоред понављања",
 	"flashcardReviewSuspend": "Паузирај",
 	"flashcardReviewBury": "Привремено сакриј",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ Pošalji lokalni snimak podataka",
 	"uploadData2CloudTip": "Pravi snimak podataka i zatim ga šalje u oblak",
 	"downloadDataFromCloud": "⬇️ Preuzmi snimak podataka iz oblaka",
-	"downloadDataFromCloudTip": "Preuzima najnoviji snimak podataka iz oblaka i spaja ga sa lokalnim podacima",
+	"downloadDataFromCloudTip": "Снимак из облака замењује локалне синхронизоване податке и може избрисати датотеке које постоје само на овом уређају",
 	"targetBlockID": "ID ciljnog bloka",
 	"transferBlockRefTip": "Prenosi sve reference sa ovog bloka na ciljni blok",
 	"transferBlockRef": "Prenesi referencu",

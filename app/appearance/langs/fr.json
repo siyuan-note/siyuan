@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Fichiers locaux : ${local}. Fichiers dans le cloud : ${cloud}. L’envoi transférera ${upload} fichiers. Le téléchargement devrait écraser ${overwrite} fichiers locaux et en supprimer ${remove}",
 	"flashcardRemoveSourceTip": "Retirer cette source exclut de la révision toutes les cartes qu’elle a générées. Une fois la source restaurée, les cartes conservent leur historique et leur calendrier de révision",
 	"flashcardReviewSuspend": "Suspendre",
 	"flashcardReviewBury": "Enfouir",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ Télécharger un instantané de données locales",
 	"uploadData2CloudTip": "Générez un instantané de données, puis téléchargez-le dans le cloud",
 	"downloadDataFromCloud": "⬇️ Télécharger l'instantané des données cloud",
-	"downloadDataFromCloudTip": "Téléchargez le dernier instantané de données cloud et fusionnez-le dans les données locales",
+	"downloadDataFromCloudTip": "L’instantané du cloud remplace les données locales synchronisées et peut supprimer les fichiers présents uniquement sur cet appareil",
 	"targetBlockID": "Identifiant du bloc cible",
 	"transferBlockRefTip": "Transférer toutes les références de ce bloc vers le bloc cible",
 	"transferBlockRef": "Référence de transfert",

@@ -293,6 +293,77 @@ func TestSyncSourceLegacySwitchBackupAndPreview(t *testing.T) {
 	}
 }
 
+func TestManualSyncPreviewForUnchangedSource(t *testing.T) {
+	full, _, fullData := prepareAssetDownloadRepoTest(t)
+	if err := os.WriteFile(filepath.Join(fullData, "seed.txt"), []byte("cloud update"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := full.Index("cloud edit", true, nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := full.SyncUpload(nil); err != nil {
+		t.Fatal(err)
+	}
+	cloudIndex, err := full.GetCloudLatest(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := GetSyncSourceState()
+	if err != nil || state.Source != "" {
+		t.Fatalf("automatic sync requested a preview for the same source: %+v %v", state, err)
+	}
+	UpdateSyncConf(func(s *conf.Sync) { s.Mode = 3 })
+	before, err := GetSyncSourceState()
+	if err != nil || before.OverwriteFiles != 1 {
+		t.Fatalf("preview of cloud edit: %+v %v", before, err)
+	}
+	localOnly := filepath.Join(util.DataDir, "local-only.txt")
+	if err = os.WriteFile(localOnly, []byte("local draft"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	state, err = GetSyncSourceState()
+	if err != nil || state.Pending || state.Source == "" || state.LocalID == "" || state.CloudID != cloudIndex.ID ||
+		state.LocalFiles != before.LocalFiles+1 || state.CloudFiles != len(cloudIndex.Files) ||
+		state.OverwriteFiles != 1 || state.RemoveFiles != before.RemoveFiles+1 || state.UploadFiles != before.UploadFiles+1 {
+		t.Fatalf("manual sync preview: %+v %v", state, err)
+	}
+	if data, readErr := os.ReadFile(localOnly); readErr != nil || string(data) != "local draft" {
+		t.Fatalf("preview modified local data: %q %v", data, readErr)
+	}
+	decision := []SyncSourceDecision{{Source: state.Source, LocalID: state.LocalID, CloudID: state.CloudID}}
+	if err = os.WriteFile(localOnly, []byte("newer local draft"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err = syncRepoDownloadWithDecision(decision); !errors.Is(err, dejavu.ErrSyncSourcePreviewChanged) {
+		t.Fatalf("accepted a stale manual sync preview: %v", err)
+	}
+	if data, readErr := os.ReadFile(localOnly); readErr != nil || string(data) != "newer local draft" {
+		t.Fatalf("stale decision modified local data: %q %v", data, readErr)
+	}
+	state, err = GetSyncSourceState()
+	if err != nil || state.LocalID == decision[0].LocalID {
+		t.Fatalf("manual preview did not refresh: %+v %v", state, err)
+	}
+	decision[0].LocalID = state.LocalID
+	repo, err := newRepository()
+	if err != nil {
+		t.Fatal(err)
+	}
+	context := newSyncContext()
+	if err = applySyncSourceDecision(context, decision); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err = repo.SyncDownload(context); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = os.Stat(localOnly); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("download did not remove the local-only file: %v", err)
+	}
+	if data, readErr := os.ReadFile(filepath.Join(util.DataDir, "seed.txt")); readErr != nil || string(data) != "cloud update" {
+		t.Fatalf("download did not restore the cloud file: %q %v", data, readErr)
+	}
+}
+
 func TestPurgeRepoMigratesSyncSourceBinding(t *testing.T) {
 	_, repo, _ := prepareAssetDownloadRepoTest(t)
 	if err := repo.EnsureAllAssets(nil); err != nil {

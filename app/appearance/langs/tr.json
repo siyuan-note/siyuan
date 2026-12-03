@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "Yerel: ${local} dosya. Bulut: ${cloud} dosya. Yükleme ${upload} dosya gönderecek. İndirmenin ${overwrite} yerel dosyanın üzerine yazması ve ${remove} dosyayı silmesi bekleniyor",
 	"flashcardRemoveSourceTip": "Bu kaynak kaldırıldığında ürettiği tüm kartlar tekrardan çıkarılır. Kaynak geri yüklendiğinde kartların tekrar geçmişi ve programı korunur",
 	"flashcardReviewSuspend": "Askıya al",
 	"flashcardReviewBury": "Göm",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ Yerel veriyi buluta yükle",
 	"uploadData2CloudTip": "Bir veri anlık görüntüsü oluşturup buluta yükler",
 	"downloadDataFromCloud": "⬇️ Bulut verisini indir",
-	"downloadDataFromCloudTip": "Buluttaki en son veri anlık görüntüsünü indirip yerel veriye birleştirir",
+	"downloadDataFromCloudTip": "Bulut anlık görüntüsü eşitlenen yerel verilerin yerini alır ve yalnızca bu cihazda bulunan dosyaları silebilir",
 	"targetBlockID": "Hedef Blok ID",
 	"transferBlockRefTip": "Bu bloktaki tüm referansları hedef bloğa aktar",
 	"transferBlockRef": "Referansları aktar",

@@ -1,4 +1,5 @@
 {
+	"syncManualPreview": "מקומי: ${local} קבצים. בענן: ${cloud} קבצים. בהעלאה יישלחו ${upload} קבצים. ההורדה צפויה להחליף ${overwrite} קבצים מקומיים ולמחוק ${remove}",
 	"flashcardRemoveSourceTip": "הסרת המקור מוציאה מחזרה את כל הכרטיסים שנוצרו ממנו. שחזור המקור שומר על היסטוריית החזרות ועל לוח הזמנים של הכרטיסים",
 	"flashcardReviewSuspend": "השהיה",
 	"flashcardReviewBury": "הטמנה",
@@ -2712,7 +2713,7 @@
 	"uploadData2Cloud": "⬆️ העלה צילום נתונים מקומי",
 	"uploadData2CloudTip": "צור צילום נתונים ולאחר מכן העלה אותו לענן",
 	"downloadDataFromCloud": "⬇️ הורד צילום נתונים מהענן",
-	"downloadDataFromCloudTip": "הורד את צילום נתונים האחרון מהענן ובצע מיזוג עם נתונים מקומיים",
+	"downloadDataFromCloudTip": "תמונת המצב בענן מחליפה את הנתונים המקומיים המסונכרנים ועשויה למחוק קבצים שקיימים רק במכשיר הזה",
 	"targetBlockID": "ID בלוק יעד",
 	"transferBlockRefTip": "עביר את כל ההתייחסויות מבלוק זה לבלוק היעד",
 	"transferBlockRef": "העבר ייחוס",

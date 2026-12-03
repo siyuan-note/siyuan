@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Типова форма нових вузлів",
+	"listMindmapShapeFollowTheme": "За темою",
 	"flashcardConflictTip": "Порівняйте конфліктні версії флешкарток і виберіть, яку зберегти",
 	"flashcardTagSettings": "Налаштування тегів",
 	"syncManualPreview": "Локальних файлів: ${local}. Файлів у хмарі: ${cloud}. Під час надсилання буде передано ${upload} файлів. Очікується, що завантаження перезапише ${overwrite} і видалить ${remove} локальних файлів",

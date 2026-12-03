@@ -102,6 +102,11 @@ func NormalizeEditor(editor *Editor) *Editor {
 	if editor.DatabaseAttrLayout == nil || *editor.DatabaseAttrLayout < 0 || *editor.DatabaseAttrLayout > 2 {
 		editor.DatabaseAttrLayout = defaults.DatabaseAttrLayout
 	}
+	switch editor.MindmapDefaultNodeShape {
+	case mindmapNodeShapeTheme, "underline", "rectangle", "capsule":
+	default:
+		editor.MindmapDefaultNodeShape = defaults.MindmapDefaultNodeShape
+	}
 	if editor.CheckBlockRef == nil {
 		editor.CheckBlockRef = defaults.CheckBlockRef
 	}

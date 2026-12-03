@@ -4,12 +4,12 @@ import test from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "typescript";
 import {LIST_MINDMAP_CONNECTOR_STYLES} from "./connectors";
-import {LIST_MINDMAP_PALETTES} from "./appearance";
+import {getListMindmapNodeShape, LIST_MINDMAP_NODE_SHAPES, LIST_MINDMAP_PALETTES} from "./appearance";
 
 const compiled = transpileModule(readFileSync("src/protyle/render/listMindmap/preferences.ts", "utf8")
     .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, "") +
     "\nglobalThis.api = {getDefaultListMindmapConnectorStyle, setDefaultListMindmapConnectorStyle, " +
-    "LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY, getLastListMindmapTheme, rememberListMindmapTheme};",
+    "LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY, getDefaultListMindmapNodeShape, getLastListMindmapTheme, rememberListMindmapTheme};",
 {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 
 test("connector preferences validate stored values and persist through the shared local storage API", () => {
@@ -48,6 +48,17 @@ test("connector preferences validate stored values and persist through the share
         api.setDefaultListMindmapConnectorStyle("spline");
         assert.equal(api.getDefaultListMindmapConnectorStyle(), "orthogonal");
         assert.equal(writes.length, 4);
+    }
+});
+
+test("new node shapes use the editor preference and follow the theme by default", () => {
+    const editor: {mindmapDefaultNodeShape?: unknown} = {};
+    const context: any = {getListMindmapNodeShape, window: {siyuan: {config: {editor}}}};
+    runInNewContext(compiled, context);
+    for (const value of [undefined, "theme", "future", ...LIST_MINDMAP_NODE_SHAPES]) {
+        editor.mindmapDefaultNodeShape = value;
+        assert.equal(context.api.getDefaultListMindmapNodeShape(),
+            LIST_MINDMAP_NODE_SHAPES.find(shape => shape === value));
     }
 });
 

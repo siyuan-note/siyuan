@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Forme par défaut des nouveaux nœuds",
+	"listMindmapShapeFollowTheme": "Suivre le thème",
 	"flashcardConflictTip": "Comparez les versions en conflit des cartes mémoire et choisissez celle à conserver",
 	"flashcardTagSettings": "Paramètres des étiquettes",
 	"syncManualPreview": "Fichiers locaux : ${local}. Fichiers dans le cloud : ${cloud}. L’envoi transférera ${upload} fichiers. Le téléchargement devrait écraser ${overwrite} fichiers locaux et en supprimer ${remove}",

@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "צורת ברירת המחדל לצמתים חדשים",
+	"listMindmapShapeFollowTheme": "לפי ערכת הנושא",
 	"flashcardConflictTip": "השוו בין גרסאות מתנגשות של כרטיסיות ובחרו איזו מהן לשמור",
 	"flashcardTagSettings": "הגדרות תגיות",
 	"syncManualPreview": "מקומי: ${local} קבצים. בענן: ${cloud} קבצים. בהעלאה יישלחו ${upload} קבצים. ההורדה צפויה להחליף ${overwrite} קבצים מקומיים ולמחוק ${remove}",

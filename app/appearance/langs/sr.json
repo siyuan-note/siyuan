@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Подразумевани облик нових чворова",
+	"listMindmapShapeFollowTheme": "Према теми",
 	"flashcardConflictTip": "Упоредите неусаглашене верзије картица и изаберите коју желите да задржите",
 	"flashcardTagSettings": "Подешавања ознака",
 	"syncManualPreview": "Локално: ${local} датотека. У облаку: ${cloud} датотека. Отпремањем ће се послати ${upload} датотека. Очекује се да преузимање препише ${overwrite} и избрише ${remove} локалних датотека",

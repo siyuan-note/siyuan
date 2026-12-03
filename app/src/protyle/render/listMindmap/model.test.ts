@@ -342,7 +342,7 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         "getListMindmapSiblingIDs, normalizeListMindmapSummaryMetadata, getListMindmapSummaryRange, getListMindmapSiblingFoldStates, " +
         "addListMindmapSummaryRanges, getListMindmapSummarySnapshot, " +
         "normalizeLegacyMindmapCodes, replaceLegacyMindmapHTML, spinListMindmapDOM, focusListMindmap, " +
-        "initializeListMindmapMetadata, LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY, getLastListMindmapTheme, " +
+        "initializeListMindmapMetadata, LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY, getDefaultListMindmapNodeShape, getLastListMindmapTheme, " +
         "tabsRender, destroyTabsRender, getTabTask, getListMindmapTabItem, convertTabsList, completeTabsListSource, ListMindmapView, registerListMindmapView, resolveVisibleListMindmapBlock, getListMindmapElements, registerListMindmapRoot, restoreListMindmapFocus};")(
         async (element: Element) => {
             const formulas = element.querySelectorAll('[data-subtype="math"]:not([data-render="true"])');
@@ -449,9 +449,13 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         check.match(operations[0].doOperations[0].data as string, /Folded child/);
         check.equal(copies[0].getAttribute("updated"), "20261125120000");
         check.equal(copies[1].getAttribute("updated"), "20261125120000");
+        window.siyuan.config.editor.mindmapDefaultNodeShape = "capsule";
         await target.view.options.onAdd(itemID, "child");
         const addedID = target.view.getSelectedId();
         check.notEqual(addedID, itemID);
+        check.equal(api.readListMindmap(copies[1]).metadata.nodes[addedID].shape, "capsule");
+        check.equal(target.view.getBlockById(addedID).dataset.mindmapShape, "capsule");
+        check.equal(api.readListMindmap(copies[0]).metadata.nodes[itemID].shape, undefined);
         check.equal(target.activeEditor, undefined, "new nodes remain selected without mounting an editor");
         check.equal(editorOptions, undefined);
         check.equal(document.activeElement, target.host.querySelector(".mindmap-view__selection-input"),
@@ -470,11 +474,16 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
         check.doesNotMatch(copies[0].textContent, /Added/);
         await target.undo(true);
         check.match(copies[0].textContent, /Added/);
+        check.equal(api.readListMindmap(copies[0]).metadata.nodes[addedID].shape, "capsule");
         check.deepEqual(historyRoots, ["source-document", "source-document"]);
         // An explicitly created sibling can be deleted immediately, without Esc.
         editorOptions = undefined;
+        window.siyuan.config.editor.mindmapDefaultNodeShape = "rectangle";
         await target.view.options.onAdd(itemID, "sibling");
         const siblingID = target.view.getSelectedId();
+        check.equal(api.readListMindmap(copies[0]).metadata.nodes[siblingID].shape, "rectangle");
+        check.equal(api.readListMindmap(copies[0]).metadata.nodes[addedID].shape, "capsule");
+        window.siyuan.config.editor.mindmapDefaultNodeShape = "theme";
         check.equal(target.activeEditor, undefined);
         target.host.dispatchEvent(new KeyboardEvent("keydown", {key: "Delete", bubbles: true, cancelable: true}));
         await new Promise(resolve => setTimeout(resolve, 0));
@@ -1063,7 +1072,11 @@ const browserCases = async (sourceCode: string, css: string, taskSource: string,
     check.deepEqual(model.metadata.relations.map((relation: {id: string}) => relation.id), ["r3"]);
     check.equal(api.deleteListMindmapNode(list, first.id), false);
     const inserted = reset("* New\n").firstElementChild as HTMLElement;
-    check.equal(api.addListMindmapNode(list, first.id, "child", inserted, () => Lute.NewNodeID()), true);
+    check.equal(api.addListMindmapNode(list, first.id, "child", inserted, {createListId: () => Lute.NewNodeID(), shape: "capsule"}), true);
+    model = api.readListMindmap(list);
+    check.deepEqual(model.metadata.nodes[inserted.dataset.nodeId], {shape: "capsule"});
+    check.deepEqual(model.metadata.nodes[first.id], {italic: true});
+    check.deepEqual(model.metadata.relations.map((relation: {id: string}) => relation.id), ["r3"]);
     check.equal(inserted.dataset.subtype, "o");
     check.equal(inserted.dataset.marker, "1.");
 

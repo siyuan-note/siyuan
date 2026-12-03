@@ -52964,6 +52964,16 @@
             }
           ]
         },
+        "mindmapDefaultNodeShape": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "onlySearchForDoc": {
           "anyOf": [
             {
@@ -57467,6 +57477,9 @@
             }
           ]
         },
+        "mindmapDefaultNodeShape": {
+          "type": "string"
+        },
         "onlySearchForDoc": {
           "type": "boolean"
         },
@@ -57578,6 +57591,7 @@
         "listLogicalOutdent",
         "markdown",
         "mathDelimiterCompatibility",
+        "mindmapDefaultNodeShape",
         "onlySearchForDoc",
         "pageScrollButtons",
         "pasteURLAutoConvert",
@@ -58328,6 +58342,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mindmapDefaultNodeShape": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"

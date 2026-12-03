@@ -1,6 +1,6 @@
 import {Constants} from "../../../constants";
 import {setStorageVal} from "../../util/compatibility";
-import {LIST_MINDMAP_PALETTES} from "./appearance";
+import {getListMindmapNodeShape, LIST_MINDMAP_PALETTES} from "./appearance";
 import {LIST_MINDMAP_CONNECTOR_STYLES} from "./connectors";
 import type {ListMindmapConnectorStyle} from "./connectors";
 
@@ -19,6 +19,9 @@ export const setDefaultListMindmapConnectorStyle = (style: ListMindmapConnectorS
     window.siyuan.storage[LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY] = style;
     setStorageVal(LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY, style);
 };
+
+export const getDefaultListMindmapNodeShape = () =>
+    getListMindmapNodeShape(window.siyuan.config.editor?.mindmapDefaultNodeShape);
 
 export const getLastListMindmapTheme = () => {
     const id = window.siyuan?.storage?.[Constants.LOCAL_MINDMAP_LAST_THEME];

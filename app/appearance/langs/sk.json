@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Predvolený tvar nových uzlov",
+	"listMindmapShapeFollowTheme": "Podľa motívu",
 	"flashcardConflictTip": "Porovnajte konfliktné verzie kartičiek a vyberte verziu, ktorú chcete ponechať",
 	"flashcardTagSettings": "Nastavenia štítkov",
 	"syncManualPreview": "Lokálne: ${local} súborov. V cloude: ${cloud} súborov. Odoslaním sa prenesie ${upload} súborov. Pri sťahovaní sa predpokladá prepísanie ${overwrite} a odstránenie ${remove} lokálnych súborov",

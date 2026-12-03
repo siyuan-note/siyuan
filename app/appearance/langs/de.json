@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Standardform für neue Knoten",
+	"listMindmapShapeFollowTheme": "Dem Thema folgen",
 	"flashcardConflictTip": "Konfliktversionen von Lernkarten vergleichen und die gewünschte Version behalten",
 	"flashcardTagSettings": "Tag-Einstellungen",
 	"syncManualPreview": "Lokal: ${local} Dateien. Cloud: ${cloud} Dateien. Beim Hochladen werden ${upload} Dateien übertragen. Beim Herunterladen werden voraussichtlich ${overwrite} lokale Dateien überschrieben und ${remove} gelöscht",

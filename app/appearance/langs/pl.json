@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Domyślny kształt nowych węzłów",
+	"listMindmapShapeFollowTheme": "Zgodnie z motywem",
 	"flashcardConflictTip": "Porównaj sprzeczne wersje fiszek i wybierz wersję do zachowania",
 	"flashcardTagSettings": "Ustawienia tagów",
 	"syncManualPreview": "Lokalnie: ${local} plików. W chmurze: ${cloud} plików. Przesłanych zostanie ${upload} plików. Pobranie prawdopodobnie nadpisze ${overwrite} plików lokalnych i usunie ${remove}",

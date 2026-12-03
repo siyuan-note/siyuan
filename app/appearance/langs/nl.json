@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Standaardvorm voor nieuwe knooppunten",
+	"listMindmapShapeFollowTheme": "Thema volgen",
 	"flashcardConflictTip": "Vergelijk conflicterende versies van flitskaarten en kies welke u wilt bewaren",
 	"flashcardTagSettings": "Taginstellingen",
 	"syncManualPreview": "Lokaal: ${local} bestanden. Cloud: ${cloud} bestanden. Bij uploaden worden ${upload} bestanden verzonden. Naar verwachting worden bij downloaden ${overwrite} lokale bestanden overschreven en ${remove} verwijderd",

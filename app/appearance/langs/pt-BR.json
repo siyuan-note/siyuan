@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Forma padrão dos novos nós",
+	"listMindmapShapeFollowTheme": "Seguir o tema",
 	"flashcardConflictTip": "Compare as versões em conflito dos cartões de estudo e escolha qual manter",
 	"flashcardTagSettings": "Configurações de etiquetas",
 	"syncManualPreview": "Arquivos locais: ${local}. Arquivos na nuvem: ${cloud}. O envio transferirá ${upload} arquivos. O download deve sobrescrever ${overwrite} arquivos locais e excluir ${remove}",

@@ -845,7 +845,7 @@ export const normalizeListMindmapSummaryMetadata = (list: HTMLElement, previous:
 };
 
 export const addListMindmapNode = (list: HTMLElement, targetId: string, placement: ListMindmapPlacement,
-                                   item: HTMLElement, createListId = () => Lute.NewNodeID()): boolean => {
+                                   item: HTMLElement, options: {createListId?: () => string; shape?: ListMindmapNodeShape} = {}): boolean => {
     const model = readListMindmap(list);
     const id = item.getAttribute("data-node-id");
     if (item.getAttribute("data-type") !== itemType(list) || !id || model.nodes.has(id) ||
@@ -862,13 +862,17 @@ export const addListMindmapNode = (list: HTMLElement, targetId: string, placemen
         }
         incomingIds.add(blockId);
     }
-    const destination = getDestinationList(model, targetId, placement, createListId);
+    const destination = getDestinationList(model, targetId, placement, options.createListId ?? (() => Lute.NewNodeID()));
     if (!destination) {
         return false;
     }
     const start = getListStart(destination);
     insertItem(destination, item, model.nodes.get(targetId)?.element, placement);
     normalizeList(destination, start);
+    if (options.shape) {
+        model.metadata.nodes[id] = {...model.metadata.nodes[id], shape: options.shape};
+        writeListMindmapMetadata(list, model.metadata);
+    }
     normalizeListMindmapSummaryMetadata(list, getListMindmapSiblingIDs(model));
     return true;
 };

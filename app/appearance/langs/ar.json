@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "شكل العقد الجديدة الافتراضي",
+	"listMindmapShapeFollowTheme": "اتباع السمة",
 	"flashcardConflictTip": "قارن إصدارات البطاقات التعليمية المتعارضة واختر الإصدار الذي تريد الاحتفاظ به",
 	"flashcardTagSettings": "إعدادات الوسوم",
 	"syncManualPreview": "محليًا: ${local} ملف. في السحابة: ${cloud} ملف. سيرسل الرفع ${upload} ملفًا. يُتوقع أن يستبدل التنزيل ${overwrite} ملفًا محليًا ويحذف ${remove} ملفًا محليًا",

@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Default shape for new nodes",
+	"listMindmapShapeFollowTheme": "Follow theme",
 	"flashcardConflictTip": "Compare conflicting flashcard versions and choose which to keep",
 	"flashcardTagSettings": "Tag settings",
 	"syncManualPreview": "Local: ${local} files. Cloud: ${cloud} files. Upload will send ${upload} files. Download is expected to overwrite ${overwrite} local files and delete ${remove}",

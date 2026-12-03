@@ -94,6 +94,13 @@ const runtime = createSectionRuntime<Config.IEditor>({
 export const editorConfigApi = createConfigNamespaceApi<Config.IEditor>({
     namespace: "editor",
     getConfig: () => window.siyuan.config.editor,
-    setConfig: runtime.apply,
-
+    setConfig: data => {
+        const {mindmapDefaultNodeShape, ...editor} = window.siyuan.config.editor;
+        const {mindmapDefaultNodeShape: nextShape, ...nextEditor} = data;
+        if (mindmapDefaultNodeShape !== nextShape && objEquals(editor, nextEditor)) {
+            window.siyuan.config.editor = data;
+            return;
+        }
+        return runtime.apply(data);
+    },
 });

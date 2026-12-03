@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "新規ノードの既定の形状",
+	"listMindmapShapeFollowTheme": "テーマに従う",
 	"flashcardConflictTip": "競合しているフラッシュカードのバージョンを比較し、残すバージョンを選びます",
 	"flashcardTagSettings": "タグ設定",
 	"syncManualPreview": "ローカルに ${local} ファイル、クラウドに ${cloud} ファイルあります。アップロードでは ${upload} ファイルを送信します。ダウンロードではローカルの ${overwrite} ファイルを上書きし、${remove} ファイルを削除する見込みです",

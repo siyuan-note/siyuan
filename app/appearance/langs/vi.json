@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "Hình dạng mặc định của nút mới",
+	"listMindmapShapeFollowTheme": "Theo chủ đề",
 	"flashcardConflictTip": "So sánh các phiên bản thẻ ghi nhớ bị xung đột và chọn phiên bản cần giữ",
 	"flashcardTagSettings": "Cài đặt thẻ",
 	"syncManualPreview": "Trên thiết bị: ${local} tệp. Trên đám mây: ${cloud} tệp. Tải lên sẽ gửi ${upload} tệp. Tải xuống dự kiến ghi đè ${overwrite} tệp và xóa ${remove} tệp trên thiết bị",

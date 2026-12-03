@@ -68,6 +68,28 @@ func TestNormalizeSettingsDatabaseAttrLayout(t *testing.T) {
 	}
 }
 
+func TestNormalizeSettingsMindmapNodeShape(t *testing.T) {
+	for _, entry := range []struct {
+		input string
+		want  string
+	}{
+		{`{}`, "theme"},
+		{`{"mindmapDefaultNodeShape":null}`, "theme"},
+		{`{"mindmapDefaultNodeShape":"future"}`, "theme"},
+		{`{"mindmapDefaultNodeShape":"underline"}`, "underline"},
+		{`{"mindmapDefaultNodeShape":"rectangle"}`, "rectangle"},
+		{`{"mindmapDefaultNodeShape":"capsule"}`, "capsule"},
+	} {
+		var editor Editor
+		if err := json.Unmarshal([]byte(entry.input), &editor); err != nil {
+			t.Fatal(err)
+		}
+		if got := NormalizeEditor(&editor).MindmapDefaultNodeShape; got != entry.want {
+			t.Errorf("%s: shape = %q, want %q", entry.input, got, entry.want)
+		}
+	}
+}
+
 func TestNormalizeSettingsFileTreeAndSearch(t *testing.T) {
 	fileTree := NormalizeFileTree(&FileTree{CloseTabsOnStart: true, ShorthandSavePath: "notes", MaxOpenTabCount: 99})
 	if *fileTree.TabStartupMode != 2 || !fileTree.CloseTabsOnStart || fileTree.ShorthandSavePath != "/notes" ||

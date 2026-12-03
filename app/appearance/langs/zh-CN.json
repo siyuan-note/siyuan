@@ -1,4 +1,6 @@
 {
+	"listMindmapDefaultNodeShape": "新建默认节点形状",
+	"listMindmapShapeFollowTheme": "跟随主题",
 	"flashcardConflictTip": "比较发生冲突的闪卡数据，选择要保留的版本",
 	"flashcardTagSettings": "标签设置",
 	"syncManualPreview": "本地 ${local} 个文件，云端 ${cloud} 个文件。上传将发送 ${upload} 个文件。下载预计覆盖 ${overwrite} 个、删除 ${remove} 个本地文件",

@@ -636,7 +636,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，否则远程客户端可能被误判为本机管理员"
+									"Data": "，否则远程客户端可能被误判为本机管理员。如果代理通过非环回 IP 地址连接内核，在内核环境变量 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_TRUSTED_PROXY_IPS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中设置代理 IP 地址后重启思源。多个代理 IP 地址用逗号分隔"
 								}
 							],
 							"Properties": {

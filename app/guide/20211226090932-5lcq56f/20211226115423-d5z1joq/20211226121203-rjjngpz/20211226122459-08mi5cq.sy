@@ -632,7 +632,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，否則遠端用戶端可能被誤判為本機管理員"
+									"Data": "，否則遠端用戶端可能被誤判為本機管理員。若代理透過非環回 IP 位址連線至核心，請將代理 IP 位址設為核心環境變數 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_TRUSTED_PROXY_IPS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 的值，再重新啟動思源。多個代理 IP 位址以逗號分隔"
 								}
 							],
 							"Properties": {

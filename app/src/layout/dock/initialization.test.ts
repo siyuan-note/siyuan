@@ -4,6 +4,36 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {transpileModule, ScriptTarget} from "typescript";
 
+test("restoring a layout with an empty right dock registers the agent panel", () => {
+    const source = readFileSync(join(__dirname, "../util.ts"), "utf8");
+    const start = source.indexOf("const DOCK_KEYS =");
+    const end = source.indexOf("const removedTabs", start);
+    const compiled = transpileModule(source.slice(start, end), {
+        compilerOptions: {target: ScriptTarget.ES2020},
+    }).outputText;
+    const agent = {type: "agentChat", hotkeyLangId: "agentChat"};
+    const layout = {layout: {children: [{children: [{}, {}, {}]}]}, rightDock: undefined as Dock | undefined};
+    class Dock {
+        constructor(readonly options: {data: Config.IUILayoutDock}) {
+        }
+    }
+    const restore = new Function("Constants", "window", "isDisabledFeature", "Dock", "adjustDockPadding",
+        "applyDockEntryVisibility", compiled + "return JSONToDock;")(
+        {SIYUAN_EMPTY_LAYOUT: {right: {data: [[agent]]}}},
+        {siyuan: {layout, languages: {agentChat: "Agent"}}},
+        () => false, Dock, () => {}, () => {});
+    const right: Config.IUILayoutDock = {pin: false, data: []};
+    const savedLayout = {
+        left: {data: [[{type: "graph"}]]},
+        right,
+        bottom: {data: [[{type: "backlink"}]]},
+    };
+    restore(savedLayout);
+    assert.deepEqual(layout.rightDock?.options.data, {pin: false, data: [[{...agent, title: "Agent"}]]});
+    assert.deepEqual(savedLayout.left.data, [[{type: "graph"}]]);
+    assert.deepEqual(savedLayout.bottom.data, [[{type: "backlink"}]]);
+});
+
 test("publishing removes unavailable docks without skipping adjacent titles", () => {
     const source = readFileSync(join(__dirname, "../util.ts"), "utf8");
     const start = source.indexOf("const initInternalDock =");

@@ -100,7 +100,7 @@ const genAVRollupHTML = (value: IAVCellValue) => {
             html = escapeHtml(getAVLocationDisplayText(value.location));
             break;
         case "number":
-            html = value.number.formattedContent || value.number.content.toString();
+            html = escapeHtmlTextAndAttr(value.number.formattedContent || value.number.content);
             break;
         case "date":
         case "updated":
@@ -155,9 +155,11 @@ ${value.isDetached || !value.block.id ? `<button type="button" data-type="av-bin
         case "location":
             html = `<div class="av__celltext fn__flex-1" data-cell-value="${escapeAttr(encodeURIComponent(JSON.stringify(cloneAVCellValueSnapshot(value))))}" placeholder="${window.siyuan.languages.empty}">${escapeHtml(getAVLocationDisplayText(value.location))}</div>`;
             break;
-        case "number":
-            html = `<span class="av__celltext" data-content="${value.number.isNotEmpty ? value.number.content : ""}" placeholder="${window.siyuan.languages.empty}">${value.number.formattedContent || (value.number.isNotEmpty ? value.number.content : "")}</span>`;
+        case "number": {
+            const content = value.number.isNotEmpty ? value.number.content : "";
+            html = `<span class="av__celltext" data-content="${escapeHtmlTextAndAttr(content)}" placeholder="${window.siyuan.languages.empty}">${escapeHtmlTextAndAttr(value.number.formattedContent || content)}</span>`;
             break;
+        }
         case "mSelect":
         case "select":
             value.mSelect?.forEach((item, index) => {

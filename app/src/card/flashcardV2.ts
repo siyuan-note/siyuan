@@ -2387,11 +2387,7 @@ ${policyScope ? `<button data-type="scopePolicy" class="b3-button b3-button--out
 </div>
 <div class="card__manage-toolbar-secondary">
 <button type="button" data-type="flagDefinitions" class="b3-button b3-button--outline">${escapeHtml(lang.flashcardFlagSettings)}</button>
-<div class="fn__flex card__manage-batch" data-management-batch>
-<button data-type="batchMenu" class="b3-button b3-button--outline" disabled>${escapeHtml(lang.manage)}</button>
-<span data-batch-label class="b3-list-item__meta"></span>
-<button data-type="batchApply" class="b3-button b3-button--text fn__none" disabled>${escapeHtml(lang.confirm)}</button>
-</div>
+<button data-type="batchMenu" class="b3-button b3-button--outline fn__none" aria-haspopup="menu" disabled>${escapeHtml(lang.manage)}</button>
 <label class="card__manage-search${filters.content ? " card__manage-search--active" : ""}">
 <svg aria-hidden="true"><use xlink:href="#iconSearch"></use></svg>
 <input data-type="managementSearch" class="b3-text-field" type="search" value="${escapeAttr(filters.content || "")}"
@@ -2703,17 +2699,12 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             loadGroupNumbers(cards, list.querySelectorAll<HTMLElement>(".card__v2-managed-card"));
             owner.view.setRefresh(() =>
                 openFlashcardV2ReviewSetCards(reviewSetID, name, offset, filters, undefined, grouped, owner));
-            let batchAction = "";
-            let batchLabel = "";
+            const isBatchPending = () => Boolean(owner.batchPending || owner.membershipSubmission?.pending);
             const refreshSelection = () => {
                 const pageSelection = management.querySelectorAll<HTMLInputElement>('[data-type="selectPage"]');
                 const batchMenu = dialog.element.querySelector('[data-type="batchMenu"]') as HTMLButtonElement;
-                const batchApply = dialog.element.querySelector('[data-type="batchApply"]') as HTMLButtonElement;
                 const selectedOnPage = selectedCardIDs.size;
-                if (!selectedOnPage && !owner.batchPending) {
-                    batchAction = "";
-                    batchLabel = "";
-                }
+                const pending = isBatchPending();
                 pageSelection.forEach(checkbox => {
                     checkbox.checked = cards.length > 0 && selectedOnPage === cards.length;
                     checkbox.indeterminate = selectedOnPage > 0 && selectedOnPage < cards.length;
@@ -2722,19 +2713,9 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     row.toggleAttribute("data-selected", selectedCardIDs.has(row.dataset.id));
                 });
                 batchMenu.textContent = `${lang.manage} (${selectedOnPage})`;
-                management.querySelector("[data-batch-label]").textContent = batchLabel;
-                batchApply.classList.toggle("fn__none", !batchAction);
-                management.querySelector("[data-management-batch]").classList.toggle("fn__none", selectedOnPage === 0 && !owner.batchPending);
-                batchMenu.disabled = Boolean(owner.batchPending) || selectedOnPage === 0;
-                batchApply.disabled = Boolean(owner.batchPending) || selectedOnPage === 0 || batchAction === "";
-                if (owner.batchPending) {
-                    batchApply.setAttribute("aria-busy", "true");
-                } else {
-                    batchApply.removeAttribute("aria-busy");
-                }
-                batchApply.textContent = batchAction === "tags" || batchAction === "setDue" ||
-                    (batchAction === "membership" && !reviewSetID) ?
-                    window.siyuan.languages.next : window.siyuan.languages.confirm;
+                batchMenu.classList.toggle("fn__none", selectedOnPage === 0 && !pending);
+                batchMenu.disabled = pending || selectedOnPage === 0;
+                batchMenu.setAttribute("aria-busy", String(pending));
             };
             owner.refreshBatch = () => {
                 if (!listenerOptions.signal.aborted && dialog.element.isConnected &&
@@ -2748,16 +2729,117 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 owner.view.refresh();
             };
+            const applyBatchAction = (batchAction: string, target: HTMLButtonElement) => {
+                if (isBatchPending() || listenerOptions.signal.aborted ||
+                    !dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") { return; }
+                const [action, value] = batchAction.split(":");
+                const selectedCards = cards.filter((card) => selectedCardIDs.has(card.card.id));
+                const selected = selectedCards.map((card) => card.card.id);
+                if (selected.length === 0) {
+                    return;
+                }
+                if (action === "tags") {
+                    const assignments = Object.fromEntries(selectedCards.map((card) =>
+                        [card.card.id, card.cardTagIDs || []]));
+                    const selection = getFlashcardV2TagSelection(selected, assignments);
+                    openFlashcardV2Tags("card", selected, selection.selected, reloadPage, assignments);
+                    return;
+                }
+                if (action === "setDue") {
+                    openFlashcardV2Due(selected, Date.now(), reloadPage);
+                    return;
+                }
+                if (action === "membership") {
+                    if (reviewSetID) {
+                        void removeMembership(selected, target);
+                    } else {
+                        openFlashcardV2Membership(selected, reloadPage);
+                    }
+                    return;
+                }
+                const request: Record<string, unknown> = {};
+                if (action === "bury") {
+                    const tomorrow = new Date();
+                    tomorrow.setHours(24, 0, 0, 0);
+                    request.buriedUntil = tomorrow.getTime();
+                    request.reason = "user";
+                } else if (action === "setFlag") {
+                    request.flag = Number(value);
+                } else if (action === "setPreset") {
+                    request.presetID = value;
+                } else if (action === "setPriority") {
+                    request.priority = value;
+                }
+                const token = Symbol();
+                owner.batchPending = token;
+                owner.refreshBatch?.();
+                let started = false;
+                const release = () => {
+                    if (owner.batchPending !== token) { return; }
+                    owner.batchPending = undefined;
+                    owner.refreshBatch?.();
+                };
+                const execute = async () => {
+                    if (started || owner.batchPending !== token) { return; }
+                    started = true;
+                    if (listenerOptions.signal.aborted || !dialog.element.isConnected ||
+                        dialog.element.dataset.dialogClosing === "true") {
+                        release();
+                        return;
+                    }
+                    const payload = {cardIDs: selected, action, ...request};
+                    owner.batchOperation ||= createFlashcardV2Operation();
+                    const operation = owner.batchOperation(payload);
+                    let saved = false;
+                    let failureMessage = window.siyuan.languages.flashcardSaveFailed;
+                    try {
+                        const response = await withFetchTimeout(signal => fetchSyncPost(
+                            "/api/flashcard/manageCards", {...payload, ...operation}, undefined, false, signal),
+                        undefined, 30000);
+                        saved = response.code === 0;
+                        if (saved) {
+                            owner.batchOperation = undefined;
+                            if (dialog.element.isConnected &&
+                                dialog.element.dataset.dialogClosing !== "true") {
+                                reloadPage();
+                            }
+                        } else if (response.msg) {
+                            failureMessage = response.msg;
+                        }
+                    } catch (error) {
+                        console.error(error);
+                    } finally {
+                        release();
+                        if (!saved && dialog.element.isConnected &&
+                            dialog.element.dataset.dialogClosing !== "true") {
+                            showMessage(escapeHtml(failureMessage), 6000, "error");
+                        }
+                    }
+                };
+                if (action === "reset") {
+                    confirmDialog({
+                        title: window.siyuan.languages.reset,
+                        text: window.siyuan.languages.resetCardTip.replace("${x}", selected.length.toString()),
+                        confirm: () => { void execute(); },
+                        cancel: release,
+                    });
+                } else if (action === "remove") {
+                    confirmDialog({
+                        title: window.siyuan.languages.removeCard,
+                        text: `${escapeHtml(window.siyuan.languages.selected)} ${selected.length}`,
+                        confirmLabel: window.siyuan.languages.removeCard,
+                        isDelete: true,
+                        confirm: () => { void execute(); },
+                        cancel: release,
+                    });
+                } else {
+                    void execute();
+                }
+            };
             const openBatchMenu = (target: HTMLButtonElement, position?: {x: number, y: number}) => {
                 const lang = window.siyuan.languages;
                 const option = (value: string, label: string): IMenu => ({
-                    label, type: "submenu", checked: batchAction === value,
-                    click: () => {
-                        if (listenerOptions.signal.aborted || owner.batchPending) { return; }
-                        batchAction = value;
-                        batchLabel = label;
-                        refreshSelection();
-                    },
+                    label, click: () => applyBatchAction(value, target),
                 });
                 toggleMenu({target, build: (_menu, session) => {
                     const menu = new Menu();
@@ -2783,9 +2865,8 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     }
                     menu.addSeparator();
                     menu.addItem({label: lang.cancel, click: () => {
+                        if (listenerOptions.signal.aborted || isBatchPending()) { return; }
                         selectedCardIDs.clear();
-                        batchAction = "";
-                        batchLabel = "";
                         list.querySelectorAll<HTMLInputElement>('[data-type="selectCard"]').forEach(checkbox => {
                             checkbox.checked = false;
                         });
@@ -2801,7 +2882,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             };
             management.addEventListener("contextmenu", (event) => {
                 const row = (event.target as Element).closest<HTMLElement>(".card__v2-managed-card");
-                if (isMobile() || !row || !selectedCardIDs.has(row.dataset.id) || owner.batchPending) { return; }
+                if (isMobile() || !row || !selectedCardIDs.has(row.dataset.id) || isBatchPending()) { return; }
                 event.preventDefault();
                 event.stopPropagation();
                 const button = dialog.element.querySelector<HTMLButtonElement>('[data-type="batchMenu"]');
@@ -2842,20 +2923,19 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 if (button) { button.disabled = true; }
                 let saved = false;
                 try {
-                    saved = await owner.membershipSubmission.submit(reviewSetID, cardIDs, "exclude", reloadPage);
+                    const submission = owner.membershipSubmission.submit(reviewSetID, cardIDs, "exclude", reloadPage);
+                    owner.refreshBatch?.();
+                    saved = await submission;
                 } catch (error) {
                     console.error(error);
                 } finally {
                     if (!listenerOptions.signal.aborted && target.isConnected &&
                         dialog.element.dataset.dialogClosing !== "true") {
                         target.removeAttribute("aria-busy");
-                        if (button?.dataset.type === "batchApply") {
-                            refreshSelection();
-                        } else if (button) {
-                            button.disabled = disabled;
-                        }
+                        if (button) { button.disabled = disabled; }
                         if (!saved) { showMessage(window.siyuan.languages.flashcardSaveFailed, 6000, "error"); }
                     }
+                    owner.refreshBatch?.();
                 }
             };
             dialog.element.addEventListener("click", (event) => {
@@ -3095,116 +3175,8 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (type === "batchMenu") {
-                    if (owner.batchPending) { return; }
+                    if (isBatchPending()) { return; }
                     openBatchMenu(target as HTMLButtonElement);
-                    return;
-                }
-                if (type === "batchApply") {
-                    if (owner.batchPending || listenerOptions.signal.aborted ||
-                        !dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") { return; }
-                    const [action, flagValue] = batchAction.split(":");
-                    const selectedCards = cards.filter((card) => selectedCardIDs.has(card.card.id));
-                    const selected = selectedCards.map((card) => card.card.id);
-                    if (action === "" || selected.length === 0) {
-                        return;
-                    }
-                    if (action === "tags") {
-                        const assignments = Object.fromEntries(selectedCards.map((card) =>
-                            [card.card.id, card.cardTagIDs || []]));
-                        const selection = getFlashcardV2TagSelection(selected, assignments);
-                        openFlashcardV2Tags("card", selected, selection.selected, reloadPage, assignments);
-                        return;
-                    }
-                    if (action === "setDue") {
-                        openFlashcardV2Due(selected, Date.now(), reloadPage);
-                        return;
-                    }
-                    if (action === "membership") {
-                        if (reviewSetID) {
-                            void removeMembership(selected, target);
-                        } else {
-                            openFlashcardV2Membership(selected, reloadPage);
-                        }
-                        return;
-                    }
-                    const request: Record<string, unknown> = {};
-                    if (action === "bury") {
-                        const tomorrow = new Date();
-                        tomorrow.setHours(24, 0, 0, 0);
-                        request.buriedUntil = tomorrow.getTime();
-                        request.reason = "user";
-                    } else if (action === "setFlag") {
-                        request.flag = Number(flagValue);
-                    } else if (action === "setPreset") {
-                        request.presetID = flagValue;
-                    } else if (action === "setPriority") {
-                        request.priority = flagValue;
-                    }
-                    const token = Symbol();
-                    owner.batchPending = token;
-                    owner.refreshBatch?.();
-                    let started = false;
-                    const release = () => {
-                        if (owner.batchPending !== token) { return; }
-                        owner.batchPending = undefined;
-                        owner.refreshBatch?.();
-                    };
-                    const execute = async () => {
-                        if (started || owner.batchPending !== token) { return; }
-                        started = true;
-                        if (listenerOptions.signal.aborted || !dialog.element.isConnected ||
-                            dialog.element.dataset.dialogClosing === "true") {
-                            release();
-                            return;
-                        }
-                        const payload = {cardIDs: selected, action, ...request};
-                        owner.batchOperation ||= createFlashcardV2Operation();
-                        const operation = owner.batchOperation(payload);
-                        let saved = false;
-                        let failureMessage = window.siyuan.languages.flashcardSaveFailed;
-                        try {
-                            const response = await withFetchTimeout(signal => fetchSyncPost(
-                                "/api/flashcard/manageCards", {...payload, ...operation}, undefined, false, signal),
-                            undefined, 30000);
-                            saved = response.code === 0;
-                            if (saved) {
-                                owner.batchOperation = undefined;
-                                if (dialog.element.isConnected &&
-                                    dialog.element.dataset.dialogClosing !== "true") {
-                                    reloadPage();
-                                }
-                            } else if (response.msg) {
-                                failureMessage = response.msg;
-                            }
-                        } catch (error) {
-                            console.error(error);
-                        } finally {
-                            release();
-                            if (!saved && dialog.element.isConnected &&
-                                dialog.element.dataset.dialogClosing !== "true") {
-                                showMessage(escapeHtml(failureMessage), 6000, "error");
-                            }
-                        }
-                    };
-                    if (action === "reset") {
-                        confirmDialog({
-                            title: window.siyuan.languages.reset,
-                            text: window.siyuan.languages.resetCardTip.replace("${x}", selected.length.toString()),
-                            confirm: () => { void execute(); },
-                            cancel: release,
-                        });
-                    } else if (action === "remove") {
-                        confirmDialog({
-                            title: window.siyuan.languages.removeCard,
-                            text: `${escapeHtml(window.siyuan.languages.selected)} ${selected.length}`,
-                            confirmLabel: window.siyuan.languages.removeCard,
-                            isDelete: true,
-                            confirm: () => { void execute(); },
-                            cancel: release,
-                        });
-                    } else {
-                        void execute();
-                    }
                     return;
                 }
                 if (!item) {

@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261202204834"
+		"updated": "20261203111349"
 	},
 	"Children": [
 		{
@@ -1688,7 +1688,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261201173238"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
@@ -2180,7 +2180,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-oqprs3i",
-				"updated": "20261201173238"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
@@ -2195,12 +2195,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-5lf4q4q",
-				"updated": "20261201155052"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In card management, tick the cards you want to change. Select all covers only the cards already loaded. Loading more keeps your selection, while changing the filter or sort clears it. Choose an action under Manage and confirm. On desktop you can also right-click the selection."
+					"Data": "In card management, tick the cards you want to change. Select all covers only the cards already loaded. Loading more keeps your selection, while changing the filter or sort clears it. Choose an action under Manage. Flags apply immediately. Choosing tags or a due date opens the corresponding dialog. On desktop you can also right-click the selection."
 				}
 			]
 		},
@@ -2250,7 +2250,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201173238-iiddyrc",
-				"updated": "20261201173238"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
@@ -2300,7 +2300,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose the suspend action, and confirm."
+					"Data": ", then choose the suspend action."
 				}
 			]
 		},
@@ -2309,7 +2309,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-nc5mjmg",
-				"updated": "20261201172039"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
@@ -2350,16 +2350,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Confirm"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to apply the change. It will disappear from the suspended list."
+					"Data": ". It will disappear from the suspended list."
 				}
 			]
 		},
@@ -2396,12 +2387,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-62yhzuv",
-				"updated": "20261201155052"
+				"updated": "20261203111349"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Resetting cards requires a second confirmation. During review, open More to see the current card’s history or remove it and continue reviewing."
+					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Check the number of selected cards before confirming removal or reset. During review, open More to see the current card’s history or remove it and continue reviewing."
 				}
 			]
 		},

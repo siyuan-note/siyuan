@@ -3137,7 +3137,7 @@
 	"searchLimit1": "データ量が多い場合は値を大きく設定しないでください。デフォルトは <code class='fn__code'>64</code> です",
 	"searchLimit2": "この設定項目は、ブロック参照の検索、ファイル履歴、クエリ埋め込みブロック、タブパネル、テンプレート関数の queryBlocks/querySpans など、検索に関連するすべての機能に影響します",
 	"searchCaseSensitive": "大文字と小文字を区別する",
-	"searchCaseSensitive1": "すべての検索関連機能で大文字と小文字を区別します",
+	"searchCaseSensitive1": "有効にすると、キーワード検索で大文字と小文字を区別します。正規表現検索ではパターンで区別を指定します。例えば <code>(?i)hello</code> は <code>Hello</code> にも一致します",
 	"searchHanSensitive": "簡体字・繁体字を区別",
 	"searchHanSensitive1": "有効にすると、すべての検索関連機能で簡体字と繁体字を区別します",
 	"toggleWin": "ウィンドウの表示/非表示",

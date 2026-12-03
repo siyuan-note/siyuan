@@ -8,7 +8,7 @@
 		"id": "20240530101000-a91lmk2",
 		"title": "高度な検索",
 		"type": "doc",
-		"updated": "20261128142554"
+		"updated": "20261203143030"
 	},
 	"Children": [
 		{
@@ -174,7 +174,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193509-avyxr38",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -188,7 +188,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613193509-k9kj9ol",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -216,7 +216,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で設定できます。デフォルトはオフで、"
+					"Data": " で設定できます。デフォルトはオフで、キーワード検索では "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -234,7 +234,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ の検索結果は同じになります。オンにすると検索は大文字/小文字を厳密に区別します。このオプションを切り替えた後、インデックスの再構築が完了するまで有効になりません。"
+					"Data": "​ の検索結果は同じになります。オンにすると、キーワード検索で大文字と小文字を区別します。設定の変更はインデックスの再構築後に反映されます。正規表現検索ではパターンで大文字と小文字の区別を指定します。例えば "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(?i)hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にも一致します。"
 				}
 			]
 		},

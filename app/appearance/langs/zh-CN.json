@@ -3137,7 +3137,7 @@
 	"searchLimit1": "如果数据量较大，该值请勿配置过大，默认为 <code class='fn__code'>64</code>",
 	"searchLimit2": "该配置项影响所有涉及搜索的功能，例如：块引搜索、文件历史、查询嵌入块、标签面板和模板函数 queryBlocks/querySpans",
 	"searchCaseSensitive": "区分大小写",
-	"searchCaseSensitive1": "启用后所有搜索相关功能将区分大小写",
+	"searchCaseSensitive1": "启用后，关键字搜索会区分大小写。正则搜索由表达式控制大小写，例如 <code>(?i)hello</code> 可以匹配 <code>Hello</code>",
 	"searchHanSensitive": "区分中文简繁体",
 	"searchHanSensitive1": "启用后所有搜索相关功能将区分中文简繁体",
 	"toggleWin": "隐藏/显示窗口",

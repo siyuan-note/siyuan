@@ -3137,7 +3137,7 @@
 	"searchLimit1": "If the amount of data is large, do not configure the value too large, the default is <code class='fn__code'>64</code>",
 	"searchLimit2": "This configuration item affects all functions related to searches, such as block ref search, file history, query embed block, tab panel, and template function queryBlocks/querySpans",
 	"searchCaseSensitive": "Case Sensitive",
-	"searchCaseSensitive1": "When enabled, all search-related functions will be case sensitive",
+	"searchCaseSensitive1": "Enable to make keyword searches case sensitive. In regex searches, the pattern controls case sensitivity. For example, <code>(?i)hello</code> matches <code>Hello</code>",
 	"searchHanSensitive": "Distinguish Simplified/Traditional Chinese",
 	"searchHanSensitive1": "When enabled, all search-related functions will distinguish between Simplified and Traditional Chinese characters",
 	"toggleWin": "Hide/Show Window",

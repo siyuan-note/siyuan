@@ -3137,7 +3137,7 @@
 	"searchLimit1": "Jika jumlah data besar, jangan konfigurasi nilai terlalu besar, defaultnya adalah <code class='fn__code'>64</code>",
 	"searchLimit2": "Item konfigurasi ini memengaruhi semua fungsi yang terkait dengan pencarian, seperti pencarian referensi blok, riwayat file, blok semat kueri, panel tab, dan fungsi template queryBlocks/querySpans",
 	"searchCaseSensitive": "Peka huruf besar/kecil",
-	"searchCaseSensitive1": "Saat diaktifkan, semua fungsi terkait pencarian akan peka huruf besar-kecil",
+	"searchCaseSensitive1": "Jika diaktifkan, pencarian kata kunci membedakan huruf besar dan kecil. Dalam pencarian regex, pola menentukan apakah perbedaan ini diperhitungkan. Misalnya, <code>(?i)hello</code> juga cocok dengan <code>Hello</code>",
 	"searchHanSensitive": "Bedakan hanzi sederhana/tradisional",
 	"searchHanSensitive1": "Saat diaktifkan, semua fungsi pencarian akan membedakan karakter Tionghoa sederhana dan tradisional",
 	"toggleWin": "Sembunyikan/Tampilkan Jendela",

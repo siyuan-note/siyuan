@@ -3137,7 +3137,7 @@
 	"searchLimit1": "Se a quantidade de dados for grande, não configure o valor muito grande, o padrão é <code class='fn__code'>64</code>",
 	"searchLimit2": "Este item de configuração afeta todas as funções relacionadas a pesquisas, como pesquisa de referência de bloco, histórico de arquivo, bloco de incorporação de consulta, painel de abas e função de modelo queryBlocks/querySpans",
 	"searchCaseSensitive": "Diferencia maiúsculas de minúsculas",
-	"searchCaseSensitive1": "Quando ativado, todas as funções relacionadas a pesquisa diferenciarão maiúsculas de minúsculas",
+	"searchCaseSensitive1": "Quando esta opção está ativada, a busca por palavra-chave diferencia maiúsculas de minúsculas. Nas expressões regulares, essa distinção depende do padrão. Por exemplo, <code>(?i)hello</code> também encontra <code>Hello</code>",
 	"searchHanSensitive": "Distinguir chinês simplificado/tradicional",
 	"searchHanSensitive1": "Quando ativado, todas as funções de pesquisa distinguirão caracteres chineses simplificados e tradicionais",
 	"toggleWin": "Ocultar/Mostrar Janela",

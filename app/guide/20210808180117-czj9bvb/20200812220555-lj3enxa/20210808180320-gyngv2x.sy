@@ -7,7 +7,7 @@
 		"id": "20210808180320-gyngv2x",
 		"title": "搜索进阶",
 		"type": "doc",
-		"updated": "20261128142554"
+		"updated": "20261203143030"
 	},
 	"Children": [
 		{
@@ -163,7 +163,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193351-4der7qg",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -177,7 +177,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613193351-wl9s0lb",
-				"updated": "20261024163013"
+				"updated": "20261203143030"
 			},
 			"Children": [
 				{
@@ -209,7 +209,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中配置。默认关闭，即搜索 "
+					"Data": " 中配置。默认关闭，用关键字搜索 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -227,7 +227,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 结果相同。开启后搜索将严格区分大小写。切换该选项后需等待索引重建完成方可生效。"
+					"Data": "​ 结果相同。启用后，关键字搜索会区分大小写。切换该选项后，需等待索引重建完成才会生效。正则搜索由表达式控制大小写，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(?i)hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可以匹配 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Hello"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},

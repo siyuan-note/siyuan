@@ -3137,7 +3137,7 @@
 	"searchLimit1": "Ako ima mnogo podataka, ne treba postavljati preveliku vrednost; podrazumevana je <code class='fn__code'>64</code>",
 	"searchLimit2": "Ovo podešavanje utiče na sve funkcije vezane za pretragu, kao što su pretraga referenci bloka, istorija fajla, upitni ugrađeni blok, panel kartica i template funkcije queryBlocks/querySpans",
 	"searchCaseSensitive": "Razlikuj velika i mala slova",
-	"searchCaseSensitive1": "Kada je uključeno, sve funkcije vezane za pretragu razlikovaće mala i velika slova",
+	"searchCaseSensitive1": "Kada je ova opcija uključena, pretraga po ključnim rečima razlikuje velika i mala slova. Kod regularnih izraza to određuje sam obrazac. Na primer, <code>(?i)hello</code> pronalazi i <code>Hello</code>",
 	"searchHanSensitive": "Razlikovanje pojednostavljenog/tradicionalnog kineskog",
 	"searchHanSensitive1": "Kada je uključeno, sve funkcije vezane za pretragu razlikovaće pojednostavljene i tradicionalne kineske znakove",
 	"toggleWin": "Sakrij/prikaži prozor",

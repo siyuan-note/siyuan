@@ -3137,7 +3137,7 @@
 	"searchLimit1": "Jeśli ilość danych jest duża, nie konfiguruj zbyt dużej wartości, domyślna to <code class='fn__code'>64</code>",
 	"searchLimit2": "Ten element konfiguracyjny wpływa na wszystkie funkcje związane z wyszukiwaniem, takie jak wyszukiwanie odniesień bloków, historia plików, wyszukiwanie bloków osadzonych, panel kart oraz funkcja zapytania Blocks/Spans szablonów",
 	"searchCaseSensitive": "Czułość na wielkość liter",
-	"searchCaseSensitive1": "Po włączeniu wszystkie funkcje wyszukiwania będą wrażliwe na wielkość liter",
+	"searchCaseSensitive1": "Po włączeniu tej opcji wyszukiwanie według słów kluczowych uwzględnia wielkość liter. W wyrażeniach regularnych decyduje o tym wzorzec. Na przykład <code>(?i)hello</code> pasuje także do <code>Hello</code>",
 	"searchHanSensitive": "Rozróżniaj chiński uproszczony/tradycyjny",
 	"searchHanSensitive1": "Po włączeniu wszystkie funkcje wyszukiwania będą rozróżniać uproszczone i tradycyjne znaki chińskie",
 	"toggleWin": "Ukryj/Pokaż okno",

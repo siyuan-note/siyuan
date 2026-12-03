@@ -8,7 +8,7 @@
 		"title": "Элементы форматирования",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261203192730"
 	},
 	"Children": [
 		{
@@ -5126,7 +5126,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-ulkad3u",
-				"updated": "20261128160201"
+				"updated": "20261203192730"
 			},
 			"Children": [
 				{
@@ -5318,7 +5318,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-0pmyvib",
-				"updated": "20261128155719"
+				"updated": "20261203192730"
 			},
 			"Children": [
 				{
@@ -5327,7 +5327,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " Выбор «По умолчанию» снимает палитру, сохраняя ручные цвета и фон. Старые карты сохраняют прежнюю палитру до повторного выбора темы."
+					"Data": " Выбор «По умолчанию» снимает палитру, сохраняя ручные цвета и фон. Старые карты сохраняют прежнюю палитру до повторного выбора темы. К новым картам применяется последняя тема, выбранная в этом рабочем пространстве."
 				}
 			]
 		},

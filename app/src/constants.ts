@@ -249,6 +249,7 @@ export abstract class Constants {
     public static readonly LOCAL_AV_CALENDAR_MODES = "local-av-calendar-modes";
     public static readonly LOCAL_TABS_READING = "local-tabs-reading";
     public static readonly LOCAL_MINDMAP_VIEWPORTS = "local-mindmap-viewports";
+    public static readonly LOCAL_MINDMAP_LAST_THEME = "local-mindmap-last-theme";
 
     // dialog
     public static readonly DIALOG_CONFIRM = "dialog-confirm";

@@ -28,7 +28,7 @@ import {
     addListMindmapNode, cleanListMindmapHTML, deleteListMindmapNode,
     moveListMindmapNode, moveListMindmapNodes, readListMindmap, replaceListMindmapContent,
     writeListMindmapMetadata, getListMindmapTabItem, retagMindmapBranch, normalizeListMindmapSummaryMetadata,
-    convertListMindmapToList, hasListMindmapRootTitle, clearListMindmapHeight, initializeListMindmapConnectorStyle,
+    convertListMindmapToList, hasListMindmapRootTitle, clearListMindmapHeight, initializeListMindmapMetadata,
     updateListMindmapTimestamps,
 } from "./model";
 import {prepareListMindmapConversion} from "./conversion";
@@ -59,7 +59,8 @@ import {blockRender} from "../blockRender";
 import {getListMindmapConnectorMenuItem} from "./connectorMenu";
 import {getListMindmapNodeStyleMenuItems} from "./nodeStyleMenu";
 import {getMindmapRelationMenuItems} from "./relationMenu";
-import {getDefaultListMindmapConnectorStyle, setDefaultListMindmapConnectorStyle} from "./preferences";
+import {getDefaultListMindmapConnectorStyle, getLastListMindmapTheme, rememberListMindmapTheme,
+    setDefaultListMindmapConnectorStyle} from "./preferences";
 import {assignListMindmapBranchColors, getListMindmapAppearanceMenu} from "./appearance";
 import {getEmbedChildOperationContext} from "../../wysiwyg/getBlock";
 import {requestRedo, requestUndo} from "../../undo/globalUndo";
@@ -128,7 +129,7 @@ export const toggleListMindmap = async (owner: IProtyle, list: HTMLElement) => {
         const before = cleanListMindmapHTML(list.outerHTML);
         const toMindmap = list.dataset.type === "NodeList";
         if (toMindmap) {
-            initializeListMindmapConnectorStyle(list, getDefaultListMindmapConnectorStyle());
+            initializeListMindmapMetadata(list, getDefaultListMindmapConnectorStyle(), getLastListMindmapTheme());
         }
         retagMindmapBranch(list, toMindmap);
         if (!toMindmap) {
@@ -154,7 +155,7 @@ export const toggleListMindmap = async (owner: IProtyle, list: HTMLElement) => {
     const previousStyle = list.getAttribute("style") || "";
     const previousMetadata = list.getAttribute(Constants.CUSTOM_SY_LIST_MINDMAP_DATA) || "";
     if (!next) {
-        initializeListMindmapConnectorStyle(list, "bezier");
+        initializeListMindmapMetadata(list, "bezier");
         clearListMindmapHeight(list);
     }
     const nextStyle = list.getAttribute("style") || "";
@@ -326,7 +327,11 @@ class ListMindmapController {
                                             metadata.connectorStyle = style;
                                         }
                                     });
-                                }, window.siyuan.languages), isMobile() ? undefined : preview));
+                                }, window.siyuan.languages), isMobile() ? undefined : preview, id => {
+                                    if (canEdit(owner, list)) {
+                                        rememberListMindmapTheme(id);
+                                    }
+                                }));
                             menu.addItem(getListMindmapConnectorMenuItem(getDefaultListMindmapConnectorStyle(), style => {
                                 if (canEdit(owner, list)) {
                                     setDefaultListMindmapConnectorStyle(style);

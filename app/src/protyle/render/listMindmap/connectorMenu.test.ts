@@ -59,6 +59,7 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         };
         let defaultStyle = "bezier";
         const defaults: string[] = [];
+        const rememberedThemes: string[] = [];
         const placements: unknown[] = [];
         const anchor = {getBoundingClientRect: () => ({left: 20, bottom: 100, height: 24})};
         const context: any = {
@@ -70,6 +71,7 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
             getListMindmapFoldMenuItems,
             getDefaultListMindmapConnectorStyle: () => defaultStyle,
             setDefaultListMindmapConnectorStyle: (style: string) => { defaultStyle = style; defaults.push(style); },
+            rememberListMindmapTheme: (id: string) => rememberedThemes.push(id),
             getListMindmapSiblingIDs: () => new Map(),
             normalizeListMindmapSummaryMetadata: () => {},
             readListMindmap: () => ({root: {id: "root", children: [{id: "child"}]}, metadata: JSON.parse(JSON.stringify(data)),
@@ -189,7 +191,9 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         }
         assert.equal(list.outerHTML, beforeTheme, "preview never changes source attributes or content");
         assert.equal(transactions.length, beforeCount, "preview never creates undo entries");
+        assert.deepEqual(rememberedThemes, [], "preview never records a theme selection");
         applyTheme.click(undefined, undefined);
+        assert.deepEqual(rememberedThemes, ["waves"]);
         dismiss();
         if (!mobile) {
             assert.equal(rendered.at(-1), target.model, "closing after applying retains the newly saved model");
@@ -205,6 +209,7 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         const themed = list.outerHTML;
         data = JSON.parse(beforeTheme);
         assert.equal(JSON.parse(list.outerHTML).appearance, undefined, "undo restores the unthemed document");
+        assert.deepEqual(rememberedThemes, ["waves"], "undo leaves the last explicit theme selection intact");
         data = JSON.parse(themed);
         target.onNodesStyle(["root", "child", "deleted"], {backgroundColor: "#fed7aa", textColor: "#000000"});
         assert.equal(transactions.length, beforeCount + 2, "batch node colors save one snapshot");
@@ -235,6 +240,7 @@ test("desktop and mobile settings cancel theme previews and persist one undoable
         target.onNodesStyle(["root", "child"], {backgroundColor: "#ffffff"});
         (defaultItem.submenu as IMenu[]).find(entry => entry.id === "spline").click(undefined, undefined);
         assert.deepEqual(defaults, ["rounded"], "a stale menu cannot change preferences after editing is disabled");
+        assert.deepEqual(rememberedThemes, ["waves"], "a stale menu cannot remember a theme after editing is disabled");
         assert.equal(transactions.length, count, "an already open menu cannot edit a newly read-only map");
         let panToggles = 0;
         target.onSettingsMenu(anchor, undefined, {active: true, toggle: () => panToggles++});

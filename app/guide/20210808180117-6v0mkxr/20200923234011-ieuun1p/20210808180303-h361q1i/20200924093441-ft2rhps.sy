@@ -8,7 +8,7 @@
 		"title": "Formatting elements",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261203192730"
 	},
 	"Children": [
 		{
@@ -5185,7 +5185,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-kuq9j6z",
-				"updated": "20261128160200"
+				"updated": "20261203192730"
 			},
 			"Children": [
 				{
@@ -5387,12 +5387,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-gukhw19",
-				"updated": "20261128160200"
+				"updated": "20261203192730"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Theme text and lines adapt to the canvas brightness. Reordering branches preserves their assigned colors. New nodes follow the map's palette automatically. Manual colors, font sizes, and font weights take precedence. Choosing Default removes the palette while preserving manual colors and the canvas background."
+					"Data": "Theme text and lines adapt to the canvas brightness. Reordering branches preserves their assigned colors. New nodes follow the map's palette automatically. Manual colors, font sizes, and font weights take precedence. Choosing Default removes the palette while preserving manual colors and the canvas background. New mind maps use the last theme selected in this workspace."
 				}
 			]
 		},

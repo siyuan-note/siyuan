@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Tekrar modu",
+	"flashcardQuickAutomatic": "Blok yapısına göre otomatik",
+	"flashcardQuickReadOriginal": "Özgün metni oku",
 	"listMindmapDefaultNodeShape": "Yeni düğümlerin varsayılan şekli",
 	"listMindmapShapeFollowTheme": "Temayı izle",
 	"flashcardConflictTip": "Çakışan bilgi kartı sürümlerini karşılaştırın ve hangisini tutacağınızı seçin",

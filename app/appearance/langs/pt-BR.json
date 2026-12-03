@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Modo de revisão",
+	"flashcardQuickAutomatic": "Automático conforme a estrutura do bloco",
+	"flashcardQuickReadOriginal": "Ler o texto original",
 	"listMindmapDefaultNodeShape": "Forma padrão dos novos nós",
 	"listMindmapShapeFollowTheme": "Seguir o tema",
 	"flashcardConflictTip": "Compare as versões em conflito dos cartões de estudo e escolha qual manter",

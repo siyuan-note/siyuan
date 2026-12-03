@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "複習方式",
+	"flashcardQuickAutomatic": "依區塊結構自動決定",
+	"flashcardQuickReadOriginal": "瀏覽原文",
 	"listMindmapDefaultNodeShape": "新建預設節點形狀",
 	"listMindmapShapeFollowTheme": "跟隨主題",
 	"flashcardConflictTip": "比較發生衝突的閃卡資料，選擇要保留的版本",

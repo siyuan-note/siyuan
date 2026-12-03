@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Wiederholungsmodus",
+	"flashcardQuickAutomatic": "Automatisch nach Blockstruktur",
+	"flashcardQuickReadOriginal": "Originaltext lesen",
 	"listMindmapDefaultNodeShape": "Standardform für neue Knoten",
 	"listMindmapShapeFollowTheme": "Dem Thema folgen",
 	"flashcardConflictTip": "Konfliktversionen von Lernkarten vergleichen und die gewünschte Version behalten",

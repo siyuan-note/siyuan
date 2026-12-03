@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "復習方法",
+	"flashcardQuickAutomatic": "ブロック構造に応じて自動",
+	"flashcardQuickReadOriginal": "元のテキストを読む",
 	"listMindmapDefaultNodeShape": "新規ノードの既定の形状",
 	"listMindmapShapeFollowTheme": "テーマに従う",
 	"flashcardConflictTip": "競合しているフラッシュカードのバージョンを比較し、残すバージョンを選びます",

@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "מצב חזרה",
+	"flashcardQuickAutomatic": "אוטומטי לפי מבנה הבלוק",
+	"flashcardQuickReadOriginal": "קריאת הטקסט המקורי",
 	"listMindmapDefaultNodeShape": "צורת ברירת המחדל לצמתים חדשים",
 	"listMindmapShapeFollowTheme": "לפי ערכת הנושא",
 	"flashcardConflictTip": "השוו בין גרסאות מתנגשות של כרטיסיות ובחרו איזו מהן לשמור",

@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Herhaalmodus",
+	"flashcardQuickAutomatic": "Automatisch op basis van de blokstructuur",
+	"flashcardQuickReadOriginal": "Oorspronkelijke tekst lezen",
 	"listMindmapDefaultNodeShape": "Standaardvorm voor nieuwe knooppunten",
 	"listMindmapShapeFollowTheme": "Thema volgen",
 	"flashcardConflictTip": "Vergelijk conflicterende versies van flitskaarten en kies welke u wilt bewaren",

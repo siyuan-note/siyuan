@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Mode de révision",
+	"flashcardQuickAutomatic": "Automatique selon la structure du bloc",
+	"flashcardQuickReadOriginal": "Lire le texte original",
 	"listMindmapDefaultNodeShape": "Forme par défaut des nouveaux nœuds",
 	"listMindmapShapeFollowTheme": "Suivre le thème",
 	"flashcardConflictTip": "Comparez les versions en conflit des cartes mémoire et choisissez celle à conserver",

@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Tryb powtórki",
+	"flashcardQuickAutomatic": "Automatycznie według struktury bloku",
+	"flashcardQuickReadOriginal": "Czytaj oryginalny tekst",
 	"listMindmapDefaultNodeShape": "Domyślny kształt nowych węzłów",
 	"listMindmapShapeFollowTheme": "Zgodnie z motywem",
 	"flashcardConflictTip": "Porównaj sprzeczne wersje fiszek i wybierz wersję do zachowania",

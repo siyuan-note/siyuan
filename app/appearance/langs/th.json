@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "โหมดทบทวน",
+	"flashcardQuickAutomatic": "อัตโนมัติตามโครงสร้างบล็อก",
+	"flashcardQuickReadOriginal": "อ่านข้อความต้นฉบับ",
 	"listMindmapDefaultNodeShape": "รูปร่างเริ่มต้นของโหนดใหม่",
 	"listMindmapShapeFollowTheme": "ตามธีม",
 	"flashcardConflictTip": "เปรียบเทียบแฟลชการ์ดเวอร์ชันที่ขัดแย้งกันและเลือกเวอร์ชันที่จะเก็บไว้",

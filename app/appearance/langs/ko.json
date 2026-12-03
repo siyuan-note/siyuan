@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "복습 방식",
+	"flashcardQuickAutomatic": "블록 구조에 따라 자동 설정",
+	"flashcardQuickReadOriginal": "원문 읽기",
 	"listMindmapDefaultNodeShape": "새 노드의 기본 모양",
 	"listMindmapShapeFollowTheme": "테마 따르기",
 	"flashcardConflictTip": "충돌하는 플래시 카드 버전을 비교하고 유지할 버전을 선택합니다",

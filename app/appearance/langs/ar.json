@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "طريقة المراجعة",
+	"flashcardQuickAutomatic": "تلقائي حسب بنية الكتلة",
+	"flashcardQuickReadOriginal": "قراءة النص الأصلي",
 	"listMindmapDefaultNodeShape": "شكل العقد الجديدة الافتراضي",
 	"listMindmapShapeFollowTheme": "اتباع السمة",
 	"flashcardConflictTip": "قارن إصدارات البطاقات التعليمية المتعارضة واختر الإصدار الذي تريد الاحتفاظ به",

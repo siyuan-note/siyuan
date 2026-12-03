@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Mode tinjauan",
+	"flashcardQuickAutomatic": "Otomatis berdasarkan struktur blok",
+	"flashcardQuickReadOriginal": "Baca teks asli",
 	"listMindmapDefaultNodeShape": "Bentuk bawaan untuk simpul baru",
 	"listMindmapShapeFollowTheme": "Ikuti tema",
 	"flashcardConflictTip": "Bandingkan versi kartu belajar yang berkonflik dan pilih versi yang akan disimpan",

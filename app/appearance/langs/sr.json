@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Način ponavljanja",
+	"flashcardQuickAutomatic": "Automatski prema strukturi bloka",
+	"flashcardQuickReadOriginal": "Pročitaj izvorni tekst",
 	"listMindmapDefaultNodeShape": "Подразумевани облик нових чворова",
 	"listMindmapShapeFollowTheme": "Према теми",
 	"flashcardConflictTip": "Упоредите неусаглашене верзије картица и изаберите коју желите да задржите",

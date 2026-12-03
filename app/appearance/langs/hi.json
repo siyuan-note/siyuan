@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "दोहराने का तरीका",
+	"flashcardQuickAutomatic": "ब्लॉक की संरचना के अनुसार स्वचालित",
+	"flashcardQuickReadOriginal": "मूल पाठ पढ़ें",
 	"listMindmapDefaultNodeShape": "नए नोड का डिफ़ॉल्ट आकार",
 	"listMindmapShapeFollowTheme": "थीम के अनुसार",
 	"flashcardConflictTip": "फ़्लैशकार्ड के परस्पर विरोधी संस्करणों की तुलना करें और चुनें कि कौन-सा रखना है",

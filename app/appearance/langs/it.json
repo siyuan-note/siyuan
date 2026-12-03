@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Modalità di ripasso",
+	"flashcardQuickAutomatic": "Automatica in base alla struttura del blocco",
+	"flashcardQuickReadOriginal": "Leggi il testo originale",
 	"listMindmapDefaultNodeShape": "Forma predefinita dei nuovi nodi",
 	"listMindmapShapeFollowTheme": "Segui il tema",
 	"flashcardConflictTip": "Confronta le versioni in conflitto delle schede e scegli quale conservare",

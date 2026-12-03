@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Способ повторения",
+	"flashcardQuickAutomatic": "Автоматически по структуре блока",
+	"flashcardQuickReadOriginal": "Читать исходный текст",
 	"listMindmapDefaultNodeShape": "Форма новых узлов по умолчанию",
 	"listMindmapShapeFollowTheme": "По теме",
 	"flashcardConflictTip": "Сравните конфликтующие версии флеш-карточек и выберите, какую сохранить",

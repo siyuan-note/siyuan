@@ -2393,7 +2393,7 @@ ${filters.editLater !== "true" && availableFlashcardV2ReviewResume() ? `<button 
 <button data-type="filter" class="b3-button b3-button--outline">${window.siyuan.languages.filter}${filterCount === 0 ? "" : ` (${filterCount})`}</button>
 <button data-type="statistics" class="b3-button b3-button--outline">${window.siyuan.languages.statistics}</button>
 ${reviewSetID === "" ? `<button data-type="saveReviewSet" data-compact-tool class="b3-button b3-button--outline ariaLabel" aria-label="${escapeAttr(lang.flashcardSaveFilterAsDeck)}">${escapeHtml(lang.save)}</button>` : ""}
-<button data-type="cleanup" data-compact-tool class="b3-button b3-button--outline" title="${escapeAttr(lang.flashcardCleanupScanTip)}" aria-description="${escapeAttr(lang.flashcardCleanupScanTip)}">${escapeHtml(lang.flashcardCleanup)}</button>
+<button data-type="cleanup" data-compact-tool class="b3-button b3-button--outline" aria-label="${escapeAttr(lang.flashcardCleanup)}" title="${escapeAttr(lang.flashcardCleanupScanTip)}" aria-description="${escapeAttr(lang.flashcardCleanupScanTip)}">${escapeHtml(lang.invalid)}</button>
 <button data-type="conflicts" data-compact-tool class="b3-button b3-button--outline" title="${escapeAttr(lang.flashcardConflictTip)}" aria-description="${escapeAttr(lang.flashcardConflictTip)}">${escapeHtml(lang.conflict)}</button>
 ${policyScope ? `<button data-type="scopePolicy" data-compact-tool class="b3-button b3-button--outline">${escapeHtml(lang.config)}</button>` : ""}
 <button data-type="managementMore" data-menu="true" type="button" class="b3-button b3-button--outline card__manage-more" aria-haspopup="menu">
@@ -2485,6 +2485,9 @@ ${escapeHtml(lang.more)}</button></li></ul>
                     const label = nextOffset === undefined ? count : "≥" + count;
                     element.textContent = label;
                     element.title = lang.flashcardCardsShown.replace("${count}", label);
+                    if (element.parentElement.dataset.type === "managementFlagFilter") {
+                        element.parentElement.setAttribute("aria-description", element.title);
+                    }
                 });
             };
             updateSidebarCounts(cards);

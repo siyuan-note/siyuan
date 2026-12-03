@@ -270,6 +270,7 @@ test("management exposes desktop actions and puts flag and tag settings beside t
             const buttons = [...html.matchAll(/<button[^>]*data-type="([^"]+)"[^>]*>/g)];
             const visible = buttons.filter(([tag]) => !tag.includes("fn__none")).map(([, type]) => type);
             assert.ok(visible.includes("cleanup") && visible.includes("conflicts") && visible.includes("managementMore"));
+            assert.match(html, new RegExp(`data-type="cleanup"[^>]*aria-label="${escapeAttr(lang.flashcardCleanup)}"[^>]*>${escapeHtml(lang.invalid)}</button>`));
             for (const [type, tip] of [["cleanup", lang.flashcardCleanupScanTip], ["conflicts", lang.flashcardConflictTip]]) {
                 const action = buttons.find(([, buttonType]) => buttonType === type)[0];
                 assert.ok(action.includes(`title="${escapeAttr(tip)}"`));
@@ -291,7 +292,7 @@ test("management exposes desktop actions and puts flag and tag settings beside t
     assert.match(sidebar, /section\("tags"[^\n]*type: "tagDefinitions"/);
 });
 
-test("status shortcuts form matching count rows on desktop and a two-column grid on mobile", {
+test("status and flag filters keep their counts visible across sidebar layouts", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
@@ -306,9 +307,12 @@ test("status shortcuts form matching count rows on desktop and a two-column grid
         const view = document.body.appendChild(document.createElement("div"));
         view.className = "card__v2-management";
         view.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar"><div data-section-panel="status">' +
-            '<div class="card__manage-statuses">' + data.buttons + "</div></div></aside></div>";
-        const buttons = Array.from(view.querySelectorAll("button"));
-        buttons.forEach(button => button.querySelector("small").textContent = "≥1,234");
+            '<div class="card__manage-statuses">' + data.buttons + '</div></div><div class="card__manage-flags">' +
+            '<button type="button" class="b3-button b3-button--text" data-type="managementFlagFilter"><svg></svg><span>旗标</span><small></small></button>'.repeat(8) +
+            "</div></aside></div>";
+        const buttons = Array.from(view.querySelectorAll<HTMLButtonElement>('[data-type="stateShortcut"]'));
+        const flags = Array.from(view.querySelectorAll<HTMLButtonElement>('[data-type="managementFlagFilter"]'));
+        view.querySelectorAll("small").forEach(count => count.textContent = "≥1,234");
         for (const width of [1180, 375, 320]) {
             style.textContent = width < 720 ? data.mobileCSS : desktopCSS;
             view.style.width = width + "px";
@@ -325,12 +329,22 @@ test("status shortcuts form matching count rows on desktop and a two-column grid
             }
         }
         style.textContent = desktopCSS;
-        view.style.width = "1180px";
         document.documentElement.dataset.uiDensity = "compact";
-        const compact = buttons.slice(0, 4).map(button => button.getBoundingClientRect());
-        if (compact[0].top !== compact[2].top || compact[3].top <= compact[0].top ||
-            compact[0].left !== compact[3].left || buttons[0].querySelector("small").getBoundingClientRect().width) {
-            throw new Error("Compact status shortcuts should form three columns without counts");
+        for (const width of [740, 1180]) {
+            view.style.width = width + "px";
+            for (const [items, columns, selector] of [[buttons, 3, "span"], [flags, 4, "svg"]] as const) {
+                const rects = items.map(button => button.getBoundingClientRect());
+                for (const [i, rect] of rects.entries()) {
+                    const label = items[i].querySelector(selector).getBoundingClientRect();
+                    const count = items[i].querySelector("small");
+                    const countRect = count.getBoundingClientRect();
+                    if (rect.top !== rects[i - i % columns].top || rect.left !== rects[i % columns].left ||
+                        i >= columns && rect.top < rects[i - columns].bottom || !countRect.height || countRect.top < label.bottom ||
+                        count.scrollWidth > count.clientWidth + 1 || Math.abs((countRect.left + countRect.right - rect.left - rect.right) / 2) > 1) {
+                        throw new Error(`Misaligned compact ${selector} count at ${width}px, index ${i}, count width ${count.clientWidth}/${count.scrollWidth}`);
+                    }
+                }
+            }
         }
         return JSON.stringify(buttons.map(button => [button.querySelector("span").textContent, button.dataset.filterKey,
             button.dataset.filterValue, button.getAttribute("aria-pressed")]));

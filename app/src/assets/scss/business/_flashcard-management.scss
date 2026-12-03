@@ -373,6 +373,10 @@
 }
 
 @container flashcard-management (min-width: 721px) {
+  :root[data-ui-density="compact"] .card__manage-workspace {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+
   :root[data-ui-density="compact"] .card__manage-sidebar {
     .card__manage-statuses {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -384,13 +388,26 @@
 
     .card__manage-statuses button,
     .card__manage-flags button {
+      flex-direction: column;
       justify-content: center;
+      gap: 0;
+      padding-inline: 2px;
+
+      > span,
+      > small {
+        max-inline-size: 100%;
+      }
+
+      > small {
+        margin-inline-start: 0;
+        font-size: var(--b3-font-size-small, 0.875em);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
     .card__manage-statuses [data-type="stateShortcut"]::before,
-    .card__manage-statuses small,
-    .card__manage-flags span,
-    .card__manage-flags small {
+    .card__manage-flags span {
       display: none;
     }
 

@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Mode de révision",
+	"flashcardQuickAutomatic": "Automatique selon la structure du bloc",
+	"flashcardQuickReadOriginal": "Lire le texte original",
 	"flashcardConflictTip": "Comparez les versions en conflit des cartes mémoire et choisissez celle à conserver",
 	"flashcardTagSettings": "Paramètres des étiquettes",
 	"syncManualPreview": "Fichiers locaux : ${local}. Fichiers dans le cloud : ${cloud}. L’envoi transférera ${upload} fichiers. Le téléchargement devrait écraser ${overwrite} fichiers locaux et en supprimer ${remove}",

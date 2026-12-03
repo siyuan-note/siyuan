@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "復習方法",
+	"flashcardQuickAutomatic": "ブロック構造に応じて自動",
+	"flashcardQuickReadOriginal": "元のテキストを読む",
 	"flashcardConflictTip": "競合しているフラッシュカードのバージョンを比較し、残すバージョンを選びます",
 	"flashcardTagSettings": "タグ設定",
 	"syncManualPreview": "ローカルに ${local} ファイル、クラウドに ${cloud} ファイルあります。アップロードでは ${upload} ファイルを送信します。ダウンロードではローカルの ${overwrite} ファイルを上書きし、${remove} ファイルを削除する見込みです",

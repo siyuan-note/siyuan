@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "複習方式",
+	"flashcardQuickAutomatic": "依區塊結構自動決定",
+	"flashcardQuickReadOriginal": "瀏覽原文",
 	"flashcardConflictTip": "比較發生衝突的閃卡資料，選擇要保留的版本",
 	"flashcardTagSettings": "標籤設定",
 	"syncManualPreview": "本機 ${local} 個檔案，雲端 ${cloud} 個檔案。上傳將傳送 ${upload} 個檔案。下載預計覆寫 ${overwrite} 個、刪除 ${remove} 個本機檔案",

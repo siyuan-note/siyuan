@@ -114,13 +114,14 @@ test("source badge uses its own card source for review, management and new advan
     const direction = source.slice(source.indexOf("const basicSourceDirection ="), source.indexOf("const openFlashcardV2Direction ="));
     const snippet = source.slice(source.indexOf("export const getFlashcardV2BadgeMenuItems ="),
         source.indexOf("const clozeSourceSupportsInlineGroups =")).replace("export const", "const");
-    const markReview = source.slice(source.indexOf("const markReviewMenu ="), source.indexOf("const advancedSourceTypes ="));
+    const markReview = source.slice(source.indexOf("const getMarkReviewMode ="), source.indexOf("const advancedSourceTypes ="));
     const code = transpileModule(direction + markReview + snippet + "\ngetFlashcardV2BadgeMenuItems;", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     const items: IMenu[] = [];
     const opened: string[][] = [];
     const created: string[][] = [];
+    const editedQuick: string[] = [];
     const presetsOpened: Array<[string, string, string]> = [];
     const tagSources: string[] = [];
     const removed: string[] = [];
@@ -135,7 +136,7 @@ test("source badge uses its own card source for review, management and new advan
         card: {id, sourceID: "qa-source", variantKey, generationStatus}, sourceType: "qa", sourceStatus: "active",
         sourceBlockID, defaultPresetID: "default-preset", reviewState: {suspended: true},
     });
-    const lang = {new: "New", flashcardPreview: "Preview", flashcardDirectionSettings: "Direction", flashcardDirectionForward: "Forward",
+    const lang = {new: "New", configGroupAdvanced: "Advanced", flashcardPreview: "Preview", flashcardDirectionSettings: "Direction", flashcardDirectionForward: "Forward",
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
         flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset", flashcardSourceTags: "Source tags", flashcardRemoveSource: "Remove source"};
     const list = result("list-card", "forward", "active", "list");
@@ -156,6 +157,7 @@ test("source badge uses its own card source for review, management and new advan
                 result("unrelated", "forward", "active", "other")]};
         },
         flashcardV2SourceTypeLabels: () => ({block: "Block", qa: "QA"}), advancedSourceTypes: [], isMobile: () => false,
+        isFlashcardV2Object: (value: unknown) => !!value && typeof value === "object",
         escapeHtml: (value: string) => value, genUUID: () => "operation",
         confirmFlashcardSourceRemoval: async (source: string, _refresh: () => void, _signal: AbortSignal, current: () => boolean) => {
             if (current()) { removed.push(source); }
@@ -163,6 +165,7 @@ test("source badge uses its own card source for review, management and new advan
         openFlashcardV2Preview: (ids: string[]) => opened.push(ids),
         openFlashcardV2SourceTags: (id: string, current: () => boolean) => { if (current()) { tagSources.push(id); } },
         openFlashcardV2AdvancedSourceEditor: (ids: string[]) => created.push(ids),
+        openFlashcardV2ExistingQuickSource: (card: typeof list) => editedQuick.push(card.card.sourceID),
         readFlashcardV2Revision: (revision: unknown) => revision, isFlashcardPreset: () => true,
         openFlashcardV2SourcePreset: (source: string, inherited: string, presets: Array<{id: string}>) =>
             presetsOpened.push([source, inherited, presets[0].id]),
@@ -226,6 +229,8 @@ test("source badge uses its own card source for review, management and new advan
     assert.deepEqual(items.map(item => item.label), ["1. Block", "1. QA", "2. QA", "Load failed"]);
     assert.equal(items[3].disabled, true);
     items[0].submenu.find(item => item.label === "Preview").click(null, null);
+    items[0].submenu.find(item => item.label === "Advanced").click(null, null);
+    assert.deepEqual(editedQuick, ["list-source"]);
     items[2].submenu.find(item => item.label === "Preview").click(null, null);
     items[0].submenu.find(item => item.label === "Source tags").click(null, null);
     items[2].submenu.find(item => item.label === "Source tags").click(null, null);

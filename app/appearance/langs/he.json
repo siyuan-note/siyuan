@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "מצב חזרה",
+	"flashcardQuickAutomatic": "אוטומטי לפי מבנה הבלוק",
+	"flashcardQuickReadOriginal": "קריאת הטקסט המקורי",
 	"flashcardConflictTip": "השוו בין גרסאות מתנגשות של כרטיסיות ובחרו איזו מהן לשמור",
 	"flashcardTagSettings": "הגדרות תגיות",
 	"syncManualPreview": "מקומי: ${local} קבצים. בענן: ${cloud} קבצים. בהעלאה יישלחו ${upload} קבצים. ההורדה צפויה להחליף ${overwrite} קבצים מקומיים ולמחוק ${remove}",

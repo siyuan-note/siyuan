@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Tekrar modu",
+	"flashcardQuickAutomatic": "Blok yapısına göre otomatik",
+	"flashcardQuickReadOriginal": "Özgün metni oku",
 	"flashcardConflictTip": "Çakışan bilgi kartı sürümlerini karşılaştırın ve hangisini tutacağınızı seçin",
 	"flashcardTagSettings": "Etiket ayarları",
 	"syncManualPreview": "Yerel: ${local} dosya. Bulut: ${cloud} dosya. Yükleme ${upload} dosya gönderecek. İndirmenin ${overwrite} yerel dosyanın üzerine yazması ve ${remove} dosyayı silmesi bekleniyor",

@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Modo de repaso",
+	"flashcardQuickAutomatic": "Automático según la estructura del bloque",
+	"flashcardQuickReadOriginal": "Leer el texto original",
 	"flashcardConflictTip": "Compara las versiones en conflicto de las tarjetas y elige cuál conservar",
 	"flashcardTagSettings": "Configuración de etiquetas",
 	"syncManualPreview": "Local: ${local} archivos. Nube: ${cloud} archivos. La subida enviará ${upload} archivos. Se prevé que la descarga sobrescriba ${overwrite} archivos locales y elimine ${remove}",

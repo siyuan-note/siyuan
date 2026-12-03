@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "복습 방식",
+	"flashcardQuickAutomatic": "블록 구조에 따라 자동 설정",
+	"flashcardQuickReadOriginal": "원문 읽기",
 	"flashcardConflictTip": "충돌하는 플래시 카드 버전을 비교하고 유지할 버전을 선택합니다",
 	"flashcardTagSettings": "태그 설정",
 	"syncManualPreview": "로컬 파일 ${local}개, 클라우드 파일 ${cloud}개. 업로드하면 파일 ${upload}개를 전송합니다. 다운로드하면 로컬 파일 ${overwrite}개를 덮어쓰고 ${remove}개를 삭제할 것으로 예상됩니다",

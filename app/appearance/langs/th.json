@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "โหมดทบทวน",
+	"flashcardQuickAutomatic": "อัตโนมัติตามโครงสร้างบล็อก",
+	"flashcardQuickReadOriginal": "อ่านข้อความต้นฉบับ",
 	"flashcardConflictTip": "เปรียบเทียบแฟลชการ์ดเวอร์ชันที่ขัดแย้งกันและเลือกเวอร์ชันที่จะเก็บไว้",
 	"flashcardTagSettings": "การตั้งค่าแท็ก",
 	"syncManualPreview": "ในเครื่อง ${local} ไฟล์ บนคลาวด์ ${cloud} ไฟล์ การอัปโหลดจะส่ง ${upload} ไฟล์ การดาวน์โหลดคาดว่าจะเขียนทับไฟล์ในเครื่อง ${overwrite} ไฟล์และลบ ${remove} ไฟล์",

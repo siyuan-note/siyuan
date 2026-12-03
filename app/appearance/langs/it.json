@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Modalità di ripasso",
+	"flashcardQuickAutomatic": "Automatica in base alla struttura del blocco",
+	"flashcardQuickReadOriginal": "Leggi il testo originale",
 	"flashcardConflictTip": "Confronta le versioni in conflitto delle schede e scegli quale conservare",
 	"flashcardTagSettings": "Impostazioni dei tag",
 	"syncManualPreview": "File locali: ${local}. File nel cloud: ${cloud}. Il caricamento invierà ${upload} file. Si prevede che il download sovrascriva ${overwrite} file locali e ne elimini ${remove}",

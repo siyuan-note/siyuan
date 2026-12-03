@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Способ повторения",
+	"flashcardQuickAutomatic": "Автоматически по структуре блока",
+	"flashcardQuickReadOriginal": "Читать исходный текст",
 	"flashcardConflictTip": "Сравните конфликтующие версии флеш-карточек и выберите, какую сохранить",
 	"flashcardTagSettings": "Настройки тегов",
 	"syncManualPreview": "Локальных файлов: ${local}. Файлов в облаке: ${cloud}. При отправке будет передано ${upload} файлов. При скачивании ожидается перезапись ${overwrite} и удаление ${remove} локальных файлов",

@@ -3419,6 +3419,11 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     if (!sourceCard) {
                         return;
                     }
+                    if (sourceCard.sourceType === "block") {
+                        void openFlashcardV2ExistingQuickSource(sourceCard,
+                            () => item.isConnected && !listenerOptions.signal.aborted, reloadPage);
+                        return;
+                    }
                     fetchPost("/api/flashcard/getRenderModel", {cardID: sourceCard.card.id}, (renderResponse) => {
                         const model = renderResponse.data;
                         fetchPost("/api/flashcard/getEntity", {
@@ -4220,6 +4225,7 @@ interface IFlashcardV2AdvancedEdit {
     generationConfig: IFlashcardV2AdvancedGenerationConfig;
     references: Array<{ entityID: string, role: string, sort: number }>;
     modeHint?: string;
+    quickMarkReview?: "together" | "individual";
 }
 
 interface IFlashcardV2AdvancedCandidate {
@@ -4228,7 +4234,9 @@ interface IFlashcardV2AdvancedCandidate {
 }
 
 interface IFlashcardV2AdvancedRenderModel {
-    source: {sourceType: string, generationConfig: IFlashcardV2AdvancedGenerationConfig};
+    schema?: {builtinType?: string};
+    source: {sourceType: string, generationConfig: unknown};
+    card: {variantData?: unknown};
     references: Array<{entityType: string, entityID: string, role: string, sort: number}>;
     template: {generationRule: {mode: string}};
 }
@@ -4255,6 +4263,9 @@ const flashcardV2AdvancedEditMode = (edit?: IFlashcardV2AdvancedEdit) => {
 };
 
 const flashcardV2AdvancedModeLabel = (edit: IFlashcardV2AdvancedEdit) => {
+    if (edit.sourceType === "block") {
+        return window.siyuan.languages.flashcardBlockCard;
+    }
     const labels: Record<string, string> = {
         cloze: window.siyuan.languages.flashcardClozeCards,
         orderedSingle: window.siyuan.languages.flashcardOrderedSingle,
@@ -4281,37 +4292,47 @@ const fetchFlashcardV2Data = <T>(url: string, data: unknown) => new Promise<T | 
     });
 });
 
+const getMarkReviewMode = (variantData: unknown) => {
+    if (isFlashcardV2Object(variantData) && (variantData.reviewMode === "together" || variantData.reviewMode === "individual")) {
+        return variantData.reviewMode;
+    }
+};
+
+const confirmMarkReview = async (sourceID: string, blockID: string, mode: "together" | "individual",
+    label: string, isCurrent: () => boolean, refreshed: () => void) => {
+    const lang = window.siyuan.languages;
+    const canChange = () => isCurrent() && !window.siyuan.config.readonly;
+    if (!canChange()) { return; }
+    const request = {sourceID, blockID, mode, updatedAt: Date.now()};
+    const preview = await fetchFlashcardV2Data<FlashcardMarkReviewResult>("/api/flashcard/changeMarkReview", request);
+    if (!preview || !canChange()) { return; }
+    if (!preview.confirmation) {
+        showMessage(lang.flashcardMarkReviewUnavailable);
+        return;
+    }
+    confirmDialog({
+        title: label, confirmLabel: lang.confirm,
+        text: escapeHtml(lang.flashcardMarkReviewImpact.replace("${kept}", String(preview.kept))
+            .replace("${created}", String(preview.created)).replace("${retired}", String(preview.retired))),
+        confirm: async () => {
+            if (!canChange()) { return; }
+            const result = await fetchFlashcardV2Data<FlashcardMarkReviewResult>("/api/flashcard/changeMarkReview",
+                {...request, confirmation: preview.confirmation});
+            if (result?.applied) { refreshed(); }
+        },
+    });
+};
+
 const markReviewMenu = (sourceID: string, blockID: string, isCurrent: () => boolean, refreshed: () => void,
     variantData?: unknown): IMenu => {
     const lang = window.siyuan.languages;
-    const currentMode = variantData && typeof variantData === "object" && "reviewMode" in variantData ?
-        variantData.reviewMode : undefined;
-    const canChange = () => isCurrent() && !window.siyuan.config.readonly;
+    const currentMode = getMarkReviewMode(variantData);
     return {
         label: lang.flashcardMarkReview, icon: "iconSettings",
         submenu: (["together", "individual"] as const).map(mode => {
             const label = mode === "together" ? lang.flashcardMarksTogether : lang.flashcardMarksIndividually;
-            return {label, checked: currentMode === mode, click: async () => {
-                if (!canChange()) { return; }
-                const request = {sourceID, blockID, mode, updatedAt: Date.now()};
-                const preview = await fetchFlashcardV2Data<FlashcardMarkReviewResult>("/api/flashcard/changeMarkReview", request);
-                if (!preview || !canChange()) { return; }
-                if (!preview.confirmation) {
-                    showMessage(lang.flashcardMarkReviewUnavailable);
-                    return;
-                }
-                confirmDialog({
-                    title: label, confirmLabel: lang.confirm,
-                    text: escapeHtml(lang.flashcardMarkReviewImpact.replace("${kept}", String(preview.kept))
-                        .replace("${created}", String(preview.created)).replace("${retired}", String(preview.retired))),
-                    confirm: async () => {
-                        if (!canChange()) { return; }
-                        const result = await fetchFlashcardV2Data<FlashcardMarkReviewResult>("/api/flashcard/changeMarkReview",
-                            {...request, confirmation: preview.confirmation});
-                        if (result?.applied) { refreshed(); }
-                    },
-                });
-            }};
+            return {label, checked: currentMode === mode,
+                click: () => confirmMarkReview(sourceID, blockID, mode, label, isCurrent, refreshed)};
         }),
     };
 };
@@ -4324,22 +4345,106 @@ const loadFlashcardV2AdvancedCandidate = async (card: IFlashcardSearchResult): P
         fetchFlashcardV2Data<{found: boolean, revision: IFlashcardEntityRevision<unknown>}>(
             "/api/flashcard/getEntity", {entityType: "cardSource", entityID: card.card.sourceID}),
     ]);
-    if (!model || !entity?.found || !isFlashcardV2AdvancedGenerationConfig(model.source.generationConfig)) {
+    if (!model || !entity?.found) {
+        return;
+    }
+    const quick = model.source.sourceType === "block" && model.schema?.builtinType === "block-flashcard";
+    const config = model.source.generationConfig;
+    if (!quick && (model.source.sourceType === "block" || !isFlashcardV2AdvancedGenerationConfig(config))) {
         return;
     }
     const references = model.references.filter((reference) => reference.entityType === "block")
         .sort((left, right) => left.sort - right.sort);
+    if (quick && (references.length !== 1 || references[0].role !== "content")) {
+        return;
+    }
     return {
         edit: {
             sourceID: card.card.sourceID,
             expectedRevisionID: entity.revision.revisionID,
             sourceType: model.source.sourceType,
-            generationConfig: model.source.generationConfig,
+            generationConfig: isFlashcardV2AdvancedGenerationConfig(config) ? config : {},
             references,
             modeHint: model.template.generationRule.mode,
+            quickMarkReview: quick ? getMarkReviewMode(model.card?.variantData) : undefined,
         },
         updatedAt: entity.revision.updatedAt,
     };
+};
+
+const openFlashcardV2ExistingQuickSource = async (card: IFlashcardSearchResult, isCurrent: () => boolean, refreshed?: () => void) => {
+    const candidate = await loadFlashcardV2AdvancedCandidate(card);
+    if (candidate && isCurrent() && !window.siyuan.config.readonly) {
+        await openFlashcardV2QuickSourceEditor(candidate.edit, refreshed, isCurrent);
+    }
+};
+
+const quickSourceReviewOptions = (block: Element | null, currentMode: IFlashcardV2AdvancedEdit["quickMarkReview"], markEnabled: boolean) => {
+    const paragraph = block?.getAttribute("data-type") === "NodeParagraph";
+    const textBlock = paragraph || block?.getAttribute("data-type") === "NodeHeading";
+    const editableMarks = textBlock && Boolean(block?.querySelector('span[data-type~="mark"]'));
+    return {
+        editableMarks,
+        currentMode: currentMode ?? (paragraph && editableMarks && markEnabled ? "together" : undefined),
+        readsOriginal: paragraph && (!editableMarks || !markEnabled),
+    };
+};
+
+const openFlashcardV2QuickSourceEditor = async (edit: IFlashcardV2AdvancedEdit, refreshed?: () => void,
+    isCurrent = () => true) => {
+    const blockID = edit.references[0]?.entityID;
+    if (!blockID || window.siyuan.config.readonly) { return; }
+    const data = await fetchFlashcardV2Data<{dom: string}>("/api/block/getBlockDOM", {id: blockID});
+    if (!data?.dom || !isCurrent() || window.siyuan.config.readonly) { return; }
+    const snapshot = document.createElement("template");
+    snapshot.innerHTML = window.DOMPurify.sanitize(data.dom);
+    const block = snapshot.content.querySelector(`[data-node-id="${CSS.escape(blockID)}"]`);
+    const lang = window.siyuan.languages;
+    const {currentMode, editableMarks, readsOriginal} = quickSourceReviewOptions(block, edit.quickMarkReview,
+        window.siyuan.config.flashcard.mark);
+    const automatic = readsOriginal ? lang.flashcardQuickReadOriginal : lang.flashcardQuickAutomatic;
+    const modes = editableMarks ? [
+        {mode: "together" as const, label: lang.flashcardMarksTogether},
+        {mode: "individual" as const, label: lang.flashcardMarksIndividually},
+    ] : edit.quickMarkReview ? [{mode: "together" as const, label: automatic}] : [];
+    const currentLabel = currentMode === "together" ? lang.flashcardMarksTogether :
+        currentMode === "individual" ? lang.flashcardMarksIndividually : automatic;
+    const fieldID = genUUID();
+    const dialog = new Dialog({
+        title: `${lang.configGroupAdvanced} - ${lang.flashcardBlockCard}`,
+        width: isMobile() ? "92vw" : "520px",
+        content: `<div class="b3-dialog__content card__v2-form">
+<div class="fn__flex-center">
+${modes.length ? `<label for="${fieldID}">${escapeHtml(lang.flashcardQuickReviewMode)}</label>` :
+        `<span>${escapeHtml(lang.flashcardQuickReviewMode)}</span>`}
+<span class="fn__space"></span>
+${modes.length ? `<select id="${fieldID}" class="b3-select fn__flex-1">
+<option value="" selected>${escapeHtml(currentLabel)}</option>
+${modes.filter(({mode}) => !editableMarks || mode !== currentMode).map(({mode, label}) =>
+        `<option value="${mode}">${escapeHtml(label)}</option>`).join("")}</select>` : escapeHtml(currentLabel)}
+</div></div><div class="b3-dialog__action">
+<button class="b3-button b3-button--cancel">${escapeHtml(modes.length ? lang.cancel : lang.close)}</button>
+${modes.length ? `<button class="b3-button b3-button--text" data-type="save" disabled>${escapeHtml(lang.save)}</button>` : ""}</div>`,
+    });
+    dialog.element.querySelector(".b3-button--cancel").addEventListener("click", () => dialog.destroy());
+    const select = dialog.element.querySelector<HTMLSelectElement>("select");
+    const save = dialog.element.querySelector<HTMLButtonElement>('[data-type="save"]');
+    if (!select || !save) { return; }
+    select.addEventListener("change", () => { save.disabled = !select.value; });
+    save.addEventListener("click", () => {
+        const selected = modes.find(({mode}) => mode === select.value);
+        if (!selected || save.disabled) { return; }
+        save.disabled = select.disabled = true;
+        void confirmMarkReview(edit.sourceID, blockID, selected.mode, selected.label,
+            () => isCurrent() && dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true", () => {
+                dialog.destroy();
+                void refreshFlashcardV2BadgeAfterRemoval(blockID);
+                if (isCurrent()) { refreshed?.(); }
+            }).finally(() => {
+                select.disabled = false;
+                save.disabled = !select.value;
+            });
+    });
 };
 
 const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[], sourceType?: "image-occlusion" | "cloze") => {
@@ -4351,7 +4456,7 @@ const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[], sourceType?
                 children: [
                     {operator: "predicate", field: "blockID", comparator: "equal", value: blockIDs[0]},
                     {operator: "predicate", field: "sourceType", comparator: "in",
-                        value: sourceType ? [sourceType] : advancedSourceTypes},
+                        value: sourceType ? [sourceType] : blockIDs.length === 1 ? ["block", ...advancedSourceTypes] : advancedSourceTypes},
                 ],
             },
         },
@@ -6313,8 +6418,12 @@ ${candidates.map((candidate, index) => `<li><button type="button" data-candidate
                 clozeDraft ? "cloze" : undefined, clozeDraft);
         } else {
             const edit = candidates[Number(candidateIndex)].edit;
-            openFlashcardV2AdvancedSourceEditor(blockIDs, clozeDraft && !clozeSourceSupportsInlineGroups(edit) ? undefined : edit,
-                callback, undefined, clozeDraft ? "cloze" : undefined, clozeDraft);
+            if (edit.sourceType === "block") {
+                void openFlashcardV2QuickSourceEditor(edit, callback);
+            } else {
+                openFlashcardV2AdvancedSourceEditor(blockIDs, clozeDraft && !clozeSourceSupportsInlineGroups(edit) ? undefined : edit,
+                    callback, undefined, clozeDraft ? "cloze" : undefined, clozeDraft);
+            }
         }
     });
 };
@@ -6483,7 +6592,11 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
                     });
                 },
             });
-            if (advancedSourceTypes.includes(sourceType)) {
+            if (sourceType === "block") {
+                items.push({label: lang.configGroupAdvanced, icon: "iconSettings", click: () => {
+                    void openFlashcardV2ExistingQuickSource(active[0], isCurrent);
+                }});
+            } else if (advancedSourceTypes.includes(sourceType)) {
                 items.push({label: lang.configGroupAdvanced, icon: "iconSettings", click: () => {
                     void loadFlashcardV2AdvancedCandidate(active[0]).then(candidate => {
                         if (!candidate?.edit.references.length || !isCurrent()) {
@@ -6649,7 +6762,11 @@ export const openFlashcardV2AdvancedSource = (blockIDs: string[], edit?: IFlashc
         return;
     }
     if (edit) {
-        openFlashcardV2AdvancedSourceEditor(blockIDs, edit, callback);
+        if (edit.sourceType === "block") {
+            void openFlashcardV2QuickSourceEditor(edit, callback);
+        } else {
+            openFlashcardV2AdvancedSourceEditor(blockIDs, edit, callback);
+        }
         return;
     }
     ensureFlashcardV2(() => {

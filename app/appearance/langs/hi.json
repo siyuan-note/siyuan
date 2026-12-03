@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "दोहराने का तरीका",
+	"flashcardQuickAutomatic": "ब्लॉक की संरचना के अनुसार स्वचालित",
+	"flashcardQuickReadOriginal": "मूल पाठ पढ़ें",
 	"flashcardConflictTip": "फ़्लैशकार्ड के परस्पर विरोधी संस्करणों की तुलना करें और चुनें कि कौन-सा रखना है",
 	"flashcardTagSettings": "टैग सेटिंग्स",
 	"syncManualPreview": "स्थानीय: ${local} फ़ाइलें। क्लाउड: ${cloud} फ़ाइलें। अपलोड में ${upload} फ़ाइलें भेजी जाएँगी। डाउनलोड से ${overwrite} स्थानीय फ़ाइलों के बदले जाने और ${remove} फ़ाइलों के हटने का अनुमान है",

@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Tryb powtórki",
+	"flashcardQuickAutomatic": "Automatycznie według struktury bloku",
+	"flashcardQuickReadOriginal": "Czytaj oryginalny tekst",
 	"flashcardConflictTip": "Porównaj sprzeczne wersje fiszek i wybierz wersję do zachowania",
 	"flashcardTagSettings": "Ustawienia tagów",
 	"syncManualPreview": "Lokalnie: ${local} plików. W chmurze: ${cloud} plików. Przesłanych zostanie ${upload} plików. Pobranie prawdopodobnie nadpisze ${overwrite} plików lokalnych i usunie ${remove}",

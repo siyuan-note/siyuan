@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "طريقة المراجعة",
+	"flashcardQuickAutomatic": "تلقائي حسب بنية الكتلة",
+	"flashcardQuickReadOriginal": "قراءة النص الأصلي",
 	"flashcardConflictTip": "قارن إصدارات البطاقات التعليمية المتعارضة واختر الإصدار الذي تريد الاحتفاظ به",
 	"flashcardTagSettings": "إعدادات الوسوم",
 	"syncManualPreview": "محليًا: ${local} ملف. في السحابة: ${cloud} ملف. سيرسل الرفع ${upload} ملفًا. يُتوقع أن يستبدل التنزيل ${overwrite} ملفًا محليًا ويحذف ${remove} ملفًا محليًا",

@@ -1,4 +1,7 @@
 {
+	"flashcardQuickReviewMode": "Režim opakovania",
+	"flashcardQuickAutomatic": "Automaticky podľa štruktúry bloku",
+	"flashcardQuickReadOriginal": "Čítať pôvodný text",
 	"flashcardConflictTip": "Porovnajte konfliktné verzie kartičiek a vyberte verziu, ktorú chcete ponechať",
 	"flashcardTagSettings": "Nastavenia štítkov",
 	"syncManualPreview": "Lokálne: ${local} súborov. V cloude: ${cloud} súborov. Odoslaním sa prenesie ${upload} súborov. Pri sťahovaní sa predpokladá prepísanie ${overwrite} a odstránenie ${remove} lokálnych súborov",

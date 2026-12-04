@@ -179,6 +179,23 @@ type ZipEntry = {
     stream: () => Readable;
 };
 
+const getZipTailSize = (content: Buffer) => {
+    const recordSize = 22;
+    const earliestOffset = Math.max(0, content.length - recordSize - 0xffff);
+    let tailSize: number | undefined;
+    for (let offset = content.length - recordSize; offset >= earliestOffset; offset--) {
+        if (content.readUInt32LE(offset) !== 0x06054b50 ||
+            content.readUInt16LE(offset + 20) !== content.length - offset - recordSize) {
+            continue;
+        }
+        if (tailSize !== undefined) {
+            return;
+        }
+        tailSize = content.length - offset;
+    }
+    return tailSize;
+};
+
 const matchesOfficeFormat = async (file: FileHandle, size: number, ext: string) => {
     const officePart = officeMainPart.get(ext);
     if (!officePart || size < 22 || size > officeFileLimit) {
@@ -189,8 +206,14 @@ const matchesOfficeFormat = async (file: FileHandle, size: number, ext: string) 
     if (bytesRead !== size || !startsWith(content, "PK\x03\x04")) {
         return false;
     }
-    const unzipper = require("unzipper") as {Open: {buffer: (content: Buffer) => Promise<{files: ZipEntry[]}>}};
-    const {files} = await unzipper.Open.buffer(content);
+    const tailSize = getZipTailSize(content);
+    if (!tailSize) {
+        return false;
+    }
+    const unzipper = require("unzipper") as {
+        Open: {buffer: (content: Buffer, options: {tailSize: number}) => Promise<{files: ZipEntry[]}>};
+    };
+    const {files} = await unzipper.Open.buffer(content, {tailSize});
     if (files.some(entry => /(?:vbaProject|activeX|embeddings)/i.test(entry.path))) {
         return false;
     }
@@ -214,10 +237,17 @@ const matchesOfficeFormat = async (file: FileHandle, size: number, ext: string) 
     if (/<!|macroEnabled|vbaProject|activeX|oleObject/i.test(manifest)) {
         return false;
     }
-    return Array.from(manifest.matchAll(/<(?:[\w.-]+:)?Override\s+[^<>]*>/g)).some(([tag]) =>
-        (tag.includes('PartName="/' + part + '"') || tag.includes("PartName='/" + part + "'")) &&
-        (tag.includes('ContentType="application/vnd.openxmlformats-officedocument.' + type + '.main+xml"') ||
-            tag.includes("ContentType='application/vnd.openxmlformats-officedocument." + type + ".main+xml'")));
+    return Array.from(manifest.matchAll(/<(?:[\w.-]+:)?Override\s+[^<>]*>/g)).some(([tag]) => {
+        const attributes = new Map<string, string>();
+        for (const [, name, doubleQuoted, singleQuoted] of tag.matchAll(/\s+([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+            if (attributes.has(name)) {
+                return false;
+            }
+            attributes.set(name, doubleQuoted ?? singleQuoted);
+        }
+        return attributes.get("PartName") === "/" + part &&
+            attributes.get("ContentType") === "application/vnd.openxmlformats-officedocument." + type + ".main+xml";
+    });
 };
 
 const matchesDocumentFormat = async (file: FileHandle, size: number, ext: string) => {

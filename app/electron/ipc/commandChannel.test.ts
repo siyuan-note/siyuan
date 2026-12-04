@@ -93,6 +93,10 @@ test("desktop opening confirms by default and only exempts recognized local docu
     const markdownWithHTML = path.join(temp, "with-html.md");
     const json = path.join(temp, "attachment.json");
     const badJSON = path.join(temp, "unknown.json");
+    const sourceFiles = [".c", ".h", ".cc", ".cpp", ".cxx", ".c++", ".hh", ".hpp", ".hxx", ".h++", ".go", ".rs", ".java", ".cs"]
+        .map(ext => path.join(temp, "source" + ext));
+    const scripts = [".py", ".js", ".sh", ".ps1"].map(ext => path.join(temp, "script" + ext));
+    const binarySource = path.join(temp, "binary.cpp");
     const media = [
         [path.join(temp, "audio.aifc"), "464f524d0000002041494643"],
         [path.join(temp, "video.m4v"), "00000010667479704d34562000000000"],
@@ -109,6 +113,9 @@ test("desktop opening confirms by default and only exempts recognized local docu
         writeFile(markdownWithHTML, "# Markdown\n\n<div>A paragraph</div>"),
         writeFile(json, '{"format":"JSON"}'),
         writeFile(badJSON, "{invalidJSON:}"),
+        ...sourceFiles.map(filePath => writeFile(filePath, "// Example source\n")),
+        ...scripts.map(filePath => writeFile(filePath, "Example text\n")),
+        writeFile(binarySource, Buffer.from([0, 1, 2, 3])),
         ...media.map(([filePath, header]) => writeFile(filePath, Buffer.from(header, "hex"))),
         writeFile(image, Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010802000000", "hex")),
         writeFile(badImage, "The contents are not PNG"),
@@ -125,6 +132,7 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await saveMode("all");
     await check(text, "prompt");
     await check(markdown, "prompt");
+    await check(sourceFiles[0], "prompt");
     await saveMode("risky-or-unknown");
     await check(text, "open");
     await check(markdown, "open");
@@ -132,6 +140,12 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await check(markdownWithHTML, "prompt");
     await check(json, "open");
     await check(badJSON, "prompt");
+    for (const filePath of sourceFiles) {
+        await check(filePath, "open");
+    }
+    for (const filePath of [...scripts, binarySource]) {
+        await check(filePath, "prompt");
+    }
     for (const [filePath] of media) {
         await check(filePath, "open");
     }

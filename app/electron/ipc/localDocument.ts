@@ -11,7 +11,11 @@ const officeMainPart = new Map([
 ]);
 
 const markdownExtensions = new Set([".md", ".markdown"]);
-const textExtensions = new Set([".txt", ".log", ".json", ...markdownExtensions]);
+const textExtensions = new Set([
+    ".txt", ".log", ".json", ...markdownExtensions,
+    ".c", ".h", ".cc", ".cpp", ".cxx", ".c++", ".hh", ".hpp", ".hxx", ".h++",
+    ".go", ".rs", ".java", ".cs",
+]);
 const jpegExtensions = new Set([".jpg", ".jpeg", ".jpe", ".jfif", ".pjp", ".pjpeg"]);
 const extensionMatches = new Map<string, (header: Buffer) => boolean>([
     ...Array.from(jpegExtensions, (ext): [string, (header: Buffer) => boolean] =>

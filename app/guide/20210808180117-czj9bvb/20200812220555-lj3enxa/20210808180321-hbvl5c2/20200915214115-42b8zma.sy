@@ -6,7 +6,7 @@
 		"id": "20200915214115-42b8zma",
 		"title": "资源文件",
 		"type": "doc",
-		"updated": "20261204191123"
+		"updated": "20261204191433"
 	},
 	"Children": [
 		{
@@ -268,7 +268,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-df0ae74",
-				"updated": "20261204191123"
+				"updated": "20261204191433"
 			},
 			"Children": [
 				{
@@ -309,7 +309,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Markdown、JSON、Office、PDF、图片、音频和视频文件直接打开。含 HTML 标记的 Markdown 文件仍需确认。指向网络共享的文件链接会被拦截。"
+					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Markdown、JSON、C/C++、Go、Rust、Java、C# 源码、Office、PDF、图片、音频和视频文件直接打开。含 HTML 标记的 Markdown 文件仍需确认。指向网络共享的文件链接会被拦截。"
 				}
 			]
 		},

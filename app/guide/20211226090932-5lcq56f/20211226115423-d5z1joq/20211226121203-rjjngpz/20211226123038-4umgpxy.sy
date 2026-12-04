@@ -6,7 +6,7 @@
 		"id": "20211226123038-4umgpxy",
 		"title": "資料文件",
 		"type": "doc",
-		"updated": "20261204191123"
+		"updated": "20261204191433"
 	},
 	"Children": [
 		{
@@ -264,7 +264,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-93f788f",
-				"updated": "20261204191123"
+				"updated": "20261204191433"
 			},
 			"Children": [
 				{
@@ -305,7 +305,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選擇「僅確認高風險或無法識別的檔案」，讓識別成功的純文字、Markdown、JSON、Office、PDF、圖片、音訊和影片檔案直接開啟。含 HTML 標記的 Markdown 檔案仍需確認。指向網路共用的檔案連結會被封鎖。"
+					"Data": " 選擇「僅確認高風險或無法識別的檔案」，讓識別成功的純文字、Markdown、JSON、C/C++、Go、Rust、Java、C# 原始碼、Office、PDF、圖片、音訊和影片檔案直接開啟。含 HTML 標記的 Markdown 檔案仍需確認。指向網路共用的檔案連結會被封鎖。"
 				}
 			]
 		},

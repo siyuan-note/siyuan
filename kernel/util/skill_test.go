@@ -7,6 +7,7 @@ package util
 import (
 	"archive/zip"
 	"bytes"
+	"context"
 	"fmt"
 	"io"
 	"net/http"
@@ -717,7 +718,7 @@ func TestFetchBytesBlocksPrivateAddress(t *testing.T) {
 // TestDownloadSkillSourceRejectsPrivateHost 验证解析期的内网主机预检保持生效。
 func TestDownloadSkillSourceRejectsPrivateHost(t *testing.T) {
 	src := normalizedSkillSource{downloadURL: "http://127.0.0.1:6806/skill.md"}
-	if _, _, err := downloadSkillSource(src); err == nil || !strings.Contains(err.Error(), "prohibited") {
+	if _, _, err := downloadSkillSource(context.Background(), src, nil); err == nil || !strings.Contains(err.Error(), "prohibited") {
 		t.Fatalf("downloadSkillSource(private) error = %v, want prohibited", err)
 	}
 }
@@ -771,6 +772,9 @@ func TestInstallGitHubTreeScope(t *testing.T) {
 			t.Cleanup(func() { ssrfSafeClient = oldClient })
 			var refs []string
 			ssrfSafeClient = &http.Client{Transport: webFetchRoundTripper(func(req *http.Request) (*http.Response, error) {
+				if req.URL.Host == "api.github.com" {
+					return &http.Response{StatusCode: http.StatusForbidden, Body: http.NoBody, Request: req}, nil
+				}
 				ref := strings.TrimPrefix(req.URL.Path, "/foo/bar/zip/")
 				refs = append(refs, ref)
 				status := tc.status

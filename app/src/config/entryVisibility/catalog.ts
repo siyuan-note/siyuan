@@ -327,6 +327,7 @@ const gutterTable = () => node("table", lang("tableBlock"), true, [
     node("useDefaultWidth", lang("useDefaultWidth")),
     node("distributeAllColWidths", lang("distributeAllColWidths")),
     node("useDefaultWidthForAllColumns", lang("useDefaultWidthForAllColumns")),
+    node("tableFitWidth", lang("tableFitWidth")),
     node("pinTableHead", lang("pinTableHead")),
     node("unpinTableHead", lang("unpinTableHead")),
     node("pinTableHeaderColumn", lang("pinTableHeaderColumn")),
@@ -1045,6 +1046,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("more", lang("more"), true, [
                 node("cancelMerged", lang("cancelMerged")),
                 node("useDefaultWidth", lang("useDefaultWidth")),
+                node("tableFitWidth", lang("tableFitWidth")),
                 gutterHeight("tableHeight"),
                 node("pinTableHead", lang("pinTableHead")),
                 node("unpinTableHead", lang("unpinTableHead")),

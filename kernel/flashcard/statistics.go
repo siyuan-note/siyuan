@@ -368,6 +368,8 @@ func (projection *Projection) collectCurrentStatistics(ctx context.Context, requ
 	return nil
 }
 
+const defaultLeechThreshold = 8
+
 func (projection *Projection) statisticsLeechThreshold(ctx context.Context, item CardSearchResult,
 	cache map[string]int) (int, error) {
 	presetID := item.Card.PresetOverrideID
@@ -375,7 +377,7 @@ func (projection *Projection) statisticsLeechThreshold(ctx context.Context, item
 		presetID = item.DefaultPresetID
 	}
 	if presetID == "" {
-		return 8, nil
+		return defaultLeechThreshold, nil
 	}
 	if threshold, found := cache[presetID]; found {
 		return threshold, nil
@@ -385,8 +387,8 @@ func (projection *Projection) statisticsLeechThreshold(ctx context.Context, item
 		return 0, err
 	}
 	if !found || revision.Deleted {
-		cache[presetID] = 8
-		return 8, nil
+		cache[presetID] = defaultLeechThreshold
+		return defaultLeechThreshold, nil
 	}
 	var preset SchedulerPreset
 	if err = decodeStrictJSON(revision.Payload, &preset); err != nil {

@@ -118,6 +118,9 @@ const (
 		JOIN card_sources s ON s.id = c.source_id`
 )
 
+var leechQuerySQL = fmt.Sprintf(`COALESCE((SELECT preset.leech_threshold > 0 AND rs.lapses >= preset.leech_threshold
+	FROM scheduler_presets preset WHERE preset.id = %s), rs.lapses >= %d)`, effectivePresetSQL, defaultLeechThreshold)
+
 var querySQLFields = map[string]string{
 	"cardID":           "c.id",
 	"sourceID":         "c.source_id",
@@ -132,6 +135,7 @@ var querySQLFields = map[string]string{
 	"updatedAt":        "c.updated_at",
 	"reps":             "rs.reps",
 	"lapses":           "rs.lapses",
+	"leech":            leechQuerySQL,
 	"stability":        "rs.stability",
 	"difficulty":       "rs.difficulty",
 	"suspended":        "rs.suspended",
@@ -741,7 +745,7 @@ func compileQueryPredicate(expression *QueryExpression, now int64) (compiledQuer
 				return compiledQuery{}, fmt.Errorf("flashcard query field [%s] requires a number", expression.Field)
 			}
 			values[index] = number
-		} else if expression.Field == "suspended" || expression.Field == "editLater" {
+		} else if expression.Field == "suspended" || expression.Field == "editLater" || expression.Field == "leech" {
 			boolean, booleanErr := queryBool(value)
 			if booleanErr != nil {
 				return compiledQuery{}, fmt.Errorf("flashcard %s query requires a boolean", expression.Field)

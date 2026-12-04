@@ -733,14 +733,14 @@ func fillDocTreeRefCounts(docs []*File) {
 	}
 }
 
-func GetDoc(startID, endID, id string, index int, query string, queryTypes, querySubTypes map[string]bool, queryMethod, mode int, size int, isBacklink bool, originalRefBlockIDs map[string]string, highlight, includeDocInfo bool, publishDocAccess, publishRefAccess func(string, string) bool) (
+func GetDoc(startID, endID, id string, index int, query string, queryTypes, querySubTypes map[string]bool, queryMethod, mode int, size int, isBacklink bool, originalRefBlockIDs map[string]string, highlight, includeDocInfo bool, publishDocAccess, publishRefAccess func(string, string) bool, publishBlocks ...*BlockDOMPublishAccess) (
 	blockCount int, dom, parentID, parent2ID, rootID, typ string, eof, scroll bool, boxID, docPath string, isBacklinkExpand bool, keywords []string, headingNumbers map[string]string, docInfo *BlockInfo, err error) {
-	return GetDocInBox(startID, endID, id, index, query, queryTypes, querySubTypes, queryMethod, mode, size, isBacklink, originalRefBlockIDs, highlight, includeDocInfo, "", publishDocAccess, publishRefAccess)
+	return GetDocInBox(startID, endID, id, index, query, queryTypes, querySubTypes, queryMethod, mode, size, isBacklink, originalRefBlockIDs, highlight, includeDocInfo, "", publishDocAccess, publishRefAccess, publishBlocks...)
 }
 
 // GetDocInBox 与 GetDoc 一致，但按 boxID 路由到加密 db 或全局 db。
 // 加密笔记本打开文档时传入 boxID，blocktree/content 查询走加密 db；boxID 为空时 fall-through 全局 db。
-func GetDocInBox(startID, endID, id string, index int, query string, queryTypes, querySubTypes map[string]bool, queryMethod, mode int, size int, isBacklink bool, originalRefBlockIDs map[string]string, highlight, includeDocInfo bool, boxID string, publishDocAccess, publishRefAccess func(string, string) bool) (
+func GetDocInBox(startID, endID, id string, index int, query string, queryTypes, querySubTypes map[string]bool, queryMethod, mode int, size int, isBacklink bool, originalRefBlockIDs map[string]string, highlight, includeDocInfo bool, boxID string, publishDocAccess, publishRefAccess func(string, string) bool, publishBlocks ...*BlockDOMPublishAccess) (
 	blockCount int, dom, parentID, parent2ID, rootID, typ string, eof, scroll bool, boxIDOut, docPath string, isBacklinkExpand bool, keywords []string, headingNumbers map[string]string, docInfo *BlockInfo, err error) {
 	timing := util.BeginPerformance("document.load")
 	defer func() {
@@ -777,6 +777,20 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 		}
 		return
 	}
+	var blockAccess *BlockDOMPublishAccess
+	if len(publishBlocks) > 0 {
+		blockAccess = publishBlocks[0]
+	}
+	if blockAccess != nil {
+		if target := treenode.GetNodeInTree(tree, id); target != nil && !blockAccess.allowsNode(target) {
+			err = ErrBlockNotFound
+			if mode == 0 {
+				err = ErrTreeNotFound
+			}
+			return
+		}
+		blockAccess.removeDeniedDescendants(tree.Root)
+	}
 	if includeDocInfo {
 		docInfo = getDocInfoByTree(tree.Root.ID, tree)
 	}
@@ -800,6 +814,10 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 	boxIDOut = node.Box
 	docPath = node.Path
 	if isDoc {
+		if node.FirstChild == nil {
+			rootID, parentID, parent2ID, typ, eof = node.ID, node.ID, node.ID, ast.NodeDocument.String(), true
+			return
+		}
 		if 4 == mode { // 加载文档末尾
 			node = node.LastChild
 			located = true
@@ -964,11 +982,11 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 		switch queryMethod {
 		case 0:
 			query = stringQuery(query)
-			keywords = highlightByFTSInBox(query, typeFilter, rootID, boxID)
+			keywords = highlightByFTSInBox(query, typeFilter, rootID, boxID, blockAccess)
 		case 1:
-			keywords = highlightByFTSInBox(query, typeFilter, rootID, boxID)
+			keywords = highlightByFTSInBox(query, typeFilter, rootID, boxID, blockAccess)
 		case 3:
-			keywords = highlightByRegexpInBox(query, typeFilter, rootID, boxID)
+			keywords = highlightByRegexpInBox(query, typeFilter, rootID, boxID, blockAccess)
 		}
 	}
 
@@ -1027,7 +1045,7 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 					}
 				}
 
-				if existKeywords && id == n.ID {
+				if blockAccess == nil && existKeywords && id == n.ID {
 					inlines := n.ChildrenByType(ast.NodeTextMark)
 					for _, inline := range inlines {
 						if inline.IsTextMarkType("inline-memo") && util.ContainsSubStr(inline.TextMarkInlineMemoContent, keywords) {

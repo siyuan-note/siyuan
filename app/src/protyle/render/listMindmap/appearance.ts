@@ -13,7 +13,14 @@ export interface ListMindmapAppearance {
     backgroundColor?: string;
 }
 
-export const LIST_MINDMAP_PALETTES: {id: string, label: string, rootColor: string, colors: string[]}[] = [
+export interface ListMindmapPalette {
+    id: string;
+    label: string;
+    rootColor: string;
+    colors: string[];
+}
+
+export const LIST_MINDMAP_PALETTES: ListMindmapPalette[] = [
     {id: "waves", label: "listMindmapPaletteWaves", rootColor: "#849695",
         colors: ["#20b18b", "#2b84d2", "#2791b1", "#e76726", "#fda009", "#d35983", "#415e82", "#e3555e", "#a282a9"]},
     {id: "dream", label: "listMindmapPaletteDream", rootColor: "#43b2b4",
@@ -243,23 +250,41 @@ export const clearListMindmapManualColors = (metadata: ListMindmapMetadata) => {
     metadata.summaries?.forEach(summary => delete summary.color);
 };
 
+export const setListMindmapTheme = (data: ListMindmapMetadata, preset?: ListMindmapPalette) => {
+    data.appearance = {...data.appearance, version: 1, palette: preset ? [...preset.colors] : []};
+    if (preset) {
+        data.appearance.rootColor = preset.rootColor;
+        data.appearance.nodeStyle = "branch";
+    } else {
+        delete data.appearance.rootColor;
+        delete data.appearance.nodeStyle;
+    }
+};
+
 export const getListMindmapAppearanceMenu = (metadata: ListMindmapMetadata,
                                             change: (update: (data: ListMindmapMetadata) => void) => void,
                                             labels: Record<string, string>, connector: IMenu,
-                                            preview?: (update?: (data: ListMindmapMetadata) => void) => void): IMenu => {
+                                            preview?: (update?: (data: ListMindmapMetadata) => void) => void,
+                                            selectTheme?: (id: string) => void): IMenu => {
     const palette = metadata.appearance?.palette || [];
     const background = metadata.appearance?.backgroundColor || "";
-    const themeItem = (item: IMenu, update: (data: ListMindmapMetadata) => void): IMenu => ({...item,
-        click: () => change(update),
-        bind: preview ? element => {
-            element.addEventListener("pointerenter", (event: PointerEvent) => {
-                if (event.pointerType === "mouse") {
-                    preview(update);
-                }
-            });
-            element.addEventListener("pointerleave", () => preview());
-        } : undefined,
-    });
+    const themeItem = (item: IMenu, preset?: ListMindmapPalette): IMenu => {
+        const update = (data: ListMindmapMetadata) => setListMindmapTheme(data, preset);
+        return {...item,
+            click: () => {
+                change(update);
+                selectTheme?.(item.id);
+            },
+            bind: preview ? element => {
+                element.addEventListener("pointerenter", (event: PointerEvent) => {
+                    if (event.pointerType === "mouse") {
+                        preview(update);
+                    }
+                });
+                element.addEventListener("pointerleave", () => preview());
+            } : undefined,
+        };
+    };
     return {
         id: "appearance", icon: "iconTheme", label: labels.appearance,
         submenu: [
@@ -270,11 +295,7 @@ export const getListMindmapAppearanceMenu = (metadata: ListMindmapMetadata,
                 },
                 submenu: [
                     themeItem({id: "default", iconHTML: '<span class="b3-menu__icon mindmap-view__theme-preview" aria-hidden="true"></span>',
-                        label: labels.default, checked: !palette.length}, data => {
-                            data.appearance = {...data.appearance, version: 1, palette: []};
-                            delete data.appearance.rootColor;
-                            delete data.appearance.nodeStyle;
-                        }),
+                        label: labels.default, checked: !palette.length}),
                     ...LIST_MINDMAP_PALETTES.map(preset => {
                         const colors = [preset.rootColor, ...preset.colors.filter((_color, index) => index % 2 === 0)];
                         const gradient = colors.map((color, index) =>
@@ -285,10 +306,7 @@ export const getListMindmapAppearanceMenu = (metadata: ListMindmapMetadata,
                             label: labels[preset.label],
                             checked: metadata.appearance?.nodeStyle === "branch" &&
                                 metadata.appearance.rootColor === preset.rootColor &&
-                                JSON.stringify(palette) === JSON.stringify(preset.colors)}, data => {
-                                data.appearance = {...data.appearance, version: 1, palette: [...preset.colors],
-                                    rootColor: preset.rootColor, nodeStyle: "branch"};
-                            });
+                                JSON.stringify(palette) === JSON.stringify(preset.colors)}, preset);
                     }),
                 ]},
             {id: "canvasBackground", iconHTML: "", label: labels.listMindmapCanvasBackground, submenu: [

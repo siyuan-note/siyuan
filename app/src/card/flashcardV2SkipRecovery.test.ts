@@ -24,9 +24,9 @@ const harness = () => {
     const queue = ["a", "b"].map(id => ({card: {id}, reviewState: {suspended: false},
         sessionCard: {status: "shown"}, repeatDue: undefined as number | undefined}));
     const context: Record<string, any> = {queue, sessionID: "session", sessionFinished: false,
-        requestPending: false, retryManagedSkip: undefined, lastReview: {}, dialog: {element},
+        requestPending: false, retryManagedSkip: undefined, dialog: {element},
         genUUID: () => `operation-${++serial}`, console,
-        setUndoVisible: () => {}, nextCard: () => { next++; },
+        invalidateUndo: () => {}, nextCard: () => { next++; },
         setReviewActionsEnabled: (_dialog: unknown, enabled: boolean) => {
             ratingsEnabled = enabled; block.busy = enabled ? "false" : "true";
         },

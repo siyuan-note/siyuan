@@ -116,6 +116,7 @@ export abstract class Constants {
     public static readonly CUSTOM_SY_TABLE_HEADER_COLUMN: string = "custom-sy-table-header-column";
     public static readonly CUSTOM_SY_TABLE_PIN_COLUMN: string = "custom-sy-table-pin-column";
     public static readonly CUSTOM_SY_TABLE_HEIGHT: string = "custom-sy-table-height";
+    public static readonly CUSTOM_SY_TABLE_FIT_WIDTH: string = "custom-sy-table-fit-width";
     public static readonly CUSTOM_SY_AV_STATIC_TEXT: string = "custom-sy-av-s-text-";
     public static readonly CUSTOM_SY_LIVE_PHOTO: string = "custom-sy-live-photo";
     public static readonly CUSTOM_SY_LIVE_PHOTO_VIDEO: string = "custom-sy-live-photo-video";
@@ -251,6 +252,7 @@ export abstract class Constants {
     public static readonly LOCAL_AV_CALENDAR_MODES = "local-av-calendar-modes";
     public static readonly LOCAL_TABS_READING = "local-tabs-reading";
     public static readonly LOCAL_MINDMAP_VIEWPORTS = "local-mindmap-viewports";
+    public static readonly LOCAL_MINDMAP_LAST_THEME = "local-mindmap-last-theme";
 
     // dialog
     public static readonly DIALOG_CONFIRM = "dialog-confirm";
@@ -630,6 +632,7 @@ export abstract class Constants {
                 backlinks: {default: "⌥B", custom: "⌥B"},
                 graphView: {default: "⌥G", custom: "⌥G"},
                 spaceRepetition: {default: "⌥F", custom: "⌥F"},
+                flashcardReviewDocumentTree: {default: "", custom: ""},
                 fullscreen: {default: "⌥Y", custom: "⌥Y"},
                 alignLeft: {default: "⌥L", custom: "⌥L"},
                 alignCenter: {default: "⌥C", custom: "⌥C"},
@@ -685,6 +688,7 @@ export abstract class Constants {
                 underline: {default: "⌘U", custom: "⌘U"},
                 italic: {default: "⌘I", custom: "⌘I"},
                 mark: {default: "⌥D", custom: "⌥D"},
+                flashcardClozeCards: {default: "⌥Z", custom: "⌥Z"},
                 tag: {default: "⌘T", custom: "⌘T"},
                 strike: {default: "⇧⌘S", custom: "⇧⌘S"},
                 "inline-code": {default: "⌘G", custom: "⌘G"},

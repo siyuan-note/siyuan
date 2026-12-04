@@ -45,6 +45,7 @@ type Projection struct {
 	mu                    sync.Mutex
 	closed                bool
 	blockMetadataSnapshot *blockMetadataSnapshot
+	blockMetadataInputs   *blockMetadataInputs
 }
 
 var projectionSchema = []string{
@@ -224,6 +225,7 @@ func (projection *Projection) ApplyBatch(ctx context.Context, batch OperationBat
 		batch.WriterID, batch.Sequence, batch.RecordedAt, batch.Checksum); err != nil {
 		return fmt.Errorf("insert flashcard operation batch: %w", err)
 	}
+	sourceChanged := false
 	if !operationExists {
 		for index := range batch.Changes {
 			change := &batch.Changes[index]
@@ -232,6 +234,8 @@ func (projection *Projection) ApplyBatch(ctx context.Context, batch OperationBat
 				if err = applyRevision(ctx, tx, batch, change.Revision); err != nil {
 					return err
 				}
+				sourceChanged = sourceChanged || change.Revision.EntityType == EntityCardSource ||
+					change.Revision.EntityType == EntityCardSourceRef
 			case RecordEvent:
 				if err = applyEvent(ctx, tx, batch, change.Event); err != nil {
 					return err
@@ -250,6 +254,9 @@ func (projection *Projection) ApplyBatch(ctx context.Context, batch OperationBat
 	}
 	if err = tx.Commit(); err != nil {
 		return fmt.Errorf("commit flashcard projection transaction: %w", err)
+	}
+	if sourceChanged {
+		projection.blockMetadataInputs = nil
 	}
 	return nil
 }

@@ -12,7 +12,7 @@ export interface IFlashcardV2TagAssignmentGroup {
 }
 
 export type TFlashcardV2ReviewShortcutAction = "revealOrGood" | "again" | "hard" | "good" | "easy" |
-    "skip" | "undo" | "edit" | "editLater";
+    "skip" | "undo" | "edit" | "editLater" | "readAloud" | "studyLater";
 
 const flashcardV2ReviewShortcutActions: Record<string, TFlashcardV2ReviewShortcutAction> = {
     " ": "revealOrGood",
@@ -35,6 +35,8 @@ const flashcardV2ReviewShortcutActions: Record<string, TFlashcardV2ReviewShortcu
     q: "undo",
     e: "edit",
     t: "editLater",
+    r: "readAloud",
+    z: "studyLater",
 };
 
 export const canUseFlashcardV2ReviewActions = (state: IFlashcardV2ReviewActionState) => {

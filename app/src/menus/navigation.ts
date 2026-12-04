@@ -32,6 +32,7 @@ import {getDockByType} from "../layout/tabUtil";
 import {Files} from "../layout/dock/Files";
 import {openCardByScope} from "../card/openCard";
 import {
+    confirmFlashcardV2RemovalByRoots,
     openFlashcardV2ManagementByNotebook,
     openFlashcardV2ManagementByRoots,
     openFlashcardV2NotebookReviewOptions,
@@ -401,7 +402,7 @@ const initMultiMenu = (selection: IDocTreeMenuContext, app: App) => {
             iconHTML: "",
             label: window.siyuan.languages.removeCard,
             click: () => {
-                openFlashcardV2ManagementByRoots(blockIDs, window.siyuan.languages.removeCard);
+                confirmFlashcardV2RemovalByRoots(blockIDs);
             }
         }];
         riffCardMenu.push({
@@ -1084,7 +1085,10 @@ export const initDocumentMenu = (app: App, options: {
                 iconHTML: "",
                 label: window.siyuan.languages.removeCard,
                 click: () => {
-                    openFlashcardV2ManagementByRoots([id], window.siyuan.languages.removeCard);
+                    confirmFlashcardV2RemovalByRoots([id]);
+                    /// #if MOBILE
+                    closePanel();
+                    /// #endif
                 }
             }];
             riffCardMenu.push({

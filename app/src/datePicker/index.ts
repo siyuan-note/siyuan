@@ -145,7 +145,7 @@ export const openInternalDatePicker = (options: Omit<IDatePickerOptions, "ownerP
         apply.addEventListener("click", confirm);
         dismiss.addEventListener("click", () => cancel("cancel"));
         actions.addEventListener("pointerdown", event => {
-            if (resources.field.element.querySelector(".date-picker__month-editor")?.contains(doc.activeElement)) {
+            if (resources.field.hasMonthEditorFocus()) {
                 event.preventDefault();
             }
         });

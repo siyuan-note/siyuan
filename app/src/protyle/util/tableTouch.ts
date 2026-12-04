@@ -409,7 +409,8 @@ export class TableTouchControl {
 
     private renderColumnBoundary(state: ITableTouchState) {
         const boundary = this.columnBoundary;
-        if (!boundary?.cell.isConnected || boundary.cell.closest("table") !== state.table) {
+        if (!boundary?.cell.isConnected || boundary.cell.closest("table") !== state.table ||
+            state.table.closest(".table")?.getAttribute(Constants.CUSTOM_SY_TABLE_FIT_WIDTH) === "true") {
             return;
         }
         const {viewport} = state;

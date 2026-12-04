@@ -173,6 +173,19 @@ test("hint selection preserves reference subtype, anchor text and undo context",
     for (const trigger of ["((", "[[", "（（", "【【"]) {
         for (const staticRef of [true, false]) {
             const f = fixture();
+            const anchor = staticRef ? "Original anchor" : "New title";
+            const referenceText = {textContent: anchor};
+            const caretMoves = [];
+            f.protyle.toolbar.setInlineMark = (...args) => {
+                f.inserted.push(args);
+                f.protyle.toolbar.range.setEnd = (...end) => caretMoves.push(end);
+                f.protyle.toolbar.range.collapse = toStart => caretMoves.push(toStart);
+                return [{lastChild: referenceText}];
+            };
+            f.deps.focusBlockReference = (protyle, range) => {
+                assert.equal(protyle, f.protyle);
+                f.focused.push(range);
+            };
             f.hint.splitChar = trigger;
             f.hint.fill(`((newFileAtPath "Original anchor"\u200b'New title${f.Lute.Caret}'))`, f.protyle, false, staticRef);
             assert.equal(f.inserted.length, 0);
@@ -181,10 +194,12 @@ test("hint selection preserves reference subtype, anchor text and undo context",
             await Promise.resolve();
             assert.equal(f.inserted.length, 1);
             const args = f.inserted[0];
-            assert.equal(args[3].color, `20260927120000-newdoc1\u200b${staticRef ? "s" : "d"}\u200b${staticRef ? "Original anchor" : "New title"}`);
-            assert.equal(args[4], true);
+            assert.equal(args[3].color, `20260927120000-newdoc1\u200b${staticRef ? "s" : "d"}\u200b${anchor}`);
+            assert.equal(args[4], false);
             assert.deepEqual(args[5], {undoFocusId: "block"});
             assert.notEqual(f.protyle.toolbar.range, f.range);
+            assert.deepEqual(caretMoves, [[referenceText, anchor.length], false]);
+            assert.deepEqual(f.focused, [f.protyle.toolbar.range]);
         }
     }
 });

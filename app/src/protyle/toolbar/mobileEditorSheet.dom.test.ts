@@ -76,6 +76,8 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     };
     modules["../../dialog/adaptiveDialog"] = load("adaptive");
     modules["../../util/newFileSelection"] = load("range");
+    modules["./newFileSelection"] = modules["../../util/newFileSelection"];
+    modules["../protyle/util/selectionOffsets"] = {focusByRange};
     const sheet = load("sheet") as typeof import("./mobileEditorSheet");
     const {setFontStyle} = load("font") as typeof import("./Font");
     const newFormula = document.createElement("span");
@@ -86,6 +88,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const previews: string[] = [];
     const env = {
         ...sheet, ...modules["../../util/newFileSelection"], ...load("navigation"), ...load("refRange"), ...load("createTargetContext"),
+        ...load("referenceFocus"),
         Constants: {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing", ALIAS_CODE_LANGUAGES: ["javascript", "rust"],
             BLOCK_HINT_KEYS: ["((", "[[", "【【"], BLOCK_HINT_CLOSE_KEYS: {"((": "))", "[[": "]]", "【【": "】】"}},
         isMobile: () => true, dayjs: () => ({format: () => "20261122171500"}),
@@ -248,10 +251,14 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const candidate = current().element.querySelector<HTMLButtonElement>("[data-value]");
     check.ok(candidate, "the sheet renders search results while the old hint is hidden");
     candidate.click();
+    check.equal(dialogs.length, 0, "引用插入后关闭搜索抽屉");
     const reference = editable.querySelector<HTMLElement>('[data-type="block-ref"]');
     check.equal(reference.dataset.id, "target");
     check.equal(reference.dataset.subtype, "s");
     check.equal(reference.textContent, "selected");
+    check.equal(toolbar.range.collapsed, true);
+    check.equal(toolbar.range.endContainer, reference.lastChild);
+    check.equal(toolbar.range.endOffset, reference.textContent.length);
     check.equal(editable.textContent, "selected text");
     check.deepEqual(commits.pop(), ["block-ref", "target\u200bs\u200bselected", "selected"]);
     editable.textContent = "selected text";
@@ -316,7 +323,8 @@ test("mobile editor drawers save, cancel, search and restore their source select
 }, async () => {
     const files = {adaptive: "src/dialog/adaptiveDialog.ts", sheet: "src/protyle/toolbar/mobileEditorSheet.ts",
         range: "src/util/newFileSelection.ts", navigation: "src/util/upDownHint.ts", font: "src/protyle/toolbar/Font.ts",
-        refRange: "src/protyle/hint/blockHintRange.ts", createTargetContext: "src/protyle/hint/createTargetContext.ts"};
+        refRange: "src/protyle/hint/blockHintRange.ts", createTargetContext: "src/protyle/hint/createTargetContext.ts",
+        referenceFocus: "src/util/blockReferenceFocus.ts"};
     const sources = Object.fromEntries(Object.entries(files).map(([name, file]) => [name, transpile(readFileSync(file, "utf8"))]));
     sources.toolbar = loadMethods("src/protyle/toolbar/index.ts", "Toolbar",
         ["openNewInlineRenderSheet", "showRender", "showCodeLanguage", "showTpl", "showMobileTemplateSheet", "showWidget"],

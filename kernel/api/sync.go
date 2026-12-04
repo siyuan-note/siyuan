@@ -557,7 +557,7 @@ func setSyncProviderWebDAVContract(c *gin.Context, request apicontract.SetSyncWe
 	}
 	webdav := (*conf.WebDAV)(&request.WebDAV)
 
-	err := model.SetSyncProviderWebDAV(webdav)
+	err := model.SetSyncProviderWebDAVWithDirectory(webdav, request.CloudName)
 	if err != nil {
 		ret = apicontract.FailureWithTimeout[apicontract.SyncWebDAVData](-1, err.Error(), 5000)
 		return

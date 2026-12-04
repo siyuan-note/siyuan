@@ -16,6 +16,7 @@ import type {Workspace} from "../shared/types";
 import {Channel} from "../shared/channels";
 import {handleAgentNotification} from "./agentNotifications";
 import {loadAppMenuLanguages} from "../shared/language";
+import {getLocalDocumentToOpen} from "./localDocument";
 
 /** 一条命令执行时可见的上下文。载荷形状随命令变化，由各命令自行解释。 */
 type CommandContext = {
@@ -114,7 +115,7 @@ const commands: Record<string, CommandHandler> = {
             electron.shell.showItemInFolder(data.filePath);
         }
     },
-    openPath: async ({data, window, remoteSender, isSenderMainFrame}) => {
+    openPath: async ({data, window, sender, remoteSender, isSenderMainFrame}) => {
         if (remoteSender) {
             writeLog("ignored opening a server path in remote kernel mode");
             return;
@@ -123,15 +124,31 @@ const commands: Record<string, CommandHandler> = {
         if (!window || !isSenderMainFrame || !isLocalShellPath(filePath)) {
             return;
         }
-        const languages = loadAppMenuLanguages(electron.app.getLocale());
-        const fallback = loadAppMenuLanguages("en");
-        const message = languages.useDefault ?? fallback.useDefault;
-        const cancel = languages.cancel ?? fallback.cancel;
-        const open = languages.openBy ?? fallback.openBy;
-        if (!message || !cancel || !open) {
-            return;
-        }
+        const target = getWindowKernelTarget(sender.id);
+        const senderFrame = sender.mainFrame;
         try {
+            const workspace = target?.mode === "local" ? state.workspaces.find(item =>
+                item.kernelTarget.mode === "local" && item.kernelTarget.origin === target.origin && item.workspaceDir) : undefined;
+            if (workspace?.workspaceDir) {
+                const workspaceDir = workspace.workspaceDir;
+                const documentPath = await getLocalDocumentToOpen(filePath, workspaceDir);
+                if (window.isDestroyed() || sender.mainFrame !== senderFrame || getWindowKernelTarget(sender.id) !== target ||
+                    !state.workspaces.includes(workspace) || workspace.workspaceDir !== workspaceDir) {
+                    return;
+                }
+                if (documentPath) {
+                    await electron.shell.openPath(documentPath);
+                    return;
+                }
+            }
+            const languages = loadAppMenuLanguages(electron.app.getLocale());
+            const fallback = loadAppMenuLanguages("en");
+            const message = languages.useDefault ?? fallback.useDefault;
+            const cancel = languages.cancel ?? fallback.cancel;
+            const open = languages.openBy ?? fallback.openBy;
+            if (!message || !cancel || !open) {
+                return;
+            }
             const {response} = await electron.dialog.showMessageBox(window, {
                 type: "warning",
                 message,
@@ -141,7 +158,8 @@ const commands: Record<string, CommandHandler> = {
                 cancelId: 0,
                 noLink: true,
             });
-            if (response === 1 && !window.isDestroyed()) {
+            if (response === 1 && !window.isDestroyed() &&
+                sender.mainFrame === senderFrame && getWindowKernelTarget(sender.id) === target) {
                 await electron.shell.openPath(filePath);
             }
         } catch (error) {

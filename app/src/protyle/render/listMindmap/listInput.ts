@@ -1,5 +1,6 @@
 import {addListMindmapNode, cleanListMindmapHTML, deleteListMindmapNode, moveListMindmapNode, readListMindmap, replaceListMindmapContent} from "./model";
 import type {ListMindmapNode} from "./model";
+import type {ListMindmapNodeShape} from "./appearance";
 
 export interface ListMindmapListInput {
     kind: "split" | "before" | "indent" | "outdent" | "mergePrevious" | "mergeNext";
@@ -22,7 +23,7 @@ export const getListMindmapListInputTarget = (node: ListMindmapNode, kind: ListM
 
 // 调用方在克隆的完整源树上规划，再以一次可撤销事务替换正文。
 export const applyListMindmapListInput = (list: HTMLElement, id: string, input: ListMindmapListInput,
-                                         item?: HTMLElement) => {
+                                         item?: HTMLElement, shape?: ListMindmapNodeShape) => {
     const model = readListMindmap(list);
     const node = model.nodes.get(id);
     if (!node?.element || node.contentBlocks.map(block => cleanListMindmapHTML(block.outerHTML)).join("") !== input.html) {
@@ -51,7 +52,7 @@ export const applyListMindmapListInput = (list: HTMLElement, id: string, input: 
             const paragraph = Array.from(item.children).find(child => child.hasAttribute("data-node-id"));
             paragraph.replaceWith(...Array.from(template.content.children));
         }
-        if (addListMindmapNode(list, id, input.kind === "before" ? "before" : "after", item)) {
+        if (addListMindmapNode(list, id, input.kind === "before" ? "before" : "after", item, {shape})) {
             return focus(item.dataset.nodeId, item.querySelector("[data-node-id]"));
         }
         return;

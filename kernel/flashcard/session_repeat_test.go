@@ -86,7 +86,8 @@ func TestSessionRepeatDueReviewUndoAndRecovery(t *testing.T) {
 	checkQueue(due+1, due)
 	request.OperationID, request.StateRevisionID, request.ReviewedAt = "after-undo", undone.RestoredState.StateRevisionID, due+2
 	request.Rating = ReviewEasy
-	if _, err = store.ReviewCard(ctx, request); err != nil {
+	third, err := store.ReviewCard(ctx, request)
+	if err != nil {
 		t.Fatal(err)
 	}
 	checkQueue(due+2, 0)
@@ -94,6 +95,24 @@ func TestSessionRepeatDueReviewUndoAndRecovery(t *testing.T) {
 	budget, err := store.Projection().dailyPresetBudget(ctx, start, end)
 	if err != nil || budget.usage[preset.ID].newCards != 1 || budget.usage[preset.ID].reviewCards != 0 {
 		t.Fatalf("repeat consumed another daily slot: %+v %v", budget, err)
+	}
+	if _, err = store.UndoReview(ctx, ReviewUndoRequest{OperationID: "undo-third", CardID: cardID,
+		ReviewEventID: third.Event.EventID, UndoneAt: due + 3}); err != nil {
+		t.Fatal(err)
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	firstUndo, err := store.UndoReview(ctx, ReviewUndoRequest{OperationID: "undo-first", CardID: cardID,
+		ReviewEventID: first.Event.EventID, UndoneAt: due + 4})
+	if err != nil || firstUndo.RestoredState == nil || firstUndo.RestoredState.Reps != 0 ||
+		firstUndo.SessionCard == nil || firstUndo.SessionCard.Status != "queued" {
+		t.Fatalf("undo past compensated repeats: %+v %v", firstUndo, err)
+	}
+	checkQueue(due+4, 0)
+	budget, err = store.Projection().dailyPresetBudget(ctx, start, end)
+	if err != nil || budget.usage[preset.ID].newCards != 0 {
+		t.Fatalf("undo of the first review did not refund its daily slot: %+v %v", budget, err)
 	}
 }
 

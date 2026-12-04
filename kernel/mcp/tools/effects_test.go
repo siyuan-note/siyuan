@@ -65,6 +65,8 @@ func TestNativeToolWriteAndNetworkEffects(t *testing.T) {
 		{BazaarTool, "updates", ToolEffects{LocalRead: true, DataEgress: true}},
 		{BazaarTool, "install", ToolEffects{LocalRead: true, LocalWrite: true, DataEgress: true}},
 		{SkillTool, "install", ToolEffects{LocalWrite: true, DataEgress: true}},
+		{SkillTool, "status", ToolEffects{LocalRead: true}},
+		{SkillTool, "check-update", ToolEffects{LocalRead: true, DataEgress: true}},
 		{QuestionTool, "", ToolEffects{}},
 		{TodoWriteTool, "", ToolEffects{}},
 	}

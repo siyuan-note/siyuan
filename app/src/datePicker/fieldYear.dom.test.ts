@@ -29,16 +29,18 @@ test("date field year previews preserve drafts and confirm browsing without sele
             const field = modules.field.createDateField(host, {type, value, locale: "en-US", step: "any", languages,
                 onSelect: () => selections++});
             const toggle = host.querySelector<HTMLButtonElement>(".date-picker__month-toggle");
-            const editor = host.querySelector<HTMLElement>(".date-picker__month-editor");
-            const year = editor.querySelector<HTMLInputElement>("input");
-            const months = editor.querySelector<HTMLSelectElement>("select");
+            const editor = host.querySelector<HTMLElement>(".date-picker__months");
+            const year = host.querySelector<HTMLInputElement>(".date-picker__year");
+            const months = editor;
+            const monthButton = (number: number) => months.querySelector<HTMLButtonElement>(`[data-month="${number}"]`);
             let trustedBlurs = 0;
             year.addEventListener("blur", event => { if (event.isTrusted) { trustedBlurs++; } });
             const blurToMonths = () => {
                 const before = {initialHasFocus, hasFocus: document.hasFocus(), activeYear: document.activeElement === year,
                     expanded: toggle.getAttribute("aria-expanded"), trustedBlurs, year: year.value};
-                months.focus();
-                const after = {hasFocus: document.hasFocus(), activeMonth: document.activeElement === months,
+                const month = months.querySelector<HTMLButtonElement>('[tabindex="0"]');
+                month.focus();
+                const after = {hasFocus: document.hasFocus(), activeMonth: document.activeElement === month,
                     activeTag: document.activeElement?.tagName, expanded: toggle.getAttribute("aria-expanded"), trustedBlurs, year: year.value};
                 focusDiagnostics = {before, after};
                 equal(before.activeYear, true, "The native blur check starts with the year focused");
@@ -47,7 +49,7 @@ test("date field year previews preserve drafts and confirm browsing without sele
             };
             const caption = () => host.querySelector("caption").textContent;
             const error = () => host.querySelector(".ft__error").textContent;
-            const open = () => { if (toggle.getAttribute("aria-expanded") !== "true") { toggle.click(); } };
+            const open = () => { if (toggle.getAttribute("aria-expanded") !== "true") { toggle.click(); } year.focus(); };
             const edit = (text: string, start = text.length, end = start, direction: "forward" | "backward" | "none" = "none") => {
                 year.value = text;
                 year.setSelectionRange(start, end, direction);
@@ -62,9 +64,9 @@ test("date field year previews preserve drafts and confirm browsing without sele
             equal(editor.classList.contains("fn__none"), true, "Year editing controls begin hidden");
             equal(caption(), "December 2024", "The title represents the visible calendar month");
             open();
-            equal(document.activeElement, year, "Opening the editor focuses the year");
-            equal(year.selectionStart, 0, "Opening selects the complete year");
-            equal(year.selectionEnd, 4, "Opening selects the complete year");
+            equal(document.activeElement, year, "The year remains independently focusable");
+            equal(year.selectionStart, 0, "Focusing the year selects the complete value");
+            equal(year.selectionEnd, 4, "Focusing the year selects the complete value");
             equal(year.type, "text", "The integrated control preserves caret editing");
             equal(year.inputMode, "numeric", "The integrated control requests a numeric keyboard");
             equal(year.maxLength, -1, "Long numbers are not truncated into another potentially valid year");
@@ -145,15 +147,13 @@ test("date field year previews preserve drafts and confirm browsing without sele
             edit("2037");
             year.focus();
             blurToMonths();
-            months.value = "4";
-            months.dispatchEvent(new Event("change", {bubbles: true}));
+            monthButton(4).click();
             equal(caption(), "April 2037", "A year blur followed by month selection uses both new values");
-            year.focus();
+            open();
             edit("2038");
-            months.value = "8";
-            months.dispatchEvent(new Event("change", {bubbles: true}));
+            monthButton(8).click();
             equal(caption(), "August 2038", "Month change can commit a pending valid year");
-            year.focus();
+            open();
             edit("2");
             edit("275761");
             blurToMonths();
@@ -219,11 +219,12 @@ test("date field year editing respects civil boundaries and leaves active IME co
             calendarToday: "Today", clear: "Clear", invalid: "Invalid"};
         const field = modules.field.createDateField(host, {type: "date", value: "2024-12-28", locale: "en-US", languages});
         const toggle = host.querySelector<HTMLButtonElement>(".date-picker__month-toggle");
-        const editor = host.querySelector<HTMLElement>(".date-picker__month-editor");
-        const year = editor.querySelector<HTMLInputElement>("input");
-        const months = editor.querySelector<HTMLSelectElement>("select");
+        const editor = host.querySelector<HTMLElement>(".date-picker__months");
+        const year = host.querySelector<HTMLInputElement>(".date-picker__year");
+        const months = Array.from(editor.querySelectorAll<HTMLButtonElement>("[data-month]"));
+        const currentMonth = () => months.find(button => button.getAttribute("aria-pressed") === "true");
         const caption = () => host.querySelector("caption").textContent;
-        const open = () => { if (toggle.getAttribute("aria-expanded") !== "true") { toggle.click(); } };
+        const open = () => { if (toggle.getAttribute("aria-expanded") !== "true") { toggle.click(); } year.focus(); };
         const edit = (text: string, isComposing = false) => {
             year.value = text;
             year.dispatchEvent(new InputEvent("input", {data: text, inputType: isComposing ? "insertCompositionText" : "insertText",
@@ -237,39 +238,38 @@ test("date field year editing respects civil boundaries and leaves active IME co
         open();
         edit("275760");
         equal(caption(), "September 275760", "Preview clamps a maximum-year draft to September");
-        equal(months.value, "9", "Preview keeps the visible month selector consistent");
+        equal(currentMonth().dataset.month, "9", "Preview keeps the visible month choices consistent");
         edit("275759");
         equal(caption(), "December 275759", "Leaving a temporary maximum-year preview restores the confirmed December");
         edit("275760");
         equal(field.cancelMonthEdit(), true, "Escape cancels a maximum-year preview");
         equal(caption(), "December 2024", "Escape restores the complete original year and month after a September clamp");
         equal(year.value, "2024", "Escape restores the original year draft");
-        equal(months.value, "12", "Escape restores the original December selection");
-        for (const option of months.options) { equal(option.disabled, false, "Escape restores the original month's available options"); }
+        equal(currentMonth().dataset.month, "12", "Escape restores the original December selection");
+        for (const button of months) { equal(button.disabled, false, "Escape restores the original year's available months"); }
         open();
         edit("275760");
         enter();
         equal(caption(), "September 275760", "Maximum year clamps December to the last representable month");
-        equal(months.value, "9", "The month editor reflects the clamped calendar");
+        equal(currentMonth().dataset.month, "9", "The month editor reflects the clamped calendar");
         equal(host.querySelector<HTMLButtonElement>('[aria-label="Next"]').disabled, true, "Next cannot leave the final month");
-        for (const option of months.options) {
-            equal(option.disabled, Number(option.value) > 9, "Only months beyond September are disabled at the final year");
+        for (const button of months) {
+            equal(button.disabled, Number(button.dataset.month) > 9, "Only months beyond September are disabled at the final year");
         }
         equal(!!host.querySelector('[data-date="275760-09-13"]'), true, "The final supported day remains visible");
         equal(host.querySelector('[data-date="275760-09-14"]'), null, "Unsupported days are not rendered");
         open();
-        months.value = "12";
-        months.dispatchEvent(new Event("change", {bubbles: true}));
-        equal(months.value, "9", "Even a programmatic disabled-month selection is restored");
+        months[11].click();
+        equal(currentMonth().dataset.month, "9", "A disabled month cannot be picked");
         edit("275759");
         enter();
-        for (const option of months.options) { equal(option.disabled, false, "Leaving the maximum year restores all months"); }
+        for (const button of months) { equal(button.disabled, false, "Leaving the maximum year restores all months"); }
         open();
         edit("1");
-        months.value = "1";
-        months.dispatchEvent(new Event("change", {bubbles: true}));
+        months[0].click();
         equal(caption(), "January 1", "The first supported civil year remains navigable");
         equal(host.querySelector<HTMLButtonElement>('[aria-label="Previous"]').disabled, true, "Previous cannot leave the first month");
+        open();
         edit("2035");
         enter();
         open();
@@ -288,7 +288,7 @@ test("date field year editing respects civil boundaries and leaves active IME co
             equal(host.querySelector("[data-date]"), firstDay, "Active IME Enter does not redraw the calendar");
         }
         year.dispatchEvent(new Event("change", {bubbles: true}));
-        months.focus();
+        currentMonth().focus();
         equal(year.value, "20二", "Blur and change do not interrupt active composition");
         equal(caption(), "January 2035", "Composition cannot navigate the calendar");
         year.dispatchEvent(new CompositionEvent("compositionend", {data: "二"}));
@@ -345,7 +345,7 @@ test("date field native Tab restores invalid drafts to the confirmed year rather
             calendarToday: "Today", clear: "Clear", invalid: "Invalid"};
         const field = modules.field.createDateField(host, {type: "date", value: "2024-12-28", locale: "en-US", languages});
         const toggle = host.querySelector<HTMLButtonElement>(".date-picker__month-toggle");
-        const year = host.querySelector<HTMLInputElement>(".date-picker__month-editor input");
+        const year = host.querySelector<HTMLInputElement>(".date-picker__year");
         const edit = (value: string) => {
             year.value = value;
             year.dispatchEvent(new InputEvent("input", {data: value, inputType: "insertText", bubbles: true}));
@@ -393,7 +393,7 @@ test("date field native Tab restores invalid drafts to the confirmed year rather
             equal(after.trustedBlurs > before.trustedBlurs, true, "Native Tab delivers a trusted blur event");
             equal(after.year, "2036", "Native blur restores the confirmed year rather than numeric prefix 20");
             equal(after.caption, "December 2036", "Native blur restores the confirmed browsing month");
-            equal(after.expanded, "false", "Native Tab closes the month editor");
+            equal(after.expanded, "true", "The month panel stays open while focus moves within the navigation row");
             equal(after.value, "2024-12-28", "Native blur does not select or save a date");
             equal(after.error, "", "Native invalid year blur is silent");
         }

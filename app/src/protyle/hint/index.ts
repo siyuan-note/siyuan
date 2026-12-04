@@ -79,7 +79,8 @@ import {updateAttrViewCellAnimation} from "../render/av/action";
 import {getAVBindingCell} from "../render/av/binding";
 import {submitAVBinding} from "../render/av/confirmBinding";
 import {bindCreatedAVDocument} from "../render/av/bindCreatedDocument";
-import {isRangeInEditor} from "../../util/newFileSelection";
+import {focusBlockReference} from "../../util/blockReferenceFocus";
+import {createNewFileSelectionContext, isNewFileSelectionValid, isRangeInEditor} from "../../util/newFileSelection";
 import {genCellValueByElement} from "../render/av/cell";
 import {getAVBindingCandidateSubtype} from "../render/av/cellValue";
 import {setFold} from "../util/blockFold";
@@ -1371,22 +1372,30 @@ ${genHintItemHTML(item)}
             const prefix = choosePath ? "((newFileAtPath " : "((newFile ";
             const fileNames = value.substring(prefix.length + 1, value.length - 4).split(`"${Constants.ZWSP}'`);
             const realFileName = fileNames.length === 1 ? fileNames[0] : fileNames[1];
-            const insertRef = (id: string, insertRange: Range) => {
+            const context = createNewFileSelectionContext(protyle, range, undoContext);
+            if (!context) {
+                return;
+            }
+            const insertRef = (id: string) => {
+                if (!isNewFileSelectionValid(protyle, context)) {
+                    return;
+                }
                 // https://github.com/siyuan-note/siyuan/issues/10133
-                protyle.toolbar.range = insertRange;
+                protyle.toolbar.range = context.range;
                 const refElement = protyle.toolbar.setInlineMark(protyle, "block-ref", "range", {
                     type: "id",
                     color: `${id}${Constants.ZWSP}${refIsS ? "s" : "d"}${Constants.ZWSP}${getBlockRefAnchorText(refIsS ? fileNames[0] : realFileName)}`
-                }, true, undoContext);
-                if (refElement[0]) {
+                }, false, undoContext);
+                if (refElement?.[0]?.lastChild) {
                     protyle.toolbar.range.setEnd(refElement[0].lastChild, refElement[0].lastChild.textContent.length);
+                    protyle.toolbar.range.collapse(false);
+                    focusBlockReference(protyle, protyle.toolbar.range);
                 }
-                protyle.toolbar.range.collapse(false);
             };
             if (choosePath) {
                 newFileByRefHintAtPath(protyle, realFileName, range, insertRef);
             } else {
-                newFileByRefHint(protyle, realFileName, (id) => insertRef(id, range));
+                newFileByRefHint(protyle, realFileName, insertRef);
             }
             return;
         }
@@ -1420,11 +1429,12 @@ ${genHintItemHTML(item)}
             const refElement = protyle.toolbar.setInlineMark(protyle, "block-ref", "range", {
                 type: "id",
                 color: `${tempElement.getAttribute("data-id")}${Constants.ZWSP}${tempElement.getAttribute("data-subtype")}${Constants.ZWSP}${tempElement.textContent}`
-            }, true, undoContext);
-            if (refElement[0]) {
+            }, false, undoContext);
+            if (refElement?.[0]?.lastChild) {
                 protyle.toolbar.range.setEnd(refElement[0].lastChild, refElement[0].lastChild.textContent.length);
+                protyle.toolbar.range.collapse(false);
+                focusBlockReference(protyle, protyle.toolbar.range);
             }
-            protyle.toolbar.range.collapse(false);
             return;
         } else if (this.splitChar === ":") {
             addEmoji(value);

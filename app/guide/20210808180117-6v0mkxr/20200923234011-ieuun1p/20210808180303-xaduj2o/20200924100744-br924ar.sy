@@ -6,7 +6,7 @@
 		"id": "20200924100744-br924ar",
 		"title": "Assets",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261204191808"
 	},
 	"Children": [
 		{
@@ -268,12 +268,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-8eb268e",
-				"updated": "20261130150444"
+				"updated": "20261204191808"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, SiYuan asks for confirmation and shows the full path before opening a file or folder with its default application. File links to network shares are blocked."
+					"Data": "On desktop, SiYuan shows the full path and asks for confirmation before opening a file or folder with the default application. Under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Behavior"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Confirm before opening local files with the default application"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " choose the option to confirm only high-risk or unrecognized files if you want recognized plain text, Markdown, JSON and JSON Lines, C/C++, Go, Rust, Java, C#, Office, PDF, image, audio, video, and subtitle files to open immediately. Markdown with HTML markup still requires confirmation. File links to network shares are blocked."
 				}
 			]
 		},

@@ -1761,7 +1761,8 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         }
         text = `<div class="av__cellprimary">${text}</div>`;
     } else if (cellValue.type === "number") {
-        text = `<span class="av__celltext" data-content="${cellValue?.number.isNotEmpty ? cellValue?.number.content : ""}">${cellValue?.number.formattedContent || cellValue?.number.content || ""}</span>`;
+        const {content, formattedContent, isNotEmpty} = cellValue.number;
+        text = `<span class="av__celltext" data-content="${escapeHtmlTextAndAttr(isNotEmpty ? content : "")}">${escapeHtmlTextAndAttr(formattedContent || content || "")}</span>`;
     } else if (cellValue.type === "mSelect" || cellValue.type === "select") {
         cellValue?.mSelect?.forEach((item, index) => {
             if (cellValue.type === "select" && index > 0) {
@@ -1779,7 +1780,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         });
     } else if (cellValue.type === "date") {
         const dataValue = cellValue ? cellValue.date : null;
-        text = `<span class="av__celltext" data-value='${JSON.stringify(dataValue)}'>`;
+        text = `<span class="av__celltext" data-value="${escapeHtmlTextAndAttr(JSON.stringify(dataValue))}">`;
         if (dataValue && dataValue.isNotEmpty) {
             text += escapeHtml(formatDateDisplay(dataValue.content, dateFormat, dataValue.isNotTime));
         }
@@ -1789,7 +1790,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
         text += "</span>";
     } else if (isAVTimestampType(cellValue.type)) {
         const dataValue = cellValue ? cellValue[cellValue.type as "date"] : null;
-        text = `<span class="av__celltext" data-value='${JSON.stringify(dataValue)}'>`;
+        text = `<span class="av__celltext" data-value="${escapeHtmlTextAndAttr(JSON.stringify(dataValue))}">`;
         if (dataValue && dataValue.isNotEmpty) {
             text += escapeHtml(dataValue.formattedContent || formatDateValue(dataValue, dateFormat));
         }
@@ -1912,13 +1913,13 @@ const renderRollup = (cellValue: IAVCellValue, showIcon: boolean) => {
             text = `${renderAVBlockIcon(cellValue, showIcon)}<span data-type="block-ref" data-id="${cellValue.block?.id}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref">${escapeHtmlTextAndAttr(cellValue.block?.content || window.siyuan.languages.untitled)}</span>`;
         }
     } else if (cellValue.type === "number") {
-        text = cellValue?.number.formattedContent || cellValue?.number.content.toString() || "";
+        text = escapeHtmlTextAndAttr(cellValue.number.formattedContent || cellValue.number.content);
     } else if (cellValue.type === "checkbox") {
         text += `<svg class="av__checkbox"><use xlink:href="#icon${cellValue?.checkbox?.checked ? "Check" : "Uncheck"}"></use></svg><span class="fn__space"></span>`;
     } else if (isAVDateType(cellValue.type)) {
         const dataValue = cellValue ? cellValue[cellValue.type as "date"] : null;
-        if (dataValue.formattedContent) {
-            text = dataValue.formattedContent;
+        if (dataValue?.formattedContent) {
+            text = escapeHtml(dataValue.formattedContent);
         } else {
             if (dataValue && dataValue.isNotEmpty) {
                 text = formatDateDisplay(dataValue.content, "", dataValue.isNotTime);

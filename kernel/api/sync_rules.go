@@ -40,6 +40,14 @@ func testSyncProviderWebDAVContract(_ *gin.Context, request apicontract.TestSync
 
 var testSyncProviderLocal = contractHandler(apicontract.TestSyncProviderLocal, testSyncProviderLocalContract)
 
+var listSyncProviderWebDAVDirs = contractHandler(apicontract.ListSyncProviderWebDAVDirs, func(_ *gin.Context, request apicontract.ListSyncProviderWebDAVDirsRequest) apicontract.Response[apicontract.ListSyncProviderWebDAVDirsData] {
+	dirs, msg := model.ListSyncProviderWebDAVDirs((*conf.WebDAV)(&request.WebDAV))
+	if dirs == nil {
+		return apicontract.Failure[apicontract.ListSyncProviderWebDAVDirsData](-1, msg)
+	}
+	return apicontract.Success(apicontract.ListSyncProviderWebDAVDirsData{Dirs: dirs})
+})
+
 func testSyncProviderLocalContract(_ *gin.Context, request apicontract.TestSyncProviderLocalRequest) apicontract.Response[apicontract.TestSyncProviderS3Data] {
 	kind, msg := model.TestSyncProviderLocal((*conf.Local)(&request.Local))
 	return apicontract.Success(apicontract.TestSyncProviderS3Data{Kind: kind, Msg: msg})

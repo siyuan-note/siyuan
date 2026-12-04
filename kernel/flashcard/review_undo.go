@@ -101,7 +101,14 @@ func (store *Store) UndoReview(ctx context.Context, request ReviewUndoRequest) (
 		if currentErr != nil {
 			return ReviewUndoResult{}, currentErr
 		}
-		if !currentFound || current.RevisionID != target.RevisionID {
+		if !currentFound {
+			return ReviewUndoResult{}, fmt.Errorf("flashcard entity [%s] changed after the review", target.EntityID)
+		}
+		matches, matchErr := store.projection.reviewUndoMatchesRevision(ctx, current.RevisionID, target.RevisionID)
+		if matchErr != nil {
+			return ReviewUndoResult{}, matchErr
+		}
+		if !matches {
 			return ReviewUndoResult{}, fmt.Errorf("flashcard entity [%s] changed after the review", target.EntityID)
 		}
 		conflicted, conflictErr := store.projection.entityHasUnresolvedConflict(ctx, target.EntityType,
@@ -112,7 +119,7 @@ func (store *Store) UndoReview(ctx context.Context, request ReviewUndoRequest) (
 		if conflicted {
 			return ReviewUndoResult{}, fmt.Errorf("flashcard entity [%s] has an unresolved conflict", target.EntityID)
 		}
-		restored, restoreErr := store.restoreReviewRevision(ctx, request, target, targetPayload, affectedCardIDs)
+		restored, restoreErr := store.restoreReviewRevision(ctx, request, target, current.RevisionID, targetPayload, affectedCardIDs)
 		if restoreErr != nil {
 			return ReviewUndoResult{}, restoreErr
 		}
@@ -173,7 +180,7 @@ func (store *Store) UndoReview(ctx context.Context, request ReviewUndoRequest) (
 }
 
 func (store *Store) restoreReviewRevision(ctx context.Context, request ReviewUndoRequest, target EntityRevision,
-	targetPayload ReviewEventPayload, affectedCardIDs map[string]struct{}) (EntityRevision, error) {
+	currentRevisionID string, targetPayload ReviewEventPayload, affectedCardIDs map[string]struct{}) (EntityRevision, error) {
 	if len(target.ParentRevisionIDs) > 1 {
 		return EntityRevision{}, fmt.Errorf("review entity [%s] has ambiguous parent revisions", target.EntityID)
 	}
@@ -233,7 +240,34 @@ func (store *Store) restoreReviewRevision(ctx context.Context, request ReviewUnd
 		}
 	}
 	return NewOperationEntityRevision(request.OperationID, target.EntityType, target.EntityID,
-		[]string{target.RevisionID}, request.UndoneAt, deleted, payload)
+		[]string{currentRevisionID}, request.UndoneAt, deleted, payload)
+}
+
+// 补偿修订恢复的是被撤销评分之前的状态，因此沿补偿链比较评分产生的修订。
+func (projection *Projection) reviewUndoMatchesRevision(ctx context.Context, currentID, targetID string) (bool, error) {
+	for currentID != targetID {
+		var revertedID, previousID string
+		err := projection.db.QueryRowContext(ctx, `SELECT reverted.revision_id, parent.parent_revision_id
+			FROM entity_revisions current
+			JOIN events e ON e.batch_id = current.batch_id AND e.event_type = ?
+			JOIN json_each(e.payload, '$.revertedRevisionIDs') ids
+			JOIN entity_revisions reverted ON reverted.revision_id = ids.value
+				AND reverted.entity_type = current.entity_type AND reverted.entity_id = current.entity_id
+			JOIN revision_parents parent ON parent.revision_id = reverted.revision_id
+			WHERE current.revision_id = ?`, EventReviewUndone, currentID).Scan(&revertedID, &previousID)
+		if errors.Is(err, sql.ErrNoRows) {
+			return false, nil
+		}
+		if err != nil {
+			return false, fmt.Errorf("query flashcard review compensation: %w", err)
+		}
+		ancestor, err := projection.isAncestor(ctx, revertedID, currentID)
+		if err != nil || !ancestor || revertedID == currentID {
+			return false, err
+		}
+		currentID = previousID
+	}
+	return true, nil
 }
 
 func (request *ReviewUndoRequest) validate() error {

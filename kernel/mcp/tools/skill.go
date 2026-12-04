@@ -18,14 +18,14 @@ import (
 
 var SkillTool = &Tool{
 	Name:        "skill",
-	Description: "Skill operations: load(name) loads Skill instructions; load(name/resource-path) loads a bundled text resource; save(name, content), install(url), remove(name), rename(name, new_name), list(). Explicit source=builtin selects immutable official skills and requires the server-confirmed workflow choice before load.\n\n" + skillListDesc(),
+	Description: "Skill operations: load(name) loads Skill instructions; load(name/resource-path) loads a bundled text resource; save(name, content), install(url), remove(name), rename(name, new_name), list(), status(name) compares a workspace skill directory with its installation digest locally, check-update(name?) queries GitHub for the current commit of tracked installation references. Explicit source=builtin selects immutable official skills and requires the server-confirmed workflow choice before load.\n\n" + skillListDesc(),
 	InputSchema: ToolSchema{
 		Type: "object",
 		Properties: map[string]Property{
-			"action": {Type: "string", Description: "Operation", Enum: []string{"load", "save", "install", "remove", "rename", "list"}},
+			"action": {Type: "string", Description: "Operation", Enum: []string{"load", "save", "install", "remove", "rename", "list", "status", "check-update"}},
 			"name": {
 				Type:        "string",
-				Description: "Skill name. For load, use <skill-name> for instructions or <skill-name>/<relative-resource-path> for a bundled text resource",
+				Description: "Skill name. For load, use <skill-name> for instructions or <skill-name>/<relative-resource-path> for a bundled text resource. For status and check-update, use the exact workspace directory name (installation.name from list). Status returns changed file paths when a file baseline is available. Omit name in check-update to check all GitHub installations",
 			},
 			"content":  {Type: "string", Description: "SKILL.md full content with YAML frontmatter (for save)"},
 			"url":      {Type: "string", Description: "Skill source for install: 'owner/repo' shorthand (e.g. Tencent/WeChatReading), a full GitHub URL, a raw SKILL.md URL, or a release zip URL"},
@@ -36,13 +36,15 @@ var SkillTool = &Tool{
 	},
 	EffectScope: EffectScopeMixed,
 	ActionEffects: map[string]ToolEffects{
-		"":        {LocalRead: true},
-		"load":    {LocalRead: true},
-		"save":    {LocalWrite: true},
-		"install": {LocalWrite: true, DataEgress: true},
-		"remove":  {LocalWrite: true},
-		"rename":  {LocalWrite: true},
-		"list":    {LocalRead: true},
+		"":             {LocalRead: true},
+		"load":         {LocalRead: true},
+		"save":         {LocalWrite: true},
+		"install":      {LocalWrite: true, DataEgress: true},
+		"remove":       {LocalWrite: true},
+		"rename":       {LocalWrite: true},
+		"list":         {LocalRead: true},
+		"status":       {LocalRead: true},
+		"check-update": {LocalRead: true, DataEgress: true},
 	},
 	Handler:        skillHandler,
 	ContextHandler: skillContextHandler,
@@ -68,6 +70,10 @@ func skillContextHandler(ctx context.Context, args map[string]any) (CallToolResu
 			return skillLoadBuiltin(ctx, args)
 		case "list":
 			return skillBuiltinList(), nil
+		case "status":
+			return skillError("status requires a workspace skill directory"), nil
+		case "check-update":
+			return skillError("check-update requires a workspace skill installation"), nil
 		default:
 			return skillError("builtin skills are read-only"), nil
 		}
@@ -85,9 +91,13 @@ func skillContextHandler(ctx context.Context, args map[string]any) (CallToolResu
 		return skillRename(args)
 	case "list":
 		return skillList(args)
+	case "status":
+		return skillStatus(args), nil
+	case "check-update":
+		return skillCheckUpdate(ctx, args), nil
 	}
 	return CallToolResult{
-		Content: []ContentItem{{Type: "text", Text: "unknown action '" + action + "', expected one of: [load, save, install, remove, rename, list]"}},
+		Content: []ContentItem{{Type: "text", Text: "unknown action '" + action + "', expected one of: [load, save, install, remove, rename, list, status, check-update]"}},
 		IsError: true,
 	}, nil
 }
@@ -366,7 +376,9 @@ func skillList(_ map[string]any) (CallToolResult, error) {
 		if s.Installation == nil {
 			sb.WriteString(" (installation: unknown)")
 		} else {
-			metadata, _ := json.Marshal(s.Installation)
+			installation := *s.Installation
+			installation.Files = nil
+			metadata, _ := json.Marshal(installation)
 			sb.WriteString(" (installation record, not current content verification: ")
 			sb.Write(metadata)
 			sb.WriteString(")")
@@ -379,6 +391,33 @@ func skillList(_ map[string]any) (CallToolResult, error) {
 	return CallToolResult{
 		Content: []ContentItem{{Type: "text", Text: sb.String()}},
 	}, nil
+}
+
+func skillStatus(args map[string]any) CallToolResult {
+	name, _ := args["name"].(string)
+	status, err := util.CheckSkillInstallation(name)
+	if err != nil {
+		return skillError("cannot check skill status: " + err.Error())
+	}
+	encoded, _ := json.Marshal(status)
+	return CallToolResult{Content: []ContentItem{{Type: "text", Text: string(encoded)}}}
+}
+
+func skillCheckUpdate(ctx context.Context, args map[string]any) CallToolResult {
+	name, ok := args["name"].(string)
+	if args["name"] != nil && !ok {
+		return skillError("invalid skill name")
+	}
+	results, err := util.CheckSkillUpdates(ctx, name)
+	if err != nil {
+		return skillError("cannot check skill updates: " + err.Error())
+	}
+	var result any = results
+	if name != "" {
+		result = results[0]
+	}
+	encoded, _ := json.Marshal(result)
+	return CallToolResult{Content: []ContentItem{{Type: "text", Text: string(encoded)}}}
 }
 
 func skillListDesc() string {

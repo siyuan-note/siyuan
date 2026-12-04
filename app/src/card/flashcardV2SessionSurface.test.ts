@@ -8,12 +8,14 @@ import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpi
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
 import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
 import {removeHiddenFlashcardAnswers} from "./flashcardMode";
+import {getFlashcardV2ReviewShortcutAction} from "./flashcardV2State";
 
 const breadcrumbGlobals = {
     breadcrumbArrow: '<svg class="protyle-breadcrumb__arrow"></svg>',
     breadcrumbItemContents: (item: {name: string}) => item.name ?
         `<span class="protyle-breadcrumb__text">${escapeHtml(item.name)}</span>` : "<svg></svg>",
     closeFlashcardPathPanels() {},
+    flashcardV2SaveShortcut: () => 'aria-keyshortcuts="Control+Enter Meta+Enter" data-tooltip-shortcut="Ctrl+Enter"',
     escapeAriaLabel, escapeAttr, escapeHtml,
     window: {siyuan: {config: {editor: {}}, languages: {_kernel: {16: "Document"}}}},
 };
@@ -225,7 +227,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
     const render = runInNewContext(transpileModule(`${source.slice(start, end)}
         ({mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
-    }).outputText, {escapeHtml, escapeAriaLabel, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
+    }).outputText, {...breadcrumbGlobals, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
         window: {siyuan: {languages: {breadcrumb: "Breadcrumb"}}}});
     assert.match(render.desktop, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
     assert.match(render.desktop, /card__v2-session-heading">\s*<span data-flashcard-title[\s\S]*?<\/span>\s*<button data-flashcard-count><\/button>\s*<\/div>\s*<div data-flashcard-marks/);
@@ -244,6 +246,14 @@ test("mobile and desktop review group marks, management and scheduling controls"
     }
     assert.match(render.desktop, /data-type="more"[\s\S]*data-type="review-placement"[^>]*aria-haspopup="menu"[\s\S]*data-type="review-fullscreen"/);
     assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
+    assert.match(render.desktop, /data-type="edit-later"[^>]*data-tooltip-shortcut="T"[^>]*>[\s\S]*?#iconClock/);
+    assert.match(render.desktop, /data-type="schedule"[^>]*>[\s\S]*?#iconCalendar/);
+    assert.match(render.desktop, /data-type="read-aloud"[^>]*aria-keyshortcuts="R"/);
+    for (const html of [render.desktop, render.mobile]) {
+        assert.match(html, /data-type="study-later"[^>]*aria-keyshortcuts="Z"/);
+    }
+    assert.match(render.desktop, /data-type="undo-review"[^>]*data-tooltip-shortcut="P \/ Q"/);
+    assert.match(render.desktop, /data-type="resume-review"[^>]*data-tooltip-shortcut="Ctrl\+Enter"/);
     assert.doesNotMatch(render.desktop, /<details/);
     assert.match(render.mobile, /data-type="review-info"[^>]*aria-expanded="false"[\s\S]*data-flashcard-marks/);
     assert.match(render.mobile, /data-flashcard-info[^>]*hidden>[\s\S]*data-flashcard-count[\s\S]*data-flashcard-path/);
@@ -307,7 +317,7 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
             const undo = surface.querySelector<HTMLButtonElement>("[data-flashcard-undo]");
             const later = surface.querySelector<HTMLButtonElement>('[data-type="study-later"]');
             const schedule = surface.querySelector('[data-type="schedule"]');
-            undo.classList.remove("fn__none");
+            if (!undo.disabled || undo.getBoundingClientRect().width < 44) { throw Error("Unavailable undo must keep its place"); }
             later.disabled = false;
             for (const revealed of [false, true]) {
                 surface.querySelector('[data-flashcard-action="reveal"]').classList.toggle("fn__none", revealed);
@@ -325,6 +335,9 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 }
                 const left = undo.getBoundingClientRect();
                 const right = later.getBoundingClientRect();
+                undo.disabled = !undo.disabled;
+                if (undo.getBoundingClientRect().left !== left.left || later.getBoundingClientRect().left !== right.left ||
+                    left.right >= right.left) { throw Error("Undo and queue controls moved"); }
                 if (right.width < 44 || Math.abs(right.height - left.height) > 1 || right.height < 40 ||
                     right.right > schedule.getBoundingClientRect().left + 1) { throw Error("Queue action hit area"); }
                 for (const y of [right.top + 3, right.bottom - 3]) {
@@ -407,6 +420,7 @@ test("review breadcrumbs hide unnamed first-leaf duplicates and short answers wh
         dataset: {nodeId: id, type}, getAttribute: () => name, contains: () => true,
     });
     const contents = {
+        tab: [node("tab", "NodeTabItem", "Important topic")],
         duplicate: [node("duplicate", "NodeListItem"), node("quote", "NodeBlockquote"), node("front", "NodeParagraph")],
         answerParent: [node("answerParent", "NodeMindmapItem"), node("answer", "NodeParagraph")],
         named: [node("named", "NodeListItem", "Custom name"), node("front", "NodeParagraph")],
@@ -435,7 +449,7 @@ test("review breadcrumbs hide unnamed first-leaf duplicates and short answers wh
                 assert.deepEqual(Array.from(request.excludeTypes), []);
                 loaded({data: breadcrumb});
             } else {
-                assert.deepEqual(Array.from(request.ids), ["duplicate", "answerParent", "named", "later"]);
+                assert.deepEqual(Array.from(request.ids), ["tab", "duplicate", "answerParent", "named", "later"]);
                 loaded({data: Object.fromEntries(request.ids.map(id => [id, id]))});
             }
         },
@@ -491,7 +505,7 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     const markup = source.slice(source.indexOf("const flashcardSessionTitle ="), source.indexOf("const renderFlashcardV2Card ="));
     const script = transpileModule(`${markup}\nsessionContent();`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const html = runInNewContext(script, {
-        flashcardV2ReviewCounterHTML: () => "", escapeHtml, escapeAriaLabel,
+        ...breadcrumbGlobals, flashcardV2ReviewCounterHTML: () => "",
         window: {speechSynthesis: {}, siyuan: {languages: {flashcardFlag: "Flag", skip: "Skip"}}},
     }) as string;
     const toolbar = html.slice(html.indexOf("data-flashcard-marks"), html.indexOf("card__v2-session-body"));
@@ -501,14 +515,62 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     }
     assert.doesNotMatch(html, /data-type="toggle-outline"|data-flashcard-outline/);
     assert.doesNotMatch(toolbar, /data-type="undo-review"/);
-    assert.match(html, /class="card__v2-session-footer">\s*<button data-flashcard-undo data-type="undo-review"[^>]*fn__none[^>]*>[\s\S]*#iconLeft[\s\S]*data-flashcard-action="reveal"[\s\S]*data-flashcard-action="ratings"/);
+    assert.match(html, /class="card__v2-session-footer">\s*<button data-flashcard-undo data-type="undo-review"[^>]*disabled>[\s\S]*#iconLeft[\s\S]*data-flashcard-action="reveal"[\s\S]*data-flashcard-action="ratings"/);
     assert.equal(html.match(/data-type="undo-review"/g)?.length, 1);
     const withoutSpeech = runInNewContext(script,
-        {flashcardV2ReviewCounterHTML: () => "", escapeHtml, escapeAriaLabel, window: {siyuan: {languages: {}}}});
+        {...breadcrumbGlobals, flashcardV2ReviewCounterHTML: () => "", window: {siyuan: {languages: {}}}});
     assert.match(withoutSpeech, /<button data-type="read-aloud"[^>]*class="[^"]*fn__none/);
     for (const rating of ["again", "hard", "good", "easy"]) {
         assert.match(html, new RegExp(`<button data-rating="${rating}"[^\\n]*<span class="card__v2-rating-label">[^<]*</span><span[^>]*data-rating-interval[^>]*></span></button>`));
     }
+});
+
+test("speech and queue shortcuts use enabled controls and leave answer inputs alone", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const shortcutsStart = source.indexOf("const handleReviewShortcut =");
+    const listenerStart = source.indexOf('dialog.element.addEventListener("keydown"', shortcutsStart);
+    const program = source.slice(shortcutsStart, source.indexOf("dialog.element.firstElementChild.addEventListener", shortcutsStart)) +
+        source.slice(listenerStart, source.indexOf('dialog.element.setAttribute("tabindex"', listenerStart));
+    const compiled = transpileModule(program, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const actions: string[] = [];
+    let keydown: (event: object) => void;
+    let enabled = true;
+    let speechVisible = true;
+    runInNewContext(compiled, {
+        getFlashcardV2ReviewShortcutAction,
+        inlineEditing: () => false,
+        canUseReviewActions: () => enabled,
+        matchHotKey: () => false,
+        requestPending: false,
+        window: {siyuan: {config: {keymap: {general: {}}}}},
+        dialog: {element: {
+            addEventListener: (_type: string, listener: typeof keydown) => { keydown = listener; },
+            querySelector: (selector: string) => selector.includes("read-aloud") ?
+                (speechVisible ? {click: () => actions.push("read-aloud")} : null) :
+                {click: () => actions.push("study-later")},
+        }},
+    });
+    const send = (key: string, input = false) => {
+        let prevented = false;
+        keydown({
+            key,
+            target: {closest: (selector: string) => input && selector.startsWith("input"), matches: () => input},
+            preventDefault: () => { prevented = true; },
+            stopPropagation() {},
+        });
+        return prevented;
+    };
+    assert.equal(send("r", true), false);
+    assert.equal(send("z", true), false);
+    assert.deepEqual(actions, []);
+    assert.equal(send("r"), true);
+    assert.equal(send("z"), true);
+    assert.deepEqual(actions, ["read-aloud", "study-later"]);
+    speechVisible = false;
+    assert.equal(send("r"), false);
+    enabled = false;
+    assert.equal(send("z"), false);
+    assert.deepEqual(actions, ["read-aloud", "study-later"]);
 });
 
 test("image clicks use the review fullscreen state and reset the image fit", () => {
@@ -720,7 +782,7 @@ test("real waiting completion chain clears the previous locate target and invali
         const globals: Record<string, unknown> = {
             due, queue: [{}], index: 0, completedPending: false, renderPending: false, renderGeneration: 7,
             options: {reviewMode: "normal"},
-            requestPending: false, waitingTimer: undefined, lastReview: undefined,
+            requestPending: false, waitingTimer: undefined,
             dialog: {element}, setFlashcardLocateBlockID, revealController: undefined,
             surface: {classList: {add: (name: string) => completionClasses.add(name)}},
             outline: {update: () => { outlineResets++; }}, clearWaiting: () => { waitingClears++; },
@@ -777,4 +839,162 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
     }
     assert.match(source, /sessionCompletionContent\(options.reviewMode\)/);
     assert.match(source, /sessionCompletionContent\(options.reviewMode,/);
+});
+
+test("undo walks this session's ratings in reverse and retries the same event after a failure", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf("const undoPreviousRating =");
+    const end = source.indexOf("let movingReview", start);
+    const script = transpileModule(source.slice(start, end) + "\nundoPreviousRating;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    const queue = ["first", "second", "sibling"].map(id => ({card: {id}, sessionCard: {status: "reviewed"}, reviewState: {}}));
+    queue[2].sessionCard.status = "skipped";
+    const history = [{cardID: "first", eventID: "review-1"}, {cardID: "second", eventID: "review-2", previousRating: "again"}];
+    const events: string[] = [];
+    const rendered: number[] = [];
+    const operations: string[] = [];
+    const requests: Array<{success: () => void, resolve: () => void}> = [];
+    let serial = 0;
+    const context = {
+        queue, reviewHistory: history, undoRequest: undefined as object | undefined, undoButton: {disabled: false},
+        sessionID: "round", reviewSetID: "deck", options: {reviewMode: "normal"}, app: {}, index: 2,
+        requestPending: false, sessionFinished: false, completedPending: true, dismissLeechNotice: () => {},
+        reviewDisposed: false, trackReviewWrite: (operation: Promise<unknown>) => operation,
+        window: {siyuan: {config: {readonly: false}}},
+        genUUID: () => String(++serial),
+        invalidateUndo: () => assert.fail("all rated cards are in the queue"),
+        weakCards: {restore(id: string, previous: string) {
+            if (id === "second") { assert.equal(previous, "again"); }
+        }},
+        updateUndoButton: () => { context.undoButton.disabled = context.requestPending || history.length === 0; },
+        renderCurrent: () => rendered.push(context.index),
+        emitFlashcardV2Lifecycle: (_app: unknown, type: string, detail: {reviewEventID: string}) => {
+            assert.equal(type, "flashcard-review-undone");
+            events.push(detail.reviewEventID);
+        },
+        fetchPost: (url: string, data: {operationID: string, cardID: string}, cb: (response: object) => void) => {
+            assert.equal(url, "/api/flashcard/undoReview");
+            operations.push(data.operationID);
+            return new Promise<void>(resolve => requests.push({resolve, success: () => cb({data: {
+                sessionCard: {status: "queued"}, restoredState: {due: 42},
+                restoredSessionCardIDs: data.cardID === "second" ? ["sibling"] : [],
+            }})}));
+        },
+    };
+    const undo = runInNewContext(script, context);
+    const failed = undo();
+    assert.equal(context.undoButton.disabled, true);
+    assert.equal(undo(), undefined);
+    requests[0].resolve();
+    await failed;
+    assert.equal(history.length, 2);
+    const second = undo();
+    requests[1].success();
+    requests[1].resolve();
+    await second;
+    assert.equal(queue[2].sessionCard.status, "queued");
+    assert.equal(context.undoButton.disabled, false);
+    const first = undo();
+    requests[2].success();
+    requests[2].resolve();
+    await first;
+    assert.deepEqual(operations, ["1", "1", "2"]);
+    assert.deepEqual(events, ["review-2", "review-1"]);
+    assert.deepEqual(rendered, [1, 0]);
+    assert.equal(context.undoButton.disabled, true);
+    assert.equal(undo(), undefined);
+});
+
+test("tab breadcrumbs omit first-block duplicates and conceal short marks in derived and explicit tab titles", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf("const flashcardV2PlainText =");
+    const end = source.indexOf("const closeFlashcardPathPanels", start);
+    const program = transpileModule(source.slice(start, end), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const out = await runBrowserCase(async ({program}) => {
+        const tab = (id: string, title: string, first: string) =>
+            `<div data-type="NodeTabItem" data-node-id="${id}"><div class="tab-item-info">${title}</div><div class="tab-item-content">
+            <div data-type="NodeParagraph" data-node-id="${first}">Capital <span data-type="mark">BJ</span></div></div></div>`;
+        const blocks = {duplicate: tab("duplicate", "", "source"), derived: tab("derived", "", "earlier"),
+            named: tab("named", 'Topic <span data-type="mark">BJ</span>', "source")};
+        const paths = ["duplicate", "derived", "named"].map(id => ({id, type: "NodeTabItem", name: id === "named" ? "Topic BJ" : "Capital BJ"}));
+        const breadcrumb = document.createElement("div");
+        const render = new Function("fetchPost", "escapeHtml", "escapeAriaLabel", "escapeAttr",
+            "breadcrumbArrow", "breadcrumbItemContents", "closeFlashcardPathPanels", program + "\nreturn renderFlashcardV2Context;")(
+            (url: string, _request: object, cb: (value: object) => void) => cb({data: url.endsWith("getBlockBreadcrumb") ?
+                [{id: "doc", type: "NodeDocument", name: "Notes"}, ...paths] : blocks}),
+            (value: string) => value, (value: string) => value, (value: string) => value, "",
+            (item: {name: string}) => item.name, () => {});
+        Object.assign(window, {siyuan: {config: {editor: {}}, languages: {}}});
+        const unlock = render({source: {sourceType: "cloze"}, template: {contextPolicy: {breadcrumb: true, documentTitle: true}}},
+            "source", [], ["BJ"], {}, document.createElement("div"), breadcrumb, () => true);
+        if (breadcrumb.textContent.includes("BJ") || !breadcrumb.textContent.includes("Capital") ||
+            !breadcrumb.textContent.includes("Topic") || breadcrumb.querySelector('[data-id="duplicate"]')) {
+            throw Error("Concealed tab breadcrumb leaked or lost its context");
+        }
+        unlock();
+        if (!breadcrumb.textContent.includes("Capital BJ") || !breadcrumb.textContent.includes("Topic BJ") ||
+            breadcrumb.querySelector('[data-id="duplicate"]')) { throw Error("Revealed tab breadcrumb"); }
+        return "verified";
+    }, {program});
+    assert.match(out, /verified/);
+});
+
+test("keyboard shortcuts keep the review shell unoutlined and Tab reveals the focused control tooltip", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const tooltipSource = transpileModule(readFileSync("src/dialog/tooltip.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    const css = compile("src/assets/scss/base.scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async ({tooltipSource}, css) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        style.textContent = css + ":root { --b3-theme-primary: #5371a8; }";
+        document.body.innerHTML = `<div id="tooltip" class="fn__none"></div><div id="review" data-flashcard-v2-review tabindex="-1">
+<div class="card__v2-session"><button class="block__icon ariaLabel" aria-label="Undo" data-tooltip-shortcut="P / Q">Undo</button>
+<button>Other</button></div></div>`;
+        const exports = {} as typeof import("../dialog/tooltip");
+        const modules: Record<string, unknown> = {
+            "../util/escape": {escapeHtml: String},
+            "../util/functions": {isMobile: () => false},
+            "../plugin/EventBusCore": {emitToPlugins: () => {}, forEachPluginSubscriber: () => {}},
+            "../util/hoverInput": {isTouchHoverInput: () => false},
+        };
+        new Function("exports", "require", tooltipSource)(exports, (name: string) => modules[name]);
+        Object.assign(window, {siyuan: {}, DOMPurify: {sanitize: (text: string) => text}});
+        const review = document.getElementById("review");
+        exports.bindKeyboardTooltips(review);
+        review.focus();
+        return "ready";
+    }, {tooltipSource}, css, {interact: async window => {
+        const key = (keyCode: string) => {
+            window.webContents.sendInputEvent({type: "keyDown", keyCode});
+            window.webContents.sendInputEvent({type: "keyUp", keyCode});
+        };
+        const wait = () => new Promise(resolve => setTimeout(resolve, 55));
+        key("U");
+        await wait();
+        const outline = await window.webContents.executeJavaScript("getComputedStyle(document.getElementById('review')).outlineStyle");
+        if (outline !== "none") { throw Error("Review shell displays a focus outline"); }
+        key("Tab");
+        await wait();
+        const focus = await window.webContents.executeJavaScript(`({
+            label: document.activeElement.getAttribute('aria-label'),
+            outline: getComputedStyle(document.activeElement).outlineStyle,
+            tooltip: document.getElementById('tooltip').textContent,
+            hidden: document.getElementById('tooltip').classList.contains('fn__none')
+        })`);
+        if (focus.label !== "Undo" || focus.outline !== "solid" || focus.hidden || !focus.tooltip.includes("P / Q")) {
+            throw Error(JSON.stringify(focus));
+        }
+        key("Tab");
+        await wait();
+        if (!await window.webContents.executeJavaScript("document.getElementById('tooltip').classList.contains('fn__none')")) {
+            throw Error("Tooltip remained after focus moved");
+        }
+        return "verified";
+    }});
+    assert.match(result, /verified/);
 });

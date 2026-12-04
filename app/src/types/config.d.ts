@@ -597,6 +597,7 @@ declare namespace Config {
          * Asset opening behavior
          */
         assetOpen: {[K in keyof IAssetOpen]: string};
+        localFileOpenConfirmation: "all" | "risky-or-unknown";
 
         /**
          * Whether to allow to execute javascript in the SVG
@@ -820,6 +821,8 @@ declare namespace Config {
          * Whether to enable single-click list item mark focus
          */
         listItemDotNumberClickFocus: boolean;
+        /** Shape for manually added mind map nodes. Supports theme (default), underline, rectangle and capsule. */
+        mindmapDefaultNodeShape: string;
         /**
          * Whether to enable the list logical reverse indentation scheme
          */
@@ -1410,6 +1413,7 @@ declare namespace Config {
         goToDocumentEnd?: IKey;
         showInFolder?: IKey;
         spaceRepetition?: IKey;
+        flashcardReviewDocumentTree?: IKey;
         switchReadonly?: IKey;
         switchAdjust?: IKey;
         undo?: IKey;
@@ -1466,6 +1470,8 @@ declare namespace Config {
         check?: IKey;
         clearInline?: IKey;
         code?: IKey;
+        /** 在编辑器有有效选区时创建分组挖空，默认绑定 Alt+Z（macOS 为 Option+Z）。 */
+        flashcardClozeCards?: IKey;
         "inline-code": IKey;
         "inline-math": IKey;
         italic?: IKey;

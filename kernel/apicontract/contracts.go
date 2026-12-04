@@ -1064,6 +1064,7 @@ var SetSyncProviderS3 = define[SetSyncS3Request, SyncS3Data]("setSyncProviderS3"
 // SetSyncProviderWebDAV 保存有效的 HTTP(S) 地址；地址不能为空，省略协议时含点域名使用 HTTPS，IP 和单标签主机使用 HTTP。
 // 显式协议保持不变，保留协议占位符兼容。
 // 用户名和密码允许为空以支持匿名访问；校验失败保留原配置，更换来源仍须补齐资源和历史快照。
+// cloudName 可省略或传 null，保留当前目录；WebDAV 为当前提供商时可指定目录，目录与连接配置一次保存。
 var SetSyncProviderWebDAV = define[SetSyncWebDAVRequest, SyncWebDAVData]("setSyncProviderWebDAV", "/api/sync/setSyncProviderWebDAV", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "sync"}}, "POST")
 
 // SetSyncProviderLocal 在解析绝对路径前拒绝空白地址，避免将其当作内核工作目录保存。
@@ -1093,6 +1094,10 @@ var TestSyncProviderS3 = define[TestSyncProviderS3Request, TestSyncProviderS3Dat
 // cloudName 可省略；指定时在该云端目录的 siyuan/repo 下探测，省略时使用独占的随机云端目录并尽力删除。
 // 上传失败后同样尝试清理；删除失败只记脱敏日志，不改变探测结果。需要集合查询、目录创建、读写和删除权限。
 var TestSyncProviderWebDAV = define[TestSyncProviderWebDAVRequest, TestSyncProviderS3Data]("testSyncProviderWebDAV", "/api/sync/testSyncProviderWebDAV", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+
+// ListSyncProviderWebDAVDirs 使用请求中的 WebDAV 草稿列出可作为云端同步目录的直属目录，返回排序后的名称。
+// 不读取已保存的同步配置，不写入云端；空目录返回空数组。
+var ListSyncProviderWebDAVDirs = define[ListSyncProviderWebDAVDirsRequest, ListSyncProviderWebDAVDirsData]("listSyncProviderWebDAVDirs", "/api/sync/listSyncProviderWebDAVDirs", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 
 // TestSyncProviderLocal 只探测候选配置：端点必须是已有目录且不能与工作空间重叠。
 // 在独占临时目录中写入、读回比对并尽力删除探针，不读取或保存同步配置；kind 沿用 S3 的 ok/config/network 语义。
@@ -1615,6 +1620,8 @@ var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard"
 // databaseAttrClickMode、databaseAttrViewMode 仅接受 0、1；codeTabSpaces 仅接受 0、2、4、6、8，越界值回退 0。
 // 只提交 fontFamily、fontWeight 时按新的首选字体重建 fontFamilies；显式提交 fontFamilies 时以该列表为准。
 // hideBreadcrumbIcons 隐藏面包屑中有文字的路径项图标，独立于 globalBreadcrumb，默认关闭，null 恢复默认。
+// mindmapDefaultNodeShape 只用于手动添加的思维导图节点，默认 theme 表示跟随主题，null 恢复默认。
+// localFileOpenConfirmation 默认 all。risky-or-unknown 仅对桌面主进程识别的普通本地文件免确认，null 恢复默认。
 var SetEditor = define[SetEditorRequest, *SettingEditor]("setEditor", "/api/setting/setEditor", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "editor", Merge: true}}, "POST")
 
 // PatchSetting 保留省略字段，成功后客户端重新读取配置；通知不包含密码或密钥。

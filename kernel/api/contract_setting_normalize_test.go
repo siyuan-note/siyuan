@@ -61,7 +61,31 @@ func TestAPIContractSettingNormalization(t *testing.T) {
 			t.Fatalf("anchor length %d became %d", length, editor.BlockRefDynamicAnchorTextMaxLen)
 		}
 	}
-	code, message, _ := settingContractRequest(t, "setFlashcard", setFlashcard, `{"weights":"invalid","requestRetention":2,"maximumInterval":-1}`)
+	for _, entry := range []struct {
+		body string
+		want string
+	}{
+		{`{"editor":{"mindmapDefaultNodeShape":"capsule"}}`, "capsule"},
+		{`{"editor":{"fontSize":18}}`, "capsule"},
+		{`{"editor":{"mindmapDefaultNodeShape":"future"}}`, "theme"},
+		{`{"editor":{"mindmapDefaultNodeShape":"rectangle"}}`, "rectangle"},
+		{`{"editor":{"mindmapDefaultNodeShape":null}}`, "theme"},
+	} {
+		code, message, _ := settingContractRequest(t, "patch", patchSetting, entry.body)
+		if code != 0 || model.Conf.Editor.Load().MindmapDefaultNodeShape != entry.want {
+			t.Fatalf("mind map shape patch %s: code=%d message=%s", entry.body, code, message)
+		}
+	}
+	code, message, data := settingContractRequest(t, "setEditor", setEditor, `{"mindmapDefaultNodeShape":"underline"}`)
+	var editor conf.Editor
+	if err := json.Unmarshal(data, &editor); err != nil || code != 0 || editor.MindmapDefaultNodeShape != "underline" {
+		t.Fatalf("mind map shape response: code=%d message=%s data=%s (%v)", code, message, data, err)
+	}
+	code, _, _ = settingContractRequest(t, "patch", patchSetting, `{"editor":{"mindmapDefaultNodeShape":true}}`)
+	if code == 0 || model.Conf.Editor.Load().MindmapDefaultNodeShape != "underline" {
+		t.Fatal("invalid mind map shape changed the saved preference")
+	}
+	code, message, _ = settingContractRequest(t, "setFlashcard", setFlashcard, `{"weights":"invalid","requestRetention":2,"maximumInterval":-1}`)
 	if code != 0 || model.Conf.Flashcard.Load().Weights != conf.DefaultFSRSWeights() || model.Conf.Flashcard.Load().NewCardLimit != conf.NewFlashcard().NewCardLimit {
 		t.Fatalf("flashcard normalization failed: %s", message)
 	}

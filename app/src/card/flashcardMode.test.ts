@@ -16,6 +16,7 @@ const createClassElement = () => {
     const element = {
         classList: {
             add: (...classNames: string[]) => classNames.forEach((className) => classes.add(className)),
+            contains: (className: string) => classes.has(className),
             remove: (...classNames: string[]) => classNames.forEach((className) => classes.delete(className)),
         },
     } as unknown as Element;

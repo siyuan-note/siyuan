@@ -13,8 +13,9 @@ const declaration = source.statements.find(statement => isVariableStatement(stat
 const attribute = "custom-sy-list-mindmap";
 const metadataAttribute = "custom-sy-list-mindmap-data";
 const viewportHeight = "custom-sy-table-height";
+const fitWidth = "custom-sy-table-fit-width";
 const context = {Constants: {CUSTOM_SY_LIST_MINDMAP: attribute, CUSTOM_SY_LIST_MINDMAP_DATA: metadataAttribute,
-    CUSTOM_SY_TABLE_HEIGHT: viewportHeight},
+    CUSTOM_SY_TABLE_HEIGHT: viewportHeight, CUSTOM_SY_TABLE_FIT_WIDTH: fitWidth},
     sync: undefined as any};
 runInNewContext(transpileModule(declaration.getText(source) + "\nglobalThis.sync = syncBlockAttrs;", {
     compilerOptions: {target: ScriptTarget.ES2021},
@@ -67,7 +68,7 @@ test("unrelated attribute transactions preserve the mind map view", () => {
     assert.equal(attrs.get("fold"), "1");
 });
 
-test("table height changes, undo and redo synchronize without replacing content", () => {
+test("table viewport changes, undo and redo synchronize without replacing content", () => {
     const copies = [new Map([["custom-pinthead", "true"]]), new Map([["custom-pinthead", "true"]])];
     const root = {querySelectorAll: (selector: string) => {
         assert.equal(selector, '[data-node-id="table-id"]');
@@ -76,13 +77,52 @@ test("table height changes, undo and redo synchronize without replacing content"
             removeAttribute: (name: string) => attrs.delete(name),
         }));
     }};
-    for (const height of ["240px", "", "240px", "160px"]) {
-        context.sync(root, {action: "setAttrs", id: "table-id", data: JSON.stringify({[viewportHeight]: height})});
+    for (const [height, fit] of [["240px", "true"], ["", ""], ["240px", "true"], ["160px", "true"]]) {
+        context.sync(root, {action: "setAttrs", id: "table-id", data: JSON.stringify({[viewportHeight]: height, [fitWidth]: fit})});
         for (const attrs of copies) {
             assert.equal(attrs.get(viewportHeight), height || undefined);
+            assert.equal(attrs.get(fitWidth), fit || undefined);
             assert.equal(attrs.get("custom-pinthead"), "true");
         }
     }
+});
+
+test("table fit menu preserves widths and records a reversible attribute change", () => {
+    const source = readFileSync("src/menus/protyle.ts", "utf8");
+    const start = source.lastIndexOf("otherMenus.push({", source.indexOf('id: "tableFitWidth"'));
+    const end = source.indexOf("if (!alignWholeTable)", start);
+    assert.ok(start >= 0 && end > start);
+    const snippet = transpileModule(source.slice(start, end), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const attrs = new Map([["data-node-id", "table-id"]]);
+    const node = {
+        isConnected: true,
+        getAttribute: (name: string) => attrs.get(name),
+        setAttribute: (name: string, value: string) => attrs.set(name, value),
+        removeAttribute: (name: string) => attrs.delete(name),
+    };
+    const transactions: Array<{operations: IOperation[], undo: IOperation[]}> = [];
+    const transaction = (_protyle: unknown, operations: IOperation[], undo: IOperation[]) => transactions.push({operations, undo});
+    const protyle = {disabled: false};
+    const create = () => {
+        const otherMenus: IMenu[] = [];
+        runInNewContext(snippet, {otherMenus, nodeElement: node, protyle, transaction,
+            Constants: context.Constants, fitWidth: attrs.get(fitWidth) === "true",
+            window: {siyuan: {languages: {tableFitWidth: "Fit to page width"}}}});
+        return otherMenus[0];
+    };
+    for (const [before, after] of [["", "true"], ["true", ""]]) {
+        const item = create();
+        assert.equal(item.checked, before === "true");
+        item.click(undefined, undefined);
+        assert.equal(attrs.get(fitWidth), after || undefined);
+        assert.deepEqual(JSON.parse(JSON.stringify(transactions.at(-1))), {
+            operations: [{action: "setAttrs", id: "table-id", data: JSON.stringify({[fitWidth]: after})}],
+            undo: [{action: "setAttrs", id: "table-id", data: JSON.stringify({[fitWidth]: before})}],
+        });
+    }
+    protyle.disabled = true;
+    create().click(undefined, undefined);
+    assert.equal(transactions.length, 2);
 });
 
 test("kernel metadata cleanup and undo synchronize across editor copies", () => {

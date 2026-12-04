@@ -52,7 +52,7 @@ export const isFlashcardV2InlineEditClick = (event: MouseEvent, source: HTMLElem
         !event.ctrlKey && !event.metaKey && target instanceof Element && source.contains(target) &&
         !target.closest("a, button, input, select, textarea, [role=button], [role=link], [contenteditable=true], " +
             "[data-type~=a], [data-type~=block-ref], [data-type~=file-annotation-ref], [data-popover-readonly], " +
-            ".img, img, audio, video, iframe, .protyle-action, .av") &&
+            ".img, img, audio, video, iframe, .protyle-action, .protyle-wysiwyg__embed, .av") &&
         (event.type === "dblclick" || (window.getSelection()?.isCollapsed ?? true));
 };
 

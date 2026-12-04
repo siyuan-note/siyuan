@@ -42203,6 +42203,33 @@
       },
       "additionalProperties": false
     },
+    "ListSyncProviderWebDAVDirsData": {
+      "type": "object",
+      "properties": {
+        "dirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "dirs"
+      ],
+      "additionalProperties": false
+    },
+    "ListSyncProviderWebDAVDirsRequestInput": {
+      "type": "object",
+      "properties": {
+        "webdav": {
+          "$ref": "#/$defs/SyncWebDAVInput"
+        }
+      },
+      "required": [
+        "webdav"
+      ],
+      "additionalProperties": false
+    },
     "LivePhotoColor": {
       "type": "object",
       "properties": {
@@ -53391,6 +53418,20 @@
             }
           ]
         },
+        "localFileOpenConfirmation": {
+          "enum": [
+            "all",
+            "risky-or-unknown"
+          ],
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "markdown": {
           "anyOf": [
             {
@@ -53405,6 +53446,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mindmapDefaultNodeShape": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -55119,6 +55170,16 @@
     "SetSyncWebDAVRequestInput": {
       "type": "object",
       "properties": {
+        "cloudName": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "webdav": {
           "$ref": "#/$defs/SyncWebDAVInput"
         }
@@ -57902,6 +57963,13 @@
         "listLogicalOutdent": {
           "type": "boolean"
         },
+        "localFileOpenConfirmation": {
+          "type": "string",
+          "enum": [
+            "all",
+            "risky-or-unknown"
+          ]
+        },
         "markdown": {
           "anyOf": [
             {
@@ -57921,6 +57989,9 @@
               "type": "null"
             }
           ]
+        },
+        "mindmapDefaultNodeShape": {
+          "type": "string"
         },
         "onlySearchForDoc": {
           "type": "boolean"
@@ -58031,8 +58102,10 @@
         "keepLoadedContent",
         "listItemDotNumberClickFocus",
         "listLogicalOutdent",
+        "localFileOpenConfirmation",
         "markdown",
         "mathDelimiterCompatibility",
+        "mindmapDefaultNodeShape",
         "onlySearchForDoc",
         "pageScrollButtons",
         "pasteURLAutoConvert",
@@ -58769,6 +58842,20 @@
             }
           ]
         },
+        "localFileOpenConfirmation": {
+          "enum": [
+            "all",
+            "risky-or-unknown"
+          ],
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "markdown": {
           "anyOf": [
             {
@@ -58783,6 +58870,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mindmapDefaultNodeShape": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -196185,6 +196282,85 @@
                 "enum": [
                   -1,
                   1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/sync/listSyncProviderWebDAVDirs",
+      "handler": "listSyncProviderWebDAVDirs",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/ListSyncProviderWebDAVDirsRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/ListSyncProviderWebDAVDirsData"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
                 ]
               },
               "data": {

@@ -53,7 +53,10 @@ test("only a closed checkpoint is offered and ending a previous session preserve
     assert.equal(api.availableFlashcardV2ReviewResume(), undefined);
     release();
     assert.deepEqual(api.availableFlashcardV2ReviewResume(), first);
-    const second = checkpoint("session-two");
+    const second = {...checkpoint("session-two"), reviewHistory: [
+        {cardID: "first", sourceID: "source", sourceType: "qa", eventID: "event-1", affectedSiblingIDs: ["sibling"]},
+        {cardID: "second", sourceID: "source", sourceType: "qa", eventID: "event-2", affectedSiblingIDs: []},
+    ]};
     api.saveFlashcardV2ReviewResume(second);
     api.clearFlashcardV2ReviewResume(first.sessionID);
     assert.deepEqual(api.readFlashcardV2ReviewResume(), second);

@@ -5,8 +5,8 @@ import {getListMindmapSiblingIDs, getListMindmapSummaryParentID, isListMindmapSu
 import type {ListMindmapSummary} from "./summary";
 import {LIST_MINDMAP_CONNECTOR_STYLES} from "./connectors";
 import type {ListMindmapConnectorStyle} from "./connectors";
-import {isListMindmapAppearance} from "./appearance";
-import type {ListMindmapAppearance, ListMindmapNodeShape} from "./appearance";
+import {isListMindmapAppearance, setListMindmapTheme} from "./appearance";
+import type {ListMindmapAppearance, ListMindmapNodeShape, ListMindmapPalette} from "./appearance";
 import {MINDMAP_RELATION_PATHS, MINDMAP_RELATION_STROKES} from "./relationGeometry";
 import type {MindmapRelationCurve, MindmapRelationPathStyle, MindmapRelationStrokeStyle} from "./relationGeometry";
 
@@ -228,9 +228,13 @@ export const writeListMindmapMetadata = (list: HTMLElement, metadata: ListMindma
 };
 
 // 仅首次创建配置时写入样式，已有脑图配置继续按自身的样式或固定缺省值显示。
-export const initializeListMindmapConnectorStyle = (list: Element, style: ListMindmapConnectorStyle) => {
+export const initializeListMindmapMetadata = (list: Element, style: ListMindmapConnectorStyle, theme?: ListMindmapPalette) => {
     if (!list.hasAttribute(Constants.CUSTOM_SY_LIST_MINDMAP_DATA)) {
-        writeListMindmapMetadata(list as HTMLElement, {...parseListMindmapMetadata(null), connectorStyle: style});
+        const metadata = {...parseListMindmapMetadata(null), connectorStyle: style};
+        if (theme) {
+            setListMindmapTheme(metadata, theme);
+        }
+        writeListMindmapMetadata(list as HTMLElement, metadata);
     }
 };
 
@@ -249,7 +253,7 @@ export const clearListMindmapHeight = (element: Element) => {
 export const retagMindmapBranch = (root: Element, toMindmap: boolean) => {
     if (!toMindmap) {
         if (root.getAttribute("data-type") === "NodeMindmap") {
-            initializeListMindmapConnectorStyle(root, "bezier");
+            initializeListMindmapMetadata(root, "bezier");
         }
         clearListMindmapHeight(root);
     }
@@ -456,7 +460,7 @@ export const listMindmapConversionSource = (element: Element): Element => {
     template.innerHTML = cleanListMindmapHTML(element.outerHTML);
     const source = template.content.firstElementChild;
     if (source.getAttribute(Constants.CUSTOM_SY_LIST_MINDMAP) === "1") {
-        initializeListMindmapConnectorStyle(source, "bezier");
+        initializeListMindmapMetadata(source, "bezier");
     }
     if (source.getAttribute("data-type") === "NodeMindmap") {
         retagMindmapBranch(source, false);
@@ -841,7 +845,7 @@ export const normalizeListMindmapSummaryMetadata = (list: HTMLElement, previous:
 };
 
 export const addListMindmapNode = (list: HTMLElement, targetId: string, placement: ListMindmapPlacement,
-                                   item: HTMLElement, createListId = () => Lute.NewNodeID()): boolean => {
+                                   item: HTMLElement, options: {createListId?: () => string; shape?: ListMindmapNodeShape} = {}): boolean => {
     const model = readListMindmap(list);
     const id = item.getAttribute("data-node-id");
     if (item.getAttribute("data-type") !== itemType(list) || !id || model.nodes.has(id) ||
@@ -858,13 +862,17 @@ export const addListMindmapNode = (list: HTMLElement, targetId: string, placemen
         }
         incomingIds.add(blockId);
     }
-    const destination = getDestinationList(model, targetId, placement, createListId);
+    const destination = getDestinationList(model, targetId, placement, options.createListId ?? (() => Lute.NewNodeID()));
     if (!destination) {
         return false;
     }
     const start = getListStart(destination);
     insertItem(destination, item, model.nodes.get(targetId)?.element, placement);
     normalizeList(destination, start);
+    if (options.shape) {
+        model.metadata.nodes[id] = {...model.metadata.nodes[id], shape: options.shape};
+        writeListMindmapMetadata(list, model.metadata);
+    }
     normalizeListMindmapSummaryMetadata(list, getListMindmapSiblingIDs(model));
     return true;
 };

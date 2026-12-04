@@ -26,27 +26,51 @@ import (
 )
 
 type Block struct {
-	ID       string
-	ParentID string
-	RootID   string
-	Hash     string
-	Box      string
-	Path     string
-	HPath    string
-	Name     string
-	Alias    string
-	Memo     string
-	Tag      string
-	Content  string
-	FContent string
-	Markdown string
-	Length   int
-	Type     string
-	SubType  string
-	IAL      string
-	Sort     int
-	Created  string
-	Updated  string
+	ID         string
+	ParentID   string
+	RootID     string
+	Hash       string
+	Box        string
+	Path       string
+	HPath      string
+	Name       string
+	Alias      string
+	Memo       string
+	Tag        string
+	Content    string
+	FContent   string
+	Markdown   string
+	Length     int
+	Type       string
+	SubType    string
+	IAL        string
+	Sort       int
+	Created    string
+	Updated    string
+	inlineMemo string
+}
+
+func visibleTextMarkContent(node *ast.Node) string {
+	if node.TextMarkInlineMemoContent == "" {
+		return node.Content()
+	}
+	visible := *node
+	visible.TextMarkInlineMemoContent = ""
+	return visible.Content()
+}
+
+func indexedInlineMemos(node *ast.Node) string {
+	var notes strings.Builder
+	ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if entering && n.Type == ast.NodeTextMark && n.TextMarkInlineMemoContent != "" {
+			if notes.Len() != 0 {
+				notes.WriteByte(' ')
+			}
+			notes.WriteString(strings.ReplaceAll(n.TextMarkInlineMemoContent, editor.IALValEscNewLine, " "))
+		}
+		return ast.WalkContinue
+	})
+	return normalizeBlockSearchText(notes.String())
 }
 
 // blockRowIDByBlockID 返回指定 block 的 blocks 表隐式 rowid。
@@ -365,7 +389,7 @@ func nodeStaticContent(node *ast.Node, excludeTypes []string, includeTextMarkATi
 			if n.IsTextMarkType("tag") {
 				buf.WriteByte('#')
 			}
-			content := n.Content()
+			content := visibleTextMarkContent(n)
 			if unescapeBlockRef && treenode.IsBlockRef(n) {
 				content = util.UnescapeHTML(content)
 			}

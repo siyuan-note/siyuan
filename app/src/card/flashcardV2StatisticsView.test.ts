@@ -33,6 +33,12 @@ test("chart markup escapes labels, shows an empty state and retains zero values 
         series: [{name: "Cards", data: [7, 0], color: 0}]}, 2);
     assert.match(html, /data-statistics-chart="2"/);
     assert.match(html, /&lt;B><\/th><td>0<\/td>/);
+    const calendar = statisticsChartMarkup({title: "Calendar", calendar: {
+        start: "2026-01-01", end: "2026-12-31", data: [["2026-12-31", 4]],
+    }}, 3);
+    assert.match(calendar, /class="card__stats-calendar-scroll" tabindex="0"/);
+    assert.match(calendar, /--card-calendar-width:480px/);
+    assert.match(calendar, /2026-12-31<\/th><td>4<\/td>/);
 });
 
 test("the forecast window is independent of history and only stacks prior-day overdue cards on today", () => {
@@ -64,6 +70,8 @@ test("long date axes adapt to the chart width while retaining every day and valu
     element.clientWidth = 380;
     const mobile = days.filter((_, index) => interval(index));
     assert.ok(mobile.length >= 2 && mobile.length < desktop.length && desktop.length < days.length);
+    assert.equal(desktop.at(-1), "90");
+    assert.equal(mobile.at(-1), "90");
     assert.deepEqual(option.xAxis.data, days);
     assert.deepEqual(option.series[0].data, values);
     const categories = statisticsChartOption(element as HTMLElement, {...chart, dateAxis: false});

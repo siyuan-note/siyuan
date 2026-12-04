@@ -228,6 +228,41 @@ func TestDataImportPreservesSnapshotFileTimesAndIndexesChangedContent(t *testing
 	})
 }
 
+func TestLegacyDataImportPreservesLocalCryptoRecovery(t *testing.T) {
+	kek := dataImportTestWorkspace(t)
+	defer zeroAndClear(kek)
+	backupBefore, err := os.ReadFile(dataCryptoBackupPath())
+	if err != nil {
+		t.Fatal(err)
+	}
+	Conf.m.Lock()
+	Conf.NotebookCrypto = conf.NewNotebookCrypto()
+	Conf.m.Unlock()
+
+	source := t.TempDir()
+	if err = writeDataImportJSON(filepath.Join(source, ".siyuan", filepath.Base(dataCryptoBackupPath())), conf.NewNotebookCrypto()); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(source, "attachment.txt"), []byte("ordinary backup content"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = ImportData(dataImportTestZip(t, source)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = os.Stat(filepath.Join(util.DataDir, "attachment.txt")); err != nil {
+		t.Fatal(err)
+	}
+	backupAfter, err := os.ReadFile(dataCryptoBackupPath())
+	if err != nil || !bytes.Equal(backupBefore, backupAfter) || Conf.NotebookCrypto.Enabled {
+		t.Fatalf("legacy import changed the local recovery state: %v", err)
+	}
+	_, recovered, err := deriveNotebookCryptoBackupCandidate("import-password")
+	defer zeroAndClear(recovered)
+	if err != nil || !bytes.Equal(recovered, kek) {
+		t.Fatalf("existing encrypted notebook recovery failed: %v", err)
+	}
+}
+
 func testDataImportSnapshotFileTimes(t *testing.T, importArchive func(string) error) {
 	t.Helper()
 	dataImportTestWorkspace(t)

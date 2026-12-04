@@ -565,6 +565,16 @@
     width: .1px;
     height: 0;
     opacity: 0;
+
+    &--composing {
+      position: absolute;
+      z-index: 3;
+      width: max-content;
+      height: auto;
+      opacity: 1;
+      white-space: nowrap;
+      pointer-events: none;
+    }
   }
 
   &__container {

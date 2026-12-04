@@ -8,7 +8,7 @@
 		"title": "排版元素",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261203221303"
 	},
 	"Children": [
 		{
@@ -5062,7 +5062,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-ucbq2tw",
-				"updated": "20261128160200"
+				"updated": "20261203192730"
 			},
 			"Children": [
 				{
@@ -5205,6 +5205,47 @@
 			]
 		},
 		{
+			"ID": "20261203221303-0lt6gd2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203221303-0lt6gd2",
+				"updated": "20261203221303"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新建默认节点形状"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可为手动添加的子节点和同级节点选择形状。选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "跟随主题"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可沿用导图主题。此偏好保存在当前工作空间。"
+				}
+			]
+		},
+		{
 			"ID": "20261022102848-idam1p2",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -5250,12 +5291,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-wzhmiwn",
-				"updated": "20261128160200"
+				"updated": "20261203192730"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "主题文字和连线会适配画布明暗。调整分支顺序会保留原有配色，新增节点自动跟随导图配色。手工设置的颜色、字号和字重优先于主题。选择默认可移除色卡，并保留手工配色和画布背景。旧导图保留原有配色，重新选择主题后应用新的分层样式。主题不会改变节点内容、结构或折叠状态。"
+					"Data": "主题文字和连线会适配画布明暗。调整分支顺序会保留原有配色，新增节点自动跟随导图配色。手工设置的颜色、字号和字重优先于主题。选择默认可移除色卡，并保留手工配色和画布背景。旧导图保留原有配色，重新选择主题后应用新的分层样式。主题不会改变节点内容、结构或折叠状态。新建思维导图会沿用此工作空间最近一次选择的主题。"
 				}
 			]
 		},

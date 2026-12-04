@@ -19,6 +19,7 @@ import (
 	"github.com/88250/lute/editor"
 	"github.com/88250/lute/parse"
 	"github.com/88250/lute/render"
+	"github.com/gin-gonic/gin"
 	"github.com/open-spaced-repetition/go-fsrs/v3"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
@@ -627,8 +628,7 @@ func IsBlockFolded(id string) (isFolded, isRoot, isHidden bool) {
 
 // RecentUpdatedBlocks 返回全库最近更新的块。
 //
-// excludeBoxIDs 与 excludeDocIDs 在排序和截断前排除读者不可见的笔记本与文档，
-// 避免被隐藏的更新挤占固定窗口，泄露其活动。
+// 发布访问排除条件在排序和截断前应用于笔记本、文档路径和单独受限的块。
 func RecentUpdatedBlocks(excludeBoxIDs, excludeDocIDs []string) (ret []*Block) {
 	ret = []*Block{}
 
@@ -981,19 +981,22 @@ func AppendHeadingChildren(id, childrenDOM string) {
 	}
 }
 
-func GetHeadingChildrenDOM(id string, removeFoldAttr, forPublish bool) (ret string) {
+func GetHeadingChildrenDOM(id string, removeFoldAttr bool, access *BlockDOMPublishAccess) (ret string) {
 	tree, err := LoadTreeByBlockID(id)
 	if err != nil {
 		return
 	}
 	heading := treenode.GetNodeInTree(tree, id)
-	if nil == heading || ast.NodeHeading != heading.Type {
+	if !access.allowsNode(heading) || ast.NodeHeading != heading.Type {
 		return
 	}
 
+	if access != nil {
+		access.removeDeniedDescendants(tree.Root)
+	}
 	children := treenode.HeadingChildren(heading)
 	nodes := prepareHeadingChildrenDOMNodes(heading, children, removeFoldAttr)
-	if forPublish {
+	if access != nil {
 		clearPublishDOMMemos(nodes...)
 	}
 
@@ -1172,11 +1175,12 @@ func GetBlockDOM(id string) (ret string) {
 type BlockDOMPublishAccess struct {
 	allowsRoot EmbedBlockAccessChecker
 	allowsID   func(string) bool
+	deniedIDs  []string
 }
 
 func (access *BlockDOMPublishAccess) allowsNode(node *ast.Node) bool {
 	if access != nil {
-		for n := node; n != nil; n = n.Parent {
+		for n := node; n != nil && n.Type != ast.NodeDocument; n = treenode.HeadingParent(n) {
 			if n.IsBlock() && !access.allowsID(n.ID) {
 				return false
 			}
@@ -1427,21 +1431,11 @@ func processEmbedHTML(htmlStr string) string {
 }
 
 func GetBlockKramdown(id, mode string) (ret string) {
-	return GetBlockKramdownFiltered(id, mode, nil)
-}
-
-// GetBlockKramdownFiltered 与 GetBlockKramdown 一致，并在导出前应用 IAL 过滤。
-func GetBlockKramdownFiltered(id, mode string, filterIAL func([][]string) [][]string) (ret string) {
-	return GetBlockKramdownInBoxFiltered(id, mode, "", filterIAL)
+	return GetBlockKramdownInBox(id, mode, "")
 }
 
 // GetBlockKramdownInBox 与 GetBlockKramdown 一致，但按 boxID 路由 blocktree 查询。
 func GetBlockKramdownInBox(id, mode, boxID string) (ret string) {
-	return GetBlockKramdownInBoxFiltered(id, mode, boxID, nil)
-}
-
-// GetBlockKramdownInBoxFiltered 与 GetBlockKramdownInBox 一致，并在导出前应用 IAL 过滤。
-func GetBlockKramdownInBoxFiltered(id, mode, boxID string, filterIAL func([][]string) [][]string) (ret string) {
 	if "" == id {
 		return
 	}
@@ -1452,25 +1446,26 @@ func GetBlockKramdownInBoxFiltered(id, mode, boxID string, filterIAL func([][]st
 	}
 
 	luteEngine := NewLute()
-	return getBlockKramdown0Filtered(tree, id, mode, luteEngine, filterIAL)
+	return getBlockKramdown0(tree, id, mode, luteEngine)
 }
 
 func GetBlockKramdowns(ids []string, mode string) (ret map[string]string) {
-	return GetBlockKramdownsFiltered(ids, mode, nil)
-}
-
-// GetBlockKramdownsFiltered 与 GetBlockKramdowns 一致，并在导出前应用 IAL 过滤。
-func GetBlockKramdownsFiltered(ids []string, mode string, filterIAL func([][]string) [][]string) (ret map[string]string) {
-	return GetBlockKramdownsInBoxFiltered(ids, mode, "", filterIAL)
+	return GetBlockKramdownsInBox(ids, mode, "")
 }
 
 // GetBlockKramdownsInBox 与 GetBlockKramdowns 一致，但按 boxID 路由 blocktree 查询。
 func GetBlockKramdownsInBox(ids []string, mode, boxID string) (ret map[string]string) {
-	return GetBlockKramdownsInBoxFiltered(ids, mode, boxID, nil)
+	return getBlockKramdownsInBox(ids, mode, boxID, nil, nil)
 }
 
-// GetBlockKramdownsInBoxFiltered 与 GetBlockKramdownsInBox 一致，并在导出前应用 IAL 过滤。
-func GetBlockKramdownsInBoxFiltered(ids []string, mode, boxID string, filterIAL func([][]string) [][]string) (ret map[string]string) {
+func GetPublishedBlockKramdownsInBox(c *gin.Context, ids []string, mode, boxID string) map[string]string {
+	publishAccess := GetPublishAccess()
+	return getBlockKramdownsInBox(ids, mode, boxID, newBlockDOMPublishAccess(c, boxID, publishAccess), func(ial [][]string) [][]string {
+		return FilterBlockIALByPublishAccess(c, publishAccess, ial)
+	})
+}
+
+func getBlockKramdownsInBox(ids []string, mode, boxID string, access *BlockDOMPublishAccess, filterIAL func([][]string) [][]string) (ret map[string]string) {
 	ret = make(map[string]string, len(ids))
 	if 0 == len(ids) {
 		return
@@ -1478,48 +1473,60 @@ func GetBlockKramdownsInBoxFiltered(ids []string, mode, boxID string, filterIAL 
 
 	luteEngine := NewLute()
 	for _, id := range ids {
+		if access != nil && !access.allowsRoot(id) {
+			continue
+		}
 		// 节点会被移走，tree 不能共享，需重新加载
 		tree, err := loadTreeByBlockIDInBox(id, boxID)
 		if err != nil {
 			continue
 		}
-		ret[id] = getBlockKramdown0Filtered(tree, id, mode, luteEngine, filterIAL)
+		node := treenode.GetNodeInTree(tree, id)
+		if access != nil {
+			if !access.allowsNode(node) {
+				continue
+			}
+			access.removeDeniedDescendants(node)
+		}
+		ret[id] = getBlockKramdown0Filtered(tree, node, mode, luteEngine, filterIAL)
 	}
 	return
 }
 
 func getBlockKramdown0(tree *parse.Tree, id, mode string, luteEngine *lute.Lute) (ret string) {
-	return getBlockKramdown0Filtered(tree, id, mode, luteEngine, nil)
+	return getBlockKramdown0Filtered(tree, treenode.GetNodeInTree(tree, id), mode, luteEngine, nil)
 }
 
-func getBlockKramdown0Filtered(tree *parse.Tree, id, mode string, luteEngine *lute.Lute, filterIAL func([][]string) [][]string) (ret string) {
-	if nil != filterIAL {
-		// 就地过滤目标子树，避免导出父块时子块 IAL 仍带出编辑器专属备注；调用方需传入独立解析的树
-		if node := treenode.GetNodeInTree(tree, id); nil != node {
-			ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
-				if !entering {
-					return ast.WalkContinue
-				}
-				if ast.NodeKramdownBlockIAL == n.Type {
-					if ial := parse.Tokens2IAL(n.Tokens); nil != ial {
-						n.Tokens = parse.IAL2Tokens(filterIAL(ial))
-					}
-					return ast.WalkContinue
-				}
-				if nil != n.KramdownIAL {
-					n.KramdownIAL = filterIAL(n.KramdownIAL)
-				}
-				return ast.WalkContinue
-			})
-		}
-	}
-	addCanonicalBlockIALNodes(tree, false)
-	node := treenode.GetNodeInTree(tree, id)
-	if nil == node {
+func getBlockKramdown0Filtered(tree *parse.Tree, node *ast.Node, mode string, luteEngine *lute.Lute, filterIAL func([][]string) [][]string) (ret string) {
+	if node == nil {
 		return
 	}
+	if nil != filterIAL {
+		// 就地过滤目标子树的行内备注和块属性，调用方需传入独立解析的树
+		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+			if !entering {
+				return ast.WalkContinue
+			}
+			if n.IsTextMarkType("inline-memo") {
+				n.TextMarkInlineMemoContent = ""
+			}
+			if ast.NodeKramdownBlockIAL == n.Type {
+				if ial := parse.Tokens2IAL(n.Tokens); nil != ial {
+					n.Tokens = parse.IAL2Tokens(filterIAL(ial))
+				}
+				return ast.WalkContinue
+			}
+			if nil != n.KramdownIAL {
+				n.KramdownIAL = filterIAL(n.KramdownIAL)
+			}
+			return ast.WalkContinue
+		})
+	}
+	addCanonicalBlockIALNodes(tree, false)
 	root := &ast.Node{Type: ast.NodeDocument}
-	root.AppendChild(node.Next) // IAL
+	if ial := node.Next; ial != nil && ial.Type == ast.NodeKramdownBlockIAL {
+		root.AppendChild(ial)
+	}
 	root.PrependChild(node)
 	if "md" == mode {
 		// `/api/block/getBlockKramdown` link/image URLs are no longer encoded with spaces https://github.com/siyuan-note/siyuan/issues/15611

@@ -6,9 +6,13 @@ package tools
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -25,7 +29,7 @@ func TestSkillListInstallationRecords(t *testing.T) {
 		t.Fatalf("legacy source: %+v %v", result, err)
 	}
 	recordPath := filepath.Join(filepath.Dir(root), "skills.json")
-	writeSkillToolTestFile(t, recordPath, `{"version":1,"skills":{"sample":{"name":"sample","url":"https://example.com/SKILL.md","sourceScope":"manifest-only","digest":"sha256-v1:test"}}}`)
+	writeSkillToolTestFile(t, recordPath, `{"version":1,"skills":{"sample":{"name":"sample","url":"https://example.com/SKILL.md","sourceScope":"manifest-only","digest":"sha256-v1:test","files":{"SKILL.md":{"size":1,"sha256":"test"}}}}}`)
 	result, err = skillList(nil)
 	if err != nil || result.IsError {
 		t.Fatalf("list: %+v %v", result, err)
@@ -35,10 +39,111 @@ func TestSkillListInstallationRecords(t *testing.T) {
 			t.Fatalf("missing %s: %+v", expected, result)
 		}
 	}
+	if strings.Contains(result.Content[0].Text, `"files"`) {
+		t.Fatalf("list exposed the file baseline: %+v", result)
+	}
 	writeSkillToolTestFile(t, recordPath, "corrupt")
 	result, err = skillList(nil)
 	if err != nil || !result.IsError {
 		t.Fatalf("corrupt record hidden: %+v %v", result, err)
+	}
+}
+
+func TestSkillStatusChecksRecordedDirectoryOnDemand(t *testing.T) {
+	root := setSkillToolTestEnvironment(t)
+	callStatus := func(name string) CallToolResult {
+		t.Helper()
+		result, err := skillHandler(map[string]any{"action": "status", "name": name})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result
+	}
+	for _, name := range []string{"", "../sample", "sample"} {
+		if result := callStatus(name); !result.IsError {
+			t.Fatalf("accepted absent or invalid skill %q: %+v", name, result)
+		}
+	}
+	if _, err := os.Stat(root); !os.IsNotExist(err) {
+		t.Fatalf("checking missing skill created storage: %v", err)
+	}
+
+	const digest = "sha256-v1:84edf682b87865e4b600152ca00ede1ab3d170235b909b6173ac27edd7daee17"
+	const originalManifest = "---\nname: sample\n---\nbody"
+	manifest := filepath.Join(root, "sample", "SKILL.md")
+	resource := filepath.Join(root, "sample", "references", "example.txt")
+	writeSkillToolTestFile(t, manifest, originalManifest)
+	writeSkillToolTestFile(t, resource, "old")
+	checkStatus := func(want string) util.SkillInstallationStatus {
+		t.Helper()
+		result := callStatus("sample")
+		var status util.SkillInstallationStatus
+		if result.IsError || len(result.Content) != 1 ||
+			json.Unmarshal([]byte(result.Content[0].Text), &status) != nil ||
+			status.Name != "sample" || status.Status != want {
+			t.Fatalf("status = %+v, want %s", result, want)
+		}
+		return status
+	}
+	if status := checkStatus("unknown"); status.InstalledDigest != "" || status.CurrentDigest != "" || status.Baseline != "" {
+		t.Fatalf("reported digest without a baseline: %+v", status)
+	}
+
+	recordPath := filepath.Join(filepath.Dir(root), "skills.json")
+	// 使用 v1 摘要夹具验证现有安装记录无需迁移。
+	record := `{"version":1,"skills":{"sample":{"name":"sample","digest":"` + digest + `"}}}`
+	writeSkillToolTestFile(t, recordPath, record)
+	if status := checkStatus("clean"); status.InstalledDigest != digest || status.CurrentDigest != digest ||
+		status.Baseline != "digest-only" || status.ChangedFiles != nil {
+		t.Fatalf("digest mismatch: %+v", status)
+	}
+	writeSkillToolTestFile(t, resource, "new")
+	if status := checkStatus("dirty"); status.InstalledDigest != digest || status.CurrentDigest == "" || status.CurrentDigest == digest {
+		t.Fatalf("resource edit did not change current digest: %+v", status)
+	}
+	if err := os.Remove(manifest); err != nil {
+		t.Fatal(err)
+	}
+	checkStatus("dirty")
+	if current, err := os.ReadFile(recordPath); err != nil || string(current) != record {
+		t.Fatalf("status changed the installation record: %q, %v", current, err)
+	}
+	withFiles := fmt.Sprintf(`{"version":1,"skills":{"sample":{"name":"sample","digest":%q,"files":{"SKILL.md":{"size":%d,"sha256":"%x"},"references/example.txt":{"size":3,"sha256":"%x"}}}}}`,
+		digest, len(originalManifest), sha256.Sum256([]byte(originalManifest)), sha256.Sum256([]byte("old")))
+	writeSkillToolTestFile(t, recordPath, withFiles)
+	want := []util.SkillInstallationFileChange{
+		{Path: "SKILL.md", Change: "deleted"},
+		{Path: "references/example.txt", Change: "modified"},
+	}
+	if status := checkStatus("dirty"); status.Baseline != "files" || !slices.Equal(status.ChangedFiles, want) {
+		t.Fatalf("file baseline status: %+v", status)
+	}
+}
+
+func TestSkillCheckUpdateReturnsSingleResultOrGitHubList(t *testing.T) {
+	root := setSkillToolTestEnvironment(t)
+	recordPath := filepath.Join(filepath.Dir(root), "skills.json")
+	writeSkillToolTestFile(t, recordPath, `{"version":1,"skills":{"legacy":{"repository":"https://github.com/foo/bar","ref":"main"},"local":{"url":"https://example.com/SKILL.md"},"pinned":{"repository":"https://github.com/foo/bar","ref":"0123456789abcdef0123456789abcdef01234567","commit":"0123456789abcdef0123456789abcdef01234567"}}}`)
+	result, err := skillHandler(map[string]any{"action": "check-update", "name": "pinned"})
+	var single util.SkillUpdateCheck
+	if err != nil || result.IsError || json.Unmarshal([]byte(result.Content[0].Text), &single) != nil ||
+		single.Name != "pinned" || single.Status != "pinned" {
+		t.Fatalf("pinned check: %+v, %v", result, err)
+	}
+	result, err = skillHandler(map[string]any{"action": "check-update"})
+	var list []util.SkillUpdateCheck
+	if err != nil || result.IsError || json.Unmarshal([]byte(result.Content[0].Text), &list) != nil ||
+		len(list) != 2 || list[0].Name != "legacy" || list[0].Status != "unknown" || list[1] != single {
+		t.Fatalf("GitHub checks: %+v, %v", result, err)
+	}
+	for _, args := range []map[string]any{
+		{"action": "check-update", "name": true},
+		{"action": "check-update", "name": "../pinned"},
+		{"action": "check-update", "source": "builtin"},
+	} {
+		if result, err = skillHandler(args); err != nil || !result.IsError {
+			t.Fatalf("accepted invalid check %+v: %+v, %v", args, result, err)
+		}
 	}
 }
 

@@ -7,7 +7,7 @@
 		"id": "20240530101000-1m5un7l",
 		"title": "アセット",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261204191808"
 	},
 	"Children": [
 		{
@@ -272,12 +272,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-ff279bb",
-				"updated": "20261130150444"
+				"updated": "20261204191808"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップ版では、既定のアプリでファイルやフォルダーを開く前に、完全なパスを表示して確認を求めます。ネットワーク共有上のファイルへのリンクは開けません。"
+					"Data": "デスクトップ版では、既定のアプリでファイルやフォルダーを開く前に、完全なパスを表示して確認を求めます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "動作"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "既定のアプリでローカルファイルを開く前に確認"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で「危険性が高いか形式を識別できないファイルのみ確認」を選ぶと、識別できたテキスト、Markdown、JSON・JSON Lines、C/C++・Go・Rust・Java・C# のソースコード、Office、PDF、画像、音声、動画、字幕ファイルを直接開けます。HTML マークアップを含む Markdown ファイルは引き続き確認が必要です。ネットワーク共有上のファイルへのリンクは開けません。"
 				}
 			]
 		},

@@ -141,6 +141,16 @@ const registerEditorBehaviorGroup = (tab: SettingTabBuilder) => {
             control: item.control,
         })),
     });
+    if (getHostCapabilities().localFileSystem) {
+        group.select("editor.localFileOpenConfirmation", {
+            title: window.siyuan.languages.localFileOpenConfirmation,
+            desc: window.siyuan.languages.localFileOpenConfirmationTip,
+            options: [
+                {value: "all", label: window.siyuan.languages.localFileOpenConfirmAll},
+                {value: "risky-or-unknown", label: window.siyuan.languages.localFileOpenConfirmRisky},
+            ],
+        });
+    }
     /// #endif
 };
 

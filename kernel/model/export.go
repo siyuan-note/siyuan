@@ -1033,7 +1033,19 @@ func exportResourcesEncryptedBox(resourcePaths []string) (encryptedBoxID string,
 }
 
 func ExportPreview(id string, fillCSSVar bool, role Role, avPublishFilter AVExportPublishFilter,
+	accessChecker ...EmbedBlockAccessChecker) string {
+	return exportPreview(id, fillCSSVar, role, avPublishFilter, nil, accessChecker...)
+}
+
+func ExportPreviewForPublish(id string, fillCSSVar bool, role Role, avPublishFilter AVExportPublishFilter, access *BlockDOMPublishAccess) string {
+	return exportPreview(id, fillCSSVar, role, avPublishFilter, access, access.allowsRoot)
+}
+
+func exportPreview(id string, fillCSSVar bool, role Role, avPublishFilter AVExportPublishFilter, access *BlockDOMPublishAccess,
 	accessChecker ...EmbedBlockAccessChecker) (retStdHTML string) {
+	if access != nil && !access.allowsRoot(id) {
+		return
+	}
 	if exportErr := withExportReadLockByBlockID(id, func() error {
 		confExportSnapshot := Conf.LoadExport()
 
@@ -1043,9 +1055,24 @@ func ExportPreview(id string, fillCSSVar bool, role Role, avPublishFilter AVExpo
 			return nil
 		}
 
-		tree := prepareExportTree(bt)
-		if numberErr := applyHeadingNumbersForExport(tree, bt, false); nil != numberErr {
-			return numberErr
+		tree, err := filesys.LoadTree(bt.BoxID, bt.Path, NewLute())
+		if err != nil {
+			return err
+		}
+		if access != nil {
+			if !access.allowsNode(treenode.GetNodeInTree(tree, bt.ID)) {
+				return nil
+			}
+			access.removeDeniedDescendants(tree.Root)
+			if numberErr := applyHeadingNumbersForExport(tree, nil, false); numberErr != nil {
+				return numberErr
+			}
+		}
+		tree = selectExportTree(tree, bt)
+		if access == nil {
+			if numberErr := applyHeadingNumbersForExport(tree, bt, false); numberErr != nil {
+				return numberErr
+			}
 		}
 		tree, exportTreeErr := exportTree(tree, treeExportOptions{
 			// 这里固定使用 # 包裹标签，否则无法正确解析标签 https://github.com/siyuan-note/siyuan/issues/13857
@@ -1069,6 +1096,7 @@ func ExportPreview(id string, fillCSSVar bool, role Role, avPublishFilter AVExpo
 			References:       nil,
 			AVPublishFilter:  avPublishFilter,
 			AccessCheckers:   accessChecker,
+			BlockAccess:      access,
 		})
 		if nil != exportTreeErr {
 			return exportTreeErr
@@ -2332,7 +2360,7 @@ func ExportStdMarkdown(id string, opts *ExportOptions) string {
 			return err
 		}
 		if access != nil {
-			filterPublishMarkdownBlocks(tree.Root, access.allowsID)
+			access.removeDeniedDescendants(tree.Root)
 			if "d" != bt.Type && treenode.GetNodeInTree(tree, bt.ID) == nil {
 				return nil
 			}
@@ -2389,31 +2417,6 @@ func ExportStdMarkdown(id string, opts *ExportOptions) string {
 		return ""
 	}
 	return ret
-}
-
-func filterPublishMarkdownBlocks(parent *ast.Node, allowsID func(string) bool) {
-	for node := parent.FirstChild; node != nil; {
-		next := node.Next
-		if node.IsBlock() && !allowsID(node.ID) {
-			if node.Type == ast.NodeHeading {
-				children := treenode.HeadingChildren(node)
-				if len(children) > 0 {
-					next = children[len(children)-1].Next
-				}
-			}
-			if next != nil && next.Type == ast.NodeKramdownBlockIAL {
-				next = next.Next
-			}
-			for node != next {
-				following := node.Next
-				node.Unlink()
-				node = following
-			}
-		} else {
-			filterPublishMarkdownBlocks(node, allowsID)
-		}
-		node = next
-	}
 }
 
 // ExportOptions 为单次导出提供的临时选项，缺省字段（nil）使用全局 Conf.Export 的值。
@@ -3598,7 +3601,7 @@ func exportMarkdownContent0(id string, tree *parse.Tree, exportOpts markdownExpo
 
 			if treenode.IsBlockRef(n) {
 				// 如果是引用元素，则将其转换为超链接，指向 xxx.md#block-id
-				defID, linkText := getExportBlockRefLinkText(n, exportOpts.Config.BlockRefTextLeft, exportOpts.Config.BlockRefTextRight, tree.Box)
+				defID, linkText := getExportBlockRefLinkText(n, exportOpts.Config.BlockRefTextLeft, exportOpts.Config.BlockRefTextRight, tree.Box, nil)
 				if exportOpts.References.contains(defID, tree.Box) || exportOpts.References == nil && gulu.Str.Contains(defID, exportOpts.DefBlockIDs) {
 					var href string
 					bt := getExportBlockTreeInBox(defID, tree.Box)
@@ -3678,6 +3681,24 @@ func firstEmbedBlockAccessChecker(checkers []EmbedBlockAccessChecker) EmbedBlock
 func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree, err error) {
 	luteEngine := NewLute()
 	accessChecker := firstEmbedBlockAccessChecker(exportOpts.AccessCheckers)
+	if access := exportOpts.BlockAccess; access != nil {
+		checked := map[string]bool{}
+		accessChecker = func(id string) bool {
+			if allowed, ok := checked[id]; ok {
+				return allowed
+			}
+			allowed := false
+			if access.allowsRoot(id) {
+				if bt := treenode.GetBlockTree(id); bt != nil {
+					if source, err := filesys.LoadTree(bt.BoxID, bt.Path, luteEngine); err == nil {
+						allowed = access.allowsNode(treenode.GetNodeInTree(source, id))
+					}
+				}
+			}
+			checked[id] = allowed
+			return allowed
+		}
+	}
 	cloned := *tree
 	cloned.Root = cloneRenderNode(tree.Root)
 	ret = &cloned
@@ -3696,7 +3717,7 @@ func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree
 
 	// 解析查询嵌入节点
 	depth := 0
-	resolveEmbedR(ret.Root, exportOpts.Config.BlockEmbedMode, luteEngine, &[]string{}, &depth, exportOpts.AccessCheckers...)
+	resolveEmbedWithPublishAccess(ret.Root, exportOpts.Config.BlockEmbedMode, luteEngine, &[]string{}, &depth, exportOpts.BlockAccess, exportOpts.AccessCheckers...)
 	if exportOpts.RichTableCells {
 		if err = treenode.MaterializeTableCellRichExport(ret.Root); nil != err {
 			return nil, err
@@ -3786,7 +3807,7 @@ func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree
 		}
 
 		// 处理引用节点
-		defID, linkText := getExportBlockRefLinkText(n, exportOpts.Config.BlockRefTextLeft, exportOpts.Config.BlockRefTextRight, tree.Box)
+		defID, linkText := getExportBlockRefLinkText(n, exportOpts.Config.BlockRefTextLeft, exportOpts.Config.BlockRefTextRight, tree.Box, exportOpts.BlockAccess)
 
 		switch exportOpts.Config.BlockRefMode {
 		case 2: // 锚文本块链
@@ -3840,7 +3861,7 @@ func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree
 	if 4 == exportOpts.Config.BlockRefMode { // 脚注+锚点哈希
 		unlinks = nil
 		var footnotesErr error
-		footnotesDefBlock, footnotesErr = resolveFootnotesDefs(&refFootnoteOrder, refFootnotesByID, ret, currentTreeNodeIDs, exportOpts.Config.BlockRefTextLeft, exportOpts.Config.BlockRefTextRight, exportOpts.RichTableCells, accessChecker)
+		footnotesDefBlock, footnotesErr = resolveFootnotesDefs(&refFootnoteOrder, refFootnotesByID, ret, currentTreeNodeIDs, exportOpts.Config.BlockRefTextLeft, exportOpts.Config.BlockRefTextRight, exportOpts.RichTableCells, accessChecker, exportOpts.BlockAccess)
 		if nil != footnotesErr {
 			return nil, footnotesErr
 		}
@@ -4438,13 +4459,17 @@ func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree
 	return ret, nil
 }
 
-func resolveFootnotesDefs(refFootnoteOrder *[]string, refFootnotesByID map[string]*refAsFootnotes, currentTree *parse.Tree, currentTreeNodeIDs map[string]bool, blockRefTextLeft, blockRefTextRight string, richTableCells bool, accessChecker EmbedBlockAccessChecker) (footnotesDefBlock *ast.Node, err error) {
+func resolveFootnotesDefs(refFootnoteOrder *[]string, refFootnotesByID map[string]*refAsFootnotes, currentTree *parse.Tree, currentTreeNodeIDs map[string]bool, blockRefTextLeft, blockRefTextRight string, richTableCells bool, accessChecker EmbedBlockAccessChecker, publishBlocks ...*BlockDOMPublishAccess) (footnotesDefBlock *ast.Node, err error) {
 	if 1 > len(*refFootnoteOrder) {
 		return nil, nil
 	}
 
 	footnotesDefBlock = &ast.Node{Type: ast.NodeFootnotesDefBlock}
 	var rendered []string
+	var access *BlockDOMPublishAccess
+	if len(publishBlocks) > 0 {
+		access = publishBlocks[0]
+	}
 
 	for _, defID := range *refFootnoteOrder {
 		foot := refFootnotesByID[defID]
@@ -4462,6 +4487,12 @@ func resolveFootnotesDefs(refFootnoteOrder *[]string, refFootnotesByID map[strin
 		if nil == defNode {
 			logging.LogErrorf("not found node [%s] in tree for footnote refNum [%s]", defID, foot.refNum)
 			continue
+		}
+		if access != nil {
+			if !access.allowsRoot(defID) || !access.allowsNode(defNode) {
+				continue
+			}
+			access.removeDeniedDescendants(t.Root)
 		}
 
 		docID := util.GetTreeID(defNode.Path)
@@ -4537,8 +4568,8 @@ func resolveFootnotesDefs(refFootnoteOrder *[]string, refFootnotesByID map[strin
 					} else {
 						sqlBlocks = sql.SelectBlocksRawStmt(stmt, 1, confSearchSnapshot.Limit)
 					}
-					for _, b := range sqlBlocks {
-						subNodes := renderBlockMarkdownR(b.ID, &rendered, currentTree.Box)
+					for _, b := range filterEmbedBlocksByAccess(sqlBlocks, accessChecker) {
+						subNodes := renderBlockMarkdownR(b.ID, &rendered, currentTree.Box, access)
 						for _, subNode := range subNodes {
 							if richTableCells {
 								if err = treenode.MaterializeTableCellRichExport(subNode); nil != err {
@@ -5150,12 +5181,21 @@ func removeAssetsID(tree *parse.Tree, assetsOldNew, assetsNewOld map[string]stri
 	}
 }
 
-func getExportBlockRefLinkText(blockRef *ast.Node, blockRefTextLeft, blockRefTextRight, boxID string) (defID, linkText string) {
+func getExportBlockRefLinkText(blockRef *ast.Node, blockRefTextLeft, blockRefTextRight, boxID string, access *BlockDOMPublishAccess) (defID, linkText string) {
 	confEditorSnapshot := Conf.LoadEditor()
 
 	defID, linkText, _ = treenode.GetBlockRef(blockRef)
 	if "" == linkText {
-		if IsEncryptedBox(boxID) {
+		if access != nil {
+			if access.allowsRoot(defID) {
+				if tree := loadTreeForBlockDOM(defID, boxID); tree != nil {
+					if node := treenode.GetNodeInTree(tree, defID); access.allowsNode(node) {
+						access.removeDeniedDescendants(tree.Root)
+						linkText = renderBlockTextWithoutOCRAssets(node, nil, true)
+					}
+				}
+			}
+		} else if IsEncryptedBox(boxID) {
 			linkText = GetBlockRefTextInBox(defID, boxID)
 		} else {
 			linkText = sql.GetRefText(defID)

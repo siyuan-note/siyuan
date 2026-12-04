@@ -3,7 +3,7 @@ import {BlockPanel} from "./Panel";
 import {isAbove} from "../util/zIndex";
 import {hasClosestByAttribute, hasClosestByClassName,} from "../protyle/util/hasClosest";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
-import {hideTooltip, isInteractiveTooltipTarget, showTooltip} from "../dialog/tooltip";
+import {controlTooltip, hideTooltip, isInteractiveTooltipTarget, showTooltip} from "../dialog/tooltip";
 import {isEncryptedBox, isLocalPath, parseSiYuanUriInfo} from "../util/pathName";
 import type {App} from "../index";
 import {Constants} from "../constants";
@@ -201,8 +201,10 @@ export const initBlockPopover = (app: App) => {
             hideTooltip();
             return;
         }
+        const shortcutElement = hasClosestByAttribute(event.target, "data-tooltip-shortcut", null);
         const aElement = image || (isListItemAction && listItemActionElement) ||
             hasClosestByAttribute(event.target, "data-type", "a", true) ||
+            shortcutElement ||
             hasClosestByClassName(event.target, "ariaLabel") ||
             hasClosestByAttribute(event.target, "data-type", "tab-header") ||
             hasClosestByAttribute(event.target, "data-type", "inline-memo") ||
@@ -210,12 +212,13 @@ export const initBlockPopover = (app: App) => {
             hasClosestByAttribute(event.target, "data-type", "setRelationCell", true) ||
             hasClosestByClassName(event.target, "av__cell");
         if (aElement) {
+            const hasShortcut = aElement === shortcutElement;
             const aElementParent = aElement.parentElement;
             let tooltipClass = "";
             let tooltipTarget = aElement as Element;
             let tooltipPositionOverride = isListItemAction ? "north" : undefined;
             let tip = image ? getImageTooltip(image) : isListItemAction ? window.siyuan.languages.listItemActionTip :
-                aElement.getAttribute("aria-label") || "";
+                hasShortcut ? controlTooltip(aElement) : aElement.getAttribute("aria-label") || "";
             const imagePath = image?.getAttribute("data-src") || image?.getAttribute("src") || "";
             if (image && !window.siyuan.isPublish && isLocalPath(imagePath) && !/[?&]box=/.test(imagePath) &&
                 !isEncryptedBox(image.closest("[data-notebook-id]")?.getAttribute("data-notebook-id"))) {
@@ -413,7 +416,7 @@ export const initBlockPopover = (app: App) => {
             if (tip && !aElement.classList.contains("b3-tooltips")) {
                 // https://github.com/siyuan-note/siyuan/issues/11294
                 try {
-                    if (image) {
+                    if (image || hasShortcut) {
                         showTooltip(tip, tooltipTarget, tooltipClass, event, tooltipSpace, tooltipPositionOverride);
                     } else {
                         showTooltip(decodeURIComponent(tip), tooltipTarget, tooltipClass, event, tooltipSpace,

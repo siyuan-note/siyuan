@@ -771,6 +771,34 @@
   vertical-align: top;
 }
 
+.table[custom-sy-table-fit-width="true"] > div:first-child > table {
+  &:not([data-sy-table-virtual-id]) {
+    width: calc(100% - var(--b3-table-end-margin, var(--b3-table-add-column-space, 0px)));
+
+    // 适应模式只覆盖布局，内联列宽仍作为关闭模式后的手动列宽保存。
+    > colgroup > col {
+      /* stylelint-disable-next-line declaration-no-important -- 适应模式覆盖已保存的内联列宽。 */
+      width: auto !important;
+    }
+  }
+
+  > colgroup > col {
+    /* stylelint-disable-next-line declaration-no-important -- 适应模式使用统一的最小列宽。 */
+    min-width: max(60px, 4em) !important;
+  }
+
+  > thead > tr > th,
+  > thead > tr > td,
+  > tbody > tr > th,
+  > tbody > tr > td,
+  > tfoot > tr > th,
+  > tfoot > tr > td {
+    /* stylelint-disable-next-line declaration-no-important -- 粘贴的单元格可能另有内联宽度。 */
+    width: auto !important;
+    overflow-wrap: anywhere;
+  }
+}
+
 .b3-typography {
   font-family: var(--b3-font-family);
   word-wrap: break-word;

@@ -329,6 +329,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     const localeInfo = new Intl.Locale(locale);
     const weekStart = 1;
     const monthFormatter = new Intl.DateTimeFormat(locale, {month: "long", calendar: "gregory", timeZone: "UTC"});
+    const shortMonthFormatter = new Intl.DateTimeFormat(locale, {month: "short", calendar: "gregory", timeZone: "UTC"});
     const weekdayFormatter = new Intl.DateTimeFormat(locale, {weekday: "short", timeZone: "UTC"});
     const narrowWeekdayFormatter = new Intl.DateTimeFormat(locale, {weekday: "narrow", timeZone: "UTC"});
     const fullWeekdayFormatter = new Intl.DateTimeFormat(locale, {weekday: "long", timeZone: "UTC"});
@@ -418,6 +419,11 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     if (maxDate && dateToDays(focusDate) > dateToDays(maxDate)) { focusDate = maxDate; }
     let month = {...focusDate, day: 1};
     let settledMonth = {...month};
+    let settledFocusDate = focusDate;
+    const focusInMonth = (target: ICivilDate) => {
+        const reference = parseDate(getDateInputDraft(dateInput)) || localToday();
+        return addMonths({...target, day: reference.day}, 0);
+    };
     const toolbar = doc.createElement("div");
     toolbar.className = "date-picker__navigation";
     const makeButton = (label: string, className = "b3-button b3-button--cancel") => {
@@ -433,37 +439,67 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     const next = makeButton(lang.next, "block__icon block__icon--show");
     next.setAttribute("aria-label", lang.next);
     next.innerHTML = '<svg><use xlink:href="#iconRight"></use></svg>';
+    const monthHeading = doc.createElement("div");
+    monthHeading.className = "date-picker__month-heading";
     const monthToggle = makeButton("");
     monthToggle.classList.add("date-picker__month-toggle");
     monthToggle.setAttribute("aria-expanded", "false");
-    const monthEditor = doc.createElement("div");
-    monthEditor.className = "date-picker__month-editor fn__none";
-    monthEditor.id = "date-picker-month-" + Math.random().toString(36).substring(2);
-    monthToggle.setAttribute("aria-controls", monthEditor.id);
-    const months = doc.createElement("select");
-    months.className = "b3-select" + (touch ? " b3-select" + touch : "");
+    const monthLabel = doc.createElement("span");
+    monthToggle.append(monthLabel);
+    const months = doc.createElement("div");
+    months.className = "date-picker__months fn__none";
+    months.id = "date-picker-month-" + Math.random().toString(36).substring(2);
+    months.setAttribute("role", "group");
     months.setAttribute("aria-label", lang.month);
-    for (let i = 0; i < 12; i++) {
-        const option = doc.createElement("option");
-        option.value = String(i + 1);
-        option.textContent = monthFormatter.format(Date.UTC(2024, i, 1));
-        months.append(option);
-    }
-    const year = doc.createElement("input");
-    year.className = "b3-text-field" + (touch ? " b3-text-field" + touch : "");
-    year.setAttribute("aria-label", lang.year);
-    const yearInput = createYearInputController(year, () => settledMonth.year);
-    const updateMonthOptions = () => {
-        const draft = Number(year.value);
-        const lastYear = !yearInput.isComposing() && /^[0-9]+$/.test(year.value) &&
-            Number.isInteger(draft) && draft >= 1 && draft <= 275760 ? draft === 275760 : month.year === 275760;
-        Array.from(months.options).forEach(option => { option.disabled = lastYear && Number(option.value) > 9; });
+    const monthButtons = Array.from({length: 12}, (_, index) => {
+        const timestamp = Date.UTC(2024, index, 1);
+        const button = makeButton("");
+        const label = doc.createElement("span");
+        label.textContent = shortMonthFormatter.format(timestamp);
+        button.append(label);
+        button.title = monthFormatter.format(timestamp);
+        button.setAttribute("aria-label", button.title);
+        button.dataset.month = String(index + 1);
+        button.addEventListener("click", () => {
+            if (!yearInput.isComposing()) { closeMonthEditor("day", index + 1); }
+        });
+        return button;
+    });
+    months.append(...monthButtons);
+    const focusMonthButton = (index: number) => {
+        monthButtons.forEach((button, i) => { button.tabIndex = i === index ? 0 : -1; });
+        monthButtons[index].focus({preventScroll: true});
     };
-    year.addEventListener("input", () => { updateMonthOptions(); previewYear(); });
+    months.addEventListener("keydown", event => {
+        const index = monthButtons.indexOf(event.target as HTMLButtonElement);
+        if (index === -1 || event.isComposing || yearInput.isComposing()) { return; }
+        const rtl = doc.defaultView.getComputedStyle(months).direction === "rtl";
+        const last = month.year === 275760 ? 8 : 11;
+        let target: number;
+        if (event.key === "ArrowLeft") { target = index + (rtl ? 1 : -1); }
+        else if (event.key === "ArrowRight") { target = index + (rtl ? -1 : 1); }
+        else if (event.key === "ArrowUp") { target = index - 4; }
+        else if (event.key === "ArrowDown") { target = index + 4; }
+        else if (event.key === "Home") { target = 0; }
+        else if (event.key === "End") { target = last; }
+        else { return; }
+        event.preventDefault();
+        event.stopPropagation();
+        if (target >= 0 && target <= last) { focusMonthButton(target); }
+    });
+    const year = doc.createElement("input");
+    year.className = "date-picker__year fn__none b3-text-field" + (touch ? " b3-text-field" + touch : "");
+    year.id = months.id + "-year";
+    year.setAttribute("aria-label", lang.year);
+    monthToggle.setAttribute("aria-controls", `${months.id} ${year.id}`);
+    const yearFirst = headingFormatter.formatToParts(0).find(part => part.type === "year" || part.type === "month")?.type === "year";
+    monthHeading.append(...(yearFirst ? [year, monthToggle] : [monthToggle, year]));
+    const yearInput = createYearInputController(year, () => settledMonth.year);
+    year.addEventListener("focus", () => year.select());
+    year.addEventListener("input", () => previewYear());
     year.addEventListener("compositionstart", () => notify());
-    year.addEventListener("compositionend", () => { updateMonthOptions(); previewYear(); notify(); });
-    monthEditor.append(months, year);
-    toolbar.append(monthToggle, previous, next);
+    year.addEventListener("compositionend", () => { previewYear(); notify(); });
+    toolbar.append(monthHeading, previous, next);
     const calendar = doc.createElement("table");
     calendar.className = "date-picker__calendar";
     calendar.dir = "ltr";
@@ -492,6 +528,21 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         heading.append(cell);
     }
     const body = calendar.createTBody();
+    const monthEditorOpen = () => monthToggle.getAttribute("aria-expanded") === "true";
+    const insideMonthEditor = (element: Element) => element === year || months.contains(element);
+    const hasMonthEditorFocus = () => monthEditorOpen() && insideMonthEditor(doc.activeElement);
+    const renderMonthHeading = () => {
+        monthLabel.textContent = monthEditorOpen() ? shortMonthFormatter.format(dateToDays(month) * 86400000) : caption.textContent;
+        monthToggle.title = caption.textContent;
+        monthToggle.setAttribute("aria-label", caption.textContent);
+    };
+    const setMonthEditorOpen = (open: boolean) => {
+        monthToggle.setAttribute("aria-expanded", String(open));
+        year.classList.toggle("fn__none", !open);
+        months.classList.toggle("fn__none", !open);
+        if (!open) { monthButtons.forEach(button => { button.tabIndex = -1; }); }
+        renderMonthHeading();
+    };
     const candidate = (date: ICivilDate) => candidateForDay(date, options, timeInput && getTimeInputValue(timeInput) || "00:00");
     const selectDay = (date: ICivilDate, confirm = false, keepMonth = false) => {
         if (disposed || composing.size || yearInput.isComposing()) { return; }
@@ -510,15 +561,20 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     let lastClickedDay: string;
     const render = (focus = false, preserveYearDraft = false) => {
         if (!dateInput || disposed) { return; }
-        months.value = String(month.month);
         if (!preserveYearDraft) {
             settledMonth = {...month};
+            settledFocusDate = focusDate;
             yearInput.setValue(month.year);
         }
         caption.textContent = headingFormatter.format(dateToDays(month) * 86400000);
-        monthToggle.textContent = caption.textContent;
-        monthToggle.title = caption.textContent;
-        updateMonthOptions();
+        renderMonthHeading();
+        monthButtons.forEach((button, index) => {
+            const selected = index + 1 === month.month;
+            button.classList.toggle("b3-button--cancel", !selected);
+            button.setAttribute("aria-pressed", String(selected));
+            button.tabIndex = selected && monthEditorOpen() ? 0 : -1;
+            button.disabled = month.year === 275760 && index >= 9;
+        });
         const rtl = doc.defaultView.getComputedStyle(root).direction === "rtl";
         previous.querySelector("use").setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", rtl ? "#iconRight" : "#iconLeft");
         next.querySelector("use").setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", rtl ? "#iconLeft" : "#iconRight");
@@ -588,7 +644,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         if (target) {
             target.tabIndex = 0;
             if (focus) { target.focus({preventScroll: true}); }
-        } else if (focus) { months.focus({preventScroll: true}); }
+        } else if (focus) { monthToggle.focus({preventScroll: true}); }
     };
     const previewYear = () => {
         if (yearInput.isComposing()) { return; }
@@ -598,75 +654,71 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
             {...settledMonth};
         if (month.year === preview.year && month.month === preview.month) { return; }
         month = preview;
-        focusDate = month;
+        focusDate = valid ? focusInMonth(month) : settledFocusDate;
         render(false, true);
     };
     previous.addEventListener("click", () => {
         if (yearInput.isComposing()) { return; }
         navigate();
-        month = addMonths(month, -1); focusDate = month; render();
+        month = addMonths(month, -1); focusDate = focusInMonth(month); render();
     });
     next.addEventListener("click", () => {
         if (yearInput.isComposing()) { return; }
         navigate();
-        month = addMonths(month, 1); focusDate = month; render();
+        month = addMonths(month, 1); focusDate = focusInMonth(month); render();
     });
-    const navigate = () => {
+    const navigate = (selectedMonth?: number) => {
         if (yearInput.isComposing()) { return; }
-        const nextYear = yearInput.commit();
-        if (nextYear === undefined) {
-            if (month.year !== settledMonth.year || month.month !== settledMonth.month) { month = {...settledMonth}; render(); }
-            months.value = String(month.month);
+        const committedYear = yearInput.commit();
+        const nextYear = committedYear ?? settledMonth.year;
+        const requestedMonth = selectedMonth ?? (committedYear === undefined ? settledMonth.month : month.month);
+        const nextMonth = nextYear === 275760 ? Math.min(9, requestedMonth) : requestedMonth;
+        const target = {year: nextYear, month: nextMonth, day: 1};
+        if (month.year === nextYear && month.month === nextMonth && selectedMonth === undefined) {
+            settledMonth = target;
+            settledFocusDate = focusDate;
             return;
         }
-        const nextMonth = nextYear === 275760 ? Math.min(9, Number(months.value)) : Number(months.value);
-        months.value = String(nextMonth);
-        settledMonth = {year: nextYear, month: nextMonth, day: 1};
-        if (month.year === nextYear && month.month === nextMonth) { return; }
-        month = {year: nextYear, month: nextMonth, day: 1};
-        focusDate = month;
+        month = target;
+        focusDate = committedYear === undefined && selectedMonth === undefined ? settledFocusDate : focusInMonth(target);
         render();
     };
-    months.addEventListener("change", navigate);
-    months.addEventListener("pointerdown", navigate);
-    year.addEventListener("change", navigate);
-    year.addEventListener("blur", navigate);
-    const closeMonthEditor = (focus = false) => {
+    year.addEventListener("change", () => navigate());
+    year.addEventListener("blur", () => navigate());
+    const closeMonthEditor = (focus?: "title" | "day", selectedMonth?: number) => {
         if (yearInput.isComposing()) { return; }
-        navigate();
-        monthEditor.classList.add("fn__none");
-        monthToggle.setAttribute("aria-expanded", "false");
-        if (focus) { monthToggle.focus({preventScroll: true}); }
+        navigate(selectedMonth);
+        setMonthEditorOpen(false);
+        if (focus === "title") { monthToggle.focus({preventScroll: true}); }
+        if (focus === "day") { focusTarget().focus({preventScroll: true}); }
     };
     const cancelMonthEdit = () => {
-        if (yearInput.isComposing() || monthToggle.getAttribute("aria-expanded") !== "true") { return false; }
+        if (yearInput.isComposing() || !monthEditorOpen()) { return false; }
         month = {...settledMonth};
+        focusDate = settledFocusDate;
         render();
-        monthEditor.classList.add("fn__none");
-        monthToggle.setAttribute("aria-expanded", "false");
+        setMonthEditorOpen(false);
         monthToggle.focus({preventScroll: true});
         return true;
     };
     monthToggle.addEventListener("click", () => {
-        if (monthToggle.getAttribute("aria-expanded") === "true") { closeMonthEditor(true); return; }
-        monthEditor.classList.remove("fn__none");
-        monthToggle.setAttribute("aria-expanded", "true");
-        year.focus({preventScroll: true});
-        year.select();
+        if (monthEditorOpen()) { closeMonthEditor("title"); return; }
+        setMonthEditorOpen(true);
+        focusMonthButton(month.month - 1);
     });
-    monthEditor.addEventListener("focusout", event => {
+    root.addEventListener("focusout", event => {
         const next = event.relatedTarget as Element;
-        if (next && !monthEditor.contains(next) && next !== monthToggle &&
-            !next.closest(".b3-menu")) { closeMonthEditor(); }
+        if (monthEditorOpen() && insideMonthEditor(event.target as Element) && next && !insideMonthEditor(next) &&
+            !toolbar.contains(next) && !next.closest(".b3-menu")) { closeMonthEditor(); }
     });
     root.addEventListener("pointerdown", event => {
         // 按钮完成点击后再转移焦点，避免失焦收起编辑区使鼠标落到另一行日期。
-        if (monthEditor.contains(doc.activeElement) && (event.target as Element).closest("button")) { event.preventDefault(); }
+        if (hasMonthEditorFocus() && (event.target as Element).closest("button")) { event.preventDefault(); }
     });
     year.addEventListener("keydown", event => {
         if (event.key === "Enter" && !yearInput.isComposing() && !event.isComposing && event.keyCode !== 229) {
             event.preventDefault(); event.stopPropagation();
-            closeMonthEditor(true);
+            closeMonthEditor("title");
         }
     });
     inputs.forEach(input => {
@@ -717,7 +769,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
     if (dateInput) { toolbar.insertBefore(today, previous); }
     shortcuts.append(clear);
     if (!options.hideFields) { root.append(fields); }
-    if (dateInput) { root.append(toolbar, monthEditor, calendar); }
+    if (dateInput) { root.append(toolbar, months, calendar); }
     if (!options.hideClear) { root.append(shortcuts); }
     root.append(error);
     host.append(root);
@@ -729,6 +781,7 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         clearButton: clear,
         draft: readValue,
         cancelMonthEdit,
+        hasMonthEditorFocus,
         isComposing: () => composing.size > 0 || yearInput.isComposing(),
         validate,
         commit: (): string | undefined => {

@@ -200,7 +200,7 @@ test("filter date dropdowns preserve endpoint semantics and isolate editor roots
         await open(start);
         equal(transactions.length, beforeYear, "opening the focused input does not save");
         popup().querySelector<HTMLButtonElement>(".date-picker__month-toggle").click();
-        const year = popup().querySelector<HTMLInputElement>(".date-picker__month-editor input");
+        const year = popup().querySelector<HTMLInputElement>(".date-picker__year");
         year.value = "2026";
         year.dispatchEvent(new InputEvent("input", {bubbles: true}));
         year.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true, cancelable: true}));

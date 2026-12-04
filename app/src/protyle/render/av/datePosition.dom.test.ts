@@ -122,7 +122,16 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
                 const toggle = inputs[2].parentElement.firstElementChild.getBoundingClientRect();
                 ok(Math.abs(endpoint.left - toggle.left) <= 1, "endpoint and menu row labels align");
                 menu.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click(); await tick(); check("year editor");
-                const year = menu.querySelector<HTMLInputElement>(".date-picker__month-editor input");
+                const year = menu.querySelector<HTMLInputElement>(".date-picker__year");
+                const yearRect = year.getBoundingClientRect();
+                const startLabel = menu.querySelector(".date-picker__endpoint > span").getBoundingClientRect();
+                ok(Math.abs(yearRect.left - startLabel.left) <= 1, `year aligns with the date field (${yearRect.left} vs ${startLabel.left})`);
+                const yearStyle = getComputedStyle(year);
+                const yearTextWidth = yearRect.width - parseFloat(yearStyle.paddingLeft) - parseFloat(yearStyle.paddingRight);
+                const measure = document.createElement("canvas").getContext("2d");
+                measure.font = `${yearStyle.fontSize} ${yearStyle.fontFamily}`;
+                const fourDigits = measure.measureText("0000").width;
+                ok(Math.abs(yearTextWidth - fourDigits) <= 2, `year field fits four figures (${yearTextWidth} vs ${fourDigits})`);
                 year.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}));
                 inputs[3].click(); inputs[2].click(); await tick(); check("collapsed");
             }

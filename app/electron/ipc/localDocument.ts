@@ -12,7 +12,7 @@ const officeMainPart = new Map([
 
 const markdownExtensions = new Set([".md", ".markdown"]);
 const textExtensions = new Set([
-    ".txt", ".log", ".json", ...markdownExtensions,
+    ".txt", ".log", ".json", ".jsonl", ".ndjson", ".srt", ".vtt", ...markdownExtensions,
     ".c", ".h", ".cc", ".cpp", ".cxx", ".c++", ".hh", ".hpp", ".hxx", ".h++",
     ".go", ".rs", ".java", ".cs",
 ]);
@@ -30,6 +30,10 @@ const extensionMatches = new Map<string, (header: Buffer) => boolean>([
     [".tif", header => isTIFF(header)],
     [".tiff", header => isTIFF(header)],
     [".jp2", header => header.subarray(0, 12).equals(Buffer.from("0000000c6a5020200d0a870a", "hex"))],
+    [".j2c", header => isJPEG2000Codestream(header)],
+    [".j2k", header => isJPEG2000Codestream(header)],
+    [".jxl", header => isJPEGXL(header)],
+    [".qoi", header => isQOI(header)],
     [".avif", header => hasBMFFBrand(header, ["avif", "avis"])],
     [".heic", header => hasBMFFBrand(header, ["heic", "heix", "hevc", "hevx"])],
     [".heif", header => hasBMFFBrand(header, ["heic", "heix", "hevc", "hevx", "mif1", "msf1"])],
@@ -39,21 +43,29 @@ const extensionMatches = new Map<string, (header: Buffer) => boolean>([
     [".aif", header => isAIFF(header)],
     [".aiff", header => isAIFF(header)],
     [".aifc", header => startsWith(header, "FORM") && startsWith(header.subarray(8), "AIFC")],
+    [".au", header => isSunAudio(header)],
+    [".snd", header => isSunAudio(header)],
+    [".caf", header => startsWith(header, "caff\0\x01") && startsWith(header.subarray(8), "desc")],
     [".mp3", header => isMP3(header)],
     [".aac", header => header.length >= 7 && header[0] === 0xff && (header[1] & 0xf6) === 0xf0],
     [".m4a", header => hasBMFFBrand(header, ["M4A ", "isom", "mp42"])],
+    [".m4b", header => hasBMFFBrand(header, ["M4B "])],
     [".mp4", header => hasBMFFBrand(header, mp4Brands)],
     [".m4v", header => hasBMFFBrand(header, ["M4V ", ...mp4Brands])],
     [".mpeg", header => isMPEGVideo(header)],
     [".mpg", header => isMPEGVideo(header)],
     [".mov", header => hasBMFFBrand(header, ["qt  "])],
+    [".3gp", header => hasBMFFBrand(header, ["3gp4", "3gp5", "3gp6", "3gp7", "3gp8", "3gp9"])],
+    [".3g2", header => hasBMFFBrand(header, ["3g2a", "3g2b", "3g2c"])],
     [".ogg", header => isOggAudio(header)],
     [".oga", header => isOggAudio(header)],
     [".opus", header => isOgg(header) && header.includes("OpusHead", 27)],
+    [".spx", header => isOgg(header) && header[26] > 0 && startsWith(header.subarray(27 + header[26]), "Speex   ")],
     [".ogv", header => isOgg(header) && header.includes(Buffer.from("\x80theora", "latin1"), 27)],
     [".webm", header => hasEBMLDocType(header, "webm")],
     [".weba", header => hasEBMLDocType(header, "webm")],
     [".mkv", header => hasEBMLDocType(header, "matroska")],
+    [".mka", header => hasEBMLDocType(header, "matroska")],
 ]);
 
 const startsWith = (header: Buffer, signature: string) =>
@@ -70,6 +82,19 @@ const isAIFF = (header: Buffer) => startsWith(header, "FORM") &&
 
 const isTIFF = (header: Buffer) => header.length >= 8 &&
     (startsWith(header, "II*\0") || startsWith(header, "MM\0*"));
+
+const isJPEG2000Codestream = (header: Buffer) => header.length >= 45 &&
+    startsWith(header, "\xff\x4f\xff\x51") && header.readUInt16BE(4) >= 41;
+
+const isJPEGXL = (header: Buffer) => header.length >= 4 &&
+    (startsWith(header, "\xff\x0a") || startsWith(header, "\0\0\0\x0cJXL \r\n\x87\n"));
+
+const isQOI = (header: Buffer) => header.length >= 22 && startsWith(header, "qoif") &&
+    header.readUInt32BE(4) > 0 && header.readUInt32BE(8) > 0 &&
+    (header[12] === 3 || header[12] === 4) && header[13] <= 1;
+
+const isSunAudio = (header: Buffer) => header.length >= 24 && startsWith(header, ".snd") &&
+    header.readUInt32BE(4) >= 24 && header.readUInt32BE(16) > 0 && header.readUInt32BE(20) > 0;
 
 const mp4Brands = ["isom", "iso2", "iso5", "iso6", "mp41", "mp42", "avc1"];
 
@@ -124,6 +149,20 @@ const matchesTextFormat = (content: Buffer, ext: string) => {
     if (ext === ".json") {
         JSON.parse(text);
         return true;
+    }
+    if (ext === ".jsonl" || ext === ".ndjson") {
+        const lines = text.replace(/\r?\n$/, "").split(/\r?\n/);
+        for (const line of lines) {
+            JSON.parse(line);
+        }
+        return true;
+    }
+    if (ext === ".vtt") {
+        return /^WEBVTT(?:[ \t][^\r\n]*)?(?:\r\n?|\n|$)/.test(text);
+    }
+    if (ext === ".srt") {
+        return /^\d+[ \t]*\r?\n\d{2,}:\d{2}:\d{2},\d{3}[ \t]+-->[ \t]+\d{2,}:\d{2}:\d{2},\d{3}(?=[ \t\r\n]|$)/
+            .test(text.trimStart());
     }
     if (markdownExtensions.has(ext)) {
         return !/<(?:\/?[a-z][\w:-]*(?=[\s>]|\/>)|[!?])/i.test(text);

@@ -97,11 +97,38 @@ test("desktop opening confirms by default and only exempts recognized local docu
         .map(ext => path.join(temp, "source" + ext));
     const scripts = [".py", ".js", ".sh", ".ps1"].map(ext => path.join(temp, "script" + ext));
     const binarySource = path.join(temp, "binary.cpp");
+    const additionalText = [
+        ["records.jsonl", '{"first":1}\n{"second":2}\n'],
+        ["records.ndjson", '{"first":1}\r\n{"second":2}'],
+        ["captions.srt", "1\n00:00:00,000 --> 00:00:01,000\nA caption\n"],
+        ["captions.vtt", "WEBVTT\n\n00:00.000 --> 00:01.000\nA caption\n"],
+    ];
+    const invalidAdditionalFiles = [
+        ["invalid.jsonl", '{"first":1}\ninvalid\n'],
+        ["invalid.srt", "1\nNot a cue\n"],
+        ["invalid.vtt", "Ordinary text\n"],
+        ["invalid.qoi", "Ordinary text\n"],
+    ];
+    const jpeg2000Header = "ff4fff510029" + "00".repeat(39);
+    const sunAudioHeader = "2e736e6400000018000000000000000300001f4000000001";
     const media = [
         [path.join(temp, "audio.aifc"), "464f524d0000002041494643"],
         [path.join(temp, "video.m4v"), "00000010667479704d34562000000000"],
         [path.join(temp, "video.mpeg"), "000001ba4400040004010000"],
         [path.join(temp, "video.mpg"), "000001b32d01e03400002000"],
+        [path.join(temp, "image.j2c"), jpeg2000Header],
+        [path.join(temp, "image.j2k"), jpeg2000Header],
+        [path.join(temp, "image.jxl"), "0000000c4a584c200d0a870a0000001466747970"],
+        [path.join(temp, "codestream.jxl"), "ff0a0000"],
+        [path.join(temp, "image.qoi"), "716f696600000001000000010300c00000000000000001"],
+        [path.join(temp, "audio.au"), sunAudioHeader],
+        [path.join(temp, "audio.snd"), sunAudioHeader],
+        [path.join(temp, "audio.caf"), "636166660001000064657363"],
+        [path.join(temp, "audio.m4b"), "00000010667479704d34422000000000"],
+        [path.join(temp, "audio.mka"), "1a45dfa38b4282886d6174726f736b61"],
+        [path.join(temp, "audio.spx"), "4f67675300" + "00".repeat(21) + "01505370656578202020"],
+        [path.join(temp, "video.3gp"), "00000010667479703367703600000000"],
+        [path.join(temp, "video.3g2"), "00000010667479703367326100000000"],
     ];
     const image = path.join(temp, "attachment.png");
     const badImage = path.join(temp, "unknown.png");
@@ -116,6 +143,7 @@ test("desktop opening confirms by default and only exempts recognized local docu
         ...sourceFiles.map(filePath => writeFile(filePath, "// Example source\n")),
         ...scripts.map(filePath => writeFile(filePath, "Example text\n")),
         writeFile(binarySource, Buffer.from([0, 1, 2, 3])),
+        ...[...additionalText, ...invalidAdditionalFiles].map(([name, content]) => writeFile(path.join(temp, name), content)),
         ...media.map(([filePath, header]) => writeFile(filePath, Buffer.from(header, "hex"))),
         writeFile(image, Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010802000000", "hex")),
         writeFile(badImage, "The contents are not PNG"),
@@ -145,6 +173,12 @@ test("desktop opening confirms by default and only exempts recognized local docu
     }
     for (const filePath of [...scripts, binarySource]) {
         await check(filePath, "prompt");
+    }
+    for (const [name] of additionalText) {
+        await check(path.join(temp, name), "open");
+    }
+    for (const [name] of invalidAdditionalFiles) {
+        await check(path.join(temp, name), "prompt");
     }
     for (const [filePath] of media) {
         await check(filePath, "open");

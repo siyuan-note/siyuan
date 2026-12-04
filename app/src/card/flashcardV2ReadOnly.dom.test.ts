@@ -8,7 +8,8 @@ import {promisify} from "node:util";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {compile} from "sass";
 
-const browserCase = async (source: string, luteSource: string, reviewCSS: string, previewSource: string, modeSource: string) => {
+const browserCase = async (source: string, luteSource: string, reviewCSS: string, previewSource: string, modeSource: string,
+    tabsSource: string, tabsModules: Record<string, string>) => {
     const check: typeof assert = require("node:assert/strict");
     const insert = (text: string) => require("electron").ipcRenderer.invoke("insert-review-text", text);
     new Function(luteSource)();
@@ -68,6 +69,55 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     const style = document.createElement("style");
     style.textContent = reviewCSS;
     document.head.append(style);
+    const load = (script: string, modules?: Record<string, unknown>) => {
+        const exports: Record<string, unknown> = {};
+        new Function("exports", "require", script)(exports, (id: string) => modules[id]);
+        return exports;
+    };
+    const tabs = load(tabsModules.render, {
+        "./tabsState": load(tabsModules.state),
+        "./tabsVisibility": load(tabsModules.visibility),
+        "./tabsDrag": {bindTabsDrag() {}, cancelTabsDrag() {}, isDraggingTabs: () => false},
+        "../../util/escape": {escapeHtml: (label: string) => label},
+        "./tabsAttributes": {clearTabsAttributes() {}, renderTabsAttributes() {}},
+        "../../util/tabHoverSwitch": {clearTabHoverSwitch() {}, scheduleTabHoverSwitch() {}},
+    });
+    const {renderFlashcardV2Tabs, destroyFlashcardV2Tabs} = new Function("tabsRender", "destroyTabsRender", "processRender", "window",
+        tabsSource + "\nreturn {renderFlashcardV2Tabs, destroyFlashcardV2Tabs};")(
+        tabs.tabsRender, tabs.destroyTabsRender, () => {}, {siyuan: {languages: {tabItem: "Tab"}}}) as {
+        renderFlashcardV2Tabs: (face: Element, maskTitles: boolean) => void;
+        destroyFlashcardV2Tabs: (surface: Element) => void;
+    };
+    const review = document.createElement("div");
+    const panel = (id: string, label: string) => `<div class="tab-item" data-node-id="${id}">` +
+        `<div class="tab-item-info"><div class="tab-item-title">${label}</div></div>` +
+        `<div class="tab-item-content">Contents ${id}</div></div>`;
+    const group = (firstLabel: string) => '<div class="tabs" data-type="NodeTabs" tabs-active-id="first">' +
+        panel("first", firstLabel) + panel("second", "Second tab") + "</div>";
+    review.innerHTML = `<div class="protyle-wysiwyg" data-flashcard-front>${group("First tab")}</div>` +
+        `<div data-flashcard-answer><div class="protyle-wysiwyg">${group("Answer tab")}</div></div>`;
+    document.body.append(review);
+    const front = review.querySelector("[data-flashcard-front]");
+    const back = review.querySelector("[data-flashcard-answer] .protyle-wysiwyg");
+    renderFlashcardV2Tabs(front, false);
+    renderFlashcardV2Tabs(back, false);
+    const buttons = front.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    check.equal(buttons.length, 2);
+    check.equal(front.querySelector(".tabs-add"), null);
+    check.equal(getComputedStyle(front.querySelector('[data-node-id="second"]')).display, "none");
+    buttons[1].click();
+    check.equal(buttons[1].getAttribute("aria-selected"), "true");
+    check.equal(getComputedStyle(front.querySelector('[data-node-id="first"]')).display, "none");
+    check.equal(back.querySelector('[role="tab"]').getAttribute("aria-selected"), "true");
+    check.equal(front.querySelector(".tabs").getAttribute("tabs-active-id"), "first");
+    destroyFlashcardV2Tabs(review);
+    front.innerHTML = group('<span data-type="mark">Concealed title</span>');
+    await Promise.resolve();
+    check.equal(front.querySelector('[role="tab"]'), null, "disposed controls do not render the next card");
+    renderFlashcardV2Tabs(front, true);
+    check.equal(front.querySelector('[role="tab"]'), null, "masked titles are not copied to tab button labels");
+    review.remove();
+
     const mode = {} as typeof import("./flashcardMode");
     new Function("exports", modeSource)(mode);
     const card = document.createElement("div");
@@ -133,7 +183,7 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     return "Read-only flashcard surfaces verified";
 };
 
-test("review content stays read-only, groups adjacent mark placeholders, and previews visible ordinary images", {
+test("review content stays read-only, switches tabs, masks answers and previews ordinary images", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -151,11 +201,16 @@ test("review content stays read-only, groups adjacent mark placeholders, and pre
     assert.match(session.slice(end), /contentElement\.addEventListener\("dblclick", previewFlashcardV2Image\)/);
     const preview = transpileModule(session.slice(start, end), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const luteSource = readFileSync("stage/protyle/js/lute/lute.min.js", "utf8");
-    const reviewCSS = ["src/assets/scss/business/_card.scss", "src/assets/scss/component/_text-field.scss"]
+    const reviewCSS = ["src/assets/scss/business/_card.scss", "src/assets/scss/component/_text-field.scss", "src/assets/scss/protyle/_tabs.scss"]
         .map(file => compile(file).css).join("\n");
-    const mode = transpileModule(readFileSync("src/card/flashcardMode.ts", "utf8"),
+    const compileModule = (file: string) => transpileModule(readFileSync(file, "utf8"),
         {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText;
-    const args = [source, luteSource, reviewCSS, preview, mode].map(arg => JSON.stringify(arg)).join(", ");
+    const mode = compileModule("src/card/flashcardMode.ts");
+    const tabsSource = transpileModule(session.slice(session.indexOf("const renderFlashcardV2Tabs ="), end),
+        {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const tabsModules = {render: compileModule("src/protyle/render/tabsRender.ts"),
+        state: compileModule("src/protyle/render/tabsState.ts"), visibility: compileModule("src/protyle/render/tabsVisibility.ts")};
+    const args = [source, luteSource, reviewCSS, preview, mode, tabsSource, tabsModules].map(arg => JSON.stringify(arg)).join(", ");
     const contents = `const __name = value => value; (${browserCase.toString()})(${args})`;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-review-read-only-"));
     const script = path.join(temporary, "run.cjs");

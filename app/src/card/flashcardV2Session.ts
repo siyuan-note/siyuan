@@ -45,6 +45,7 @@ import {
     showFlashcardAnswer,
 } from "./flashcardMode";
 import {highlightRender} from "../protyle/render/highlightRender";
+import {destroyTabsRender, tabsRender} from "../protyle/render/tabsRender";
 import {previewImages} from "../protyle/preview/image";
 import {processRender} from "../protyle/util/processCode";
 import {removeCompressURL} from "../util/imageURL";
@@ -930,6 +931,18 @@ const previewFlashcardV2Image = (event: MouseEvent) => {
     previewImages([{src: removeCompressURL(src), video}]);
 };
 
+const renderFlashcardV2Tabs = (face: Element, maskTitles: boolean) => {
+    // 页签按钮的可访问名称来自标题文本，不能包含待揭晓的标记。
+    if (face.querySelector('.tabs[data-type="NodeTabs"]') &&
+        (!maskTitles || !face.querySelector(".tab-item-title span[data-type~=mark]"))) {
+        tabsRender(face, {label: window.siyuan.languages.tabItem, shown: item => processRender(item)});
+    }
+};
+
+const destroyFlashcardV2Tabs = (surface: Element) => {
+    surface.querySelectorAll("[data-flashcard-front], [data-flashcard-answer] > .protyle-wysiwyg").forEach(destroyTabsRender);
+};
+
 const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
     current: Pick<IFlashcardV2SessionQueueCard["sessionCard"], "cardID" | "optionOrder" | "dynamicOptions">,
     isCurrent: () => boolean, callback: (rendered: IFlashcardV2RenderedCard) => void,
@@ -945,6 +958,8 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
     const pathElement = dialog.element.querySelector<HTMLElement>("[data-flashcard-path]");
     const frontElement = dialog.element.querySelector("[data-flashcard-front]") as HTMLElement;
     const answerElement = dialog.element.querySelector("[data-flashcard-answer]") as HTMLElement;
+    const backElement = answerElement.querySelector<HTMLElement>(".protyle-wysiwyg");
+    destroyFlashcardV2Tabs(dialog.element);
     closeFlashcardPathPanels(dialog.element);
     if (!preview) {
         pathElement.parentElement.classList.remove("fn__none");
@@ -1086,6 +1101,11 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
             }
             const sourceVisible = shouldShowFlashcardRatingsImmediately(Boolean(revealController), hasInternalAnswer,
                 hasRenderedAnswer);
+            if (!revealController && ankiFront === undefined && specialFront === undefined &&
+                !model.source.sourceType.startsWith("plugin:")) {
+                renderFlashcardV2Tabs(frontElement, hasInternalAnswer && displayConfig.mark);
+                renderFlashcardV2Tabs(backElement, false);
+            }
             if (sourceVisible) {
                 setActionsVisible(dialog, true);
             }
@@ -1179,6 +1199,7 @@ export const openFlashcardV2Preview = (cardIDs: string[], initialIndex = 0,
         height: "min(760px, 86vh)",
         destroyCallback: () => {
             generation++;
+            destroyFlashcardV2Tabs(dialog.element);
             closeFlashcardPathPanels(dialog.element);
             rendered?.revealController?.destroy?.();
             rendered?.playbackController.cancel();
@@ -1581,6 +1602,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 },
                 destroyCallback: () => {
                     dismissLeechNotice?.();
+                    destroyFlashcardV2Tabs(dialog.element);
                     getFlashcardV2InlineEditor(dialog.element)?.destroy();
                     sourcePanel?.destroy(false);
                     closeFlashcardPathPanels(dialog.element);

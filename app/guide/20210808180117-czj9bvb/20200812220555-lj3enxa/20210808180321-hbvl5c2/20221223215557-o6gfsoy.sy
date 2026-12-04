@@ -7,7 +7,7 @@
 		"id": "20221223215557-o6gfsoy",
 		"title": "闪卡",
 		"type": "doc",
-		"updated": "20261204121414"
+		"updated": "20261204212717"
 	},
 	"Children": [
 		{
@@ -672,7 +672,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194151-6msabwl",
-				"updated": "20261203143242"
+				"updated": "20261204212717"
 			},
 			"Children": [
 				{
@@ -941,12 +941,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194151-0bh9rx5",
-				"updated": "20260804230000"
+				"updated": "20261204212717"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "进入复习后，界面会逐张展示待复习的卡片。每张卡片先展示问题面，点击「显示答案」或按 "
+					"Data": "进入复习后，界面会逐张展示待复习的卡片。在复习或预览普通闪卡时，点击卡面中的页签标题即可切换内容。每张卡片先展示问题面，点击「显示答案」或按 "
 				},
 				{
 					"Type": "NodeTextMark",

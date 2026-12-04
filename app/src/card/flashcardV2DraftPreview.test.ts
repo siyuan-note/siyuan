@@ -168,12 +168,12 @@ test("ordered and grouped cloze previews leave mark visibility to their reveal c
 test("draft renderer consumes its snapshot without model, block, context, or session requests", async () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const renderFlashcardV2Card =");
-    const body = source.slice(start, source.indexOf("const renderSessionCard =", start));
+    const body = source.slice(source.indexOf("const renderFlashcardV2Tabs ="), source.indexOf("const renderSessionCard =", start));
     const previewFlashcardV2Image = () => {};
     const node = () => ({
         innerHTML: "", className: "", textContent: "",
         classList: {add() {}, remove() {}, toggle(_className: string, force: boolean) { return force; }},
-        querySelector: (): {focus: () => void} => node(),
+        querySelector: (selector: string): {focus: () => void} => selector.startsWith(".tabs[") ? undefined : node(),
         querySelectorAll: () => [] as never[],
         appendChild() {}, insertAdjacentHTML() {}, remove() {}, replaceChildren() {}, focus() {},
         addEventListener(type: string, listener: () => void) {
@@ -203,6 +203,7 @@ test("draft renderer consumes its snapshot without model, block, context, or ses
             return doms.a;
         },
         processRender() {}, highlightRender() {}, previewFlashcardV2Image,
+        destroyTabsRender() {},
         makeFlashcardV2ContentReadOnly() {},
         prepareFlashcardV2Reveal: (): undefined => undefined,
         bindFlashcardV2ImageViewport: (): undefined => undefined,

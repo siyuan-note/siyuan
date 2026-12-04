@@ -2074,7 +2074,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130171500-5a049de",
-				"updated": "20261130171500"
+				"updated": "20261204105418"
 			},
 			"Children": [
 				{
@@ -2089,6 +2089,10 @@
 				{
 					"Type": "NodeText",
 					"Data": " to keep card management in a workspace tab."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " The Leeches filter uses the same rule as flashcard statistics. A card qualifies when its lapse count reaches the threshold in its current scheduling preset, even if no Leech tag is attached."
 				}
 			]
 		},

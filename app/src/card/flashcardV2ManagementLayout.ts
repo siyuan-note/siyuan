@@ -169,17 +169,20 @@ export const renderFlashcardManagementTagTree = (tags: {id: string; name: string
 
 export const countFlashcardManagementPage = (counts: Map<string, number>, cards: ReadonlyArray<{
     card: {flag: number; editLater?: unknown};
-    reviewState: {state: string; suspended: boolean; buriedUntil?: number};
+    reviewState: {state: string; suspended: boolean; lapses: number; buriedUntil?: number};
     effectiveTagIDs: string[];
-}>, now: number) => {
+    effectivePresetID: string;
+}>, now: number, leechThresholds: ReadonlyMap<string, number>) => {
     const increment = (key: string) => counts.set(key, (counts.get(key) ?? 0) + 1);
-    for (const {card, reviewState, effectiveTagIDs} of cards) {
+    for (const {card, reviewState, effectiveTagIDs, effectivePresetID} of cards) {
         increment("status:all");
         increment("status:" + reviewState.state);
         increment("flag:" + (card.flag || 0));
         if (card.editLater) { increment("status:editLater"); }
         if (reviewState.suspended) { increment("status:suspended"); }
         if (reviewState.buriedUntil > now) { increment("status:buried"); }
+        const leechThreshold = leechThresholds.get(effectivePresetID) ?? 8;
+        if (leechThreshold > 0 && reviewState.lapses >= leechThreshold) { increment("status:leech"); }
         for (const tag of new Set(effectiveTagIDs)) {
             increment("tag:" + tag);
         }

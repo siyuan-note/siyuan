@@ -358,13 +358,15 @@ test("status and flag filters keep their counts visible across sidebar layouts",
 
 test("sidebar counts accumulate across pages and match independent status and effective tag filters", () => {
     const counts = new Map<string, number>();
+    const thresholds = new Map([["suspend-only", 1], ["disabled", 0]]);
     countFlashcardManagementPage(counts, [{card: {flag: 3, editLater: {}},
-        reviewState: {state: "review", suspended: true, buriedUntil: 23},
-        effectiveTagIDs: ["tag-a", "tag-a", "leech"]}], 20);
+        reviewState: {state: "review", suspended: true, buriedUntil: 23, lapses: 1},
+        effectivePresetID: "suspend-only", effectiveTagIDs: ["tag-a", "tag-a"]}], 20, thresholds);
     countFlashcardManagementPage(counts, [{card: {flag: 0},
-        reviewState: {state: "new", suspended: false, buriedUntil: 20}, effectiveTagIDs: ["tag-a", "tag-b"]}], 20);
+        reviewState: {state: "new", suspended: false, buriedUntil: 20, lapses: 20},
+        effectivePresetID: "disabled", effectiveTagIDs: ["tag-a", "tag-b", "leech"]}], 20, thresholds);
     assert.equal(counts.get("status:all"), 2);
-    for (const state of ["review", "new", "suspended", "buried", "editLater"]) {
+    for (const state of ["review", "new", "suspended", "buried", "editLater", "leech"]) {
         assert.equal(counts.get("status:" + state), 1);
     }
     assert.equal(counts.get("flag:0"), 1);

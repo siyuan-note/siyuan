@@ -578,7 +578,7 @@ const managementStateShortcuts = (filters: IFlashcardManagementFilters) => {
     const activeFilters = managementStateFilters.filter(key => !!filters[key]);
     return buttons.map(([key, value, label]) => {
         const active = key ? filters[key] === value : activeFilters.length === 0;
-        const countKey = key === "leech" ? "tag:" + FLASHCARD_LEECH_TAG_ID : "status:" + (key === "reviewState" ? value : key || "all");
+        const countKey = "status:" + (key === "reviewState" ? value : key || "all");
         return `<button type="button" data-type="stateShortcut" data-filter-key="${key}" data-filter-value="${value}"
  class="b3-button b3-button--text" aria-pressed="${active}" title="${escapeAttr(label)}"><span>${escapeHtml(label)}</span><small data-sidebar-count="${countKey}"></small></button>`;
     }).join("");
@@ -593,7 +593,7 @@ const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = f
         predicates.push({operator: "predicate", field, comparator, value});
     };
     if (filters.leech === "true") {
-        add("tagID", "equal", FLASHCARD_LEECH_TAG_ID);
+        add("leech", "equal", true);
     }
     if (filters.content) {
         add("content", "contains", filters.content);
@@ -2467,9 +2467,10 @@ ${escapeHtml(lang.more)}</button></li></ul>
             const list = dialog.element.querySelector<HTMLElement>(".card__v2-management-list");
             const management = dialog.element.querySelector<HTMLElement>(".card__v2-management");
             const sidebarCounts = new Map<string, number>();
+            const leechThresholds = new Map(managementOptions.presets.map(preset => [preset.id, preset.leechThreshold]));
             const countElements = management.querySelectorAll<HTMLElement>("[data-sidebar-count]");
             const updateSidebarCounts = (added: IFlashcardSearchResult[]) => {
-                countFlashcardManagementPage(sidebarCounts, added, now);
+                countFlashcardManagementPage(sidebarCounts, added, now, leechThresholds);
                 countElements.forEach(element => {
                     const count = (sidebarCounts.get(element.dataset.sidebarCount) ?? 0).toLocaleString();
                     const label = nextOffset === undefined ? count : "≥" + count;

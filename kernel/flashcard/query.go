@@ -77,6 +77,7 @@ var queryFieldComparators = map[string]map[QueryComparator]struct{}{
 	"updatedAt":        orderedComparators(),
 	"reps":             orderedComparators(),
 	"lapses":           orderedComparators(),
+	"leech":            comparatorSet(QueryEqual, QueryNotEqual),
 	"stability":        orderedComparators(),
 	"difficulty":       orderedComparators(),
 	"retrievability":   orderedComparators(),

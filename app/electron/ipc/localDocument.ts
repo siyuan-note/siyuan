@@ -10,7 +10,8 @@ const officeMainPart = new Map([
     [".pptx", ["ppt/presentation.xml", "presentationml.presentation"]],
 ]);
 
-const textExtensions = new Set([".txt", ".log"]);
+const markdownExtensions = new Set([".md", ".markdown"]);
+const textExtensions = new Set([".txt", ".log", ".json", ...markdownExtensions]);
 const jpegExtensions = new Set([".jpg", ".jpeg", ".jpe", ".jfif", ".pjp", ".pjpeg"]);
 const extensionMatches = new Map<string, (header: Buffer) => boolean>([
     ...Array.from(jpegExtensions, (ext): [string, (header: Buffer) => boolean] =>
@@ -33,10 +34,14 @@ const extensionMatches = new Map<string, (header: Buffer) => boolean>([
     [".flac", header => startsWith(header, "fLaC")],
     [".aif", header => isAIFF(header)],
     [".aiff", header => isAIFF(header)],
+    [".aifc", header => startsWith(header, "FORM") && startsWith(header.subarray(8), "AIFC")],
     [".mp3", header => isMP3(header)],
     [".aac", header => header.length >= 7 && header[0] === 0xff && (header[1] & 0xf6) === 0xf0],
     [".m4a", header => hasBMFFBrand(header, ["M4A ", "isom", "mp42"])],
-    [".mp4", header => hasBMFFBrand(header, ["isom", "iso2", "iso5", "iso6", "mp41", "mp42", "avc1"])],
+    [".mp4", header => hasBMFFBrand(header, mp4Brands)],
+    [".m4v", header => hasBMFFBrand(header, ["M4V ", ...mp4Brands])],
+    [".mpeg", header => isMPEGVideo(header)],
+    [".mpg", header => isMPEGVideo(header)],
     [".mov", header => hasBMFFBrand(header, ["qt  "])],
     [".ogg", header => isOggAudio(header)],
     [".oga", header => isOggAudio(header)],
@@ -61,6 +66,11 @@ const isAIFF = (header: Buffer) => startsWith(header, "FORM") &&
 
 const isTIFF = (header: Buffer) => header.length >= 8 &&
     (startsWith(header, "II*\0") || startsWith(header, "MM\0*"));
+
+const mp4Brands = ["isom", "iso2", "iso5", "iso6", "mp41", "mp42", "avc1"];
+
+const isMPEGVideo = (header: Buffer) => header.length >= 12 &&
+    (startsWith(header, "\0\0\x01\xba") || startsWith(header, "\0\0\x01\xb3"));
 
 const hasBMFFBrand = (header: Buffer, allowed: readonly string[]) => {
     if (header.length < 16 || !startsWith(header.subarray(4), "ftyp")) {
@@ -94,7 +104,7 @@ const isOggAudio = (header: Buffer) => isOgg(header) && (header.includes("OpusHe
 const hasEBMLDocType = (header: Buffer, kind: string) => startsWith(header, "\x1a\x45\xdf\xa3") &&
     header.subarray(5, 128).includes(Buffer.from("\x42\x82" + String.fromCharCode(0x80 | kind.length) + kind, "latin1"));
 
-const isPlainText = (content: Buffer) => {
+const matchesTextFormat = (content: Buffer, ext: string) => {
     let encoding = "utf-8";
     if (startsWith(content, "\xff\xfe")) {
         encoding = "utf-16le";
@@ -103,8 +113,18 @@ const isPlainText = (content: Buffer) => {
     }
     const text = new TextDecoder(encoding, {fatal: true}).decode(content);
     // eslint-disable-next-line no-control-regex -- 排除纯文本中不接受的控制字符。
-    return !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text) &&
-        !/^(?:#!|<|\[(?:Desktop Entry|InternetShortcut)\])/i.test(text.trimStart());
+    if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text) ||
+        /^(?:#!|\[(?:Desktop Entry|InternetShortcut)\])/i.test(text.trimStart())) {
+        return false;
+    }
+    if (ext === ".json") {
+        JSON.parse(text);
+        return true;
+    }
+    if (markdownExtensions.has(ext)) {
+        return !/<(?:\/?[a-z][\w:-]*(?=[\s>]|\/>)|[!?])/i.test(text);
+    }
+    return !text.trimStart().startsWith("<");
 };
 
 const officeFileLimit = 32 * 1024 * 1024;
@@ -167,7 +187,7 @@ const matchesDocumentFormat = async (file: FileHandle, size: number, ext: string
         }
         const content = Buffer.alloc(size);
         const {bytesRead} = await file.read(content, 0, size, 0);
-        return bytesRead === size && isPlainText(content);
+        return bytesRead === size && matchesTextFormat(content, ext);
     }
     const content = Buffer.alloc(Math.min(size, 4096));
     const {bytesRead} = await file.read(content, 0, content.length, 0);

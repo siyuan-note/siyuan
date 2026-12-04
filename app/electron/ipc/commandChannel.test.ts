@@ -88,11 +88,28 @@ test("desktop opening confirms by default and only exempts recognized local docu
     const saveMode = async (mode?: string) => writeFile(path.join(temp, "conf", "conf.json"),
         JSON.stringify({editor: {localFileOpenConfirmation: mode}}));
     const text = path.join(temp, "attachment.txt");
+    const markdown = path.join(temp, "attachment.md");
+    const markdownLong = path.join(temp, "attachment.markdown");
+    const markdownWithHTML = path.join(temp, "with-html.md");
+    const json = path.join(temp, "attachment.json");
+    const badJSON = path.join(temp, "unknown.json");
+    const media = [
+        [path.join(temp, "audio.aifc"), "464f524d0000002041494643"],
+        [path.join(temp, "video.m4v"), "00000010667479704d34562000000000"],
+        [path.join(temp, "video.mpeg"), "000001ba4400040004010000"],
+        [path.join(temp, "video.mpg"), "000001b32d01e03400002000"],
+    ];
     const image = path.join(temp, "attachment.png");
     const badImage = path.join(temp, "unknown.png");
     const unknown = path.join(temp, "attachment.unknown");
     await Promise.all([
         writeFile(text, "Plain text"),
+        writeFile(markdown, "<https://example.com>\n\n# Markdown"),
+        writeFile(markdownLong, "# Markdown\n\nA paragraph"),
+        writeFile(markdownWithHTML, "# Markdown\n\n<div>A paragraph</div>"),
+        writeFile(json, '{"format":"JSON"}'),
+        writeFile(badJSON, "{invalidJSON:}"),
+        ...media.map(([filePath, header]) => writeFile(filePath, Buffer.from(header, "hex"))),
         writeFile(image, Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010802000000", "hex")),
         writeFile(badImage, "The contents are not PNG"),
         writeFile(unknown, "Unknown format"),
@@ -107,8 +124,17 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await check(text, "prompt");
     await saveMode("all");
     await check(text, "prompt");
+    await check(markdown, "prompt");
     await saveMode("risky-or-unknown");
     await check(text, "open");
+    await check(markdown, "open");
+    await check(markdownLong, "open");
+    await check(markdownWithHTML, "prompt");
+    await check(json, "open");
+    await check(badJSON, "prompt");
+    for (const [filePath] of media) {
+        await check(filePath, "open");
+    }
     await check(image, "open");
     await check(badImage, "prompt");
     await check(unknown, "prompt");

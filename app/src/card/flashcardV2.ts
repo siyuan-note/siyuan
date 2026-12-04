@@ -67,7 +67,6 @@ import {
 } from "./flashcardV2Form";
 import {bindDatePicker} from "../datePicker/binding";
 import {openFlashcardV2Due} from "./flashcardV2Due";
-import {flashcardV2LocalDateTime} from "./flashcardV2Calendar";
 import {openFlashcardV2EditLater, type IFlashcardV2EditLater} from "./flashcardV2EditLater";
 import {openFlashcardV2SubsetSession} from "./flashcardV2Subset";
 import type {App} from "../index";
@@ -1445,34 +1444,25 @@ const openFlashcardV2StudyPolicy = (scopeType: "document" | "notebook", scopeID:
                 window.siyuan.languages.flashcardNotebookSettings,
             width: isMobile() ? "92vw" : "440px",
             content: `<div class="b3-dialog__content card__v2-form"><label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardPriority}</div><select data-type="priority" class="b3-select fn__block"><option value="">${window.siyuan.languages.default}</option>${options}</select></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardDefaultPreset}</div><select data-type="defaultPreset" class="b3-select fn__block"><option value="">${window.siyuan.languages.default}</option>${presets.map((preset) => `<option value="${escapeAttr(preset.id)}">${escapeHtml(preset.name)}</option>`).join("")}</select><div class="b3-label__text">${window.siyuan.languages.flashcardDefaultPresetTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.setDueTime}</div><input data-type="targetDate" class="b3-text-field fn__block" type="datetime-local" value="${current?.payload.targetDate ? flashcardV2LocalDateTime(current.payload.targetDate) : ""}"></label></div>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardDefaultPreset}</div><select data-type="defaultPreset" class="b3-select fn__block"><option value="">${window.siyuan.languages.default}</option>${presets.map((preset) => `<option value="${escapeAttr(preset.id)}">${escapeHtml(preset.name)}</option>`).join("")}</select><div class="b3-label__text">${window.siyuan.languages.flashcardDefaultPresetTip}</div></label></div>
 <div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
         });
         const priority = dialog.element.querySelector('[data-type="priority"]') as HTMLSelectElement;
         priority.value = current?.payload.priority || "";
         const defaultPreset = dialog.element.querySelector('[data-type="defaultPreset"]') as HTMLSelectElement;
         defaultPreset.value = current?.payload.defaultPresetID || "";
-        const targetDateInput = dialog.element.querySelector<HTMLInputElement>('[data-type="targetDate"]');
-        bindDatePicker(targetDateInput);
         const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
         buttons[0].addEventListener("click", () => dialog.destroy());
         buttons[1].addEventListener("click", () => {
-            const now = Date.now();
-            const targetValue = targetDateInput.value;
-            const targetDate = targetValue ? new Date(targetValue).getTime() : undefined;
-            if (targetDate !== undefined && !Number.isFinite(targetDate)) {
-                return;
-            }
             fetchPost("/api/flashcard/saveStudyPolicy", {
                 operationID: genUUID(),
                 scopeType,
                 scopeID,
                 priority: priority.value,
                 defaultPresetID: defaultPreset.value,
-                targetDate,
+                targetDate: current?.payload.targetDate,
                 expectedRevisionID: current?.revisionID,
-                updatedAt: now,
+                updatedAt: Date.now(),
             }, () => {
                 callback?.();
                 dialog.destroy();

@@ -4,7 +4,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 ## Worktrees and Git
 
-- Verify the repository, worktree, branch and commit. Fetch relevant refs for latest-branch work and use the requested commit, tag or PR for pinned work. Report unverified baselines. Leave the checkout as found during read-only work.
+- Verify the repository, worktree, branch and commit. Fetch relevant refs for latest-branch work and use the requested commit, tag or PR for pinned work. Leave the checkout as found during read-only work.
 - Choose the checkout and branch based on scope, concurrency and verification. Inspect and preserve staged, unstaged and untracked work. Coordinate shared writes and ref updates, isolate conflicts and respect reserved or in-use resources.
 - Base ordinary development and PRs on `dev`. Verify the task branch as the PR head. Fork contributors branch from upstream `dev` and push to their fork. Reserve `master` for the authorized [release workflow](docs/RELEASE-VERIFICATION.zh-CN.md).
 - For maintainers, authorized implementation covers review, validation, signed commit, local `dev` integration, push, remote verification and cleanup within the user's scope. PR or head-push authorization covers only that action. Merge commits require separate authorization.
@@ -14,7 +14,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 ## Implementation and compatibility
 
-- Check existing behavior and acceptance criteria. Prefer the smallest compatible solution, including existing settings, supported extensions or documentation. Resolve scope changes and consequential product or compatibility decisions with the user.
+- Check existing behavior and acceptance criteria. Prefer the smallest compatible solution, including existing settings, supported extensions or documentation. Resolve scope changes and consequential product or compatibility decisions with the user. Flag blockers that materially affect the requested outcome.
 - Follow the [development setup](.github/CONTRIBUTING.md). Isolate frontend builds and kernel compilation from main and user-active checkouts. Use test data and separate writable dependencies, outputs, ports and profiles as needed. Preserve the developer instance and shared caches.
 - Follow the [encrypted data compatibility policy](docs/ENCRYPTED-NOTEBOOK.md#existing-data-compatibility-policy). Keep existing data accessible and recoverable, test format changes against supported older data, and align the English and Chinese policies.
 
@@ -43,10 +43,10 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 - Keep `:has()` out of stylesheets for performance. Expand selector groups with commas. Use `:where()` only to reduce a single selector's specificity.
 - Reuse shared components and styles in `app/src/assets/scss/component/` and existing menu, dialog, tooltip and drag APIs. Use checked submenu items for single choices, with a parent arrow, desktop hover and mobile tap.
-- Limit feature CSS to layout and keep shared control styling in shared components. Use shared extensions or modifiers and explain unmet control needs. Keep necessary exceptions narrow and theme-variable-based, preserving keyboard focus, disabled behavior and useful theme hooks. Use controls for their intended purpose and avoid deeper selectors, inline styles or `!important` to restyle them.
+- Limit feature CSS to layout and keep shared control styling in shared components. Use shared extensions or modifiers when existing controls fall short. Keep necessary exceptions narrow and theme-variable-based, preserving keyboard focus, disabled behavior and useful theme hooks. Use controls for their intended purpose and avoid deeper selectors, inline styles or `!important` to restyle them.
 - Check shared controls and theme overrides, light and dark themes, narrow layouts, large editor fonts and touch targets. Prefer local positioning containers. For shared `position`, `transform`, `contain` or `overflow` changes, check descendant frames, overlay coverage and clipping. Verify detail overlays, top drag areas and scrollbars across settings dialog widths.
 - Prefer paths from `app/appearance/icons/litheness/icon.js` and fall back to official [Lucide](https://lucide.dev/icons/) paths. Adapt only attributes such as stroke width. Add previews to `app/appearance/icons/index.html` in matching order.
-- Inspect and update `app/src/mobile/` alongside desktop for shared UI or behavior changes. Verify both implementations, shared dependencies and platform interactions. Explain desktop-only changes or missing mobile equivalents.
+- Check desktop and mobile applicability for UI or behavior changes. Inspect and update `app/src/mobile/` alongside desktop for shared changes. Verify both implementations, shared dependencies and platform interactions.
 
 ### Configurable menus and docks
 
@@ -74,7 +74,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 ### Generated artifacts and companion repositories
 
 - Regenerate artifacts from their sources, including `app/stage/build/**`, `app/src/types/dist/**`, `app/kernel/SiYuan-Kernel*`, `*.syso`, `kernel/kernel.aar` and `app/pandoc/*`. Generate `app/stage/protyle/js/lute/lute.min.js` with GopherJS in the actual `88250/lute` checkout, usually under the Go workspace, then copy it back.
-- Verify companion checkouts' paths, identities, branches, baselines and existing changes under their own rules. Obtain authorization before creating or downloading a missing checkout. Complete independent work and report any blocked synchronization or verification.
+- Verify companion checkouts' paths, identities, branches, baselines and existing changes under their own rules. Obtain authorization before creating or downloading a missing checkout. Complete independent work when synchronization or verification is blocked.
 - Test local Go dependencies with temporary `kernel/go.mod` replacements. Exclude temporary replacements from commits and preserve permanent ones.
 - Synchronize changes under `app/src/types/` and other plugin-public TypeScript declarations or constants with Petal in the same task. Add a concise unreleased `petal/CHANGELOG.md` entry before committing Petal changes. Keep Petal's README to its title and `plugin-sample` link, API behavior and lifecycle in declarations, and executable examples in `plugin-sample`.
 
@@ -138,4 +138,4 @@ Use the user's language in chat. Make published messages stand alone with verifi
 
 - Use `User-Agent: SiYuan-Coding-Agent` with `ld246.com`. Get details with `GET /api/v2/article/{articleId}?p=1` from `data.article`, incrementing `p` for replies. Get Markdown with `GET /article/raw/{articleId}`.
 - Create comments with `POST /api/v2/comment`, passing `articleId` and `commentContent`. Add `commentOriginalCommentId` to reply to a comment. Update your own comments with `PUT /api/v2/comment/{commentId}` and `commentContent`. Use `commentContentType: "markdown"` for Markdown and omit `commentVisible` to preserve visibility.
-- Authenticate with `Authorization: token <LD_TOKEN>` from the environment. On Windows check process, user and machine scopes in order. Keep credentials out of output. Check HTTP status and JSON `code` (`0` is success), report authentication failures and read back changes.
+- Authenticate with `Authorization: token <LD_TOKEN>` from the environment. On Windows check process, user and machine scopes in order. Keep credentials out of output. Check HTTP status and JSON `code` (`0` is success), then read back changes.

@@ -4450,7 +4450,8 @@ ${modes.length ? `<button class="b3-button b3-button--text" data-type="save" dis
     });
 };
 
-const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[], sourceType?: "image-occlusion" | "cloze") => {
+const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[], sourceType?: "image-occlusion" | "cloze",
+    activeCardsOnly = false) => {
     const queryData = await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
         query: {
             version: 1,
@@ -4465,7 +4466,7 @@ const loadFlashcardV2AdvancedCandidates = async (blockIDs: string[], sourceType?
         },
         options: {
             now: Date.now(),
-            includeInactive: true,
+            includeInactive: !activeCardsOnly,
             includeSuspended: true,
             includeBuried: true,
             includePaused: true,
@@ -6639,8 +6640,18 @@ const clozeSourceSupportsInlineGroups = (edit: IFlashcardV2AdvancedEdit) =>
 
 const createQuickFlashcardV2ClozeGroup = async (draft: IFlashcardV2ClozeDraft, edit?: IFlashcardV2AdvancedEdit) => {
     const blockIDs = [draft.blockID];
-    const sourceID = edit?.sourceID || genUUID();
     const occlusions = edit?.generationConfig.occlusions || [];
+    if (occlusions.length > 0) {
+        const snapshot = document.createElement("template");
+        snapshot.innerHTML = draft.dom;
+        const marks = new Set(Array.from(snapshot.content.querySelectorAll<HTMLElement>('span[data-type~="mark"][data-occlusion-id]'),
+            mark => mark.dataset.occlusionId));
+        if (occlusions.some(({id}) => !marks.has(id))) {
+            openFlashcardV2AdvancedSourceEditor(blockIDs, edit, undefined, undefined, "cloze", draft);
+            return;
+        }
+    }
+    const sourceID = edit?.sourceID || genUUID();
     const groups = edit?.generationConfig.groups || [];
     const previous = {
         sourceID, blockIDs, mode: "cloze",
@@ -6728,7 +6739,7 @@ export const openFlashcardV2SourceMode = (blockIDs: string[], mode: TFlashcardAu
         openFlashcardV2BasicSource(blockIDs, slashDraft);
     } else if (mode === "cloze") {
         ensureFlashcardV2(() => {
-            void loadFlashcardV2AdvancedCandidates(blockIDs, "cloze").then(async candidates => {
+            void loadFlashcardV2AdvancedCandidates(blockIDs, "cloze", !!clozeDraft).then(async candidates => {
                 if (!candidates) {
                     showMessage(window.siyuan.languages.flashcardLoadFailed);
                     return;

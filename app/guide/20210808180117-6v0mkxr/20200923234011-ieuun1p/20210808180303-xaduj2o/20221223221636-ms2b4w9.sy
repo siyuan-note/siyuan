@@ -1862,7 +1862,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select text and choose Grouped cloze to make a group immediately when the paragraph has at most one cloze source. With multiple sources, choose which one to edit. You can use existing highlighting. The notification offers Undo and Adjust. To create other card types, use the slash menu. Confirm before splitting an existing paragraph. The inserted placeholders match the card type. After saving, the first block’s placeholder is selected so you can type the question directly. Cancel or press Esc in the card editor to remove the inserted placeholders and restore any split text."
+					"Data": "Select text and choose Grouped cloze to make a group immediately when the paragraph has at most one cloze source with active cards. If several such sources exist, choose one to edit. If a mark used by the source is missing, review the remaining marks and the new group in the card editor before saving. You can use existing highlighting. The notification offers Undo and Adjust. To create other card types, use the slash menu. Confirm before splitting an existing paragraph. The inserted placeholders match the card type. After saving, the first block’s placeholder is selected so you can type the question directly. Cancel or press Esc in the card editor to remove the inserted placeholders and restore any split text."
 				}
 			]
 		},

@@ -279,6 +279,7 @@ const quickClozeCase = async (program: string) => {
     document.querySelector<HTMLInputElement>("#editor").focus();
     const operations: [string, IQuickClozeTestRequest][] = [];
     const adjusted: unknown[][] = [];
+    const recovered: unknown[][] = [];
     let id = 0;
     let writes = 0;
     let restores = 0;
@@ -306,10 +307,17 @@ return createQuickFlashcardV2ClozeGroup;
         markFlashcardV2SourceBlock: (): void => undefined,
         refreshFlashcardV2BadgeAfterRemoval: (): void => undefined,
         loadFlashcardV2AdvancedCandidates: async () => [{edit: {sourceID: "existing"}}],
-        openFlashcardV2AdvancedSourceEditor: (...args: unknown[]) => adjusted.push([args[1], args[7]]),
+        openFlashcardV2AdvancedSourceEditor: (...args: unknown[]) => {
+            if (args[5]) {
+                recovered.push([args[1], (args[5] as IFlashcardV2ClozeDraft).occlusionID]);
+            } else {
+                adjusted.push([args[1], args[7]]);
+            }
+        },
     });
     const draft = {
-        blockID: "block", occlusionID: "new", dom: "draft",
+        blockID: "block", occlusionID: "new",
+        dom: '<span data-type="mark" data-occlusion-id="old">old</span><span data-type="mark" data-occlusion-id="new">new</span>',
         save: async () => { writes++; return true; },
         canRestore: () => true,
         restore: async () => { restores++; return true; },
@@ -328,9 +336,10 @@ return createQuickFlashcardV2ClozeGroup;
     await click("undoClozeGroup");
     await action(draft, edit);
     await click("adjustClozeGroup");
+    await action({...draft, dom: '<span data-type="mark" data-occlusion-id="new">new</span>'}, edit);
     rejectSource = true;
     const failed = await action(draft, edit).then(() => false, () => true);
-    return {operations, adjusted, selectionKept, writes, restores, failed};
+    return {operations, adjusted, recovered, selectionKept, writes, restores, failed};
 };
 
 test("quick grouped cloze creates one group, preserves old IDs, and undoes the exact source mutation", async () => {
@@ -351,10 +360,36 @@ test("quick grouped cloze creates one group, preserves old IDs, and undoes the e
     assert.deepEqual(result.operations[3][1].clozeGroups, [{id: "group", displayOrder: 5, occlusionIDs: ["old"]}]);
     assert.equal(result.operations[3][1].expectedRevisionID, "rev-3");
     assert.deepEqual(result.adjusted, [[{sourceID: "existing"}, ["new-card"]]]);
+    assert.deepEqual(result.recovered, [[{sourceID: "existing", expectedRevisionID: "original-revision", generationConfig: {
+        occlusions: [{id: "old", groupIDs: ["group"], displayOrder: 4}], groups: [{id: "group", displayOrder: 5}],
+    }}, "new"]]);
     assert.equal(result.selectionKept, true);
     assert.equal(result.writes, 4);
     assert.equal(result.restores, 3);
     assert.equal(result.failed, true);
+});
+
+test("quick grouped cloze skips card sources with no active variants", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const candidates = source.slice(source.indexOf("const loadFlashcardV2AdvancedCandidates ="),
+        source.indexOf("export const loadFlashcardV2ImageCandidates"));
+    const load = new Function("fetchFlashcardV2Data", "loadFlashcardV2AdvancedCandidate", transpileModule(candidates, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText + "\nreturn loadFlashcardV2AdvancedCandidates;")(
+        async (_url: string, request: {options: {includeInactive: boolean; includePaused: boolean; includeSuspended: boolean}}) => {
+            assert.equal(request.options.includePaused, true);
+            assert.equal(request.options.includeSuspended, true);
+            return {cards: request.options.includeInactive ? [
+                {sourceStatus: "active", card: {sourceID: "inactive"}},
+                {sourceStatus: "active", card: {sourceID: "active"}},
+            ] : [{sourceStatus: "active", card: {sourceID: "active"}}]};
+        },
+        async ({card}: {card: {sourceID: string}}) => ({edit: {...card, references: [{entityID: "block"}]}, updatedAt: 0}),
+    );
+    const quick = await load(["block"], "cloze", true);
+    assert.deepEqual(quick.map(({edit}: {edit: {sourceID: string}}) => edit.sourceID), ["active"]);
+    const editable = await load(["block"], "cloze");
+    assert.deepEqual(editable.map(({edit}: {edit: {sourceID: string}}) => edit.sourceID), ["inactive", "active"]);
 });
 
 const removeParagraphAfterSource = async (removeSource: string, badgeSource: string) => {

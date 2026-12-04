@@ -97,6 +97,22 @@ test("desktop opening confirms by default and only exempts recognized local docu
         .map(ext => path.join(temp, "source" + ext));
     const scripts = [".py", ".js", ".sh", ".ps1"].map(ext => path.join(temp, "script" + ext));
     const binarySource = path.join(temp, "binary.cpp");
+    const docx = path.join(temp, "spaced-manifest.docx");
+    const docxWithComment = path.join(temp, "with-comment.docx");
+    // 内容类型清单的属性使用不同引号，等号两侧有空格。
+    const officeArchive = Buffer.from(
+        "UEsDBBQAAAAIAEENhV3Xv4unsQAAAPUAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbF2POw7CMBBEr2K5oUDJBgoKlE9BDxRc" +
+        "YGVvEov4I9sEuD0bkFJQrmbmzU7dvewkZorJeNfIXVnJrq1v70BJsOJSI8ecwxEgqZEsptIHcqz0PlrMfMYBAqo7DgT7qjqA" +
+        "8i6Ty0VeGLKtLwyPRpO4YsxntCQaIeHpowbt1cOyt2SeFKdfcOlmywZDmIzCzH/B7PRfb+H73ihaCQsvRK8oJeMGO5WrYtG4" +
+        "LQc30NbwHdZ+AFBLAwQUAAAACABBDYVdUnzWXU8AAABUAAAAEQAAAHdvcmQvZG9jdW1lbnQueG1sDcnBDYAgDADAVQwDWOLD" +
+        "B1F3IYhAQlvSYnB8eV7uGO7m8GKkvnxYSd04Te69OQANOaLXlVukeQ8L+j4pCQbL3YRDVC2UsMJm7Q7oCxm4flBLAQIUABQA" +
+        "AAAIAEENhV3Xv4unsQAAAPUAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQAFAAAAAgAQQ2F" +
+        "XVJ81l1PAAAAVAAAABEAAAAAAAAAAAAAAIAB4gAAAHdvcmQvZG9jdW1lbnQueG1sUEsFBgAAAAACAAIAgAAAAGABAAAAAA==",
+        "base64"
+    );
+    const zipComment = Buffer.from("Example archive comment ".repeat(8));
+    const commentedArchive = Buffer.from(officeArchive);
+    commentedArchive.writeUInt16LE(zipComment.length, commentedArchive.length - 2);
     const additionalText = [
         ["records.jsonl", '{"first":1}\n{"second":2}\n'],
         ["records.ndjson", '{"first":1}\r\n{"second":2}'],
@@ -143,6 +159,8 @@ test("desktop opening confirms by default and only exempts recognized local docu
         ...sourceFiles.map(filePath => writeFile(filePath, "// Example source\n")),
         ...scripts.map(filePath => writeFile(filePath, "Example text\n")),
         writeFile(binarySource, Buffer.from([0, 1, 2, 3])),
+        writeFile(docx, officeArchive),
+        writeFile(docxWithComment, Buffer.concat([commentedArchive, zipComment])),
         ...[...additionalText, ...invalidAdditionalFiles].map(([name, content]) => writeFile(path.join(temp, name), content)),
         ...media.map(([filePath, header]) => writeFile(filePath, Buffer.from(header, "hex"))),
         writeFile(image, Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010802000000", "hex")),
@@ -161,6 +179,7 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await check(text, "prompt");
     await check(markdown, "prompt");
     await check(sourceFiles[0], "prompt");
+    await check(docx, "prompt");
     await saveMode("risky-or-unknown");
     await check(text, "open");
     await check(markdown, "open");
@@ -168,6 +187,8 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await check(markdownWithHTML, "prompt");
     await check(json, "open");
     await check(badJSON, "prompt");
+    await check(docx, "open");
+    await check(docxWithComment, "open");
     for (const filePath of sourceFiles) {
         await check(filePath, "open");
     }

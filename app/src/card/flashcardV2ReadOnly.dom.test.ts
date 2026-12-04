@@ -9,7 +9,7 @@ import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpi
 import {compile} from "sass";
 
 const browserCase = async (source: string, luteSource: string, reviewCSS: string, previewSource: string, modeSource: string,
-    tabsSource: string, tabsModules: Record<string, string>) => {
+    tabsSource: string, tabsModules: Record<string, string>, embedSource: string, purifySource: string) => {
     const check: typeof assert = require("node:assert/strict");
     const insert = (text: string) => require("electron").ipcRenderer.invoke("insert-review-text", text);
     new Function(luteSource)();
@@ -120,6 +120,48 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
 
     const mode = {} as typeof import("./flashcardMode");
     new Function("exports", modeSource)(mode);
+    new Function("exports", "module", purifySource)(undefined, undefined);
+    const query = '<div data-type="NodeBlockQueryEmbed" data-node-id="query" data-content="select">';
+    const sourceDOM = `<div data-node-id="source">${query}</div>` +
+        '<div data-type="NodeBlockQueryEmbed" data-node-id="js" data-content="//!js"></div></div>';
+    const doms = {question: sourceDOM, second: sourceDOM};
+    const requests: string[][] = [];
+    type LoadEmbeds = (doms: Record<string, string>, isCurrent: () => boolean) => Promise<void>;
+    const loadEmbeds = new Function("fetchSyncPost", "window", embedSource + "\nreturn loadFlashcardV2QueryEmbeds;")(
+        async (url: string, input: {ids: string[]}) => {
+            check.equal(url, "/api/block/getBlockDOMsWithEmbed");
+            requests.push(input.ids);
+            return {code: 0, data: {query: `${query}<div data-node-id="result" contenteditable="true">` +
+                '<span data-type="mark">Result to review</span><iframe src="about:blank"></iframe></div></div>'}};
+        }, window) as LoadEmbeds;
+    await loadEmbeds(doms, () => true);
+    check.deepEqual(requests, [["query"]]);
+    for (const html of Object.values(doms)) {
+        const question = document.createElement("div");
+        question.className = "card__block";
+        question.innerHTML = html;
+        document.body.append(question);
+        const result = question.querySelector<HTMLElement>('.protyle-wysiwyg__embed [data-node-id="result"]');
+        check.equal(result?.textContent, "Result to review");
+        check.equal(question.querySelector("iframe"), null);
+        check.equal(question.querySelector('[data-node-id="js"]').childElementCount, 0);
+        protect(question);
+        check.equal(result.isContentEditable, false);
+        const config = {blockquote: false, callout: false, heading: false, list: false, mark: true, superBlock: false};
+        check.equal(mode.hasFlashcardAnswer(question, config), true);
+        mode.hideFlashcardAnswer(question, config);
+        check.equal(getComputedStyle(result.firstElementChild).fontSize, "0px");
+        mode.showFlashcardAnswer(question);
+        check.notEqual(getComputedStyle(result.firstElementChild).fontSize, "0px");
+        question.remove();
+    }
+    const obsolete = {question: sourceDOM};
+    let current = true;
+    const pending = loadEmbeds(obsolete, () => current);
+    current = false;
+    await pending;
+    check.equal(obsolete.question, sourceDOM, "a late embed result cannot change a previous card");
+
     const card = document.createElement("div");
     const lute = Lute.New();
     lute.SetProtyleWYSIWYG(true);
@@ -183,7 +225,7 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     return "Read-only flashcard surfaces verified";
 };
 
-test("review content stays read-only, switches tabs, masks answers and previews ordinary images", {
+test("review content stays read-only, renders query embeds, switches tabs and masks answers", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -210,7 +252,11 @@ test("review content stays read-only, switches tabs, masks answers and previews 
         {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const tabsModules = {render: compileModule("src/protyle/render/tabsRender.ts"),
         state: compileModule("src/protyle/render/tabsState.ts"), visibility: compileModule("src/protyle/render/tabsVisibility.ts")};
-    const args = [source, luteSource, reviewCSS, preview, mode, tabsSource, tabsModules].map(arg => JSON.stringify(arg)).join(", ");
+    const embedSource = transpileModule(session.slice(session.indexOf("const loadFlashcardV2QueryEmbeds ="),
+        session.indexOf("const loadFlashcardV2DOMs =")), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const purifySource = readFileSync("stage/protyle/js/protyle-html.js", "utf8");
+    const args = [source, luteSource, reviewCSS, preview, mode, tabsSource, tabsModules, embedSource, purifySource]
+        .map(arg => JSON.stringify(arg)).join(", ");
     const contents = `const __name = value => value; (${browserCase.toString()})(${args})`;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-review-read-only-"));
     const script = path.join(temporary, "run.cjs");

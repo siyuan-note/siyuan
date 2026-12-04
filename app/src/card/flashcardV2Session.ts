@@ -422,6 +422,57 @@ const referenceHTML = (references: IFlashcardV2SourceReference[], doms: Record<s
     return references.map((reference) => flashcardV2ReferenceHTML(reference, doms)).join("");
 };
 
+const loadFlashcardV2QueryEmbeds = async (doms: Record<string, string>, isCurrent: () => boolean) => {
+    const selector = '[data-type="NodeBlockQueryEmbed"]';
+    const cards = new Map<string, HTMLTemplateElement>();
+    const embeds = new Map<string, HTMLElement[]>();
+    for (const [id, dom] of Object.entries(doms)) {
+        if (!dom.includes('data-type="NodeBlockQueryEmbed"')) {
+            continue;
+        }
+        const template = document.createElement("template");
+        template.innerHTML = dom;
+        cards.set(id, template);
+        template.content.querySelectorAll<HTMLElement>(selector).forEach(item => {
+            const statement = item.dataset.content?.trim();
+            if (!item.dataset.nodeId || !statement || statement.startsWith("//!js")) {
+                return;
+            }
+            const hosts = embeds.get(item.dataset.nodeId) || [];
+            hosts.push(item);
+            embeds.set(item.dataset.nodeId, hosts);
+        });
+    }
+    if (embeds.size === 0 || !isCurrent()) {
+        return;
+    }
+    const result = await fetchSyncPost("/api/block/getBlockDOMsWithEmbed", {ids: [...embeds.keys()]}, undefined, false)
+        .catch((): undefined => undefined);
+    if (result?.code !== 0 || !isCurrent()) {
+        return;
+    }
+    const template = document.createElement("template");
+    for (const [id, hosts] of embeds) {
+        template.innerHTML = window.DOMPurify.sanitize(result.data[id] || "", {
+            FORBID_TAGS: ["script", "style", "iframe", "frame", "frameset", "object", "embed"],
+        });
+        const source = template.content.querySelector<HTMLElement>(selector);
+        if (source?.dataset.nodeId !== id) {
+            continue;
+        }
+        const blocks = Array.from(source.children).filter(child => child.hasAttribute("data-node-id"));
+        if (blocks.length > 0) {
+            hosts.forEach(host => {
+                const content = document.createElement("div");
+                content.className = "protyle-wysiwyg__embed";
+                content.append(...blocks.map(block => block.cloneNode(true)));
+                host.prepend(content);
+            });
+        }
+    }
+    cards.forEach((card, id) => { doms[id] = card.innerHTML; });
+};
+
 const loadFlashcardV2DOMs = (model: IFlashcardV2RenderModel, references: IFlashcardV2SourceReference[],
     callback: (doms: Record<string, string>) => void) => {
     const blockIDs = references.map((reference) => reference.entityID);
@@ -984,8 +1035,23 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
         const references = model.references.filter((reference) => reference.entityType === "block")
             .sort((left, right) => left.sort - right.sort);
         let blocksLoaded = false;
-        const loadDOMs = (loaded: (doms: Record<string, string>) => void) => draft ?
-            Promise.resolve().then(() => loaded(draft.doms)) : loadFlashcardV2DOMs(model, references, loaded);
+        const loadDOMs = async (loaded: (doms: Record<string, string>) => void) => {
+            if (draft) {
+                await Promise.resolve();
+                loaded(draft.doms);
+                return;
+            }
+            let doms: Record<string, string>;
+            await loadFlashcardV2DOMs(model, references, response => { doms = response; });
+            if (!doms || !isCurrent()) {
+                return;
+            }
+            // 块闪卡在检查卡面遮挡前填入查询结果，结果中的标记参与同一轮揭晓。
+            if (model.schema?.builtinType === "block-flashcard" && model.card.variantData?.mode !== "reviewMarks") {
+                await loadFlashcardV2QueryEmbeds(doms, isCurrent);
+            }
+            loaded(doms);
+        };
         void loadDOMs((doms) => {
             if (!isCurrent()) {
                 return;

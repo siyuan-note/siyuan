@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261204212717"
+		"updated": "20261204223723"
 	},
 	"Children": [
 		{
@@ -668,7 +668,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20261204212717"
+				"updated": "20261204223723"
 			},
 			"Children": [
 				{
@@ -941,12 +941,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194307-b74gu9u",
-				"updated": "20261204212717"
+				"updated": "20261204223723"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "During review, the interface displays pending cards one by one. In regular cards, select a tab label to switch its content during review or preview. Each card first shows the question side. Click \"Show Answer\" or press "
+					"Data": "During review, the interface displays pending cards one by one. In regular cards, select a tab label to switch its content during review or preview. SQL query embeds in block cards show their results during review and when previewing a saved card. Each card first shows the question side. Click \"Show Answer\" or press "
 				},
 				{
 					"Type": "NodeTextMark",

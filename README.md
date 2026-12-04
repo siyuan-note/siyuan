@@ -231,6 +231,12 @@ docker run -d \
   - Native mobile apps use the fixed callback URI `siyuan:/oidc-callback`; register it exactly as written. Mobile configuration verification uses this callback before saving. Custom providers, Microsoft, and GitHub can be used only when their application registration accepts this callback URI. Google does not accept this private-use URI for its Android client type, so Google login is limited to browser and desktop flows
 - `SIYUAN_LANG`: Interface language (optional, defaults to `en` if unset in Docker). Accepts BCP 47 tags like `zh-CN`/`zh-TW`/`en`/`ja`/`pt-BR`; legacy underscore values like `zh_CN`/`en_US` are also accepted for backward compatibility. Omit it if you want the language chosen in **Settings** to persist across restarts; if set, it is applied on every startup and overrides the saved setting
   - Alternatively, use the `--lang` command-line parameter. If both are set, the command-line takes priority
+- AI environment variables (applied at startup via `ApplyAIEnvironment`; configure providers in **Settings** for changes that persist across restarts):
+  - `SIYUAN_OPENAI_API_BASE_URL`: Custom OpenAI-compatible endpoint, for example `http://127.0.0.1:8080/v1` — overrides the default `https://api.openai.com/v1` when set together with `SIYUAN_OPENAI_API_MODEL`
+  - `SIYUAN_OPENAI_API_KEY`: API key sent to the endpoint; a placeholder is enough for endpoints that do not validate it
+  - `SIYUAN_OPENAI_API_MODEL`: Model name to enable, for example the model id exposed by the local endpoint
+  - `SIYUAN_OPENAI_API_TIMEOUT`: Optional request timeout in seconds (default 120, clamped to 600)
+  - `SIYUAN_OPENAI_API_MAX_TOKENS`: Optional max output tokens
 
 To simplify things, it is recommended to configure the workspace folder path to be consistent on the host and container, such as having both `workspace_dir_host` and `workspace_dir_container` configured as `/siyuan/workspace`. The corresponding startup command would be:
 

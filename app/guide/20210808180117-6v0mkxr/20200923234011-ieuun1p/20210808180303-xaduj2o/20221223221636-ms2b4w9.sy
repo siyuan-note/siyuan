@@ -1862,7 +1862,80 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select text and choose Grouped cloze to make a group immediately when the paragraph has at most one cloze source with active cards. If several such sources exist, choose one to edit. If a mark used by the source is missing, review the remaining marks and the new group in the card editor before saving. You can use existing highlighting. The notification offers Undo and Adjust. To create other card types, use the slash menu. Confirm before splitting an existing paragraph. The inserted placeholders match the card type. After saving, the first block’s placeholder is selected so you can type the question directly. Cancel or press Esc in the card editor to remove the inserted placeholders and restore any split text."
+					"Data": "Select text and choose Grouped cloze to make a group immediately when the paragraph has at most one cloze source with active cards. If several such sources exist, choose one to edit. If a mark used by the source is missing, review the remaining marks and the new group in the card editor before saving. You can use existing highlighting. The notification offers Undo and Adjust."
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-9e1a7d7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-9e1a7d7",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With text selected on desktop, press Alt+Z (Option+Z on macOS) for grouped cloze. Change the shortcut under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Element"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Grouped cloze"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-388b715",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-388b715",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The slash menu creates question-and-answer, multi-line, typed-answer, single-choice, and multiple-choice cards with the defaults. In a nonempty paragraph, confirm the split with Enter. For choice cards, the first option is marked correct. In an empty paragraph, type over the selected question placeholder; if the question already exists and the answer is empty, type over the selected answer placeholder. Use Adjust in the notification to open this card source. Undo removes the new source and rolls back untouched placeholders or the split. If you have edited the text, Undo keeps your text and only removes the new source."
 				}
 			]
 		},

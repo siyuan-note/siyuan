@@ -1862,7 +1862,80 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "选中文字后点「分组挖空」。段落中含活跃卡片的挖空卡源最多有一个时，直接创建新分组。若有多个这样的卡源，先选择要编辑的卡源。如果卡源使用的标记已从正文移除，先在制卡弹窗中确认其他标记和新分组再保存。已有的普通高亮可以直接用于挖空。创建后可通过提示撤销或调整。其他题型可从斜杠菜单选择，拆分已有段落前需确认。插入的占位文字与题型对应。保存后，第一块的占位文字会被选中，可以直接输入问题。在制卡弹窗中取消或按 Esc 会移除新插入的占位段落并还原拆分的文字。"
+					"Data": "选中文字后点「分组挖空」。段落中含活跃卡片的挖空卡源最多有一个时，直接创建新分组。若有多个这样的卡源，先选择要编辑的卡源。如果卡源使用的标记已从正文移除，先在制卡弹窗中确认其他标记和新分组再保存。已有的普通高亮可以直接用于挖空。创建后可通过提示撤销或调整。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-bc63233",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-bc63233",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端选中文字后按 Alt+Z（macOS 为 Option+Z）可创建分组挖空。可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快捷键"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元素"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "分组挖空"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 修改键位。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-c360071",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-c360071",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从斜杠菜单选择问答卡、多行卡、输入答案、单选题或多选题，会按默认设置直接制卡。在非空段落需要拆分时，可按回车确认。选择题默认将第一个选项设为正确答案。在空段落制卡后可直接覆盖选中的题目占位字；题目已有内容、答案为空时，可直接覆盖答案占位字。提示中的「调整」打开本次新建的卡源；「撤销」会移除新卡源，并还原尚未编辑的占位段落或拆分。已编辑正文时，「撤销」只移除新卡源，保留正文。"
 				}
 			]
 		},

@@ -23,4 +23,5 @@ export interface IFlashcardV2SlashDraft {
     isCurrent: () => boolean;
     cancelled: () => void;
     failed: () => void;
+    restore: () => Promise<void>;
 }

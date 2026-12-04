@@ -1862,7 +1862,80 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選取文字後點選「分組挖空」。段落中含有效卡片的挖空卡源最多有一個時，會直接建立新分組。若有多個這類卡源，請先選擇要編輯的卡源。如果卡源使用的標示已從內文移除，請在製卡視窗確認其他標示與新分組後再儲存。既有的普通醒目標示可以直接用於挖空。建立後可透過提示復原或調整。其他題型可從斜線選單選擇，拆分既有段落前需要確認。插入的預留文字與題型對應。儲存後，會選取第一個區塊的預留文字，可直接輸入問題。在製卡視窗中取消或按 Esc 會移除新插入的預留段落並還原拆分的文字。"
+					"Data": "選取文字後點選「分組挖空」。段落中含有效卡片的挖空卡源最多有一個時，會直接建立新分組。若有多個這類卡源，請先選擇要編輯的卡源。如果卡源使用的標示已從內文移除，請在製卡視窗確認其他標示與新分組後再儲存。既有的普通醒目標示可以直接用於挖空。建立後可透過提示復原或調整。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-9383904",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-9383904",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端選取文字後按 Alt+Z（macOS 為 Option+Z）可建立分組挖空。可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快速鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元素"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "分組挖空"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 修改鍵位。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-77744fa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-77744fa",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從斜線選單選擇問答卡、多行卡、輸入答案、單選題或多選題，會依預設直接製卡。在非空段落需要拆分時，可按 Enter 確認。選擇題預設將第一個選項設為正確答案。在空白段落製卡後可直接覆蓋選取的題目預留文字；已有題目而答案空白時，可直接覆蓋答案預留文字。提示中的「調整」會開啟本次新增的卡片來源；「復原」會移除新卡片來源，並還原尚未編輯的預留段落或拆分。若已編輯內文，「復原」只會移除新卡片來源並保留內文。"
 				}
 			]
 		},

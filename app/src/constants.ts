@@ -684,6 +684,7 @@ export abstract class Constants {
                 underline: {default: "⌘U", custom: "⌘U"},
                 italic: {default: "⌘I", custom: "⌘I"},
                 mark: {default: "⌥D", custom: "⌥D"},
+                flashcardClozeCards: {default: "⌥Z", custom: "⌥Z"},
                 tag: {default: "⌘T", custom: "⌘T"},
                 strike: {default: "⇧⌘S", custom: "⇧⌘S"},
                 "inline-code": {default: "⌘G", custom: "⌘G"},

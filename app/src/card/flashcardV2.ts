@@ -4039,24 +4039,21 @@ export const openFlashcardV2ReviewSets = (app: App) => {
     });
 };
 
-export const openFlashcardV2BasicSource = (blockIDs: string[], slashDraft?: IFlashcardV2SlashDraft) => {
+export const openFlashcardV2BasicSource = (blockIDs: string[]) => {
     if (blockIDs.length < 2) {
         return;
     }
     ensureFlashcardV2(() => {
-        let opened = false;
         void fetchPost("/api/flashcard/listEntities", {
             entityType: "reviewSet",
             options: {limit: 1000, offset: 0},
         }, (response) => {
-            if (slashDraft && !slashDraft.isCurrent()) { return; }
             const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
             let committed = false;
             const dialog = new Dialog({
                 title: window.siyuan.languages.flashcardQA,
                 width: isMobile() ? "92vw" : "520px",
                 beforeClose: () => committed || dialog.element.getAttribute("aria-busy") !== "true",
-                destroyCallback: () => { if (!committed) { slashDraft?.cancelled(); } },
                 content: `<div class="b3-dialog__content card__v2-basic card__v2-form">
 <label class="b3-label b3-label--inner card__v2-basic-field">
     <div class="b3-label__text">${window.siyuan.languages.flashcardDirectionSettings}</div>
@@ -4079,7 +4076,6 @@ export const openFlashcardV2BasicSource = (blockIDs: string[], slashDraft?: IFla
     <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
 </div>`,
             });
-            opened = true;
             const sourceID = genUUID();
             const operationFor = createFlashcardV2Operation();
             const reviewSets = dialog.element.querySelector<HTMLSelectElement>('[data-type="reviewSets"]');
@@ -4110,8 +4106,8 @@ export const openFlashcardV2BasicSource = (blockIDs: string[], slashDraft?: IFla
                     return saved;
                 });
             });
-        }).finally(() => { if (!opened) { slashDraft?.cancelled(); } });
-    }, slashDraft);
+        });
+    });
 };
 
 type TFlashcardV2ImageShapeType = "rectangle" | "ellipse" | "polygon";
@@ -5750,18 +5746,16 @@ const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
 
 const openFlashcardV2AdvancedSourceEditor = (blockIDs: string[], edit?: IFlashcardV2AdvancedEdit,
     callback?: () => void, selectedImageAsset?: string, initialMode?: Exclude<TFlashcardAuthoringMode, "qa">,
-    clozeDraft?: IFlashcardV2ClozeDraft, slashDraft?: IFlashcardV2SlashDraft, membershipCardIDs?: string[]) => {
+    clozeDraft?: IFlashcardV2ClozeDraft, membershipCardIDs?: string[]) => {
     if (blockIDs.length === 0) {
         return;
     }
     ensureFlashcardV2(() => {
-        let loaded = false;
         void fetchPost("/api/flashcard/listEntities", {
             entityType: "reviewSet",
             options: {limit: 1000, offset: 0},
         }, (response) => {
-            if (slashDraft && !slashDraft.isCurrent() || clozeDraft && !clozeDraft.isCurrent()) { return; }
-            loaded = true;
+            if (clozeDraft && !clozeDraft.isCurrent()) { return; }
             const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
             const openDialog = (doms: Record<string, string>, imageSource?: { assetID: string, blockID: string }) => {
                 const pluginTypes = listFlashcardV2PluginTypes().filter((item) => item.registration.create);
@@ -5952,7 +5946,6 @@ ${typedFuzzyEnabled ? `<div class="b3-label__text ft__on-surface">${window.siyua
                     destroyCallback: () => {
                         imageEditor?.destroy();
                         if (!allowClose) {
-                            slashDraft?.cancelled();
                             if (clozeDraft?.canRestore()) {
                                 void clozeDraft.restore().catch(error => console.error("Flashcard draft rollback failed", error));
                             }
@@ -6364,9 +6357,8 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 buttons[1].addEventListener("click", () => submit());
                 previewButton.addEventListener("click", () => submit(true));
             };
-            let opened = false;
             void fetchPost("/api/block/getBlockDOMs", {ids: blockIDs}, (domResponse) => {
-                if (slashDraft && !slashDraft.isCurrent() || clozeDraft && !clozeDraft.isCurrent()) { return; }
+                if (clozeDraft && !clozeDraft.isCurrent()) { return; }
                 const doms = domResponse.data as Record<string, string>;
                 const asset = selectedImageAsset || (edit?.sourceType === "image-occlusion" ? edit.generationConfig.assetID : undefined);
                 const imageSource = blockIDs.length === 1 ?
@@ -6376,10 +6368,9 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     return;
                 }
                 openDialog(doms, imageSource);
-                opened = true;
-            }).finally(() => { if (!opened) { slashDraft?.cancelled(); } });
-        }).finally(() => { if (!loaded) { slashDraft?.cancelled(); } });
-    }, slashDraft);
+            });
+        });
+    });
 };
 
 const openFlashcardV2AdvancedSourcePicker = (blockIDs: string[], candidates: IFlashcardV2AdvancedCandidate[],
@@ -6629,6 +6620,18 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
 const clozeSourceSupportsInlineGroups = (edit: IFlashcardV2AdvancedEdit) =>
     edit.generationConfig.occlusions?.length > 0 && !edit.references.some(reference => reference.role.startsWith("occlusion:"));
 
+const showFlashcardV2CreationMessage = (messageID: string, title: string) => {
+    const lang = window.siyuan.languages;
+    showMessage(`<div class="b3-snackbar__actions"><div class="b3-snackbar__body">${escapeHtml(title)}</div>
+<button type="button" data-type="undoFlashcardSource" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.undo)}</button>
+<button type="button" data-type="adjustFlashcardSource" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.flashcardAdjustClozeGroup)}</button></div>`, 6000, "info", messageID);
+    const message = document.querySelector<HTMLElement>(`#message [data-id="${messageID}"] .b3-snackbar__actions`);
+    message?.addEventListener("mousedown", event => {
+        if (event.target instanceof HTMLButtonElement) { event.preventDefault(); }
+    });
+    return message;
+};
+
 const createQuickFlashcardV2ClozeGroup = async (draft: IFlashcardV2ClozeDraft, edit?: IFlashcardV2AdvancedEdit) => {
     const blockIDs = [draft.blockID];
     const occlusions = edit?.generationConfig.occlusions || [];
@@ -6681,15 +6684,9 @@ const createQuickFlashcardV2ClozeGroup = async (draft: IFlashcardV2ClozeDraft, e
     const revisionID = result.data.sourceRevision.revisionID;
     markFlashcardV2SourceBlock(draft.blockID);
     const messageID = "flashcard-quick-cloze";
-    showMessage(`<div class="b3-snackbar__actions"><div class="b3-snackbar__body">${escapeHtml(lang.flashcardClozeGroupCreated)}</div>
-<button type="button" data-type="undoClozeGroup" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.undo)}</button>
-<button type="button" data-type="adjustClozeGroup" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.flashcardAdjustClozeGroup)}</button></div>`, 6000, "info", messageID);
-    const message = document.querySelector<HTMLElement>(`#message [data-id="${messageID}"] .b3-snackbar__actions`);
+    const message = showFlashcardV2CreationMessage(messageID, lang.flashcardClozeGroupCreated);
     if (!message) { return; }
-    message.addEventListener("mousedown", event => {
-        if (event.target instanceof HTMLButtonElement) { event.preventDefault(); }
-    });
-    message.querySelector('[data-type="undoClozeGroup"]')?.addEventListener("click", () => {
+    message.querySelector('[data-type="undoFlashcardSource"]')?.addEventListener("click", () => {
         void submitFlashcardV2Form(message, async () => {
             if (!draft.canRestore()) { return false; }
             const undone = edit ? await update(previous, revisionID) : await lifecycle("delete", revisionID);
@@ -6709,14 +6706,84 @@ const createQuickFlashcardV2ClozeGroup = async (draft: IFlashcardV2ClozeDraft, e
             return true;
         });
     });
-    message.querySelector('[data-type="adjustClozeGroup"]')?.addEventListener("click", () => {
+    message.querySelector('[data-type="adjustFlashcardSource"]')?.addEventListener("click", () => {
         void submitFlashcardV2Form(message, async () => {
             const candidates = await loadFlashcardV2AdvancedCandidates(blockIDs, "cloze");
             const current = candidates?.find(candidate => candidate.edit.sourceID === sourceID);
             if (!current || !message.isConnected) { return false; }
             hideMessage(messageID);
             openFlashcardV2AdvancedSourceEditor(blockIDs, current.edit, undefined, undefined, "cloze",
-                undefined, undefined, result.data.cards.created || []);
+                undefined, result.data.cards.created || []);
+            return true;
+        });
+    });
+};
+
+const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclude<TFlashcardAuthoringMode, "cloze">,
+    draft: IFlashcardV2SlashDraft) => {
+    if (!draft.isCurrent()) {
+        draft.cancelled();
+        return;
+    }
+    const lang = window.siyuan.languages;
+    const sourceID = genUUID();
+    const base = {sourceID, blockIDs, operationID: genUUID(), createdAt: Date.now()};
+    const isChoice = mode === "choiceSingle" || mode === "choiceMultiple";
+    const payload = mode === "qa" ? {...base, direction: "forward" as const} : {...base, mode,
+        ...(isChoice ? {correctOptionIndexes: [0], randomizeOptions: true} : {}),
+        ...(mode === "typedAnswer" ? {typedConfig: {fuzzyMaxRatio: 0.1, trimWhitespace: true, collapseWhitespace: true}} : {}),
+    };
+    const retry = async <T>(send: () => Promise<T>) => {
+        try { return await send(); } catch { return send(); }
+    };
+    const endpoint = mode === "qa" ? "/api/flashcard/createBasicSource" : "/api/flashcard/createAdvancedSource";
+    const response = await retry(() => fetchSyncPost(endpoint, payload));
+    if (response.code !== 0) {
+        draft.failed();
+        return;
+    }
+    let revisionID = response.data.sourceRevision.revisionID;
+    markFlashcardV2SourceBlock(blockIDs[0]);
+    const messageID = "flashcard-quick-text";
+    const message = showFlashcardV2CreationMessage(messageID, lang.flashcardQuickTextCreated);
+    if (!message) { return; }
+    const lifecycle = (action: "delete" | "restore", expectedRevision: string) => {
+        const request = {sourceID, action, expectedRevision, operationID: genUUID(), changedAt: Date.now()};
+        return retry(() => fetchSyncPost("/api/flashcard/manageSourceLifecycle", request));
+    };
+    message.querySelector('[data-type="undoFlashcardSource"]')?.addEventListener("click", () => {
+        void submitFlashcardV2Form(message, async () => {
+            const removed = await lifecycle("delete", revisionID);
+            if (removed.code !== 0) { return false; }
+            try {
+                await draft.restore();
+            } catch (error) {
+                const restored = await lifecycle("restore", removed.data.sourceRevision.revisionID);
+                if (restored.code === 0) { revisionID = restored.data.sourceRevision.revisionID; }
+                throw error;
+            }
+            if (message.isConnected) { hideMessage(messageID); }
+            await refreshFlashcardV2BadgeAfterRemoval(blockIDs[0]);
+            return true;
+        });
+    });
+    message.querySelector('[data-type="adjustFlashcardSource"]')?.addEventListener("click", () => {
+        void submitFlashcardV2Form(message, async () => {
+            const result = await fetchFlashcardV2Data<{cards: IFlashcardSearchResult[]}>("/api/flashcard/queryCards", {
+                query: {version: 1, root: {operator: "predicate", field: "sourceID", comparator: "equal", value: sourceID}},
+                options: {now: Date.now(), includeInactive: true, includeSuspended: true, includeBuried: true, includePaused: true},
+            });
+            if (!result?.cards.length || !message.isConnected || !draft.isCurrent()) { return false; }
+            if (mode === "qa") {
+                hideMessage(messageID);
+                openFlashcardV2Direction(sourceID, result.cards, () => { void refreshFlashcardV2BadgeAfterRemoval(blockIDs[0]); });
+                return true;
+            }
+            const candidate = await loadFlashcardV2AdvancedCandidate(result.cards[0]);
+            if (!candidate || !message.isConnected || !draft.isCurrent()) { return false; }
+            hideMessage(messageID);
+            openFlashcardV2AdvancedSourceEditor(blockIDs, candidate.edit, undefined, undefined, mode,
+                undefined, response.data.cards.created || []);
             return true;
         });
     });
@@ -6726,8 +6793,15 @@ const quickClozeBlocks = new Set<string>();
 
 export const openFlashcardV2SourceMode = (blockIDs: string[], mode: TFlashcardAuthoringMode, clozeDraft?: IFlashcardV2ClozeDraft,
     slashDraft?: IFlashcardV2SlashDraft) => {
-    if (mode === "qa") {
-        openFlashcardV2BasicSource(blockIDs, slashDraft);
+    if (mode !== "cloze" && slashDraft) {
+        ensureFlashcardV2(() => {
+            void createQuickFlashcardV2TextSource(blockIDs, mode, slashDraft).catch(error => {
+                console.error("Quick flashcard creation failed", error);
+                showMessage(window.siyuan.languages.flashcardSaveFailed, 6000, "error");
+            });
+        }, slashDraft);
+    } else if (mode === "qa") {
+        openFlashcardV2BasicSource(blockIDs);
     } else if (mode === "cloze") {
         ensureFlashcardV2(() => {
             void loadFlashcardV2AdvancedCandidates(blockIDs, "cloze", !!clozeDraft).then(async candidates => {
@@ -6757,7 +6831,7 @@ export const openFlashcardV2SourceMode = (blockIDs: string[], mode: TFlashcardAu
             });
         });
     } else {
-        openFlashcardV2AdvancedSourceEditor(blockIDs, undefined, undefined, undefined, mode, undefined, slashDraft);
+        openFlashcardV2AdvancedSourceEditor(blockIDs, undefined, undefined, undefined, mode);
     }
 };
 

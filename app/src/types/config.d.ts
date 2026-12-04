@@ -1468,6 +1468,8 @@ declare namespace Config {
         check?: IKey;
         clearInline?: IKey;
         code?: IKey;
+        /** 在编辑器有有效选区时创建分组挖空，默认绑定 Alt+Z（macOS 为 Option+Z）。 */
+        flashcardClozeCards?: IKey;
         "inline-code": IKey;
         "inline-math": IKey;
         italic?: IKey;

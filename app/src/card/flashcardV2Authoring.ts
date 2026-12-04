@@ -1,7 +1,7 @@
 import {genEmptyElement} from "../block/util";
 import {Constants} from "../constants";
 import {confirmDialog} from "../dialog/confirmDialog";
-import {focusBlock, getUndoFocusContext} from "../protyle/util/selection";
+import {focusBlock, focusByOffset, getUndoFocusContext} from "../protyle/util/selection";
 import {focusByRange} from "../protyle/util/selectionOffsets";
 import {getContenteditableElement} from "../protyle/wysiwyg/getBlock";
 import {transaction, updateTransaction} from "../protyle/wysiwyg/transaction";
@@ -68,9 +68,12 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
         return;
     }
     const rootID = protyle.block.rootID;
+    const notebookID = protyle.notebookId;
     const beforeContent = editable.innerHTML;
-    const isCurrent = () => block.isConnected && protyle.wysiwyg.element.contains(block) &&
-        protyle.block.rootID === rootID && editable.isConnected && editable.innerHTML === beforeContent;
+    const open = () => block.isConnected && protyle.wysiwyg.element.contains(block) && editable.isConnected &&
+        protyle.block.rootID === rootID && protyle.notebookId === notebookID && !protyle.disabled &&
+        !window.siyuan.config.readonly && !window.siyuan.isPublish;
+    const isCurrent = () => open() && editable.innerHTML === beforeContent;
     const leftRange = document.createRange();
     leftRange.selectNodeContents(editable);
     leftRange.setEnd(range.startContainer, range.startOffset);
@@ -84,6 +87,7 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
     const existing = childListParagraphs(block).filter((child, index, siblings) =>
         siblings.findIndex(item => item.parentElement === child.parentElement) === index);
     const bindExisting = existing.length >= count;
+    const splitOffset = leftRange.toString().length;
     const hasQuestion = hasContent(front);
     const hasAnswer = hasContent(back);
     const blank = !hasQuestion && !hasAnswer;
@@ -127,66 +131,88 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
         editable.replaceChildren(...Array.from(content.childNodes, node => node.cloneNode(true)));
         block.after(...append);
         block.setAttribute(Constants.ATTRIBUTE_EDITING, "true");
-        const open = () => protyle.block.rootID === rootID && block.isConnected && protyle.wysiwyg.element.contains(block);
         const expected = editable.innerHTML;
-        const replaceLocal = (restore: HTMLElement) => {
-            if (open() && editable.innerHTML === expected) {
+        const appendedContent = append.map(paragraph => getContenteditableElement(paragraph).innerHTML);
+        const untouched = () => open() && editable.innerHTML === expected && append.every((paragraph, index) =>
+            paragraph.previousElementSibling === (append[index - 1] || block) &&
+            getContenteditableElement(paragraph).innerHTML === appendedContent[index]);
+        const replaceLocal = (restore: HTMLElement, focus: boolean) => {
+            if (untouched()) {
                 append.forEach(paragraph => paragraph.remove());
-                editable.replaceChildren(...getContenteditableElement(restore).childNodes);
-                focusBlock(block);
+                editable.replaceChildren(...Array.from(getContenteditableElement(restore).childNodes, node => node.cloneNode(true)));
+                if (focus) { focusBlock(block); }
             }
         };
         try {
             await transaction(protyle, doOperations, undoOperations, {awaitResponse: true});
         } catch (error) {
-            replaceLocal(before);
+            replaceLocal(before, true);
             block.removeAttribute(Constants.ATTRIBUTE_EDITING);
             throw error;
         }
-        let cancelled = false;
-        const cancel = async () => {
-            if (cancelled || bindExisting) { return; }
-            cancelled = true;
+        block.removeAttribute(Constants.ATTRIBUTE_EDITING);
+        const markdown = (dom: string) => {
+            const template = document.createElement("template");
+            template.innerHTML = dom;
+            template.content.firstElementChild?.removeAttribute("updated");
+            return protyle.lute.BlockDOM2Md(template.innerHTML);
+        };
+        const restore = async () => {
+            if (bindExisting || !untouched()) { return; }
+            await protyle.wysiwyg.flushPendingInput();
+            if (!untouched()) { return; }
             const doms = await fetchSyncPost("/api/block/getBlockDOMs", {ids});
-            if (doms.code !== 0 || doOperations.some(operation => {
+            if (doms.code !== 0) { throw new Error(lang.flashcardLoadFailed); }
+            if (!untouched() || doOperations.some(operation => {
                 const dom = doms.data[operation.id];
-                return !dom || protyle.lute.BlockDOM2StdMd(dom) !== protyle.lute.BlockDOM2StdMd(operation.data);
+                return !dom || markdown(dom) !== markdown(operation.data);
             })) {
-                showMessage(lang.flashcardSaveFailed, 6000, "error");
                 return;
             }
-            const previous = original.cloneNode(true) as HTMLElement;
-            replaceLocal(original);
-            if (open()) { block.setAttribute(Constants.ATTRIBUTE_EDITING, "true"); }
+            const active = document.activeElement;
+            const focus = editable.contains(active) || append.some(paragraph => paragraph.contains(active));
+            const inert = editable.inert;
+            replaceLocal(original, false);
+            editable.inert = true;
+            block.setAttribute(Constants.ATTRIBUTE_EDITING, "true");
             try {
-                await transaction(protyle, undoOperations, undefined, {awaitResponse: true});
+                await transaction(protyle, undoOperations, doOperations, {awaitResponse: true});
             } catch (error) {
-                if (open() && editable.innerHTML === getContenteditableElement(previous).innerHTML) {
+                if (open() && editable.innerHTML === getContenteditableElement(original).innerHTML) {
                     editable.replaceChildren(...Array.from(content.childNodes, node => node.cloneNode(true)));
                     block.after(...append);
                 }
                 throw error;
             } finally {
+                editable.inert = inert;
                 block.removeAttribute(Constants.ATTRIBUTE_EDITING);
+                if (focus && open() && document.activeElement === document.body) { focusBlock(block); }
             }
         };
-        const onCancel = () => { void cancel().catch(reportFailure); };
+        let cancelled = false;
+        const onCancel = () => {
+            if (cancelled) { return; }
+            cancelled = true;
+            void restore().catch(reportFailure);
+        };
         if (!open()) {
             onCancel();
             return;
         }
-        if (bindExisting) {
-            focusBlock(existing[0]);
-        } else {
-            const questionRange = document.createRange();
-            questionRange.selectNodeContents(editable);
-            if (hasQuestion) {
-                questionRange.collapse(false);
+        if (untouched()) {
+            if (bindExisting) {
+                focusByOffset(editable, splitOffset, splitOffset);
+            } else {
+                const needsAnswer = hasQuestion && !hasAnswer;
+                const target = needsAnswer ? getContenteditableElement(append[0]) as HTMLElement : editable;
+                const cursor = document.createRange();
+                cursor.selectNodeContents(target);
+                if (hasQuestion && hasAnswer) { cursor.collapse(false); }
+                target.focus({preventScroll: true});
+                focusByRange(cursor);
             }
-            editable.focus({preventScroll: true});
-            focusByRange(questionRange);
         }
-        openFlashcardV2SourceMode(ids, mode, undefined, {isCurrent: open, cancelled: onCancel, failed: onCancel});
+        openFlashcardV2SourceMode(ids, mode, undefined, {isCurrent: open, cancelled: onCancel, failed: onCancel, restore});
     };
     const reportFailure = (error: unknown) => {
         console.error("Flashcard source preparation failed", error);

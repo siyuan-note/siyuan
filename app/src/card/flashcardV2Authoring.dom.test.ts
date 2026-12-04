@@ -7,9 +7,9 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
-import type {IFlashcardV2ClozeDraft, IFlashcardV2SlashDraft} from "./flashcardV2AuthoringTypes";
+import {FLASHCARD_SLASH_TYPES, type IFlashcardV2ClozeDraft, type IFlashcardV2SlashDraft, type TFlashcardAuthoringMode} from "./flashcardV2AuthoringTypes";
 
-const browserCase = async (source: string) => {
+const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TYPES) => {
     const editor = document.createElement("div");
     document.body.appendChild(editor);
     const paragraph = (id: string, value: string) => {
@@ -25,6 +25,7 @@ const browserCase = async (source: string) => {
     let id = 0;
     let confirm: () => void;
     let cancel: () => void;
+    let title: string;
     const transactions: Array<Array<{action: string; data: string; id: string}>> = [];
     const stored = new Map<string, string>();
     let opened: IFlashcardV2SlashDraft;
@@ -39,8 +40,9 @@ const browserCase = async (source: string) => {
             ({code: 0, data: Object.fromEntries(ids.map(id => [id, stored.get(id)]))})},
         "./flashcardV2": {openFlashcardV2SourceMode: (_ids: string[], _mode: string, _cloze: unknown,
             draft: IFlashcardV2SlashDraft) => { opened = draft; }},
-        "../dialog/confirmDialog": {confirmDialog: (options: {confirm: () => void; cancel: () => void}) => {
-            ({confirm, cancel} = options);
+        "./flashcardV2AuthoringTypes": {FLASHCARD_SLASH_TYPES: slashTypes},
+        "../dialog/confirmDialog": {confirmDialog: (options: {confirm: () => void; cancel: () => void; title: string}) => {
+            ({confirm, cancel, title} = options);
         }},
         "../protyle/util/selection": {focusBlock: (): void => undefined, getUndoFocusContext: (_editor: unknown, caret: Range) => {
             undoMarks.push(caret.collapsed);
@@ -72,7 +74,7 @@ const browserCase = async (source: string) => {
     const run = (exports as typeof import("./flashcardV2Authoring")).runFlashcardSlashCommand;
     const protyle = {block: {rootID: "root"}, wysiwyg: {element: editor, flushPendingInput: async (): Promise<void> => undefined},
         lute: {BlockDOM2StdMd: (dom: string) => dom}} as unknown as IProtyle;
-    const invoke = (block: HTMLElement, start: number, end: number, mode: "qa" | "choiceSingle" = "qa") => {
+    const invoke = (block: HTMLElement, start: number, end: number, mode: Exclude<TFlashcardAuthoringMode, "cloze"> = "qa") => {
         const range = document.createRange();
         range.setStart(block.firstElementChild.firstChild, start);
         range.setEnd(block.firstElementChild.firstChild, end);
@@ -162,9 +164,30 @@ const browserCase = async (source: string) => {
     invoke(switched, 8, 11);
     protyle.block.rootID = "different";
     cancel();
+    const updates = transactions.length;
+    const placeholders = [];
+    const splitTitles = [];
+    for (const mode of ["qa", "multiLineAll", "typedAnswer", "choiceSingle", "choiceMultiple"] as const) {
+        const emptyBlock = paragraph(mode, "/card");
+        editor.appendChild(emptyBlock);
+        invoke(emptyBlock, 0, 5, mode);
+        await settle();
+        placeholders.push([content(transactions.at(-1)).map(([, text]) => text), selection.toString(),
+            document.activeElement === emptyBlock.firstElementChild]);
+        const splitBlock = paragraph(mode + "-split", "Existing /card");
+        editor.appendChild(splitBlock);
+        invoke(splitBlock, 9, 14, mode);
+        splitTitles.push(title);
+        confirm();
+        await settle();
+        if (!selection.isCollapsed || !splitBlock.contains(selection.anchorNode)) {
+            throw new Error("Existing question was not focused without selection");
+        }
+    }
     return {confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
         blankNeedsNoConfirmation, list: listChanges, listPreserved, cancelled, undoMarks,
-        unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates: transactions.length};
+        unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates,
+        placeholders, splitTitles};
 };
 
 const runInAuthoringBrowser = async (body: string) => {
@@ -623,15 +646,19 @@ test("selected cloze text is staged through cancellation and written only on con
 
 test("slash card commands ask before splitting and directly handle empty paragraphs or existing list structure", async () => {
     const result = await runInAuthoringBrowser(
-        "window.siyuan={config:{},languages:{flashcardChoiceQuestion:'Question',flashcardCorrectAnswer:'Answer',flashcardAlternativeAnswer:'Alternative'}};(" +
-        browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + ");");
+        "window.siyuan={config:{},languages:{flashcardQuestion:'Question',flashcardManagementAnswer:'Answer'," +
+        "flashcardMultiLinePoint:'Key point',flashcardChoiceQuestion:'Choice question',flashcardCorrectAnswer:'Correct answer'," +
+        "flashcardAlternativeAnswer:'Alternative',flashcardQA:'Q&A',flashcardMultiLine:'Multi-line',flashcardTypedAnswer:'Type answer'," +
+        "flashcardChoiceSingle:'Single choice',flashcardChoiceMultiple:'Multiple choice'}};(" +
+        browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," +
+        JSON.stringify(FLASHCARD_SLASH_TYPES) + ");");
     assert.deepEqual(result, {
         confirmationRequired: true,
         split: [["update", "Question "], ["insert", " Answer"]],
         splitVisible: ["Question ", " Answer"],
         splitRestored: ["Question  Answer", null, false],
-        template: [["update", "Question"], ["insert", "Answer"], ["insert", "Alternative"]],
-        templateVisible: ["Question", "Answer", "Alternative"],
+        template: [["update", "Choice question"], ["insert", "Correct answer"], ["insert", "Alternative"]],
+        templateVisible: ["Choice question", "Correct answer", "Alternative"],
         templateRestored: ["", null, false, false],
         blankNeedsNoConfirmation: true,
         list: [["update", "Question "]],
@@ -644,6 +671,14 @@ test("slash card commands ask before splitting and directly handle empty paragra
         undoMarks: [true, true],
         unaffected: ["Question/qaAnswer new edit", "Question/qaAnswer", "QuestionAnswer", "QuestionAnswer", "Question/qaAnswer"],
         updates: 6,
+        placeholders: [
+            [["Question", "Answer"], "Question", true],
+            [["Question", "Key point"], "Question", true],
+            [["Question", "Correct answer"], "Question", true],
+            [["Choice question", "Correct answer", "Alternative"], "Choice question", true],
+            [["Choice question", "Correct answer", "Alternative"], "Choice question", true],
+        ],
+        splitTitles: ["Q&A", "Multi-line", "Type answer", "Single choice", "Multiple choice"],
     });
 });
 

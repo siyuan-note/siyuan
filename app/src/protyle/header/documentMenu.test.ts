@@ -49,7 +49,8 @@ const setup = (mobile = false, readonly = false, encrypted = false) => {
         "../../util/pathName": {getDocDisplayName: (name: string, empty: boolean) => empty ? globals.window.siyuan.languages._kernel[16] : name, isEncryptedBox: () => encrypted, pathPosix: () => posix,
             getNotebookName: () => "Notebook", getDisplayName: (value: string) => value.replace(/\.sy$/, ""), useShell: record("folder")},
         "../../card/openCard": {openCardByScope: record("spaceRepetition")},
-        "../../card/flashcardV2": {openFlashcardV2ManagementByRoots: record("manage")},
+        "../../card/flashcardV2": {openFlashcardV2ManagementByRoots: record("manage"),
+            confirmFlashcardV2RemovalByRoots: record("remove")},
         "../../plugin/EventBus": {emitOpenMenu: (event: typeof events[number]) => {
             events.push(event); menu.append({id: "plugin"}); menu.append({id: "separator_pluginBottom", type: "separator"});
         }},
@@ -214,8 +215,9 @@ test("graph flashcards use the selected document for review, management, and car
     await creation.find(item => item.id === "quickMakeCard").click(null, null);
     assert.equal(menu.calls.find(call => call.name === "blockCard").args[0], "/api/flashcard/getMigrationStatus");
     await cardItems.find(item => item.id === "removeCard").click(null, null);
-    assert.equal(JSON.stringify(menu.calls.filter(call => call.name === "manage")[1].args[0]),
+    assert.equal(JSON.stringify(menu.calls.find(call => call.name === "remove").args[0]),
         JSON.stringify([menu.options.id]));
+    assert.equal(menu.calls.filter(call => call.name === "manage").length, 1);
 });
 
 for (const mobile of [false, true]) {

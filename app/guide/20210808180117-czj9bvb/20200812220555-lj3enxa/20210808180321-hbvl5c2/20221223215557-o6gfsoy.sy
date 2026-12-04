@@ -7,7 +7,7 @@
 		"id": "20221223215557-o6gfsoy",
 		"title": "闪卡",
 		"type": "doc",
-		"updated": "20261204105418"
+		"updated": "20261204114824"
 	},
 	"Children": [
 		{
@@ -2464,12 +2464,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-yu86adl",
-				"updated": "20261203111349"
+				"updated": "20261204114824"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「移除闪卡」会把所选卡片从整个卡库移除，保留卡源、同源的其他卡片和复习记录。移除或重置前，请在确认窗口核对卡片数量。复习时也可从「更多」查看当前卡片的复习历史，或移除这张卡后继续复习。"
+					"Data": "「移除闪卡」会把所选卡片从整个卡库移除，保留卡源、同源的其他卡片和复习记录。移除或重置前，请在确认窗口核对卡片数量。复习时也可从「更多」查看当前卡片的复习历史，或移除这张卡后继续复习。在文档树或文档标题菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "移除闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，即可确认移除所选文档的闪卡。如需移除子文档中的闪卡，请一并选中子文档。确认窗口会显示将移除的卡片数量和因未解决冲突而跳过的数量。"
 				}
 			]
 		},

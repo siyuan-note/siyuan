@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261204105418"
+		"updated": "20261204114824"
 	},
 	"Children": [
 		{
@@ -2464,12 +2464,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-62yhzuv",
-				"updated": "20261203111349"
+				"updated": "20261204114824"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Check the number of selected cards before confirming removal or reset. During review, open More to see the current card’s history or remove it and continue reviewing."
+					"Data": "Remove flashcard removes the selected cards from the entire library. Their source, other cards from that source, and review history are kept. Check the number of selected cards before confirming removal or reset. During review, open More to see the current card’s history or remove it and continue reviewing. In the document tree or the document title menu, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Remove flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to confirm removal from the selected documents. Select child documents separately to include their cards. The confirmation shows how many cards will be removed and how many will be skipped due to unresolved conflicts."
 				}
 			]
 		},

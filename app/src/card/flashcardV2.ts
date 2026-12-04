@@ -44,7 +44,7 @@ import {hideMessage, showMessage} from "../dialog/message";
 import {hideTooltip} from "../dialog/tooltip";
 import {Menu} from "../plugin/Menu";
 import {toggleMenu} from "../menus/menuToggle";
-import type {FlashcardMarkReviewResult} from "../types/api";
+import type {FlashcardMarkReviewResult, QueryFlashcardsData} from "../types/api";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {withFetchTimeout} from "../util/fetchTimeout";
 import {ContractFormData} from "../util/contractFormData";
@@ -3710,6 +3710,82 @@ export const openFlashcardV2BlockScope = (app: App, id: string, type: string, mo
 export const openFlashcardV2ManagementByRoots = (rootIDs: string[], name: string) => {
     const uniqueRootIDs = [...new Set(rootIDs.filter(Boolean))];
     ensureFlashcardV2(() => openFlashcardManagement("", name, `roots:${[...uniqueRootIDs].sort().join(",")}`, {rootIDs: uniqueRootIDs}));
+};
+
+export const confirmFlashcardV2RemovalByRoots = (rootIDs: string[]) => {
+    const scope = [...new Set(rootIDs.filter(Boolean))];
+    const canRemove = () => !window.siyuan.config.readonly && !window.siyuan.isPublish;
+    if (scope.length === 0 || !canRemove()) { return; }
+    const query: IFlashcardQueryAST = {version: 1, root: {operator: "and", children: [
+        {operator: "predicate", field: "rootID", comparator: "in", value: scope},
+        {operator: "predicate", field: "generationStatus", comparator: "notEqual", value: "deleted"},
+    ]}};
+    const load = async (includeInactive: boolean) => {
+        const options = {now: Date.now(), includeInactive, includeSuspended: true, includeBuried: true,
+            includePaused: true, includeConflicts: true, limit: 200};
+        const cards = new Map<string, QueryFlashcardsData["cards"][number]>();
+        for (let offset = 0; ; offset += options.limit) {
+            const response = await withFetchTimeout(signal => fetchSyncPost("/api/flashcard/queryCards",
+                {query, options: {...options, offset}}, undefined, false, signal), undefined, 30000);
+            if (response.code !== 0) { return; }
+            const page: QueryFlashcardsData = response.data;
+            page.cards.forEach(item => cards.set(item.card.id, item));
+            if (page.cards.length < options.limit) { return [...cards.values()]; }
+        }
+    };
+    ensureFlashcardV2(() => {
+        if (!canRemove()) { return; }
+        const lang = window.siyuan.languages;
+        void load(true).then(cards => {
+            if (!canRemove()) { return; }
+            if (!cards || cards.some(item => typeof item.hasUnresolvedConflict !== "boolean")) {
+                showMessage(lang.flashcardLoadFailed);
+                return;
+            }
+            if (cards.length === 0) {
+                showMessage(lang.emptyContent);
+                return;
+            }
+            const removable = cards.filter(item => !item.hasUnresolvedConflict);
+            const skipped = cards.length - removable.length;
+            if (removable.length === 0) {
+                showMessage(lang.flashcardConflictTip);
+                return;
+            }
+            const payload = {operationID: genUUID(), action: "remove", changedAt: Date.now(),
+                cardIDs: removable.map(item => item.card.id), expectedStateRevisions: Object.fromEntries(
+                    removable.map(item => [item.card.id, item.reviewState.stateRevisionID]))};
+            const blocks = new Set(removable.map(item => item.sourceBlockID).filter(Boolean));
+            confirmDialog({
+                title: lang.removeCard,
+                text: `<p>${escapeHtml(lang.selected)} ${removable.length}</p>` + (skipped ?
+                    `<p>${escapeHtml(lang.flashcardSessionSkipped)} ${skipped}</p><p>${escapeHtml(lang.flashcardConflictTip)}</p>` : ""),
+                confirmLabel: lang.removeCard,
+                isDelete: true,
+                confirm: async () => {
+                    if (!canRemove()) { return false; }
+                    const response = await withFetchTimeout(signal => fetchSyncPost("/api/flashcard/manageCards",
+                        payload, undefined, false, signal), undefined, 30000);
+                    if (response.code !== 0) {
+                        showMessage(escapeHtml(response.msg || lang.flashcardSaveFailed), 6000, "error");
+                        return false;
+                    }
+                    if (blocks.size > 0) {
+                        void load(false).then(remaining => {
+                            if (!remaining) { return; }
+                            const active = new Set(remaining.filter(item => item.sourceStatus === "active" &&
+                                item.card.generationStatus === "active").map(item => item.sourceBlockID));
+                            blocks.forEach(blockID => markFlashcardV2SourceBlock(blockID, active.has(blockID)));
+                        }).catch(error => console.error("Flashcard badge refresh failed", error));
+                    }
+                    return true;
+                },
+            });
+        }).catch(error => {
+            console.error("Flashcard document removal query failed", error);
+            if (canRemove()) { showMessage(lang.flashcardLoadFailed); }
+        });
+    });
 };
 
 export const openFlashcardV2NotebookReviewOptions = (app: App, id: string, name: string) => {

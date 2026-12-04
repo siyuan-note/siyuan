@@ -84,6 +84,103 @@ const harness = (reviewSetID = "", mobile = false) => {
 };
 const tick = () => new Promise<void>((resolve) => setImmediate(resolve));
 
+const documentRemoval = () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const action = source.slice(source.indexOf("export const confirmFlashcardV2RemovalByRoots ="),
+        source.indexOf("export const openFlashcardV2NotebookReviewOptions ="));
+    const script = transpileModule(action.replace("export const", "const") + "\nconfirmFlashcardV2RemovalByRoots;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    const item = (id: string, sourceBlockID: string, hasUnresolvedConflict?: boolean) => ({
+        card: {id, generationStatus: "active"}, sourceStatus: "active", sourceBlockID, hasUnresolvedConflict,
+        reviewState: {stateRevisionID: `revision-${id}`},
+    });
+    const preview = [Array.from({length: 200}, (_, index) => item(`card-${index}`, "removed-block", false)),
+        [item("conflict", "other-block", true), item("same-block-conflict", "kept-block", true), item("removable", "kept-block", false)]];
+    const searches: Array<{query: unknown, options: {includeInactive: boolean, offset: number}}> = [];
+    const changes: unknown[] = [];
+    const badges: Array<[string, boolean]> = [];
+    const messages: string[] = [];
+    const dialogs: Array<{isDelete: boolean; text: string; confirm: () => Promise<boolean>}> = [];
+    const config = {readonly: false};
+    const lang = {removeCard: "Remove flashcard", selected: "Selected", flashcardSessionSkipped: "Skipped",
+        flashcardConflictTip: "Resolve conflicts", flashcardSaveFailed: "Save failed", flashcardLoadFailed: "Load failed",
+        emptyContent: "Empty"};
+    let fail = true;
+    const start = runInNewContext(script, {
+        window: {siyuan: {languages: lang, config}}, escapeHtml, genUUID: () => "operation-id",
+        ensureFlashcardV2: (ready: () => void) => ready(),
+        withFetchTimeout: (request: () => Promise<unknown>) => request(),
+        showMessage: (message: string) => messages.push(message),
+        markFlashcardV2SourceBlock: (id: string, active: boolean) => badges.push([id, active]),
+        confirmDialog: (dialog: typeof dialogs[number]) => dialogs.push(dialog),
+        fetchSyncPost: async (url: string, payload: typeof searches[number]) => {
+            if (url === "/api/flashcard/queryCards") {
+                searches.push(payload);
+                const {includeInactive, offset} = payload.options;
+                const cards = includeInactive ? preview[offset / 200] || [] : [item("same-block-conflict", "kept-block", true)];
+                return {code: 0, data: {cards}};
+            }
+            assert.equal(url, "/api/flashcard/manageCards");
+            changes.push(JSON.parse(JSON.stringify(payload)));
+            return fail ? {code: -1, msg: "<conflict>"} : {code: 0};
+        },
+    }) as (ids: string[]) => void;
+    return {start, item, config, preview, searches, changes, badges, messages, dialogs, succeed: () => { fail = false; }};
+};
+
+test("document removal previews all pages and retries only the confirmed cards", async () => {
+    const h = documentRemoval();
+    const roots = ["parent", "peer", "parent", ""];
+    h.start(roots);
+    roots.push("child");
+    await tick();
+    assert.deepEqual(h.searches.map(request => request.options.offset), [0, 200]);
+    assert.equal(JSON.stringify(h.searches[0].query), JSON.stringify({version: 1, root: {operator: "and", children: [
+        {operator: "predicate", field: "rootID", comparator: "in", value: ["parent", "peer"]},
+        {operator: "predicate", field: "generationStatus", comparator: "notEqual", value: "deleted"},
+    ]}}));
+    assert.equal(h.changes.length, 0);
+    assert.equal(h.dialogs.length, 1);
+    const [dialog] = h.dialogs;
+    assert.equal(dialog.isDelete, true);
+    assert.match(dialog.text, /Selected 201.+Skipped 2/);
+    h.config.readonly = true;
+    assert.equal(await dialog.confirm(), false);
+    assert.equal(h.changes.length, 0);
+    h.config.readonly = false;
+    assert.equal(await dialog.confirm(), false);
+    assert.deepEqual(h.messages, ["&lt;conflict>"]);
+    assert.equal(h.badges.length, 0);
+    h.succeed();
+    assert.equal(await dialog.confirm(), true);
+    await tick();
+    assert.deepEqual(h.changes[1], h.changes[0]);
+    assert.deepEqual(h.changes[1], {operationID: "operation-id", action: "remove",
+        changedAt: (h.changes[0] as {changedAt: number}).changedAt,
+        cardIDs: [...h.preview[0].map(item => item.card.id), "removable"],
+        expectedStateRevisions: Object.fromEntries([...h.preview[0], h.preview[1][2]]
+            .map(item => [item.card.id, item.reviewState.stateRevisionID]))});
+    assert.deepEqual(h.badges, [["removed-block", false], ["kept-block", true]]);
+});
+
+test("document removal does not confirm empty scopes or incomplete conflict information", async () => {
+    const h = documentRemoval();
+    h.start([]);
+    assert.equal(h.searches.length, 0);
+    for (const [cards, message] of [
+        [[], "Empty"], [[h.item("unknown", "block")], "Load failed"],
+        [[h.item("conflict", "block", true)], "Resolve conflicts"],
+    ] as const) {
+        h.preview[0] = [...cards];
+        h.start(["doc"]);
+        await tick();
+        assert.equal(h.messages.at(-1), message);
+        assert.equal(h.dialogs.length, 0);
+        assert.equal(h.changes.length, 0);
+    }
+});
+
 test("batch clicks serialize, failed payload retries identity and preserves selection", async () => {
     const h = harness();
     h.apply(); h.apply();

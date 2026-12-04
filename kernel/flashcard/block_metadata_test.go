@@ -6,11 +6,89 @@ package flashcard
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"testing"
 )
+
+func TestFlashcardBlockMetadataInputsTrackCommittedSourceChanges(t *testing.T) {
+	ctx := context.Background()
+	root := t.TempDir()
+	store, err := OpenStore(ctx, filepath.Join(root, "v2"), filepath.Join(root, "projection.db"), "device", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	created, err := store.CreateBasicSource(ctx, BasicSourceRequest{
+		OperationID: "create-source", SourceID: "source", BlockIDs: []string{"question", "answer"},
+		Direction: BasicDirectionForward, CreatedAt: 1000,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	projection := store.Projection()
+	inputs := func(wantIDs []string, wantStatus string) ([]string, []SourceBlockDependency) {
+		t.Helper()
+		ids, dependencies, err := projection.BlockMetadataInputs(ctx)
+		if err != nil || !slices.Equal(ids, wantIDs) || len(dependencies) != 1 ||
+			dependencies[0].SourceID != "source" || dependencies[0].SourceStatus != wantStatus ||
+			!slices.Equal(dependencies[0].BlockIDs, wantIDs) {
+			t.Fatalf("block metadata inputs: ids=%v, dependencies=%+v, error=%v", ids, dependencies, err)
+		}
+		return ids, dependencies
+	}
+	initial := []string{"answer", "question"}
+	ids, dependencies := inputs(initial, "active")
+	cached := projection.blockMetadataInputs
+	ids[0] = "changed by caller"
+	dependencies[0].BlockIDs[0] = "changed by caller"
+	dependencies[0].SourceStatus = "changed by caller"
+	event := fixedEvent("test", "unrelated-event", "unrelated", 1001, "{}")
+	if _, err := store.Apply(ctx, "unrelated-operation", []Change{{Kind: RecordEvent, Event: &event}}); err != nil {
+		t.Fatal(err)
+	}
+	inputs(initial, "active")
+	if projection.blockMetadataInputs != cached {
+		t.Fatal("unrelated event discarded the block reference cache")
+	}
+
+	var source CardSource
+	if err := json.Unmarshal(created.SourceRevision.Payload, &source); err != nil {
+		t.Fatal(err)
+	}
+	current, found, err := projection.CurrentEntity(ctx, EntityCardSourceRef, source.PrimaryRefID)
+	if err != nil || !found {
+		t.Fatalf("primary reference found=%t, error=%v", found, err)
+	}
+	var ref CardSourceRef
+	if err := json.Unmarshal(current.Payload, &ref); err != nil {
+		t.Fatal(err)
+	}
+	ref.EntityID = "new-question"
+	const operation = "move-reference"
+	revision, err := NewOperationEntityRevision(operation, EntityCardSourceRef, current.EntityID,
+		[]string{current.RevisionID}, 1002, false, ref)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.Apply(ctx, operation, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+		t.Fatal(err)
+	}
+	changed := []string{"answer", "new-question"}
+	_, dependencies = inputs(changed, "active")
+	if err := store.ReconcileSourceAvailability(ctx, dependencies, map[string]bool{"source": false}); err != nil {
+		t.Fatal(err)
+	}
+	inputs(changed, "orphaned")
+	canceled, cancel := context.WithCancel(ctx)
+	cancel()
+	if _, _, err := projection.BlockMetadataInputs(canceled); !errors.Is(err, context.Canceled) {
+		t.Fatalf("expected canceled context, got %v", err)
+	}
+}
 
 func TestReplaceFlashcardBlockMetadataUpdatesChangedInputs(t *testing.T) {
 	projection, err := OpenProjection(filepath.Join(t.TempDir(), "projection.db"))

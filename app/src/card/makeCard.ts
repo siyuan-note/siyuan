@@ -21,6 +21,7 @@ export const flashcardDocumentTreeMenuItems = (app: App, id: string, onOpen?: ()
     ] as const).map(([mode, key]) => ({
         id: key,
         label: window.siyuan.languages[key],
+        accelerator: mode === "review" ? window.siyuan.config.keymap.editor.general.flashcardReviewDocumentTree?.custom : undefined,
         iconHTML: "",
         click: () => {
             openFlashcardV2DocumentTree(app, id, mode);
@@ -55,7 +56,7 @@ const createBlockFlashcards = (blockIDs: string[]) => {
             operationID: genUUID(),
             blockIDs,
             createdAt: Date.now(),
-            toggle: false,
+            toggle: true,
         }, (response) => {
             if (response.data.markedBlockIDs) {
                 const marked = new Set(response.data.markedBlockIDs);
@@ -73,8 +74,10 @@ const createBlockFlashcards = (blockIDs: string[]) => {
                     });
                 }
             }
-            if (response.data.cardIDs.length === 0) {
-                showMessage(window.siyuan.languages.emptyContent);
+            if (response.data.action === "removed") {
+                showMessage(window.siyuan.languages.quickMakeCardCanceled);
+            } else if (response.data.cardIDs.length === 0) {
+                showMessage(window.siyuan.languages.quickMakeCardEmpty);
             }
         });
     });

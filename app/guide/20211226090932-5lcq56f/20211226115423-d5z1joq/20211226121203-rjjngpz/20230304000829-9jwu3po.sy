@@ -6,7 +6,7 @@
 		"id": "20230304000829-9jwu3po",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261128145745"
+		"updated": "20261204105418"
 	},
 	"Children": [
 		{
@@ -724,6 +724,440 @@
 				{
 					"Type": "NodeText",
 					"Data": " 中開啟 ChatGPT 服務商設定，為目前裝置的工作空間選擇帳號並儲存。登入憑證與帳號綁定儲存在本機，不隨 conf.json 或設定匯出檔案儲存。每台裝置需分別登入並選擇一次帳號；之後複製設定時，既有服務商仍使用目標裝置自己的帳號綁定。新增服務商或移動工作空間目錄後，需要重新選擇帳號。升級後也需要重新選擇一次，既有登入憑證會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-b04c278",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261204105418-b04c278",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "環境變數"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-e18b055",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-e18b055",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "請在核心程序的環境中設定這些變數。啟動時，思源使用它們初始化尚未儲存 AI 設定的工作空間。現有工作空間請在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中修改。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-3b53968",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-3b53968",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "服務商和 AI 編輯"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-64c61f8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-64c61f8",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同時設定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_BASE_URL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（OpenAI 相容 API 的基礎位址）和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_MODEL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（模型名稱）即可新增服務商。服務商需要 API 金鑰時，請設定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_API_KEY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-95a33e4",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261204105418-95a33e4",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"ID": "20261204105418-a8eac30",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-a8eac30",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-6caeb51",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-6caeb51",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 設定服務商請求逾時，單位為秒，預設 120 秒，上限 600 秒"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261204105418-13db4c5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-13db4c5",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-477c109",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-477c109",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_MAX_TOKENS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_TEMPERATURE"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_API_MAX_CONTEXTS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分別設定 AI 編輯的輸出權杖上限、溫度和作為上下文保留的歷史訊息數量"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-a523a2a",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-a523a2a",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI 智能體"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-be8eda1",
+			"Type": "NodeList",
+			"ListData": {
+				"Typ": 1
+			},
+			"Properties": {
+				"id": "20261204105418-be8eda1",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"ID": "20261204105418-73872dc",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-73872dc",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-384c2a0",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-384c2a0",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_STREAM_IDLE_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_CONFIRM_TIMEOUT"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分別設定會話總逾時、串流回應閒置逾時，以及等待使用者確認或回答問題的逾時，單位均為秒"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261204105418-7891532",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-7891532",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-21b76c1",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-21b76c1",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_RETRIES"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_TOOL_CALL_ROUNDS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分別設定重試次數和工具呼叫輪數上限"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261204105418-4c37e77",
+					"Type": "NodeListItem",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261204105418-4c37e77",
+						"updated": "20261204105418"
+					},
+					"Children": [
+						{
+							"ID": "20261204105418-f3765aa",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261204105418-f3765aa",
+								"updated": "20261204105418"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_TEMPERATURE"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "SIYUAN_OPENAI_AGENT_MAX_COMPLETION_TOKENS"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 分別設定溫度和輸出權杖上限"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-032374a",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261204105418-032374a",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "語意搜尋"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-557bb5b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-557bb5b",
+				"updated": "20261204105418"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同時設定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_BASE_URL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（API 基礎位址）、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_MODEL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（模型名稱）和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OPENAI_EMBEDDING_API_KEY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（API 金鑰）可初始化向量模型設定。請在設定中啟用語意搜尋。啟用後，基礎位址或模型名稱留空時，也會讀取對應的環境變數。"
 				}
 			]
 		}

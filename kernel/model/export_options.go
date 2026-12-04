@@ -33,6 +33,7 @@ type treeExportOptions struct {
 	References                                     *markdownExportReferences
 	AVPublishFilter                                AVExportPublishFilter
 	AccessCheckers                                 []EmbedBlockAccessChecker
+	BlockAccess                                    *BlockDOMPublishAccess
 }
 
 type markdownExportOptions struct {

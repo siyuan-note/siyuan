@@ -1387,6 +1387,96 @@ func validateImportedNotebookIdentities(tmpDataPath string) ([]string, error) {
 	return encryptedBoxIDs, nil
 }
 
+// 旧版导入仅在没有本机恢复依赖且同时导入加密笔记本时安装全局密钥备份。
+func filterLegacyDataImportCrypto(source string, importsEncrypted bool) (restore bool, err error) {
+	backupName := filepath.Base(dataCryptoBackupPath())
+	migrationName := filepath.Base(masterPasswordMigrationPath())
+	entries, err := os.ReadDir(source)
+	if err != nil {
+		return false, err
+	}
+	for _, entry := range entries {
+		if !strings.EqualFold(entry.Name(), ".siyuan") {
+			continue
+		}
+		metadata := filepath.Join(source, entry.Name())
+		files, err := os.ReadDir(metadata)
+		if err != nil {
+			return false, err
+		}
+		for _, file := range files {
+			if !strings.EqualFold(file.Name(), backupName) && !strings.EqualFold(file.Name(), migrationName) {
+				continue
+			}
+			if !file.Type().IsRegular() {
+				return false, errors.New(Conf.Language(198))
+			}
+			if importsEncrypted && entry.Name() == ".siyuan" && file.Name() == backupName {
+				restore, err = legacyDataImportCanRestoreCrypto()
+				if err != nil {
+					return false, err
+				}
+				if restore {
+					continue
+				}
+			}
+			if err = os.Remove(filepath.Join(metadata, file.Name())); err != nil {
+				return false, err
+			}
+		}
+	}
+	return restore, nil
+}
+
+func legacyDataImportCanRestoreCrypto() (bool, error) {
+	if NotebookCryptoLifecycleState(false) != NotebookCryptoStateDisabled {
+		return false, nil
+	}
+	boxes, err := listAllEncryptedBoxIDs()
+	if err != nil || len(boxes) != 0 {
+		return false, err
+	}
+	history, err := scanEncryptedNotebookHistory()
+	return err == nil && !history, err
+}
+
+func copyLegacyDataImport(source string) error {
+	notebookCryptoMu.Lock()
+	defer notebookCryptoMu.Unlock()
+	importedEncryptedBoxIDs, err := validateImportedNotebookIdentities(source)
+	if err != nil {
+		return err
+	}
+	restore, err := filterLegacyDataImportCrypto(source, len(importedEncryptedBoxIDs) > 0)
+	if err != nil {
+		return err
+	}
+	if err = RevokeAllTemplateHTTPPermissions(); err != nil {
+		return err
+	}
+	var paths []string
+	if err = archiveWalk(source, func(name, _ string) error {
+		paths = append(paths, name)
+		return nil
+	}); err != nil {
+		return err
+	}
+	if err = dejavu.ForgetFileObservations(util.RepoDir, paths); err != nil {
+		return err
+	}
+	if err = util.CopyUserFile(source, util.DataDir); err != nil {
+		logging.LogErrorf("copy data dir from [%s] to [%s] failed: %s", source, util.DataDir, err)
+		return errors.New("copy data failed")
+	}
+	for _, boxID := range importedEncryptedBoxIDs {
+		forgetRuntimeNormalBox(boxID)
+	}
+	if restore {
+		restoreNotebookCryptoConfigFromBackupLocked()
+	}
+	return nil
+}
+
 func ImportData(zipPath string) (err error) {
 	finishDocTreeChange := cache.BeginDocTreeMutation("")
 	defer finishDocTreeChange()
@@ -1444,35 +1534,9 @@ func ImportData(zipPath string) (err error) {
 		}
 		return nil
 	})
-	importedEncryptedBoxIDs, err := validateImportedNotebookIdentities(tmpDataPath)
-	if err != nil {
+	if err = copyLegacyDataImport(tmpDataPath); err != nil {
 		return err
 	}
-	if err = RevokeAllTemplateHTTPPermissions(); err != nil {
-		return
-	}
-	var paths []string
-	if err = archiveWalk(tmpDataPath, func(name, _ string) error {
-		paths = append(paths, name)
-		return nil
-	}); err != nil {
-		return
-	}
-	if err = dejavu.ForgetFileObservations(util.RepoDir, paths); err != nil {
-		return
-	}
-	if err = util.CopyUserFile(tmpDataPath, util.DataDir); err != nil {
-		logging.LogErrorf("copy data dir from [%s] to [%s] failed: %s", tmpDataPath, util.DataDir, err)
-		err = errors.New("copy data failed")
-		return
-	}
-	for _, boxID := range importedEncryptedBoxIDs {
-		forgetRuntimeNormalBox(boxID)
-	}
-
-	// 导入的 Data.zip 可能含加密笔记本备份文件：若本机未启用，自动把配置装回 conf.json，
-	// 让用户输主密码即可解锁导入的加密笔记本（不需主密码，仅装回 salt/verifier 配置）。
-	restoreNotebookCryptoConfigFromBackup()
 
 	logging.LogInfof("import data from [%s] done", zipPath)
 	IncSync()

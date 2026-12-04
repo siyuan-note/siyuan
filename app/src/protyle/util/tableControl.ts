@@ -154,6 +154,8 @@ const getTableNode = (cell: HTMLTableCellElement) => {
     return cell?.closest<HTMLElement>('[data-type="NodeTable"]');
 };
 
+const isTableFitWidth = (node: Element) => node?.getAttribute(Constants.CUSTOM_SY_TABLE_FIT_WIDTH) === "true";
+
 const isPrimaryModifier = (event: MouseEvent | KeyboardEvent) => isMac() ? event.metaKey : event.ctrlKey;
 
 const getRangeIndexes = (start: number, end: number) => {
@@ -494,6 +496,9 @@ export class TableControl {
                 },
                 width: (event, cell, column) => this.startColumnResize(event, cell, column),
                 columnAtEdge: (cell, right) => {
+                    if (isTableFitWidth(getTableNode(cell))) {
+                        return -1;
+                    }
                     const table = cell.closest("table");
                     const grid = this.gridCache.get(table).grid;
                     const info = grid.cellInfos.find(item => item.cell === cell);
@@ -753,15 +758,15 @@ export class TableControl {
     }
 
     public startColumnResize(event: MouseEvent, cell: HTMLTableCellElement, index: number) {
-        if (event.button !== 0 || this.protyle.disabled || !cell?.isConnected ||
+        const node = getTableNode(cell);
+        if (event.button !== 0 || this.protyle.disabled || !node || isTableFitWidth(node) || !cell?.isConnected ||
             !this.wysiwygElement.contains(cell) || !finishTableCellEditing(cell)) {
             return;
         }
-        const node = getTableNode(cell);
         const table = cell.closest("table");
         restoreTableVirtualizationDOM(table);
         const column = table.querySelectorAll<HTMLTableColElement>(":scope > colgroup > col")[index];
-        if (!node || !column) {
+        if (!column) {
             return;
         }
         this.columnResizeCleanup?.();
@@ -812,7 +817,7 @@ export class TableControl {
             if (pointerId !== undefined && (move as PointerEvent).pointerId !== pointerId) {
                 return;
             }
-            if (this.protyle.disabled || !node.isConnected || !column.isConnected) {
+            if (this.protyle.disabled || !node.isConnected || !column.isConnected || isTableFitWidth(node)) {
                 this.columnResizeCleanup?.();
                 return;
             }
@@ -829,7 +834,7 @@ export class TableControl {
             if (pointerId !== undefined && (up as PointerEvent).pointerId !== pointerId) {
                 return;
             }
-            if (up.type === "pointercancel" || this.protyle.disabled || !node.isConnected) {
+            if (up.type === "pointercancel" || this.protyle.disabled || !node.isConnected || isTableFitWidth(node)) {
                 restore();
             } else if (node.outerHTML !== oldHTML) {
                 updateTransaction(this.protyle, node, oldHTML);
@@ -1192,7 +1197,7 @@ export class TableControl {
         let boundary: ITableDimensionBoundary;
         const resizeHandle = (event.target as Element).closest(".table__resize");
         const resizeTable = resizeHandle?.closest('[data-type="NodeTable"]')?.querySelector("table");
-        if (resizeTable && this.wysiwygElement.contains(resizeTable) && !event.shiftKey) {
+        if (resizeTable && this.wysiwygElement.contains(resizeTable) && !isTableFitWidth(resizeTable.closest(".table")) && !event.shiftKey) {
             boundary = {table: resizeTable, column: Number(resizeHandle.getAttribute("data-col-index"))};
         } else if (fromControl && this.rowResizeHandle.contains(event.target as Node) && this.rowBoundary) {
             boundary = {table: this.rowBoundary.cell.closest("table"), row: this.rowBoundary.row};
@@ -1200,9 +1205,10 @@ export class TableControl {
             const table = targetCell.closest("table");
             const rect = targetCell.getBoundingClientRect();
             const info = this.gridCache.get(table).cells.get(targetCell);
-            if (info && !event.shiftKey && Math.abs(event.clientX - rect.right) <= 4) {
+            const resizeWidth = !event.shiftKey && !isTableFitWidth(getTableNode(targetCell));
+            if (info && resizeWidth && Math.abs(event.clientX - rect.right) <= 4) {
                 boundary = {table, column: info.col + info.colspan - 1};
-            } else if (info?.col > 0 && !event.shiftKey && Math.abs(event.clientX - rect.left) <= 4) {
+            } else if (info?.col > 0 && resizeWidth && Math.abs(event.clientX - rect.left) <= 4) {
                 boundary = {table, column: info.col - 1};
             } else {
                 const row = getTableRowBoundary(targetCell, event.clientX, event.clientY, 4);
@@ -2312,23 +2318,25 @@ export class TableControl {
                         }
                         if (this.selection.mode === "column") {
                             const columns = this.getSelectedColumns();
+                            const fitWidth = isTableFitWidth(this.selection.node);
                             menu.append(new MenuItem({
                                 id: "autoFitColWidth",
                                 icon: "iconWidth",
                                 label: window.siyuan.languages.autoFitColWidth,
+                                disabled: fitWidth,
                                 click: () => this.setSelectedColumnWidth(),
                             }).element);
                             menu.append(new MenuItem({
                                 id: "distributeSelectedColWidths",
                                 icon: "iconScale",
                                 label: window.siyuan.languages.distributeSelectedColWidths,
-                                disabled: columns.length < 2,
+                                disabled: fitWidth || columns.length < 2,
                                 click: () => this.distributeSelectedColumnWidths(),
                             }).element);
                             menu.append(new MenuItem({
                                 id: "useDefaultWidth",
                                 label: window.siyuan.languages.useDefaultWidth,
-                                disabled: columns.length === 0 || columns.every(column =>
+                                disabled: fitWidth || columns.length === 0 || columns.every(column =>
                                     isDefaultTableColumnWidth(column.style.width, column.style.minWidth)),
                                 click: () => this.setSelectedColumnWidth(TABLE_DEFAULT_COLUMN_WIDTH),
                             }).element);
@@ -2731,7 +2739,7 @@ export class TableControl {
     }
 
     private setSelectedColumnWidth(minWidth?: number) {
-        if (this.protyle.disabled || !this.selection || this.selection.mode !== "column") {
+        if (this.protyle.disabled || !this.selection || this.selection.mode !== "column" || isTableFitWidth(this.selection.node)) {
             return;
         }
         const oldHTML = this.selection.node.outerHTML;
@@ -2753,7 +2761,7 @@ export class TableControl {
     }
 
     private distributeSelectedColumnWidths() {
-        if (this.protyle.disabled || !this.selection || this.selection.mode !== "column") {
+        if (this.protyle.disabled || !this.selection || this.selection.mode !== "column" || isTableFitWidth(this.selection.node)) {
             return;
         }
         const columns = this.getSelectedColumns();

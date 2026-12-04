@@ -51,20 +51,22 @@
   }
 }
 
-.card__manage-sidebar {
-  .card__manage-statuses {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2px;
-  }
+.card__v2-management-tools > .card__manage-more {
+  display: none;
+}
 
+.card__manage-sidebar {
+  .card__manage-decks,
+  .card__manage-statuses,
   .card__manage-flags {
     display: grid;
     gap: 2px;
   }
 
+  .card__manage-statuses button,
   .card__manage-decks button,
-  .card__manage-flags button {
+  .card__manage-flags button,
+  .card__manage-tag {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -99,8 +101,36 @@
     }
   }
 
-  [data-type="stateShortcut"] {
-    box-shadow: none;
+  [data-type="managementDeck"] > svg,
+  .card__manage-tag > svg {
+    margin-inline: 0;
+  }
+
+  [data-type="stateShortcut"][data-filter-key]:not([data-filter-key=""])::before {
+    content: "";
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 2px;
+    flex: none;
+    background: var(--card-status-color, var(--b3-theme-on-surface));
+  }
+
+  [data-filter-value="new"] {
+    --card-status-color: var(--b3-card-info-color);
+  }
+
+  [data-filter-value="learning"],
+  [data-filter-key="editLater"] {
+    --card-status-color: var(--b3-card-warning-color);
+  }
+
+  [data-filter-value="review"] {
+    --card-status-color: var(--b3-card-success-color);
+  }
+
+  [data-filter-value="relearning"],
+  [data-filter-key="leech"] {
+    --card-status-color: var(--b3-card-error-color);
   }
 }
 
@@ -126,13 +156,13 @@
   }
 
   > .card__manage-tag {
-    max-inline-size: calc(100% - 18px);
+    inline-size: calc(100% - 18px);
   }
 }
 
 .card__manage-tag {
   justify-content: flex-start;
-  max-inline-size: 100%;
+  inline-size: 100%;
   text-align: start;
 }
 
@@ -348,6 +378,49 @@
 }
 
 @container flashcard-management (min-width: 721px) {
+  :root[data-ui-density="compact"] .card__manage-workspace {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+
+  :root[data-ui-density="compact"] .card__manage-sidebar {
+    .card__manage-statuses {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card__manage-flags {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card__manage-statuses button,
+    .card__manage-flags button {
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+      padding-inline: 2px;
+
+      > span,
+      > small {
+        max-inline-size: 100%;
+      }
+
+      > small {
+        margin-inline-start: 0;
+        font-size: var(--b3-font-size-small, 0.875em);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .card__manage-statuses [data-type="stateShortcut"]::before,
+    .card__manage-flags span {
+      display: none;
+    }
+
+    .card__manage-flags svg {
+      margin-inline: 0;
+    }
+  }
+
   .card__v2-management-list {
     .card__v2-managed-header,
     .card__v2-managed-card {
@@ -373,19 +446,39 @@
     }
 
     .card__v2-managed-header > [data-management-column] {
+      display: flex;
+      align-items: center;
+      align-self: stretch;
       position: relative;
       cursor: grab;
 
+      > span,
+      > [data-type="sortColumn"] > span {
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
       > [data-type="sortColumn"] {
         inline-size: 100%;
-        justify-content: flex-start;
+        min-inline-size: 0;
         padding-inline: 0;
-        gap: 2px;
         color: inherit;
+        font: inherit;
+        text-align: inherit;
 
         &[aria-pressed="true"] {
+          padding-inline: 11px;
           color: var(--b3-theme-primary);
           font-weight: 600;
+        }
+
+        > svg {
+          position: absolute;
+          inset-inline-end: 3px;
+          inline-size: 8px;
+          margin: 0;
+          pointer-events: none;
         }
       }
     }
@@ -420,6 +513,12 @@
       white-space: nowrap;
     }
 
+    [data-management-cell]:not([data-management-cell="front"]) {
+      margin-inline: 3px;
+      justify-content: center;
+      text-align: center;
+    }
+
     @each $column in flag, front, status, due, kind, reps, interval, difficulty, stability, tags {
       [data-management-cell="#{$column}"] {
         grid-column: var(--flashcard-column-#{$column});
@@ -428,12 +527,7 @@
 
     @each $column in reps, interval, difficulty, stability {
       [data-management-cell="#{$column}"] {
-        text-align: end;
         font-variant-numeric: tabular-nums;
-
-        > [data-type="sortColumn"] {
-          flex-direction: row-reverse;
-        }
       }
     }
 
@@ -462,7 +556,6 @@
     .card__manage-row-actions {
       grid-area: 1 / -2 / 2 / -1;
       justify-self: end;
-      background-color: var(--b3-theme-background);
     }
   }
 }
@@ -542,15 +635,46 @@
   block-size: 60px;
 }
 
-.card__manage-section {
-  font-weight: 600;
-  color: var(--b3-theme-on-surface);
-  justify-content: flex-start;
+.card__manage-section-header {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  border-block-start: 1px solid var(--b3-border-color);
+
+  &:first-child {
+    border-block-start: 0;
+  }
+
+  > .card__manage-section {
+    flex: 1;
+    min-inline-size: 0;
+    font-weight: 600;
+    color: var(--b3-theme-on-surface);
+    justify-content: flex-start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    &[aria-expanded="true"] > svg {
+      transform: rotate(90deg);
+    }
+  }
 }
 
 @container flashcard-management (max-width: 720px) {
+  .card__manage-sidebar .card__manage-decks,
+  .card__manage-sidebar .card__manage-statuses,
   .card__manage-sidebar .card__manage-flags {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card__v2-management-tools {
+    > [data-compact-tool] {
+      display: none;
+    }
+
+    > .card__manage-more {
+      display: inline-flex;
+    }
   }
 
   .card__manage-toolbar-secondary {
@@ -573,15 +697,27 @@
   }
 
   .card__manage-sidebar {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    --card-compact-sidebar: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) repeat(2, minmax(0, 1.1fr));
     gap: 4px;
     max-block-size: 32dvh;
 
-    > .card__manage-section {
+    > .card__manage-section-header {
       grid-row: 1;
-      justify-content: center;
-      min-width: 0;
-      white-space: normal;
+      border: 0;
+
+      > .card__manage-section {
+        justify-content: center;
+        padding-inline: 2px;
+
+        > svg {
+          display: none;
+        }
+      }
+    }
+
+    > [data-section-panel] {
+      grid-row: 2;
     }
 
     > [data-section-panel],
@@ -597,9 +733,18 @@
 
   .card__v2-management[data-card-layout="table"] {
     .card__v2-managed-card {
+      --card-management-prompt-height: max(var(--b3-ui-list-height, 28px), 1.5em);
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
+
+      @media (pointer: coarse) {
+        --card-management-prompt-height: max(44px, var(--b3-ui-list-height, 28px), 1.5em);
+      }
+    }
+
+    .card__v2-managed-leading {
+      min-block-size: var(--card-management-prompt-height);
     }
 
     .card__v2-managed-leading > button,
@@ -609,8 +754,15 @@
       display: none;
     }
 
-    .card__v2-managed-text > [data-card-front] {
-      -webkit-line-clamp: 1;
+    .card__v2-managed-text {
+      align-content: start;
+      padding-block: 0;
+
+      > [data-card-front] {
+        display: block;
+        line-height: var(--card-management-prompt-height);
+        white-space: nowrap;
+      }
     }
 
     .card__manage-row-actions {
@@ -657,19 +809,6 @@
 .card__v2-management[data-answer-visible="false"] .card__v2-management-list [data-card-back],
 .card__v2-management .card__v2-management-list [data-card-back]:empty {
   display: none;
-}
-
-.card__manage-decks {
-  display: grid;
-  gap: 2px;
-
-  > button {
-    min-inline-size: 0;
-    overflow: hidden;
-    justify-content: flex-start;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
 .card__manage-decks [aria-pressed="true"],

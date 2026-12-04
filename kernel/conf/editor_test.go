@@ -145,6 +145,22 @@ func TestNormalizeAssetOpen(t *testing.T) {
 	}
 }
 
+func TestNormalizeLocalFileOpenConfirmation(t *testing.T) {
+	if got := NewEditor().LocalFileOpenConfirmation; got != "all" {
+		t.Fatalf("new editor confirmation mode = %q", got)
+	}
+	for _, tc := range []struct{ input, want string }{
+		{"", "all"},
+		{"all", "all"},
+		{"invalid", "all"},
+		{"risky-or-unknown", "risky-or-unknown"},
+	} {
+		if got := NormalizeEditor(&Editor{LocalFileOpenConfirmation: tc.input}).LocalFileOpenConfirmation; got != tc.want {
+			t.Errorf("confirmation mode for %q = %q, want %q", tc.input, got, tc.want)
+		}
+	}
+}
+
 func TestNormalizeFontFamiliesMigratesLegacyConfig(t *testing.T) {
 	editor := &Editor{
 		FontFamily:        "Inter",

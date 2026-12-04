@@ -81,6 +81,7 @@ func TestRecentUpdatedBlocksSkipsDeniedBeforeLimit(t *testing.T) {
 		passwordDocID = "20261117000003-pwddoc1"
 		deniedParaID  = "20261117029999-dp00001"
 		passwordPara  = "20261117039999-pp00001"
+		limitedParaID = "20261117040000-limpara"
 	)
 
 	box := &model.Box{ID: boxID}
@@ -113,6 +114,7 @@ func TestRecentUpdatedBlocksSkipsDeniedBeforeLimit(t *testing.T) {
 		visibleParaIDs = append(visibleParaIDs, paraID)
 		visibleParagraphs[paraID] = fmt.Sprintf("2026010100%04d", i)
 	}
+	visibleParagraphs[limitedParaID] = "20260101000097"
 	writeDoc(visibleDocID, visibleParagraphs)
 	writeDoc(deniedDocID, map[string]string{deniedParaID: "20260101000098"})
 	writeDoc(passwordDocID, map[string]string{passwordPara: "20260101000099"})
@@ -121,6 +123,7 @@ func TestRecentUpdatedBlocksSkipsDeniedBeforeLimit(t *testing.T) {
 	if err := model.SetPublishAccess(model.PublishAccess{
 		{ID: deniedDocID, Disable: true},
 		{ID: passwordDocID, Password: "secret"},
+		{ID: limitedParaID, Disable: true},
 	}); err != nil {
 		t.Fatalf("set publish access: %v", err)
 	}
@@ -167,7 +170,7 @@ func TestRecentUpdatedBlocksSkipsDeniedBeforeLimit(t *testing.T) {
 	for _, id := range readerIDs {
 		readerSet[id] = true
 	}
-	if readerSet[deniedParaID] || readerSet[passwordPara] {
+	if readerSet[deniedParaID] || readerSet[passwordPara] || readerSet[limitedParaID] {
 		t.Fatalf("reader received denied block: %v", readerIDs)
 	}
 	if !readerSet[visibleParaIDs[0]] {
@@ -188,7 +191,7 @@ func TestRecentUpdatedBlocksSkipsDeniedBeforeLimit(t *testing.T) {
 	for _, id := range adminIDs {
 		adminSet[id] = true
 	}
-	if !adminSet[deniedParaID] {
+	if !adminSet[deniedParaID] || !adminSet[limitedParaID] {
 		t.Fatalf("administrator lost denied block: %v", adminIDs)
 	}
 }

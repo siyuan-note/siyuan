@@ -54,7 +54,7 @@ test("inline dates share a calendar, validate drafts, isolate keys and preserve 
         equal(changes, 2, "Same-day explicit selection is an intentional commit");
         const toggle = host.querySelector<HTMLButtonElement>(".date-picker__month-toggle");
         toggle.click();
-        const year = host.querySelector<HTMLInputElement>(".date-picker__month-editor input");
+        const year = host.querySelector<HTMLInputElement>(".date-picker__year");
         year.value = "2027";
         year.dispatchEvent(new Event("input", {bubbles: true}));
         equal(changes, 2, "Year browsing never saves");

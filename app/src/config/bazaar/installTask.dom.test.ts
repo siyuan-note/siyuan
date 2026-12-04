@@ -37,6 +37,7 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     Object.assign(window, {DOMPurify: {sanitize: (value: string) => value}});
     const tooltipModule = {exports: {}};
     new Function("exports", "require", sources.tooltip)(tooltipModule.exports, (name: string) => {
+        if (name === "../util/escape") return {escapeHtml: String};
         if (name === "../util/functions") return {isMobile: () => mobileFrontend};
         if (name === "../util/hoverInput") return {initHoverInput() {}, isTouchHoverInput: () => false};
         if (name === "../plugin/EventBusCore") return {emitToPlugins() {}, forEachPluginSubscriber() {}};

@@ -2,7 +2,7 @@ import {Constants} from "../constants";
 import {setStorageVal} from "../protyle/util/compatibility";
 import {fetchSyncPost} from "../util/fetch";
 import {selectFlashcardV2Queue} from "./flashcardV2Queue";
-import type {IFlashcardV2ReviewSessionOptions} from "./flashcardV2Session";
+import type {IFlashcardV2ReviewHistoryEntry, IFlashcardV2ReviewSessionOptions} from "./flashcardV2Session";
 
 export interface IFlashcardV2ReviewResume {
     version: 1;
@@ -14,6 +14,7 @@ export interface IFlashcardV2ReviewResume {
     initialNewCardIDs: string[];
     deferredCardIDs: string[];
     ratings: [string, string][];
+    reviewHistory?: IFlashcardV2ReviewHistoryEntry[];
 }
 
 const openSessions = new Set<string>();
@@ -24,7 +25,8 @@ export const readFlashcardV2ReviewResume = (): IFlashcardV2ReviewResume | undefi
     if (value?.version !== 1 || typeof value.sessionID !== "string" || !value.sessionID ||
         typeof value.reviewSetID !== "string" || typeof value.name !== "string" ||
         (value.options?.reviewMode !== "normal" && value.options?.reviewMode !== "reinforcement") ||
-        !Array.isArray(value.initialNewCardIDs) || !Array.isArray(value.deferredCardIDs) || !Array.isArray(value.ratings)) { return; }
+        !Array.isArray(value.initialNewCardIDs) || !Array.isArray(value.deferredCardIDs) || !Array.isArray(value.ratings) ||
+        (value.reviewHistory !== undefined && !Array.isArray(value.reviewHistory))) { return; }
     return value;
 };
 

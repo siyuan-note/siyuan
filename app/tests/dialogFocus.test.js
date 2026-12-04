@@ -272,14 +272,15 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
     const counter = load(sources.counter, {"../dialog/message": {showMessage() {}}, "../dialog/adaptiveDialog": {AdaptiveDialog},
         "../dialog/tooltip": {showTooltip() {}, hideTooltip() {}, isTooltipOpenFor: () => false}, "../util/escape": escape,
         "../util/fetch": {}, "./flashcardV2Study": {reviewStateLabel: state => state}});
+    const form = load(sources.form, {"../protyle/util/compatibility": {updateHotkeyTip: () => "Ctrl+Enter"}, "../util/escape": escape});
     const render = new Function("Dialog", "AdaptiveDialog", "Constants", "escapeHtml", "escapeAriaLabel", "flashcardV2ReviewCounterHTML",
-        "flashcardV2DisclosureIcon",
+        "flashcardV2DisclosureIcon", "flashcardV2SaveShortcut",
         sources.session + "\nreturn {sessionContent, sessionCompletionContent, createSessionSurface, createMovableSessionSurface};")(
         Dialog, AdaptiveDialog, Constants, escape.escapeHtml, escape.escapeAriaLabel, counter.flashcardV2ReviewCounterHTML,
-        load(sources.form, {}).flashcardV2DisclosureIcon);
-    const layoutCSS = sources.css + (mobile ? sources.mobileCSS : "");
+        form.flashcardV2DisclosureIcon, form.flashcardV2SaveShortcut);
+    const layoutCSS = mobile ? sources.mobileCSS : sources.css;
     const style = document.createElement("style");
-    style.textContent = layoutCSS;
+    style.textContent = sources.themes[0][1] + "\n" + layoutCSS;
     document.head.append(style);
     const tick = () => new Promise(resolve => setTimeout(resolve, 40));
     const open = mobile ? render.createSessionSurface : render.createMovableSessionSurface;
@@ -293,16 +294,17 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const path = modal.querySelector("[data-flashcard-path]");
         const breadcrumb = path.parentElement;
         const card = modal.querySelector(".card__v2-session-content");
-        const heading = visibleTitle.parentElement;
-        const header = heading.parentElement;
-        const button = heading.querySelector("[data-flashcard-counter]");
+        const header = modal.querySelector(".card__v2-session-header");
+        const infoToggle = header.querySelector('[data-type="review-info"]');
+        const info = modal.querySelector("[data-flashcard-info]");
+        const button = modal.querySelector("[data-flashcard-counter]");
         const count = button.querySelector("[data-flashcard-count]");
         const marks = header.querySelector("[data-flashcard-marks]");
         const footer = modal.querySelector(".card__v2-session-footer");
         const flag = marks.querySelector('[data-type="flag"]');
         progress.update({total: 8, remaining: 6, completed: 2, new: 4, learning: 0, review: 2, relearning: 0,
             newCards: {position: 2, total: 5}, oldCards: {position: 1, total: 3}});
-        assert.equal(count.textContent, "2 / 5 + 1 / 3");
+        assert.equal(count.textContent, mobile ? "New cards 2 / 5 Review cards 1 / 3" : "2 / 5 + 1 / 3");
         assert.equal(button.getAttribute("aria-description"), "New cards 2 / 5, Review cards 1 / 3");
         assert.equal(getComputedStyle(modal.querySelector(".b3-dialog__header")).display, "none");
         await tick();
@@ -311,65 +313,65 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
             while (modal.getBoundingClientRect().bottom > innerHeight + 1 && performance.now() < deadline) {
                 await tick();
             }
-            assert.ok(modal.getBoundingClientRect().bottom <= innerHeight + 1);
+            assert.ok(modal.getBoundingClientRect().bottom <= innerHeight + 1,
+                JSON.stringify({rect: modal.getBoundingClientRect(), viewport: innerHeight,
+                    transform: getComputedStyle(modal).transform, parent: modal.parentElement.getBoundingClientRect()}));
         }
         const center = node => node.getBoundingClientRect().top + node.getBoundingClientRect().height / 2;
         modal.style.width = mobile ? "360px" : "min(800px, 96vw)";
-        const titleIcon = visibleTitle.querySelector("svg");
         for (const [theme, css] of sources.themes) {
             style.textContent = css + "\n" + layoutCSS;
-            assert.ok(Math.abs(center(titleIcon) - center(button)) <= 2,
-                JSON.stringify({mobile, theme, title: center(titleIcon), flag: center(flag), count: center(button),
-                    titleWidth: visibleTitle.offsetWidth, toolbarWidth: toolbar.offsetWidth,
-                    controlWidths: Array.from(toolbar.children, control => control.offsetWidth)}));
+            const title = mobile ? infoToggle : visibleTitle;
+            assert.ok(Math.abs(center(title) - center(flag)) <= 2,
+                JSON.stringify({mobile, theme, title: center(title), flag: center(flag)}));
+            const contentTop = card.getBoundingClientRect().top;
+            path.innerHTML = '<button class="protyle-breadcrumb__item"><span class="protyle-breadcrumb__text">Topic</span></button>'.repeat(30);
             if (mobile) {
                 assert.ok(!toolbar.contains(flag));
                 assert.equal(getComputedStyle(flag.querySelector("svg")).width, "20px");
-                assert.ok(flag.getBoundingClientRect().bottom <= card.getBoundingClientRect().top + 1);
+                assert.ok(flag.getBoundingClientRect().bottom <= contentTop + 1);
                 assert.ok(header.scrollWidth <= header.clientWidth + 1);
-                assert.equal(breadcrumb.hidden, true);
-                breadcrumb.hidden = false;
+                assert.equal(info.hidden, true);
+                assert.equal(infoToggle.getAttribute("aria-expanded"), "false");
+                infoToggle.click();
+                assert.equal(info.hidden, false);
+                assert.equal(infoToggle.getAttribute("aria-expanded"), "true");
+                assert.equal(path.checkVisibility(), true);
+                assert.ok(info.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1);
+                assert.ok(card.getBoundingClientRect().top > contentTop);
+                infoToggle.click();
+                assert.equal(path.checkVisibility(), false);
+                assert.equal(card.getBoundingClientRect().top, contentTop);
             } else {
                 assert.ok(Math.abs(center(button) - center(flag)) <= 2);
-            }
-            assert.ok(breadcrumb.getBoundingClientRect().height > 0);
-            const contentTop = card.getBoundingClientRect().top;
-            path.innerHTML = '<button class="protyle-breadcrumb__item"><span class="protyle-breadcrumb__text">Topic</span></button>'.repeat(30);
-            assert.ok(breadcrumb.getBoundingClientRect().top >= toolbar.getBoundingClientRect().bottom - 1);
-            assert.ok(breadcrumb.getBoundingClientRect().width > toolbar.getBoundingClientRect().width);
-            if (mobile) {
-                const summary = breadcrumb.querySelector("summary");
-                assert.equal(summary.textContent, "Breadcrumb");
-                assert.equal(breadcrumb.open, false);
-                assert.equal(path.checkVisibility(), false);
-                summary.click();
-                assert.equal(breadcrumb.open, true);
-                assert.equal(path.checkVisibility(), true);
-                assert.ok(path.scrollWidth <= path.clientWidth);
-                assert.ok(card.getBoundingClientRect().top > contentTop);
-                summary.click();
-                assert.equal(path.checkVisibility(), false);
-                assert.equal(card.getBoundingClientRect().top, contentTop);
-                breadcrumb.hidden = true;
-            } else {
+                assert.ok(breadcrumb.getBoundingClientRect().top >= toolbar.getBoundingClientRect().bottom - 1);
+                assert.ok(breadcrumb.getBoundingClientRect().width > toolbar.getBoundingClientRect().width);
                 assert.ok(path.scrollWidth > path.clientWidth);
-                assert.equal(card.getBoundingClientRect().top, contentTop);
-                assert.equal(getComputedStyle(breadcrumb).backgroundColor, getComputedStyle(card).backgroundColor);
+                const withPathTop = card.getBoundingClientRect().top;
+                assert.ok(Math.abs(withPathTop - contentTop) <= breadcrumb.getBoundingClientRect().height + 1);
             }
             path.replaceChildren();
         }
         const undo = modal.querySelector("[data-flashcard-undo]");
         const reveal = modal.querySelector('[data-flashcard-action="reveal"]');
         const ratings = modal.querySelector('[data-flashcard-action="ratings"]');
+        const later = footer.querySelector('[data-type="study-later"]');
         const checkUndoArea = actions => {
             const row = actions.getBoundingClientRect();
-            const expected = mobile ? actions.querySelector("button").getBoundingClientRect() : row;
             const rect = undo.getBoundingClientRect();
+            const laterRect = later.getBoundingClientRect();
             assert.ok(rect.width >= 44);
-            assert.ok(rect.right <= row.left);
-            assert.ok(Math.abs(rect.top - expected.top) <= 1);
-            assert.ok(Math.abs(rect.bottom - expected.bottom) <= 1);
-            for (const y of [rect.top + 1, rect.bottom - 1]) {
+            assert.ok(rect.right <= laterRect.left);
+            assert.ok(Math.abs(rect.top - laterRect.top) <= 1);
+            if (mobile) {
+                assert.ok(rect.top >= row.bottom - 1);
+                assert.ok(rect.height >= 44);
+            } else {
+                assert.ok(rect.right <= row.left);
+                assert.ok(Math.abs(rect.top - row.top) <= 1);
+                assert.ok(Math.abs(rect.bottom - row.bottom) <= 1);
+            }
+            for (const y of [rect.top + 1, Math.min(innerHeight - 2, rect.bottom - (mobile ? 1 : 8))]) {
                 const hit = document.elementFromPoint(rect.left + rect.width / 2, y);
                 assert.ok(undo.contains(hit), JSON.stringify({mobile, y, rect, viewport: [innerWidth, innerHeight],
                     hit: hit?.className}));
@@ -382,20 +384,18 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         reveal.classList.add("fn__none");
         ratings.classList.remove("fn__none");
         checkUndoArea(ratings);
-        if (mobile) {
-            assert.equal(getComputedStyle(visibleTitle).fontSize, "17px");
-            assert.equal(getComputedStyle(titleIcon).width, "20px");
-        }
         modal.style.width = "300px";
         modal.style.fontSize = "24px";
         assert.ok(toolbar.scrollWidth <= toolbar.clientWidth + 1);
         checkUndoArea(ratings);
         if (mobile) {
+            infoToggle.click();
             assert.equal(button.getAttribute("aria-haspopup"), "dialog");
             button.click();
             assert.equal(window.siyuan.dialogs.length, 2);
             assert.ok(document.querySelector("[data-flashcard-queue-details]"));
             window.siyuan.dialogs.at(-1).destroy();
+            infoToggle.click();
         } else {
             assert.equal(modal.getAttribute("aria-label"), "Review");
             assert.equal(modal.style.height, "70vh");
@@ -413,7 +413,11 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         toolbar.classList.add("fn__none");
         marks.classList.add("fn__none");
         header.parentElement.classList.add("card__v2-session--complete");
-        assert.notEqual(getComputedStyle(visibleTitle).display, "none");
+        if (mobile) {
+            assert.equal(getComputedStyle(infoToggle).display, "none");
+        } else {
+            assert.notEqual(getComputedStyle(visibleTitle).display, "none");
+        }
         breadcrumb.classList.add("fn__none");
         ratings.classList.add("fn__none");
         card.classList.add("card__v2-session-content--complete");
@@ -438,7 +442,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
                 if (width !== "300px") {
                     assert.ok(fits, "the completion message fits at the usual review width");
                 }
-                const expected = center(fits ? card : front);
+                const expected = fits ? center(card) + (parseFloat(cardStyle.paddingTop) - parseFloat(cardStyle.paddingBottom)) / 2 : center(front);
                 assert.ok(Math.abs(groupCenter - expected) <= 1, JSON.stringify({mobile, width, canUndo, groupCenter, expected}));
                 if (!fits) {
                     assert.ok(card.scrollHeight > card.clientHeight);
@@ -826,15 +830,14 @@ if (process.versions.electron && process.type === "browser") {
                 form: compileSearch("card/flashcardV2Form.ts"),
                 bounds: {width: layoutOptions[1], height: layoutOptions[2]},
                 session: ts.transpileModule(reviewHeaderSource, {compilerOptions: {target: ts.ScriptTarget.ES2020}}).outputText,
-                css: dialogCSS + ["src/assets/scss/protyle/_protyle.scss", "src/assets/scss/business/_card.scss",
-                    "src/assets/scss/business/_block.scss", "src/assets/scss/component/_button.scss"].map(file =>
-                    require("sass").compile(path.join(__dirname, "..", file)).css).join("\n"),
-                mobileCSS: require("sass").compile(path.join(__dirname, "../src/assets/scss/main/_mobile.scss")).css,
+                css: require("sass").compile(path.join(__dirname, "../src/assets/scss/base.scss")).css,
+                mobileCSS: require("sass").compile(path.join(__dirname, "../src/assets/scss/mobile.scss")).css,
                 completionLanguages: {flashcardNoEligibleCards, flashcardNoEligibleCardsTip, flashcardPendingEdits, flashcardFinishSession},
                 themes: ["daylight", "midnight"].map(name => [name,
                     fs.readFileSync(path.join(__dirname, "../appearance/themes", name, "theme.css"), "utf8")]),
             };
             for (const mobile of [false, true]) {
+                if (mobile) win.showInactive();
                 const compiled = ts.transpileModule(parse(cardSource, {MOBILE: mobile, BROWSER: true}, false, true), {
                     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
                 }).outputText;

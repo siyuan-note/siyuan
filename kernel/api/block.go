@@ -198,7 +198,7 @@ var getHeadingChildrenDOM = contractHandler(apicontract.GetHeadingChildrenDOM, f
 	if request.RemoveFoldAttr != nil {
 		removeFoldAttr = *request.RemoveFoldAttr
 	}
-	return apicontract.Success(model.GetHeadingChildrenDOM(request.ID, removeFoldAttr, model.IsReadOnlyRoleContext(c)))
+	return apicontract.Success(model.GetHeadingChildrenDOM(request.ID, removeFoldAttr, model.NewBlockDOMPublishAccess(c, "")))
 })
 
 var getHeadingDeleteTransaction = contractHandler(apicontract.GetHeadingDeleteTransaction, func(c *gin.Context, request apicontract.BlockIDRequest) apicontract.Response[*apicontract.BlockTransaction] {
@@ -892,31 +892,6 @@ func isEncryptedNotebookDeniedForPublish(c *gin.Context, notebook string) bool {
 	return notebook != "" && model.IsReadOnlyRoleContext(c) && model.IsEncryptedBoxDeniedByPublishAccess(notebook)
 }
 
-// blockPublishDenied 判断块在当前会话下是否应被发布访问控制屏蔽。
-// 块树缺失时视为不可访问，与路径密码、发布忽略规则判定一致。
-func blockPublishDenied(c *gin.Context, id, boxID string, publishAccess, publishIgnore model.PublishAccess) bool {
-	bt := treenode.GetBlockTreeInBox(id, boxID)
-	if nil == bt {
-		return true
-	}
-	passwordID, password := model.GetPathPasswordByPublishAccess(bt.BoxID, bt.Path, publishAccess)
-	return (password != "" && !model.CheckPublishAuthCookie(c, passwordID, password)) ||
-		!model.CheckPathAccessableByPublishIgnore(bt.BoxID, bt.Path, publishIgnore)
-}
-
-// filterBlocksByPublishAccess 把被发布访问控制屏蔽的块从结果中移除，避免保留键位泄露块存在性。
-func filterBlocksByPublishAccess(c *gin.Context, contents map[string]string, ids []string, boxID string,
-	publishAccess, publishIgnore model.PublishAccess) {
-	for _, id := range ids {
-		if _, ok := contents[id]; !ok {
-			continue
-		}
-		if blockPublishDenied(c, id, boxID, publishAccess, publishIgnore) {
-			delete(contents, id)
-		}
-	}
-}
-
 var getBlockKramdown = contractHandler(apicontract.GetBlockKramdown, func(c *gin.Context, request apicontract.BlockKramdownRequest) apicontract.Response[apicontract.BlockKramdownData] {
 	id := request.ID
 	if err := util.ValidateID(id); err != nil {
@@ -942,26 +917,11 @@ var getBlockKramdown = contractHandler(apicontract.GetBlockKramdown, func(c *gin
 	if err != nil {
 		return apicontract.Failure[apicontract.BlockKramdownData](-1, err.Error())
 	}
-	var filterIAL func([][]string) [][]string
-	if model.IsReadOnlyRoleContext(c) {
-		publishAccess := model.GetPublishAccess()
-		filterIAL = func(ial [][]string) [][]string {
-			return model.FilterBlockIALByPublishAccess(c, publishAccess, ial)
-		}
-	}
 	var kramdown string
-	if boxID != "" {
-		kramdown = model.GetBlockKramdownInBoxFiltered(id, mode, boxID, filterIAL)
-	} else {
-		kramdown = model.GetBlockKramdownFiltered(id, mode, filterIAL)
-	}
-
 	if model.IsReadOnlyRoleContext(c) {
-		publishAccess := model.GetPublishAccess()
-		publishIgnore := model.GetDisablePublishAccess(publishAccess)
-		if blockPublishDenied(c, id, boxID, publishAccess, publishIgnore) {
-			kramdown = ""
-		}
+		kramdown = model.GetPublishedBlockKramdownsInBox(c, []string{id}, mode, boxID)[id]
+	} else {
+		kramdown = model.GetBlockKramdownInBox(id, mode, boxID)
 	}
 
 	return apicontract.Success(apicontract.BlockKramdownData{ID: id, Kramdown: kramdown})
@@ -994,27 +954,10 @@ var getBlockKramdowns = contractHandler(apicontract.GetBlockKramdowns, func(c *g
 	if err != nil {
 		return apicontract.Failure[map[string]string](-1, err.Error())
 	}
-	var filterIAL func([][]string) [][]string
 	if model.IsReadOnlyRoleContext(c) {
-		publishAccess := model.GetPublishAccess()
-		filterIAL = func(ial [][]string) [][]string {
-			return model.FilterBlockIALByPublishAccess(c, publishAccess, ial)
-		}
+		return apicontract.Success(model.GetPublishedBlockKramdownsInBox(c, ids, mode, boxID))
 	}
-	var kramdowns map[string]string
-	if boxID != "" {
-		kramdowns = model.GetBlockKramdownsInBoxFiltered(ids, mode, boxID, filterIAL)
-	} else {
-		kramdowns = model.GetBlockKramdownsFiltered(ids, mode, filterIAL)
-	}
-
-	if model.IsReadOnlyRoleContext(c) {
-		publishAccess := model.GetPublishAccess()
-		publishIgnore := model.GetDisablePublishAccess(publishAccess)
-		filterBlocksByPublishAccess(c, kramdowns, ids, boxID, publishAccess, publishIgnore)
-	}
-
-	return apicontract.Success(kramdowns)
+	return apicontract.Success(model.GetBlockKramdownsInBox(ids, mode, boxID))
 })
 
 var getChildBlocks = contractHandler(apicontract.GetChildBlocks, func(c *gin.Context, request apicontract.BlockQueryRequest) apicontract.Response[[]*apicontract.ChildBlock] {

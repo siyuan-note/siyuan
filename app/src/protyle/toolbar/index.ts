@@ -42,7 +42,8 @@ import {
     copyPlainText,
     isNotCtrl,
     saveExportFile,
-    setStorageVal
+    setStorageVal,
+    updateHotkeyTip
 } from "../util/compatibility";
 import {upDownHint} from "../../util/upDownHint";
 import {highlightRender, lineNumberRender} from "../render/highlightRender";
@@ -79,6 +80,7 @@ import {FormatPainter} from "./FormatPainter";
 import {IFormatPainterSnapshot} from "./formatPainterCore";
 import {getRangeInlineFormats, getRangesInlineFormats, INLINE_FORMAT_TYPES} from "./inlineFormat";
 import {clearDisallowedTextInputHotkey} from "../../util/hotKeyPolicy";
+import {getKeymapBindings} from "../../util/keymapBindings";
 import {getHostCapabilities} from "../../util/hostCapabilities";
 import {closeSubElement, SELECTION_TOOLBAR_SUB_ELEMENT_SOURCE} from "./subElementLifecycle";
 import {mobileEditorSearchInput, mobileEditorSheetActions, openMobileEditorSheet} from "./mobileEditorSheet";
@@ -311,6 +313,9 @@ export class Toolbar {
         const cloze = this.element.querySelector<HTMLElement>('[data-type="flashcardCloze"]');
         if (cloze) {
             cloze.dataset.entryUnavailable = String(!this.getFlashcardClozeBlock(protyle, range));
+            const shortcuts = getKeymapBindings(window.siyuan.config.keymap.editor.insert.flashcardClozeCards);
+            cloze.setAttribute("aria-label", [window.siyuan.languages.flashcardClozeCards,
+                ...shortcuts.map(shortcut => updateHotkeyTip(shortcut))].join(" "));
         }
         updateBlockTypeButton(protyle, this.element.querySelector('[data-type="block-type"]'), range);
         applyToolbarEntryVisibility(this.element);

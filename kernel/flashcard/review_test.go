@@ -268,6 +268,18 @@ func TestReviewLeechSuspendOnlyOnAgain(t *testing.T) {
 				resumed.States[cardID].LastReview != first.AfterState.LastReview || resumed.States[cardID].Suspended {
 				t.Fatalf("resume did not preserve the review: %+v, %v", resumed, err)
 			}
+			query := predicateQuery("leech", QueryEqual, json.RawMessage(`true`))
+			cards, err := store.Projection().SearchCards(ctx, &query, CardSearchOptions{Now: createdAt + 60001})
+			if err != nil {
+				t.Fatal(err)
+			}
+			assertSearchCardIDs(t, cards, []string{cardID})
+			statistics, err := store.Projection().Statistics(ctx, StatisticsRequest{
+				Now: createdAt + 60001, From: createdAt, To: createdAt + 60002, Bucket: StatisticsBucketDay,
+			})
+			if err != nil || statistics.Overview.Leeches != len(cards) {
+				t.Fatalf("leech counts differ: search=%d statistics=%d err=%v", len(cards), statistics.Overview.Leeches, err)
+			}
 			for i, rating := range []ReviewRating{ReviewHard, ReviewGood, ReviewEasy} {
 				previous := resumed.States[cardID].ReviewStateSnapshot
 				result, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review-leech-" + string(rating),

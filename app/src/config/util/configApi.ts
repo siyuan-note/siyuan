@@ -2,6 +2,7 @@ import {fetchSyncPost} from "../../util/fetch";
 import {mergeRecordByDottedPath} from "./dotPath";
 import {refreshSettingConfigAfter} from "../setting/sync";
 import {trackSettingSave} from "../setting/pending";
+import type {APIPOSTRoutes} from "../../types/api";
 
 const pending = new Map<string, Promise<void>>();
 
@@ -65,6 +66,8 @@ const submit = (path: string, value: unknown, namespace: string, patch: unknown)
             return fetchSyncPost("/api/system/setOIDC", value as Config.IOIDC);
         case "bazaar.petalDisabled":
             return fetchSyncPost("/api/setting/setBazaarPetalDisabled", {petalDisabled: Boolean(value)});
+        case "sync.webdav":
+            return fetchSyncPost("/api/sync/setSyncProviderWebDAV", value as APIPOSTRoutes["/api/sync/setSyncProviderWebDAV"]["request"]);
         // 关系图专用接口允许来宾与只读用户使用当前界面的临时偏好。
         case "graph.global":
             return fetchSyncPost("/api/graph/setGraphConf", {type: "global", conf: value as Config.IGraph["global"]});

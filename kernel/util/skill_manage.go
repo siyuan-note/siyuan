@@ -78,15 +78,17 @@ func validateManagedSkillPath(p string) error {
 }
 
 // 从工作空间目录逐层打开根目录，拒绝把管理操作重定向到链接目标。
-func openManagedSkillsRoot() (*os.Root, error) {
+func openManagedSkillsRoot(create bool) (*os.Root, error) {
 	workspace, err := os.OpenRoot(DataDir)
 	if err != nil {
 		return nil, err
 	}
 	defer workspace.Close()
 	for _, p := range []string{"storage", "storage/ai", "storage/ai/agent", "storage/ai/agent/skills"} {
-		if err = workspace.Mkdir(p, 0755); err != nil && !errors.Is(err, os.ErrExist) {
-			return nil, err
+		if create {
+			if err = workspace.Mkdir(p, 0755); err != nil && !errors.Is(err, os.ErrExist) {
+				return nil, err
+			}
 		}
 		info, statErr := workspace.Lstat(p)
 		if statErr != nil {
@@ -297,7 +299,7 @@ func ManageSkillFiles(request SkillFileRequest) (SkillFileData, error) {
 	default:
 		return ret, errors.New("unsupported skill operation")
 	}
-	root, err := openManagedSkillsRoot()
+	root, err := openManagedSkillsRoot(true)
 	if err != nil {
 		return ret, err
 	}

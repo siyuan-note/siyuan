@@ -1,7 +1,12 @@
+import {updateHotkeyTip} from "../protyle/util/compatibility";
+import {escapeAttr} from "../util/escape";
 import {showMessage} from "../dialog/message";
 import {genUUID} from "../util/genID";
 
 export const flashcardV2DisclosureIcon = "<svg class=\"b3-list-item__arrow\" aria-hidden=\"true\"><use xlink:href=\"#iconRight\"></use></svg>";
+
+export const flashcardV2SaveShortcut = () =>
+    `aria-keyshortcuts="Control+Enter Meta+Enter" data-tooltip-shortcut="${escapeAttr(updateHotkeyTip("⌘↩"))}"`;
 
 export const bindFlashcardV2EditorSaveKey = (element: HTMLElement, save: () => void) => {
     const listener = (event: KeyboardEvent) => {

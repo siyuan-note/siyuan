@@ -6,13 +6,16 @@ package util
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/binary"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -117,7 +120,7 @@ func TestSkillInstallationLifecycle(t *testing.T) {
 	if infos[0].Installation.Name != "renamed" || infos[0].Installation.Digest != installed.Digest {
 		t.Fatal("rename lost binding")
 	}
-	root, err := openManagedSkillsRoot()
+	root, err := openManagedSkillsRoot(true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -132,6 +135,11 @@ func TestSkillInstallationLifecycle(t *testing.T) {
 	infos, _ = DiscoverSkillInstallations(nil)
 	if infos[0].Installation.Name != "moved" {
 		t.Fatal("manager rename lost binding")
+	}
+	status, err := CheckSkillInstallation("moved")
+	want := []SkillInstallationFileChange{{Path: "SKILL.md", Change: "modified"}}
+	if err != nil || status.Baseline != "files" || !slices.Equal(status.ChangedFiles, want) {
+		t.Fatalf("rename lost file baseline: %+v %v", status, err)
 	}
 	if err = RemoveSkill("sample"); err != nil {
 		t.Fatal(err)
@@ -192,7 +200,7 @@ func TestSkillInstallationSourceAndFallback(t *testing.T) {
 		return &http.Response{StatusCode: status, Header: http.Header{"Content-Type": {"text/plain"}}, Body: io.NopCloser(strings.NewReader("body")), Request: req}, nil
 	})}
 	src = codeloadSource("foo/bar", "main")
-	if _, _, err := downloadSkillSource(src, &src); err != nil {
+	if _, _, err := downloadSkillSource(context.Background(), src, &src); err != nil {
 		t.Fatal(err)
 	}
 	if src.ref != "master" || !strings.HasSuffix(src.downloadURL, "/master") {
@@ -268,16 +276,92 @@ func TestSkillInstallationSingleFileRetainsResourcesWithExplicitScope(t *testing
 	if records.Skills["sample"].SourceScope != "manifest-only" {
 		t.Fatal("claimed directory source for single-file install")
 	}
-	before := records.Skills["sample"].Digest
+	installation := records.Skills["sample"]
+	if _, ok := installation.Files["SKILL.md"]; !ok || len(installation.Files) != 1 {
+		t.Fatalf("single-file install recorded retained resources: %+v", installation.Files)
+	}
 	resource := filepath.Join(workspace, "sample", "scripts", "old.txt")
 	if _, err = os.Stat(resource); err != nil {
 		t.Fatal("single-file install removed existing resources")
 	}
-	os.Remove(resource)
+	if err = os.Remove(resource); err != nil {
+		t.Fatal(err)
+	}
+	writeSkillResource(t, workspace, "sample", "scripts/added.txt", []byte("local"))
 	after, err := skillInstallationDigest(filepath.Join(workspace, "sample"))
-	if err != nil || before == after {
+	if err != nil || installation.Digest == after {
 		t.Fatal("snapshot excluded retained resources")
 	}
+	status, err := CheckSkillInstallation("sample")
+	if err != nil || status.Status != "dirty" || status.Baseline != "files" || status.SourceScope != "manifest-only" ||
+		status.ChangedFiles == nil || len(status.ChangedFiles) != 0 {
+		t.Fatalf("reported changes outside the manifest: %+v %v", status, err)
+	}
+	if err = SaveSkill("sample", "---\nname: sample\n---\nmodified"); err != nil {
+		t.Fatal(err)
+	}
+	status, err = CheckSkillInstallation("sample")
+	want := []SkillInstallationFileChange{{Path: "SKILL.md", Change: "modified"}}
+	if err != nil || !slices.Equal(status.ChangedFiles, want) {
+		t.Fatalf("manifest change: %+v %v", status, err)
+	}
+}
+
+func TestSkillInstallationStatusListsDirectoryFileChanges(t *testing.T) {
+	workspace, _ := setSkillTestRoots(t)
+	source := t.TempDir()
+	writeSkill(t, source, "sample", "sample", "", "body")
+	writeSkillResource(t, source, "sample", "nested/modified.txt", []byte("old"))
+	writeSkillResource(t, source, "sample", "nested/deleted.bin", []byte{0, 1, 2})
+	if _, err := installSkillDirs([]string{"sample"}, source, SkillInstallation{URL: "https://example.com/archive.zip"}); err != nil {
+		t.Fatal(err)
+	}
+	records, err := readSkillInstallations()
+	if err != nil {
+		t.Fatal(err)
+	}
+	installation := records.Skills["sample"]
+	wantFile := SkillInstallationFile{Size: 3, SHA256: fmt.Sprintf("%x", sha256.Sum256([]byte("old")))}
+	if records.Version != 1 || len(installation.Files) != 3 || installation.Files["nested/modified.txt"] != wantFile {
+		t.Fatalf("installed file baseline: %+v", installation)
+	}
+	dir := filepath.Join(workspace, "sample")
+	modified := filepath.Join(dir, "nested", "modified.txt")
+	stamp := time.Unix(1700000000, 0)
+	if err = os.Chtimes(modified, stamp, stamp); err != nil {
+		t.Fatal(err)
+	}
+	status, err := CheckSkillInstallation("sample")
+	if err != nil || status.Status != "clean" || status.Baseline != "files" || status.CurrentDigest != installation.Digest ||
+		status.ChangedFiles == nil || len(status.ChangedFiles) != 0 {
+		t.Fatalf("mtime changed file status: %+v %v", status, err)
+	}
+	writeSkillResource(t, workspace, "sample", "nested/modified.txt", []byte("new"))
+	if err = os.Chtimes(modified, stamp, stamp); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.Remove(filepath.Join(dir, "nested", "deleted.bin")); err != nil {
+		t.Fatal(err)
+	}
+	writeSkillResource(t, workspace, "sample", "added.txt", []byte("added"))
+	status, err = CheckSkillInstallation("sample")
+	want := []SkillInstallationFileChange{
+		{Path: "added.txt", Change: "added"},
+		{Path: "nested/deleted.bin", Change: "deleted"},
+		{Path: "nested/modified.txt", Change: "modified"},
+	}
+	if err != nil || status.Status != "dirty" || status.InstalledDigest != installation.Digest ||
+		status.CurrentDigest == installation.Digest || !slices.Equal(status.ChangedFiles, want) {
+		t.Fatalf("file changes: %+v %v", status, err)
+	}
+	t.Run("symlink", func(t *testing.T) {
+		if err := os.Symlink(modified, filepath.Join(dir, "linked.txt")); err != nil {
+			t.Skipf("symlinks unavailable: %v", err)
+		}
+		if _, err := CheckSkillInstallation("sample"); err == nil {
+			t.Fatal("checked a directory containing a symlink")
+		}
+	})
 }
 
 func TestSkillInstallationStaleDestinationAndCreation(t *testing.T) {
@@ -312,7 +396,7 @@ func TestSkillInstallationStaleDestinationAndCreation(t *testing.T) {
 	if _, err := installFromSingleSkillMD([]byte("---\nname: target\n---\nbody"), SkillInstallation{}); err != nil {
 		t.Fatal(err)
 	}
-	root, err := openManagedSkillsRoot()
+	root, err := openManagedSkillsRoot(true)
 	if err != nil {
 		t.Fatal(err)
 	}

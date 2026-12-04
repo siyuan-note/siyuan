@@ -27,7 +27,9 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
         type: "date", value: "2024-02-28", locale: "en-US", languages, ...options,
     });
     const navigation = () => Array.from(host.querySelectorAll<HTMLButtonElement>(".date-picker__navigation .block__icon"));
-    const month = () => host.querySelector<HTMLSelectElement>(".date-picker__month-editor select").value;
+    const month = () => host.querySelector<HTMLButtonElement>('[data-month][aria-pressed="true"]').dataset.month;
+    const monthButton = (value: number) => host.querySelector<HTMLButtonElement>(`[data-month="${value}"]`);
+    const openMonths = () => host.querySelector<HTMLButtonElement>(".date-picker__month-toggle").click();
     const visible = (button: HTMLButtonElement) => {
         const label = button.getAttribute("aria-label");
         const computed = getComputedStyle(button);
@@ -67,6 +69,40 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     equal(field.commit(), "2024-02-28", "Month navigation does not select a date");
     ok(host.scrollWidth <= host.clientWidth + 1, "Navigation fits the narrow host");
     field.destroy(); host.replaceChildren();
+
+    for (const [value, expected] of [["2024-01-31", "2024-02-29"], ["2025-01-31", "2025-02-28"], ["2025-01-04", "2025-02-04"]]) {
+        const picker = create({value});
+        openMonths();
+        const choices = Array.from(host.querySelectorAll<HTMLButtonElement>("[data-month]"));
+        const year = host.querySelector<HTMLInputElement>(".date-picker__year").getBoundingClientRect();
+        const title = host.querySelector<HTMLButtonElement>(".date-picker__month-toggle").getBoundingClientRect();
+        equal(choices.length, 12, "Opening the month control displays all twelve months");
+        ok(year.height > 0 && year.bottom > title.top && year.top < title.bottom, "The year input shares the month title row");
+        ok(choices[0].getBoundingClientRect().top >= Math.max(year.bottom, title.bottom), "Month choices start below the heading");
+        ok(choices.every(button => button.getBoundingClientRect().height >= (mobile ? 44 : 1)), "All month choices have a visible hit target");
+        ok(host.scrollWidth <= host.clientWidth + 1, "The month grid fits the host");
+        equal(document.activeElement, monthButton(1), "The current month receives focus directly");
+        monthButton(1).dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight", bubbles: true, cancelable: true}));
+        equal(document.activeElement, monthButton(2), "Arrow keys navigate month choices");
+        equal(month(), "1", "Moving focus does not change the displayed month");
+        monthButton(2).click();
+        equal(month(), "2", "A single month click opens the target calendar");
+        equal((document.activeElement as HTMLButtonElement).dataset.date, expected, "The matching day or last day receives focus");
+        equal(picker.commit(), value, "Picking a month preserves the original date draft");
+        (document.activeElement as HTMLButtonElement).click();
+        equal(picker.commit(), expected, "Picking the focused day updates the date draft");
+        picker.destroy();
+    }
+    const empty = create({value: ""});
+    openMonths();
+    const today = modules.model.localToday();
+    const targetMonth = today.month === 2 ? 3 : 2;
+    monthButton(targetMonth).click();
+    const expectedDay = Math.min(today.day, modules.model.daysInMonth(today.year, targetMonth));
+    equal((document.activeElement as HTMLButtonElement).dataset.date,
+        modules.model.formatDate({year: today.year, month: targetMonth, day: expectedDay}), "An empty date uses today's day as the focus reference");
+    equal(empty.commit(), "", "Month browsing keeps an empty draft empty");
+    empty.destroy();
 
     for (const [value, disabledIndex] of [["0001-01-01", 0], ["275760-09-13", 1]] as const) {
         const boundary = create({value});

@@ -4,10 +4,12 @@ import test from "node:test";
 import {runInNewContext} from "node:vm";
 import {ScriptTarget, transpileModule} from "typescript";
 import {LIST_MINDMAP_CONNECTOR_STYLES} from "./connectors";
+import {getListMindmapNodeShape, LIST_MINDMAP_NODE_SHAPES, LIST_MINDMAP_PALETTES} from "./appearance";
 
 const compiled = transpileModule(readFileSync("src/protyle/render/listMindmap/preferences.ts", "utf8")
     .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, "") +
-    "\nglobalThis.api = {getDefaultListMindmapConnectorStyle, setDefaultListMindmapConnectorStyle, LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY};",
+    "\nglobalThis.api = {getDefaultListMindmapConnectorStyle, setDefaultListMindmapConnectorStyle, " +
+    "LIST_MINDMAP_DEFAULT_CONNECTOR_STYLE_KEY, getDefaultListMindmapNodeShape, getLastListMindmapTheme, rememberListMindmapTheme};",
 {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 
 test("connector preferences validate stored values and persist through the shared local storage API", () => {
@@ -47,4 +49,44 @@ test("connector preferences validate stored values and persist through the share
         assert.equal(api.getDefaultListMindmapConnectorStyle(), "orthogonal");
         assert.equal(writes.length, 4);
     }
+});
+
+test("new node shapes use the editor preference and follow the theme by default", () => {
+    const editor: {mindmapDefaultNodeShape?: unknown} = {};
+    const context: any = {getListMindmapNodeShape, window: {siyuan: {config: {editor}}}};
+    runInNewContext(compiled, context);
+    for (const value of [undefined, "theme", "future", ...LIST_MINDMAP_NODE_SHAPES]) {
+        editor.mindmapDefaultNodeShape = value;
+        assert.equal(context.api.getDefaultListMindmapNodeShape(),
+            LIST_MINDMAP_NODE_SHAPES.find(shape => shape === value));
+    }
+});
+
+test("the last selected theme survives reload and falls back to the standard appearance", () => {
+    const key = "local-mindmap-last-theme";
+    const preset = LIST_MINDMAP_PALETTES[0];
+    const storage: Record<string, unknown> = {[key]: "unknown-theme"};
+    const persisted: Record<string, unknown> = {};
+    const writes: unknown[] = [];
+    const context: any = {Constants: {LOCAL_MINDMAP_LAST_THEME: key}, LIST_MINDMAP_PALETTES, window: {siyuan: {storage, config: {}}},
+        setStorageVal: (key: string, value: unknown) => { persisted[key] = value; writes.push(value); }};
+    runInNewContext(compiled, context);
+    const {api} = context;
+    assert.equal(api.getLastListMindmapTheme(), undefined);
+    api.rememberListMindmapTheme("unknown-theme");
+    api.rememberListMindmapTheme(preset.id);
+    api.rememberListMindmapTheme(preset.id);
+    assert.equal(api.getLastListMindmapTheme(), preset);
+    context.window.siyuan.storage = {...persisted};
+    assert.equal(api.getLastListMindmapTheme(), preset);
+    for (const mode of ["readonly", "publish"]) {
+        context.window.siyuan.config.readonly = mode === "readonly";
+        context.window.siyuan.isPublish = mode === "publish";
+        api.rememberListMindmapTheme("default");
+        assert.equal(api.getLastListMindmapTheme(), preset);
+    }
+    context.window.siyuan.isPublish = false;
+    api.rememberListMindmapTheme("default");
+    assert.equal(api.getLastListMindmapTheme(), undefined);
+    assert.deepEqual(writes, [preset.id, "default"]);
 });

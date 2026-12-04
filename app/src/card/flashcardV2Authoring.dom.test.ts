@@ -6,10 +6,11 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
-import type {IFlashcardV2ClozeDraft, IFlashcardV2SlashDraft} from "./flashcardV2AuthoringTypes";
+import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {FLASHCARD_SLASH_TYPES, type IFlashcardV2ClozeDraft, type IFlashcardV2SlashDraft, type TFlashcardAuthoringMode} from "./flashcardV2AuthoringTypes";
+import {matchShortcut} from "../util/shortcut";
 
-const browserCase = async (source: string) => {
+const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TYPES) => {
     const editor = document.createElement("div");
     document.body.appendChild(editor);
     const paragraph = (id: string, value: string) => {
@@ -25,6 +26,7 @@ const browserCase = async (source: string) => {
     let id = 0;
     let confirm: () => void;
     let cancel: () => void;
+    let title: string;
     const transactions: Array<Array<{action: string; data: string; id: string}>> = [];
     const stored = new Map<string, string>();
     let opened: IFlashcardV2SlashDraft;
@@ -39,10 +41,24 @@ const browserCase = async (source: string) => {
             ({code: 0, data: Object.fromEntries(ids.map(id => [id, stored.get(id)]))})},
         "./flashcardV2": {openFlashcardV2SourceMode: (_ids: string[], _mode: string, _cloze: unknown,
             draft: IFlashcardV2SlashDraft) => { opened = draft; }},
-        "../dialog/confirmDialog": {confirmDialog: (options: {confirm: () => void; cancel: () => void}) => {
-            ({confirm, cancel} = options);
+        "./flashcardV2AuthoringTypes": {FLASHCARD_SLASH_TYPES: slashTypes},
+        "../dialog/confirmDialog": {confirmDialog: (options: {confirm: () => void; cancel: () => void; title: string}) => {
+            ({confirm, cancel, title} = options);
         }},
-        "../protyle/util/selection": {focusBlock: (): void => undefined, getUndoFocusContext: (_editor: unknown, caret: Range) => {
+        "../protyle/util/selection": {focusBlock: (): void => undefined, focusByOffset: (element: HTMLElement, offset: number) => {
+            const range = document.createRange();
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            let text = walker.nextNode();
+            while (text && offset > text.textContent.length) {
+                offset -= text.textContent.length;
+                text = walker.nextNode();
+            }
+            range.setStart(text || element, text ? offset : 0);
+            range.collapse(true);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }, getUndoFocusContext: (_editor: unknown, caret: Range) => {
             undoMarks.push(caret.collapsed);
             return undoContext;
         }},
@@ -71,8 +87,8 @@ const browserCase = async (source: string) => {
     new Function("exports", "require", source)(exports, (path: string) => dependencies[path]);
     const run = (exports as typeof import("./flashcardV2Authoring")).runFlashcardSlashCommand;
     const protyle = {block: {rootID: "root"}, wysiwyg: {element: editor, flushPendingInput: async (): Promise<void> => undefined},
-        lute: {BlockDOM2StdMd: (dom: string) => dom}} as unknown as IProtyle;
-    const invoke = (block: HTMLElement, start: number, end: number, mode: "qa" | "choiceSingle" = "qa") => {
+        lute: {BlockDOM2Md: (dom: string) => dom}} as unknown as IProtyle;
+    const invoke = (block: HTMLElement, start: number, end: number, mode: Exclude<TFlashcardAuthoringMode, "cloze"> = "qa") => {
         const range = document.createRange();
         range.setStart(block.firstElementChild.firstChild, start);
         range.setEnd(block.firstElementChild.firstChild, end);
@@ -121,6 +137,7 @@ const browserCase = async (source: string) => {
     invoke(question, 9, 12);
     await settle();
     const listChanges = content(transactions[4]);
+    const listCaretKept = question.contains(window.getSelection().anchorNode) && window.getSelection().isCollapsed;
     opened.cancelled();
     await settle();
     const listPreserved = [question.textContent, question.nextElementSibling === list, list.textContent];
@@ -162,9 +179,37 @@ const browserCase = async (source: string) => {
     invoke(switched, 8, 11);
     protyle.block.rootID = "different";
     cancel();
+    const updates = transactions.length;
+    const placeholders = [];
+    const splitTitles = [];
+    const splitFocus = [];
+    for (const mode of ["qa", "multiLineAll", "typedAnswer", "choiceSingle", "choiceMultiple"] as const) {
+        const emptyBlock = paragraph(mode, "/card");
+        editor.appendChild(emptyBlock);
+        invoke(emptyBlock, 0, 5, mode);
+        await settle();
+        placeholders.push([content(transactions.at(-1)).map(([, text]) => text), selection.toString(),
+            document.activeElement === emptyBlock.firstElementChild]);
+        const splitBlock = paragraph(mode + "-split", "Existing /card");
+        editor.appendChild(splitBlock);
+        invoke(splitBlock, 9, 14, mode);
+        splitTitles.push(title);
+        confirm();
+        await settle();
+        splitFocus.push([selection.toString(), document.activeElement === splitBlock.nextElementSibling.firstElementChild]);
+    }
+    const edited = paragraph("edited", "/qa");
+    editor.appendChild(edited);
+    invoke(edited, 0, 3);
+    await settle();
+    const answer = edited.nextElementSibling;
+    answer.firstElementChild.textContent = "My answer";
+    const beforeEditUndo = transactions.length;
+    await opened.restore();
     return {confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
-        blankNeedsNoConfirmation, list: listChanges, listPreserved, cancelled, undoMarks,
-        unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates: transactions.length};
+        blankNeedsNoConfirmation, list: listChanges, listPreserved, listCaretKept, cancelled, undoMarks,
+        unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates,
+        placeholders, splitTitles, splitFocus, editedUndo: [edited.textContent, answer.textContent, transactions.length === beforeEditUndo]};
 };
 
 const runInAuthoringBrowser = async (body: string) => {
@@ -192,6 +237,124 @@ const runInAuthoringBrowser = async (body: string) => {
 const authoringSource = (file: string) => transpileModule(readFileSync("src/card/" + file, "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
+
+const blockReferenceFocusCase = (hintProgram: string, selectionProgram: string, focusProgram: string,
+    newFileProgram: string, formProgram: string) => {
+    const surface = document.createElement("div");
+    surface.innerHTML = '<div class="protyle-wysiwyg"><div data-node-id="block"><div contenteditable="true"></div></div></div>' +
+        '<div class="protyle-hint"><input></div>';
+    document.body.appendChild(surface);
+    const editor = surface.querySelector<HTMLElement>(".protyle-wysiwyg");
+    const editable = editor.querySelector<HTMLElement>("[contenteditable]");
+    const panel = surface.querySelector<HTMLElement>(".protyle-hint");
+    const input = panel.querySelector("input");
+    const other = document.createElement("input");
+    document.body.appendChild(other);
+    const focusByRange = (range: Range) => {
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+    };
+    const hasClosestBlock = (start: Node) => (start instanceof Element ? start : start.parentElement)?.closest("[data-node-id]");
+    const load = (program: string, dependencies: Record<string, object>) => {
+        const exports = {};
+        new Function("exports", "require", program)(exports, (path: string) => dependencies[path] || {});
+        return exports;
+    };
+    const selection = load(selectionProgram, {
+        "../protyle/util/hasClosest": {hasClosestBlock},
+    });
+    const referenceFocus = load(focusProgram, {
+        "../protyle/util/selectionOffsets": {focusByRange},
+        "./newFileSelection": selection,
+    });
+    const constants = {BLOCK_HINT_KEYS: ["(("], ZWSP: "\u200b"};
+    let complete: (id: string) => void;
+    let created = 0;
+    const newFile = load(newFileProgram, {
+        "../constants": {Constants: constants},
+        "../editor/rename": {normalizeDocumentTitle: String},
+        "../protyle/util/hasClosest": {hasClosestBlock},
+        "../protyle/ui/hideElements": {hideElements: () => {}},
+        "./documentCreate": {documentParentID: () => "document"},
+        "./configuredDocument": {createConfiguredDocument: (_request: unknown, options: {onCreated: typeof complete}) => {
+            complete = options.onCreated;
+            created++;
+        }},
+        "./newFileSelection": selection,
+        "./blockReferenceFocus": referenceFocus,
+    });
+    const {bindFlashcardV2EditorSaveKey} = load(formProgram, {}) as typeof import("./flashcardV2Form");
+    let saves = 0;
+    bindFlashcardV2EditorSaveKey(surface, () => saves++);
+    const caret = "‸";
+    const dependencies = {
+        Constants: constants, Lute: {Caret: caret}, hasClosestBlock,
+        hideElements: () => { panel.hidden = true; input.blur(); window.getSelection().removeAllRanges(); },
+        shouldCaptureHintUndoFocus: () => false,
+        ...selection, ...referenceFocus, ...newFile,
+    };
+    const hint = new Function(...Object.keys(dependencies), hintProgram)(...Object.values(dependencies));
+    const protyle = {block: {rootID: "document"}, notebookId: "notebook", path: "/document.sy", hint: {element: panel},
+        wysiwyg: {element: editor}, toolbar: {
+            range: undefined as Range,
+            setInlineMark: (_protyle: unknown, _type: string, _action: string, {color}: {color: string}) => {
+                const reference = document.createElement("span");
+                reference.dataset.id = color.split(constants.ZWSP)[0];
+                reference.textContent = color.split(constants.ZWSP)[2];
+                protyle.toolbar.range.deleteContents();
+                protyle.toolbar.range.insertNode(reference);
+                protyle.toolbar.range.selectNodeContents(reference);
+                return [reference];
+            },
+        }};
+    const run = (command: string, focusElsewhere = false, switchDocument = false) => {
+        const existing = command === "existing";
+        editable.textContent = "Question";
+        const range = document.createRange();
+        range.selectNodeContents(editable);
+        protyle.toolbar.range = range;
+        panel.hidden = false;
+        input.focus();
+        const value = existing ? '<span data-id="existing">Document</span>' :
+            `((${command} "Question"${constants.ZWSP}'Document${caret}'))`;
+        hint.fill(value, protyle, false);
+        if (!existing) {
+            if (focusElsewhere) { other.focus(); }
+            if (switchDocument) { protyle.block.rootID = "switched"; }
+            complete("created");
+        }
+        const cursor = window.getSelection();
+        const reference = editable.querySelector("span");
+        let caretAfter = false;
+        if (reference?.contains(cursor.anchorNode) && cursor.isCollapsed) {
+            const prefix = document.createRange();
+            prefix.selectNodeContents(reference);
+            prefix.setEnd(cursor.anchorNode, cursor.anchorOffset);
+            caretAfter = prefix.toString() === reference.textContent;
+        }
+        const before = saves;
+        document.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", ctrlKey: true, bubbles: true}));
+        return [reference?.dataset.id ?? null, document.activeElement === editable, caretAfter, saves - before];
+    };
+    return [run("existing"), run("newFile"), run("newSubDoc"), run("newFile", true), run("newFile", false, true), created];
+};
+
+test("reference insertion returns keyboard focus to the inline flashcard editor", async () => {
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/hint/index.ts", "utf8"), ScriptTarget.Latest);
+    const declaration = source.statements.find(node => isClassDeclaration(node) && node.name.text === "Hint");
+    assert.ok(declaration && isClassDeclaration(declaration));
+    const fill = declaration.members.find(member => member.name?.getText(source) === "fill");
+    const hint = transpileModule(`return new class { source = "search"; splitChar = "(("; lastIndex = -1;
+        consumeRefBracketClose() {} ${fill.getText(source)} };`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const programs = [hint, authoringSource("../util/newFileSelection.ts"), authoringSource("../util/blockReferenceFocus.ts"),
+        authoringSource("../util/newFile.ts"),
+        authoringSource("flashcardV2Form.ts")];
+    const result = await runInAuthoringBrowser("window.siyuan={config:{editor:{blockRefDynamicAnchorTextMaxLen:100}}};(" +
+        blockReferenceFocusCase.toString() + ")(..." + JSON.stringify(programs) + ");");
+    assert.deepEqual(result, [["existing", true, true, 1], ["created", true, true, 1], ["created", true, true, 1],
+        ["created", false, false, 0], [null, false, false, 0], 4]);
+});
 
 const reviewCounterCase = (tooltipProgram: string, counterProgram: string) => {
     const load = (program: string, dependencies: Record<string, object>) => {
@@ -256,6 +419,7 @@ const quickClozeCase = async (program: string) => {
     document.querySelector<HTMLInputElement>("#editor").focus();
     const operations: [string, IQuickClozeTestRequest][] = [];
     const adjusted: unknown[][] = [];
+    const recovered: unknown[][] = [];
     let id = 0;
     let writes = 0;
     let restores = 0;
@@ -283,10 +447,17 @@ return createQuickFlashcardV2ClozeGroup;
         markFlashcardV2SourceBlock: (): void => undefined,
         refreshFlashcardV2BadgeAfterRemoval: (): void => undefined,
         loadFlashcardV2AdvancedCandidates: async () => [{edit: {sourceID: "existing"}}],
-        openFlashcardV2AdvancedSourceEditor: (...args: unknown[]) => adjusted.push([args[1], args[7]]),
+        openFlashcardV2AdvancedSourceEditor: (...args: unknown[]) => {
+            if (args[5]) {
+                recovered.push([args[1], (args[5] as IFlashcardV2ClozeDraft).occlusionID]);
+            } else {
+                adjusted.push([args[1], args[6]]);
+            }
+        },
     });
     const draft = {
-        blockID: "block", occlusionID: "new", dom: "draft",
+        blockID: "block", occlusionID: "new",
+        dom: '<span data-type="mark" data-occlusion-id="old">old</span><span data-type="mark" data-occlusion-id="new">new</span>',
         save: async () => { writes++; return true; },
         canRestore: () => true,
         restore: async () => { restores++; return true; },
@@ -300,20 +471,21 @@ return createQuickFlashcardV2ClozeGroup;
     };
     await action(draft);
     const selectionKept = document.activeElement.id === "editor";
-    await click("undoClozeGroup");
+    await click("undoFlashcardSource");
     await action(draft, edit);
-    await click("undoClozeGroup");
+    await click("undoFlashcardSource");
     await action(draft, edit);
-    await click("adjustClozeGroup");
+    await click("adjustFlashcardSource");
+    await action({...draft, dom: '<span data-type="mark" data-occlusion-id="new">new</span>'}, edit);
     rejectSource = true;
     const failed = await action(draft, edit).then(() => false, () => true);
-    return {operations, adjusted, selectionKept, writes, restores, failed};
+    return {operations, adjusted, recovered, selectionKept, writes, restores, failed};
 };
 
 test("quick grouped cloze creates one group, preserves old IDs, and undoes the exact source mutation", async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
-    const snippet = source.slice(source.indexOf("const createQuickFlashcardV2ClozeGroup ="),
-        source.indexOf("const quickClozeBlocks ="));
+    const snippet = source.slice(source.indexOf("const showFlashcardV2CreationMessage ="),
+        source.indexOf("const createQuickFlashcardV2TextSource ="));
     const script = transpileModule(snippet, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const result: Awaited<ReturnType<typeof quickClozeCase>> = await runInAuthoringBrowser("window.siyuan={languages:{undo:'Undo'}};(" + quickClozeCase.toString() +
         ")(" + JSON.stringify(script) + ");");
@@ -328,10 +500,152 @@ test("quick grouped cloze creates one group, preserves old IDs, and undoes the e
     assert.deepEqual(result.operations[3][1].clozeGroups, [{id: "group", displayOrder: 5, occlusionIDs: ["old"]}]);
     assert.equal(result.operations[3][1].expectedRevisionID, "rev-3");
     assert.deepEqual(result.adjusted, [[{sourceID: "existing"}, ["new-card"]]]);
+    assert.deepEqual(result.recovered, [[{sourceID: "existing", expectedRevisionID: "original-revision", generationConfig: {
+        occlusions: [{id: "old", groupIDs: ["group"], displayOrder: 4}], groups: [{id: "group", displayOrder: 5}],
+    }}, "new"]]);
     assert.equal(result.selectionKept, true);
     assert.equal(result.writes, 4);
     assert.equal(result.restores, 3);
     assert.equal(result.failed, true);
+});
+
+test("quick grouped cloze skips card sources with no active variants", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const candidates = source.slice(source.indexOf("const loadFlashcardV2AdvancedCandidates ="),
+        source.indexOf("export const loadFlashcardV2ImageCandidates"));
+    const load = new Function("fetchFlashcardV2Data", "loadFlashcardV2AdvancedCandidate", transpileModule(candidates, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText + "\nreturn loadFlashcardV2AdvancedCandidates;")(
+        async (_url: string, request: {options: {includeInactive: boolean; includePaused: boolean; includeSuspended: boolean}}) => {
+            assert.equal(request.options.includePaused, true);
+            assert.equal(request.options.includeSuspended, true);
+            return {cards: request.options.includeInactive ? [
+                {sourceStatus: "active", card: {sourceID: "inactive"}},
+                {sourceStatus: "active", card: {sourceID: "active"}},
+            ] : [{sourceStatus: "active", card: {sourceID: "active"}}]};
+        },
+        async ({card}: {card: {sourceID: string}}) => ({edit: {...card, references: [{entityID: "block"}]}, updatedAt: 0}),
+    );
+    const quick = await load(["block"], "cloze", true);
+    assert.deepEqual(quick.map(({edit}: {edit: {sourceID: string}}) => edit.sourceID), ["active"]);
+    const editable = await load(["block"], "cloze");
+    assert.deepEqual(editable.map(({edit}: {edit: {sourceID: string}}) => edit.sourceID), ["inactive", "active"]);
+});
+
+const quickTextCase = async (program: string) => {
+    document.body.innerHTML = '<div id="message"></div>';
+    const requests: [string, Record<string, unknown>][] = [];
+    const adjusted: string[] = [];
+    let id = 0;
+    let restored = 0;
+    let removed = 0;
+    let failRestore = false;
+    let undoFailed = false;
+    const dependencies = {
+        genUUID: () => "id-" + (++id), escapeHtml: String,
+        showMessage: (html: string, _timeout: number, _type: string, messageID: string) => {
+            document.getElementById("message").innerHTML = `<div data-id="${messageID}">${html}</div>`;
+        },
+        hideMessage: () => document.getElementById("message").replaceChildren(),
+        fetchSyncPost: async (endpoint: string, request: Record<string, unknown>) => {
+            requests.push([endpoint.split("/").pop(), request]);
+            return {code: 0, data: {sourceRevision: {revisionID: "rev-" + requests.length}, cards: {created: ["card"]}}};
+        },
+        fetchFlashcardV2Data: async (_endpoint: string, request: {query: {root: {value: string}}}) => ({
+            cards: [{card: {sourceID: request.query.root.value}}],
+        }),
+        loadFlashcardV2AdvancedCandidate: async ({card}: {card: {sourceID: string}}) => ({edit: {sourceID: card.sourceID}}),
+        openFlashcardV2Direction: (sourceID: string) => adjusted.push(sourceID),
+        openFlashcardV2AdvancedSourceEditor: (_ids: string[], edit: {sourceID: string}) => adjusted.push(edit.sourceID),
+        markFlashcardV2SourceBlock: () => {},
+        refreshFlashcardV2BadgeAfterRemoval: () => { removed++; },
+        submitFlashcardV2Form: async (_message: HTMLElement, submit: () => Promise<boolean>) => {
+            try { return await submit(); } catch { undoFailed = true; return false; }
+        },
+    };
+    const action = new Function(...Object.keys(dependencies), program + "\nreturn createQuickFlashcardV2TextSource;")(
+        ...Object.values(dependencies));
+    const draft: IFlashcardV2SlashDraft = {
+        isCurrent: () => true, cancelled: () => {}, failed: () => {},
+        restore: async () => { if (failRestore) { throw new Error("Transaction failed"); } restored++; },
+    };
+    const click = async (type: string) => {
+        document.querySelector<HTMLButtonElement>(`[data-type="${type}"]`).click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    };
+    await action(["q", "a"], "qa", draft);
+    await click("adjustFlashcardSource");
+    await action(["q", "a"], "multiLineAll", draft);
+    await click("adjustFlashcardSource");
+    await action(["q", "a"], "typedAnswer", draft);
+    await click("undoFlashcardSource");
+    await action(["q", "a", "b"], "choiceSingle", draft);
+    await action(["q", "a", "b"], "choiceMultiple", draft);
+    failRestore = true;
+    await click("undoFlashcardSource");
+    failRestore = false;
+    await click("undoFlashcardSource");
+    return {requests, adjusted, restored, removed, undoFailed};
+};
+
+test("slash creation uses type defaults and adjusts or undoes only the new card source", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const program = source.slice(source.indexOf("const showFlashcardV2CreationMessage ="),
+        source.indexOf("const quickClozeBlocks ="));
+    const script = transpileModule(program, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const result: Awaited<ReturnType<typeof quickTextCase>> = await runInAuthoringBrowser(
+        "window.siyuan={languages:{undo:'Undo',flashcardQuickTextCreated:'Created'}};(" +
+        quickTextCase.toString() + ")(" + JSON.stringify(script) + ");");
+    const [qa, multiLine, typed, undoTyped, single, multiple, undoMultiple, restoreMultiple, retryMultiple] = result.requests;
+    assert.equal(qa[0], "createBasicSource");
+    assert.equal(qa[1].direction, "forward");
+    assert.equal(multiLine[0], "createAdvancedSource");
+    assert.equal(multiLine[1].mode, "multiLineAll");
+    assert.equal(typed[1].mode, "typedAnswer");
+    assert.deepEqual(typed[1].typedConfig, {fuzzyMaxRatio: 0.1, trimWhitespace: true, collapseWhitespace: true});
+    assert.deepEqual(result.adjusted, [qa[1].sourceID, multiLine[1].sourceID]);
+    for (const [choice, mode] of [[single, "choiceSingle"], [multiple, "choiceMultiple"]] as const) {
+        assert.equal(choice[1].mode, mode);
+        assert.deepEqual(choice[1].correctOptionIndexes, [0]);
+    }
+    assert.deepEqual([undoTyped, undoMultiple, restoreMultiple, retryMultiple].map(([route, body]) =>
+        [route, body.sourceID, body.action, body.expectedRevision]), [
+        ["manageSourceLifecycle", typed[1].sourceID, "delete", "rev-3"],
+        ["manageSourceLifecycle", multiple[1].sourceID, "delete", "rev-6"],
+        ["manageSourceLifecycle", multiple[1].sourceID, "restore", "rev-7"],
+        ["manageSourceLifecycle", multiple[1].sourceID, "delete", "rev-8"],
+    ]);
+    assert.equal(result.restored, 2);
+    assert.equal(result.removed, 2);
+    assert.equal(result.undoFailed, true);
+});
+
+test("grouped cloze shortcut only consumes matching keys on valid editor selections", () => {
+    const constants = readFileSync("src/constants.ts", "utf8");
+    assert.match(constants, /flashcardClozeCards: \{default: "⌥Z", custom: "⌥Z"\}/);
+    const source = readFileSync("src/protyle/wysiwyg/keydown.ts", "utf8");
+    const start = source.indexOf("if (!event.repeat && !event.isComposing &&\n            matchHotKey(window.siyuan.config.keymap.editor.insert.flashcardClozeCards");
+    assert.ok(start >= 0);
+    const handler = new Function("event", "protyle", "range", "window", "matchHotKey", "hideElements",
+        source.slice(start, source.indexOf("if ((!nodeElement.classList", start)));
+    for (const [custom, code, valid, repeat, composing, expected] of [
+        ["⌥Z", 90, true, false, false, true], ["⌥Z", 90, false, false, false, false],
+        ["⌥Z", 90, true, true, false, false], ["⌥Z", 90, true, false, true, false],
+        ["⌥X", 90, true, false, false, false], ["⌥X", 88, true, false, false, true],
+        ["", 90, true, false, false, false],
+    ] as const) {
+        const calls: string[] = [];
+        const event = {altKey: true, keyCode: code, repeat, isComposing: composing,
+            preventDefault: () => calls.push("prevent"), stopPropagation: () => calls.push("stop")};
+        const protyle = {wysiwyg: {preventKeyup: false}, toolbar: {
+            getFlashcardClozeBlock: () => valid, createFlashcardCloze: () => calls.push("cloze"),
+        }};
+        const config = {siyuan: {config: {keymap: {editor: {insert: {flashcardClozeCards: {custom}}}}}}};
+        handler(event, protyle, {}, config, (shortcut: {custom: string}, event: KeyboardEvent) =>
+            matchShortcut(shortcut, event, {mac: false, keyCodes: {88: "X", 90: "Z"}}), () => calls.push("hide"));
+        assert.deepEqual(calls, expected ? ["cloze", "hide", "prevent", "stop"] : []);
+        assert.equal(protyle.wysiwyg.preventKeyup, expected);
+    }
 });
 
 const removeParagraphAfterSource = async (removeSource: string, badgeSource: string) => {
@@ -623,19 +937,24 @@ test("selected cloze text is staged through cancellation and written only on con
 
 test("slash card commands ask before splitting and directly handle empty paragraphs or existing list structure", async () => {
     const result = await runInAuthoringBrowser(
-        "window.siyuan={config:{},languages:{flashcardChoiceQuestion:'Question',flashcardCorrectAnswer:'Answer',flashcardAlternativeAnswer:'Alternative'}};(" +
-        browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + ");");
+        "window.siyuan={config:{},languages:{flashcardQuestion:'Question',flashcardManagementAnswer:'Answer'," +
+        "flashcardMultiLinePoint:'Key point',flashcardChoiceQuestion:'Choice question',flashcardCorrectAnswer:'Correct answer'," +
+        "flashcardAlternativeAnswer:'Alternative',flashcardQA:'Q&A',flashcardMultiLine:'Multi-line',flashcardTypedAnswer:'Type answer'," +
+        "flashcardChoiceSingle:'Single choice',flashcardChoiceMultiple:'Multiple choice'}};(" +
+        browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," +
+        JSON.stringify(FLASHCARD_SLASH_TYPES) + ");");
     assert.deepEqual(result, {
         confirmationRequired: true,
         split: [["update", "Question "], ["insert", " Answer"]],
         splitVisible: ["Question ", " Answer"],
         splitRestored: ["Question  Answer", null, false],
-        template: [["update", "Question"], ["insert", "Answer"], ["insert", "Alternative"]],
-        templateVisible: ["Question", "Answer", "Alternative"],
+        template: [["update", "Choice question"], ["insert", "Correct answer"], ["insert", "Alternative"]],
+        templateVisible: ["Choice question", "Correct answer", "Alternative"],
         templateRestored: ["", null, false, false],
         blankNeedsNoConfirmation: true,
         list: [["update", "Question "]],
         listPreserved: ["Question ", true, "Existing answer"],
+        listCaretKept: true,
         cancelled: {
             actions: [["update", "QuestionAnswertail"]],
             content: '<span data-type="strong">QuestionAnswer</span><code>tail</code>',
@@ -644,6 +963,16 @@ test("slash card commands ask before splitting and directly handle empty paragra
         undoMarks: [true, true],
         unaffected: ["Question/qaAnswer new edit", "Question/qaAnswer", "QuestionAnswer", "QuestionAnswer", "Question/qaAnswer"],
         updates: 6,
+        placeholders: [
+            [["Question", "Answer"], "Question", true],
+            [["Question", "Key point"], "Question", true],
+            [["Question", "Correct answer"], "Question", true],
+            [["Choice question", "Correct answer", "Alternative"], "Choice question", true],
+            [["Choice question", "Correct answer", "Alternative"], "Choice question", true],
+        ],
+        splitTitles: ["Q&A", "Multi-line", "Type answer", "Single choice", "Multiple choice"],
+        splitFocus: [["Answer", true], ["Key point", true], ["Correct answer", true], ["Correct answer", true], ["Correct answer", true]],
+        editedUndo: ["Question", "My answer", true],
     });
 });
 

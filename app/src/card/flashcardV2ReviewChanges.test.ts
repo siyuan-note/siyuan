@@ -86,11 +86,13 @@ test("successful late rating and undo refresh live management without reviving c
     try {
         for (const marker of ["reviewed = true;", "undone = true;"]) {
             const start = source.indexOf(marker);
-            const end = source.indexOf("\n                        }", start) +
-                "\n                        }".length;
+            const indent = source.slice(source.lastIndexOf("\n", start) + 1, start);
+            const blockEnd = "\n" + indent + "}";
+            const end = source.indexOf(blockEnd, start) + blockEnd.length;
             assert.ok(start >= 0 && end > start);
             const snippet = source.slice(start, end);
             const context = {sessionFinished: true, reviewed: false, undone: false,
+                reviewHistory: [{}], undoRequest: {} as object | undefined,
                 notifyFlashcardV2ReviewChange, continued: false};
             runInNewContext(`(() => { ${snippet}\ncontinued = true; })();`, context);
             assert.equal(context.continued, false);

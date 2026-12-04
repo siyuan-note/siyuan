@@ -801,7 +801,11 @@ func validateSyncLocal(local *conf.Local) error {
 	return nil
 }
 
-func SetSyncProviderWebDAV(webdav *conf.WebDAV) (err error) {
+func SetSyncProviderWebDAV(webdav *conf.WebDAV) error {
+	return SetSyncProviderWebDAVWithDirectory(webdav, nil)
+}
+
+func SetSyncProviderWebDAVWithDirectory(webdav *conf.WebDAV, cloudName *string) (err error) {
 	release := lockAssetSourceChange()
 	defer release()
 	if err = validateSyncWebDAV(webdav); err != nil {
@@ -821,8 +825,18 @@ func SetSyncProviderWebDAV(webdav *conf.WebDAV) (err error) {
 	webdav.Password = strings.TrimSpace(webdav.Password)
 	webdav.Timeout = util.NormalizeTimeout(webdav.Timeout)
 	webdav.ConcurrentReqs = util.NormalizeConcurrentReqs(webdav.ConcurrentReqs, conf.ProviderWebDAV)
-	if Conf.Sync.Load().Provider == conf.ProviderWebDAV && (Conf.Sync.Load().WebDAV == nil ||
-		Conf.Sync.Load().WebDAV.Endpoint != webdav.Endpoint || Conf.Sync.Load().WebDAV.Username != webdav.Username) {
+	old := Conf.Sync.Load()
+	if cloudName != nil {
+		if old.Provider != conf.ProviderWebDAV {
+			return errors.New(Conf.Language(131))
+		}
+		if !cloud.IsValidCloudDirName(*cloudName) {
+			return errors.New(Conf.Language(37))
+		}
+	}
+	if old.Provider == conf.ProviderWebDAV && (old.WebDAV == nil ||
+		old.WebDAV.Endpoint != webdav.Endpoint || old.WebDAV.Username != webdav.Username ||
+		(cloudName != nil && old.CloudName != *cloudName)) {
 		if err = requireCompleteAssetDownloads(); err != nil {
 			return
 		}
@@ -831,7 +845,12 @@ func SetSyncProviderWebDAV(webdav *conf.WebDAV) (err error) {
 		}
 	}
 
-	UpdateSyncConf(func(s *conf.Sync) { s.WebDAV = webdav })
+	UpdateSyncConf(func(s *conf.Sync) {
+		s.WebDAV = webdav
+		if cloudName != nil {
+			s.CloudName = *cloudName
+		}
+	})
 	refreshLANSyncManager()
 	return
 }

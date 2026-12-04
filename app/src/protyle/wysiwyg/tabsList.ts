@@ -1,6 +1,6 @@
 import {getTabTitle, getTabTitleBlock} from "../render/tabsRender";
-import {initializeListMindmapConnectorStyle, retagMindmapBranch} from "../render/listMindmap/model";
-import {getDefaultListMindmapConnectorStyle} from "../render/listMindmap/preferences";
+import {initializeListMindmapMetadata, retagMindmapBranch} from "../render/listMindmap/model";
+import {getDefaultListMindmapConnectorStyle, getLastListMindmapTheme} from "../render/listMindmap/preferences";
 
 export type TTabsListConversion = "List2Tabs" | "Tabs2UL" | "Tabs2OL" | "Tabs2TL" | "Tabs2Mindmap";
 
@@ -173,7 +173,7 @@ export const convertTabsList = (source: Element, type: TTabsListConversion, lute
         }
     }
     if (type === "Tabs2Mindmap") {
-        initializeListMindmapConnectorStyle(result, getDefaultListMindmapConnectorStyle());
+        initializeListMindmapMetadata(result, getDefaultListMindmapConnectorStyle(), getLastListMindmapTheme());
         retagMindmapBranch(result, true);
     }
     return result;

@@ -13,7 +13,8 @@ const browserCases = async (source: string, css: string) => {
         "\nreturn {LargeTableVirtualizer, cleanTableVirtualizationHTML, protectLuteTableVirtualization, " +
         "restoreTableVirtualizationDOM, getTableVirtualizationHTML, getTableVirtualCellIndex, setTableCellRichEventTarget, " +
         "getTableVirtualRowIndex, getVirtualTableGrid, setTableVirtualSelection, TableGridCache, buildTableGrid, getTableGridRect, searchMarkRender, " +
-        "cleanBlockSelectionModeOperations, createEditor: protyle => new VirtualizedEditor(protyle)};")({TIMEOUT_TRANSITION: 0}, () => false) as
+        "cleanBlockSelectionModeOperations, createEditor: protyle => new VirtualizedEditor(protyle)};")(
+        {TIMEOUT_TRANSITION: 0, CUSTOM_SY_TABLE_FIT_WIDTH: "custom-sy-table-fit-width"}, () => false) as
         typeof import("./tableVirtualization") & typeof import("../util/tableVirtualizationDOM") &
         typeof import("../util/tableCellRichContext") & typeof import("../util/tableGridCache") &
         typeof import("../util/table") & typeof import("../render/searchMarkRender") & {
@@ -293,6 +294,30 @@ body {margin:0; --b3-theme-surface-lighter:#ddd; --b3-font-size-editor:16px; --b
         getSelection().addRange(range);
         await tick();
         rowsMatch(f.editor.innerHTML, 600);
+        f.destroy();
+    }
+    {
+        const f = fixture(350);
+        await tick();
+        reduced(f.table);
+        const node = f.table.closest(".table");
+        const naturalWidth = f.table.getBoundingClientRect().width;
+        node.setAttribute("custom-sy-table-fit-width", "true");
+        await tick();
+        const dimensions = () => [Math.round(f.table.getBoundingClientRect().width), f.table.parentElement.clientWidth];
+        const checkFit = (message: string) => {
+            const [tableWidth, viewportWidth] = dimensions();
+            check.ok(Math.abs(tableWidth - viewportWidth) <= 1, `${message}: table=${tableWidth}, viewport=${viewportWidth}`);
+        };
+        checkFit("fit width replaces the cached intrinsic width");
+        f.viewport.style.width = "480px";
+        await new Promise(resolve => setTimeout(resolve, 250));
+        await tick();
+        checkFit("fit width remeasures virtual rows after a viewport resize");
+        node.removeAttribute("custom-sy-table-fit-width");
+        await tick();
+        check.ok(Math.abs(f.table.getBoundingClientRect().width - naturalWidth) <= 1,
+            "turning fit width off restores the intrinsic layout");
         f.destroy();
     }
     {

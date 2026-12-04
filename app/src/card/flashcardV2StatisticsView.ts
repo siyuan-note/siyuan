@@ -308,8 +308,10 @@ export const statisticsChartHasData = (chart: IStatisticsChart) =>
 
 export const statisticsChartMarkup = (chart: IStatisticsChart, index: number) =>
     `<section class="card__stats-panel"><h3>${escapeHtml(chart.title)}</h3>
-${statisticsChartHasData(chart) ? `<div class="card__stats-chart${chart.calendar ? " card__stats-chart--calendar" : ""}" data-statistics-chart="${index}"
- role="img" aria-label="${escapeAttr(chart.title)}"></div>
+${statisticsChartHasData(chart) ? `${chart.calendar ? `<div class="card__stats-calendar-scroll" tabindex="0" role="region" aria-label="${escapeAttr(chart.title)}">` : ""}
+<div class="card__stats-chart${chart.calendar ? " card__stats-chart--calendar" : ""}" data-statistics-chart="${index}"
+ ${chart.calendar ? `style="--card-calendar-width:${Math.ceil((Date.parse(chart.calendar.end) - Date.parse(chart.calendar.start) + dayMS) / (7 * dayMS)) * 8 + 56}px"` : ""}
+ role="img" aria-label="${escapeAttr(chart.title)}"></div>${chart.calendar ? "</div>" : ""}
 ${chart.detail ? `<div data-statistics-detail="${index}">${chart.detail(chart.selectedIndex)}</div>` : ""}
 ${statisticsChartTable(chart)}` : `<p class="card__stats-empty">${escapeHtml(window.siyuan.languages.emptyContent)}</p>`}</section>`;
 
@@ -352,8 +354,9 @@ export const statisticsChartOption = (element: HTMLElement, chart: IStatisticsCh
     const denseDates = chart.dateAxis && chart.labels.length > 14;
     const dateInterval = (index: number) => {
         const capacity = Math.max(2, Math.floor((element.clientWidth - 100) / 42));
-        const step = Math.ceil(chart.labels.length / capacity);
-        return index % step === 0;
+        const last = chart.labels.length - 1;
+        const step = Math.ceil(last / (capacity - 1));
+        return index === last || (last - index) % step === 0;
     };
     const primaryPercent = chart.series.every(series => series.percent);
     const secondary = !primaryPercent && chart.series.some(series => series.percent);

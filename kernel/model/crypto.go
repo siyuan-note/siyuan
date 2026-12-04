@@ -1146,7 +1146,10 @@ func DisableEncryptedNotebook() error {
 func restoreNotebookCryptoConfigFromBackup() {
 	notebookCryptoMu.Lock()
 	defer notebookCryptoMu.Unlock()
+	restoreNotebookCryptoConfigFromBackupLocked()
+}
 
+func restoreNotebookCryptoConfigFromBackupLocked() {
 	Conf.m.RLock()
 	enabled := Conf.NotebookCrypto.Enabled
 	Conf.m.RUnlock()

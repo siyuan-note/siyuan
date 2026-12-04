@@ -159,6 +159,85 @@ func TestMarkReviewPreservesLegacyQuickGenerationConfig(t *testing.T) {
 	}
 }
 
+func TestQuickToggleRestoresSplitCardsAndKeepsManualSource(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = 1786431600000
+	setupLegacyCompatibilityBuiltins(t, ctx, store, now)
+
+	toggle := func(operation string, updatedAt int64) QuickSourceResult {
+		t.Helper()
+		result, err := store.ToggleQuickSources(ctx, QuickSourceRequest{
+			OperationID: operation, BlockIDs: []string{"question"}, CreatedAt: updatedAt, Toggle: true,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result
+	}
+	quick := toggle("quick-create", now+1)
+	if quick.Action != QuickSourceActionCreated || len(quick.SourceIDs) != 1 {
+		t.Fatal(quick)
+	}
+	const manualSourceID = "manual-source"
+	_, err := store.CreateBasicSource(ctx, BasicSourceRequest{
+		OperationID: "manual-create", SourceID: manualSourceID, Direction: BasicDirectionForward,
+		BlockIDs: []string{"question", "answer"}, CreatedAt: now + 2,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := MarkReviewRequest{SourceID: quick.SourceIDs[0], BlockID: "question",
+		MarkReview: MarkReview{Mode: "individual", MarkIDs: []string{"one", "two"}}, UpdatedAt: now + 3}
+	preview, err := store.ChangeMarkReview(ctx, request, nil)
+	if err != nil || preview.Created != 2 || preview.Confirmation == "" {
+		t.Fatal(preview, err)
+	}
+	request.Confirmation = preview.Confirmation
+	if applied, err := store.ChangeMarkReview(ctx, request, nil); err != nil || !applied.Applied {
+		t.Fatal(applied, err)
+	}
+	first, err := store.CreateQuickSources(ctx, QuickSourceRequest{
+		OperationID: "read-split", BlockIDs: []string{"question"}, CreatedAt: now + 4,
+	})
+	if err != nil || len(first.CardIDs) != 2 {
+		t.Fatal(first, err)
+	}
+	splitCardID := first.CardIDs[0]
+	review, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review-split", CardID: splitCardID,
+		Rating: ReviewGood, ReviewMode: "normal", ReviewedAt: now + 5})
+	if err != nil {
+		t.Fatal(err)
+	}
+	setReviewStateForTest(t, ctx, store, "due-split", splitCardID, now+6, now+86400000, 9)
+
+	removed := toggle("quick-remove", now+7)
+	if removed.Action != QuickSourceActionRemoved || !equalStrings(removed.CardIDs, first.CardIDs) {
+		t.Fatal(removed)
+	}
+	marked, err := store.Projection().ActiveSourceBlockIDs(ctx, []string{"question"})
+	if err != nil || !equalStrings(marked, []string{"question"}) {
+		t.Fatalf("manual source badge disappeared: %v %v", marked, err)
+	}
+	query := predicateQuery("primaryBlockID", QueryEqual, json.RawMessage(`"question"`))
+	remaining, err := store.Projection().SearchCards(ctx, &query, CardSearchOptions{Now: now + 7})
+	manualCardID := GeneratedCardID(manualSourceID, basicForwardTemplateID, BasicDirectionForward)
+	if err != nil || len(remaining) != 1 || remaining[0].Card.ID != manualCardID {
+		t.Fatalf("only the manual card should remain active: %v %v", remaining, err)
+	}
+	restored := toggle("quick-restore", now+8)
+	if restored.Action != QuickSourceActionCreated || !equalStrings(restored.SourceIDs, quick.SourceIDs) ||
+		!equalStrings(restored.CardIDs, first.CardIDs) {
+		t.Fatal(restored)
+	}
+	assertReviewStateForTest(t, ctx, store, splitCardID, now+86400000, 9)
+	history, err := store.Projection().CardHistory(ctx, splitCardID, 20, 0)
+	if err != nil || len(history) != 1 || history[0].EventID != review.Event.EventID {
+		t.Fatalf("restored card lost its actual review event: %v %v", history, err)
+	}
+}
+
 func TestMarkReviewExistingClozeGroupsKeepTheirOriginalScheduling(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

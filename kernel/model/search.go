@@ -7,6 +7,7 @@ package model
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	stdhtml "html"
@@ -44,6 +45,16 @@ import (
 )
 
 func ListInvalidBlockRefs(page, pageSize int, excludeBoxIDs, excludeDocIDs []string) (ret []*Block, matchedBlockCount, matchedRootCount, pageCount int) {
+	excludedBlocks := map[string]bool{}
+	if filter, args := buildPublishAccessExclusionFilter(nil, excludeDocIDs); filter != "" {
+		rows, err := sql.QueryNoLimitArgsInBoxContext(context.Background(), "SELECT id FROM blocks WHERE NOT (1=1"+filter+")", "", args...)
+		if err != nil {
+			return []*Block{}, 0, 0, 0
+		}
+		for _, row := range rows {
+			excludedBlocks[row["id"].(string)] = true
+		}
+	}
 	refBlockMap := map[string][]string{}
 	blockMap := map[string]bool{}
 	var invalidBlockIDs []string
@@ -77,7 +88,7 @@ func ListInvalidBlockRefs(page, pageSize int, excludeBoxIDs, excludeDocIDs []str
 							return ast.WalkContinue
 						}
 
-						if ast.NodeTextMark == n.Type {
+						if ast.NodeTextMark == n.Type && !excludedBlocks[treenode.ParentBlock(n).ID] {
 							if n.IsTextMarkType("a") {
 								if after, ok := strings.CutPrefix(n.TextMarkAHref, "siyuan://blocks/"); ok {
 									defID := after
@@ -407,6 +418,14 @@ func SearchRefBlock(id, rootID, keyword string, beforeLen int, isSquareBrackets,
 // SearchRefBlockInBox 与 SearchRefBlock 一致，但按 boxID 路由到加密 db 或全局 db。
 // 加密笔记本内搜索块引目标时传入 boxID，只搜该 box 自己的加密 db，避免跨加密边界引用。
 func SearchRefBlockInBox(id, rootID, keyword string, beforeLen int, isSquareBrackets, isDatabase bool, boxID string) (ret []*Block, newDoc bool) {
+	return searchRefBlockInBox(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase, boxID, false, nil, nil)
+}
+
+func SearchRefBlockForPublish(id, rootID, keyword string, beforeLen int, isSquareBrackets, isDatabase bool, excludeBoxIDs, excludeDocIDs []string) ([]*Block, bool) {
+	return searchRefBlockInBox(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase, "", true, excludeBoxIDs, excludeDocIDs)
+}
+
+func searchRefBlockInBox(id, rootID, keyword string, beforeLen int, isSquareBrackets, isDatabase bool, boxID string, forPublish bool, excludeBoxIDs, excludeDocIDs []string) (ret []*Block, newDoc bool) {
 	confEditorSnapshot := Conf.LoadEditor()
 
 	cachedTrees := map[string]*parse.Tree{}
@@ -422,10 +441,17 @@ func SearchRefBlockInBox(id, rootID, keyword string, beforeLen int, isSquareBrac
 	if "" == keyword {
 		// 查询为空时默认的块引排序规则按最近引用优先 https://github.com/siyuan-note/siyuan/issues/3218
 
-		typeFilter := Conf.Search.Load().TypeFilter()
+		searchSettings := Conf.LoadSearch()
+		if forPublish {
+			readerSettings := *searchSettings
+			readerSettings.DatabaseBlock = false
+			searchSettings = &readerSettings
+		}
+		typeFilter := searchSettings.TypeFilter()
 		ignoreLines := getRefSearchIgnoreLines()
 		refUsed := GetRefUsed()
-		refs := sql.QueryRefsRecentInBox(onlyDoc, typeFilter, ignoreLines, sortedRefUsedIDs(refUsed), boxID)
+		excludeFilter, excludeArgs := buildPublishAccessExclusionFilter(excludeBoxIDs, excludeDocIDs, "b.")
+		refs := sql.QueryRefsRecentFilteredInBox(onlyDoc, typeFilter, ignoreLines, sortedRefUsedIDs(refUsed), boxID, excludeFilter, excludeArgs)
 		// 查询阶段已将有使用记录的目标块放入候选集，这里再按最近引用时间精确排序。
 		// 无记录的历史数据保持 refs.id DESC 兜底顺序。
 		sort.SliceStable(refs, func(i, j int) bool {
@@ -498,7 +524,7 @@ func SearchRefBlockInBox(id, rootID, keyword string, beforeLen int, isSquareBrac
 		return
 	}
 
-	ret = fullTextSearchRefBlockInBox(keyword, beforeLen, onlyDoc, boxID)
+	ret = fullTextSearchRefBlockInBox(keyword, beforeLen, onlyDoc, boxID, forPublish, excludeBoxIDs, excludeDocIDs)
 	tmp := ret[:0]
 	var btsID []string
 	for _, b := range ret {
@@ -1723,6 +1749,9 @@ type BlockSearchOptions struct {
 	MergeDatabaseMirrors bool
 }
 
+// 数据库块索引混合整张表的字段值，无法按发布读者的行权限筛选。
+const publishSearchBlockTypeFilter = "type <> 'av'"
+
 // FullTextSearchBlock 按同一组命名条件搜索内容块。
 // Method：0 为关键字，1 为查询语法，2 为 SQL，3 为正则表达式；GroupBy：0 不分组，1 按文档分组。
 // OrderBy：0 按块类型，1/2 按创建时间升/降序，3/4 按更新时间升/降序，5 按文档内内容顺序，6/7 按相关度升/降序。
@@ -1784,7 +1813,11 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 		publicSettings.Memo, publicSettings.IAL = false, false
 		searchSettings = &publicSettings
 	}
-	ftsColumns := ftsColumnFilter(searchColumns(searchSettings))
+	ftsColumns := ftsColumnFilter(ftsSearchColumns(searchSettings, !options.PublicFieldsOnly))
+	typeFilter := buildTypeFilter(types, subTypes)
+	if options.PublicFieldsOnly {
+		typeFilter += " AND " + publishSearchBlockTypeFilter
+	}
 	excludeFilter, excludeArgs := buildPublishAccessExclusionFilter(excludeBoxIDs, excludeDocIDs)
 	var ignoreFilter string
 	if ignoreLines := getSearchIgnoreLines(); 0 < len(ignoreLines) {
@@ -1803,7 +1836,6 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 	timing.Stage("query")
 	switch method {
 	case 1: // 查询语法
-		typeFilter := buildTypeFilter(types, subTypes)
 		boxFilter, boxArgs := buildBoxesFilter(boxes)
 		boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs())
 		boxFilter += boxDocFilter + excludeFilter
@@ -1821,16 +1853,14 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 			return
 		}
 	case 3: // 正则表达式
-		typeFilter := buildTypeFilter(types, subTypes)
 		boxFilter, boxArgs := buildBoxesFilter(boxes)
 		boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs())
 		boxFilter += boxDocFilter + excludeFilter
 		boxArgs = append(boxArgs, boxDocArgs...)
 		boxArgs = append(boxArgs, excludeArgs...)
 		pathFilter, pathArgs := buildPathsFilter(paths)
-		blocks, matchedBlockCount, matchedRootCount = fullTextSearchByRegexpInBox(ctx, searchSettings, query, boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderByClause, beforeLen, page, pageSize, boxID)
+		blocks, matchedBlockCount, matchedRootCount = fullTextSearchByRegexpInBox(ctx, searchSettings, query, boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderByClause, beforeLen, page, pageSize, boxID, !options.PublicFieldsOnly)
 	default: // 关键字
-		typeFilter := buildTypeFilter(types, subTypes)
 		boxFilter, boxArgs := buildBoxesFilter(boxes)
 		boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs())
 		boxFilter += boxDocFilter + excludeFilter
@@ -1863,7 +1893,7 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 				}
 			} else {
 				docMode = true // 文档全文搜索模式 https://github.com/siyuan-note/siyuan/issues/10584
-				blocks, matchedBlockCount, matchedRootCount = fullTextSearchByLikeWithRootInBox(ctx, searchSettings, query, boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderBy, beforeLen, page, pageSize, boxID, searchHPath)
+				blocks, matchedBlockCount, matchedRootCount = fullTextSearchByLikeWithRootInBox(ctx, searchSettings, query, boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderBy, beforeLen, page, pageSize, boxID, searchHPath, !options.PublicFieldsOnly)
 			}
 		}
 	}
@@ -2105,7 +2135,7 @@ func buildRootIDExclusionFilter(rootIDs []string, alias ...string) (clause strin
 	return
 }
 
-// buildPublishAccessExclusionFilter 构造发布访问排除子句，排除指定笔记本以及路径中包含指定文档 ID 的块。
+// buildPublishAccessExclusionFilter 排除受限笔记本、文档路径、受限块及其子块，并排除会汇总受限内容的容器。
 // 排除值通过绑定参数传递，避免 SQL 拼接注入；返回的 args 顺序与 clause 中 "?" 的出现顺序一致。
 func buildPublishAccessExclusionFilter(boxIDs, docIDs []string, alias ...string) (clause string, args []any) {
 	if 0 == len(boxIDs) && 0 == len(docIDs) {
@@ -2123,6 +2153,22 @@ func buildPublishAccessExclusionFilter(boxIDs, docIDs []string, alias ...string)
 	for _, docID := range docIDs {
 		conds = append(conds, fmt.Sprintf("%spath LIKE ?", prefix))
 		args = append(args, "%"+docID+"%")
+	}
+	if len(docIDs) > 0 {
+		ids, _ := json.Marshal(docIDs)
+		conds = append(conds, prefix+`id IN (
+WITH RECURSIVE denied(id) AS (
+    SELECT value FROM json_each(?) WHERE value NOT IN (SELECT id FROM blocks WHERE type = 'd')
+    UNION SELECT child.id FROM blocks child JOIN denied ON child.parent_id = denied.id
+), ancestors(id) AS (
+    SELECT id FROM denied
+    UNION SELECT parent.id FROM blocks parent JOIN blocks child ON child.parent_id = parent.id
+        JOIN ancestors ON child.id = ancestors.id WHERE parent.type <> 'd'
+)
+SELECT id FROM denied
+UNION SELECT b.id FROM blocks b JOIN ancestors a ON b.id = a.id
+    WHERE b.type IN ('b', 'l', 'i', 's', 'callout', 'tabs', 'tab', 'mindmap', 'mindmap_item'))`)
+		args = append(args, string(ids))
 	}
 	clause = " AND NOT (" + strings.Join(conds, " OR ") + ")"
 	return
@@ -2449,17 +2495,24 @@ func removeLimitClause(stmt string) string {
 }
 
 // fullTextSearchRefBlockInBox 在指定笔记本内搜索可引用块，空 boxID 使用全局数据库。
-func fullTextSearchRefBlockInBox(keyword string, beforeLen int, onlyDoc bool, boxID string) (ret []*Block) {
+func fullTextSearchRefBlockInBox(keyword string, beforeLen int, onlyDoc bool, boxID string, forPublish bool, excludeBoxIDs, excludeDocIDs []string) (ret []*Block) {
 	confSearchSnapshot := Conf.LoadSearch()
 
 	keyword = filterQueryInvisibleChars(keyword)
-
-	if id := extractID(keyword); "" != id {
-		ret, _, _ = searchBySQLInBox("SELECT * FROM `blocks` WHERE `id` = '"+id+"'", 36, 1, 32, boxID)
-		return
+	publishFilter, publishArgs := buildPublishAccessExclusionFilter(excludeBoxIDs, excludeDocIDs)
+	if forPublish {
+		publishFilter += " AND " + publishSearchBlockTypeFilter
+		readerSettings := *confSearchSnapshot
+		readerSettings.Memo, readerSettings.IAL = false, false
+		confSearchSnapshot = &readerSettings
 	}
 
-	quotedKeyword := strings.ReplaceAll(stringQuery(keyword), "'", "''")
+	if id := extractID(keyword); "" != id {
+		stmt := "SELECT * FROM blocks WHERE id = ?" + publishFilter
+		blocks, _ := sql.SelectBlocksRawStmtArgsInBoxContext(context.Background(), stmt, append([]any{id}, publishArgs...), 32, boxID)
+		return fromSQLBlocks(&blocks, "", 36)
+	}
+
 	table := "blocks_fts"
 
 	projections := "id, parent_id, root_id, hash, box, path, " +
@@ -2470,12 +2523,13 @@ func fullTextSearchRefBlockInBox(keyword string, beforeLen int, onlyDoc bool, bo
 		"snippet(" + table + ", 10, '" + search.SearchMarkLeft + "', '" + search.SearchMarkRight + "', '...', 64) AS tag, " +
 		"snippet(" + table + ", 11, '" + search.SearchMarkLeft + "', '" + search.SearchMarkRight + "', '...', 64) AS content, " +
 		"fcontent, markdown, length, type, subtype, ial, sort, created, updated"
-	stmt := "SELECT " + projections + " FROM " + table + " WHERE " + table + " MATCH '" + columnFilter() + ":(" + quotedKeyword + ")' AND type"
+	stmt := "SELECT " + projections + " FROM " + table + " WHERE " + table + " MATCH ? AND type"
 	if onlyDoc {
 		stmt += " = 'd'"
 	} else {
 		stmt += " IN " + confSearchSnapshot.TypeFilter()
 	}
+	stmt += publishFilter
 
 	if ignoreLines := getRefSearchIgnoreLines(); 0 < len(ignoreLines) {
 		// Support ignore search results https://github.com/siyuan-note/siyuan/issues/10089
@@ -2504,7 +2558,8 @@ func fullTextSearchRefBlockInBox(keyword string, beforeLen int, onlyDoc bool, bo
              ELSE 65535 END ASC, sort ASC, length ASC`
 	orderBy = strings.ReplaceAll(orderBy, "${keyword}", strings.ReplaceAll(keyword, "'", "''"))
 	stmt += orderBy + " LIMIT " + strconv.Itoa(confSearchSnapshot.Limit)
-	blocks := sql.SelectBlocksRawStmtNoParseInBox(stmt, confSearchSnapshot.Limit, boxID)
+	match := ftsColumnFilter(ftsSearchColumns(confSearchSnapshot, !forPublish)) + ":(" + stringQuery(keyword) + ")"
+	blocks, _ := sql.SelectBlocksRawStmtArgsInBoxContext(context.Background(), stmt, append([]any{match}, publishArgs...), confSearchSnapshot.Limit, boxID)
 	ret = fromSQLBlocks(&blocks, "", beforeLen)
 	if 1 > len(ret) {
 		ret = []*Block{}
@@ -2575,11 +2630,16 @@ func extractID(content string) (ret string) {
 	return
 }
 
-func fullTextSearchByRegexpInBox(ctx context.Context, searchSettings *conf.Search, exp, boxFilter, pathFilter string, boxArgs, pathArgs []any, typeFilter, ignoreFilter, orderBy string, beforeLen, page, pageSize int, boxID string) (ret []*Block, matchedBlockCount, matchedRootCount int) {
+func fullTextSearchByRegexpInBox(ctx context.Context, searchSettings *conf.Search, exp, boxFilter, pathFilter string, boxArgs, pathArgs []any, typeFilter, ignoreFilter, orderBy string, beforeLen, page, pageSize int, boxID string, includeInlineMemo bool) (ret []*Block, matchedBlockCount, matchedRootCount int) {
 	timing := util.BeginPerformance("search.regexp")
 	defer timing.Finish()
 	fieldFilter := fieldRegexp(exp, searchSettings)
-	stmt := "SELECT * FROM `blocks` WHERE " + fieldFilter + " AND " + typeFilter
+	projections := "*"
+	if includeInlineMemo {
+		fieldFilter = "(" + fieldFilter + " OR " + inlineMemoSearchExpr + " REGEXP '" + strings.ReplaceAll(exp, "'", "''") + "')"
+		projections = blocksWithInlineMemoContent
+	}
+	stmt := "SELECT " + projections + " FROM `blocks` WHERE " + fieldFilter + " AND " + typeFilter
 	stmt += boxFilter + pathFilter + ignoreFilter + " " + orderBy
 	regex, err := regexp.Compile(exp)
 	if nil != err {
@@ -2957,7 +3017,7 @@ func fullTextSearchCountByFTSInBox(ctx context.Context, match, boxFilter, pathFi
 	return
 }
 
-func fullTextSearchByLikeWithRootInBox(ctx context.Context, searchSettings *conf.Search, query, boxFilter, pathFilter string, boxArgs, pathArgs []any, typeFilter, ignoreFilter string, orderBy, beforeLen, page, pageSize int, boxID string, searchHPath bool) (ret []*Block, matchedBlockCount, matchedRootCount int) {
+func fullTextSearchByLikeWithRootInBox(ctx context.Context, searchSettings *conf.Search, query, boxFilter, pathFilter string, boxArgs, pathArgs []any, typeFilter, ignoreFilter string, orderBy, beforeLen, page, pageSize int, boxID string, searchHPath, includeInlineMemo bool) (ret []*Block, matchedBlockCount, matchedRootCount int) {
 	timing := util.BeginPerformance("search.document")
 	defer timing.Finish()
 	rawQuery := query
@@ -2966,7 +3026,7 @@ func fullTextSearchByLikeWithRootInBox(ctx context.Context, searchSettings *conf
 	// box/path 过滤子句在文档匹配与最终块查询中各出现一次，绑定参数需按出现顺序收集两份。
 	args := append(append([]any{}, boxArgs...), pathArgs...)
 	args = append(args, append(append([]any{}, boxArgs...), pathArgs...)...)
-	selectStmt := buildDocumentSearchStatement(searchSettings, rawQuery, keywords, typeFilter, boxFilter, pathFilter, ignoreFilter, orderBy, page, pageSize, searchHPath)
+	selectStmt := buildDocumentSearchStatementWithMemos(searchSettings, rawQuery, keywords, typeFilter, boxFilter, pathFilter, ignoreFilter, orderBy, page, pageSize, searchHPath, includeInlineMemo)
 	timing.Stage("query_count")
 	result, _ := sql.QueryNoLimitArgsInBoxContext(ctx, selectStmt, boxID, args...)
 	if ctx.Err() != nil {
@@ -3004,18 +3064,26 @@ func fullTextSearchByLikeWithRootInBox(ctx context.Context, searchSettings *conf
 }
 
 func buildDocumentSearchStatement(searchSettings *conf.Search, rawQuery string, keywords []string, typeFilter, boxFilter, pathFilter, ignoreFilter string, orderBy, page, pageSize int, searchHPath bool) string {
+	return buildDocumentSearchStatementWithMemos(searchSettings, rawQuery, keywords, typeFilter, boxFilter, pathFilter, ignoreFilter, orderBy, page, pageSize, searchHPath, false)
+}
+
+func buildDocumentSearchStatementWithMemos(searchSettings *conf.Search, rawQuery string, keywords []string, typeFilter, boxFilter, pathFilter, ignoreFilter string, orderBy, page, pageSize int, searchHPath, includeInlineMemo bool) string {
 	contentField := strings.Join(searchColumns(searchSettings), "||")
-	contentDocumentLikeFilter := buildSearchDocumentLikeFilter("GROUP_CONCAT("+contentField+")", keywords)
+	matchField := contentField
+	if includeInlineMemo {
+		matchField += " || ' ' || " + inlineMemoSearchExpr
+	}
+	contentDocumentLikeFilter := buildSearchDocumentLikeFilter("GROUP_CONCAT("+matchField+")", keywords)
 	documentLikeFilter := contentDocumentLikeFilter
 	if searchHPath {
 		hPathField := "MAX(CASE WHEN type = 'd' THEN " + normalizedHPathSearchField("hpath") + " ELSE '' END)"
-		documentLikeFilter = buildSearchDocumentLikeFilterWithHPath("GROUP_CONCAT("+contentField+")", hPathField, keywords)
+		documentLikeFilter = buildSearchDocumentLikeFilterWithHPath("GROUP_CONCAT("+matchField+")", hPathField, keywords)
 	}
-	blockLikeFilter := buildSearchDocumentLikeFilter(contentField, keywords)
+	blockLikeFilter := buildSearchDocumentLikeFilter(matchField, keywords)
 	docContentField := "MAX(CASE WHEN type = 'd' THEN (" + contentField + ") END)"
 	docMatchScore := buildDocumentMatchScore(docContentField, keywords)
 	candidateFilter := ""
-	if candidates := buildDocumentSearchCandidates(searchSettings, keywords, typeFilter, searchHPath); candidates != "" {
+	if candidates := buildDocumentSearchCandidatesWithMemos(searchSettings, keywords, typeFilter, searchHPath, includeInlineMemo); candidates != "" {
 		candidateFilter = " AND root_id IN (" + candidates + ")"
 	}
 	dMatchStmt := "SELECT root_id, " + docContentField + " AS docContent, " +
@@ -3133,7 +3201,7 @@ func buildSearchDocumentLikeFilterWithHPath(contentField, hPathField string, key
 }
 
 // highlightByFTSInBox 按 boxID 选择加密或全局数据库，获取全文检索高亮片段。
-func highlightByFTSInBox(query, typeFilter, id, boxID string) (ret []string) {
+func highlightByFTSInBox(query, typeFilter, id, boxID string, access *BlockDOMPublishAccess) (ret []string) {
 	query = strings.ReplaceAll(query, " ", " OR ")
 	const limit = 256
 	table := "blocks_fts"
@@ -3144,15 +3212,25 @@ func highlightByFTSInBox(query, typeFilter, id, boxID string) (ret []string) {
 		"highlight(" + table + ", 9, '" + search.SearchMarkLeft + "', '" + search.SearchMarkRight + "') AS memo, " +
 		"highlight(" + table + ", 10, '" + search.SearchMarkLeft + "', '" + search.SearchMarkRight + "') AS tag, " +
 		"highlight(" + table + ", 11, '" + search.SearchMarkLeft + "', '" + search.SearchMarkRight + "') AS content, " +
-		"fcontent, markdown, length, type, subtype, " +
+		"fcontent, highlight(" + table + ", 21, '" + search.SearchMarkLeft + "', '" + search.SearchMarkRight + "') AS markdown, length, type, subtype, " +
 		"highlight(" + table + ", 17, '" + search.SearchMarkLeft + "', '" + search.SearchMarkRight + "') AS ial, " +
 		"sort, created, updated"
 	stmt := "SELECT " + projections + " FROM " + table + " WHERE (`" + table + "` MATCH ?"
 	stmt += ") AND " + typeFilter
-	stmt += " AND root_id = '" + id + "'"
+	stmt += " AND root_id = ?"
+	settings := *Conf.LoadSearch()
+	if access != nil {
+		settings.Memo, settings.IAL = false, false
+	}
+	args := []any{ftsColumnFilter(ftsSearchColumns(&settings, access == nil)) + ":(" + query + ")", id}
+	if access != nil {
+		exclusion, exclusionArgs := buildPublishAccessExclusionFilter(nil, access.deniedIDs)
+		stmt += exclusion
+		args = append(args, exclusionArgs...)
+	}
 	stmt += " LIMIT " + strconv.Itoa(limit)
 	// MATCH 操作数通过绑定参数传递，避免 SQL 拼接注入
-	sqlBlocks := sql.SelectBlocksRawStmtArgsInBox(stmt, []any{columnFilter() + ":(" + query + ")"}, limit, boxID)
+	sqlBlocks := sql.SelectBlocksRawStmtArgsInBox(stmt, args, limit, boxID)
 	for _, block := range sqlBlocks {
 		keyword := gulu.Str.SubstringsBetween(block.HPath, search.SearchMarkLeft, search.SearchMarkRight)
 		if 0 < len(keyword) {
@@ -3182,23 +3260,41 @@ func highlightByFTSInBox(query, typeFilter, id, boxID string) (ret []string) {
 		if 0 < len(keyword) {
 			ret = append(ret, keyword...)
 		}
+		if access == nil {
+			ret = append(ret, gulu.Str.SubstringsBetween(block.Markdown, search.SearchMarkLeft, search.SearchMarkRight)...)
+		}
 	}
 	ret = gulu.Str.RemoveDuplicatedElem(ret)
 	return
 }
 
 // highlightByRegexpInBox 按 boxID 选择加密或全局数据库，获取正则检索高亮片段。
-func highlightByRegexpInBox(query, typeFilter, id, boxID string) (ret []string) {
-	confSearchSnapshot := Conf.LoadSearch()
+func highlightByRegexpInBox(query, typeFilter, id, boxID string, access *BlockDOMPublishAccess) (ret []string) {
+	confSearchSnapshot := *Conf.LoadSearch()
+	if access != nil {
+		confSearchSnapshot.Memo, confSearchSnapshot.IAL = false, false
+	}
 
-	fieldFilter := fieldRegexp(query, confSearchSnapshot)
-	stmt := "SELECT * FROM `blocks` WHERE " + fieldFilter + " AND " + typeFilter
-	stmt += " AND root_id = '" + id + "'"
+	fieldFilter := fieldRegexp(query, &confSearchSnapshot)
+	projections := "*"
+	var args []any
+	if access == nil {
+		fieldFilter = "(" + fieldFilter + " OR " + inlineMemoSearchExpr + " REGEXP ?)"
+		args = append(args, query)
+		projections = blocksWithInlineMemoContent
+	}
+	stmt := "SELECT " + projections + " FROM `blocks` WHERE " + fieldFilter + " AND " + typeFilter + " AND root_id = ?"
+	args = append(args, id)
+	if access != nil {
+		exclusion, exclusionArgs := buildPublishAccessExclusionFilter(nil, access.deniedIDs)
+		stmt += exclusion
+		args = append(args, exclusionArgs...)
+	}
 	regex, _ := regexp.Compile(query)
 	if nil == regex {
 		return
 	}
-	sqlBlocks := sql.SelectBlocksRegexInBox(stmt, regex, confSearchSnapshot.Name, confSearchSnapshot.Alias, confSearchSnapshot.Memo, confSearchSnapshot.IAL, 1, 256, boxID)
+	sqlBlocks, _ := sql.SelectBlocksRegexArgsInBoxContext(context.Background(), stmt, regex, confSearchSnapshot.Name, confSearchSnapshot.Alias, confSearchSnapshot.Memo, confSearchSnapshot.IAL, 1, 256, boxID, args...)
 	for _, block := range sqlBlocks {
 		keyword := gulu.Str.SubstringsBetween(block.HPath, search.SearchMarkLeft, search.SearchMarkRight)
 		if 0 < len(keyword) {
@@ -3458,6 +3554,19 @@ func searchColumns(settings *conf.Search) []string {
 		columns = append(columns, "ial")
 	}
 	return append(columns, "tag")
+}
+
+const inlineMemoSearchExpr = "COALESCE((SELECT content FROM block_inline_memos WHERE rowid = blocks.rowid), '')"
+
+const blocksWithInlineMemoContent = "id, parent_id, root_id, hash, box, path, hpath, name, alias, memo, tag, " +
+	"rtrim(content || ' ' || " + inlineMemoSearchExpr + ") AS content, fcontent, markdown, length, type, subtype, ial, sort, created, updated"
+
+func ftsSearchColumns(settings *conf.Search, includeInlineMemo bool) []string {
+	columns := searchColumns(settings)
+	if includeInlineMemo {
+		columns = append(columns, "inline_memo")
+	}
+	return columns
 }
 
 func ftsColumnFilter(columns []string) string {

@@ -224,14 +224,14 @@ func TestEncryptedHistoryAndIndexRecovery(t *testing.T) {
 		if err := UnlockBox(boxID, password, crypt); err != nil {
 			t.Fatalf("unlock could not rebuild damaged indexes: %v", err)
 		}
-		if err := util.CheckEncryptedIndexCompatibility(sql.GetEncryptedDB(boxID), "content", 1); err != nil {
+		if err := util.CheckEncryptedIndexCompatibility(sql.GetEncryptedDB(boxID), "content", 2); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	for _, mutation := range []string{
 		"DROP TABLE encrypted_index_meta",
-		"UPDATE encrypted_index_meta SET schema_version = 2",
+		"UPDATE encrypted_index_meta SET schema_version = 1",
 		"UPDATE encrypted_index_meta SET kind = 'blocktree'",
 		"UPDATE encrypted_index_meta SET cipher_settings = '{}'",
 	} {

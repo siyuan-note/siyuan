@@ -14,7 +14,7 @@ describe("flashcardV2State", () => {
         const plain = {altKey: false, ctrlKey: false, metaKey: false, shiftKey: false};
         assert.equal(getFlashcardV2ReviewShortcutAction("2", plain), "hard");
         for (const modifier of Object.keys(plain)) {
-            for (const key of ["2", "Enter", " ", "q", "x"]) {
+            for (const key of ["2", "Enter", " ", "q", "x", "r", "z"]) {
                 assert.equal(getFlashcardV2ReviewShortcutAction(key, {...plain, [modifier]: true}), undefined);
             }
         }
@@ -72,6 +72,8 @@ describe("flashcardV2State", () => {
         assert.equal(getFlashcardV2ReviewShortcutAction("q"), "undo");
         assert.equal(getFlashcardV2ReviewShortcutAction("e"), "edit");
         assert.equal(getFlashcardV2ReviewShortcutAction("t"), "editLater");
+        assert.equal(getFlashcardV2ReviewShortcutAction("R"), "readAloud");
+        assert.equal(getFlashcardV2ReviewShortcutAction("z"), "studyLater");
         assert.equal(getFlashcardV2ReviewShortcutAction("Escape"), undefined);
     });
 

@@ -45,15 +45,19 @@ const setup = (embedded = true) => {
     const replaced: unknown[][] = [];
     const operations: {doOperations: any[], undoOperations: any[]}[] = [];
     const updates: string[] = [];
+    const theme = {id: "waves"};
+    const initializations: {style: string, theme?: typeof theme}[] = [];
     const context: any = {
         Constants: {CB_GET_HISTORY: "history", CUSTOM_SY_LIST_MINDMAP: attribute, CUSTOM_SY_LIST_MINDMAP_DATA: metadataAttribute},
         isProtyleListItemFragment,
         getListConversionType,
         roots: new WeakMap(), hideElements: () => {}, readListMindmap: () => {},
         getDefaultListMindmapConnectorStyle: () => "rounded",
+        getLastListMindmapTheme: () => theme,
         getEmbedChildOperationContext: () => allowChildOperation ? {resultElement} : undefined,
-        initializeListMindmapConnectorStyle: (element: unknown, style: string) => {
+        initializeListMindmapMetadata: (element: unknown, style: string, selectedTheme?: typeof theme) => {
             assert.equal(element, list);
+            initializations.push({style, theme: selectedTheme});
             if (!attrs.has("custom-sy-list-mindmap-data")) {
                 attrs.set("custom-sy-list-mindmap-data", JSON.stringify({version: 1, nodes: {}, relations: [], connectorStyle: style}));
             }
@@ -78,7 +82,7 @@ const setup = (embedded = true) => {
         },
     };
     runInNewContext(compiled, context);
-    return {owner, list, attrs, attribute, operations, updates, replaced, context, api: context.api,
+    return {owner, list, attrs, attribute, operations, updates, replaced, theme, initializations, context, api: context.api,
         allowChildren: () => { allowChildOperation = true; }, resultElement};
 };
 
@@ -104,19 +108,21 @@ test("embedded mind maps follow container permissions and require their source d
     assert.equal(fragment.api.canEdit(fragment.owner, fragment.list), true);
 });
 
-test("a regular list becomes a dedicated mind map block", () => {
-    const {owner, list, attrs, attribute, operations, updates, api} = setup();
+test("a regular list becomes a dedicated mind map block using the last selected theme", () => {
+    const {owner, list, attrs, attribute, operations, updates, theme, initializations, api} = setup();
     attrs.delete(attribute);
     api.toggleListMindmap(owner, list);
     assert.equal(list.dataset.type, "NodeMindmap");
     assert.deepEqual(updates, ['<div data-type="NodeList"></div>']);
     assert.equal(operations.length, 0);
+    assert.deepEqual(initializations, [{style: "rounded", theme}]);
     assert.equal(JSON.parse(attrs.get("custom-sy-list-mindmap-data")).connectorStyle, "rounded");
 });
 
-test("returning lists retain existing connector metadata instead of applying the new default", async () => {
+test("returning lists retain their existing appearance and connector metadata", async () => {
     for (const data of [{version: 1, nodes: {}, relations: [] as unknown[]},
-        {version: 2, nodes: {}, relations: [] as unknown[], connectorStyle: "spline", extension: "keep"}]) {
+        {version: 2, nodes: {}, relations: [] as unknown[], connectorStyle: "spline", extension: "keep",
+            appearance: {version: 1, palette: ["#4b87ff"], rootColor: "#4c6aff", nodeStyle: "branch"}}]) {
         const {owner, list, attrs, attribute, api} = setup(false);
         attrs.delete(attribute);
         const original = JSON.stringify(data);

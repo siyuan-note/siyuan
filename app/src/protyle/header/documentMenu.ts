@@ -13,7 +13,7 @@ import {openMobileFileById} from "../../mobile/editor";
 /// #endif
 import {Constants} from "../../constants";
 import {openCardByScope} from "../../card/openCard";
-import {openFlashcardV2ManagementByRoots} from "../../card/flashcardV2";
+import {confirmFlashcardV2RemovalByRoots, openFlashcardV2ManagementByRoots} from "../../card/flashcardV2";
 import {getDocDisplayName, getDisplayName, getNotebookName, isEncryptedBox, pathPosix, useShell} from "../../util/pathName";
 import {flashcardCreationMenu, flashcardDocumentTreeMenuItems} from "../../card/makeCard";
 import {emitOpenMenu} from "../../plugin/EventBus";
@@ -243,7 +243,7 @@ export const openDocumentMenu = (options: {
                 iconHTML: "",
                 label: window.siyuan.languages.removeCard,
                 click: () => {
-                    openFlashcardV2ManagementByRoots([id], window.siyuan.languages.removeCard);
+                    confirmFlashcardV2RemovalByRoots([id]);
                 }
             }, {
                 ...flashcardCreationMenu([id]),

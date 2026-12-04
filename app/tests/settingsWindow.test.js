@@ -145,6 +145,7 @@ const bootChild = async (sources) => {
         "./touchActivation": {},
     });
     const {initTooltips} = loadRendererModule(sources.tooltip, {
+        "../util/escape": {escapeHtml: String},
         "../util/hoverInput": hoverInput,
         "../util/functions": {isMobile: () => false},
         "../plugin/EventBusCore": {emitToPlugins: name => pluginEvents.push(name),

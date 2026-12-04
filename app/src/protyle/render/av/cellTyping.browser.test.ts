@@ -5,9 +5,10 @@ import {tmpdir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
+import {compileString} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
-const setup = (source: string) => {
+const setup = (source: string, cursorStyles: string) => {
     document.body.innerHTML = '<div id="editor" contenteditable="true"><div class="av" data-av-type="table">' +
         '<div class="av__container"><div id="primary" class="av__cell" data-dtype="block" data-detached="true"></div>' +
         '<div id="text" class="av__cell" data-dtype="text"></div>' +
@@ -15,10 +16,10 @@ const setup = (source: string) => {
     const editor = document.querySelector<HTMLElement>("#editor");
     const block = editor.querySelector<HTMLElement>(".av");
     const cursor = editor.querySelector<HTMLElement>(".av__cursor");
-    // Model a cursor below a real multi-row table; its own box has the production zero height.
-    document.head.innerHTML = "<style>.av__cell {width: 180px; height: 32px;} " +
+    document.head.innerHTML = "<style>:root {--b3-font-size-editor: 16px; --b3-theme-background: white;} " +
+        ".av__container {overflow: auto hidden;} .av__cell {width: 180px; height: 32px;} " +
         "#text {margin-top: 16px; margin-left: 80px;} " +
-        ".av__cursor {width: .1px; height: 0; opacity: 0;}</style>";
+        cursorStyles + "</style>";
     const forwarded: string[] = [];
     const opened: string[][] = [];
     const options = {history: {}};
@@ -67,23 +68,29 @@ const setup = (source: string) => {
             const caret = range.getBoundingClientRect();
             const end = getSelection().getRangeAt(0).getBoundingClientRect();
             const current = editor.querySelector(".av__cell--select").getBoundingClientRect();
+            const box = cursor.getBoundingClientRect();
             return {caretTop: caret.top, caretLeft: caret.left, caretHeight: caret.height, preeditEndTop: end.top,
-                cellTop: current.top, cellBottom: current.bottom, cellLeft: current.left, translate: cursor.style.translate};
+                cellTop: current.top, cellBottom: current.bottom, cellLeft: current.left, cellWidth: current.width,
+                translate: cursor.style.translate, opacity: getComputedStyle(cursor).opacity,
+                boxLeft: box.left, boxWidth: box.width, boxHeight: box.height};
         },
         state: () => ({opened, forwarded, cursor: cursor.textContent, selected: editor.querySelector(".av__cell--select")?.id}),
     });
 };
 
-test("database selection opens a text editor once with committed native input", {
+test("database selection shows native preedit and opens a text editor once with committed input", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 30000,
 }, async () => {
     const source = transpileModule(readFileSync("src/protyle/render/av/cellTyping.ts", "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
+    const styles = readFileSync("src/assets/scss/business/_av.scss", "utf8");
+    const cursorStyles = compileString(".av {" + styles.slice(styles.indexOf("  &__cursor {"), styles.indexOf("  &__container {")) + "}" +
+        readFileSync("src/assets/scss/component/_text-field.scss", "utf8")).css;
     const profile = mkdtempSync(join(tmpdir(), "siyuan-av-cell-typing-"));
     const runner = join(profile, "run.cjs");
-    const setupScript = `(() => { const __name = value => value; (${setup.toString()})(${JSON.stringify(source)}); })()`;
+    const setupScript = `(() => { const __name = value => value; (${setup.toString()})(${JSON.stringify(source)}, ${JSON.stringify(cursorStyles)}); })()`;
     writeFileSync(runner, `const assert = require("node:assert/strict");
 const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(join(profile, "data"))});
@@ -108,21 +115,29 @@ app.whenReady().then(async () => {
         assert.ok(anchored.caretHeight > 0);
         assert.ok(anchored.caretTop >= anchored.cellTop && anchored.caretTop < anchored.cellBottom,
             "native composing caret is positioned inside the selected cell");
-        assert.ok(Math.abs(anchored.caretLeft - anchored.cellLeft) < 1);
+        assert.ok(Math.abs(anchored.boxLeft - anchored.cellLeft) < 1);
+        assert.ok(anchored.caretLeft >= anchored.cellLeft && anchored.caretLeft < anchored.cellLeft + anchored.cellWidth);
+        assert.equal(anchored.opacity, "1");
+        assert.ok(anchored.boxWidth >= anchored.cellWidth && anchored.boxHeight >= anchored.caretHeight);
         assert.ok(Math.abs(anchored.preeditEndTop - anchored.caretTop) < 1, "preedit does not wrap into the next line");
+        assert.match((await state()).cursor, /zhong/);
         assert.deepEqual((await state()).opened, []);
         await preedit("");
         assert.deepEqual(await state(), initial);
         assert.equal((await run("geometry()")).translate, "", "cancel restores the default AV cursor");
+        assert.equal((await run("geometry()")).opacity, "0", "cancel hides preedit");
         await preedit("zhongwen");
         await insert("中文");
         const committed = {...initial, opened: [["primary", "中文"]]};
         assert.deepEqual(await state(), committed);
         assert.equal((await run("geometry()")).translate, "", "commit restores the default AV cursor");
         await preedit("hao");
+        assert.match((await state()).cursor, /hao/);
         await run("select('text'); void 0;");
         await insert("好");
         assert.deepEqual(await state(), {...committed, selected: "text"});
+        await preedit("ri");
+        assert.equal((await run("geometry()")).opacity, "1");
         await insert("日");
         assert.deepEqual(await state(), {...committed, selected: "text", opened: [...committed.opened, ["text", "日"]]});
         win.destroy();

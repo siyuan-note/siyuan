@@ -594,6 +594,10 @@ func QueryRefsByDefIDRefIDInBox(defBlockID, refBlockID, boxID string) (ret []*Re
 
 // QueryRefsRecentInBox 按 boxID 路由查最近引用，用于加密笔记本内的块引搜索。
 func QueryRefsRecentInBox(onlyDoc bool, typeFilter string, ignoreLines, recentDefBlockIDs []string, boxID string) (ret []*Ref) {
+	return QueryRefsRecentFilteredInBox(onlyDoc, typeFilter, ignoreLines, recentDefBlockIDs, boxID, "", nil)
+}
+
+func QueryRefsRecentFilteredInBox(onlyDoc bool, typeFilter string, ignoreLines, recentDefBlockIDs []string, boxID, excludeFilter string, excludeArgs []any) (ret []*Ref) {
 	stmt := "SELECT r.* FROM refs AS r, blocks AS b WHERE b.id = r.def_block_id AND b.type IN " + typeFilter
 	if onlyDoc {
 		stmt = "SELECT r.* FROM refs AS r, blocks AS b WHERE b.id = r.def_block_id AND b.type = 'd'"
@@ -607,8 +611,8 @@ func QueryRefsRecentInBox(onlyDoc bool, typeFilter string, ignoreLines, recentDe
 		stmt += buf.String()
 	}
 	orderBy, args := buildRefsRecentOrderBy(recentDefBlockIDs)
-	stmt += " GROUP BY r.def_block_id ORDER BY " + orderBy + " LIMIT 32"
-	rows, err := queryForBox(boxID, stmt, args...)
+	stmt += excludeFilter + " GROUP BY r.def_block_id ORDER BY " + orderBy + " LIMIT 32"
+	rows, err := queryForBox(boxID, stmt, append(excludeArgs, args...)...)
 	if err != nil {
 		logging.LogErrorf("sql query failed: %s", err)
 		return

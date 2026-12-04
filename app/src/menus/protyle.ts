@@ -2407,6 +2407,7 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
     const otherMenus: IMenu[] = [];
     const colIndex = getColIndex(cellElement);
     const tableElement = nodeElement.querySelector("table");
+    const fitWidth = nodeElement.getAttribute(Constants.CUSTOM_SY_TABLE_FIT_WIDTH) === "true";
     if (cellElement.rowSpan > 1 || cellElement.colSpan > 1) {
         otherMenus.push({
             id: "cancelMerged",
@@ -2430,7 +2431,7 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
         otherMenus.push({
             id: "useDefaultWidth",
             label: window.siyuan.languages.useDefaultWidth,
-            disabled: isDefaultTableColumnWidth(thMatchElement.style.width, thMatchElement.style.minWidth),
+            disabled: fitWidth || isDefaultTableColumnWidth(thMatchElement.style.width, thMatchElement.style.minWidth),
             click: () => {
                 const html = nodeElement.outerHTML;
                 thMatchElement.style.width = "";
@@ -2444,7 +2445,7 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
             id: "distributeAllColWidths",
             icon: "iconScale",
             label: window.siyuan.languages.distributeAllColWidths,
-            disabled: columns.length < 2,
+            disabled: fitWidth || columns.length < 2,
             click: () => {
                 const html = nodeElement.outerHTML;
                 const width = getDistributedTableColumnWidth(columns.map(column =>
@@ -2459,7 +2460,7 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
         otherMenus.push({
             id: "useDefaultWidthForAllColumns",
             label: window.siyuan.languages.useDefaultWidthForAllColumns,
-            disabled: columns.length === 0 || columns.every(column =>
+            disabled: fitWidth || columns.length === 0 || columns.every(column =>
                 isDefaultTableColumnWidth(column.style.width, column.style.minWidth)),
             click: () => {
                 const html = nodeElement.outerHTML;
@@ -2471,6 +2472,27 @@ export const tableMenu = (protyle: IProtyle, nodeElement: Element, cellElement: 
             }
         });
     }
+    otherMenus.push({
+        id: "tableFitWidth",
+        label: window.siyuan.languages.tableFitWidth,
+        checked: fitWidth,
+        click: () => {
+            const id = nodeElement.getAttribute("data-node-id");
+            if (!id || !nodeElement.isConnected || protyle.disabled) {
+                return;
+            }
+            const name = Constants.CUSTOM_SY_TABLE_FIT_WIDTH;
+            const prior = nodeElement.getAttribute(name) || "";
+            const next = prior === "true" ? "" : "true";
+            if (next) {
+                nodeElement.setAttribute(name, next);
+            } else {
+                nodeElement.removeAttribute(name);
+            }
+            transaction(protyle, [{action: "setAttrs", id, data: JSON.stringify({[name]: next})}],
+                [{action: "setAttrs", id, data: JSON.stringify({[name]: prior})}]);
+        }
+    });
     if (!alignWholeTable) {
         const height = createTableHeightMenu(protyle, [nodeElement]);
         if (height) {

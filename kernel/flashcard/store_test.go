@@ -5,9 +5,11 @@
 package flashcard
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -280,7 +282,8 @@ func TestJournalSealsAndReloadsMultipleSegments(t *testing.T) {
 		t.Fatal(err)
 	}
 	for index := 1; index <= 3; index++ {
-		event := fixedEvent("test", "event-"+string(rune('0'+index)), "card-1", int64(index), `{}`)
+		event := fixedEvent("test", "event-"+string(rune('0'+index)), "card-1", int64(index),
+			`{"z":"<script>&你好","nested":{"z":1e-8,"a":{"order":9007199254740993}}}`)
 		if _, _, err = journal.Append("operation-"+string(rune('0'+index)),
 			[]Change{{Kind: RecordEvent, Event: &event}}); err != nil {
 			t.Fatal(err)
@@ -296,6 +299,18 @@ func TestJournalSealsAndReloadsMultipleSegments(t *testing.T) {
 	for _, path := range segmentPaths {
 		if strings.Contains(filepath.Base(path), "-open-") {
 			t.Fatalf("segment was not sealed: %s", path)
+		}
+		segment, err := loadSegment(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		canonical, err := CanonicalJSON(segment)
+		if err != nil {
+			t.Fatal(err)
+		}
+		actual, err := os.ReadFile(path)
+		if err != nil || !bytes.Equal(actual, append(canonical, '\n')) {
+			t.Fatalf("segment changed its canonical encoding: %v", err)
 		}
 	}
 	reopened, err := OpenJournal(root, "device-b", &JournalOptions{WriterID: testWriterB})
@@ -331,6 +346,51 @@ func TestJournalRollsOverBeforeSegmentSizeLimit(t *testing.T) {
 	}
 	if paths := allSegmentPaths(t, root); len(paths) != 2 {
 		t.Fatalf("expected size-based rollover to create two segments, got %d", len(paths))
+	}
+}
+
+func TestJournalRotatesByBatchBytesAndReplaysLargeSingleBatch(t *testing.T) {
+	root := filepath.Join(t.TempDir(), "v2")
+	journal, err := OpenJournal(root, "device-a", &JournalOptions{WriterID: testWriterA})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer journal.Close()
+	for index, size := range []int{400 << 10, 400 << 10, 400 << 10, targetSegmentBatchBytes + 1, 10} {
+		id := fmt.Sprintf("size-%d", index)
+		event := fixedEvent("test", id, "card", int64(index), `{"value":"`+strings.Repeat("x", size)+`"}`)
+		changes := []Change{{Kind: RecordEvent, Event: &event}}
+		batch, persisted, err := journal.Append(id, changes)
+		if err != nil || !persisted || batch.Sequence != uint64(index+1) {
+			t.Fatalf("append %s: sequence=%d, persisted=%t, error=%v", id, batch.Sequence, persisted, err)
+		}
+		retry, persisted, err := journal.Append(id, changes)
+		if err != nil || persisted || retry.BatchID != batch.BatchID {
+			t.Fatalf("retry %s: batch=%s, persisted=%t, error=%v", id, retry.BatchID, persisted, err)
+		}
+	}
+	paths := allSegmentPaths(t, root)
+	want := [][2]uint64{{1, 2}, {3, 3}, {4, 4}, {5, 5}}
+	if len(paths) != len(want) {
+		t.Fatalf("segment count = %d, want %d", len(paths), len(want))
+	}
+	for index, path := range paths {
+		segment, err := loadSegment(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := [2]uint64{segment.StartSequence, segment.EndSequence}; got != want[index] ||
+			segment.Sealed != (index < len(paths)-1) {
+			t.Fatalf("segment %d: range=%v, sealed=%t", index, got, segment.Sealed)
+		}
+	}
+	peer, err := OpenJournal(root, "device-b", &JournalOptions{WriterID: testWriterB})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer peer.Close()
+	if batches := peer.Batches(); len(batches) != 5 {
+		t.Fatalf("peer reloaded %d batches, want 5", len(batches))
 	}
 }
 

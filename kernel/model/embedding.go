@@ -5,6 +5,7 @@
 package model
 
 import (
+	"bytes"
 	"container/heap"
 	"crypto/sha256"
 	"encoding/binary"
@@ -17,7 +18,6 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
-	"unsafe"
 
 	"github.com/88250/gulu"
 	ignore "github.com/sabhiram/go-gitignore"
@@ -30,9 +30,10 @@ import (
 )
 
 const (
-	embeddingMinTextLen    = 7
-	embeddingMaxContentLen = 12000
-	embeddingVectorDim     = 4 // float32 = 4 bytes
+	embeddingMinTextLen     = 7
+	embeddingMaxContentLen  = 12000
+	embeddingVectorDim      = 4 // float32 = 4 bytes
+	embeddingSearchPageSize = 4096
 
 	// 嵌入失败重试的退避参数：API 不可用时避免连接风暴
 	// delay = min(embeddingBackoffBase << (failCount-1), embeddingBackoffMax)
@@ -294,13 +295,6 @@ func encodeVector(vec []float32) []byte {
 	return buf
 }
 
-func decodeVector(b []byte) []float32 {
-	if len(b) == 0 {
-		return nil
-	}
-	return unsafe.Slice((*float32)(unsafe.Pointer(&b[0])), len(b)/embeddingVectorDim)
-}
-
 // recordFailedEmbedding 累加仍待处理的块的失败次数，并停止本轮及提示用户。
 // 用于 API 调用出错或返回向量数与输入不匹配时的统一失败处理。
 func recordFailedEmbedding(blocks []map[string]any, reason, model string) {
@@ -419,23 +413,24 @@ func resetEmbeddingIgnoreMatcher() {
 	embeddingIgnoreMatcher = nil
 }
 
-func cosineSimilarity(a, b []float32) float32 {
-	if len(a) != len(b) || len(a) == 0 {
+func embeddingCosineSimilarity(queryVec []float32, queryNorm float64, vector []byte) float32 {
+	if queryNorm == 0 {
 		return 0
 	}
 
-	var dotProduct, normA, normB float64
-	for i := range a {
-		dotProduct += float64(a[i]) * float64(b[i])
-		normA += float64(a[i]) * float64(a[i])
-		normB += float64(b[i]) * float64(b[i])
+	var dotProduct, vectorSquares float64
+	for _, queryValue := range queryVec {
+		value := float64(math.Float32frombits(binary.LittleEndian.Uint32(vector)))
+		dotProduct += float64(queryValue) * value
+		vectorSquares += value * value
+		vector = vector[embeddingVectorDim:]
 	}
 
-	if normA == 0 || normB == 0 {
+	if vectorSquares == 0 {
 		return 0
 	}
 
-	return float32(dotProduct / (math.Sqrt(normA) * math.Sqrt(normB)))
+	return float32(dotProduct / (queryNorm * math.Sqrt(vectorSquares)))
 }
 
 type scoredBlock struct {
@@ -460,6 +455,14 @@ func (h *scoredHeap) Pop() any {
 }
 
 func SemanticSearchBlock(query string, boxes, paths []string, types, subTypes map[string]bool, page, pageSize int, excludeBoxIDs, excludeDocIDs []string) (blocks []*Block, matchedBlockCount, matchedRootCount, pageCount int) {
+	return semanticSearchBlock(query, boxes, paths, types, subTypes, page, pageSize, excludeBoxIDs, excludeDocIDs, false)
+}
+
+func SemanticSearchBlockForPublish(query string, boxes, paths []string, types, subTypes map[string]bool, page, pageSize int, excludeBoxIDs, excludeDocIDs []string) ([]*Block, int, int, int) {
+	return semanticSearchBlock(query, boxes, paths, types, subTypes, page, pageSize, excludeBoxIDs, excludeDocIDs, true)
+}
+
+func semanticSearchBlock(query string, boxes, paths []string, types, subTypes map[string]bool, page, pageSize int, excludeBoxIDs, excludeDocIDs []string, forPublish bool) (blocks []*Block, matchedBlockCount, matchedRootCount, pageCount int) {
 	blocks = []*Block{}
 
 	if !embeddingTableOk || !isEmbeddingEnabled() || "" == query {
@@ -477,16 +480,23 @@ func SemanticSearchBlock(query string, boxes, paths []string, types, subTypes ma
 	if len(queryVec) == 0 || space != embeddingSpaceID(embeddingBaseURL(), embeddingModel(), embeddingDimensions()) || !isEmbeddingEnabled() {
 		return
 	}
+	vectorSize := len(queryVec) * embeddingVectorDim
+	var queryNorm float64
+	for _, value := range queryVec {
+		queryNorm += float64(value) * float64(value)
+	}
+	queryNorm = math.Sqrt(queryNorm)
 
 	boxFilter, boxArgs := buildBoxesFilter(boxes, "be.")
 	pathFilter, pathArgs := buildPathsFilter(paths, "be.")
 	boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs(), "b.")
 	excludeFilter, excludeArgs := buildPublishAccessExclusionFilter(excludeBoxIDs, excludeDocIDs, "b.")
+	if forPublish {
+		excludeFilter += " AND b." + publishSearchBlockTypeFilter
+	}
 	typeFilter := buildTypeFilter(types, subTypes, "b.")
 	hasFilter := 0 < len(boxes) || 0 < len(paths) || 0 < len(types) || "" != boxDocFilter || "" != excludeFilter
 	hasTypeFilter := 0 < len(types)
-
-	numWorkers := max(runtime.GOMAXPROCS(0), 1)
 
 	// 向量召回候选数：启用重排时固定召回 candidateCount 条，保证所有分页基于同一候选集；否则只取当前页所需。
 	topK := page * pageSize
@@ -496,12 +506,14 @@ func SemanticSearchBlock(query string, boxes, paths []string, types, subTypes ma
 	h := &scoredHeap{}
 	heap.Init(h)
 
-	scanSize := 4096
+	numWorkers := runtime.GOMAXPROCS(0)
 	cursor := int64(0)
+	var scored []scoredBlock
+	var vectorsPage bytes.Buffer
 
 	for {
 		var q string
-		args := []any{space, len(queryVec) * embeddingVectorDim}
+		args := []any{space, vectorSize}
 		if hasFilter {
 			q = fmt.Sprintf("SELECT be.rowid, be.id, be.embedding FROM block_embeddings be JOIN blocks b ON be.id = b.id WHERE be.space = ? AND length(be.embedding) = ? AND be.rowid > %d", cursor)
 			if hasTypeFilter {
@@ -513,66 +525,49 @@ func SemanticSearchBlock(query string, boxes, paths []string, types, subTypes ma
 			args = append(args, pathArgs...)
 			args = append(args, boxDocArgs...)
 			args = append(args, excludeArgs...)
-			q += fmt.Sprintf(" ORDER BY be.rowid LIMIT %d", scanSize)
+			q += fmt.Sprintf(" ORDER BY be.rowid LIMIT %d", embeddingSearchPageSize)
 		} else {
-			q = fmt.Sprintf("SELECT rowid, id, embedding FROM block_embeddings WHERE space = ? AND length(embedding) = ? AND rowid > %d ORDER BY rowid LIMIT %d", cursor, scanSize)
+			q = fmt.Sprintf("SELECT rowid, id, embedding FROM block_embeddings WHERE space = ? AND length(embedding) = ? AND rowid > %d ORDER BY rowid LIMIT %d", cursor, embeddingSearchPageSize)
 		}
-		rows, qErr := sql.QueryNoLimitArgs(q, args...)
+		scored = scored[:0]
+		vectorsPage.Reset()
+		pageStart := cursor
+		qErr := sql.ScanEmbeddingSearchRows(q, func(rowID int64, id string, embedding []byte) {
+			cursor = rowID
+			if len(embedding) != vectorSize {
+				return
+			}
+			scored = append(scored, scoredBlock{id: id})
+			vectorsPage.Write(embedding)
+		}, args...)
 		if qErr != nil {
 			logging.LogErrorf("query embeddings for search failed: %s", qErr)
 			break
 		}
-		if 1 > len(rows) {
+		if cursor == pageStart {
 			break
 		}
 
-		rawCursor, _ := rows[len(rows)-1]["rowid"].(int64)
-		if rawCursor > cursor {
-			cursor = rawCursor
-		}
-
-		chunkSize := (len(rows) + numWorkers - 1) / numWorkers
-		scoredCh := make(chan []scoredBlock, numWorkers)
+		chunkSize := (len(scored) + numWorkers - 1) / numWorkers
+		vectors := vectorsPage.Bytes()
 		var wg sync.WaitGroup
-
-		for w := range numWorkers {
-			start := w * chunkSize
-			end := min(start+chunkSize, len(rows))
-			if start >= end {
-				continue
-			}
-
-			wg.Add(1)
-			go func(chunk []map[string]any) {
-				defer wg.Done()
-				local := make([]scoredBlock, 0, len(chunk))
-				for _, row := range chunk {
-					embRaw := row["embedding"].([]byte)
-					if len(embRaw) == 0 {
-						continue
-					}
-					buf := make([]byte, len(embRaw))
-					copy(buf, embRaw)
-					vec := decodeVector(buf)
-					score := cosineSimilarity(queryVec, vec)
-					id, _ := row["id"].(string)
-					local = append(local, scoredBlock{id: id, score: score})
+		for start := 0; start < len(scored); start += chunkSize {
+			end := min(start+chunkSize, len(scored))
+			wg.Go(func() {
+				for i := start; i < end; i++ {
+					offset := i * vectorSize
+					scored[i].score = embeddingCosineSimilarity(queryVec, queryNorm, vectors[offset:offset+vectorSize])
 				}
-				scoredCh <- local
-			}(rows[start:end])
+			})
 		}
-
 		wg.Wait()
-		close(scoredCh)
 
-		for ch := range scoredCh {
-			for _, s := range ch {
-				if h.Len() < topK {
-					heap.Push(h, s)
-				} else if s.score > (*h)[0].score {
-					heap.Pop(h)
-					heap.Push(h, s)
-				}
+		for _, s := range scored {
+			if h.Len() < topK {
+				heap.Push(h, s)
+			} else if s.score > (*h)[0].score {
+				heap.Pop(h)
+				heap.Push(h, s)
 			}
 		}
 	}

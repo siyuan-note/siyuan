@@ -29,14 +29,17 @@ class Controller {
 globalThis.Controller = Controller;
 globalThis.isUndoViewportPreserved = isUndoViewportPreserved;`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 
-test("explicit mind map additions stay selected while clipboard additions still open the editor", async () => {
+test("explicit mind map additions use the shape preference while clipboard additions open the editor", async () => {
     const steps: string[] = [];
+    const shapes: (string | undefined)[] = [];
     const item = {dataset: {nodeId: "new"}, classList: {replace: () => {}}, outerHTML: "new node"};
     const clipboard = {textPlain: "Pasted content"};
     const context: any = {
         canEdit: () => true,
         genListItemElement: () => item,
-        addListMindmapNode: () => true,
+        getDefaultListMindmapNodeShape: () => "capsule",
+        addListMindmapNode: (_list: unknown, _id: string, _placement: string, _item: unknown,
+            options: {shape?: string}) => { shapes.push(options.shape); return true; },
         cleanListMindmapHTML: (html: string) => html,
     };
     runInNewContext(compiled, context);
@@ -60,9 +63,11 @@ test("explicit mind map additions stay selected while clipboard additions still 
             steps.length = 0;
             await target.add("root", kind);
             assert.deepEqual(steps, ["focus:new"], `${type} ${kind} keeps node selection without opening the editor`);
+            assert.equal(shapes.at(-1), "capsule");
             steps.length = 0;
             await target.add("root", kind, clipboard);
             assert.deepEqual(steps, ["focus:new", "edit:new"], `${type} ${kind} imports clipboard content through the editor`);
+            assert.equal(shapes.at(-1), undefined);
         }
     }
     target.change = async () => false;

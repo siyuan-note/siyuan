@@ -654,6 +654,14 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
       &[custom-pinthead="true"] > div:first-child {
         --b3-table-default-max-height: 50vh;
       }
+
+      &[custom-sy-table-fit-width="true"] > div:first-child {
+        width: auto;
+
+        > .protyle-action__table > .table__resize {
+          visibility: hidden;
+        }
+      }
     }
 
     &.table[custom-pinthead="true"] {

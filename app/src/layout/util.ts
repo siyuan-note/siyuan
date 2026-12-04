@@ -427,8 +427,9 @@ const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "
                     const item = sub[itemIndex];
                     if (item?.type === "agentChat") {
                         const targetSections = layout[key]?.data;
-                        if (targetSections?.[sectionIndex]) {
-                            targetSections[sectionIndex].splice(itemIndex, 0, {...item});
+                        if (targetSections) {
+                            const targetSection = targetSections[sectionIndex] ??= [];
+                            targetSection.splice(itemIndex, 0, {...item});
                         }
                         return;
                     }

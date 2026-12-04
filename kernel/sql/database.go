@@ -331,11 +331,21 @@ func initFTSBlocks() (err error) {
 	if err != nil {
 		return
 	}
-	// 采用 external content 模式：blocks_fts 不再物理存储列值，仅维护倒排索引，
-	// 原文由 content 指向的 blocks 表提供，按 content_rowid（blocks 的隐式 rowid）回表取值。
-	// 因此 FTS 行的 rowid 必须与 blocks 行的 rowid 严格一致，所有写路径需显式传 rowid。
-	_, err = db.Exec("CREATE VIRTUAL TABLE blocks_fts USING fts5(id UNINDEXED, parent_id UNINDEXED, root_id UNINDEXED, hash UNINDEXED, box UNINDEXED, path UNINDEXED, hpath UNINDEXED, name, alias, memo, tag, content, fcontent, markdown UNINDEXED, length UNINDEXED, type UNINDEXED, subtype UNINDEXED, ial, sort UNINDEXED, created UNINDEXED, updated UNINDEXED, content='blocks', content_rowid='rowid', tokenize=\"" + ftsTokenize() + "\")")
-	return
+	return ensureBlockFTS(db)
+}
+
+func ensureBlockFTS(database *sql.DB) error {
+	for _, stmt := range []string{
+		"CREATE TABLE IF NOT EXISTS block_inline_memos (rowid INTEGER PRIMARY KEY, content TEXT NOT NULL)",
+		"CREATE TRIGGER IF NOT EXISTS delete_block_inline_memo AFTER DELETE ON blocks BEGIN DELETE FROM block_inline_memos WHERE rowid = OLD.rowid; END",
+		"CREATE VIEW IF NOT EXISTS blocks_search_source AS SELECT b.rowid AS rowid, b.*, COALESCE(m.content, '') AS inline_memo FROM blocks b LEFT JOIN block_inline_memos m ON m.rowid = b.rowid",
+		"CREATE VIRTUAL TABLE IF NOT EXISTS blocks_fts USING fts5(id UNINDEXED, parent_id UNINDEXED, root_id UNINDEXED, hash UNINDEXED, box UNINDEXED, path UNINDEXED, hpath UNINDEXED, name, alias, memo, tag, content, fcontent, markdown UNINDEXED, length UNINDEXED, type UNINDEXED, subtype UNINDEXED, ial, sort UNINDEXED, created UNINDEXED, updated UNINDEXED, inline_memo, content='blocks_search_source', content_rowid='rowid', tokenize=\"" + ftsTokenize() + "\")",
+	} {
+		if _, err := database.Exec(stmt); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func RebuildFTSIndex() (err error) {
@@ -1079,6 +1089,9 @@ func buildBlockFromNodeWithHeadingParent(n *ast.Node, tree *parse.Tree, headingP
 		Created:  util.TimeFromID(n.ID),
 		Updated:  n.IALAttr("updated"),
 	}
+	if n.Type != ast.NodeDocument {
+		block.inlineMemo = indexedInlineMemos(n)
+	}
 
 	return block, buildNodeAttributes(n, tree)
 }
@@ -1131,7 +1144,7 @@ func tagFromNode(node *ast.Node) (ret string) {
 
 		if n.IsTextMarkType("tag") {
 			tagBuilder.WriteString("#")
-			tagBuilder.WriteString(n.Content())
+			tagBuilder.WriteString(visibleTextMarkContent(n))
 			tagBuilder.WriteString("# ")
 		}
 		return ast.WalkContinue
@@ -2043,7 +2056,7 @@ func OpenEncryptedDB(boxID string, dek []byte) (err error) {
 	}
 	boxDB.SetMaxOpenConns(20)
 	boxDB.SetMaxIdleConns(4)
-	if err = util.CheckEncryptedIndexCompatibility(boxDB, "content", 1); err != nil {
+	if err = util.CheckEncryptedIndexCompatibility(boxDB, "content", 2); err != nil {
 		boxDB.Close()
 		return err
 	}
@@ -2172,10 +2185,5 @@ func initEncryptedDBTables(boxDB *sql.DB) (err error) {
 	if err = cleanupInvalidRefs(boxDB); err != nil {
 		return
 	}
-	// FTS5 external-content 虚拟表，tokenize 与全局保持一致（siyuan 分词器）
-	ftsStmt := "CREATE VIRTUAL TABLE IF NOT EXISTS blocks_fts USING fts5(id UNINDEXED, parent_id UNINDEXED, root_id UNINDEXED, hash UNINDEXED, box UNINDEXED, path UNINDEXED, hpath UNINDEXED, name, alias, memo, tag, content, fcontent, markdown UNINDEXED, length UNINDEXED, type UNINDEXED, subtype UNINDEXED, ial, sort UNINDEXED, created UNINDEXED, updated UNINDEXED, content='blocks', content_rowid='rowid', tokenize=\"" + ftsTokenize() + "\")"
-	if _, err = boxDB.Exec(ftsStmt); err != nil {
-		return
-	}
-	return
+	return ensureBlockFTS(boxDB)
 }

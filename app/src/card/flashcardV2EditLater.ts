@@ -1,8 +1,9 @@
+import {bindKeyboardTooltips} from "../dialog/tooltip";
 import {Dialog} from "../dialog";
 import {fetchPost} from "../util/fetch";
 import {isMobile} from "../util/functions";
 import {escapeHtml} from "../util/escape";
-import {bindFlashcardV2EditorSaveKey, createFlashcardV2Operation, submitFlashcardV2Form, validateFlashcardV2Fields} from "./flashcardV2Form";
+import {bindFlashcardV2EditorSaveKey, flashcardV2SaveShortcut, createFlashcardV2Operation, submitFlashcardV2Form, validateFlashcardV2Fields} from "./flashcardV2Form";
 
 export interface IFlashcardV2EditLater {
     note: string;
@@ -29,13 +30,17 @@ export const openFlashcardV2EditLater = (cardID: string, callback: (pending?: IF
             title: lang.flashcardEditLater,
             width: isMobile() ? "92vw" : "460px",
             beforeClose: () => saved || dialog.element.getAttribute("aria-busy") !== "true",
-            destroyCallback: options?.onClose,
+            destroyCallback: () => {
+                clearKeyboardTooltip();
+                options?.onClose?.();
+            },
             content: `<div class="b3-dialog__content card__v2-form">
 <div class="ft__on-surface">${lang.flashcardEditLaterTip}</div>
 ${options?.suspended ? `<div class="ft__on-surface">${escapeHtml(lang.flashcardLeechEditSuspendedTip)}</div>` : ""}
 <label class="b3-label"><div class="b3-label__text">${lang.flashcardEditLaterNote}</div><textarea class="b3-text-field fn__block" rows="4" maxlength="4000">${escapeHtml(pending?.note || "")}</textarea></label></div>
-<div class="b3-dialog__action card__v2-edit-later-actions"><button data-action="cancel" class="b3-button b3-button--cancel">${lang.cancel}</button><div class="fn__space"></div><button data-action="save" class="b3-button ${pending ? "b3-button--outline" : "b3-button--text"}">${lang.save}</button>${pending ? `<div class="fn__space"></div><button data-action="complete" class="b3-button b3-button--text">${lang.flashcardEditLaterComplete}</button>` : ""}</div>`,
+<div class="b3-dialog__action card__v2-edit-later-actions"><button data-action="cancel" class="b3-button b3-button--cancel">${lang.cancel}</button><div class="fn__space"></div><button data-action="save" ${flashcardV2SaveShortcut()} class="b3-button ${pending ? "b3-button--outline" : "b3-button--text"}">${lang.save}</button>${pending ? `<div class="fn__space"></div><button data-action="complete" class="b3-button b3-button--text">${lang.flashcardEditLaterComplete}</button>` : ""}</div>`,
         });
+        const clearKeyboardTooltip = bindKeyboardTooltips(dialog.element);
         const input = dialog.element.querySelector<HTMLTextAreaElement>("textarea");
         dialog.element.querySelector('[data-action="cancel"]').addEventListener("click", () => dialog.destroy());
         dialog.element.querySelectorAll<HTMLButtonElement>('[data-action="save"], [data-action="complete"]')

@@ -2389,7 +2389,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Click in the cell to open the date picker. The shared date picker always displays Monday on the left and Sunday on the right, regardless of the interface language or locale; month and weekday names remain localized. In the calendar grid, Home moves to Monday and End to Sunday of the current week, including across month and year boundaries. In a date picker with a Confirm button, double-click a date or focus it and press Enter to confirm. Database calendar views retain their own week-start setting"
+									"Data": ": Click in the cell to open the date picker. Click the year and month to see all 12 months and edit the year in the heading. The calendar focuses the same day of the month, or the last day in a shorter month. Select a day to update the date field. The shared date picker always displays Monday on the left and Sunday on the right, regardless of the interface language or locale; month and weekday names remain localized. In the calendar grid, Home moves to Monday and End to Sunday of the current week, including across month and year boundaries. In a date picker with a Confirm button, double-click a date or focus it and press Enter to confirm. Database calendar views retain their own week-start setting"
 								}
 							]
 						}

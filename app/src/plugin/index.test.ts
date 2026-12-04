@@ -14,14 +14,15 @@ const compile = (file: string, flags: {MOBILE: boolean; BROWSER: boolean}) => tr
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-const loadPlugin = (flags = {MOBILE: false, BROWSER: false}) => {
+const loadPlugin = (flags = {MOBILE: false, BROWSER: false},
+                    writeResponse: () => Promise<unknown> = async () => ({code: 0, msg: "", data: null})) => {
     const requests: Array<{url: string; data: unknown}> = [];
     const window = {siyuan: {config: {readonly: false}, isPublish: false, languages: {}}};
     const pathName = {};
     runInNewContext(compile("src/util/pathName.ts", flags), {exports: pathName, window,
         require: (id: string) => id === "path" ? path : id === "./mergePathSegments" ? mergePathSegments : {}});
     const exports: Record<string, any> = {};
-    runInNewContext(compile("src/plugin/index.ts", flags), {exports, window, Promise, File, Blob,
+    runInNewContext(compile("src/plugin/index.ts", flags), {exports, window, Promise, File, Blob, Error,
         require: (id: string) => id === "../util/pathName" ? pathName :
             id === "../colorPicker/owners" ? colorPickerOwners :
             id === "../datePicker/owners" ? datePickerOwners :
@@ -31,6 +32,10 @@ const loadPlugin = (flags = {MOBILE: false, BROWSER: false}) => {
             fetchPost: (url: string, data: unknown, callback: (response: unknown) => void) => {
                 requests.push({url, data});
                 callback({code: 0, msg: "", data: null});
+            },
+            fetchSyncPost: (url: string, data: unknown) => {
+                requests.push({url, data});
+                return writeResponse();
             },
         } : {}});
     const plugin = Object.create(exports.Plugin.prototype);
@@ -60,11 +65,46 @@ test("plugin storage keeps normalized subdirectory names inside the plugin direc
     ]);
 });
 
+test("plugin storage removes the cached value only after a successful response", async () => {
+    const response: IWebSocketData = {code: 0, msg: "", data: null};
+    let resolveWrite: (value: unknown) => void;
+    const {plugin} = loadPlugin(undefined, () => new Promise(resolve => { resolveWrite = resolve; }));
+    plugin.data["config.json"] = "old";
+    const pending = plugin.removeData("config.json");
+    assert.equal(plugin.data["config.json"], "old");
+    resolveWrite(response);
+    assert.equal(await pending, response);
+    assert.equal(Object.hasOwn(plugin.data, "config.json"), false);
+});
+
 for (const {name, flags} of [
     {name: "desktop", flags: {MOBILE: false, BROWSER: false}},
     {name: "browser", flags: {MOBILE: false, BROWSER: true}},
     {name: "mobile", flags: {MOBILE: true, BROWSER: true}},
 ]) {
+    test(`plugin storage rejects kernel and transport failures without changing cache (${name})`, {timeout: 2000}, async () => {
+        const cases: Array<{response?: IWebSocketData | null; transport?: boolean; error?: IWebSocketData}> = [
+            {response: {code: -1, msg: "write failed", data: null}},
+            {response: {code: -3, msg: "workspace unavailable", data: null}},
+            {response: {code: 500, msg: "delete failed", data: null}},
+            {response: null, error: {code: 400, msg: "Invalid storage response", data: null}},
+            {transport: true, error: {code: 400, msg: "network lost", data: null}},
+        ];
+        for (const {response, transport, error} of cases) {
+            const {plugin, requests} = loadPlugin(flags, async () => {
+                if (transport) {
+                    throw new Error("network lost");
+                }
+                return response;
+            });
+            plugin.data["config.json"] = "old";
+            await assert.rejects(plugin.saveData("config.json", "new"), error ?? response);
+            await assert.rejects(plugin.removeData("config.json"), error ?? response);
+            assert.equal(plugin.data["config.json"], "old");
+            assert.deepEqual(requests.map(({url}) => url), ["/api/file/putFile", "/api/file/removeFile"]);
+        }
+    });
+
     test(`plugin storage uploads normalized JSON and text files with original cache keys (${name})`, async () => {
         const {plugin, requests} = loadPlugin(flags);
         const cases = [

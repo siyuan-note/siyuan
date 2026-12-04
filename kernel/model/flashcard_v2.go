@@ -151,11 +151,7 @@ func forgetFlashcardV2Store(store *flashcardv2.Store) {
 
 func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Store,
 	reconcile bool) error {
-	blockIDs, err := store.Projection().RequiredBlockMetadataIDs(ctx)
-	if err != nil {
-		return err
-	}
-	dependencies, err := store.Projection().SourceBlockDependencies(ctx)
+	blockIDs, dependencies, err := store.Projection().BlockMetadataInputs(ctx)
 	if err != nil {
 		return err
 	}
@@ -987,13 +983,20 @@ func GetFlashcardV2SessionQueue(ctx context.Context, sessionID string,
 	if err != nil {
 		return nil, err
 	}
-	cardIDs := make([]string, 0, len(queue))
-	for index := range queue {
-		if queue[index].Card.GenerationStatus == flashcardv2.GenerationActive {
-			cardIDs = append(cardIDs, queue[index].Card.ID)
+	sourceIDs := make([]string, 0, len(queue))
+	seen := make(map[string]struct{})
+	for _, item := range queue {
+		card := item.Card
+		if _, found := seen[card.SourceID]; card.GenerationStatus == flashcardv2.GenerationActive && !found {
+			seen[card.SourceID] = struct{}{}
+			sourceIDs = append(sourceIDs, card.SourceID)
 		}
 	}
-	if err = validateFlashcardV2CardIDs(ctx, store, cardIDs); err != nil {
+	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, sourceIDs)
+	if err != nil {
+		return nil, err
+	}
+	if err = ValidateFlashcardBlockIDs(blockIDs); err != nil {
 		return nil, err
 	}
 	return queue, nil

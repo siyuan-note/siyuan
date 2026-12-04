@@ -34,11 +34,11 @@ const (
 	BlocksInsert      = "INSERT INTO blocks (id, parent_id, root_id, hash, box, path, hpath, name, alias, memo, tag, content, fcontent, markdown, length, type, subtype, ial, sort, created, updated) VALUES %s"
 	BlocksPlaceholder = "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 
-	// blocks_fts 采用 external content 模式（content='blocks'），写入时必须显式提供 rowid，
+	// blocks_fts 通过 blocks_search_source 回表，写入时必须显式提供 rowid，
 	// 该 rowid 取自 blocks 表的隐式 rowid，否则 FTS rowid 与 blocks rowid 脱钩会导致
 	// snippet/highlight 回表取错行、按 rowid 删除静默失效。首列即为 rowid。
-	BlocksFTSInsert      = "INSERT INTO blocks_fts (rowid, id, parent_id, root_id, hash, box, path, hpath, name, alias, memo, tag, content, fcontent, markdown, length, type, subtype, ial, sort, created, updated) VALUES %s"
-	BlocksFTSPlaceholder = "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+	BlocksFTSInsert      = "INSERT INTO blocks_fts (rowid, id, parent_id, root_id, hash, box, path, hpath, name, alias, memo, tag, content, fcontent, markdown, length, type, subtype, ial, sort, created, updated, inline_memo) VALUES %s"
+	BlocksFTSPlaceholder = "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 
 	SpansInsert      = "INSERT INTO spans (id, block_id, root_id, box, path, content, markdown, type, ial) VALUES %s"
 	SpansPlaceholder = "(?, ?, ?, ?, ?, ?, ?, ?, ?)"
@@ -123,6 +123,8 @@ func insertBlocks0(tx *sql.Tx, bulk []*Block, context map[string]any) (err error
 	}
 	ftsValueStrings := make([]string, 0, len(bulk))
 	ftsValueArgs := make([]any, 0, len(bulk)*strings.Count(BlocksFTSPlaceholder, "?"))
+	var inlineMemoValues []string
+	var inlineMemoArgs []any
 	for _, b := range bulk {
 		rowID, ok := blockRowIDs[b.ID]
 		if !ok {
@@ -154,6 +156,17 @@ func insertBlocks0(tx *sql.Tx, bulk []*Block, context map[string]any) (err error
 		ftsValueArgs = append(ftsValueArgs, any(b.Sort))
 		ftsValueArgs = append(ftsValueArgs, any(b.Created))
 		ftsValueArgs = append(ftsValueArgs, any(b.Updated))
+		ftsValueArgs = append(ftsValueArgs, b.inlineMemo)
+		if b.inlineMemo != "" {
+			inlineMemoValues = append(inlineMemoValues, "(?, ?)")
+			inlineMemoArgs = append(inlineMemoArgs, rowID, b.inlineMemo)
+		}
+	}
+	if len(inlineMemoValues) != 0 {
+		stmt = "INSERT INTO block_inline_memos (rowid, content) VALUES " + strings.Join(inlineMemoValues, ",")
+		if err = prepareExecInsertTx(tx, stmt, inlineMemoArgs); err != nil {
+			return
+		}
 	}
 	stmt = fmt.Sprintf(BlocksFTSInsert, strings.Join(ftsValueStrings, ","))
 	if err = prepareExecInsertTx(tx, stmt, ftsValueArgs); err != nil {

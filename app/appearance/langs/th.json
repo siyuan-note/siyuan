@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "แสดงคำตอบ",
+	"flashcardManagementShowAnswerTip": "แสดงสรุปคำตอบในรายการการ์ดเมื่อการ์ดมีคำตอบแยกต่างหาก",
 	"flashcardQuickTextCreated": "สร้างแฟลชการ์ดแล้ว",
 	"flashcardMultiLinePoint": "ประเด็นสำคัญ",
 	"flashcardQuickReviewMode": "โหมดทบทวน",

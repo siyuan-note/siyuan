@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Antworten anzeigen",
+	"flashcardManagementShowAnswerTip": "Antwortzusammenfassungen in der Kartenliste anzeigen, wenn eine separate Antwort vorhanden ist",
 	"flashcardQuickTextCreated": "Lernkarte erstellt",
 	"flashcardMultiLinePoint": "Kernpunkt",
 	"flashcardQuickReviewMode": "Wiederholungsmodus",

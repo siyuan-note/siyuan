@@ -101,6 +101,11 @@
     }
   }
 
+  [data-type="managementDeck"] > svg,
+  .card__manage-tag > svg {
+    margin-inline: 0;
+  }
+
   [data-type="stateShortcut"][data-filter-key]:not([data-filter-key=""])::before {
     content: "";
     inline-size: 7px;
@@ -441,26 +446,39 @@
     }
 
     .card__v2-managed-header > [data-management-column] {
+      display: flex;
+      align-items: center;
+      align-self: stretch;
       position: relative;
       cursor: grab;
 
+      > span,
+      > [data-type="sortColumn"] > span {
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
       > [data-type="sortColumn"] {
         inline-size: 100%;
-        justify-content: flex-start;
+        min-inline-size: 0;
         padding-inline: 0;
-        gap: 2px;
         color: inherit;
+        font: inherit;
         text-align: inherit;
 
-        > span {
-          min-inline-size: 0;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-
         &[aria-pressed="true"] {
+          padding-inline: 11px;
           color: var(--b3-theme-primary);
           font-weight: 600;
+        }
+
+        > svg {
+          position: absolute;
+          inset-inline-end: 3px;
+          inline-size: 8px;
+          margin: 0;
+          pointer-events: none;
         }
       }
     }
@@ -495,6 +513,12 @@
       white-space: nowrap;
     }
 
+    [data-management-cell]:not([data-management-cell="front"]) {
+      margin-inline: 3px;
+      justify-content: center;
+      text-align: center;
+    }
+
     @each $column in flag, front, status, due, kind, reps, interval, difficulty, stability, tags {
       [data-management-cell="#{$column}"] {
         grid-column: var(--flashcard-column-#{$column});
@@ -503,12 +527,7 @@
 
     @each $column in reps, interval, difficulty, stability {
       [data-management-cell="#{$column}"] {
-        text-align: end;
         font-variant-numeric: tabular-nums;
-
-        > [data-type="sortColumn"] {
-          flex-direction: row-reverse;
-        }
       }
     }
 
@@ -537,7 +556,6 @@
     .card__manage-row-actions {
       grid-area: 1 / -2 / 2 / -1;
       justify-self: end;
-      background-color: var(--b3-theme-background);
     }
   }
 }

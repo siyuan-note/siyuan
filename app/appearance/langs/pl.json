@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Pokaż odpowiedzi",
+	"flashcardManagementShowAnswerTip": "Pokazuje podsumowania odpowiedzi na liście kart, jeśli karta ma osobną odpowiedź",
 	"flashcardQuickTextCreated": "Utworzono fiszkę",
 	"flashcardMultiLinePoint": "Kluczowy punkt",
 	"flashcardQuickReviewMode": "Tryb powtórki",

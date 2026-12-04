@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "顯示答案",
+	"flashcardManagementShowAnswerTip": "在清單中顯示有獨立答案的卡片的答案摘要",
 	"flashcardQuickTextCreated": "已建立閃卡",
 	"flashcardMultiLinePoint": "複習要點",
 	"flashcardQuickReviewMode": "複習方式",

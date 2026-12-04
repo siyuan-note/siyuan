@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Zobraziť odpovede",
+	"flashcardManagementShowAnswerTip": "Zobrazí súhrny odpovedí v zozname kariet, ak má karta samostatnú odpoveď",
 	"flashcardQuickTextCreated": "Kartička bola vytvorená",
 	"flashcardMultiLinePoint": "Kľúčový bod",
 	"flashcardQuickReviewMode": "Režim opakovania",

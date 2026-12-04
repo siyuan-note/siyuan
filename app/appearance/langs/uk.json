@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Показувати відповіді",
+	"flashcardManagementShowAnswerTip": "Показувати стислий зміст відповідей у списку карток, якщо картка має окрему відповідь",
 	"flashcardQuickTextCreated": "Картку створено",
 	"flashcardMultiLinePoint": "Ключовий пункт",
 	"flashcardQuickReviewMode": "Режим повторення",

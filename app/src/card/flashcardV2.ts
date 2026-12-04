@@ -572,8 +572,8 @@ const managementStateShortcuts = (filters: IFlashcardManagementFilters) => {
         ["reviewState", "relearning", lang.flashcardStateRelearning],
         ["leech", "true", lang.flashcardStateLeech],
         ["editLater", "true", lang.flashcardPendingEdits],
-        ["suspended", "true", lang.flashcardStateSuspended],
         ["buried", "true", lang.flashcardStateBuried],
+        ["suspended", "true", lang.flashcardStateSuspended],
     ] as const;
     const activeFilters = managementStateFilters.filter(key => !!filters[key]);
     return buttons.map(([key, value, label]) => {
@@ -2404,8 +2404,8 @@ ${(["table", "gallery"] as const).map(layout => `<button data-type="managementLa
 ${escapeHtml(sort ? lang[flashcardManagementSortColumns.find(column => column.key === sort.sortBy).label] : lang.sort)}
 <svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg></button>
 </div>
-<button data-type="managementAnswers" type="button" class="b3-button b3-button--outline" aria-pressed="${owner.showAnswer}">
-${escapeHtml(lang.flashcardManagementAnswer)}</button>
+<button data-type="managementAnswers" type="button" class="b3-button${owner.showAnswer ? "" : " b3-button--outline"} b3-button--focus-visible" aria-pressed="${owner.showAnswer}"
+ title="${escapeAttr(lang.flashcardManagementShowAnswerTip)}">${escapeHtml(lang.flashcardManagementShowAnswer)}</button>
 <button data-type="managementRefresh" type="button" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(lang.refresh)}">
 <svg aria-hidden="true"><use xlink:href="#iconRefresh"></use></svg></button>
 </div>
@@ -2533,9 +2533,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
                     button.dataset.type = "managementDeck";
                     button.dataset.deckId = item.id;
                     button.setAttribute("aria-pressed", String(item.id === reviewSetID));
-                    const label = document.createElement("span");
-                    label.textContent = item.name;
-                    button.appendChild(label);
+                    button.innerHTML = `<svg aria-hidden="true"><use xlink:href="#iconDatabase"></use></svg><span>${escapeHtml(item.name)}</span>`;
                     if (item.count !== undefined) {
                         const count = document.createElement("small");
                         count.textContent = item.count.toLocaleString();
@@ -2721,7 +2719,9 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     checkbox.indeterminate = selectedOnPage > 0 && selectedOnPage < cards.length;
                 });
                 list.querySelectorAll<HTMLElement>(".card__v2-managed-card").forEach(row => {
-                    row.toggleAttribute("data-selected", selectedCardIDs.has(row.dataset.id));
+                    const selected = selectedCardIDs.has(row.dataset.id);
+                    row.toggleAttribute("data-selected", selected);
+                    row.querySelector<HTMLInputElement>('[data-type="selectCard"]').checked = selected;
                 });
                 batchMenu.textContent = `${lang.manage} (${selectedOnPage})`;
                 batchMenu.classList.toggle("fn__none", selectedOnPage === 0 && !pending);
@@ -2852,7 +2852,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 const option = (value: string, label: string): IMenu => ({
                     label, click: () => applyBatchAction(value, target),
                 });
-                toggleMenu({target, build: (_menu, session) => {
+                toggleMenu({target, toggle: position ? false : undefined, build: (_menu, session) => {
                     const menu = new Menu();
                     menu.element.classList.add("b3-menu--compact-icons");
                     menu.addItem(option("tags", lang.tag));
@@ -2878,9 +2878,6 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     menu.addItem({label: lang.cancel, click: () => {
                         if (listenerOptions.signal.aborted || isBatchPending()) { return; }
                         selectedCardIDs.clear();
-                        list.querySelectorAll<HTMLInputElement>('[data-type="selectCard"]').forEach(checkbox => {
-                            checkbox.checked = false;
-                        });
                         refreshSelection();
                     }});
                     if (isMobile()) {
@@ -2891,13 +2888,142 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     }
                 }});
             };
+            const openCardMenu = (target: HTMLElement, item: HTMLElement, position?: {x: number; y: number}) => {
+                const card = visibleCards.get(item.dataset.id);
+                if (!card) { return; }
+                toggleMenu({
+                    target,
+                    toggle: position ? false : undefined,
+                    build: (_menu, session) => {
+                        const menu = new Menu();
+                        menu.element.classList.add("b3-menu--compact-icons");
+                        const addAction = (id: string, label: string, action: string, icon: string, description?: string) => {
+                            menu.addItem({
+                                id,
+                                label,
+                                icon,
+                                bind: description ? (element) => {
+                                    element.title = description;
+                                    element.setAttribute("aria-description", description);
+                                } : undefined,
+                                click: () => (item.querySelector(`[data-type="${action}"]`) as HTMLElement)?.click(),
+                            });
+                        };
+                        const addElementAction = (id: string, action: string, icon: string) => {
+                            const actionElement = item.querySelector(`[data-type="${action}"]`) as HTMLElement;
+                            if (actionElement) {
+                                addAction(id, actionElement.getAttribute("aria-label") || "", action, icon);
+                            }
+                        };
+                        if (card.sourceBlockID) {
+                            menu.addItem({label: lang.flashcardSourcePreview, icon: "iconFile", click: () => showSourcePreview(card)});
+                        }
+                        addAction("flashcardV2Preview", lang.flashcardPreview, "previewFull", "iconPreview");
+                        menu.addItem({
+                            id: "flashcardV2InspectTemplate",
+                            label: lang.flashcardInspectTemplate,
+                            icon: "iconCode",
+                            click: () => openFlashcardV2Template(card.card.id),
+                        });
+                        if (card.sourceType === "ordered") {
+                            menu.addItem({
+                                id: "flashcardV2ReorderSteps",
+                                label: lang.flashcardReorderSteps,
+                                icon: "iconSort",
+                                click: () => openFlashcardV2Ordered(card.card.sourceID, reloadPage, () => dialog.element.isConnected),
+                            });
+                        }
+                        if (card.sourceBlockID) {
+                            menu.addItem({
+                                id: "flashcardV2EditCard",
+                                icon: "iconEdit",
+                                label: window.siyuan.languages.edit,
+                                click: () => openFlashcardV2SourceEditor(window.siyuan.ws.app, card.sourceBlockID, reloadPage),
+                            });
+                        }
+                        menu.addItem({
+                            id: "flashcardV2EditLater",
+                            icon: "iconEdit",
+                            label: window.siyuan.languages.flashcardEditLater,
+                            click: () => {
+                                void openFlashcardV2EditLater(card.card.id, reloadPage, () => dialog.element.isConnected);
+                            },
+                        });
+                        menu.addItem({
+                            label: window.siyuan.languages.statistics,
+                            icon: "iconChartColumnIncreasing",
+                            click: () => openFlashcardV2Statistics("", {version: 1, root: {
+                                operator: "predicate", field: "cardID", comparator: "equal", value: card.card.id,
+                            }}),
+                        });
+                        menu.addSeparator();
+                        addElementAction("flashcardV2Direction", "direction", "iconBoth");
+                        addElementAction("flashcardV2Preset", "preset", "iconSettings");
+                        addAction("flashcardV2Priority", lang.flashcardPriority, "priority", "iconUp");
+                        addElementAction("flashcardV2Tags", "tags", "iconTag");
+                        const suspended = card.reviewState.suspended;
+                        addAction("flashcardV2Suspend", suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend,
+                            "suspend", suspended ? "iconPlay" : "iconPause", suspended ? undefined : lang.flashcardReviewSuspendTip);
+                        const buried = (card.reviewState.buriedUntil || 0) > Date.now();
+                        addAction("flashcardV2Bury", buried ? lang.flashcardUnbury : lang.flashcardReviewBury, "bury", "iconClock",
+                            buried ? lang.flashcardReviewUnburyTip : lang.flashcardReviewBuryTip);
+                        addElementAction("flashcardV2Due", "due", "iconCalendar");
+                        menu.addItem({
+                            id: "flashcardV2Flag",
+                            icon: "iconFlag",
+                            label: window.siyuan.languages.flashcardFlag,
+                            submenu: flashcardV2FlagMenuItems(card.card.flag, flagDefinitions, (flag) => {
+                                fetchPost("/api/flashcard/manageCards", {
+                                    operationID: genUUID(), cardIDs: [card.card.id], action: "setFlag", flag,
+                                    changedAt: Date.now(),
+                                }, reloadPage);
+                            }),
+                        });
+                        addElementAction("flashcardV2History", "history", "iconHistory");
+                        addElementAction("flashcardV2SourceHistory", "sourceHistory", "iconHistory");
+                        menu.addItem({
+                            id: "flashcardV2DocumentHistory",
+                            label: window.siyuan.languages.fileHistory,
+                            icon: "iconHistory",
+                            click: () => { void openFlashcardV2DocumentHistory(card.sourceRootID || card.sourceBlockID); },
+                        });
+                        if (reviewSetID) {
+                            addElementAction("flashcardV2Exclude", "exclude", "iconClose");
+                        } else {
+                            addAction("flashcardV2Membership", lang.flashcardReviewSet, "membership", "iconDatabase");
+                        }
+                        addElementAction("flashcardV2Reset", "reset", "iconUndo");
+                        if (card.sourceStatus !== "deleted") {
+                            menu.addItem({icon: "iconTrashcan", label: window.siyuan.languages.flashcardRemoveSource,
+                                click: () => { void confirmFlashcardSourceRemoval(card.card.sourceID, reloadPage, listenerOptions.signal); }});
+                        }
+                        if (isMobile()) {
+                            session.show(() => menu.fullscreen());
+                        } else {
+                            const rect = target.getBoundingClientRect();
+                            session.show(() => menu.open(position || {x: rect.left, y: rect.bottom}));
+                        }
+                    },
+                });
+            };
             management.addEventListener("contextmenu", (event) => {
                 const row = (event.target as Element).closest<HTMLElement>(".card__v2-managed-card");
-                if (isMobile() || !row || !selectedCardIDs.has(row.dataset.id) || isBatchPending()) { return; }
+                if (isMobile() || !row || isBatchPending()) { return; }
+                const more = row.querySelector<HTMLButtonElement>('[data-type="more"]');
+                if (!more) { return; }
                 event.preventDefault();
                 event.stopPropagation();
-                const button = dialog.element.querySelector<HTMLButtonElement>('[data-type="batchMenu"]');
-                openBatchMenu(button, {x: event.clientX, y: event.clientY});
+                const position = {x: event.clientX, y: event.clientY};
+                if (selectedCardIDs.has(row.dataset.id) && selectedCardIDs.size > 1) {
+                    openBatchMenu(management.querySelector<HTMLButtonElement>('[data-type="batchMenu"]'), position);
+                    return;
+                }
+                if (!selectedCardIDs.has(row.dataset.id)) {
+                    selectedCardIDs.clear();
+                    selectedCardIDs.add(row.dataset.id);
+                    refreshSelection();
+                }
+                openCardMenu(more, row, position);
             }, listenerOptions);
             management.addEventListener("keydown", (event) => {
                 if (event.isComposing) { return; }
@@ -2917,7 +3043,6 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         list.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"] [data-type=preview]`)?.focus();
                     } else {
                         selectedCardIDs.clear();
-                        list.querySelectorAll<HTMLInputElement>("[data-type=selectCard]").forEach(checkbox => checkbox.checked = false);
                         refreshSelection();
                     }
                 }
@@ -2982,6 +3107,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     owner.showAnswer = !owner.showAnswer;
                     management.dataset.answerVisible = String(owner.showAnswer);
                     target.setAttribute("aria-pressed", String(owner.showAnswer));
+                    target.classList.toggle("b3-button--outline", !owner.showAnswer);
                     saveLayout({managementShowAnswer: owner.showAnswer});
                     return;
                 }
@@ -3200,9 +3326,6 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                             selectedCardIDs.delete(card.card.id);
                         }
                     });
-                    list.querySelectorAll<HTMLInputElement>('[data-type="selectCard"]').forEach(checkbox => {
-                        checkbox.checked = checked;
-                    });
                     refreshSelection();
                     return;
                 }
@@ -3251,113 +3374,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (type === "more") {
-                    const card = cards.find((result) => result.card.id === item.dataset.id);
-                    if (!card) {
-                        return;
-                    }
-                    toggleMenu({
-                        target: target,
-                        build: (_menu, session) => {
-                            const menu = new Menu();
-                            menu.element.classList.add("b3-menu--compact-icons");
-                            const addAction = (id: string, label: string, action: string) => {
-                                menu.addItem({
-                                    id,
-                                    label,
-                                    click: () => (item.querySelector(`[data-type="${action}"]`) as HTMLElement)?.click(),
-                                });
-                            };
-                            const addElementAction = (id: string, action: string) => {
-                                const actionElement = item.querySelector(`[data-type="${action}"]`) as HTMLElement;
-                                if (actionElement) {
-                                    addAction(id, actionElement.getAttribute("aria-label") || "", action);
-                                }
-                            };
-                            if (card.sourceBlockID) {
-                                menu.addItem({label: lang.flashcardSourcePreview, icon: "iconFile", click: () => showSourcePreview(card)});
-                            }
-                            addAction("flashcardV2Preview", window.siyuan.languages.flashcardPreview, "previewFull");
-                            menu.addItem({
-                                id: "flashcardV2InspectTemplate",
-                                label: window.siyuan.languages.flashcardInspectTemplate,
-                                click: () => openFlashcardV2Template(card.card.id),
-                            });
-                            if (card.sourceType === "ordered") {
-                                menu.addItem({
-                                    id: "flashcardV2ReorderSteps",
-                                    label: window.siyuan.languages.flashcardReorderSteps,
-                                    click: () => openFlashcardV2Ordered(card.card.sourceID, reloadPage, () => dialog.element.isConnected),
-                                });
-                            }
-                            if (card.sourceBlockID) {
-                                menu.addItem({
-                                    id: "flashcardV2EditCard",
-                                    icon: "iconEdit",
-                                    label: window.siyuan.languages.edit,
-                                    click: () => openFlashcardV2SourceEditor(window.siyuan.ws.app, card.sourceBlockID, reloadPage),
-                                });
-                            }
-                            menu.addItem({
-                                id: "flashcardV2EditLater",
-                                icon: "iconEdit",
-                                label: window.siyuan.languages.flashcardEditLater,
-                                click: () => {
-                                    void openFlashcardV2EditLater(card.card.id, reloadPage, () => dialog.element.isConnected);
-                                },
-                            });
-                            menu.addItem({
-                                label: window.siyuan.languages.statistics,
-                                icon: "iconChartColumnIncreasing",
-                                click: () => openFlashcardV2Statistics("", {version: 1, root: {
-                                    operator: "predicate", field: "cardID", comparator: "equal", value: card.card.id,
-                                }}),
-                            });
-                            menu.addSeparator();
-                            addElementAction("flashcardV2Direction", "direction");
-                            addElementAction("flashcardV2Preset", "preset");
-                            addAction("flashcardV2Priority", window.siyuan.languages.flashcardPriority, "priority");
-                            addElementAction("flashcardV2Tags", "tags");
-                            addElementAction("flashcardV2Suspend", "suspend");
-                            addAction("flashcardV2Bury", (card.reviewState.buriedUntil || 0) > Date.now() ?
-                                window.siyuan.languages.flashcardUnbury : window.siyuan.languages.flashcardBury, "bury");
-                            addElementAction("flashcardV2Due", "due");
-                            menu.addItem({
-                                id: "flashcardV2Flag",
-                                icon: "iconFlag",
-                                label: window.siyuan.languages.flashcardFlag,
-                                submenu: flashcardV2FlagMenuItems(card.card.flag, flagDefinitions, (flag) => {
-                                    fetchPost("/api/flashcard/manageCards", {
-                                        operationID: genUUID(), cardIDs: [card.card.id], action: "setFlag", flag,
-                                        changedAt: Date.now(),
-                                    }, reloadPage);
-                                }),
-                            });
-                            addElementAction("flashcardV2History", "history");
-                            addElementAction("flashcardV2SourceHistory", "sourceHistory");
-                            menu.addItem({
-                                id: "flashcardV2DocumentHistory",
-                                label: window.siyuan.languages.fileHistory,
-                                icon: "iconHistory",
-                                click: () => { void openFlashcardV2DocumentHistory(card.sourceRootID || card.sourceBlockID); },
-                            });
-                            if (reviewSetID) {
-                                addElementAction("flashcardV2Exclude", "exclude");
-                            } else {
-                                addAction("flashcardV2Membership", window.siyuan.languages.flashcardReviewSet, "membership");
-                            }
-                            addElementAction("flashcardV2Reset", "reset");
-                            if (card.sourceStatus !== "deleted") {
-                                menu.addItem({icon: "iconTrashcan", label: window.siyuan.languages.flashcardRemoveSource,
-                                    click: () => { void confirmFlashcardSourceRemoval(card.card.sourceID, reloadPage, listenerOptions.signal); }});
-                            }
-                            if (isMobile()) {
-                                session.show(() => menu.fullscreen());
-                            } else {
-                                const rect = target.getBoundingClientRect();
-                                session.show(() => menu.open({x: rect.left, y: rect.bottom}));
-                            }
-                        },
-                    });
+                    openCardMenu(target, item);
                     return;
                 }
                 if (type === "selectCard") {

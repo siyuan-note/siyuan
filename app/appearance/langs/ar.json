@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "عرض الإجابات",
+	"flashcardManagementShowAnswerTip": "عرض ملخّصات الإجابات في قائمة البطاقات عند توفّر إجابة منفصلة",
 	"flashcardQuickTextCreated": "أُنشئت بطاقة المراجعة",
 	"flashcardMultiLinePoint": "نقطة رئيسية",
 	"flashcardQuickReviewMode": "طريقة المراجعة",

@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Tampilkan jawaban",
+	"flashcardManagementShowAnswerTip": "Tampilkan ringkasan jawaban pada daftar kartu yang memiliki jawaban terpisah",
 	"flashcardQuickTextCreated": "Kartu belajar dibuat",
 	"flashcardMultiLinePoint": "Poin utama",
 	"flashcardQuickReviewMode": "Mode tinjauan",

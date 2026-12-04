@@ -24,14 +24,15 @@ export interface IFlashcardManagementColumnLayout {
     width?: number;
 }
 
-const clampWidth = (width: number) => Math.min(640, Math.max(40, Math.round(width)));
+const clampWidth = (column: TColumn, width: number) =>
+    Math.min(640, Math.max("flexible" in column ? column.min : 40, Math.round(width)));
 
 export const normalizeFlashcardManagementColumns = (value: unknown): IFlashcardManagementColumnLayout[] => {
     const columns = new Map<TColumnKey, IFlashcardManagementColumnLayout>();
     for (const item of Array.isArray(value) ? value : []) {
         const column = item && flashcardManagementColumns.find(({key}) => key === item.key);
         if (column && !columns.has(column.key)) {
-            columns.set(column.key, {key: column.key, width: Number.isFinite(item.width) ? clampWidth(item.width) : undefined});
+            columns.set(column.key, {key: column.key, width: Number.isFinite(item.width) ? clampWidth(column, item.width) : undefined});
         }
     }
     flashcardManagementColumns.forEach(({key}) => {
@@ -93,6 +94,7 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
     header.querySelectorAll<HTMLButtonElement>("[data-resize-column]").forEach(handle => {
         const cell = find(handle);
         const column = columns.find(item => item.key === cell.dataset.managementColumn);
+        const definition = definitions.get(column.key);
         let pointer: {id: number; start: number; width: number; previous: number};
         handle.addEventListener("pointerdown", event => {
             if (event.button !== 0 || pointer) { return; }
@@ -102,7 +104,7 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
         }, options);
         handle.addEventListener("pointermove", event => {
             if (event.pointerId !== pointer?.id) { return; }
-            column.width = clampWidth(pointer.width + (event.clientX - pointer.start) * direction());
+            column.width = clampWidth(definition, pointer.width + (event.clientX - pointer.start) * direction());
             refresh();
         }, options);
         handle.addEventListener("pointerup", event => {
@@ -126,7 +128,7 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
                 move(cell, sibling instanceof HTMLElement && sibling.hasAttribute("data-management-column") ? sibling : undefined);
                 handle.focus();
             } else {
-                column.width = clampWidth(cell.offsetWidth + step * direction() * 8);
+                column.width = clampWidth(definition, cell.offsetWidth + step * direction() * 8);
                 refresh();
                 save();
             }
@@ -158,7 +160,7 @@ export const renderFlashcardManagementTagTree = (tags: {id: string; name: string
     const render = (nodes: typeof tags): string => nodes.map(({id, name}) => {
         if (rendered.has(id)) { return ""; }
         rendered.add(id);
-        const button = `<button type="button" class="b3-button b3-button--text card__manage-tag" data-type="managementTagChoice" data-tag-id="${escapeAttr(id)}" aria-pressed="${active.has(id)}" title="${escapeAttr(name)}"><span>${escapeHtml(name)}</span><small data-sidebar-count="tag:${escapeAttr(id)}"></small></button>`;
+        const button = `<button type="button" class="b3-button b3-button--text card__manage-tag" data-type="managementTagChoice" data-tag-id="${escapeAttr(id)}" aria-pressed="${active.has(id)}" title="${escapeAttr(name)}"><svg aria-hidden="true"><use xlink:href="#iconTag"></use></svg><span>${escapeHtml(name)}</span><small data-sidebar-count="tag:${escapeAttr(id)}"></small></button>`;
         const nested = render(children.get(id) ?? []);
         return nested ? `<li class="card__manage-tag-branch">${button}<details data-management-tag="${escapeAttr(id)}"${expanded.has(id) || ancestors.has(id) ? " open" : ""}><summary aria-label="${escapeAttr(name)}"></summary><ul>${nested}</ul></details></li>` : `<li>${button}</li>`;
     }).join("");

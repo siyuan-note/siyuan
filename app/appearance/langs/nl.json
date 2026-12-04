@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Antwoorden tonen",
+	"flashcardManagementShowAnswerTip": "Toon samenvattingen van antwoorden in de kaartlijst als een kaart een afzonderlijk antwoord heeft",
 	"flashcardQuickTextCreated": "Flitskaart gemaakt",
 	"flashcardMultiLinePoint": "Kernpunt",
 	"flashcardQuickReviewMode": "Herhaalmodus",

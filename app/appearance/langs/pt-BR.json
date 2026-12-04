@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Mostrar respostas",
+	"flashcardManagementShowAnswerTip": "Mostra resumos das respostas na lista de cartões quando há uma resposta separada",
 	"flashcardQuickTextCreated": "Cartão de estudo criado",
 	"flashcardMultiLinePoint": "Ponto-chave",
 	"flashcardQuickReviewMode": "Modo de revisão",

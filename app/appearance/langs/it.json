@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Mostra risposte",
+	"flashcardManagementShowAnswerTip": "Mostra un riepilogo delle risposte nell’elenco delle schede quando hanno una risposta separata",
 	"flashcardQuickTextCreated": "Scheda di ripasso creata",
 	"flashcardMultiLinePoint": "Punto chiave",
 	"flashcardQuickReviewMode": "Modalità di ripasso",

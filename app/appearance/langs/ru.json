@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Показывать ответы",
+	"flashcardManagementShowAnswerTip": "Показывать краткое содержимое ответов в списке карточек, если у карточки есть отдельный ответ",
 	"flashcardQuickTextCreated": "Карточка создана",
 	"flashcardMultiLinePoint": "Ключевой пункт",
 	"flashcardQuickReviewMode": "Способ повторения",

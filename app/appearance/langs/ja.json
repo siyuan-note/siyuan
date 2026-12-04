@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "解答を表示",
+	"flashcardManagementShowAnswerTip": "解答が独立しているカードの解答の概要を一覧に表示します",
 	"flashcardQuickTextCreated": "フラッシュカードを作成しました",
 	"flashcardMultiLinePoint": "要点",
 	"flashcardQuickReviewMode": "復習方法",

@@ -352,7 +352,7 @@ test("status and flag filters keep their counts visible across sidebar layouts",
     assert.deepEqual(JSON.parse(result.trim()), [
         ["全部", "", "", "false"], ["新卡", "reviewState", "new", "false"], ["旧卡", "reviewState", "review", "true"],
         ["学习", "reviewState", "learning", "false"], ["重学", "reviewState", "relearning", "false"], ["疑难", "leech", "true", "false"],
-        ["待编辑", "editLater", "true", "false"], ["已暂停", "suspended", "true", "true"], ["已搁置", "buried", "true", "false"],
+        ["待编辑", "editLater", "true", "false"], ["已搁置", "buried", "true", "false"], ["已暂停", "suspended", "true", "true"],
     ]);
 });
 
@@ -551,6 +551,8 @@ test("column settings restore known keys, clamp widths, and retain new columns",
     assert.deepEqual(columns.slice(0, 3), [{key: "tags", width: 640}, {key: "flag", width: 40},
         {key: "front", width: undefined}]);
     assert.deepEqual(new Set(columns.map(({key}) => key)), new Set(flashcardManagementColumns.map(({key}) => key)));
+    assert.deepEqual(normalizeFlashcardManagementColumns([{key: "front", width: 40}])[0], {key: "front", width: 220});
+    assert.deepEqual(normalizeFlashcardManagementColumns([{key: "front", width: 350}])[0], {key: "front", width: 350});
 });
 
 test("tag tree opens selected ancestors and includes orphaned or cyclic legacy tags once", () => {
@@ -561,9 +563,54 @@ test("tag tree opens selected ancestors and includes orphaned or cyclic legacy t
     ], ["child"], new Set(), "Tags");
     assert.match(html, /data-management-tag="parent" open[\s\S]*data-management-tag="middle" open/);
     assert.match(html, /data-tag-id="child" aria-pressed="true"/);
+    assert.match(html, /xlink:href="#iconTag"/);
     for (const id of ["parent", "middle", "child", "missing", "a", "b"]) {
         assert.equal(html.split('data-tag-id="' + id + '"').length, 2);
     }
+});
+
+test("desktop right click opens the card or batch menu and keeps checked rows in sync", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const selection = source.slice(source.indexOf("const refreshSelection ="),
+        source.indexOf("owner.refreshBatch ="));
+    const contextMenu = source.slice(source.indexOf('management.addEventListener("contextmenu"'),
+        source.indexOf('management.addEventListener("keydown"'));
+    const script = transpileModule(selection + contextMenu + "return refreshSelection;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    const output = await runBrowserCase(async data => {
+        const management = document.body.appendChild(document.createElement("div"));
+        management.innerHTML = '<button data-type="batchMenu"></button><ul><li><input type="checkbox" data-type="selectPage"></li>' +
+            ["a", "b", "c"].map(id => '<li class="card__v2-managed-card" data-id="' + id +
+                '"><input type="checkbox" data-type="selectCard"><button data-type="more"></button></li>').join("") + "</ul>";
+        const list = management.querySelector("ul");
+        const cards = Array.from(list.querySelectorAll<HTMLElement>("[data-id]"));
+        const selectedCardIDs = new Set(["a", "b"]);
+        const opened: string[] = [];
+        const open = (menu: string, position: {x: number; y: number}) => opened.push([menu, position.x, position.y].join(":"));
+        const refresh = new Function("management", "list", "cards", "selectedCardIDs", "dialog", "lang",
+            "isMobile", "isBatchPending", "openBatchMenu", "openCardMenu", "listenerOptions", data.script)(
+            management, list, cards, selectedCardIDs, {element: management}, {manage: "Manage"},
+            () => false, () => false, (_target: HTMLElement, position: {x: number; y: number}) => open("batch", position),
+            (_target: HTMLElement, row: HTMLElement, position: {x: number; y: number}) => open(row.dataset.id, position), {});
+        refresh();
+        for (const index of [0, 2, 2]) {
+            const card = cards[index];
+            card.querySelector("button").dispatchEvent(new MouseEvent("contextmenu", {
+                bubbles: true, cancelable: true, clientX: 42, clientY: 70,
+            }));
+        }
+        const selected = cards.filter(card => card.hasAttribute("data-selected")).map(card => card.dataset.id);
+        const checked = cards.filter(card => card.querySelector("input").checked).map(card => card.dataset.id);
+        const page = list.querySelector<HTMLInputElement>("[data-type=selectPage]");
+        return JSON.stringify({opened, selected, checked, page: page.indeterminate,
+            toolbar: management.querySelector("[data-type=batchMenu]").textContent});
+    }, {script});
+    assert.deepEqual(JSON.parse(output), {
+        opened: ["batch:42:70", "c:42:70", "c:42:70"], selected: ["c"], checked: ["c"], page: true, toolbar: "Manage (1)",
+    });
 });
 
 test("management gallery reserves its footer and the table keeps status badges in their column", {
@@ -629,6 +676,26 @@ test("management gallery reserves its footer and the table keeps status badges i
             if (badge.getBoundingClientRect().right > due.left) { throw new Error("Status extends into the due date"); }
         }
         const header = management.querySelector(".card__v2-managed-header");
+        const captionMiddle = (selector: string) => {
+            const bounds = header.querySelector(selector).getBoundingClientRect();
+            return (bounds.top + bounds.bottom) / 2;
+        };
+        if (Math.abs(captionMiddle('[data-management-cell="front"] > span') -
+            captionMiddle('[data-sort-key="reps"] > span')) > 1) {
+            throw new Error("Sortable and plain header captions are not vertically aligned");
+        }
+        if (getComputedStyle(row.querySelector(".card__manage-row-actions")).backgroundColor !== "rgba(0, 0, 0, 0)") {
+            throw new Error("Row actions obscure the row background");
+        }
+        const emptyAnswer = management.querySelector('[data-id="image"] [data-card-back]');
+        management.dataset.answerVisible = "true";
+        if (!bounds("[data-card-back]").height || emptyAnswer.getBoundingClientRect().height) {
+            throw new Error("Only cards with answer summaries should display an answer");
+        }
+        management.dataset.answerVisible = "false";
+        if (bounds("[data-card-back]").height || emptyAnswer.getBoundingClientRect().height) {
+            throw new Error("The answer switch did not hide the summary");
+        }
         for (const key of ["kind", "due", "reps", "interval", "difficulty", "stability"]) {
             const selector = '[data-management-cell="' + key + '"]';
             const cell = bounds(selector);
@@ -637,15 +704,16 @@ test("management gallery reserves its footer and the table keeps status badges i
                 throw new Error("Header and data cell do not align for " + key);
             }
         }
-        const edge = (node: Node) => {
+        const center = (node: Node) => {
             const range = document.createRange();
             range.selectNodeContents(node);
-            return range.getBoundingClientRect().right;
+            const rect = range.getBoundingClientRect();
+            return (rect.left + rect.right) / 2;
         };
         const reps = header.querySelector('[data-sort-key="reps"] > span');
         const value = row.querySelector('[data-management-cell="reps"]').firstChild;
-        if (reps.scrollWidth > reps.clientWidth || Math.abs(edge(reps) - edge(value)) > 1) {
-            throw new Error(`Misaligned numeric header: label ${edge(reps)}, value ${edge(value)}, width ${reps.clientWidth}/${reps.scrollWidth}`);
+        if (reps.scrollWidth > reps.clientWidth || Math.abs(center(reps) - center(value)) > 1) {
+            throw new Error(`Misaligned numeric header: label ${center(reps)}, value ${center(value)}, width ${reps.clientWidth}/${reps.scrollWidth}`);
         }
         return "Layout verified";
     }, {header, rows, mobileCSS: styles("mobile")}, styles("base"));

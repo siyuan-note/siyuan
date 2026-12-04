@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "הצגת תשובות",
+	"flashcardManagementShowAnswerTip": "הצגת תקצירי תשובות ברשימת הכרטיסים כאשר לכרטיס יש תשובה נפרדת",
 	"flashcardQuickTextCreated": "כרטיסיית לימוד נוצרה",
 	"flashcardMultiLinePoint": "נקודה מרכזית",
 	"flashcardQuickReviewMode": "מצב חזרה",

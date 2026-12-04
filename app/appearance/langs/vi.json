@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Hiện câu trả lời",
+	"flashcardManagementShowAnswerTip": "Hiện phần tóm tắt câu trả lời trong danh sách thẻ khi thẻ có câu trả lời riêng",
 	"flashcardQuickTextCreated": "Đã tạo thẻ ghi nhớ",
 	"flashcardMultiLinePoint": "Ý chính",
 	"flashcardQuickReviewMode": "Chế độ ôn tập",

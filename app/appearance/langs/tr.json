@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Yanıtları göster",
+	"flashcardManagementShowAnswerTip": "Ayrı yanıtı olan kartların yanıt özetlerini kart listesinde göster",
 	"flashcardQuickTextCreated": "Bilgi kartı oluşturuldu",
 	"flashcardMultiLinePoint": "Kilit nokta",
 	"flashcardQuickReviewMode": "Tekrar modu",

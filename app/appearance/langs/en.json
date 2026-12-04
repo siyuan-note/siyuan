@@ -1,4 +1,6 @@
 {
+	"flashcardManagementShowAnswer": "Show answers",
+	"flashcardManagementShowAnswerTip": "Show answer summaries in the card list when a card has a separate answer",
 	"flashcardQuickTextCreated": "Flashcard created",
 	"flashcardMultiLinePoint": "Key point",
 	"flashcardQuickReviewMode": "Review mode",

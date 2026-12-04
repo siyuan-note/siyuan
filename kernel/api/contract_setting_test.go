@@ -350,6 +350,13 @@ func compareSettingPayload[Source, Data any](t *testing.T, route string, convert
 		if populate {
 			fillSettingPayload(reflect.ValueOf(source).Elem())
 		}
+		if editor, ok := any(source).(*conf.Editor); ok {
+			// 编辑器响应要求合法的确认模式；分别覆盖默认值和非默认值。
+			editor.LocalFileOpenConfirmation = conf.NewEditor().LocalFileOpenConfirmation
+			if populate {
+				editor.LocalFileOpenConfirmation = "risky-or-unknown"
+			}
+		}
 		before, err := json.Marshal(source)
 		if err != nil {
 			t.Fatal(err)

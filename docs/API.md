@@ -1430,7 +1430,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
   ```
 
 * Determinism: The returned Kramdown canonicalizes block-level IAL attribute ordering; the order remains stable while the block content and attributes are unchanged
-* Kramdown returned to publish readers omits block and inline memo content in both `md` and `textmark` modes
+* Kramdown returned to publish readers omits inaccessible descendant blocks and block and inline memo content in both `md` and `textmark` modes
 
 ### Get child blocks
 

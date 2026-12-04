@@ -290,21 +290,28 @@ func (access *BlockDOMPublishAccess) filterRenderNodes(nodes []*ast.Node) []*ast
 		if !access.allowsID(node.ID) {
 			continue
 		}
-		var denied []*ast.Node
-		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if entering && n.IsBlock() && !access.allowsID(n.ID) {
-				denied = append(denied, n)
-				return ast.WalkSkipChildren
-			}
-			return ast.WalkContinue
-		})
-		for _, n := range denied {
-			n.Unlink()
-		}
+		access.removeDeniedDescendants(node)
 		ret = append(ret, node)
 	}
 	clearPublishDOMMemos(ret...)
 	return ret
+}
+
+func (access *BlockDOMPublishAccess) removeDeniedDescendants(node *ast.Node) {
+	var denied []*ast.Node
+	ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if entering && n != node && n.IsBlock() && !access.allowsID(n.ID) {
+			denied = append(denied, n)
+			return ast.WalkSkipChildren
+		}
+		return ast.WalkContinue
+	})
+	for _, n := range denied {
+		if ial := n.Next; ial != nil && ial.Type == ast.NodeKramdownBlockIAL {
+			ial.Unlink()
+		}
+		n.Unlink()
+	}
 }
 
 func renderCleanBlockDOM(node *ast.Node, luteEngine *lute.Lute, visibleOnly bool, access *BlockDOMPublishAccess) string {

@@ -88,6 +88,8 @@ func TestContractBlockPublishResponses(t *testing.T) {
 		protectedID   = "20261117000006-gatedoc"
 		protectedP    = "20261117000007-gatepar"
 		embedID       = "20261117000008-statemb"
+		disabledChild = "20261117000009-limpara"
+		childText     = "private paragraph"
 		password      = "document password"
 		publicAnchor  = "Visible Topic"
 		privateAnchor = "Restricted Topic"
@@ -118,6 +120,9 @@ func TestContractBlockPublishResponses(t *testing.T) {
 			embed.AppendChild(&ast.Node{Type: ast.NodeBlockQueryEmbedScript,
 				Tokens: []byte(fmt.Sprintf("SELECT * FROM blocks WHERE id = '%s'", deniedParaID))})
 			tree.Root.AppendChild(embed)
+			child := treenode.NewParagraph(disabledChild)
+			child.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(childText)})
+			tree.Root.AppendChild(child)
 		}
 		if _, err := filesys.WriteTree(tree); err != nil {
 			t.Fatalf("write tree %s: %v", docID, err)
@@ -140,6 +145,7 @@ func TestContractBlockPublishResponses(t *testing.T) {
 		{ID: publicDocID, Visible: true},
 		{ID: deniedDocID, Visible: true, Disable: true},
 		{ID: protectedID, Visible: true, Password: password},
+		{ID: disabledChild, Visible: true, Disable: true},
 	}); err != nil {
 		t.Fatalf("set publish access: %v", err)
 	}
@@ -175,6 +181,40 @@ func TestContractBlockPublishResponses(t *testing.T) {
 	batchBody := func(id string) string { return fmt.Sprintf(`{"ids":[%q]}`, id) }
 	kramdownBody := func(id string) string { return fmt.Sprintf(`{"id":%q,"mode":"md"}`, id) }
 	kramdownsBody := func(id string) string { return fmt.Sprintf(`{"ids":[%q],"mode":"md"}`, id) }
+	for _, mode := range []string{"md", "textmark"} {
+		t.Run("Kramdown descendants/"+mode, func(t *testing.T) {
+			for _, batch := range []bool{false, true} {
+				path, handler := "/api/block/getBlockKramdown", getBlockKramdown
+				body := fmt.Sprintf(`{"id":%q,"mode":%q}`, publicDocID, mode)
+				if batch {
+					path, handler = "/api/block/getBlockKramdowns", getBlockKramdowns
+					body = fmt.Sprintf(`{"ids":[%q,%q],"mode":%q}`, publicDocID, disabledChild, mode)
+				}
+				for _, role := range []model.Role{model.RoleReader, model.RoleAdministrator} {
+					response := post(role, path, body, handler)
+					data, ok := response["data"].(map[string]any)
+					if response["code"] != float64(0) || !ok {
+						t.Fatalf("%s, role %v: %v", path, role, response)
+					}
+					key := "kramdown"
+					if batch {
+						key = publicDocID
+					}
+					content, _ := data[key].(string)
+					if !strings.Contains(content, publicAnchor) {
+						t.Fatalf("%s, role %v lost visible content: %q", path, role, content)
+					}
+					admin := role == model.RoleAdministrator
+					if strings.Contains(content, childText) != admin || strings.Contains(content, disabledChild) != admin {
+						t.Fatalf("%s, role %v returned unexpected descendant content: %q", path, role, content)
+					}
+					if _, present := data[disabledChild]; batch && present != admin {
+						t.Fatalf("%s, role %v returned unexpected descendant key: %v", path, role, data)
+					}
+				}
+			}
+		})
+	}
 
 	type endpoint struct {
 		name        string

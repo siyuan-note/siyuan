@@ -672,7 +672,10 @@ func NewBlockDOMPublishAccess(c *gin.Context, boxID string) *BlockDOMPublishAcce
 	if !IsReadOnlyRoleContext(c) {
 		return nil
 	}
-	publishAccess := GetPublishAccess()
+	return newBlockDOMPublishAccess(c, boxID, GetPublishAccess())
+}
+
+func newBlockDOMPublishAccess(c *gin.Context, boxID string, publishAccess PublishAccess) *BlockDOMPublishAccess {
 	disabled := filterDisablePublishAccess(publishAccess)
 	return &BlockDOMPublishAccess{
 		allowsRoot: func(id string) bool {
@@ -1421,9 +1424,10 @@ func FilterAttributeViewBacklinksByPublishAccess(c *gin.Context, publishAccess P
 
 	publishInvisible := GetInvisiblePublishAccess(publishAccess)
 	publishDisable := GetDisablePublishAccess(publishAccess)
+	allowsBlock := newPublishBlockContentFilter(c, publishAccess)
 	accessibleTargetAvIDs := map[string]bool{}
 	checkedTargetAvIDs := map[string]bool{}
-	cachedBlockTrees := map[string]map[string]*treenode.BlockTree{}
+	accessibleSourceMirrors := map[string][]*treenode.BlockTree{}
 	for _, backlink := range backlinks.Items {
 		var relations []*AttributeViewBacklinkRelation
 		for _, relation := range backlink.Relations {
@@ -1431,7 +1435,7 @@ func FilterAttributeViewBacklinksByPublishAccess(c *gin.Context, publishAccess P
 				checkedTargetAvIDs[relation.TargetAvID] = true
 				for _, bt := range treenode.GetBlockTrees(treenode.GetMirrorAttrViewBlockIDs(relation.TargetAvID)) {
 					passwordID, password := GetPathPasswordByPublishAccess(bt.BoxID, bt.Path, publishAccess)
-					if ("" == password || CheckPublishAuthCookie(c, passwordID, password)) &&
+					if allowsBlock(bt.ID) && ("" == password || CheckPublishAuthCookie(c, passwordID, password)) &&
 						CheckPathAccessableByPublishIgnore(bt.BoxID, bt.Path, publishInvisible) &&
 						CheckPathAccessableByPublishIgnore(bt.BoxID, bt.Path, publishDisable) {
 						accessibleTargetAvIDs[relation.TargetAvID] = true
@@ -1446,35 +1450,27 @@ func FilterAttributeViewBacklinksByPublishAccess(c *gin.Context, publishAccess P
 		if 1 > len(relations) {
 			continue
 		}
-		backlink.Relations = relations
-
-		databaseAccessible := false
-		blockTrees := cachedBlockTrees[backlink.AvID]
-		if nil == blockTrees {
-			blockTrees = treenode.GetBlockTrees(backlink.BlockIDs)
-			cachedBlockTrees[backlink.AvID] = blockTrees
-		}
-		for _, blockID := range backlink.BlockIDs {
-			bt := blockTrees[blockID]
-			if nil == bt {
-				continue
+		mirrors, checked := accessibleSourceMirrors[backlink.AvID]
+		if !checked {
+			blockTrees := treenode.GetBlockTrees(backlink.BlockIDs)
+			for _, blockID := range backlink.BlockIDs {
+				bt := blockTrees[blockID]
+				if !allowsBlock(blockID) || !CheckBlockTreeDiscoverableByPublishAccess(publishAccess, bt) {
+					continue
+				}
+				passwordID, password := GetPathPasswordByPublishAccess(bt.BoxID, bt.Path, publishAccess)
+				if password == "" || CheckPublishAuthCookie(c, passwordID, password) {
+					mirrors = append(mirrors, bt)
+				}
 			}
-			passwordID, password := GetPathPasswordByPublishAccess(bt.BoxID, bt.Path, publishAccess)
-			if ("" == password || CheckPublishAuthCookie(c, passwordID, password)) &&
-				CheckBlockTreeDiscoverableByPublishAccess(publishAccess, bt) {
-				databaseAccessible = true
-				backlink.DatabaseBlockID = bt.ID
-				backlink.BoxID = bt.BoxID
-				backlink.DatabasePath = bt.HPath
-				break
-			}
+			accessibleSourceMirrors[backlink.AvID] = mirrors
 		}
-		if !databaseAccessible {
+		if len(mirrors) == 0 {
 			continue
 		}
 		if "" != backlink.BoundBlockID && !backlink.IsDetached {
 			bt := treenode.GetBlockTree(backlink.BoundBlockID)
-			if nil == bt {
+			if nil == bt || !allowsBlock(backlink.BoundBlockID) {
 				continue
 			}
 			passwordID, password := GetPathPasswordByPublishAccess(bt.BoxID, bt.Path, publishAccess)
@@ -1484,7 +1480,16 @@ func FilterAttributeViewBacklinksByPublishAccess(c *gin.Context, publishAccess P
 				continue
 			}
 		}
-		ret.Items = append(ret.Items, backlink)
+		filtered := *backlink
+		filtered.Relations = relations
+		filtered.BlockIDs = make([]string, 0, len(mirrors))
+		for _, bt := range mirrors {
+			filtered.BlockIDs = append(filtered.BlockIDs, bt.ID)
+		}
+		filtered.DatabaseBlockID = mirrors[0].ID
+		filtered.BoxID = mirrors[0].BoxID
+		filtered.DatabasePath = mirrors[0].HPath
+		ret.Items = append(ret.Items, &filtered)
 	}
 	ret.Total = len(ret.Items)
 	return

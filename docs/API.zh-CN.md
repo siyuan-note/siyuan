@@ -1427,7 +1427,7 @@ if (response.code === 0 && response.data) {
   ```
 
 * 确定性：返回的 Kramdown 会规范化块级 IAL 属性顺序；块内容和属性未变化时，属性顺序保持稳定
-* 在 `md` 和 `textmark` 模式下，返回给发布读者的 Kramdown 均会省略块备注和行内备注内容
+* 在 `md` 和 `textmark` 模式下，返回给发布读者的 Kramdown 均会省略无权访问的子块、块备注和行内备注内容
 
 ### 获取子块
 

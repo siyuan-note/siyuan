@@ -352,11 +352,42 @@ const browserCases = async (sources: Record<string, string>, snippets: Record<st
         check.equal(fixture.editor.querySelector('[data-type~="block-ref"]'), null);
         fixture.editor.remove();
     }
+    const reportedURL = "https://www.baidu.com/s?wd=_version_";
+    for (const {text, autoLink, href} of [
+        {text: reportedURL, autoLink: true, href: reportedURL},
+        {text: "http://example.com/path__", autoLink: true, href: "http://example.com/path__"},
+        {text: "https://example.com?first=1&copy;_", autoLink: true, href: "https://example.com?first=1&copy;_"},
+        {text: "https://example.com#part_", autoLink: true, href: "https://example.com#part_"},
+        {text: reportedURL.replace(/_$/, "%5F"), autoLink: true, href: reportedURL.replace(/_$/, "%5F")},
+        {text: reportedURL, autoLink: false, href: null},
+        {text: `See ${reportedURL}`, autoLink: true, href: reportedURL.slice(0, -1)},
+        {text: `    ${reportedURL}`, autoLink: true, href: null},
+    ]) {
+        const fixture = setup("Paste here");
+        const range = document.createRange();
+        range.selectNodeContents(fixture.editable);
+        range.collapse(false);
+        deps.focusByRange(range);
+        window.siyuan.config.editor.pasteURLAutoConvert = autoLink;
+        inserted = [];
+        await paste(fixture.protyle as unknown as IProtyle, {target: fixture.editable, textHTML: "", textPlain: text});
+        check.equal(inserted.length, 1, text);
+        const result = document.createElement("template");
+        for (const html of [inserted[0], lute.SpinBlockDOM(inserted[0])]) {
+            result.innerHTML = html;
+            const link = result.content.querySelector('[data-type~="a"]');
+            check.equal(link?.getAttribute("data-href") ?? null, href, text);
+            if (href === text) {
+                check.equal(link.textContent, decodeURIComponent(text));
+            }
+        }
+        fixture.editor.remove();
+    }
     mobileToolbar.remove();
     return "paste-inline-format-ok";
 };
 
-test("block references and inline formatting survive repeated toggles, paste order, input and transaction serialization", {timeout: 45000}, async () => {
+test("inline formatting, block references and pasted links survive editing and serialization", {timeout: 45000}, async () => {
     const compile = (source: string) => transpileModule(source, {
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText;
@@ -378,7 +409,7 @@ test("block references and inline formatting survive repeated toggles, paste ord
         "protyle/util/inlineElementBoundary", "protyle/util/inlineElementMarker", "protyle/toolbar/inlineRangeBoundary",
         "protyle/toolbar/inlineFormat", "protyle/toolbar/fontFamilyCore", "protyle/toolbar/inlineDirectionStyle",
         "protyle/util/hasClosest", "protyle/util/paste", "protyle/util/pasteSource", "protyle/util/normalizeText",
-        "protyle/util/queryEmbedClipboard"].map(name => [name, compile(read(name))]));
+        "protyle/util/queryEmbedClipboard", "protyle/util/mathPaste", "util/escape"].map(name => [name, compile(read(name))]));
     const snippets = {
         selection: extract("protyle/util/selection", ["selectAll"]) +
             extract("protyle/util/selectionOffsets", ["selectIsEditor", "getSelectionOffset"]),

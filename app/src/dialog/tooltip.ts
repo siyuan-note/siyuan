@@ -18,7 +18,7 @@ export const isInteractiveTooltipTarget = (target: EventTarget | null) => {
         !tooltip.classList.contains("fn__none") && tooltip.contains(target);
 };
 
-const controlTooltip = (target: Element) => {
+export const controlTooltip = (target: Element) => {
     let message = target.getAttribute("aria-label") || "";
     if (target.getAttribute("data-tooltip-encoding") !== "none") {
         try {

@@ -97,6 +97,9 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 	const carrierID = "20260823000005-dbblock"
 	const databaseID = "20260823000006-dbvalue"
 	const cellText = "restrictedcellvalue"
+	const restrictedBlockID = "20260823000007-hiddenp"
+	const restrictedHeadingID = "20260823000008-hiddenh"
+	const headingChildID = "20260823000009-hiddenk"
 	box := &model.Box{ID: boxID}
 	boxConf := conf.NewBoxConf()
 	boxConf.Name = "Publish search count exclusion"
@@ -138,7 +141,18 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 	if err := av.SaveAttributeView(database); err != nil {
 		t.Fatal(err)
 	}
-	addDoc(publicID, "Public", "publiccanary", &ast.Node{Type: ast.NodeAttributeView, ID: carrierID, AttributeViewID: databaseID})
+	newTextBlock := func(id, text string, kind ast.NodeType) *ast.Node {
+		node := &ast.Node{ID: id, Type: kind}
+		if kind == ast.NodeHeading {
+			node.HeadingLevel = 1
+		}
+		node.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(text)})
+		return node
+	}
+	addDoc(publicID, "Public", "publiccanary", &ast.Node{Type: ast.NodeAttributeView, ID: carrierID, AttributeViewID: databaseID},
+		newTextBlock(restrictedBlockID, "unpublishedparagraph", ast.NodeParagraph),
+		newTextBlock(restrictedHeadingID, "unpublishedheading", ast.NodeHeading),
+		newTextBlock(headingChildID, "unpublishedchild", ast.NodeParagraph))
 	addDoc(hiddenID, "Hidden", "hiddencanary")
 	addDoc(disabledID, "Disabled", "disabledcanary")
 	addDoc(passwordID, "Password", "passwordcanary")
@@ -148,6 +162,8 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 		{ID: hiddenID, Visible: false},
 		{ID: disabledID, Disable: true},
 		{ID: passwordID, Password: "secret123"},
+		{ID: restrictedBlockID, Visible: true, Disable: true},
+		{ID: restrictedHeadingID, Visible: true, Disable: true},
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -164,7 +180,7 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 	}
 	search := func(role model.Role, query string, method int) (blocksLen, matchedBlockCount, matchedRootCount, pageCount int, body string) {
 		t.Helper()
-		payload := fmt.Sprintf(`{"query":%q,"method":%d,"types":{"document":true,"paragraph":true,"databaseBlock":true},"page":1,"pageSize":32}`, query, method)
+		payload := fmt.Sprintf(`{"query":%q,"method":%d,"types":{"document":true,"heading":true,"paragraph":true,"databaseBlock":true},"page":1,"pageSize":32}`, query, method)
 		recorder := post(role, payload, fullTextSearchBlock)
 
 		var response struct {
@@ -195,6 +211,20 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 			t.Fatalf("search [%s] disclosed counts for invisible doc: %s", term, body)
 		}
 	}
+	for _, term := range []string{"unpublishedparagraph", "unpublishedheading", "unpublishedchild", restrictedBlockID, restrictedHeadingID, headingChildID} {
+		for _, method := range []int{0, 1, 3} {
+			if method == 3 && ast.IsNodeIDPattern(term) {
+				continue
+			}
+			blocks, matches, roots, pages, body := search(model.RoleReader, term, method)
+			if blocks != 0 || matches != 0 || roots != 0 || pages != 0 {
+				t.Fatalf("reader matched a block excluded from publishing: %s", body)
+			}
+			if blocks, _, _, _, body = search(model.RoleAdministrator, term, method); blocks != 1 {
+				t.Fatalf("administrator lost the block search result: %s", body)
+			}
+		}
+	}
 	for _, test := range []struct {
 		name, query, adminResultID string
 		method                     int
@@ -216,7 +246,8 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 			}
 		})
 	}
-	for _, term := range []string{cellText, carrierID} {
+	for term, wantID := range map[string]string{cellText: carrierID, carrierID: carrierID, "unpublishedparagraph": restrictedBlockID,
+		"unpublishedchild": headingChildID, restrictedBlockID: restrictedBlockID, headingChildID: headingChildID} {
 		payload := fmt.Sprintf(`{"id":%q,"rootID":%q,"k":%q,"beforeLen":48}`, passwordID, passwordID, term)
 		for _, role := range []model.Role{model.RoleReader, model.RoleAdministrator} {
 			recorder := post(role, payload, searchRefBlock)
@@ -233,7 +264,7 @@ func TestPublishSearchCountExclusion(t *testing.T) {
 			}
 			found := false
 			for _, block := range result.Data.Blocks {
-				found = found || block.ID == carrierID
+				found = found || block.ID == wantID
 			}
 			if found != (role == model.RoleAdministrator) {
 				t.Fatalf("unexpected reference search database result for role %v: %s", role, recorder.Body.String())

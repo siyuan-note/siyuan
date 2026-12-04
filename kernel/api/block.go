@@ -198,7 +198,7 @@ var getHeadingChildrenDOM = contractHandler(apicontract.GetHeadingChildrenDOM, f
 	if request.RemoveFoldAttr != nil {
 		removeFoldAttr = *request.RemoveFoldAttr
 	}
-	return apicontract.Success(model.GetHeadingChildrenDOM(request.ID, removeFoldAttr, model.IsReadOnlyRoleContext(c)))
+	return apicontract.Success(model.GetHeadingChildrenDOM(request.ID, removeFoldAttr, model.NewBlockDOMPublishAccess(c, "")))
 })
 
 var getHeadingDeleteTransaction = contractHandler(apicontract.GetHeadingDeleteTransaction, func(c *gin.Context, request apicontract.BlockIDRequest) apicontract.Response[*apicontract.BlockTransaction] {

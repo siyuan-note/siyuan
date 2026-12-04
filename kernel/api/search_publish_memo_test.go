@@ -227,6 +227,41 @@ func TestReaderSearchWithoutBlockMemo(t *testing.T) {
 		})
 	}
 
+	const refPath = "/api/search/searchRefBlock"
+	for _, query := range []string{"marked text", blockID, inlineMemo, memoCanary} {
+		body := fmt.Sprintf(`{"id":%q,"rootID":%q,"k":%q,"beforeLen":48}`, missingID, docID, query)
+		reader := post(model.RoleReader, refPath, body, searchRefBlock).Data
+		if query == inlineMemo || query == memoCanary {
+			if len(reader.Blocks) != 0 {
+				t.Fatalf("reader matched a private memo: %+v", reader)
+			}
+		} else {
+			blockOf(memoResponse{Data: reader}, refPath)
+		}
+		readerData := dataOf(call(model.RoleReader, refPath, body, searchRefBlock), refPath)
+		readerBody, err := json.Marshal(readerData["blocks"])
+		if err != nil || strings.Contains(string(readerBody), inlineMemo) || strings.Contains(string(readerBody), memoCanary) {
+			t.Fatalf("reader reference result returned a private memo: %s (%v)", readerBody, err)
+		}
+		admin := post(model.RoleAdministrator, refPath, body, searchRefBlock)
+		blockOf(admin, refPath)
+	}
+
+	for _, method := range []int{0, 1, 3} {
+		body := fmt.Sprintf(`{"query":%q,"method":%d,"page":1,"pageSize":20}`, inlineMemo, method)
+		result := post(model.RoleReader, "/api/search/fullTextSearchBlock", body, fullTextSearchBlock).Data
+		if len(result.Blocks) != 0 || result.MatchedBlockCount != 0 || result.MatchedRootCount != 0 || result.PageCount != 0 {
+			t.Fatalf("reader full-text search matched a private inline memo: %+v", result)
+		}
+		blockOf(post(model.RoleAdministrator, "/api/search/fullTextSearchBlock", body, fullTextSearchBlock), "administrator fullTextSearchBlock")
+	}
+	for _, role := range []model.Role{model.RoleReader, model.RoleAdministrator} {
+		body, err := json.Marshal(call(role, "/api/search/fullTextSearchBlock", fullTextBody, fullTextSearchBlock))
+		if err != nil || !strings.Contains(string(body), "marked text") || strings.Contains(string(body), inlineMemo) != (role == model.RoleAdministrator) {
+			t.Fatalf("unexpected annotated search result for role %v: %s (%v)", role, body, err)
+		}
+	}
+
 	blockBody := fmt.Sprintf(`{"id":%q}`, blockID)
 	attrOf := func(role model.Role, label string) map[string]any {
 		t.Helper()

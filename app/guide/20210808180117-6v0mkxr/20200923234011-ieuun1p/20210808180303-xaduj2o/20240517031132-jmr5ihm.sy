@@ -804,7 +804,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The publish service applies access rules to backlinks and database names. The custom emoji catalog lists only emoji referenced by documents the reader can access. Block and inline memos stay private in published documents, query embeds, and backlink previews. Backlink and mention filters use reader-visible content. Full-text search excludes block memos and raw block attributes. Full-text, semantic, and block reference search exclude database blocks for publish readers. Readers see the annotated text in an export preview. The inline memo itself stays private, even when memo export is enabled."
+					"Data": "The publish service applies access rules to backlinks and database names. The custom emoji catalog lists only emoji referenced by documents the reader can access. Block and inline memos stay private in published documents, query embeds, and backlink previews. Backlink and mention filters use reader-visible content. Published documents, outlines, export previews, and search omit blocks disabled for publishing and the sections under disabled headings. Full-text and block reference search use visible text and omit block memos, inline memos, and raw block attributes. Full-text, semantic, and block reference search exclude database blocks for publish readers. Readers see the annotated text in an export preview. The inline memo itself stays private, even when memo export is enabled."
 				}
 			]
 		}

@@ -677,23 +677,36 @@ func NewBlockDOMPublishAccess(c *gin.Context, boxID string) *BlockDOMPublishAcce
 
 func newBlockDOMPublishAccess(c *gin.Context, boxID string, publishAccess PublishAccess) *BlockDOMPublishAccess {
 	disabled := filterDisablePublishAccess(publishAccess)
+	denied := deniedPublishBlockIDs(c, publishAccess)
+	deniedIDs := make([]string, 0, len(denied))
+	for id := range denied {
+		if ast.IsNodeIDPattern(id) {
+			deniedIDs = append(deniedIDs, id)
+		}
+	}
 	return &BlockDOMPublishAccess{
 		allowsRoot: func(id string) bool {
 			bt := treenode.GetBlockTreeInBox(id, boxID)
 			return getBlockTreePublishAccessStatus(c, publishAccess, disabled, bt) == PublishAccessAllowed
 		},
-		allowsID: newPublishBlockContentFilter(c, publishAccess),
+		allowsID:  func(id string) bool { return !denied[id] },
+		deniedIDs: deniedIDs,
 	}
 }
 
 func newPublishBlockContentFilter(c *gin.Context, publishAccess PublishAccess) func(string) bool {
+	denied := deniedPublishBlockIDs(c, publishAccess)
+	return func(id string) bool { return !denied[id] }
+}
+
+func deniedPublishBlockIDs(c *gin.Context, publishAccess PublishAccess) map[string]bool {
 	denied := make(map[string]bool, len(publishAccess))
 	for _, item := range publishAccess {
 		if item.Disable || (item.Password != "" && !CheckPublishAuthCookie(c, item.ID, item.Password)) {
 			denied[item.ID] = true
 		}
 	}
-	return func(id string) bool { return !denied[id] }
+	return denied
 }
 
 // attributeViewNestedValueBlockID 返回嵌套值绑定的块 ID；非绑定行或缺少绑定信息时返回空串。
@@ -1666,8 +1679,12 @@ func FilterBlocksByPublishAccess(c *gin.Context, publishAccess PublishAccess, bl
 
 	publishInvisible := GetInvisiblePublishAccess(publishAccess)
 	publishDisable := GetDisablePublishAccess(publishAccess)
+	allowsBlock := newPublishBlockContentFilter(c, publishAccess)
 
 	for _, block := range blocks {
+		if block == nil || !allowsBlock(block.ID) {
+			continue
+		}
 		passwordID, password := GetPathPasswordByPublishAccess(block.Box, block.Path, publishAccess)
 		if CheckPathAccessableByPublishIgnore(block.Box, block.Path, publishInvisible) &&
 			CheckPathAccessableByPublishIgnore(block.Box, block.Path, publishDisable) &&
@@ -1678,7 +1695,7 @@ func FilterBlocksByPublishAccess(c *gin.Context, publishAccess PublishAccess, bl
 	return
 }
 
-// GetPublishAccessSearchExclusion 返回当前读者在全库搜索中不可见的笔记本 ID 和文档 ID 排除集合。
+// GetPublishAccessSearchExclusion 返回读者搜索应排除的笔记本 ID 以及文档或块 ID。
 // 排除来源包括隐藏、禁止发布以及未通过密码验证的发布访问条目，保证搜索计数和分页不泄露这些条目。
 // denyAll 为 true 时当前读者不可见任何内容，调用方应直接返回空结果。
 func GetPublishAccessSearchExclusion(c *gin.Context) (denyAll bool, boxIDs, docIDs []string) {

@@ -317,7 +317,11 @@ var searchRefBlock = contractHandler(apicontract.SearchRefBlock, func(c *gin.Con
 			return apicontract.SearchRefBlock.FailureWithData(-1, err.Error(), echo)
 		}
 	} else if isReadOnlyRole {
-		blocks, newDoc = model.SearchRefBlockForPublish(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase)
+		denyAll, excludeBoxIDs, excludeDocIDs := model.GetPublishAccessSearchExclusion(c)
+		blocks = []*model.Block{}
+		if !denyAll {
+			blocks, newDoc = model.SearchRefBlockForPublish(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase, excludeBoxIDs, excludeDocIDs)
+		}
 	} else if notebook != "" && model.IsEncryptedBox(notebook) {
 		blocks, newDoc = model.SearchRefBlockInBox(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase, notebook)
 	} else {

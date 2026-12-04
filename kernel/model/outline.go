@@ -228,6 +228,10 @@ func outlineInBox(rootID string, preview bool, boxID string, allowDocument func(
 	if err != nil {
 		return
 	}
+	if allowHeading != nil {
+		access := &BlockDOMPublishAccess{allowsID: allowHeading}
+		access.removeDeniedDescendants(tree.Root)
+	}
 	headingNumbers := map[string]string{}
 	if headingNumberEnabled(tree, confEditorSnapshot.HeadingNumber) {
 		headingNumbers = headingNumberLabels(tree, confEditorSnapshot.HeadingNumberFormat)

@@ -648,14 +648,7 @@ func RecentUpdatedBlocks(excludeBoxIDs, excludeDocIDs []string) (ret []*Block) {
 	}
 
 	excludeFilter, excludeArgs := buildPublishAccessExclusionFilter(excludeBoxIDs, excludeDocIDs)
-	sqlStmt += excludeFilter
-	if len(excludeDocIDs) > 0 {
-		sqlStmt += " AND id NOT IN (" + strings.Repeat("?,", len(excludeDocIDs)-1) + "?)"
-		for _, id := range excludeDocIDs {
-			excludeArgs = append(excludeArgs, id)
-		}
-	}
-	sqlStmt += " ORDER BY updated DESC"
+	sqlStmt += excludeFilter + " ORDER BY updated DESC"
 	sqlBlocks := sql.SelectBlocksRawStmtArgs(sqlStmt, excludeArgs, 16)
 	if 1 > len(sqlBlocks) {
 		return
@@ -988,19 +981,22 @@ func AppendHeadingChildren(id, childrenDOM string) {
 	}
 }
 
-func GetHeadingChildrenDOM(id string, removeFoldAttr, forPublish bool) (ret string) {
+func GetHeadingChildrenDOM(id string, removeFoldAttr bool, access *BlockDOMPublishAccess) (ret string) {
 	tree, err := LoadTreeByBlockID(id)
 	if err != nil {
 		return
 	}
 	heading := treenode.GetNodeInTree(tree, id)
-	if nil == heading || ast.NodeHeading != heading.Type {
+	if !access.allowsNode(heading) || ast.NodeHeading != heading.Type {
 		return
 	}
 
+	if access != nil {
+		access.removeDeniedDescendants(tree.Root)
+	}
 	children := treenode.HeadingChildren(heading)
 	nodes := prepareHeadingChildrenDOMNodes(heading, children, removeFoldAttr)
-	if forPublish {
+	if access != nil {
 		clearPublishDOMMemos(nodes...)
 	}
 
@@ -1179,11 +1175,12 @@ func GetBlockDOM(id string) (ret string) {
 type BlockDOMPublishAccess struct {
 	allowsRoot EmbedBlockAccessChecker
 	allowsID   func(string) bool
+	deniedIDs  []string
 }
 
 func (access *BlockDOMPublishAccess) allowsNode(node *ast.Node) bool {
 	if access != nil {
-		for n := node; n != nil; n = n.Parent {
+		for n := node; n != nil && n.Type != ast.NodeDocument; n = treenode.HeadingParent(n) {
 			if n.IsBlock() && !access.allowsID(n.ID) {
 				return false
 			}

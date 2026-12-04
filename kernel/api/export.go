@@ -691,20 +691,17 @@ var exportPreview = contractHandler(apicontract.ExportPreview, func(c *gin.Conte
 	role := model.GetGinContextRole(c)
 	isReadOnlyRole := model.IsReadOnlyRole(role)
 	avPublishFilter := model.NewAVExportPublishFilter(c)
-	var publishAccess model.PublishAccess
-	var accessChecker model.EmbedBlockAccessChecker
+	var stdHTML string
 	if isReadOnlyRole {
-		publishAccess = model.GetPublishAccess()
-		accessChecker = func(blockID string) bool {
-			return model.CheckBlockIdAccessableByPublishAccess(c, publishAccess, blockID)
-		}
-	}
-	stdHTML := model.ExportPreview(id, fillCSSVar, role, avPublishFilter, accessChecker)
-	if isReadOnlyRole {
+		publishAccess := model.GetPublishAccess()
+		access := model.NewBlockDOMPublishAccess(c, "")
+		stdHTML = model.ExportPreviewForPublish(id, fillCSSVar, role, avPublishFilter, access)
 		bt := treenode.GetBlockTree(id)
 		if bt != nil {
 			stdHTML = model.FilterContentByPublishAccess(c, publishAccess, bt.BoxID, bt.Path, stdHTML, true)
 		}
+	} else {
+		stdHTML = model.ExportPreview(id, fillCSSVar, role, avPublishFilter)
 	}
 	return apicontract.Success(apicontract.ExportPreviewData{HTML: stdHTML, FillCSSVar: fillCSSVar})
 })

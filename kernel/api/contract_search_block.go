@@ -15,7 +15,7 @@ func searchBlockContracts(blocks []*model.Block) []*apicontract.SearchBlock {
 	return searchBlockContractsWithReader(blocks, false)
 }
 
-// searchReaderBlockContracts 转换只读角色的搜索结果，剔除编辑器专属的块备注。
+// searchReaderBlockContracts 转换只读角色的搜索结果，省略块备注和可能包含行级备注的编辑器 Markdown。
 func searchReaderBlockContracts(blocks []*model.Block) []*apicontract.SearchBlock {
 	return searchBlockContractsWithReader(blocks, true)
 }
@@ -29,14 +29,14 @@ func searchBlockContractsWithReader(blocks []*model.Block, forReader bool) []*ap
 		if block == nil {
 			continue
 		}
-		memo, ial := block.Memo, block.IAL
+		memo, markdown, ial := block.Memo, block.Markdown, block.IAL
 		if forReader {
-			memo, ial = "", readerBlockIAL(block.IAL)
+			memo, markdown, ial = "", "", readerBlockIAL(block.IAL)
 		}
 		converted := &apicontract.SearchBlock{
 			Box: block.Box, Path: block.Path, HPath: block.HPath, ID: block.ID, RootID: block.RootID,
 			ParentID: block.ParentID, Name: block.Name, Alias: block.Alias, Memo: memo, Tag: block.Tag,
-			Content: block.Content, Number: block.Number, FContent: block.FContent, Markdown: block.Markdown,
+			Content: block.Content, Number: block.Number, FContent: block.FContent, Markdown: markdown,
 			Folded: block.Folded, Type: block.Type, SubType: block.SubType, RefText: block.RefText,
 			Refs: searchBlockContractsWithReader(block.Refs, forReader), DefID: block.DefID, DefPath: block.DefPath, IAL: ial,
 			Children: searchBlockContractsWithReader(block.Children, forReader), Depth: block.Depth, Count: block.Count,

@@ -90,6 +90,13 @@ func TestContractBlockPublishResponses(t *testing.T) {
 		embedID       = "20261117000008-statemb"
 		disabledChild = "20261117000009-limpara"
 		childText     = "private paragraph"
+		sectionID     = "20261117000010-section"
+		hiddenHeading = "20261117000011-limhead"
+		hiddenBody    = "20261117000012-limbody"
+		visibleTitle  = "FollowingHeading"
+		hiddenTitle   = "RestrictedHeading"
+		hiddenText    = "RestrictedSectionBody"
+		footnoteDocID = "20261117000014-footdoc"
 		password      = "document password"
 		publicAnchor  = "Visible Topic"
 		privateAnchor = "Restricted Topic"
@@ -123,6 +130,17 @@ func TestContractBlockPublishResponses(t *testing.T) {
 			child := treenode.NewParagraph(disabledChild)
 			child.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(childText)})
 			tree.Root.AppendChild(child)
+			heading := func(id, title string, level int) *ast.Node {
+				n := &ast.Node{Type: ast.NodeHeading, ID: id, HeadingLevel: level}
+				n.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(title)})
+				return n
+			}
+			tree.Root.AppendChild(heading(sectionID, "PublicSection", 1))
+			tree.Root.AppendChild(heading(hiddenHeading, hiddenTitle, 2))
+			sectionBody := treenode.NewParagraph(hiddenBody)
+			sectionBody.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(hiddenText)})
+			tree.Root.AppendChild(sectionBody)
+			tree.Root.AppendChild(heading("20261117000013-pubhead", visibleTitle, 2))
 		}
 		if _, err := filesys.WriteTree(tree); err != nil {
 			t.Fatalf("write tree %s: %v", docID, err)
@@ -139,6 +157,7 @@ func TestContractBlockPublishResponses(t *testing.T) {
 	writeTree(deniedDocID, deniedParaID, "denied text",
 		ref(publicDocID, "Disabled Source"), ref(publicDocID, publicAnchor))
 	writeTree(protectedID, protectedP, "protected text", ref(publicDocID, privateAnchor))
+	writeTree(footnoteDocID, "20261117000015-footpar", "Footnote preview ", ref(sectionID, "Referenced section"))
 	sql.FlushQueue()
 
 	if err := model.SetPublishAccess(model.PublishAccess{
@@ -146,6 +165,7 @@ func TestContractBlockPublishResponses(t *testing.T) {
 		{ID: deniedDocID, Visible: true, Disable: true},
 		{ID: protectedID, Visible: true, Password: password},
 		{ID: disabledChild, Visible: true, Disable: true},
+		{ID: hiddenHeading, Visible: true, Disable: true},
 	}); err != nil {
 		t.Fatalf("set publish access: %v", err)
 	}
@@ -163,6 +183,7 @@ func TestContractBlockPublishResponses(t *testing.T) {
 		recorder := httptest.NewRecorder()
 		request := httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))
 		request.Header.Set("Content-Type", "application/json")
+		request.Header.Set("User-Agent", "SiYuan/3.9.0")
 		if cookie != nil {
 			request.AddCookie(cookie)
 		}
@@ -181,6 +202,58 @@ func TestContractBlockPublishResponses(t *testing.T) {
 	batchBody := func(id string) string { return fmt.Sprintf(`{"ids":[%q]}`, id) }
 	kramdownBody := func(id string) string { return fmt.Sprintf(`{"id":%q,"mode":"md"}`, id) }
 	kramdownsBody := func(id string) string { return fmt.Sprintf(`{"ids":[%q],"mode":"md"}`, id) }
+	for _, tc := range []struct {
+		path, body string
+		handler    gin.HandlerFunc
+		hasBody    bool
+	}{
+		{"/api/filetree/getDoc", singleBody(publicDocID), getDoc, true},
+		{"/api/block/getBlockDOM", singleBody(publicDocID), getBlockDOM, true},
+		{"/api/block/getBlockDOMs", batchBody(publicDocID), getBlockDOMs, true},
+		{"/api/block/getHeadingChildrenDOM", singleBody(sectionID), getHeadingChildrenDOM, true},
+		{"/api/export/preview", singleBody(publicDocID), exportPreview, true},
+		{"/api/export/preview", singleBody(footnoteDocID), exportPreview, true},
+		{"/api/outline/getDocOutline", singleBody(publicDocID), getDocOutline, false},
+	} {
+		t.Run(tc.path, func(t *testing.T) {
+			for _, role := range []model.Role{model.RoleReader, model.RoleAdministrator} {
+				result := post(role, tc.path, tc.body, tc.handler)
+				if result["code"] != float64(0) {
+					t.Fatalf("role %v: %v", role, result)
+				}
+				content := fmt.Sprint(result["data"])
+				admin := role == model.RoleAdministrator
+				if !strings.Contains(content, visibleTitle) || strings.Contains(content, hiddenTitle) != admin ||
+					(tc.hasBody && strings.Contains(content, hiddenText) != admin) {
+					t.Fatalf("role %v: unexpected heading section: %v", role, result)
+				}
+			}
+		})
+	}
+	for _, tc := range []struct {
+		path    string
+		handler gin.HandlerFunc
+	}{
+		{"/api/filetree/getDoc", getDoc},
+		{"/api/block/getBlockDOM", getBlockDOM},
+		{"/api/export/preview", exportPreview},
+	} {
+		response := post(model.RoleReader, tc.path, singleBody(hiddenBody), tc.handler)
+		if strings.Contains(fmt.Sprint(response["data"]), hiddenText) {
+			t.Fatalf("%s returned content under a restricted heading: %v", tc.path, response)
+		}
+	}
+	for _, role := range []model.Role{model.RoleReader, model.RoleAdministrator} {
+		body := fmt.Sprintf(`{"id":%q,"query":%q,"queryMethod":3,"queryTypes":{"paragraph":true}}`, publicDocID, "RestrictedSectionB.*")
+		response := post(role, "/api/filetree/getDoc", body, getDoc)
+		if response["code"] != float64(0) {
+			t.Fatalf("getDoc search highlighting, role %v: %v", role, response)
+		}
+		data := response["data"].(map[string]any)
+		if strings.Contains(fmt.Sprint(data["keywords"]), hiddenText) != (role == model.RoleAdministrator) {
+			t.Fatalf("getDoc search highlighting, role %v: unexpected keywords %v", role, data["keywords"])
+		}
+	}
 	for _, mode := range []string{"md", "textmark"} {
 		t.Run("Kramdown descendants/"+mode, func(t *testing.T) {
 			for _, batch := range []bool{false, true} {

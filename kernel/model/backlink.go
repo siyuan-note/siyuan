@@ -1135,7 +1135,8 @@ func quoteFTSPhrase(phrase string) string {
 }
 
 func buildBackmentionQuery(matchExpression, rootID, beforeID string, limit int) (query string, args []any) {
-	query = "SELECT * FROM blocks_fts WHERE blocks_fts MATCH ? AND root_id != ?" +
+	query = "SELECT id, parent_id, root_id, hash, box, path, hpath, name, alias, memo, tag, content, fcontent, markdown, length, type, subtype, ial, sort, created, updated" +
+		" FROM blocks_fts WHERE blocks_fts MATCH ? AND root_id != ?" +
 		" AND type IN ('d', 'h', 'p', 't')"
 	args = []any{matchExpression, rootID}
 	if "" != beforeID {

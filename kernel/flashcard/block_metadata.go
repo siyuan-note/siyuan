@@ -36,6 +36,11 @@ type blockMetadataSnapshot struct {
 	availability map[string]bool
 }
 
+type blockMetadataInputs struct {
+	blockIDs     []string
+	dependencies []SourceBlockDependency
+}
+
 // SourceValidationBlockIDs 同时检查指定卡源是否存在及其主引用，并收集需要检查笔记本边界的全部块引用。
 func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sourceIDs []string) ([]string, error) {
 	if len(sourceIDs) == 0 {
@@ -94,8 +99,37 @@ func validateBlockMetadata(values []BlockMetadata) error {
 	return nil
 }
 
-// RequiredBlockMetadataIDs 返回当前卡源全部普通块引用需要的可重建元数据 ID。
-func (projection *Projection) RequiredBlockMetadataIDs(ctx context.Context) ([]string, error) {
+// BlockMetadataInputs 返回同一投影状态下的块引用和卡源依赖。
+func (projection *Projection) BlockMetadataInputs(ctx context.Context) ([]string, []SourceBlockDependency, error) {
+	projection.mu.Lock()
+	defer projection.mu.Unlock()
+	if projection.closed {
+		return nil, nil, errors.New("flashcard projection is closed")
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, nil, err
+	}
+	inputs := projection.blockMetadataInputs
+	if inputs == nil {
+		blockIDs, err := projection.requiredBlockMetadataIDs(ctx)
+		if err != nil {
+			return nil, nil, err
+		}
+		dependencies, err := projection.SourceBlockDependencies(ctx)
+		if err != nil {
+			return nil, nil, err
+		}
+		inputs = &blockMetadataInputs{blockIDs: blockIDs, dependencies: dependencies}
+		projection.blockMetadataInputs = inputs
+	}
+	dependencies := slices.Clone(inputs.dependencies)
+	for index := range dependencies {
+		dependencies[index].BlockIDs = slices.Clone(dependencies[index].BlockIDs)
+	}
+	return slices.Clone(inputs.blockIDs), dependencies, nil
+}
+
+func (projection *Projection) requiredBlockMetadataIDs(ctx context.Context) ([]string, error) {
 	rows, err := projection.db.QueryContext(ctx, `SELECT DISTINCT ref.entity_id
 		FROM card_sources source
 		JOIN card_source_refs ref ON ref.source_id = source.id

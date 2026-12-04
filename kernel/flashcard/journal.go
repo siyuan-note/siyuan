@@ -26,6 +26,7 @@ import (
 
 const (
 	defaultMaxBatchesPerSegment = 256
+	targetSegmentBatchBytes     = 1 << 20
 	maxSegmentBytes             = 64 * 1024 * 1024
 )
 
@@ -90,6 +91,7 @@ type Journal struct {
 	active               *Segment
 	activePath           string
 	activeBatchJSON      []json.RawMessage
+	activeBatchBytes     int
 	rawBatches           []OperationBatch
 	batches              []OperationBatch
 	operations           map[string]operationEntry
@@ -164,8 +166,7 @@ func (journal *Journal) abort() {
 	journal.mu.Lock()
 	defer journal.mu.Unlock()
 	journal.closed = true
-	journal.active = nil
-	journal.activePath = ""
+	journal.active, journal.activePath, journal.activeBatchJSON, journal.activeBatchBytes = nil, "", nil, 0
 }
 
 // Batches 返回从已校验分段派生的投影重放批次。
@@ -266,7 +267,7 @@ func (journal *Journal) Append(operationID string, changes []Change) (OperationB
 		return OperationBatch{}, false, err
 	}
 	journal.registerBatch(batch)
-	if len(journal.active.Batches) >= journal.maxBatchesPerSegment {
+	if len(journal.active.Batches) >= journal.maxBatchesPerSegment || journal.activeBatchBytes >= targetSegmentBatchBytes {
 		if err = journal.sealActive(); err != nil {
 			return cloneBatch(batch), true, err
 		}
@@ -293,6 +294,12 @@ func (journal *Journal) Close() error {
 }
 
 func (journal *Journal) appendBatch(batch OperationBatch, data json.RawMessage) error {
+	// 单个大批次仍使用分段硬上限，独占一个分段。
+	if journal.active != nil && journal.activeBatchBytes+len(data) > min(targetSegmentBatchBytes, journal.maxSegmentBytes) {
+		if err := journal.sealActive(); err != nil {
+			return err
+		}
+	}
 	segment := journal.active
 	if segment != nil {
 		candidate := *segment
@@ -303,6 +310,7 @@ func (journal *Journal) appendBatch(batch OperationBatch, data json.RawMessage) 
 		if err == nil {
 			journal.active = &candidate
 			journal.activeBatchJSON = encoded
+			journal.activeBatchBytes += len(data)
 			return nil
 		}
 		if !errors.Is(err, errSegmentTooLarge) {
@@ -326,7 +334,7 @@ func (journal *Journal) appendBatch(batch OperationBatch, data json.RawMessage) 
 	if err := journal.writeSegment(path, segment, encoded); err != nil {
 		return err
 	}
-	journal.active, journal.activePath, journal.activeBatchJSON = segment, path, encoded
+	journal.active, journal.activePath, journal.activeBatchJSON, journal.activeBatchBytes = segment, path, encoded, len(data)
 	return nil
 }
 
@@ -342,7 +350,7 @@ func (journal *Journal) sealActive() error {
 	if err := os.Rename(journal.activePath, finalPath); err != nil {
 		return fmt.Errorf("seal flashcard segment: %w", err)
 	}
-	journal.active, journal.activePath, journal.activeBatchJSON = nil, "", nil
+	journal.active, journal.activePath, journal.activeBatchJSON, journal.activeBatchBytes = nil, "", nil, 0
 	return nil
 }
 

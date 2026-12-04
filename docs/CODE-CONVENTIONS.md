@@ -55,3 +55,31 @@
 - Other-language sources have no header; remove existing ones rather than extend the convention. `//go:build` follows a blank line after the header and needs another before `package` or its constraint silently stops applying
 - Exempt `kernel/plugin/encoding/` (`grafana/sobek-webapi-encoding`, Apache-2.0) and `kernel/heif/internal/h265heic/` (`roticv/h265`, MIT): retain their own licenses
 - Before committing header changes, run `scripts/check-license-headers.mjs` (both directions; scopes in `scripts/license-header.mjs`); CI's check is non-blocking
+
+## Generated artifacts and companion repositories
+
+- Regenerate `app/stage/build/**`, `app/src/types/dist/**`, `app/kernel/SiYuan-Kernel*`, `*.syso`, `kernel/kernel.aar`, `app/pandoc/*` and other generated artifacts from their sources. For `app/stage/protyle/js/lute/lute.min.js`, build with GopherJS in the actual `88250/lute` checkout, commonly under the Go workspace, then copy the result.
+- Verify the path, repository, branch, baseline and existing changes of each companion checkout under its own rules. Obtain authorization before creating or downloading a missing repository. Complete independent work and report blocked synchronization or verification.
+- Test local Go dependencies using temporary `kernel/go.mod` replacements and exclude them from commits. Preserve existing permanent replacements.
+- Synchronize changes under `app/src/types/` and other plugin-public TypeScript declarations or constants with Petal. Add a concise unreleased `petal/CHANGELOG.md` entry before committing Petal changes. Keep Petal's README to the title and `plugin-sample` link, maintain the behavior and lifecycle in declarations, and put executable examples in `plugin-sample`.
+
+## Frontend verification
+
+- In `app/`, `pnpm test` runs the full suite even with file arguments. Use `test:focused` for direct coverage. Review the count and representative dependency chains from `pnpm run test:changed --explain` before running affected tests. The default comparison is the worktree against `HEAD`. To include committed changes, pass `--base <revision>`.
+- Run `pnpm run typecheck` first for whole-declaration type-only changes. Retain type dependencies for source-reading and unknown paths, and treat named type bindings and ordinary imports conservatively. Use the full suite for widespread changes or shared test setup.
+- In a plain browser use `/stage/build/desktop/`. An Electron User-Agent at `/` selects `/stage/build/app/`, which requires Electron APIs. Electron's main window has no remote-debugging port by default.
+
+## Localization and writing
+
+- Use full translation keys for user-facing phrases. When a phrase needs composition, use one template and verify word order, spacing, punctuation and placeholders in every supported language.
+- Add new keys at the top of every `app/appearance/langs/*.json` object using `en.json` as the reference. Append `_kernel` entries with the next numeric key. Indent with one tab per level and translate each locale.
+- Preserve `_kernel` Go format argument positions and verbs from `en.json`. Use explicit indexes such as `%[4]s` and `%[3]d` when reordering arguments and retain literal `%%`.
+- Use language-appropriate punctuation in UI, comments, guides and docs. Put UI text and punctuation in translations. Use three ASCII periods for ellipses. Omit final periods and their locale equivalents in setting descriptions and user-facing errors. Preserve punctuation between sentences. In locale files use `ld246.com` for `zh-CN.json` and `liuyun.io` elsewhere.
+- In Traditional Chinese use `區塊`, `個區塊`, `區塊引用` and `引述區塊`. Preserve unrelated terms such as `分塊` and `覈取方塊`.
+- Use ` - ` for navigation levels. Keep Markdown paragraphs, list items and table rows on single lines. Preserve relevant warnings and place instructions by the corresponding control or guide section. See the [documentation index and writing conventions](README.md) for developer docs.
+
+## Bundled guides
+
+- Check English, Simplified Chinese, Traditional Chinese, Japanese and Russian guide counterparts. Enumerate the folders under `app/guide/` and use [`Constants.HELP_PATH`](../app/src/constants.ts) to identify them. Translate the text and preserve document and block IDs. Give new blocks fresh IDs and validate edited `.sy` JSON.
+- End guide prose with language-appropriate punctuation, or use a colon for prose introducing following content. Omit final periods and their locale equivalents in list items. Preserve the natural punctuation of headings, navigation or reference directories, short labels, standalone links and technical syntax.
+- Write each UI path level as a `NodeTextMark` with `TextMarkType: "kbd"` and separate levels with plain `NodeText` containing ` - `. Use one ASCII space between the path and adjacent prose. Omit it at block boundaries, after full-width punctuation and before punctuation.

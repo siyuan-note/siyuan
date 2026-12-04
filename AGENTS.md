@@ -22,7 +22,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 - Run `gofmt` after Go edits. After frontend code changes run `pnpm run lint` in `app/` and review its auto-fixes. Use non-mutating checks for read-only work.
 - Test the actual diff, including in isolated checkouts. Select tests by behavioral impact, use integration or end-to-end tests for cross-component behavior and broaden coverage for shared or uncertain dependencies. Update tests, fixtures and mocks while preserving relevant coverage. Rerun affected checks after integration.
-- For documentation-only changes check accuracy, links, relevant language counterparts and the diff. Report passed, failed and skipped checks with verification limits in the task reply or PR.
+- For documentation-only changes check accuracy, links, relevant language counterparts and the diff.
 
 ### Frontend verification
 
@@ -130,7 +130,7 @@ Use the user's language in chat. Make published messages stand alone with verifi
 - Prefer `gh`, including `gh api`. Use the target repository's templates for other projects and verify issue and PR destinations independently. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), with Feature Request for documentation or workflow suggestions.
 - File issues for SiYuan-maintained dependencies in `siyuan-note/siyuan`. Implement and test changes in the dependency repository and link commits or PRs back. Obtain authorization before moving an issue.
 - Use English issue and PR titles. Give PRs plain titles describing the final change. Describe bug symptoms objectively. Prefer `Improve ...` for improvements and `Support ...` for new capabilities. Start maintainers' SiYuan issue bodies with a Chinese title followed by task-specific Chinese prose covering the problem, evidence, compatibility decisions and acceptance criteria. When renaming an issue, prepend the previous title and a blank line to the body.
-- Reply in Chinese to Chinese discussions. Use the discussion language and Chinese for other discussions. Include relevant conclusions, evidence and verification limits.
+- Reply in Chinese to Chinese discussions. Use the discussion language and Chinese for other discussions. Include relevant conclusions and evidence, plus material verification limits in issue or Discussion replies.
 - Include labels when authorized and supported. Submission completes label-only requests. For title, body, state or base changes, read back the item and verify its identity and requested values. Verify text and whitespace after normalizing line endings. Check remote state before retrying a failed write.
 - For non-ASCII writes on Windows or when encoding is uncertain, use a unique temporary UTF-8 JSON file with `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification. Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. Use `--jq` for reads of one text field and trim only the final newline.
 

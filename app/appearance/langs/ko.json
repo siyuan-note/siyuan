@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "작업 공간의 플래시 카드 복습",
+	"keymapFlashcardReviewScope": "현재 범위의 플래시 카드 복습",
 	"flashcardManagementShowAnswer": "답변 표시",
 	"flashcardManagementShowAnswerTip": "별도의 답변이 있는 카드의 답변 요약을 카드 목록에 표시합니다",
 	"flashcardQuickTextCreated": "플래시카드를 만들었습니다",

@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Повторити картки робочого простору",
+	"keymapFlashcardReviewScope": "Повторити картки в поточній області",
 	"flashcardManagementShowAnswer": "Показувати відповіді",
 	"flashcardManagementShowAnswerTip": "Показувати стислий зміст відповідей у списку карток, якщо картка має окрему відповідь",
 	"flashcardQuickTextCreated": "Картку створено",

@@ -54,7 +54,7 @@ import {setZoom} from "../../layout/topBar";
 /// #endif
 import {openHistory} from "../../history/history";
 import {openCard, openCardByScope} from "../../card/openCard";
-import {openFlashcardV2BlockScope} from "../../card/flashcardV2";
+import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree} from "../../card/flashcardV2";
 import {lockScreen} from "../../dialog/processSystem";
 import {isWindow} from "../../util/functions";
 import {reloadProtyle} from "../../protyle/util/reload";
@@ -239,6 +239,14 @@ const documentKeydown = (app: App, event: KeyboardEvent, protyle: IProtyle, rang
             protyle,
             previousRange: range
         });
+        event.preventDefault();
+        return true;
+    }
+    if (!isFileFocus && matchHotKey(window.siyuan.config.keymap.editor.general.flashcardReviewDocumentTree, event) &&
+        protyle.block.rootID && !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
+        if (!event.repeat) {
+            openFlashcardV2DocumentTree(app, protyle.block.rootID, "review");
+        }
         event.preventDefault();
         return true;
     }
@@ -706,6 +714,14 @@ const fileTreeKeydown = (app: App, event: KeyboardEvent) => {
     const isFile = selectedItems[0].kind === "document";
     const ids = actionItems.filter(item => item.kind === "document").map(item => item.id);
 
+    if (isFile && matchHotKey(window.siyuan.config.keymap.editor.general.flashcardReviewDocumentTree, event) &&
+        !window.siyuan.config.readonly && !isEncryptedBox(notebookId)) {
+        if (!event.repeat) {
+            openFlashcardV2DocumentTree(app, selectedItems[0].id, "review");
+        }
+        event.preventDefault();
+        return true;
+    }
     if (matchHotKey(window.siyuan.config.keymap.editor.general.spaceRepetition, event) && !window.siyuan.config.readonly && !isEncryptedBox(notebookId)) {
         if (isFile) {
             const id = selectedItems[0].id;

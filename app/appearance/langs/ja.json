@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "ワークスペースのフラッシュカードを復習",
+	"keymapFlashcardReviewScope": "現在の範囲のフラッシュカードを復習",
 	"flashcardManagementShowAnswer": "解答を表示",
 	"flashcardManagementShowAnswerTip": "解答が独立しているカードの解答の概要を一覧に表示します",
 	"flashcardQuickTextCreated": "フラッシュカードを作成しました",

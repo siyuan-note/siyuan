@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Ôn tập thẻ ghi nhớ trong không gian làm việc",
+	"keymapFlashcardReviewScope": "Ôn tập thẻ ghi nhớ trong phạm vi hiện tại",
 	"flashcardManagementShowAnswer": "Hiện câu trả lời",
 	"flashcardManagementShowAnswerTip": "Hiện phần tóm tắt câu trả lời trong danh sách thẻ khi thẻ có câu trả lời riêng",
 	"flashcardQuickTextCreated": "Đã tạo thẻ ghi nhớ",

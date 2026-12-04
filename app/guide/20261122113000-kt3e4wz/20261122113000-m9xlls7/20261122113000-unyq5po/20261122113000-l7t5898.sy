@@ -891,6 +891,56 @@
 			]
 		},
 		{
+			"ID": "20261204000000-m5q3b7n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204000000-m5q3b7n",
+				"updated": "20261204000000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На компьютере откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Карта клавиш"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Общее"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и назначьте сочетание для команды «Повторить карточки документа и его вложенных документов». Оно работает в редакторе и для выбранного документа в дереве документов."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-jbfjvln",
 			"Type": "NodeParagraph",
 			"Properties": {

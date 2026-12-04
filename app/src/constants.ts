@@ -629,6 +629,7 @@ export abstract class Constants {
                 backlinks: {default: "⌥B", custom: "⌥B"},
                 graphView: {default: "⌥G", custom: "⌥G"},
                 spaceRepetition: {default: "⌥F", custom: "⌥F"},
+                flashcardReviewDocumentTree: {default: "", custom: ""},
                 fullscreen: {default: "⌥Y", custom: "⌥Y"},
                 alignLeft: {default: "⌥L", custom: "⌥L"},
                 alignCenter: {default: "⌥C", custom: "⌥C"},

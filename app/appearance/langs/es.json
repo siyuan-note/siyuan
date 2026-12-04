@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Repasar las tarjetas del espacio de trabajo",
+	"keymapFlashcardReviewScope": "Repasar las tarjetas del ámbito actual",
 	"flashcardManagementShowAnswer": "Mostrar respuestas",
 	"flashcardManagementShowAnswerTip": "Mostrar resúmenes de las respuestas en la lista de tarjetas cuando tengan una respuesta independiente",
 	"flashcardQuickTextCreated": "Tarjeta creada",

@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Понови картице у радном простору",
+	"keymapFlashcardReviewScope": "Понови картице у тренутном опсегу",
 	"flashcardManagementShowAnswer": "Prikaži odgovore",
 	"flashcardManagementShowAnswerTip": "Prikaži sažetke odgovora na listi kartica koje imaju zaseban odgovor",
 	"flashcardQuickTextCreated": "Картица је направљена",

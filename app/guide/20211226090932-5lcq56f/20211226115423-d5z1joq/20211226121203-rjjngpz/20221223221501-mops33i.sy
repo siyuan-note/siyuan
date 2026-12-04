@@ -887,6 +887,56 @@
 			]
 		},
 		{
+			"ID": "20261204000000-p3t9y6s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204000000-p3t9y6s",
+				"updated": "20261204000000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快速鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 為 「複習目前文件及子文件的閃卡」設定快速鍵。可在編輯器中使用，也可在文件樹選取文件後使用。"
+				}
+			]
+		},
+		{
 			"ID": "20260614194439-vi1i5u5",
 			"Type": "NodeParagraph",
 			"Properties": {

@@ -49,6 +49,7 @@ const fixture = (count = 1) => {
         deleteDocTreeItems: (selected: typeof items) => calls.push(["delete", selected]),
         openFileById: (options: {id: string}) => calls.push(["open", options.id]),
         openCardByScope: (_app: object, ...scope: unknown[]) => calls.push(["card", ...scope]),
+        openFlashcardV2DocumentTree: (_app: object, ...scope: unknown[]) => calls.push(["cardTree", ...scope]),
         getDisplayName: (name: string) => name,
         getNotebookName: (id: string) => `Notebook ${id}`,
         execByCommand: (options: {command: string, fileLiElements: Element[]}) => calls.push(["command", options]),
@@ -56,8 +57,8 @@ const fixture = (count = 1) => {
     return {
         calls, items,
         shortcut: (value: string) => { shortcut = value; },
-        press: (key: string, shiftKey = false) => handle({}, {
-            key, shiftKey, target: {tagName: "DIV"}, preventDefault() {}, stopPropagation() {},
+        press: (key: string, shiftKey = false, repeat = false) => handle({}, {
+            key, shiftKey, repeat, target: {tagName: "DIV"}, preventDefault() {}, stopPropagation() {},
         } as unknown as KeyboardEvent),
     };
 };
@@ -102,4 +103,18 @@ test("virtual tree flashcard shortcuts open v2 scopes from logical document and 
     notebook.shortcut("spaceRepetition");
     assert.equal(notebook.press("r"), true);
     assert.deepEqual(notebook.calls, [["card", "notebook", "box", "Notebook box", true]]);
+});
+
+test("document tree review shortcut opens the primary document and ignores notebooks and key repeats", () => {
+    const document = fixture(3);
+    document.shortcut("flashcardReviewDocumentTree");
+    assert.equal(document.press("r"), true);
+    assert.equal(document.press("r", false, true), true);
+    assert.deepEqual(document.calls, [["cardTree", "0", "review"]]);
+
+    const notebook = fixture();
+    notebook.items[0].kind = "notebook";
+    notebook.shortcut("flashcardReviewDocumentTree");
+    assert.ok(!notebook.press("r"));
+    assert.deepEqual(notebook.calls, []);
 });

@@ -21,6 +21,7 @@ export const flashcardDocumentTreeMenuItems = (app: App, id: string, onOpen?: ()
     ] as const).map(([mode, key]) => ({
         id: key,
         label: window.siyuan.languages[key],
+        accelerator: mode === "review" ? window.siyuan.config.keymap.editor.general.flashcardReviewDocumentTree?.custom : undefined,
         iconHTML: "",
         click: () => {
             openFlashcardV2DocumentTree(app, id, mode);

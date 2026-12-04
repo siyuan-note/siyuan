@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Review workspace flashcards",
+	"keymapFlashcardReviewScope": "Review flashcards in the current scope",
 	"flashcardManagementShowAnswer": "Show answers",
 	"flashcardManagementShowAnswerTip": "Show answer summaries in the card list when a card has a separate answer",
 	"flashcardQuickTextCreated": "Flashcard created",

@@ -892,6 +892,56 @@
 			]
 		},
 		{
+			"ID": "20261204000000-z7e6v2c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204000000-z7e6v2c",
+				"updated": "20261204000000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ショートカット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一般"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で 「このドキュメントと子ドキュメントのカードを復習」にショートカットを割り当てられます。エディター内、またはドキュメントツリーで文書を選択した状態で使えます。"
+				}
+			]
+		},
+		{
 			"ID": "20260614194342-4coyfp4",
 			"Type": "NodeParagraph",
 			"Properties": {

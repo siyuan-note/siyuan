@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Revisar os cartões do espaço de trabalho",
+	"keymapFlashcardReviewScope": "Revisar os cartões do escopo atual",
 	"flashcardManagementShowAnswer": "Mostrar respostas",
 	"flashcardManagementShowAnswerTip": "Mostra resumos das respostas na lista de cartões quando há uma resposta separada",
 	"flashcardQuickTextCreated": "Cartão de estudo criado",

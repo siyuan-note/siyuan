@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Ripassa le flashcard dello spazio di lavoro",
+	"keymapFlashcardReviewScope": "Ripassa le flashcard dell’ambito corrente",
 	"flashcardManagementShowAnswer": "Mostra risposte",
 	"flashcardManagementShowAnswerTip": "Mostra un riepilogo delle risposte nell’elenco delle schede quando hanno una risposta separata",
 	"flashcardQuickTextCreated": "Scheda di ripasso creata",

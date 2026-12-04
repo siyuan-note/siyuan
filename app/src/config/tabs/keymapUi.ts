@@ -24,6 +24,12 @@ import type {App} from "../../index";
 import {CALLOUT_PRESETS} from "../../protyle/wysiwyg/calloutType";
 
 const getKeymapLabel = (key: string) => {
+    if (key === "riffCard") {
+        return window.siyuan.languages.keymapFlashcardReviewWorkspace;
+    }
+    if (key === "spaceRepetition") {
+        return window.siyuan.languages.keymapFlashcardReviewScope;
+    }
     if (key === "quickMakeCard") {
         return window.siyuan.languages.configGroupCardCreation;
     }

@@ -1412,6 +1412,7 @@ declare namespace Config {
         goToDocumentEnd?: IKey;
         showInFolder?: IKey;
         spaceRepetition?: IKey;
+        flashcardReviewDocumentTree?: IKey;
         switchReadonly?: IKey;
         switchAdjust?: IKey;
         undo?: IKey;

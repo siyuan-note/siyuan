@@ -40,6 +40,7 @@ const setup = (mobile = false, readonly = false, controller?: Partial<DocTreeCon
         remove: () => { items.length = 0; }, append: (item: IMenu) => { if (!item.ignore) { items.push(item); } }};
     const keymap = Object.fromEntries(["addToDatabase", "spaceRepetition", "quickMakeCard", "search", "replace", "duplicate"]
         .map(key => [key, {custom: ""}]));
+    keymap.flashcardReviewDocumentTree = {custom: "⌥⇧F"};
     const cardExports: Record<string, unknown> = {};
     runInNewContext(transpileModule(readFileSync("src/card/makeCard.ts", "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
@@ -49,7 +50,7 @@ const setup = (mobile = false, readonly = false, controller?: Partial<DocTreeCon
             openFlashcardV2DocumentTree: (_app: object, ...scope: unknown[]) => flashcards.push(["tree", ...scope]),
             openFlashcardV2ScopeSettings: (...scope: unknown[]) => flashcards.push(["settings", ...scope]),
         } : {},
-        window: {siyuan: {languages: {}}},
+        window: {siyuan: {languages: {}, config: {keymap: {editor: {general: keymap}}}}},
     });
     runInNewContext(transpileModule(parse(readFileSync("src/menus/navigation.ts", "utf8"),
         {MOBILE: mobile, BROWSER: true}, false, true, "navigation.ts"), {
@@ -270,7 +271,9 @@ for (const mobile of [false, true]) {
         const cardItems = items.find(item => item.id === "riffCard").submenu as IMenu[];
         cardItems.find(item => item.id === "spaceRepetition").click(null, null);
         cardItems.find(item => item.id === "manage").click(null, null);
-        cardItems.find(item => item.id === "flashcardReviewDocumentTree").click(null, null);
+        const reviewTree = cardItems.find(item => item.id === "flashcardReviewDocumentTree");
+        assert.equal(reviewTree.accelerator, "⌥⇧F");
+        reviewTree.click(null, null);
         cardItems.find(item => item.id === "flashcardManageDocumentTree").click(null, null);
         cardItems.find(item => item.id === "flashcardStatisticsDocumentTree").click(null, null);
         cardItems.find(item => item.id === "flashcardScopeSettings").click(null, null);

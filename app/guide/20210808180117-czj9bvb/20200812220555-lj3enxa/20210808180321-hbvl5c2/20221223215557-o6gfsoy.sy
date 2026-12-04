@@ -887,6 +887,56 @@
 			]
 		},
 		{
+			"ID": "20261204000000-x9m2k7a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204000000-x9m2k7a",
+				"updated": "20261204000000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端可以在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快捷键"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 为 「复习当前文档及子文档的闪卡」设置快捷键。可在编辑器中使用，也可在文档树选中文档后使用。"
+				}
+			]
+		},
+		{
 			"ID": "20260614194151-0bh9rx5",
 			"Type": "NodeParagraph",
 			"Properties": {

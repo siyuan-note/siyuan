@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Powtórz fiszki w obszarze roboczym",
+	"keymapFlashcardReviewScope": "Powtórz fiszki w bieżącym zakresie",
 	"flashcardManagementShowAnswer": "Pokaż odpowiedzi",
 	"flashcardManagementShowAnswerTip": "Pokazuje podsumowania odpowiedzi na liście kart, jeśli karta ma osobną odpowiedź",
 	"flashcardQuickTextCreated": "Utworzono fiszkę",

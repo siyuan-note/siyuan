@@ -475,6 +475,33 @@ test("document shortcuts use summary titles and document-specific empty labels",
     }
 });
 
+test("document tree review shortcut uses the open document even when a block is focused", () => {
+    const bindings = new Proxy({}, {get: (_target, key) => key});
+    const config = {readonly: false, keymap: {general: bindings, editor: {general: bindings}}};
+    const calls: unknown[][] = [];
+    const keydown = loadFunction("src/boot/globalEvent/keydown.ts", "documentKeydown", {
+        window: {siyuan: {config}},
+        matchHotKey: (binding: string, event: {key: string}) => binding === event.key,
+        isEncryptedBox: (notebookId: string) => notebookId === "encrypted",
+        openFlashcardV2DocumentTree: (_app: unknown, ...scope: unknown[]) => calls.push(scope),
+    });
+    const protyle = {block: {id: "heading", rootID: "doc", showAll: true}, notebookId: "ordinary", options: {}};
+    const press = (repeat = false) => {
+        const event = Object.assign(keyboardEvent("flashcardReviewDocumentTree"), {repeat});
+        const handled = Boolean(keydown({}, event, protyle, null, false));
+        assert.equal(event.defaultPrevented, handled);
+        return handled;
+    };
+    assert.equal(press(), true);
+    assert.equal(press(true), true);
+    config.readonly = true;
+    assert.equal(press(), false);
+    config.readonly = false;
+    protyle.notebookId = "encrypted";
+    assert.equal(press(), false);
+    assert.deepEqual(calls, [["doc", "review"]]);
+});
+
 test("flashcard shortcut reviews a focused block and keeps the whole document scope in the regular view", () => {
     const bindings = new Proxy({}, {get: (_target, key) => key});
     const config = {readonly: false, keymap: {general: bindings, editor: {general: bindings}}};

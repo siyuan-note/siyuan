@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "複習工作空間閃卡",
+	"keymapFlashcardReviewScope": "複習目前範圍的閃卡",
 	"flashcardManagementShowAnswer": "顯示答案",
 	"flashcardManagementShowAnswerTip": "在清單中顯示有獨立答案的卡片的答案摘要",
 	"flashcardQuickTextCreated": "已建立閃卡",

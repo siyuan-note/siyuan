@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "مراجعة البطاقات التعليمية في مساحة العمل",
+	"keymapFlashcardReviewScope": "مراجعة البطاقات التعليمية في النطاق الحالي",
 	"flashcardManagementShowAnswer": "عرض الإجابات",
 	"flashcardManagementShowAnswerTip": "عرض ملخّصات الإجابات في قائمة البطاقات عند توفّر إجابة منفصلة",
 	"flashcardQuickTextCreated": "أُنشئت بطاقة المراجعة",

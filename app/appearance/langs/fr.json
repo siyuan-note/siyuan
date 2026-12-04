@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Réviser les cartes mémoire de l’espace de travail",
+	"keymapFlashcardReviewScope": "Réviser les cartes mémoire de la portée actuelle",
 	"flashcardManagementShowAnswer": "Afficher les réponses",
 	"flashcardManagementShowAnswerTip": "Afficher un résumé des réponses dans la liste pour les cartes qui ont une réponse distincte",
 	"flashcardQuickTextCreated": "Carte mémoire créée",

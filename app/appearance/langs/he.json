@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "חזרה על כרטיסיות בסביבת העבודה",
+	"keymapFlashcardReviewScope": "חזרה על כרטיסיות בתחום הנוכחי",
 	"flashcardManagementShowAnswer": "הצגת תשובות",
 	"flashcardManagementShowAnswerTip": "הצגת תקצירי תשובות ברשימת הכרטיסים כאשר לכרטיס יש תשובה נפרדת",
 	"flashcardQuickTextCreated": "כרטיסיית לימוד נוצרה",

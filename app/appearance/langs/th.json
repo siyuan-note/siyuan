@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "ทบทวนแฟลชการ์ดในพื้นที่ทำงาน",
+	"keymapFlashcardReviewScope": "ทบทวนแฟลชการ์ดในขอบเขตปัจจุบัน",
 	"flashcardManagementShowAnswer": "แสดงคำตอบ",
 	"flashcardManagementShowAnswerTip": "แสดงสรุปคำตอบในรายการการ์ดเมื่อการ์ดมีคำตอบแยกต่างหาก",
 	"flashcardQuickTextCreated": "สร้างแฟลชการ์ดแล้ว",

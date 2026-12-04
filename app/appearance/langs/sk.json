@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Opakovať kartičky v pracovnom priestore",
+	"keymapFlashcardReviewScope": "Opakovať kartičky v aktuálnom rozsahu",
 	"flashcardManagementShowAnswer": "Zobraziť odpovede",
 	"flashcardManagementShowAnswerTip": "Zobrazí súhrny odpovedí v zozname kariet, ak má karta samostatnú odpoveď",
 	"flashcardQuickTextCreated": "Kartička bola vytvorená",

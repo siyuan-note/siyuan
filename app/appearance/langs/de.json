@@ -1,4 +1,6 @@
 {
+	"keymapFlashcardReviewWorkspace": "Karteikarten im Arbeitsbereich wiederholen",
+	"keymapFlashcardReviewScope": "Karteikarten im aktuellen Bereich wiederholen",
 	"flashcardManagementShowAnswer": "Antworten anzeigen",
 	"flashcardManagementShowAnswerTip": "Antwortzusammenfassungen in der Kartenliste anzeigen, wenn eine separate Antwort vorhanden ist",
 	"flashcardQuickTextCreated": "Lernkarte erstellt",

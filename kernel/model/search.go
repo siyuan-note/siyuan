@@ -407,6 +407,14 @@ func SearchRefBlock(id, rootID, keyword string, beforeLen int, isSquareBrackets,
 // SearchRefBlockInBox 与 SearchRefBlock 一致，但按 boxID 路由到加密 db 或全局 db。
 // 加密笔记本内搜索块引目标时传入 boxID，只搜该 box 自己的加密 db，避免跨加密边界引用。
 func SearchRefBlockInBox(id, rootID, keyword string, beforeLen int, isSquareBrackets, isDatabase bool, boxID string) (ret []*Block, newDoc bool) {
+	return searchRefBlockInBox(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase, boxID, false)
+}
+
+func SearchRefBlockForPublish(id, rootID, keyword string, beforeLen int, isSquareBrackets, isDatabase bool) ([]*Block, bool) {
+	return searchRefBlockInBox(id, rootID, keyword, beforeLen, isSquareBrackets, isDatabase, "", true)
+}
+
+func searchRefBlockInBox(id, rootID, keyword string, beforeLen int, isSquareBrackets, isDatabase bool, boxID string, forPublish bool) (ret []*Block, newDoc bool) {
 	confEditorSnapshot := Conf.LoadEditor()
 
 	cachedTrees := map[string]*parse.Tree{}
@@ -422,7 +430,13 @@ func SearchRefBlockInBox(id, rootID, keyword string, beforeLen int, isSquareBrac
 	if "" == keyword {
 		// 查询为空时默认的块引排序规则按最近引用优先 https://github.com/siyuan-note/siyuan/issues/3218
 
-		typeFilter := Conf.Search.Load().TypeFilter()
+		searchSettings := Conf.LoadSearch()
+		if forPublish {
+			readerSettings := *searchSettings
+			readerSettings.DatabaseBlock = false
+			searchSettings = &readerSettings
+		}
+		typeFilter := searchSettings.TypeFilter()
 		ignoreLines := getRefSearchIgnoreLines()
 		refUsed := GetRefUsed()
 		refs := sql.QueryRefsRecentInBox(onlyDoc, typeFilter, ignoreLines, sortedRefUsedIDs(refUsed), boxID)
@@ -498,7 +512,7 @@ func SearchRefBlockInBox(id, rootID, keyword string, beforeLen int, isSquareBrac
 		return
 	}
 
-	ret = fullTextSearchRefBlockInBox(keyword, beforeLen, onlyDoc, boxID)
+	ret = fullTextSearchRefBlockInBox(keyword, beforeLen, onlyDoc, boxID, forPublish)
 	tmp := ret[:0]
 	var btsID []string
 	for _, b := range ret {
@@ -1723,6 +1737,9 @@ type BlockSearchOptions struct {
 	MergeDatabaseMirrors bool
 }
 
+// 数据库块索引混合整张表的字段值，无法按发布读者的行权限筛选。
+const publishSearchBlockTypeFilter = "type <> 'av'"
+
 // FullTextSearchBlock 按同一组命名条件搜索内容块。
 // Method：0 为关键字，1 为查询语法，2 为 SQL，3 为正则表达式；GroupBy：0 不分组，1 按文档分组。
 // OrderBy：0 按块类型，1/2 按创建时间升/降序，3/4 按更新时间升/降序，5 按文档内内容顺序，6/7 按相关度升/降序。
@@ -1785,6 +1802,10 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 		searchSettings = &publicSettings
 	}
 	ftsColumns := ftsColumnFilter(searchColumns(searchSettings))
+	typeFilter := buildTypeFilter(types, subTypes)
+	if options.PublicFieldsOnly {
+		typeFilter += " AND " + publishSearchBlockTypeFilter
+	}
 	excludeFilter, excludeArgs := buildPublishAccessExclusionFilter(excludeBoxIDs, excludeDocIDs)
 	var ignoreFilter string
 	if ignoreLines := getSearchIgnoreLines(); 0 < len(ignoreLines) {
@@ -1803,7 +1824,6 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 	timing.Stage("query")
 	switch method {
 	case 1: // 查询语法
-		typeFilter := buildTypeFilter(types, subTypes)
 		boxFilter, boxArgs := buildBoxesFilter(boxes)
 		boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs())
 		boxFilter += boxDocFilter + excludeFilter
@@ -1821,7 +1841,6 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 			return
 		}
 	case 3: // 正则表达式
-		typeFilter := buildTypeFilter(types, subTypes)
 		boxFilter, boxArgs := buildBoxesFilter(boxes)
 		boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs())
 		boxFilter += boxDocFilter + excludeFilter
@@ -1830,7 +1849,6 @@ func FullTextSearchBlock(options BlockSearchOptions) (ret []*Block, matchedBlock
 		pathFilter, pathArgs := buildPathsFilter(paths)
 		blocks, matchedBlockCount, matchedRootCount = fullTextSearchByRegexpInBox(ctx, searchSettings, query, boxFilter, pathFilter, boxArgs, pathArgs, typeFilter, ignoreFilter, orderByClause, beforeLen, page, pageSize, boxID)
 	default: // 关键字
-		typeFilter := buildTypeFilter(types, subTypes)
 		boxFilter, boxArgs := buildBoxesFilter(boxes)
 		boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs())
 		boxFilter += boxDocFilter + excludeFilter
@@ -2449,13 +2467,17 @@ func removeLimitClause(stmt string) string {
 }
 
 // fullTextSearchRefBlockInBox 在指定笔记本内搜索可引用块，空 boxID 使用全局数据库。
-func fullTextSearchRefBlockInBox(keyword string, beforeLen int, onlyDoc bool, boxID string) (ret []*Block) {
+func fullTextSearchRefBlockInBox(keyword string, beforeLen int, onlyDoc bool, boxID string, forPublish bool) (ret []*Block) {
 	confSearchSnapshot := Conf.LoadSearch()
 
 	keyword = filterQueryInvisibleChars(keyword)
+	var publishFilter string
+	if forPublish {
+		publishFilter = " AND " + publishSearchBlockTypeFilter
+	}
 
 	if id := extractID(keyword); "" != id {
-		ret, _, _ = searchBySQLInBox("SELECT * FROM `blocks` WHERE `id` = '"+id+"'", 36, 1, 32, boxID)
+		ret, _, _ = searchBySQLInBox("SELECT * FROM `blocks` WHERE `id` = '"+id+"'"+publishFilter, 36, 1, 32, boxID)
 		return
 	}
 
@@ -2476,6 +2498,7 @@ func fullTextSearchRefBlockInBox(keyword string, beforeLen int, onlyDoc bool, bo
 	} else {
 		stmt += " IN " + confSearchSnapshot.TypeFilter()
 	}
+	stmt += publishFilter
 
 	if ignoreLines := getRefSearchIgnoreLines(); 0 < len(ignoreLines) {
 		// Support ignore search results https://github.com/siyuan-note/siyuan/issues/10089

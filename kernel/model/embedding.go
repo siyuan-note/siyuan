@@ -455,6 +455,14 @@ func (h *scoredHeap) Pop() any {
 }
 
 func SemanticSearchBlock(query string, boxes, paths []string, types, subTypes map[string]bool, page, pageSize int, excludeBoxIDs, excludeDocIDs []string) (blocks []*Block, matchedBlockCount, matchedRootCount, pageCount int) {
+	return semanticSearchBlock(query, boxes, paths, types, subTypes, page, pageSize, excludeBoxIDs, excludeDocIDs, false)
+}
+
+func SemanticSearchBlockForPublish(query string, boxes, paths []string, types, subTypes map[string]bool, page, pageSize int, excludeBoxIDs, excludeDocIDs []string) ([]*Block, int, int, int) {
+	return semanticSearchBlock(query, boxes, paths, types, subTypes, page, pageSize, excludeBoxIDs, excludeDocIDs, true)
+}
+
+func semanticSearchBlock(query string, boxes, paths []string, types, subTypes map[string]bool, page, pageSize int, excludeBoxIDs, excludeDocIDs []string, forPublish bool) (blocks []*Block, matchedBlockCount, matchedRootCount, pageCount int) {
 	blocks = []*Block{}
 
 	if !embeddingTableOk || !isEmbeddingEnabled() || "" == query {
@@ -483,6 +491,9 @@ func SemanticSearchBlock(query string, boxes, paths []string, types, subTypes ma
 	pathFilter, pathArgs := buildPathsFilter(paths, "be.")
 	boxDocFilter, boxDocArgs := buildRootIDExclusionFilter(hiddenBoxDocRootIDs(), "b.")
 	excludeFilter, excludeArgs := buildPublishAccessExclusionFilter(excludeBoxIDs, excludeDocIDs, "b.")
+	if forPublish {
+		excludeFilter += " AND b." + publishSearchBlockTypeFilter
+	}
 	typeFilter := buildTypeFilter(types, subTypes, "b.")
 	hasFilter := 0 < len(boxes) || 0 < len(paths) || 0 < len(types) || "" != boxDocFilter || "" != excludeFilter
 	hasTypeFilter := 0 < len(types)

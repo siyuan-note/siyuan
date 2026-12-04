@@ -154,4 +154,21 @@ func TestEmbeddingSpaceSearch(t *testing.T) {
 			t.Fatalf("boxes=%v types=%v page=%d: got %v, want %s", check.boxes, check.types, check.page, blocks, check.want)
 		}
 	}
+
+	const database = "20261027100008-test008"
+	exec("INSERT INTO blocks VALUES (?, '', ?, '', 'box', '/doc.sy', '/Doc', '', '', '', '', 'database cell text', '', '', 18, 'av', '', '', 0, '1', '1')", database, database)
+	exec("INSERT INTO block_embeddings (id, root_id, box, path, embedding, model, space) VALUES (?, ?, 'box', '/doc.sy', ?, 'model', ?)", database, database, encodeVector([]float32{1, 0}), space)
+	blocks, _, _, _ := SemanticSearchBlockForPublish("query", []string{"box"}, nil, nil, nil, 1, 1, nil, nil)
+	if len(blocks) != 1 || blocks[0].ID != first {
+		t.Fatalf("reader search lost the visible match: %+v", blocks)
+	}
+	types := map[string]bool{"databaseBlock": true}
+	blocks, count, roots, pages := SemanticSearchBlockForPublish("query", nil, nil, types, nil, 1, 20, nil, nil)
+	if len(blocks) != 0 || count != 0 || roots != 0 || pages != 0 {
+		t.Fatalf("reader search returned database index data: %+v, %d/%d/%d", blocks, count, roots, pages)
+	}
+	blocks, count, _, _ = SemanticSearchBlock("query", nil, nil, types, nil, 1, 20, nil, nil)
+	if len(blocks) != 1 || blocks[0].ID != database || count != 1 {
+		t.Fatalf("administrator search lost the database match: %+v, %d", blocks, count)
+	}
 }

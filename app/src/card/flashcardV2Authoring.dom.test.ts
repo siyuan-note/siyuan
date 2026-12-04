@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FLASHCARD_SLASH_TYPES, type IFlashcardV2ClozeDraft, type IFlashcardV2SlashDraft, type TFlashcardAuthoringMode} from "./flashcardV2AuthoringTypes";
 
 const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TYPES) => {
@@ -215,6 +215,124 @@ const runInAuthoringBrowser = async (body: string) => {
 const authoringSource = (file: string) => transpileModule(readFileSync("src/card/" + file, "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
+
+const blockReferenceFocusCase = (hintProgram: string, selectionProgram: string, focusProgram: string,
+    newFileProgram: string, formProgram: string) => {
+    const surface = document.createElement("div");
+    surface.innerHTML = '<div class="protyle-wysiwyg"><div data-node-id="block"><div contenteditable="true"></div></div></div>' +
+        '<div class="protyle-hint"><input></div>';
+    document.body.appendChild(surface);
+    const editor = surface.querySelector<HTMLElement>(".protyle-wysiwyg");
+    const editable = editor.querySelector<HTMLElement>("[contenteditable]");
+    const panel = surface.querySelector<HTMLElement>(".protyle-hint");
+    const input = panel.querySelector("input");
+    const other = document.createElement("input");
+    document.body.appendChild(other);
+    const focusByRange = (range: Range) => {
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+    };
+    const hasClosestBlock = (start: Node) => (start instanceof Element ? start : start.parentElement)?.closest("[data-node-id]");
+    const load = (program: string, dependencies: Record<string, object>) => {
+        const exports = {};
+        new Function("exports", "require", program)(exports, (path: string) => dependencies[path] || {});
+        return exports;
+    };
+    const selection = load(selectionProgram, {
+        "../protyle/util/hasClosest": {hasClosestBlock},
+    });
+    const referenceFocus = load(focusProgram, {
+        "../protyle/util/selectionOffsets": {focusByRange},
+        "./newFileSelection": selection,
+    });
+    const constants = {BLOCK_HINT_KEYS: ["(("], ZWSP: "\u200b"};
+    let complete: (id: string) => void;
+    let created = 0;
+    const newFile = load(newFileProgram, {
+        "../constants": {Constants: constants},
+        "../editor/rename": {normalizeDocumentTitle: String},
+        "../protyle/util/hasClosest": {hasClosestBlock},
+        "../protyle/ui/hideElements": {hideElements: () => {}},
+        "./documentCreate": {documentParentID: () => "document"},
+        "./configuredDocument": {createConfiguredDocument: (_request: unknown, options: {onCreated: typeof complete}) => {
+            complete = options.onCreated;
+            created++;
+        }},
+        "./newFileSelection": selection,
+        "./blockReferenceFocus": referenceFocus,
+    });
+    const {bindFlashcardV2EditorSaveKey} = load(formProgram, {}) as typeof import("./flashcardV2Form");
+    let saves = 0;
+    bindFlashcardV2EditorSaveKey(surface, () => saves++);
+    const caret = "‸";
+    const dependencies = {
+        Constants: constants, Lute: {Caret: caret}, hasClosestBlock,
+        hideElements: () => { panel.hidden = true; input.blur(); window.getSelection().removeAllRanges(); },
+        shouldCaptureHintUndoFocus: () => false,
+        ...selection, ...referenceFocus, ...newFile,
+    };
+    const hint = new Function(...Object.keys(dependencies), hintProgram)(...Object.values(dependencies));
+    const protyle = {block: {rootID: "document"}, notebookId: "notebook", path: "/document.sy", hint: {element: panel},
+        wysiwyg: {element: editor}, toolbar: {
+            range: undefined as Range,
+            setInlineMark: (_protyle: unknown, _type: string, _action: string, {color}: {color: string}) => {
+                const reference = document.createElement("span");
+                reference.dataset.id = color.split(constants.ZWSP)[0];
+                reference.textContent = color.split(constants.ZWSP)[2];
+                protyle.toolbar.range.deleteContents();
+                protyle.toolbar.range.insertNode(reference);
+                protyle.toolbar.range.selectNodeContents(reference);
+                return [reference];
+            },
+        }};
+    const run = (command: string, focusElsewhere = false, switchDocument = false) => {
+        const existing = command === "existing";
+        editable.textContent = "Question";
+        const range = document.createRange();
+        range.selectNodeContents(editable);
+        protyle.toolbar.range = range;
+        panel.hidden = false;
+        input.focus();
+        const value = existing ? '<span data-id="existing">Document</span>' :
+            `((${command} "Question"${constants.ZWSP}'Document${caret}'))`;
+        hint.fill(value, protyle, false);
+        if (!existing) {
+            if (focusElsewhere) { other.focus(); }
+            if (switchDocument) { protyle.block.rootID = "switched"; }
+            complete("created");
+        }
+        const cursor = window.getSelection();
+        const reference = editable.querySelector("span");
+        let caretAfter = false;
+        if (reference?.contains(cursor.anchorNode) && cursor.isCollapsed) {
+            const prefix = document.createRange();
+            prefix.selectNodeContents(reference);
+            prefix.setEnd(cursor.anchorNode, cursor.anchorOffset);
+            caretAfter = prefix.toString() === reference.textContent;
+        }
+        const before = saves;
+        document.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", ctrlKey: true, bubbles: true}));
+        return [reference?.dataset.id ?? null, document.activeElement === editable, caretAfter, saves - before];
+    };
+    return [run("existing"), run("newFile"), run("newSubDoc"), run("newFile", true), run("newFile", false, true), created];
+};
+
+test("reference insertion returns keyboard focus to the inline flashcard editor", async () => {
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/hint/index.ts", "utf8"), ScriptTarget.Latest);
+    const declaration = source.statements.find(node => isClassDeclaration(node) && node.name.text === "Hint");
+    assert.ok(declaration && isClassDeclaration(declaration));
+    const fill = declaration.members.find(member => member.name?.getText(source) === "fill");
+    const hint = transpileModule(`return new class { source = "search"; splitChar = "(("; lastIndex = -1;
+        consumeRefBracketClose() {} ${fill.getText(source)} };`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const programs = [hint, authoringSource("../util/newFileSelection.ts"), authoringSource("../util/blockReferenceFocus.ts"),
+        authoringSource("../util/newFile.ts"),
+        authoringSource("flashcardV2Form.ts")];
+    const result = await runInAuthoringBrowser("window.siyuan={config:{editor:{blockRefDynamicAnchorTextMaxLen:100}}};(" +
+        blockReferenceFocusCase.toString() + ")(..." + JSON.stringify(programs) + ");");
+    assert.deepEqual(result, [["existing", true, true, 1], ["created", true, true, 1], ["created", true, true, 1],
+        ["created", false, false, 0], [null, false, false, 0], 4]);
+});
 
 const reviewCounterCase = (tooltipProgram: string, counterProgram: string) => {
     const load = (program: string, dependencies: Record<string, object>) => {

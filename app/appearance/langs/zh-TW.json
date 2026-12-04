@@ -1,4 +1,5 @@
 {
+	"tableFitWidth": "配合頁面寬度",
 	"localFileOpenConfirmation": "使用系統預設應用程式開啟本機檔案前確認",
 	"localFileOpenConfirmationTip": "選擇哪些本機檔案在開啟前需要顯示完整路徑並要求確認",
 	"localFileOpenConfirmAll": "確認所有類型的檔案",

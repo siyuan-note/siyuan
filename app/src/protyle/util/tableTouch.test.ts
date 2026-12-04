@@ -68,7 +68,8 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
     const constants = new Proxy<Record<string, string | number>>({ZWSP: "\u200b", TIMEOUT_LONGPRESS: 20,
         SIZE_DRAG_THRESHOLD: 5, TABLE_PINNED_COLUMN_ACTIVE: "data-table-pinned-column-active",
         TABLE_PINNED_COLUMN_CELL: "data-table-pinned-column-cell",
-        CUSTOM_SY_TABLE_HEIGHT: "custom-sy-table-height"}, {get: (target, key: string) => target[key] || key});
+        CUSTOM_SY_TABLE_HEIGHT: "custom-sy-table-height", CUSTOM_SY_TABLE_FIT_WIDTH: "custom-sy-table-fit-width"},
+    {get: (target, key: string) => target[key] || key});
     const stubs: Record<string, object | (() => object)> = {
         "src/constants.ts": {Constants: constants},
         "src/menus/menuToggle.ts": {toggleMenu: (options: {build: (menu: object, session: object) => void}) => {
@@ -1877,6 +1878,42 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
     for (const [styleName, style] of Object.entries(layoutStyles)) {
         layoutStyle.textContent = style;
         mobile = styleName.startsWith("mobile/");
+        {
+            const f = fixture();
+            const attribute = "custom-sy-table-fit-width";
+            f.table.style.margin = "0";
+            const node = f.table.closest(".table");
+            const scroller = f.table.parentElement;
+            const cols = Array.from(f.table.querySelectorAll("col"));
+            cols[1].style.width = "520px";
+            cols[1].style.minWidth = "430px";
+            f.cell(1, 1).textContent = "word".repeat(40);
+            f.cell(1, 1).style.width = "650px";
+            const previous = cols.map(col => col.getAttribute("style"));
+            const originalWidth = f.table.offsetWidth;
+            const checkFits = () => check.ok(Math.abs(f.table.offsetWidth - scroller.clientWidth) <= 1, styleName);
+            check.ok(originalWidth > scroller.clientWidth, styleName);
+            node.setAttribute(attribute, "true");
+            checkFits();
+            check.ok(f.cell(1, 1).scrollWidth <= f.cell(1, 1).clientWidth + 1, "long strings wrap without cell overflow");
+            if (styleName === "base/daylight") {
+                const saved = document.createElement("template");
+                saved.innerHTML = lute.Md2BlockDOM(lute.BlockDOM2Md(node.outerHTML));
+                check.equal(saved.content.querySelector(".table").getAttribute(attribute), "true");
+                check.equal(saved.content.querySelectorAll("col")[1].style.width, "520px");
+            }
+            node.setAttribute("custom-pinthead", "true");
+            f.root.style.width = "300px";
+            checkFits();
+            f.root.style.width = "138px";
+            check.ok(scroller.scrollWidth > scroller.clientWidth, "a narrow viewport retains horizontal scrolling");
+            check.ok(Array.from(f.table.rows[0].cells).every(cell => cell.offsetWidth >= 59), "each column stays readable");
+            node.removeAttribute(attribute);
+            check.deepEqual(cols.map(col => col.getAttribute("style")), previous);
+            check.equal(f.cell(1, 1).style.width, "650px");
+            check.equal(f.table.offsetWidth, originalWidth);
+            f.dispose();
+        }
         if (mobile) {
             const f = fixture();
             f.table.querySelectorAll("td, th").forEach(cell => cell.replaceChildren());

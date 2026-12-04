@@ -1,5 +1,6 @@
 import {cacheTableVirtualizationRows, isTableVirtualSelectionRow, restoreTableVirtualizationDOM, restoreTableVirtualizationRows, setTableVirtualSelection, TABLE_VIRTUAL_COLUMNS, TABLE_VIRTUAL_ID} from "../util/tableVirtualizationDOM";
 import {getTableCellRichEventTarget, getTableCellRichSelectionHost} from "../util/tableCellRichContext";
+import {Constants} from "../../constants";
 
 export const LARGE_TABLE_ROW_THRESHOLD = 256;
 // 奇数行替换为一个占位行后，后续内容的隔行底色顺序保持不变。
@@ -26,7 +27,8 @@ const isTableResizeDependent = (table: HTMLTableElement) => {
     const styles = (table as HTMLTableElement & {
         computedStyleMap?: () => {get: (property: string) => {toString: () => string}},
     }).computedStyleMap?.();
-    return !styles || styles.get("width")?.toString() !== "max-content" ||
+    return table.closest(".table")?.getAttribute(Constants.CUSTOM_SY_TABLE_FIT_WIDTH) === "true" ||
+        !styles || styles.get("width")?.toString() !== "max-content" ||
         !["0px", "auto"].includes(styles.get("min-width")?.toString()) || styles.get("max-width")?.toString() !== "none";
 };
 
@@ -56,7 +58,7 @@ export class LargeTableVirtualizer {
         const signal = this.abortController.signal;
         this.observer = new MutationObserver(records => this.onMutations(records));
         this.observer.observe(editor, {childList: true, subtree: true, characterData: true, attributes: true,
-            attributeFilter: ["style", "class", "rowspan", "colspan", "custom-pinthead"]});
+            attributeFilter: ["style", "class", "rowspan", "colspan", "custom-pinthead", Constants.CUSTOM_SY_TABLE_FIT_WIDTH]});
         const initialStyle = getComputedStyle(editor);
         this.font = initialStyle.font;
         this.layout = [viewport.clientWidth, editor.clientWidth, initialStyle.paddingLeft, initialStyle.paddingRight].join("/");
@@ -214,6 +216,8 @@ export class LargeTableVirtualizer {
         if (records.length === 0) {
             return;
         }
+        const fitWidthChanges = new Set(records.filter(record => record.attributeName === Constants.CUSTOM_SY_TABLE_FIT_WIDTH)
+            .map(record => record.target));
         records.forEach(record => {
             const element = record.target instanceof Element ? record.target : record.target.parentElement;
             const table = element?.closest("table");
@@ -222,7 +226,7 @@ export class LargeTableVirtualizer {
             }
         });
         this.states.forEach((state, table) => {
-            if (!table.isConnected || records.some(record => table.contains(record.target) ||
+            if (fitWidthChanges.has(table.closest(".table")) || !table.isConnected || records.some(record => table.contains(record.target) ||
                 record.type === "childList" && record.target instanceof Element && record.target.contains(table))) {
                 const relevant = records.filter(record => table.contains(record.target));
                 const cellContentOnly = table.isConnected && relevant.length > 0 && relevant.every(record => {
@@ -250,7 +254,7 @@ export class LargeTableVirtualizer {
                     node.matches(".table__cell-editor.table__cell--inline"));
         });
         // 文档加载及事务替换会引入新的表格，单元格输入无需反复初始化。
-        if (inlineEditorReady || records.some(record => Array.from(record.addedNodes).some(node => node instanceof Element &&
+        if (fitWidthChanges.size > 0 || inlineEditorReady || records.some(record => Array.from(record.addedNodes).some(node => node instanceof Element &&
             (node.matches('[data-type="NodeTable"]') || !!node.querySelector('[data-type="NodeTable"]'))))) {
             this.scan = true;
             this.schedule();

@@ -1031,10 +1031,11 @@ test("super block column insertion actions follow block insertion actions", () =
 });
 
 test("table block width actions keep current-column and whole-table scopes together", () => {
-    assert.deepEqual(getEntryCatalogChildren("gutter.single.table").slice(1, 4).map((item) => item.key), [
+    assert.deepEqual(getEntryCatalogChildren("gutter.single.table").slice(1, 5).map((item) => item.key), [
         "useDefaultWidth",
         "distributeAllColWidths",
         "useDefaultWidthForAllColumns",
+        "tableFitWidth",
     ]);
 });
 
@@ -1476,6 +1477,8 @@ test("simple profile follows the reviewed defaults", () => {
         "gutter.single.table.tableHeaderColumn",
         "gutter.single.table.distributeAllColWidths",
         "gutter.single.table.useDefaultWidthForAllColumns",
+        "gutter.single.table.tableFitWidth",
+        "inline.text.more.tableFitWidth",
         "gutter.single.table.alignment.alignTop",
         "gutter.single.table.alignment.alignMiddle",
         "gutter.single.table.alignment.alignBottom",

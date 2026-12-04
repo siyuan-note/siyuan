@@ -1,4 +1,5 @@
 {
+	"tableFitWidth": "An Seitenbreite anpassen",
 	"localFileOpenConfirmation": "Vor dem Öffnen lokaler Dateien mit der Standardanwendung bestätigen",
 	"localFileOpenConfirmationTip": "Wähle, bei welchen lokalen Dateien vor dem Öffnen der vollständige Pfad angezeigt und eine Bestätigung angefordert wird",
 	"localFileOpenConfirmAll": "Alle Dateitypen bestätigen",

@@ -211,21 +211,21 @@ const syncBlockAttrs = (element: Element, operation: Extract<IOperation, {action
     const hasStyle = Object.prototype.hasOwnProperty.call(attrs, "style");
     const hasMindmapView = Object.prototype.hasOwnProperty.call(attrs, Constants.CUSTOM_SY_LIST_MINDMAP);
     const hasMindmapMetadata = Object.prototype.hasOwnProperty.call(attrs, Constants.CUSTOM_SY_LIST_MINDMAP_DATA);
-    const hasTableHeight = Object.prototype.hasOwnProperty.call(attrs, Constants.CUSTOM_SY_TABLE_HEIGHT);
+    const tableAttrs = [Constants.CUSTOM_SY_TABLE_HEIGHT, Constants.CUSTOM_SY_TABLE_FIT_WIDTH]
+        .filter(name => Object.prototype.hasOwnProperty.call(attrs, name));
     const tabsAttrs = ["tabs-active-id", "tabs-position", "tabs-task"]
         .filter(name => Object.prototype.hasOwnProperty.call(attrs, name));
-    if (!hasFold && !hasStyle && !hasMindmapView && !hasMindmapMetadata && !hasTableHeight && tabsAttrs.length === 0) {
+    if (!hasFold && !hasStyle && !hasMindmapView && !hasMindmapMetadata && tableAttrs.length === 0 && tabsAttrs.length === 0) {
         return;
     }
     element.querySelectorAll(`[data-node-id="${operation.id}"]`).forEach(item => {
-        if (hasTableHeight) {
-            const name = Constants.CUSTOM_SY_TABLE_HEIGHT;
+        tableAttrs.forEach(name => {
             if (attrs[name]) {
                 item.setAttribute(name, attrs[name]);
             } else {
                 item.removeAttribute(name);
             }
-        }
+        });
         if (hasMindmapMetadata) {
             if (attrs[Constants.CUSTOM_SY_LIST_MINDMAP_DATA]) {
                 item.setAttribute(Constants.CUSTOM_SY_LIST_MINDMAP_DATA, attrs[Constants.CUSTOM_SY_LIST_MINDMAP_DATA]);

@@ -1,4 +1,5 @@
 {
+	"tableFitWidth": "Fit to page width",
 	"localFileOpenConfirmation": "Confirm before opening local files with the default application",
 	"localFileOpenConfirmationTip": "Choose which local files show the full path and require confirmation before opening",
 	"localFileOpenConfirmAll": "Confirm all file types",

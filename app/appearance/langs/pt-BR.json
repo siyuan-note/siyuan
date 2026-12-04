@@ -1,4 +1,5 @@
 {
+	"tableFitWidth": "Ajustar à largura da página",
 	"localFileOpenConfirmation": "Confirmar antes de abrir arquivos locais com o aplicativo padrão",
 	"localFileOpenConfirmationTip": "Escolha quais arquivos locais exibem o caminho completo e exigem confirmação antes de abrir",
 	"localFileOpenConfirmAll": "Confirmar todos os tipos de arquivo",

@@ -1,4 +1,5 @@
 {
+	"tableFitWidth": "适应页面宽度",
 	"localFileOpenConfirmation": "使用系统默认应用打开本地文件前确认",
 	"localFileOpenConfirmationTip": "选择哪些本地文件在打开前需要显示完整路径并请求确认",
 	"localFileOpenConfirmAll": "确认所有类型的文件",

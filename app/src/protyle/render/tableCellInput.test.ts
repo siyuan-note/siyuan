@@ -1356,8 +1356,11 @@ test("table cell editors preserve input, viewport and alignment, and consume tab
     const tableControl = createSourceFile("tableControl.ts", read("../util/tableControl.ts"), ScriptTarget.Latest, true);
     const columnResize = tableControl.statements.find(isClassDeclaration).members.find(member =>
         member.name?.getText(tableControl) === "startColumnResize");
-    assert.ok(columnResize);
-    const columnResizeSource = compile("class ColumnResizeController {" + columnResize.getText(tableControl) + "}");
+    const isTableFitWidth = tableControl.statements.filter(isVariableStatement).find(statement =>
+        statement.declarationList.declarations.some(declaration => declaration.name.getText(tableControl) === "isTableFitWidth"));
+    assert.ok(columnResize && isTableFitWidth);
+    const columnResizeSource = compile(isTableFitWidth.getText(tableControl) +
+        "\nclass ColumnResizeController {" + columnResize.getText(tableControl) + "}");
     const members = wysiwyg.statements.find(isClassDeclaration).members.filter(member =>
         ["inputTimeout", "pendingInputTimeouts", "runningInputTasks", "scheduleInput", "runInput", "flushPendingInput"]
             .includes(member.name?.getText(wysiwyg)));

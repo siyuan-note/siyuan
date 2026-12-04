@@ -1,4 +1,5 @@
 {
+	"tableFitWidth": "Sayfa genişliğine sığdır",
 	"localFileOpenConfirmation": "Yerel dosyaları varsayılan uygulamayla açmadan önce onayla",
 	"localFileOpenConfirmationTip": "Açılmadan önce tam yolu gösterilecek ve onay istenecek yerel dosyaları seçin",
 	"localFileOpenConfirmAll": "Tüm dosya türlerini onayla",

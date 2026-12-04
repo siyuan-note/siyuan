@@ -1,4 +1,5 @@
 {
+	"tableFitWidth": "ملاءمة عرض الصفحة",
 	"localFileOpenConfirmation": "التأكيد قبل فتح ملف محلي بالتطبيق الافتراضي للنظام",
 	"localFileOpenConfirmationTip": "اختر الملفات المحلية التي يُعرض مسارها الكامل ويُطلب تأكيد فتحها",
 	"localFileOpenConfirmAll": "تأكيد جميع أنواع الملفات",

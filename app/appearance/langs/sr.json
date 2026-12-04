@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Потврда пре отварања локалних датотека у подразумеваној апликацији",
+	"localFileOpenConfirmationTip": "Изаберите за које локалне датотеке се приказује путања и тражи потврда пре отварања",
+	"localFileOpenConfirmAll": "Потврда за све типове датотека",
+	"localFileOpenConfirmRisky": "Потврда само за ризичне или непрепознате датотеке",
 	"keymapFlashcardReviewWorkspace": "Понови картице у радном простору",
 	"keymapFlashcardReviewScope": "Понови картице у тренутном опсегу",
 	"flashcardManagementShowAnswer": "Prikaži odgovore",

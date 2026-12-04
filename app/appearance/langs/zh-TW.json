@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "使用系統預設應用程式開啟本機檔案前確認",
+	"localFileOpenConfirmationTip": "選擇哪些本機檔案在開啟前需要顯示完整路徑並要求確認",
+	"localFileOpenConfirmAll": "確認所有類型的檔案",
+	"localFileOpenConfirmRisky": "僅確認高風險或無法識別的檔案",
 	"keymapFlashcardReviewWorkspace": "複習工作空間閃卡",
 	"keymapFlashcardReviewScope": "複習目前範圍的閃卡",
 	"flashcardManagementShowAnswer": "顯示答案",

@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "التأكيد قبل فتح ملف محلي بالتطبيق الافتراضي للنظام",
+	"localFileOpenConfirmationTip": "اختر الملفات المحلية التي يُعرض مسارها الكامل ويُطلب تأكيد فتحها",
+	"localFileOpenConfirmAll": "تأكيد جميع أنواع الملفات",
+	"localFileOpenConfirmRisky": "تأكيد الملفات عالية الخطورة أو غير المعروفة فقط",
 	"keymapFlashcardReviewWorkspace": "مراجعة البطاقات التعليمية في مساحة العمل",
 	"keymapFlashcardReviewScope": "مراجعة البطاقات التعليمية في النطاق الحالي",
 	"flashcardManagementShowAnswer": "عرض الإجابات",

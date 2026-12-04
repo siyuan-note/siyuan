@@ -1615,6 +1615,7 @@ var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard"
 // 只提交 fontFamily、fontWeight 时按新的首选字体重建 fontFamilies；显式提交 fontFamilies 时以该列表为准。
 // hideBreadcrumbIcons 隐藏面包屑中有文字的路径项图标，独立于 globalBreadcrumb，默认关闭，null 恢复默认。
 // mindmapDefaultNodeShape 只用于手动添加的思维导图节点，默认 theme 表示跟随主题，null 恢复默认。
+// localFileOpenConfirmation 默认 all。risky-or-unknown 仅对桌面主进程识别的普通本地文件免确认，null 恢复默认。
 var SetEditor = define[SetEditorRequest, *SettingEditor]("setEditor", "/api/setting/setEditor", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "editor", Merge: true}}, "POST")
 
 // PatchSetting 保留省略字段，成功后客户端重新读取配置；通知不包含密码或密钥。

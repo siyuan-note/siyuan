@@ -52944,6 +52944,20 @@
             }
           ]
         },
+        "localFileOpenConfirmation": {
+          "enum": [
+            "all",
+            "risky-or-unknown"
+          ],
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "markdown": {
           "anyOf": [
             {
@@ -57457,6 +57471,13 @@
         "listLogicalOutdent": {
           "type": "boolean"
         },
+        "localFileOpenConfirmation": {
+          "type": "string",
+          "enum": [
+            "all",
+            "risky-or-unknown"
+          ]
+        },
         "markdown": {
           "anyOf": [
             {
@@ -57589,6 +57610,7 @@
         "keepLoadedContent",
         "listItemDotNumberClickFocus",
         "listLogicalOutdent",
+        "localFileOpenConfirmation",
         "markdown",
         "mathDelimiterCompatibility",
         "mindmapDefaultNodeShape",
@@ -58322,6 +58344,20 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "localFileOpenConfirmation": {
+          "enum": [
+            "all",
+            "risky-or-unknown"
+          ],
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"

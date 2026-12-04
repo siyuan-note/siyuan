@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "डिफ़ॉल्ट ऐप में स्थानीय फ़ाइलें खोलने से पहले पुष्टि करें",
+	"localFileOpenConfirmationTip": "चुनें कि किन स्थानीय फ़ाइलों को खोलने से पहले पूरा पथ दिखाया जाए और पुष्टि माँगी जाए",
+	"localFileOpenConfirmAll": "सभी फ़ाइल प्रकारों के लिए पुष्टि करें",
+	"localFileOpenConfirmRisky": "केवल ज़्यादा जोखिम वाली या अज्ञात फ़ाइलों के लिए पुष्टि करें",
 	"keymapFlashcardReviewWorkspace": "कार्यस्थान के फ़्लैशकार्ड की समीक्षा करें",
 	"keymapFlashcardReviewScope": "वर्तमान दायरे के फ़्लैशकार्ड की समीक्षा करें",
 	"flashcardManagementShowAnswer": "उत्तर दिखाएँ",

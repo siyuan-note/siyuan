@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "기본 앱으로 로컬 파일을 열기 전에 확인",
+	"localFileOpenConfirmationTip": "열기 전에 전체 경로를 표시하고 확인할 로컬 파일을 선택합니다",
+	"localFileOpenConfirmAll": "모든 파일 유형 확인",
+	"localFileOpenConfirmRisky": "위험성이 높거나 식별할 수 없는 파일만 확인",
 	"keymapFlashcardReviewWorkspace": "작업 공간의 플래시 카드 복습",
 	"keymapFlashcardReviewScope": "현재 범위의 플래시 카드 복습",
 	"flashcardManagementShowAnswer": "답변 표시",

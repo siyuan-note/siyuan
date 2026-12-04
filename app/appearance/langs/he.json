@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "אישור לפני פתיחת קבצים מקומיים ביישום ברירת המחדל",
+	"localFileOpenConfirmationTip": "בחירה באילו קבצים מקומיים יוצג הנתיב המלא ויידרש אישור לפני הפתיחה",
+	"localFileOpenConfirmAll": "אישור לכל סוגי הקבצים",
+	"localFileOpenConfirmRisky": "אישור רק לקבצים בסיכון גבוה או שאינם מזוהים",
 	"keymapFlashcardReviewWorkspace": "חזרה על כרטיסיות בסביבת העבודה",
 	"keymapFlashcardReviewScope": "חזרה על כרטיסיות בתחום הנוכחי",
 	"flashcardManagementShowAnswer": "הצגת תשובות",

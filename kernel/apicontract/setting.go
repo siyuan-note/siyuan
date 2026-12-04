@@ -286,6 +286,7 @@ type SettingEditor struct {
 	VirtualBlockRefInclude          string            `json:"virtualBlockRefInclude" api:"optional,nullable"`
 	CheckBlockRef                   *bool             `json:"checkBlockRef" api:"optional,nullable"`
 	BlockRefDynamicAnchorTextMaxLen int               `json:"blockRefDynamicAnchorTextMaxLen" api:"optional,nullable"`
+	LocalFileOpenConfirmation       string            `json:"localFileOpenConfirmation" api:"optional,nullable,enum=all|risky-or-unknown"`
 	AssetOpen                       *SettingAssetOpen `json:"assetOpen" api:"optional,nullable"`
 	PlantUMLServePath               string            `json:"plantUMLServePath" api:"optional,nullable"`
 	FullWidth                       bool              `json:"fullWidth" api:"optional,nullable"`

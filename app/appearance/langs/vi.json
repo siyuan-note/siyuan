@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Xác nhận trước khi mở tệp cục bộ bằng ứng dụng mặc định",
+	"localFileOpenConfirmationTip": "Chọn các tệp cục bộ cần hiển thị đường dẫn đầy đủ và yêu cầu xác nhận trước khi mở",
+	"localFileOpenConfirmAll": "Xác nhận mọi loại tệp",
+	"localFileOpenConfirmRisky": "Chỉ xác nhận tệp có rủi ro cao hoặc không nhận dạng được",
 	"keymapFlashcardReviewWorkspace": "Ôn tập thẻ ghi nhớ trong không gian làm việc",
 	"keymapFlashcardReviewScope": "Ôn tập thẻ ghi nhớ trong phạm vi hiện tại",
 	"flashcardManagementShowAnswer": "Hiện câu trả lời",

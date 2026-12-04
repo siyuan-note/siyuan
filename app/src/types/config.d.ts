@@ -597,6 +597,7 @@ declare namespace Config {
          * Asset opening behavior
          */
         assetOpen: {[K in keyof IAssetOpen]: string};
+        localFileOpenConfirmation: "all" | "risky-or-unknown";
 
         /**
          * Whether to allow to execute javascript in the SVG

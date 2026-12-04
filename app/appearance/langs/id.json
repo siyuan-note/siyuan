@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Konfirmasi sebelum membuka berkas lokal dengan aplikasi bawaan",
+	"localFileOpenConfirmationTip": "Pilih berkas lokal yang menampilkan jalur lengkap dan memerlukan konfirmasi sebelum dibuka",
+	"localFileOpenConfirmAll": "Konfirmasi semua jenis berkas",
+	"localFileOpenConfirmRisky": "Konfirmasi hanya berkas berisiko tinggi atau tidak dikenali",
 	"keymapFlashcardReviewWorkspace": "Ulangi kartu belajar di ruang kerja",
 	"keymapFlashcardReviewScope": "Ulangi kartu belajar dalam cakupan saat ini",
 	"flashcardManagementShowAnswer": "Tampilkan jawaban",

@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Подтверждать открытие локальных файлов в приложении по умолчанию",
+	"localFileOpenConfirmationTip": "Выберите локальные файлы, для которых перед открытием показывается полный путь и запрашивается подтверждение",
+	"localFileOpenConfirmAll": "Подтверждать для всех типов файлов",
+	"localFileOpenConfirmRisky": "Подтверждать только для опасных или нераспознанных файлов",
 	"keymapFlashcardReviewWorkspace": "Повторить карточки рабочего пространства",
 	"keymapFlashcardReviewScope": "Повторить карточки в текущей области",
 	"flashcardManagementShowAnswer": "Показывать ответы",

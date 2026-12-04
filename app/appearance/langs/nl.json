@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Bevestigen voordat lokale bestanden met de standaardapp worden geopend",
+	"localFileOpenConfirmationTip": "Kies bij welke lokale bestanden het volledige pad wordt getoond en om bevestiging wordt gevraagd",
+	"localFileOpenConfirmAll": "Alle bestandstypen bevestigen",
+	"localFileOpenConfirmRisky": "Alleen risicovolle of niet-herkende bestanden bevestigen",
 	"keymapFlashcardReviewWorkspace": "Flashcards in de werkruimte herhalen",
 	"keymapFlashcardReviewScope": "Flashcards in het huidige bereik herhalen",
 	"flashcardManagementShowAnswer": "Antwoorden tonen",

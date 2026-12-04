@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "ยืนยันก่อนเปิดไฟล์ในเครื่องด้วยแอปเริ่มต้น",
+	"localFileOpenConfirmationTip": "เลือกไฟล์ในเครื่องที่จะแสดงเส้นทางแบบเต็มและขอการยืนยันก่อนเปิด",
+	"localFileOpenConfirmAll": "ยืนยันไฟล์ทุกประเภท",
+	"localFileOpenConfirmRisky": "ยืนยันเฉพาะไฟล์ที่มีความเสี่ยงสูงหรือไม่รู้จัก",
 	"keymapFlashcardReviewWorkspace": "ทบทวนแฟลชการ์ดในพื้นที่ทำงาน",
 	"keymapFlashcardReviewScope": "ทบทวนแฟลชการ์ดในขอบเขตปัจจุบัน",
 	"flashcardManagementShowAnswer": "แสดงคำตอบ",

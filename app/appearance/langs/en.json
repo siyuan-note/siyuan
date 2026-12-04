@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Confirm before opening local files with the default application",
+	"localFileOpenConfirmationTip": "Choose which local files show the full path and require confirmation before opening",
+	"localFileOpenConfirmAll": "Confirm all file types",
+	"localFileOpenConfirmRisky": "Confirm only high-risk or unrecognized files",
 	"keymapFlashcardReviewWorkspace": "Review workspace flashcards",
 	"keymapFlashcardReviewScope": "Review flashcards in the current scope",
 	"flashcardManagementShowAnswer": "Show answers",

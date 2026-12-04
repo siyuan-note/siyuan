@@ -172,6 +172,9 @@ importers:
       '@electron/remote':
         specifier: ^2.1.4
         version: 2.1.4(electron@44.11.5(supports-color@8.1.1))
+      unzipper:
+        specifier: 0.12.5
+        version: 0.12.5
       zxcvbn:
         specifier: 4.4.2
         version: 4.4.2
@@ -287,9 +290,6 @@ importers:
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
-      unzipper:
-        specifier: 0.12.5
-        version: 0.12.5
       vditor:
         specifier: 4.0.2-alpha.12
         version: 4.0.2-alpha.12

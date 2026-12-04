@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Potwierdzaj otwieranie plików lokalnych w aplikacji domyślnej",
+	"localFileOpenConfirmationTip": "Wybierz pliki lokalne, dla których przed otwarciem zostanie wyświetlona pełna ścieżka i prośba o potwierdzenie",
+	"localFileOpenConfirmAll": "Potwierdzaj wszystkie typy plików",
+	"localFileOpenConfirmRisky": "Potwierdzaj tylko pliki wysokiego ryzyka lub nierozpoznane",
 	"keymapFlashcardReviewWorkspace": "Powtórz fiszki w obszarze roboczym",
 	"keymapFlashcardReviewScope": "Powtórz fiszki w bieżącym zakresie",
 	"flashcardManagementShowAnswer": "Pokaż odpowiedzi",

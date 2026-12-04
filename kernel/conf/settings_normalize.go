@@ -119,6 +119,9 @@ func NormalizeEditor(editor *Editor) *Editor {
 	if editor.HashTagSearch == nil {
 		editor.HashTagSearch = defaults.HashTagSearch
 	}
+	if editor.LocalFileOpenConfirmation != "risky-or-unknown" {
+		editor.LocalFileOpenConfirmation = defaults.LocalFileOpenConfirmation
+	}
 	editor.AssetOpen = NormalizeAssetOpen(editor.AssetOpen)
 	editor.NormalizeFontFamilies()
 	editor.Emoji = util.FilterRecentIconValues(editor.Emoji)

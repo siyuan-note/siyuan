@@ -6,7 +6,7 @@
 		"id": "20200915214115-42b8zma",
 		"title": "资源文件",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261204184202"
 	},
 	"Children": [
 		{
@@ -268,12 +268,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-df0ae74",
-				"updated": "20261130150444"
+				"updated": "20261204184202"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端使用系统默认应用打开文件或文件夹前会显示完整路径并请求确认。指向网络共享的文件链接会被拦截。"
+					"Data": "桌面端使用系统默认应用打开文件或文件夹前会显示完整路径并请求确认。可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用系统默认应用打开本地文件前确认"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Office、PDF、图片、音频和视频文件直接打开。指向网络共享的文件链接会被拦截。"
 				}
 			]
 		},

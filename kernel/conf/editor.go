@@ -68,6 +68,7 @@ type Editor struct {
 	VirtualBlockRefInclude          string         `json:"virtualBlockRefInclude"`          // 虚拟引用关键字包含列表
 	CheckBlockRef                   *bool          `json:"checkBlockRef"`                   // 删除或剪切前是否检查块引用和数据库绑定
 	BlockRefDynamicAnchorTextMaxLen int            `json:"blockRefDynamicAnchorTextMaxLen"` // 块引动态锚文本最大长度
+	LocalFileOpenConfirmation       string         `json:"localFileOpenConfirmation"`       // 本地文件的系统应用打开确认方式
 	AssetOpen                       *AssetOpen     `json:"assetOpen"`                       // 资源打开方式
 	PlantUMLServePath               string         `json:"plantUMLServePath"`               // PlantUML 伺服地址
 	FullWidth                       bool           `json:"fullWidth"`                       // 是否使用最大宽度
@@ -223,6 +224,7 @@ func NewEditor() *Editor {
 		VirtualBlockRef:                 false,
 		CheckBlockRef:                   new(false),
 		BlockRefDynamicAnchorTextMaxLen: 96,
+		LocalFileOpenConfirmation:       "all",
 		AssetOpen:                       NewAssetOpen(),
 		PlantUMLServePath:               "https://www.plantuml.com/plantuml/svg/~1",
 		FullWidth:                       true,

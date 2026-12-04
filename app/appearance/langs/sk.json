@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Potvrdiť pred otvorením lokálnych súborov v predvolenej aplikácii",
+	"localFileOpenConfirmationTip": "Vyberte, pri ktorých lokálnych súboroch sa pred otvorením zobrazí celá cesta a vyžiada sa potvrdenie",
+	"localFileOpenConfirmAll": "Potvrdzovať všetky typy súborov",
+	"localFileOpenConfirmRisky": "Potvrdzovať len súbory s vysokým rizikom alebo nerozpoznané súbory",
 	"keymapFlashcardReviewWorkspace": "Opakovať kartičky v pracovnom priestore",
 	"keymapFlashcardReviewScope": "Opakovať kartičky v aktuálnom rozsahu",
 	"flashcardManagementShowAnswer": "Zobraziť odpovede",

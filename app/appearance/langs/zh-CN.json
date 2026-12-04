@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "使用系统默认应用打开本地文件前确认",
+	"localFileOpenConfirmationTip": "选择哪些本地文件在打开前需要显示完整路径并请求确认",
+	"localFileOpenConfirmAll": "确认所有类型的文件",
+	"localFileOpenConfirmRisky": "仅确认高风险或无法识别的文件",
 	"keymapFlashcardReviewWorkspace": "复习工作空间闪卡",
 	"keymapFlashcardReviewScope": "复习当前范围的闪卡",
 	"flashcardManagementShowAnswer": "显示答案",

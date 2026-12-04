@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Chiedi conferma prima di aprire file locali con l’app predefinita",
+	"localFileOpenConfirmationTip": "Scegli per quali file locali mostrare il percorso completo e chiedere conferma prima dell’apertura",
+	"localFileOpenConfirmAll": "Conferma tutti i tipi di file",
+	"localFileOpenConfirmRisky": "Conferma solo i file ad alto rischio o non riconosciuti",
 	"keymapFlashcardReviewWorkspace": "Ripassa le flashcard dello spazio di lavoro",
 	"keymapFlashcardReviewScope": "Ripassa le flashcard dell’ambito corrente",
 	"flashcardManagementShowAnswer": "Mostra risposte",

@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Підтверджувати відкриття локальних файлів у типовій програмі",
+	"localFileOpenConfirmationTip": "Виберіть, для яких локальних файлів перед відкриттям відображається повний шлях і запитується підтвердження",
+	"localFileOpenConfirmAll": "Підтверджувати для всіх типів файлів",
+	"localFileOpenConfirmRisky": "Підтверджувати лише для небезпечних або нерозпізнаних файлів",
 	"keymapFlashcardReviewWorkspace": "Повторити картки робочого простору",
 	"keymapFlashcardReviewScope": "Повторити картки в поточній області",
 	"flashcardManagementShowAnswer": "Показувати відповіді",

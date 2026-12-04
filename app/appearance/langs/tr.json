@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "Yerel dosyaları varsayılan uygulamayla açmadan önce onayla",
+	"localFileOpenConfirmationTip": "Açılmadan önce tam yolu gösterilecek ve onay istenecek yerel dosyaları seçin",
+	"localFileOpenConfirmAll": "Tüm dosya türlerini onayla",
+	"localFileOpenConfirmRisky": "Yalnızca yüksek riskli veya tanınmayan dosyaları onayla",
 	"keymapFlashcardReviewWorkspace": "Çalışma alanındaki bilgi kartlarını tekrarla",
 	"keymapFlashcardReviewScope": "Geçerli kapsamdaki bilgi kartlarını tekrarla",
 	"flashcardManagementShowAnswer": "Yanıtları göster",

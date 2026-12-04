@@ -1,4 +1,8 @@
 {
+	"localFileOpenConfirmation": "既定のアプリでローカルファイルを開く前に確認",
+	"localFileOpenConfirmationTip": "完全なパスを表示して開く前に確認するローカルファイルを選択します",
+	"localFileOpenConfirmAll": "すべてのファイル形式で確認",
+	"localFileOpenConfirmRisky": "危険性が高いか形式を識別できないファイルのみ確認",
 	"keymapFlashcardReviewWorkspace": "ワークスペースのフラッシュカードを復習",
 	"keymapFlashcardReviewScope": "現在の範囲のフラッシュカードを復習",
 	"flashcardManagementShowAnswer": "解答を表示",

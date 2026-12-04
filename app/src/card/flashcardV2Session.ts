@@ -2,7 +2,7 @@ import {bindFlashcardV2ImageViewport, resetFlashcardV2ImageViewport, type IFlash
 import {setFullscreen} from "../protyle/breadcrumb/action";
 import {breadcrumbArrow, breadcrumbItemContents} from "../protyle/breadcrumb/item";
 import {bindFlashcardV2ReviewCounter, flashcardV2ReviewCounterHTML} from "./flashcardV2ReviewCounter";
-import {bindFlashcardV2EditorSaveKey} from "./flashcardV2Form";
+import {bindFlashcardV2EditorSaveKey, flashcardV2SaveShortcut} from "./flashcardV2Form";
 import {Dialog} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
@@ -14,7 +14,7 @@ import {
 } from "./flashcardV2Resume";
 import {confirmDialog} from "../dialog/confirmDialog";
 import {showMessage} from "../dialog/message";
-import {hideTooltip, showTooltip} from "../dialog/tooltip";
+import {bindKeyboardTooltips, hideTooltip, showTooltip} from "../dialog/tooltip";
 import {Menu} from "../plugin/Menu";
 import {toggleMenu} from "../menus/menuToggle";
 import {Constants} from "../constants";
@@ -496,14 +496,16 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
         return text.length >= 3 && sensitiveTexts.some((answer) => text.includes(answer) || answer.includes(text));
     };
     let paths: IBreadcrumb[] = [];
+    const concealedTabNames = new Map<string, string>();
     let pathHTML: string;
     const hiddenIDs = new Set([...sensitiveReferences.map(ref => ref.entityID), ...concealedBlockIDs]);
     const renderPath = () => {
         if (!isCurrent()) {
             return;
         }
-        const visiblePaths = sourceVisible ? paths : paths.filter(item =>
-            !hiddenIDs.has(item.id) && !containsSensitiveText(item.name));
+        const visiblePaths = sourceVisible ? paths : paths.map(item => concealedTabNames.has(item.id) ?
+            {...item, name: concealedTabNames.get(item.id)} : item).filter(item =>
+            !hiddenIDs.has(item.id) && concealedTabNames.get(item.id) !== "" && !containsSensitiveText(item.name));
         const html = visiblePaths.map(item => {
             const label = item.name ? "" : ` aria-label="${escapeAriaLabel(window.siyuan.languages._kernel[16])}"`;
             const contents = breadcrumbItemContents(item, {
@@ -556,10 +558,11 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
             showContext();
         });
     };
+    const excludeMarks = model.source.sourceType === "cloze" || model.source.sourceType === "ordered" ||
+        model.card?.variantData?.mode === "reviewMarks";
     fetchPost("/api/block/getBlockBreadcrumb", {
         id: sourceBlockID,
-        excludeTypes: model.source.sourceType === "cloze" || model.source.sourceType === "ordered" ||
-            model.card?.variantData?.mode === "reviewMarks" ? ["NodeTextMark-mark"] : [],
+        excludeTypes: excludeMarks ? ["NodeTextMark-mark"] : [],
     }, (response) => {
         if (!isCurrent()) {
             return;
@@ -578,17 +581,18 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
             }
             return {...item, name};
         });
-        const listItems = candidates.filter(({type}) => type === "NodeListItem" || type === "NodeMindmapItem");
-        paths = candidates.filter(item => !listItems.includes(item));
+        const derivedItems = candidates.filter(({type}) =>
+            type === "NodeListItem" || type === "NodeMindmapItem" || type === "NodeTabItem");
+        paths = candidates.filter(item => !derivedItems.includes(item));
         renderPath();
-        if (listItems.length) {
-            fetchPost("/api/block/getBlockDOMs", {ids: listItems.map(({id}) => id)}, result => {
+        if (derivedItems.length) {
+            fetchPost("/api/block/getBlockDOMs", {ids: derivedItems.map(({id}) => id)}, result => {
                 if (!isCurrent()) { return; }
                 const repeated = new Set<string>();
                 const namedByAnswer = new Set<string>();
                 const containerTypes = new Set(["NodeListItem", "NodeMindmapItem", "NodeList", "NodeMindmap",
                     "NodeBlockquote", "NodeCallout", "NodeSuperBlock", "NodeTabs", "NodeTabItem"]);
-                for (const {id} of listItems) {
+                for (const {id, type} of derivedItems) {
                     const template = document.createElement("template");
                     template.innerHTML = result.data[id] || "";
                     const nodes = [...template.content.querySelectorAll<HTMLElement>("[data-node-id][data-type]")];
@@ -598,11 +602,26 @@ const renderFlashcardV2Context = (model: IFlashcardV2RenderModel, sourceBlockID:
                         continue;
                     }
                     if (parent.getAttribute("name")?.trim()) { continue; }
-                    const first = nodes.find(node => parent.contains(node) && !containerTypes.has(node.dataset.type));
-                    if (!first || first.dataset.nodeId === sourceBlockID) {
+                    const isTab = type === "NodeTabItem";
+                    const title = isTab ? parent.querySelector(":scope > .tab-item-info") : undefined;
+                    const namedTab = Boolean(title?.textContent?.trim());
+                    const content = isTab ? parent.querySelector(":scope > .tab-item-content") : parent;
+                    const first = nodes.find(node => content?.contains(node) && !containerTypes.has(node.dataset.type));
+                    if (!namedTab && (!first || first.dataset.nodeId === sourceBlockID)) {
                         repeated.add(id);
-                    } else if (first && hiddenIDs.has(first.dataset.nodeId)) {
+                        continue;
+                    }
+                    const namingBlock = namedTab ? title : first;
+                    if ((!namedTab && hiddenIDs.has(first?.dataset.nodeId)) ||
+                        (isTab && Array.from(namingBlock.querySelectorAll<HTMLElement>("[data-node-id]")).some(node => hiddenIDs.has(node.dataset.nodeId)))) {
                         namedByAnswer.add(id);
+                        continue;
+                    }
+                    if (isTab && excludeMarks && namingBlock.querySelector('[data-type~="mark"]')) {
+                        const masked = namingBlock.cloneNode(true) as HTMLElement;
+                        masked.querySelectorAll('[data-type~="mark"]').forEach(node => node.remove());
+                        const safe = Array.from(masked.textContent.trim()).slice(0, 1024).join("");
+                        concealedTabNames.set(id, escapeHtml(safe));
                     }
                 }
                 namedByAnswer.forEach(id => hiddenIDs.add(id));
@@ -827,13 +846,14 @@ const sessionContent = (mobile = false, name = "") => {
         `<button data-type="${type}" class="block__icon block__icon--show ariaLabel${mobileActionClasses}${hidden ? " fn__none" : ""}" aria-label="${escapeAriaLabel(label)}" ${attrs}><svg aria-hidden="true"><use xlink:href="#${icon}"></use></svg></button>`;
     const marks = iconButton("flag", lang.flashcardFlag, "iconFlag", 'aria-haspopup="menu" disabled') +
         iconButton("card-tags", lang.flashcardCurrentCardTags, "iconTag", "disabled") +
-        iconButton("edit-later", lang.flashcardEditLater, "iconEdit", 'aria-keyshortcuts="T" disabled');
-    const actions = iconButton("edit-source", lang.edit, "iconEdit", 'aria-keyshortcuts="E" disabled') +
-        iconButton("read-aloud", lang.flashcardReadAloud, "iconPlay", "", typeof window.speechSynthesis === "undefined") +
+        iconButton("edit-later", lang.flashcardEditLater, "iconClock", 'aria-keyshortcuts="T" data-tooltip-shortcut="T" disabled');
+    const actions = iconButton("edit-source", lang.edit, "iconEdit", 'aria-keyshortcuts="E" data-tooltip-shortcut="E" disabled') +
+        iconButton("read-aloud", lang.flashcardReadAloud, "iconPlay", 'aria-keyshortcuts="R" data-tooltip-shortcut="R"',
+            typeof window.speechSynthesis === "undefined") +
         iconButton("more", lang.more, "iconMore", 'aria-haspopup="menu"') +
         (mobile ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"') +
             iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
-    const undo = `<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAriaLabel(lang.undo)}" disabled><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>`;
+    const undo = `<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAriaLabel(lang.undo)}" aria-keyshortcuts="P Q" data-tooltip-shortcut="P / Q" disabled><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>`;
     return `<div class="b3-dialog__content fn__flex-column card__v2-session">
 <div class="card__v2-session-header">
 ${mobile ? iconButton("review-info", lang.flashcardSessionProgress, "iconMenu", 'aria-expanded="false"') : `<div class="fn__flex card__v2-session-heading">
@@ -862,7 +882,7 @@ ${mobile ? `<div data-flashcard-info class="card__v2-session-info" hidden>
 </div>
 </div>
 <div data-flashcard-inline-actions class="fn__flex card__action card__v2-session-actions fn__none">
-    <button data-type="resume-review" class="b3-button b3-button--outline">${window.siyuan.languages.continueReview1}</button>
+    <button data-type="resume-review" class="b3-button b3-button--outline b3-button--focus-visible" ${flashcardV2SaveShortcut()}>${window.siyuan.languages.continueReview1}</button>
 </div>
 <div data-flashcard-skip-recovery class="fn__flex card__action card__v2-session-actions fn__none" role="status">
     <span class="ft__error">${window.siyuan.languages.flashcardSkipIncomplete}</span>
@@ -871,24 +891,24 @@ ${mobile ? `<div data-flashcard-info class="card__v2-session-info" hidden>
 <div class="card__v2-session-footer">
 ${mobile ? "" : undo}
 <div data-flashcard-action="reveal" class="fn__flex card__action card__v2-session-actions">
-    <button data-type="show" class="b3-button ${mobile ? "b3-button--outline" : "b3-button--text"}" disabled>${mobile ? "" : '<div class="card__icon">👀</div>'}${lang.cardShowAnswer}</button>
+    <button data-type="show" aria-keyshortcuts="Space Enter" data-tooltip-shortcut="Space / Enter" class="b3-button ${mobile ? "b3-button--outline" : "b3-button--text"}" disabled>${mobile ? "" : '<div class="card__icon">👀</div>'}${lang.cardShowAnswer}</button>
 
 </div>
 <div data-flashcard-action="ratings" class="fn__flex card__action card__v2-session-actions fn__none">
-    <button data-rating="again" class="b3-button b3-button--error" disabled><div class="card__icon">🙈</div><span class="card__v2-rating-label">${window.siyuan.languages.cardRatingAgain}</span><span class="fn__block card__v2-rating-interval" data-rating-interval></span></button>
+    <button data-rating="again" aria-keyshortcuts="1 J A" data-tooltip-shortcut="1 / J / A" class="b3-button b3-button--error" disabled><div class="card__icon">🙈</div><span class="card__v2-rating-label">${window.siyuan.languages.cardRatingAgain}</span><span class="fn__block card__v2-rating-interval" data-rating-interval></span></button>
     <span class="fn__space"></span>
-    <button data-rating="hard" class="b3-button b3-button--warning" disabled><div class="card__icon">😬</div><span class="card__v2-rating-label">${window.siyuan.languages.cardRatingHard}</span><span class="fn__block card__v2-rating-interval" data-rating-interval></span></button>
+    <button data-rating="hard" aria-keyshortcuts="2 K S" data-tooltip-shortcut="2 / K / S" class="b3-button b3-button--warning" disabled><div class="card__icon">😬</div><span class="card__v2-rating-label">${window.siyuan.languages.cardRatingHard}</span><span class="fn__block card__v2-rating-interval" data-rating-interval></span></button>
     <span class="fn__space"></span>
-    <button data-rating="good" class="b3-button b3-button--info" disabled><div class="card__icon">😊</div><span class="card__v2-rating-label">${window.siyuan.languages.cardRatingGood}</span><span class="fn__block card__v2-rating-interval" data-rating-interval></span></button>
+    <button data-rating="good" aria-keyshortcuts="3 L D" data-tooltip-shortcut="3 / L / D" class="b3-button b3-button--info" disabled><div class="card__icon">😊</div><span class="card__v2-rating-label">${window.siyuan.languages.cardRatingGood}</span><span class="fn__block card__v2-rating-interval" data-rating-interval></span></button>
     <span class="fn__space"></span>
-    <button data-rating="easy" class="b3-button b3-button--success" disabled><div class="card__icon">🌈</div><span class="card__v2-rating-label">${window.siyuan.languages.cardRatingEasy}</span><span class="fn__block card__v2-rating-interval" data-rating-interval></span></button>
+    <button data-rating="easy" aria-keyshortcuts="4 ; F" data-tooltip-shortcut="4 / ; / F" class="b3-button b3-button--success" disabled><div class="card__icon">🌈</div><span class="card__v2-rating-label">${window.siyuan.languages.cardRatingEasy}</span><span class="fn__block card__v2-rating-interval" data-rating-interval></span></button>
 </div>
 <div data-flashcard-action="finish" class="fn__flex card__action card__v2-session-actions fn__none">
     <button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
 </div>
 ${mobile ? undo : ""}
-${iconButton("study-later", lang.flashcardStudyLaterTip, "iconRight", "data-review-queue-action disabled")}
-${iconButton("schedule", lang.flashcardReviewSchedule, "iconMore", 'data-review-queue-action aria-haspopup="menu" disabled')}
+${iconButton("study-later", lang.flashcardStudyLaterTip, "iconRight", 'data-review-queue-action aria-keyshortcuts="Z" data-tooltip-shortcut="Z" disabled')}
+${iconButton("schedule", lang.flashcardReviewSchedule, "iconCalendar", 'data-review-queue-action aria-haspopup="menu" disabled')}
 </div>
 </div>`;
 };
@@ -1565,6 +1585,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     sourcePanel?.destroy(false);
                     closeFlashcardPathPanels(dialog.element);
                     restoreFullscreen?.();
+                    clearKeyboardTooltip();
                     reviewCounter?.destroy();
                     outline?.destroy();
                     clearWaiting();
@@ -1592,6 +1613,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 },
             }, mount);
             bindFlashcardSourcePath(app, dialog.element);
+            const clearKeyboardTooltip = bindKeyboardTooltips(dialog.element);
             const editSourceButton = dialog.element.querySelector<HTMLButtonElement>('[data-type="edit-source"]');
             const reviewCounter = bindFlashcardV2ReviewCounter(dialog.element, mobile,
                 () => completedPending || sessionFinished ? undefined : queue[index]?.card.id);
@@ -2331,6 +2353,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             menu.addItem({
                                 id: "flashcardV2Skip",
                                 label: lang.skip,
+                                accelerator: "0 / X",
                                 ...reviewActionTip(lang.skip, lang.flashcardReviewSkipTip),
                                 click: skipCurrent,
                             });
@@ -2467,6 +2490,15 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 if (action === "editLater") {
                     if (!canUseReviewActions() || window.siyuan.config.readonly || sourcePanel || outlineSourceOpen) { return false; }
                     editCurrentLater();
+                    return true;
+                }
+                if (action === "readAloud" || action === "studyLater") {
+                    if (!canUseReviewActions()) { return false; }
+                    const type = action === "readAloud" ? "read-aloud" : "study-later";
+                    const button = dialog.element.querySelector<HTMLButtonElement>(
+                        `button[data-type="${type}"]:not(:disabled, .fn__none)`);
+                    if (!button) { return false; }
+                    button.click();
                     return true;
                 }
                 if (action === "revealOrGood") {

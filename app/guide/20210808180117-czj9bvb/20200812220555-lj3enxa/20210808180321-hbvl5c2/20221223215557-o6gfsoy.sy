@@ -7,7 +7,7 @@
 		"id": "20221223215557-o6gfsoy",
 		"title": "闪卡",
 		"type": "doc",
-		"updated": "20261204114824"
+		"updated": "20261204121414"
 	},
 	"Children": [
 		{
@@ -1688,7 +1688,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-dkbe648",
-				"updated": "20261204003143"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
@@ -1944,7 +1944,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-ybe65fx",
-				"updated": "20261128142554"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
@@ -1991,12 +1991,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-tw86zn7",
-				"updated": "20261204003143"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "复习显示"
+					"Data": "复习显示在桌面端按 Tab 可聚焦复习按钮并查看操作提示。可用的快捷键显示在按钮提示或菜单中。按 R 朗读当前卡面，按 Z 将当前闪卡移到本轮队尾。"
 				}
 			],
 			"HeadingLevel": 3

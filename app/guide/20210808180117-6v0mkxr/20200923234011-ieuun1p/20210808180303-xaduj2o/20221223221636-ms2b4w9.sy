@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261204114824"
+		"updated": "20261204121414"
 	},
 	"Children": [
 		{
@@ -1688,7 +1688,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261204003143"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
@@ -1944,7 +1944,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-mjvablk",
-				"updated": "20261128142554"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
@@ -1991,12 +1991,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261204003143"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Review display"
+					"Data": "Review display Press Tab on a computer to focus review controls and see their tooltips. The tooltips and menus show available keyboard shortcuts. Press R to read the current side aloud or Z to move the card to the end of this session's queue."
 				}
 			],
 			"HeadingLevel": 3

@@ -37,6 +37,15 @@
   }
 }
 
+[data-flashcard-v2-review]:focus {
+  outline: none;
+}
+
+.card__v2-session .block__icon:focus-visible {
+  outline: 2px solid var(--b3-theme-primary);
+  outline-offset: -2px;
+}
+
 [data-flashcard-v2-review] > .b3-dialog > .b3-dialog__scrim {
   background-color: var(--b3-theme-surface);
 }

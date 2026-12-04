@@ -8,7 +8,7 @@
 		"id": "20240530101000-ynpmvl7",
 		"title": "フラッシュカード",
 		"type": "doc",
-		"updated": "20261204114824"
+		"updated": "20261204121414"
 	},
 	"Children": [
 		{
@@ -1685,7 +1685,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-scofm4k",
-				"updated": "20261204003143"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
@@ -1941,7 +1941,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-c7zuqc8",
-				"updated": "20261128142554"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
@@ -1988,12 +1988,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-igev1oi",
-				"updated": "20261204003143"
+				"updated": "20261204121414"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "復習の表示"
+					"Data": "復習の表示デスクトップで Tab キーを押すと、復習ボタンにフォーカスが移り、操作のヒントが表示されます。使用できるショートカットはボタンのヒントやメニューに表示されます。R キーで表示中の面を読み上げ、Z キーでカードをこのセッションのキューの末尾へ移動します。"
 				}
 			],
 			"HeadingLevel": 3

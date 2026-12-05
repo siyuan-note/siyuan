@@ -28,6 +28,54 @@ func TestNotebookDocumentRichTitle(t *testing.T) {
 	testNotebookDocumentRichTitle(t, prepareDocumentTitleFeatureBox(t))
 }
 
+func TestNotebookDocumentAttrTitle(t *testing.T) {
+	if !documentTitleTestProcess(t) {
+		return
+	}
+	testNotebookDocumentAttrTitle(t, prepareDocumentTitleFeatureBox(t))
+}
+
+func testNotebookDocumentAttrTitle(t *testing.T, boxID string) {
+	t.Helper()
+	box := Conf.Box(boxID)
+	if !box.Exist(boxDocPath(boxID)) {
+		if err := createBoxDoc(box, boxID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	assertName := func(name string) {
+		t.Helper()
+		box := Conf.Box(boxID)
+		if box.Name != name || box.GetConf().Name != name {
+			t.Fatalf("notebook name was not synchronized: runtime=%q config=%q, want %q", box.Name, box.GetConf().Name, name)
+		}
+		if err := reconcileBoxDoc(box, boxID); err != nil {
+			t.Fatal(err)
+		}
+		tree, _, err := filesys.ReadTreeSnapshot(boxID, boxDocPath(boxID))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if actual := treenode.ReadDocumentTitle(tree.Root); actual.Text != name || actual.Format != "plain" ||
+			tree.Root.IALAttr(boxDocTitleSourceAttr) != "document" || box.Name != name || box.GetConf().Name != name {
+			t.Fatalf("notebook title projections disagree: title=%+v runtime=%q config=%q", actual, box.Name, box.GetConf().Name)
+		}
+	}
+	if err := SetBlockAttrs(boxID, map[string]string{"title": "Notebook from attributes", "icon": "1f4da"}); err != nil {
+		t.Fatal(err)
+	}
+	assertName("Notebook from attributes")
+	if box.GetConf().Icon != "1f4da" {
+		t.Fatal("setting the title lost the requested icon")
+	}
+	if err := BatchSetBlockAttrs([]map[string]any{
+		{"id": boxID, "attrs": map[string]string{"Title": "Notebook from batch"}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	assertName("Notebook from batch")
+}
+
 func testNotebookDocumentRichTitle(t *testing.T, boxID string) {
 	t.Helper()
 	box := Conf.Box(boxID)

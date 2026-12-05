@@ -1036,6 +1036,18 @@ export class DocTreeController {
         this.errors.clear();
         this.version++;
         await this.restoreExpanded(expanded);
+        // 用户交互可取消展开和滚动位置恢复，但已展开目录仍需完成数据刷新。
+        const branches = affectedBranches.sort((left, right) => left.depth - right.depth);
+        for (const branch of branches) {
+            if (this.disposed || generation !== this.generation) { return; }
+            const item = this.model.getItem(branch.occurrenceKey);
+            if (!item || item.unavailable || !this.model.expanded.has(item.occurrenceKey) ||
+                this.positionOf(item.occurrenceKey) < 0) { continue; }
+            const directory = this.model.directory(item);
+            if (this.refreshingDirectories.has(directory) && !this.errors.has(directory.key)) {
+                await this.load(item, 0);
+            }
+        }
         if (this.disposed || generation !== this.generation) {
             return;
         }
@@ -1092,8 +1104,9 @@ export class DocTreeController {
         const loaded = new Set<string>();
         for (let position = nextViewport.start; position < nextViewport.end; position++) {
             const row = this.model.rowAt(position);
-            if (row?.item || !row?.parent) { continue; }
+            if (!row?.parent) { continue; }
             const directory = this.model.directory(row.parent);
+            if (row.item && !this.refreshingDirectories.has(directory)) { continue; }
             const key = `${directory.key}:${Math.floor(row.index / this.batchSize())}`;
             if (!loaded.has(key) && !this.errors.has(directory.key)) {
                 loaded.add(key);
@@ -1618,6 +1631,17 @@ export class DocTreeController {
                     mounted.titleVersion = titleVersion;
                     const row = mounted.element;
                     const title = row.querySelector<HTMLElement>(".b3-list-item__text");
+                    if (title && mounted.signature !== signature) {
+                        // 原地更新焦点行或拖拽行的标题和提示，不替换正在交互的节点。
+                        const nextTitle = this.options.renderRow(item).querySelector(".b3-list-item__text");
+                        const tooltip = nextTitle?.getAttribute("aria-label");
+                        if (tooltip == null) { title.removeAttribute("aria-label"); }
+                        else { title.setAttribute("aria-label", tooltip); }
+                        if (nextTitle && item.file?.titleFormat !== "inline-ast" &&
+                            !title.classList.contains("document-title-preview")) {
+                            title.textContent = nextTitle.textContent;
+                        }
+                    }
                     queueMicrotask(() => {
                         const isCurrent = () => !this.disposed &&
                             this.mounted.get(item.occurrenceKey)?.element.querySelector(".b3-list-item__text") === title &&

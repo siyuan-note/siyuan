@@ -1511,6 +1511,7 @@ if (response.code === 0 && response.data) {
 
     * `id`：块 ID
     * `attrs`：块属性，自定义属性必须以 `custom-` 作为前缀
+    * 为纯文本标题写入非空的 `title` 时，会清除无标题标记；若目标是笔记本文档，还会同步笔记本名称
 * 返回值
 
   ```json

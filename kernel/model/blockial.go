@@ -150,6 +150,7 @@ func batchSetBlockAttrs(blockAttrs []map[string]any, writeTree func(*parse.Tree)
 	var orderedTrees []*parse.Tree
 	seenTrees := map[string]bool{}
 	boxIcons := map[string]string{}
+	boxTitles := map[string]bool{}
 	for _, blockAttr := range blockAttrs {
 		id := blockAttr["id"].(string)
 		tree := trees[id]
@@ -173,6 +174,9 @@ func batchSetBlockAttrs(blockAttrs []map[string]any, writeTree func(*parse.Tree)
 		oldAttrs, e := setNodeAttrsWithTagDates(node, attrs, tree.Box)
 		if nil != e {
 			return e
+		}
+		if markBoxDocAttrTitle(node, tree.Box, attrs) {
+			boxTitles[tree.Box] = true
 		}
 
 		if !seenTrees[tree.ID] {
@@ -210,6 +214,11 @@ func batchSetBlockAttrs(blockAttrs []map[string]any, writeTree func(*parse.Tree)
 			}
 			if oldIcon != icon {
 				pushNotebookIconChanged(tree.Box, icon)
+			}
+		}
+		if boxTitles[tree.Box] && IsBoxDoc(tree.Box, tree.ID) {
+			if err = syncStoredBoxDocAttrTitle(tree.Box); err != nil {
+				return fmt.Errorf("batch attribute write failed after saving %d of %d documents: %w", i+1, len(orderedTrees), err)
 			}
 		}
 	}
@@ -270,6 +279,7 @@ func setNodeAttrs(node *ast.Node, tree *parse.Tree, nameValues map[string]string
 	if err != nil {
 		return
 	}
+	boxTitle := markBoxDocAttrTitle(node, tree.Box, nameValues)
 
 	if err = indexWriteTreeUpsertQueue(tree); err != nil {
 		return
@@ -303,6 +313,9 @@ func setNodeAttrs(node *ast.Node, tree *parse.Tree, nameValues map[string]string
 		go func() {
 			updateAttributeViewBlockText(map[string]*ast.Node{node.ID: node})
 		}()
+	}
+	if boxTitle {
+		return syncStoredBoxDocAttrTitle(tree.Box)
 	}
 	return
 }
@@ -411,6 +424,7 @@ func setNodeAttrsData(node *ast.Node, nameValues map[string]string, boxID string
 	}
 	oldAttrs = parse.IAL2Map(node.KramdownIAL)
 	newAttrsUnEsc := parse.IAL2MapUnEsc(node.KramdownIAL)
+	writesTitle := false
 	for name := range nameValues {
 		if "fold" == strings.ToLower(name) {
 			delete(newAttrsUnEsc, "heading-fold")
@@ -487,12 +501,34 @@ func setNodeAttrsData(node *ast.Node, nameValues map[string]string, boxID string
 			delete(newAttrsUnEsc, name)
 			// 保存小写的属性 https://github.com/siyuan-note/siyuan/issues/16447
 			newAttrsUnEsc[lowerName] = html.EscapeAttrVal(value)
+			writesTitle = writesTitle || lowerName == "title"
 		}
 	}
 
+	if node.Type == ast.NodeDocument && node.DocumentTitle == nil && writesTitle && newAttrsUnEsc["title"] != "" {
+		delete(newAttrsUnEsc, treenode.DocumentTitleEmptyAttr)
+	}
 	node.KramdownIAL = parse.Map2IAL(newAttrsUnEsc)
 
 	return
+}
+
+// 笔记本文档通过属性写入普通标题时，以已保存的文档标题为准。
+func markBoxDocAttrTitle(node *ast.Node, boxID string, attrs map[string]string) bool {
+	if node.Type != ast.NodeDocument || node.DocumentTitle != nil || !IsBoxDoc(boxID, node.ID) {
+		return false
+	}
+	for name := range attrs {
+		if strings.EqualFold(name, "title") {
+			if node.IALAttr("title") == "" {
+				node.RemoveIALAttr(boxDocTitleSourceAttr)
+				return false
+			}
+			node.SetIALAttr(boxDocTitleSourceAttr, "document")
+			return true
+		}
+	}
+	return false
 }
 
 // isValidAttrName 验证属性名是否合法

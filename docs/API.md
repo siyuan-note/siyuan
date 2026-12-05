@@ -1514,6 +1514,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 
     * `id`: Block ID
     * `attrs`: Block attributes, custom attributes must be prefixed with `custom-`
+    * A non-empty `title` clears the untitled marker for a plain document title. For a plain notebook document title, it also updates the notebook name
 * Return value
 
   ```json

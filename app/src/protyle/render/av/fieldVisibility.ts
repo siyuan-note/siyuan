@@ -2,7 +2,7 @@ import {fetchSyncPost} from "../../../util/fetch";
 import {transaction} from "../../wysiwyg/transaction";
 import {Constants} from "../../../constants";
 import {unicode2Emoji} from "../../../emoji";
-import {escapeHtml} from "../../../util/escape";
+import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {setPosition} from "../../../util/setPosition";
 import {isAVCardView} from "./viewType";
 
@@ -83,13 +83,13 @@ const getFieldVisibilityItemsHTML = (views: IAVFieldView[], backColId: string) =
     const visibleViews = views.filter((view) => !view.hidden);
     const hiddenViews = views.filter((view) => view.hidden);
     const getViewHTML = (view: IAVFieldView) => {
-        return `<button class="b3-menu__item" data-field-visibility-view-id="${view.id}">
+        return `<button class="b3-menu__item" data-field-visibility-view-id="${escapeHtmlTextAndAttr(view.id)}">
     ${getViewIconHTML(view)}
     <span class="b3-menu__label">${escapeHtml(view.name) || "&nbsp;"}</span>
     ${view.hidden ? "" : '<svg class="b3-menu__checked"><use xlink:href="#iconSelect"></use></svg>'}
 </button>`;
     };
-    const titleIconHTML = `<span class="block__icon block__icon--menu-back" data-type="editCol" data-id="${backColId}">
+    const titleIconHTML = `<span class="block__icon block__icon--menu-back" data-type="editCol" data-id="${escapeHtmlTextAndAttr(backColId)}">
         <svg><use xlink:href="#iconLeft"></use></svg>
     </span>`;
     let html = `<button class="b3-menu__item av__field-visibility-title" data-type="nobg">

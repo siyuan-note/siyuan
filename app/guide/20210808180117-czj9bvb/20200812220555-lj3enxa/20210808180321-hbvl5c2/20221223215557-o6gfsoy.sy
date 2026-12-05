@@ -2426,7 +2426,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。可在 "
+					"Data": "，也可以在命令面板中搜索这条命令。可在 "
 				},
 				{
 					"Type": "NodeTextMark",

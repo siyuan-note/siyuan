@@ -2422,7 +2422,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the main menu. You can assign a shortcut under "
+					"Data": " in the main menu or search for the same command in the Command Palette. You can assign a shortcut under "
 				},
 				{
 					"Type": "NodeTextMark",

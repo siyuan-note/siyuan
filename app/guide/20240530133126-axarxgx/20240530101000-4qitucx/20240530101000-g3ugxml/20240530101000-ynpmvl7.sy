@@ -2410,7 +2410,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選びます。"
+					"Data": " を選ぶか、コマンドパレットで同じコマンドを検索します。"
 				},
 				{
 					"Type": "NodeTextMark",

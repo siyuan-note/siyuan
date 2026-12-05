@@ -12,7 +12,8 @@ export const flashcardV2ReinforcementAvailability = async (reviewSetID: string, 
         children.push({operator: "predicate", field: "cardID", comparator: "in", value: scope.cardIDs});
     }
     if (scope.query) { children.push(scope.query.root); }
-    const query = {version: 1, root: {operator: "and", children}} as const;
+    const root: IFlashcardQueryExpression = children.length === 1 ? children[0] : {operator: "and", children};
+    const query = {version: 1, root};
     const now = Date.now();
     const setIDs = reviewSetID ? [reviewSetID] : scope.reviewSetIDs;
     const hasCards = async (includeInactiveStates: boolean) => {

@@ -309,7 +309,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " choose the option to confirm only high-risk or unrecognized files if you want recognized plain text, Markdown, JSON and JSON Lines, C/C++, Go, Rust, Java, C#, Office, PDF, image, audio, video, and subtitle files to open immediately. Zero-byte files with one of the extensions allowed by this option also open immediately. Markdown with HTML markup still requires confirmation. File links to network shares are blocked."
+					"Data": " choose the option to confirm only high-risk or unrecognized files if you want recognized plain text, Markdown, JSON and JSON Lines, C/C++, Go, Rust, Java, C#, Office, PDF, image, audio, video, and subtitle files to open immediately. Recognized Office 97–2003 files with the .doc, .xls, and .ppt extensions can also open immediately. Zero-byte files with one of the extensions allowed by this option also open immediately. Markdown with HTML markup still requires confirmation. File links to network shares are blocked."
 				}
 			]
 		},

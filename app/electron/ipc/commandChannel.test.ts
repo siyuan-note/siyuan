@@ -99,7 +99,7 @@ test("desktop opening confirms by default and only exempts recognized local docu
     const binarySource = path.join(temp, "binary.cpp");
     const docx = path.join(temp, "spaced-manifest.docx");
     const docxWithComment = path.join(temp, "with-comment.docx");
-    const emptyAllowedFiles = [".docx", ".xlsx", ".pptx", ".png", ".json"].map(ext => path.join(temp, "empty" + ext));
+    const emptyAllowedFiles = [".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".png", ".json"].map(ext => path.join(temp, "empty" + ext));
     const emptyUnrecognizedFiles = [".exe", ".unknown"].map(ext => path.join(temp, "empty" + ext));
     const invalidDocx = path.join(temp, "invalid.docx");
     // 内容类型清单的属性使用不同引号，等号两侧有空格。

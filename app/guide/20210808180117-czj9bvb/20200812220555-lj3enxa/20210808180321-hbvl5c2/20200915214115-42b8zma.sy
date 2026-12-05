@@ -309,7 +309,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 源码、Office、PDF、图片、音频、视频和字幕文件直接打开。后缀在免确认范围内的零字节文件也会直接打开。含 HTML 标记的 Markdown 文件仍需确认。指向网络共享的文件链接会被拦截。"
+					"Data": " 选择「仅确认高风险或无法识别的文件」，让识别成功的纯文本、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 源码、Office、PDF、图片、音频、视频和字幕文件直接打开。可识别的 Office 97–2003 文件（.doc、.xls 和 .ppt）也可直接打开。后缀在免确认范围内的零字节文件也会直接打开。含 HTML 标记的 Markdown 文件仍需确认。指向网络共享的文件链接会被拦截。"
 				}
 			]
 		},

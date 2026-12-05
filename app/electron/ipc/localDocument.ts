@@ -3,6 +3,7 @@ import {lstat, open, readFile, realpath} from "node:fs/promises";
 import type {FileHandle} from "node:fs/promises";
 import * as path from "node:path";
 import type {Readable} from "node:stream";
+import {legacyOfficeExtensions, matchesLegacyOfficeFormat} from "./legacyOffice";
 
 const officeMainPart = new Map([
     [".docx", ["word/document.xml", "wordprocessingml.document"]],
@@ -254,6 +255,14 @@ const matchesDocumentFormat = async (file: FileHandle, size: number, ext: string
     if (officeMainPart.has(ext)) {
         return matchesOfficeFormat(file, size, ext);
     }
+    if (legacyOfficeExtensions.has(ext)) {
+        if (size > officeFileLimit) {
+            return false;
+        }
+        const content = Buffer.alloc(size);
+        const {bytesRead} = await file.read(content, 0, size, 0);
+        return bytesRead === size && matchesLegacyOfficeFormat(content, ext);
+    }
     if (textExtensions.has(ext)) {
         if (size > 1024 * 1024) {
             return false;
@@ -274,7 +283,7 @@ const isComparableLocalPath = (filePath: string) => path.isAbsolute(filePath) &&
 export const getLocalDocumentToOpen = async (filePath: string, workspaceDir: string): Promise<string | undefined> => {
     const ext = path.extname(filePath).toLowerCase();
     if (!isComparableLocalPath(filePath) ||
-        (!extensionMatches.has(ext) && !officeMainPart.has(ext) && !textExtensions.has(ext))) {
+        (!extensionMatches.has(ext) && !officeMainPart.has(ext) && !legacyOfficeExtensions.has(ext) && !textExtensions.has(ext))) {
         return;
     }
     try {

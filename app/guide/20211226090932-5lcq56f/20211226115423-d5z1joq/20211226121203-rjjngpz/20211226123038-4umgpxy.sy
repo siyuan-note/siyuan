@@ -305,7 +305,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選擇「僅確認高風險或無法識別的檔案」，讓識別成功的純文字、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 原始碼、Office、PDF、圖片、音訊、影片和字幕檔案直接開啟。副檔名在免確認範圍內的零位元組檔案也會直接開啟。含 HTML 標記的 Markdown 檔案仍需確認。指向網路共用的檔案連結會被封鎖。"
+					"Data": " 選擇「僅確認高風險或無法識別的檔案」，讓識別成功的純文字、Markdown、JSON 和 JSON Lines、C/C++、Go、Rust、Java、C# 原始碼、Office、PDF、圖片、音訊、影片和字幕檔案直接開啟。可識別的 Office 97–2003 檔案（.doc、.xls 和 .ppt）也可直接開啟。副檔名在免確認範圍內的零位元組檔案也會直接開啟。含 HTML 標記的 Markdown 檔案仍需確認。指向網路共用的檔案連結會被封鎖。"
 				}
 			]
 		},

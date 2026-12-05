@@ -173,7 +173,7 @@
 	"flashcardFlagPink": "Hồng",
 	"agentQuoteReadFailed": "Không thể đọc văn bản đã chọn. Hãy chọn lại văn bản và thử lại",
 	"agentQuoteInsertFailed": "Không thể chèn trích dẫn vào ô nhập của tác nhân. Hãy mở bảng tác nhân rồi thử lại",
-	"flashcardCleanupScanTip": "Chỉ quét sổ tay không mã hóa. Chỉ có thể xóa nguồn đã được xác nhận là bị thiếu.",
+	"flashcardCleanupScanTip": "Chỉ quét sổ tay không mã hóa. Chỉ có thể xóa nguồn đã được xác nhận là bị thiếu. Nguồn thẻ trong sổ tay đã đóng có thể hiện là bị thiếu trong phần quản lý thẻ.",
 	"flashcardStatisticsScopeTip": "Khoảng ngày lọc lịch ôn và tỷ lệ ghi nhớ. Xu hướng học và dự báo có tùy chọn riêng",
 	"flashcardDirectionSettings": "Chiều hỏi đáp",
 	"flashcardRestoreSource": "Khôi phục nguồn thẻ",

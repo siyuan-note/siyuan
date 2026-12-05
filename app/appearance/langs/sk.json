@@ -173,7 +173,7 @@
 	"flashcardFlagPink": "Ružová",
 	"agentQuoteReadFailed": "Vybraný text sa nepodarilo načítať. Vyberte ho znova a skúste to ešte raz",
 	"agentQuoteInsertFailed": "Citát sa nepodarilo vložiť do vstupného poľa agenta. Otvorte panel agenta a skúste to znova",
-	"flashcardCleanupScanTip": "Kontrolujú sa nešifrované zápisníky. Odstrániť možno iba zdroje, ktorých chýbanie je potvrdené.",
+	"flashcardCleanupScanTip": "Kontrolujú sa nešifrované zápisníky. Odstrániť možno iba zdroje, ktorých chýbanie je potvrdené. Pri správe kartičiek sa zdroje zo zatvorených zápisníkov môžu zobrazovať ako chýbajúce.",
 	"agentQuickPhraseSendTip": "Podržte ${key} a kliknutím odošlite",
 	"mobileWorkspaceSwitch": "Prepnúť",
 	"mobileWorkspaceSwitchTitle": "Prepnúť na „${x}“?",

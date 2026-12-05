@@ -173,7 +173,7 @@
 	"flashcardFlagPink": "Rosa",
 	"agentQuoteReadFailed": "Impossibile leggere il testo selezionato. Selezionalo di nuovo e riprova",
 	"agentQuoteInsertFailed": "Impossibile inserire la citazione nel campo di input dell’agente. Apri il pannello dell’agente e riprova",
-	"flashcardCleanupScanTip": "Vengono esaminati i quaderni non crittografati. Si possono eliminare solo le fonti di cui è confermata l’assenza.",
+	"flashcardCleanupScanTip": "Vengono esaminati i quaderni non crittografati. Si possono eliminare solo le fonti di cui è confermata l’assenza. Nella gestione delle schede, le fonti dei quaderni chiusi possono apparire come mancanti.",
 	"agentQuickPhraseSendTip": "Tieni premuto ${key} e fai clic per inviare",
 	"mobileWorkspaceSwitch": "Passa",
 	"mobileWorkspaceSwitchTitle": "Passare a «${x}»?",

@@ -173,7 +173,7 @@
 	"flashcardFlagPink": "Pink",
 	"agentQuoteReadFailed": "Could not read the selected text. Select it again and retry",
 	"agentQuoteInsertFailed": "Could not insert the quote into the agent input. Open the agent panel and try again",
-	"flashcardCleanupScanTip": "Scans unencrypted notebooks. Only confirmed missing sources can be deleted.",
+	"flashcardCleanupScanTip": "Scans unencrypted notebooks. Only confirmed missing sources can be deleted. Sources in closed notebooks may appear missing in card management.",
 	"agentQuickPhraseSendTip": "Hold ${key} and click to send",
 	"mobileWorkspaceSwitch": "Switch",
 	"mobileWorkspaceSwitchTitle": "Switch to “${x}”?",

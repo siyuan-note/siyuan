@@ -173,7 +173,7 @@
 	"flashcardFlagPink": "ピンク",
 	"agentQuoteReadFailed": "選択したテキストを読み取れませんでした。選択し直して再試行してください",
 	"agentQuoteInsertFailed": "エージェントの入力欄に引用を挿入できませんでした。エージェントパネルを開いて再試行してください",
-	"flashcardCleanupScanTip": "暗号化されていないノートブックを検査します。欠落が確認されたカードソースのみ削除できます。",
+	"flashcardCleanupScanTip": "暗号化されていないノートブックを検査します。欠落が確認されたカードソースのみ削除できます。カード管理では、閉じたノートブックのカードソースが欠落と表示されることがあります。",
 	"agentQuickPhraseSendTip": "${key} を押しながらクリックして送信",
 	"mobileWorkspaceSwitch": "切り替える",
 	"mobileWorkspaceSwitchTitle": "「${x}」に切り替えますか？",

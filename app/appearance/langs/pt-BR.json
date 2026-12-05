@@ -173,7 +173,7 @@
 	"flashcardFlagPink": "Rosa",
 	"agentQuoteReadFailed": "Não foi possível ler o texto selecionado. Selecione-o novamente e tente outra vez",
 	"agentQuoteInsertFailed": "Não foi possível inserir a citação no campo de entrada do agente. Abra o painel do agente e tente novamente",
-	"flashcardCleanupScanTip": "A verificação abrange cadernos não criptografados. Só é possível excluir fontes cuja ausência foi confirmada.",
+	"flashcardCleanupScanTip": "A verificação abrange cadernos não criptografados. Só é possível excluir fontes cuja ausência foi confirmada. Na gestão de cartões, fontes de cadernos fechados podem aparecer como ausentes.",
 	"agentQuickPhraseSendTip": "Mantenha ${key} pressionada e clique para enviar",
 	"mobileWorkspaceSwitch": "Alternar",
 	"mobileWorkspaceSwitchTitle": "Alternar para “${x}”?",

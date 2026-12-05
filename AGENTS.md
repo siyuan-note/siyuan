@@ -127,6 +127,7 @@ Use the user's language in chat. Make published messages stand alone with verifi
 
 ### GitHub
 
+- Security reviews and vulnerability reports must follow the scope, exclusions, exceptions, and disclosure process in the [security policy](.github/SECURITY.md).
 - Prefer `gh`, including `gh api`. Use the target repository's templates for other projects and verify issue and PR destinations independently. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), with Feature Request for documentation or workflow suggestions.
 - File issues for SiYuan-maintained dependencies in `siyuan-note/siyuan`. Implement and test changes in the dependency repository and link commits or PRs back. Obtain authorization before moving an issue.
 - Use English issue and PR titles. Give PRs plain titles describing the final change. Describe bug symptoms objectively. Prefer `Improve ...` for improvements and `Support ...` for new capabilities. Start maintainers' SiYuan issue bodies with a Chinese title followed by task-specific Chinese prose covering the problem, evidence, compatibility decisions and acceptance criteria. When renaming an issue, prepend the previous title and a blank line to the body.

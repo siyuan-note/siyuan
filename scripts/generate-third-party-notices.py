@@ -207,6 +207,13 @@ BUNDLED_COMPONENTS = [
         "Bundled in app/stage/protyle/js/highlight.js/third-languages.js",
     ),
     (
+        "highlightjs-zig",
+        "1.0.6",
+        "MIT",
+        "https://github.com/fwx5618177/highlightjs-zig",
+        "Bundled in app/stage/protyle/js/highlight.js/third-languages.js",
+    ),
+    (
         "Base16 highlight.js themes",
         "Bundled snapshot",
         "MIT or more permissive",

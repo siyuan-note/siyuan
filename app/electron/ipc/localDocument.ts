@@ -252,7 +252,7 @@ const matchesOfficeFormat = async (file: FileHandle, size: number, ext: string) 
 
 const matchesDocumentFormat = async (file: FileHandle, size: number, ext: string) => {
     if (officeMainPart.has(ext)) {
-        return matchesOfficeFormat(file, size, ext);
+        return size === 0 || await matchesOfficeFormat(file, size, ext);
     }
     if (textExtensions.has(ext)) {
         if (size > 1024 * 1024) {

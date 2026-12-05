@@ -6,7 +6,7 @@
 		"id": "20200924100744-br924ar",
 		"title": "Assets",
 		"type": "doc",
-		"updated": "20261204191808"
+		"updated": "20261205112746"
 	},
 	"Children": [
 		{
@@ -268,7 +268,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130150444-8eb268e",
-				"updated": "20261204191808"
+				"updated": "20261205112746"
 			},
 			"Children": [
 				{
@@ -309,7 +309,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " choose the option to confirm only high-risk or unrecognized files if you want recognized plain text, Markdown, JSON and JSON Lines, C/C++, Go, Rust, Java, C#, Office, PDF, image, audio, video, and subtitle files to open immediately. Markdown with HTML markup still requires confirmation. File links to network shares are blocked."
+					"Data": " choose the option to confirm only high-risk or unrecognized files if you want recognized plain text, Markdown, JSON and JSON Lines, C/C++, Go, Rust, Java, C#, Office, PDF, image, audio, video, and subtitle files to open immediately. Zero-byte .docx, .xlsx, and .pptx placeholders also open immediately. Markdown with HTML markup still requires confirmation. File links to network shares are blocked."
 				}
 			]
 		},

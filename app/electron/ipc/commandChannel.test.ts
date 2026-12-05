@@ -99,6 +99,9 @@ test("desktop opening confirms by default and only exempts recognized local docu
     const binarySource = path.join(temp, "binary.cpp");
     const docx = path.join(temp, "spaced-manifest.docx");
     const docxWithComment = path.join(temp, "with-comment.docx");
+    const emptyOfficeFiles = [".docx", ".xlsx", ".pptx"].map(ext => path.join(temp, "empty" + ext));
+    const emptyUnrecognizedFiles = [".exe", ".png", ".json"].map(ext => path.join(temp, "empty" + ext));
+    const invalidDocx = path.join(temp, "invalid.docx");
     // 内容类型清单的属性使用不同引号，等号两侧有空格。
     const officeArchive = Buffer.from(
         "UEsDBBQAAAAIAEENhV3Xv4unsQAAAPUAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbF2POw7CMBBEr2K5oUDJBgoKlE9BDxRc" +
@@ -161,6 +164,8 @@ test("desktop opening confirms by default and only exempts recognized local docu
         writeFile(binarySource, Buffer.from([0, 1, 2, 3])),
         writeFile(docx, officeArchive),
         writeFile(docxWithComment, Buffer.concat([commentedArchive, zipComment])),
+        ...[...emptyOfficeFiles, ...emptyUnrecognizedFiles].map(filePath => writeFile(filePath, "")),
+        writeFile(invalidDocx, "This is not an Office archive."),
         ...[...additionalText, ...invalidAdditionalFiles].map(([name, content]) => writeFile(path.join(temp, name), content)),
         ...media.map(([filePath, header]) => writeFile(filePath, Buffer.from(header, "hex"))),
         writeFile(image, Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010802000000", "hex")),
@@ -180,6 +185,9 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await check(markdown, "prompt");
     await check(sourceFiles[0], "prompt");
     await check(docx, "prompt");
+    for (const filePath of emptyOfficeFiles) {
+        await check(filePath, "prompt");
+    }
     await saveMode("risky-or-unknown");
     await check(text, "open");
     await check(markdown, "open");
@@ -189,6 +197,12 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await check(badJSON, "prompt");
     await check(docx, "open");
     await check(docxWithComment, "open");
+    for (const filePath of emptyOfficeFiles) {
+        await check(filePath, "open");
+    }
+    for (const filePath of [...emptyUnrecognizedFiles, invalidDocx]) {
+        await check(filePath, "prompt");
+    }
     for (const filePath of sourceFiles) {
         await check(filePath, "open");
     }

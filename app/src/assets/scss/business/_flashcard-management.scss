@@ -55,6 +55,10 @@
   display: none;
 }
 
+.card__dashboard-dialog:not(.b3-dialog__container--theme) {
+  --flashcard-management-surface: var(--b3-theme-surface, Canvas);
+}
+
 .card__manage-sidebar {
   .card__manage-decks,
   .card__manage-statuses,
@@ -106,7 +110,7 @@
     margin-inline: 0;
   }
 
-  [data-type="stateShortcut"][data-filter-key]:not([data-filter-key=""])::before {
+  [data-type="stateShortcut"]::before {
     content: "";
     inline-size: 7px;
     block-size: 7px;
@@ -554,8 +558,17 @@
     }
 
     .card__manage-row-actions {
-      grid-area: 1 / -2 / 2 / -1;
+      grid-area: 1 / 1 / 2 / -1;
       justify-self: end;
+      position: sticky;
+      inset-inline-end: 4px;
+      z-index: 1;
+      background-color: var(--flashcard-management-surface, var(--b3-theme-background));
+    }
+
+    .card__v2-managed-card:hover .card__manage-row-actions,
+    .card__v2-managed-card[data-selected] .card__manage-row-actions {
+      background-image: linear-gradient(var(--b3-list-hover), var(--b3-list-hover));
     }
   }
 }

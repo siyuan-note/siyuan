@@ -318,6 +318,11 @@ test("status and flag filters keep their counts visible across sidebar layouts",
             view.style.width = width + "px";
             const columns = width < 720 ? 2 : 1;
             const rects = buttons.map(button => button.getBoundingClientRect());
+            if (width >= 720 && (getComputedStyle(buttons[0], "::before").content === "none" ||
+                Math.abs(buttons[0].querySelector("span").getBoundingClientRect().left -
+                    buttons[1].querySelector("span").getBoundingClientRect().left) > 1)) {
+                throw new Error("All status is missing its marker or is out of line");
+            }
             for (const [i, rect] of rects.entries()) {
                 const count = buttons[i].querySelector("small").getBoundingClientRect();
                 const firstCount = buttons[i % columns].querySelector("small").getBoundingClientRect();
@@ -626,7 +631,9 @@ test("management gallery reserves its footer and the table keeps status badges i
     const styles = (name: string) => compile("src/assets/scss/" + name + ".scss", {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (data, desktopCSS) => {
         const style = document.head.appendChild(document.createElement("style"));
-        const management = document.body.appendChild(document.createElement("div"));
+        const dialog = document.body.appendChild(document.createElement("div"));
+        dialog.className = "card__dashboard-dialog";
+        const management = dialog.appendChild(document.createElement("div"));
         management.className = "card__v2-management";
         management.style.height = "500px";
         management.innerHTML = '<div class="card__manage-results"><ul class="b3-list fn__flex-1 card__v2-management-list">' +
@@ -684,9 +691,6 @@ test("management gallery reserves its footer and the table keeps status badges i
             captionMiddle('[data-sort-key="reps"] > span')) > 1) {
             throw new Error("Sortable and plain header captions are not vertically aligned");
         }
-        if (getComputedStyle(row.querySelector(".card__manage-row-actions")).backgroundColor !== "rgba(0, 0, 0, 0)") {
-            throw new Error("Row actions obscure the row background");
-        }
         const emptyAnswer = management.querySelector('[data-id="image"] [data-card-back]');
         management.dataset.answerVisible = "true";
         if (!bounds("[data-card-back]").height || emptyAnswer.getBoundingClientRect().height) {
@@ -714,6 +718,37 @@ test("management gallery reserves its footer and the table keeps status badges i
         const value = row.querySelector('[data-management-cell="reps"]').firstChild;
         if (reps.scrollWidth > reps.clientWidth || Math.abs(center(reps) - center(value)) > 1) {
             throw new Error(`Misaligned numeric header: label ${center(reps)}, value ${center(value)}, width ${reps.clientWidth}/${reps.scrollWidth}`);
+        }
+        management.style.width = "790px";
+        const list = management.querySelector("ul");
+        list.style.overflow = "auto";
+        row.setAttribute("data-selected", "");
+        const actions = row.querySelector<HTMLElement>(".card__manage-row-actions");
+        for (const [surface, editor, expected] of [["#f6f6f6", "#fff", "rgb(246, 246, 246)"],
+            ["#2c2c2c", "#1e1e1e", "rgb(44, 44, 44)"]]) {
+            dialog.style.setProperty("--b3-theme-surface", surface);
+            dialog.style.setProperty("--b3-theme-background", editor);
+            if (getComputedStyle(actions).backgroundColor !== expected) {
+                throw new Error("Pinned actions use a different surface than the dialog");
+            }
+        }
+        const controls = actions.querySelectorAll("button");
+        if (controls.length !== 3 || list.scrollWidth <= list.clientWidth) {
+            throw new Error("Expected three visible controls on a horizontally scrollable table");
+        }
+        for (const direction of ["ltr", "rtl"]) {
+            management.dir = direction;
+            for (const fraction of [0, 0.5, 1]) {
+                list.scrollLeft = (direction === "ltr" ? 1 : -1) * fraction * (list.scrollWidth - list.clientWidth);
+                const start = list.getBoundingClientRect().left + list.clientLeft;
+                const end = start + list.clientWidth;
+                for (const control of controls) {
+                    const {left, right, width} = control.getBoundingClientRect();
+                    if (!width || left < start - 1 || right > end + 1) {
+                        throw new Error(`Clipped row control in ${direction} at ${fraction}: ${left} to ${right}, viewport ${start} to ${end}`);
+                    }
+                }
+            }
         }
         return "Layout verified";
     }, {header, rows, mobileCSS: styles("mobile")}, styles("base"));

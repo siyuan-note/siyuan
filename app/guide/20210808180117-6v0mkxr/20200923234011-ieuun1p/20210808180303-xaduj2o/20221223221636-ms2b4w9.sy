@@ -2202,7 +2202,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In card management, switch between table and card views. Use Show answers to display or hide summaries for cards with a separate answer. Use search or filter by deck, tag, flag, and review state. Expand the tag tree to see subtags. Scroll down to load more cards. In the wide desktop table, drag column headings to reorder them and drag a column edge to resize it. On desktop, choose "
+					"Data": "In card management, switch between table and card views. Use Show answers to display or hide summaries for cards with a separate answer. Use search or filter by deck, tag, flag, and review state. Expand the tag tree to see subtags. Scroll down to load more cards. In the wide desktop table, drag column headings to reorder them and drag a column edge to resize it. Row actions stay within view as you scroll horizontally. On desktop, choose "
 				},
 				{
 					"Type": "NodeTextMark",

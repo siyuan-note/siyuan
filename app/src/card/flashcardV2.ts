@@ -2451,7 +2451,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 owner.mount.element.innerHTML = content;
                 owner.dialog = {element: owner.mount.element, destroy: owner.mount.close};
             } else {
-                owner.dialog = new AdaptiveDialog({title: escapeHtml(name), width: "min(1180px, 96vw)", height: "min(880px, 90vh)",
+                owner.dialog = new AdaptiveDialog({title: escapeHtml(name), width: "min(1320px, 96vw)", height: "min(960px, 94vh)",
                     containerClassName: "card__dashboard-dialog", mobileSheet: {initiallyExpanded: true},
                     content, beforeClose: () => { owner.view.close(); return true; },
                     destroyCallback: () => owner.view.close()});
@@ -2943,7 +2943,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         }
                         menu.addItem({
                             id: "flashcardV2EditLater",
-                            icon: "iconEdit",
+                            icon: "iconClock",
                             label: window.siyuan.languages.flashcardEditLater,
                             click: () => {
                                 void openFlashcardV2EditLater(card.card.id, reloadPage, () => dialog.element.isConnected);

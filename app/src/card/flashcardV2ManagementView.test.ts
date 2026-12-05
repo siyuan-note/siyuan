@@ -237,8 +237,11 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     const openSourceStart = management.indexOf("const openPendingSourceInEditor =");
     const openSourceEnd = management.indexOf("const sidebarCounts =", openSourceStart);
     assert.ok(openSourceStart > 0 && openSourceEnd > openSourceStart && openSourceEnd < openTabStart);
+    const openPendingSource = management.slice(openSourceStart, openSourceEnd);
+    assert.match(openPendingSource, /const action: TProtyleAction\[\] = \[Constants\.CB_GET_FOCUS, Constants\.CB_GET_CONTEXT\]/);
+    assert.doesNotMatch(openPendingSource, /Constants\.CB_GET_(?:ROOT)?SCROLL/);
     // 打开编辑器时仅关闭独立弹窗，普通刷新继续复用管理界面。
-    assert.match(management.slice(openSourceStart, openSourceEnd), /else if \(!owner\.mount\) \{[\s\S]*?dialog\.destroy\(\)/);
+    assert.match(openPendingSource, /else if \(!owner\.mount\) \{[\s\S]*?dialog\.destroy\(\)/);
     assert.doesNotMatch(management.slice(0, openSourceStart) + management.slice(openSourceEnd, openTabStart) +
         management.slice(openTabEnd, studyStart) + management.slice(studyEnd),
         /dialog\.destroy\(\)/);

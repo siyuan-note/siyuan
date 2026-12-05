@@ -2471,7 +2471,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 openingPendingSource = true;
                 const scroll = captureFlashcardManagementScroll(list, card.card.id);
                 const app = window.siyuan.ws.app;
-                const action: TProtyleAction[] = [Constants.CB_GET_FOCUS, Constants.CB_GET_SCROLL];
+                const action: TProtyleAction[] = [Constants.CB_GET_FOCUS, Constants.CB_GET_CONTEXT];
                 try {
                     let opened: boolean;
                     /// #if MOBILE

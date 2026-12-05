@@ -14,6 +14,7 @@ import {afterExport} from "../protyle/export/util";
 import {savePDF} from "../protyle/export/savePDF";
 import {onWindowsMsg} from "../window/onWindowsMsg";
 import {applyWindowState, initWindowControls} from "./windowControls";
+import {dispatchEditorHistory} from "../protyle/undo/menuHistory";
 /// #endif
 import {Constants} from "../constants";
 import {appearanceConfigApi} from "../config/tabs/appearanceRuntime";
@@ -192,6 +193,12 @@ export const initWindow = async (app: App) => {
     };
 
     ipcRenderer.on(Constants.SIYUAN_EVENT, (event, cmd) => {
+        if (cmd === "undo" || cmd === "redo") {
+            if (!dispatchEditorHistory(cmd)) {
+                ipcRenderer.send(Constants.SIYUAN_CMD, cmd);
+            }
+            return;
+        }
         applyWindowState(cmd);
         if (cmd === "focus") {
             // 由于 https://github.com/siyuan-note/siyuan/issues/10060 和新版 electron 应用切出再切进会保持光标，故移除 focus
@@ -228,7 +235,7 @@ export const initWindow = async (app: App) => {
             winOnClose(close);
         }
     });
-    ipcRenderer.send(Constants.SIYUAN_EVENT);
+    ipcRenderer.send(Constants.SIYUAN_EVENT, {appMenuHistory: true});
     ipcRenderer.on(Constants.SIYUAN_SEND_WINDOWS, (e, ipcData: IWebSocketData) => {
         onWindowsMsg(ipcData);
     });

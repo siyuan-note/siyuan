@@ -9,7 +9,7 @@
 		"id": "20240530101000-xsbxokr",
 		"title": "ショートカット",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261205203940"
 	},
 	"Children": [
 		{
@@ -18,7 +18,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091747-t67pljp",
-				"updated": "20261128162557"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
@@ -32,12 +32,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161440-ntq613d",
-				"updated": "20261024161440"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "表にはデフォルトのショートカットを示します。変更した場合は設定画面の割り当てを確認してください。スラッシュの前は Windows/Linux、後は macOS のキーです。モバイルの外付けキーボードは、対応する操作で利用できます。"
+					"Data": "表にはデフォルトのショートカットを示します。変更した場合は設定画面の割り当てを確認してください。スラッシュの前は Windows/Linux、後は macOS のキーです。モバイルの外付けキーボードは、対応する操作で利用できます。macOS では、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元に戻す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "やり直し"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、本文エディターやフォーカス中の入力欄での編集を元に戻したり、やり直したりできます。"
 				}
 			]
 		},

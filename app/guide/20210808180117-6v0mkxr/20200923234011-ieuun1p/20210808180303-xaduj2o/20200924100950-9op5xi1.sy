@@ -7,7 +7,7 @@
 		"id": "20200924100950-9op5xi1",
 		"title": "Shortcuts",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261205203940"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091747-wub2unw",
-				"updated": "20261128162556"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
@@ -30,12 +30,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161440-m61l4ga",
-				"updated": "20261024161440"
+				"updated": "20261205203940"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The tables list default shortcuts; after customization, use the bindings shown in settings. Values before and after a slash are for Windows/Linux and macOS respectively. On mobile, external-keyboard support depends on the operation."
+					"Data": "The tables list default shortcuts; after customization, use the bindings shown in settings. Values before and after a slash are for Windows/Linux and macOS respectively. On mobile, external-keyboard support depends on the operation. On macOS, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Undo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Edit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Redo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to undo or redo an edit in the document editor or the focused text field."
 				}
 			]
 		},

@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"slices"
 	"strings"
 )
 
@@ -229,6 +230,15 @@ func (store *Store) CreateQuickSources(ctx context.Context, request QuickSourceR
 			return QuickSourceResult{}, err
 		}
 		if converted {
+			restored, err := store.projection.orphanedCardRestores(ctx, sourceID, request.CreatedAt)
+			if err != nil {
+				return QuickSourceResult{}, err
+			}
+			for _, mutation := range restored {
+				ids = append(ids, mutation.EntityID)
+			}
+			slices.Sort(ids)
+			mutations = append(mutations, restored...)
 			result.CardIDs = append(result.CardIDs, ids...)
 			continue
 		}

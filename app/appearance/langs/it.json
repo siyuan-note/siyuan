@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "Dimensione del batch",
 	"apiBatchSizeTip": "Numero di blocchi di testo inclusi in una singola richiesta di incorporamento",
 	"apiMaxTokens": "Numero massimo di Token",
-	"apiMaxTokensTip": "Il parametro <code class='fn__code'>max_completion_tokens</code> passato nelle richieste API, limita il numero massimo di token per risposta. Impostare a 0 per nessun limite",
+	"apiMaxTokensTip": "Numero massimo di token per risposta. Il valore 0 usa il valore predefinito del fornitore. Anthropic Messages applica un limite di 4096 token, inclusi gli eventuali token di ragionamento",
 	"apiTemperature": "Temperature",
 	"apiTemperatureTip": "Il parametro <code class='fn__code'>temperature</code> passato nelle richieste API, controlla la casualità del testo generato (0~2, più alto = più casuale)",
 	"apiMaxContexts": "Numero massimo di contesti",

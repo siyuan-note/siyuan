@@ -5,11 +5,14 @@
 package util
 
 import (
+	"context"
+	"encoding/json"
 	"io"
 	"net/http"
 	"strings"
 	"testing"
 
+	"github.com/sashabaranov/go-openai"
 	"github.com/siyuan-note/httpclient"
 )
 
@@ -17,6 +20,93 @@ type anthropicProviderRoundTrip func(*http.Request) (*http.Response, error)
 
 func (f anthropicProviderRoundTrip) RoundTrip(r *http.Request) (*http.Response, error) {
 	return f(r)
+}
+
+func TestAnthropicPromptCaching(t *testing.T) {
+	for _, test := range []struct {
+		name, endpoint string
+		tools, cached  bool
+	}{
+		{"official", "https://api.anthropic.com/v1", true, true},
+		{"without tools", "https://api.anthropic.com/v1", false, false},
+		{"custom gateway", "https://example.com/v1", true, false},
+		{"alternate port", "https://api.anthropic.com:8080/v1", true, false},
+		{"OpenRouter", "https://openrouter.ai/api/v1", true, false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			ctx := context.Background()
+			request := openai.ChatCompletionRequest{
+				Model: "claude-test",
+				Messages: []openai.ChatCompletionMessage{
+					{Role: "system", Content: "First instruction"},
+					{Role: "system", Content: "Second instruction"},
+					{Role: "user", Content: "Hello"},
+				},
+			}
+			if test.tools {
+				for _, name := range []string{"first", "second"} {
+					request.Tools = append(request.Tools, openai.Tool{Type: openai.ToolTypeFunction,
+						Function: &openai.FunctionDefinition{Name: name, Parameters: map[string]string{"type": "object"}}})
+				}
+			}
+			var payloads []anthropicRequest
+			client := &AIClient{baseURL: test.endpoint, anthropicHTTP: &http.Client{
+				Transport: anthropicProviderRoundTrip(func(r *http.Request) (*http.Response, error) {
+					data, err := io.ReadAll(r.Body)
+					if err != nil {
+						t.Fatal(err)
+					}
+					var payload anthropicRequest
+					if err = json.Unmarshal(data, &payload); err != nil {
+						t.Fatal(err)
+					}
+					expectedMarkers := 0
+					if test.cached {
+						expectedMarkers = 3
+					}
+					if markers := strings.Count(string(data), `"cache_control":`); markers != expectedMarkers {
+						t.Errorf("sent %d cache breakpoints, want %d: %s", markers, expectedMarkers, data)
+					}
+					payloads = append(payloads, payload)
+					return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(
+						`{"id":"msg","content":[{"type":"text","text":"Hello"}],"stop_reason":"end_turn","usage":{"input_tokens":5,"cache_read_input_tokens":100}}`))}, nil
+				}),
+			}}
+			completion, err := createAnthropicCompletion(ctx, client, request)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := completion.Usage.PromptTokensDetails.CachedTokens; got != 100 {
+				t.Fatalf("cached tokens = %d, want 100", got)
+			}
+			stream, err := createAnthropicStream(ctx, client, request)
+			if err != nil {
+				t.Fatal(err)
+			}
+			stream.Close()
+			if len(payloads) != 2 || payloads[0].Stream || !payloads[1].Stream {
+				t.Fatalf("expected both completion and stream requests, got %#v", payloads)
+			}
+			checkCache := func(field string, cache *anthropicCache, expected bool) {
+				t.Helper()
+				if (cache != nil) != expected || cache != nil && cache.Type != "ephemeral" {
+					t.Errorf("%s cache = %#v, want ephemeral cache: %t", field, cache, expected)
+				}
+			}
+			for _, payload := range payloads {
+				if payload.MaxTokens != 4096 {
+					t.Errorf("default output token limit = %d, want 4096", payload.MaxTokens)
+				}
+				checkCache("request", payload.CacheControl, test.cached)
+				checkCache("first instruction", payload.System[0].CacheControl, false)
+				checkCache("last instruction", payload.System[1].CacheControl, test.cached)
+				if test.tools {
+					checkCache("first tool", payload.Tools[0].CacheControl, false)
+					checkCache("last tool", payload.Tools[1].CacheControl, test.cached)
+				}
+			}
+		})
+	}
 }
 
 func TestAnthropicProviderAuthentication(t *testing.T) {

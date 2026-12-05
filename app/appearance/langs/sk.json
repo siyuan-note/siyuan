@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "Veľkosť dávky",
 	"apiBatchSizeTip": "Počet textových blokov v jednej požiadavke na vloženie",
 	"apiMaxTokens": "Maximálny počet tokenov",
-	"apiMaxTokensTip": "Parameter <code class='fn__code'>max_completion_tokens</code> obmedzuje max. počet tokenov na odpoveď. 0 = bez obmedzenia",
+	"apiMaxTokensTip": "Maximálny počet tokenov na odpoveď. Pri hodnote 0 sa použije predvolené nastavenie poskytovateľa. Anthropic Messages používa limit 4096 tokenov vrátane prípadných tokenov uvažovania",
 	"apiTemperature": "Teplota (Temperature)",
 	"apiTemperatureTip": "Parameter <code class='fn__code'>temperature</code> na kontrolu náhodnosti textu (0~2, vyššia = náhodnejšia)",
 	"apiMaxContexts": "Maximum kontextov",

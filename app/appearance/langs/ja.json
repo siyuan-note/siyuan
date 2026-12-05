@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "バッチサイズ",
 	"apiBatchSizeTip": "1回のリクエストに含まれるテキストブロック数",
 	"apiMaxTokens": "トークンの最大数",
-	"apiMaxTokensTip": "API リクエスト時に渡される <code class='fn__code'>max_completion_tokens</code> パラメータで、1 回の応答の最大トークン数を制限します。0 に設定すると無制限になります",
+	"apiMaxTokensTip": "1 回の応答で使える最大トークン数。0 に設定するとプロバイダーの既定値を使用します。Anthropic Messages では、思考トークンがある場合はそれも含めて上限が 4096 トークンになります",
 	"apiTemperature": "温度",
 	"apiTemperatureTip": "API リクエスト時に渡される <code class='fn__code'>temperature</code> パラメータで、生成テキストのランダム性を制御します（0~2、値が高いほどランダム）",
 	"apiMaxContexts": "コンテキストの最大数",

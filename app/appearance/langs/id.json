@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "Ukuran Batch",
 	"apiBatchSizeTip": "Jumlah blok teks yang disertakan dalam satu permintaan penyematan",
 	"apiMaxTokens": "Jumlah Token Maksimum",
-	"apiMaxTokensTip": "Parameter<code class='fn__code'>max_completion_tokens</code> yang diteruskan saat meminta API, digunakan untuk membatasi token maksimum per respons. Setel ke 0 untuk tanpa batas",
+	"apiMaxTokensTip": "Jumlah token maksimum per respons. Nilai 0 menggunakan pengaturan bawaan penyedia. Anthropic Messages menggunakan batas 4096 token, termasuk token penalaran jika ada",
 	"apiTemperature": "Suhu",
 	"apiTemperatureTip": "Parameter <code class='fn__code'>temperature</code> yang diteruskan saat meminta API, digunakan untuk mengontrol keacakan teks yang dihasilkan (0~2, lebih tinggi = lebih acak)",
 	"apiMaxContexts": "Jumlah maksimum konteks",

@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "Toplu Boyut",
 	"apiBatchSizeTip": "Tek bir gömme isteğinde bulunan metin bloğu sayısı",
 	"apiMaxTokens": "Maksimum Token Sayısı",
-	"apiMaxTokensTip": "API isteğinde gönderilen <code class='fn__code'>max_completion_tokens</code> parametresi, yanıt başına maksimum token sayısını sınırlar. Sınırsız için 0 yapın",
+	"apiMaxTokensTip": "Yanıt başına en fazla belirteç sayısı. 0 olarak ayarlandığında sağlayıcının varsayılan değeri kullanılır. Anthropic Messages, varsa düşünme belirteçleri dahil 4096 belirteç sınırı uygular",
 	"apiTemperature": "Sıcaklık",
 	"apiTemperatureTip": "API isteğinde gönderilen <code class='fn__code'>temperature</code> parametresi, metnin rastgeleliğini kontrol eder (0~2, yüksek = daha rastgele)",
 	"apiMaxContexts": "Maksimum bağlam sayısı",

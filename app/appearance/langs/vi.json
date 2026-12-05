@@ -2701,7 +2701,7 @@
 	"apiBatchSize": "Kích thước lô",
 	"apiBatchSizeTip": "Số khối văn bản trong mỗi yêu cầu tạo vectơ nhúng",
 	"apiMaxTokens": "Số token tối đa",
-	"apiMaxTokensTip": "Tham số <code class='fn__code'>max_completion_tokens</code> truyền khi gọi API để giới hạn số token trong mỗi phản hồi. Đặt thành 0 để không giới hạn",
+	"apiMaxTokensTip": "Số token tối đa trong mỗi phản hồi. Đặt thành 0 để dùng giá trị mặc định của nhà cung cấp. Anthropic Messages giới hạn ở 4096 token, bao gồm cả token suy luận nếu có",
 	"apiTemperature": "Nhiệt độ",
 	"apiTemperatureTip": "Tham số <code class='fn__code'>temperature</code> truyền khi gọi API để điều chỉnh độ ngẫu nhiên của văn bản sinh ra (0~2; giá trị càng cao, kết quả càng ngẫu nhiên)",
 	"apiMaxContexts": "Số ngữ cảnh tối đa",

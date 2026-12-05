@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "Veličina paketa",
 	"apiBatchSizeTip": "Broj blokova teksta uključenih u jedan zahtev za ugrađivanje",
 	"apiMaxTokens": "Maksimalan broj tokena",
-	"apiMaxTokensTip": "Parametar <code class='fn__code'>max_completion_tokens</code> koji se prosleđuje pri pozivu API-ja, koristi se za ograničavanje maksimalnog broja tokena po odgovoru. Vrednost 0 znači bez ograničenja",
+	"apiMaxTokensTip": "Najveći broj tokena po odgovoru. Vrednost 0 koristi podrazumevano podešavanje dobavljača. Anthropic Messages primenjuje ograničenje od 4096 tokena, uključujući tokene zaključivanja ako ih ima",
 	"apiTemperature": "Temperatura",
 	"apiTemperatureTip": "Parametar <code class='fn__code'>temperature</code> koji se prosleđuje pri pozivu API-ja, koristi se za kontrolu nasumičnosti generisanog teksta (0~2, veća vrednost = veća nasumičnost)",
 	"apiMaxContexts": "Maksimalan broj konteksta",

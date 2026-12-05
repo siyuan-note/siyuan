@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "Batchgrootte",
 	"apiBatchSizeTip": "Aantal tekstblokken in een enkel insluitingsverzoek",
 	"apiMaxTokens": "Max Tokens",
-	"apiMaxTokensTip": "De parameter <code class='fn__code'>max_completion_tokens</code> bij API-aanroep, beperkt het maximum aantal tokens per antwoord. 0 = geen limiet",
+	"apiMaxTokensTip": "Maximumaantal tokens per antwoord. Bij 0 geldt de standaardwaarde van de aanbieder. Anthropic Messages hanteert een limiet van 4096 tokens, inclusief eventuele redeneertokens",
 	"apiTemperature": "Temperatuur",
 	"apiTemperatureTip": "De <code class='fn__code'>temperature</code>-parameter bij API-aanroep, bepaalt willekeurigheid van gegenereerde tekst (0~2, hoger = willekeuriger)",
 	"apiMaxContexts": "Max contexts",

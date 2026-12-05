@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "批大小",
 	"apiBatchSizeTip": "单次嵌入请求包含的文本块数量",
 	"apiMaxTokens": "最大 Token 数",
-	"apiMaxTokensTip": "请求 API 时传入的 <code class='fn__code'>max_completion_tokens</code> 参数，用于限制单次响应的最大 token 数，设置为 0 表示不限制",
+	"apiMaxTokensTip": "限制单次响应的 token 数。设置为 0 时使用服务商默认值。Anthropic Messages 使用 4096 token 的上限，包含思考 token（如有）",
 	"apiTemperature": "温度",
 	"apiTemperatureTip": "请求 API 时传入的 <code class='fn__code'>temperature</code> 参数，用于控制生成的文本随机性（0~2，值越高越随机）",
 	"apiMaxContexts": "最大上下文数",

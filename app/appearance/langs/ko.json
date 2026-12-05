@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "배치 크기",
 	"apiBatchSizeTip": "단일 임베딩 요청에 포함되는 텍스트 블록 수",
 	"apiMaxTokens": "최대 토큰 수",
-	"apiMaxTokensTip": "API 요청 시 전달되는 <code class='fn__code'>max_completion_tokens</code> 매개변수로, 응답당 최대 토큰 수를 제한합니다. 0으로 설정하면 제한 없음",
+	"apiMaxTokensTip": "응답당 최대 토큰 수입니다. 0으로 설정하면 제공자의 기본값을 사용합니다. Anthropic Messages에서는 사고 토큰이 있는 경우 이를 포함해 최대 4096개의 토큰을 사용합니다",
 	"apiTemperature": "온도(Temperature)",
 	"apiTemperatureTip": "API 요청 시 전달되는 <code class='fn__code'>temperature</code> 매개변수로, 생성 텍스트의 무작위성을 제어합니다（0~2, 높을수록 무작위）",
 	"apiMaxContexts": "최대 컨텍스트 수",

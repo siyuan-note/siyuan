@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "גודל אצווה",
 	"apiBatchSizeTip": "מספר בלוקי הטקסט הכלולים בבקשת הטמעה אחת",
 	"apiMaxTokens": "מספר המקסימום של טוקנים",
-	"apiMaxTokensTip": "פרמטר <code class='fn__code'>max_completion_tokens</code> שמועבר בבקשת ה-API, מגביל את מספר הטוקנים המרבי לתגובה. הגדר ל-0 לביטול ההגבלה",
+	"apiMaxTokensTip": "מספר הטוקנים המרבי לתגובה. הערך 0 משתמש בברירת המחדל של הספק. ב־Anthropic Messages המגבלה היא 4096 טוקנים, כולל טוקנים של חשיבה אם יש כאלה",
 	"apiTemperature": "חום",
 	"apiTemperatureTip": "פרמטר <code class='fn__code'>temperature</code> שמועבר בבקשת ה-API, שולט באקראיות הטקסט המיוצר (0~2, גבוה יותר = אקראי יותר)",
 	"apiMaxContexts": "מספר המקסימום של הקשרים",

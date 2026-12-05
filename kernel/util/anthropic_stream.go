@@ -12,7 +12,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"strings"
 
 	"github.com/sashabaranov/go-openai"
@@ -40,7 +39,7 @@ func createAnthropicStream(ctx context.Context, client *AIClient, request openai
 	if err != nil {
 		return nil, err
 	}
-	response, err := client.anthropicRequest(ctx, http.MethodPost, "messages", payload)
+	response, err := client.anthropicMessagesRequest(ctx, payload)
 	if err != nil {
 		return nil, err
 	}

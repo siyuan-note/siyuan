@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "Batch Size",
 	"apiBatchSizeTip": "The number of text blocks included in a single embedding request",
 	"apiMaxTokens": "Maximum number of Tokens",
-	"apiMaxTokensTip": "The <code class='fn__code'>max_completion_tokens</code> parameter passed when requesting the API, used to limit the maximum tokens per response. Set to 0 for no limit",
+	"apiMaxTokensTip": "Maximum tokens per response. Set to 0 to use the provider default. Anthropic Messages uses a limit of 4096 tokens, including any thinking tokens",
 	"apiTemperature": "Temperature",
 	"apiTemperatureTip": "The <code class='fn__code'>temperature</code> parameter passed when requesting the API, used to control the randomness of the generated text (0~2, higher = more random)",
 	"apiMaxContexts": "Maximum number of contexts",

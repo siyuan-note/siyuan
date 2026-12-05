@@ -2699,7 +2699,7 @@
 	"apiBatchSize": "ขนาดชุด",
 	"apiBatchSizeTip": "จำนวนบล็อกข้อความที่รวมอยู่ในคำขอการฝังครั้งเดียว",
 	"apiMaxTokens": "Tokens สูงสุด",
-	"apiMaxTokensTip": "พารามิเตอร์ <code class='fn__code'>max_completion_tokens</code> ที่ส่งไปเมื่อเรียก API ใช้จำกัดจำนวนโทเค็นสูงสุดต่อการตอบกลับ ตั้งค่าเป็น 0 หมายถึงไม่จำกัด",
+	"apiMaxTokensTip": "จำนวนโทเค็นสูงสุดต่อการตอบกลับ ตั้งค่าเป็น 0 เพื่อใช้ค่าเริ่มต้นของผู้ให้บริการ Anthropic Messages จำกัดที่ 4096 โทเค็น รวมโทเค็นสำหรับการคิดหากมี",
 	"apiTemperature": "อุณหภูมิ",
 	"apiTemperatureTip": "พารามิเตอร์ <code class='fn__code'>temperature</code> ที่ส่งไปเมื่อเรียก API ใช้ควบคุมความสุ่มของข้อความที่สร้างขึ้น (0~2 ยิ่งสูงยิ่งสุ่ม)",
 	"apiMaxContexts": "บริบทสูงสุด",

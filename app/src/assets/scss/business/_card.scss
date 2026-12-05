@@ -1182,17 +1182,18 @@
     }
   }
 
-  &__v2-tag-choice[data-mixed="true"] > .b3-switch {
-    border-color: var(--b3-theme-primary);
-    background-color: var(--b3-theme-primary-lightest);
+  &__v2-selected-tags {
+    max-height: 25%;
+    overflow: auto;
+    padding: 0;
 
-    &::after {
-      z-index: 3;
-      left: 50%;
-      width: 12px;
-      height: 2px;
-      border-radius: 1px;
-      background-color: var(--b3-theme-primary);
+    &:empty {
+      display: none;
+    }
+
+    > .b3-chip {
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
   }
 

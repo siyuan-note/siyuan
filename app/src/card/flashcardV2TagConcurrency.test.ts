@@ -78,7 +78,7 @@ test("tag creation and child editing serialize assignment saves and unknown clos
     const nodes = new Map<string, any>();
     const node = (key: string): any => {
         if (!nodes.has(key)) {
-            nodes.set(key, {value: key === "input.b3-text-field" ? "new" : "", disabled: false, innerHTML: "",
+            nodes.set(key, {value: key === "[data-tag-name]" ? "new" : "", disabled: false, innerHTML: "",
                 addEventListener: (type: string, handler: (event?: unknown) => void) => handlers.set(`${key}:${type}`, handler),
                 focus() {}});
         }
@@ -120,7 +120,8 @@ test("tag creation and child editing serialize assignment saves and unknown clos
         createFlashcardV2Operation: () => () => ({operationID: "same", changedAt: 1}),
         readFlashcardV2Revision: (value: unknown) => value, isFlashcardTag() {},
         getFlashcardV2TagSelection: () => ({selected: [] as string[], mixed: [] as string[]}),
-        flashcardTagParentOptions: () => "", renderFlashcardTagChoices: () => "", isMobile: () => false,
+        flashcardTagParentOptions: () => "", renderFlashcardTagChoices: () => "", renderFlashcardSelectedTags: () => "",
+        escapeAttr: (value: string) => value, isMobile: () => false,
         flashcardV2DisclosureIcon: "",
         window: {siyuan: {languages: {}}}, showMessage() {},
         callback: () => {refreshes++;},

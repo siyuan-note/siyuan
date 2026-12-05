@@ -1537,14 +1537,30 @@ const flashcardTagPath = (tag: IFlashcardTag, tags: Map<string, IFlashcardTag>) 
     return names.join(" / ");
 };
 
-const renderFlashcardTagChoices = (tags: IFlashcardTag[], selected: Set<string>, mixed: Set<string> = new Set(), definitionsOnly = false) => {
+const renderFlashcardTagChoices = (tags: IFlashcardTag[], selected: Set<string>, mixed: Set<string> = new Set(),
+                                   definitionsOnly = false, search = "") => {
     const byID = new Map(tags.map((tag) => [tag.id, tag]));
-    return [...tags].sort((left, right) => flashcardTagPath(left, byID).localeCompare(flashcardTagPath(right, byID)))
-        .map((tag) => `<div class="b3-list-item b3-list-item--narrow card__v2-tag-choice" data-id="${escapeAttr(tag.id)}"${mixed.has(tag.id) ? " data-mixed=\"true\"" : ""}>
-<span class="b3-list-item__text">${escapeHtml(flashcardTagPath(tag, byID))}</span>
-${definitionsOnly ? "" : `<input class="b3-switch" type="checkbox" value="${escapeAttr(tag.id)}" aria-label="${escapeAttr(flashcardTagPath(tag, byID))}" aria-checked="${mixed.has(tag.id) ? "mixed" : selected.has(tag.id)}"${selected.has(tag.id) ? " checked" : ""}>`}
+    const query = search.trim().toLowerCase();
+    return tags.map((tag) => ({id: tag.id, path: flashcardTagPath(tag, byID)}))
+        .filter(({path}) => path.toLowerCase().includes(query))
+        .sort((left, right) => left.path.localeCompare(right.path))
+        .map(({id, path}) => `<div class="b3-list-item b3-list-item--narrow" data-id="${escapeAttr(id)}">
+${definitionsOnly ? `<span class="b3-list-item__text">${escapeHtml(path)}</span>` : `<label class="card__v2-checkbox b3-list-item__text">
+<input type="checkbox" value="${escapeAttr(id)}" aria-label="${escapeAttr(path)}" aria-checked="${mixed.has(id) ? "mixed" : selected.has(id)}"${selected.has(id) ? " checked" : ""}><span>${escapeHtml(path)}</span>
+</label>`}
 <button type="button" data-type="editTag" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.edit)}"><svg aria-hidden="true"><use xlink:href="#iconEdit"></use></svg></button>
-</div>`).join("");
+</div>`).join("") || `<div class="b3-list--empty">${escapeHtml(window.siyuan.languages.emptyContent)}</div>`;
+};
+
+const renderFlashcardSelectedTags = (tags: IFlashcardTag[], selected: Set<string>) => {
+    const byID = new Map(tags.map((tag) => [tag.id, tag]));
+    return tags.filter((tag) => selected.has(tag.id))
+        .map((tag) => ({id: tag.id, path: flashcardTagPath(tag, byID)}))
+        .sort((left, right) => left.path.localeCompare(right.path))
+        .map(({id, path}) => `<span class="b3-chip b3-chip--middle">
+<span>${escapeHtml(path)}</span>
+<button type="button" class="block__icon block__icon--show" data-remove-tag="${escapeAttr(id)}" aria-label="${escapeAttr(window.siyuan.languages.remove)}" aria-description="${escapeAttr(path)}"><svg aria-hidden="true"><use xlink:href="#iconClose"></use></svg></button>
+</span>`).join("");
 };
 
 const flashcardTagDescendants = (tagID: string, tags: IFlashcardTag[]) => {
@@ -1670,6 +1686,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         let refreshOnClose = false;
         let closed = false;
         let createOperationFor = createFlashcardV2Operation();
+        const lang = window.siyuan.languages;
         const dialog = new Dialog({
             title: definitionsOnly ? window.siyuan.languages.flashcardTagSettings :
                 targetType === "source" ? window.siyuan.languages.flashcardSourceTags : window.siyuan.languages.flashcardCurrentCardTags,
@@ -1685,9 +1702,11 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
             height: "70vh",
             content: `<div class="b3-dialog__content card__v2-panel">
 ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashcardInheritedTags(tags, inheritedTagIDs)}</div>`}
+<input data-tag-search type="search" class="b3-text-field fn__block" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}">
+${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selected-tags">${renderFlashcardSelectedTags(tags, selected)}</div>`}
 <div data-tag-list class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly)}</div>
 <details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.newTag}</span></summary>
-<div class="card__v2-panel-toolbar"><input class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.newTag}">
+<div class="card__v2-panel-toolbar"><input data-tag-name class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.newTag}">
 <button data-type="createTag" class="b3-button b3-button--outline"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button></div>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardParentTag}</div><select data-type="createTagParent" class="b3-select fn__block">${flashcardTagParentOptions(tags)}</select></label>
 </details></div>
@@ -1698,6 +1717,9 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
         });
         const unavailable = () => closed || !dialog.element.isConnected ||
             dialog.element.getAttribute("aria-busy") === "true";
+        const searchInput = dialog.element.querySelector<HTMLInputElement>("[data-tag-search]");
+        const tagList = dialog.element.querySelector<HTMLElement>("[data-tag-list]");
+        const selectedTags = dialog.element.querySelector<HTMLElement>("[data-selected-tags]");
         const beginAuxiliary = () => {
             if (unavailable()) {
                 return;
@@ -1720,12 +1742,30 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
                     input.setAttribute("aria-checked", isMixed ? "mixed" : input.checked.toString());
                 });
         };
+        const refreshChoices = () => {
+            tagList.innerHTML = renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly, searchInput.value);
+            applyMixedState();
+        };
+        const refreshSelectedTags = () => {
+            if (selectedTags) {
+                selectedTags.innerHTML = renderFlashcardSelectedTags(tags, selected);
+            }
+        };
+        const setTagSelection = (id: string, checked: boolean) => {
+            if (checked) {
+                selected.add(id);
+            } else {
+                selected.delete(id);
+            }
+            mixed.delete(id);
+            changes.set(id, checked);
+        };
         const refreshTags = () => {
             if (closed || !dialog.element.isConnected) {
                 return;
             }
-            dialog.element.querySelector("[data-tag-list]").innerHTML =
-                renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly);
+            refreshChoices();
+            refreshSelectedTags();
             if (inheritedTagIDs !== undefined) {
                 dialog.element.querySelector("[data-inherited-tags]").innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs);
             }
@@ -1733,10 +1773,27 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
             const parentID = parent.value;
             parent.innerHTML = flashcardTagParentOptions(tags);
             parent.value = tags.some((tag) => tag.id === parentID) ? parentID : "";
-            applyMixedState();
         };
         applyMixedState();
-        dialog.element.querySelector("[data-tag-list]").addEventListener("change", (event) => {
+        searchInput.addEventListener("input", () => {
+            if (!unavailable()) {
+                refreshChoices();
+            }
+        });
+        selectedTags?.addEventListener("click", (event) => {
+            const button = (event.target as Element).closest<HTMLButtonElement>("[data-remove-tag]");
+            if (!button || unavailable()) {
+                return;
+            }
+            const buttons = Array.from(selectedTags.querySelectorAll("[data-remove-tag]"));
+            const index = buttons.indexOf(button);
+            setTagSelection(button.dataset.removeTag, false);
+            refreshChoices();
+            refreshSelectedTags();
+            const remaining = selectedTags.querySelectorAll<HTMLButtonElement>("[data-remove-tag]");
+            (remaining[index] ?? remaining[index - 1] ?? searchInput).focus();
+        });
+        tagList.addEventListener("change", (event) => {
             if (unavailable()) {
                 return;
             }
@@ -1744,18 +1801,12 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
             if (input.type !== "checkbox") {
                 return;
             }
-            if (input.checked) {
-                selected.add(input.value);
-            } else {
-                selected.delete(input.value);
-            }
-            mixed.delete(input.value);
-            changes.set(input.value, input.checked);
+            setTagSelection(input.value, input.checked);
             input.indeterminate = false;
             input.setAttribute("aria-checked", input.checked.toString());
-            input.closest("[data-mixed]")?.removeAttribute("data-mixed");
+            refreshSelectedTags();
         });
-        dialog.element.querySelector("[data-tag-list]").addEventListener("click", (event) => {
+        tagList.addEventListener("click", (event) => {
             if (unavailable()) {
                 return;
             }
@@ -1785,7 +1836,7 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
             if (unavailable()) {
                 return;
             }
-            const input = dialog.element.querySelector("input.b3-text-field") as HTMLInputElement;
+            const input = dialog.element.querySelector<HTMLInputElement>("[data-tag-name]");
             const name = input.value.trim();
             if (!name) {
                 input.focus();
@@ -1816,9 +1867,7 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
                 revisions.push(revision);
                 tags.push(revision.payload);
                 if (!definitionsOnly) {
-                    selected.add(tagID);
-                    mixed.delete(tagID);
-                    changes.set(tagID, true);
+                    setTagSelection(tagID, true);
                 }
                 input.value = "";
             }, undefined, undefined, undefined, 30000).finally(() => {

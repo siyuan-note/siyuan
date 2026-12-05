@@ -40,6 +40,7 @@ import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
 import {
     hasFlashcardAnswer,
     hideFlashcardAnswer,
+    prepareFlashcardBlockReference,
     removeHiddenFlashcardAnswers,
     shouldShowFlashcardRatingsImmediately,
     showFlashcardAnswer,
@@ -1094,9 +1095,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
             frontElement.innerHTML = specialFront === undefined ?
                 (ankiFront === undefined ? referenceHTML(frontReferences, doms) : ankiFront) : specialFront;
             if (model.schema?.builtinType === "block-flashcard" && model.card.variantData?.mode !== "reviewMarks") {
-                frontElement.querySelectorAll("[data-flashcard-reference]").forEach((reference) => {
-                    reference.setAttribute("data-flashcard-block-card", "true");
-                });
+                frontElement.querySelectorAll("[data-flashcard-reference]").forEach(prepareFlashcardBlockReference);
             }
             if (model.source.sourceType === "typed-answer" && model.template.answerMode === "typed") {
                 frontElement.insertAdjacentHTML("beforeend",

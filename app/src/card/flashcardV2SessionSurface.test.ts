@@ -132,6 +132,47 @@ test("document flashcards prepend nonempty plain and rich titles without assigni
     }
 });
 
+test("a folded list source displays its answer according to the flashcard list setting", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const mode = transpileModule(readFileSync("src/card/flashcardMode.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    const css = ["src/assets/scss/business/_card.scss", "src/assets/scss/protyle/_wysiwyg.scss"]
+        .map(file => compile(file, {logger: Logger.silent}).css).join("\n");
+    const output = await runBrowserCase(async ({mode}, css) => {
+        const exports = {} as typeof import("./flashcardMode");
+        new Function("exports", mode)(exports);
+        document.head.appendChild(document.createElement("style")).textContent = css;
+        const card = document.body.appendChild(document.createElement("section"));
+        card.className = "card__block";
+        card.innerHTML = '<div class="protyle-wysiwyg"><div data-flashcard-reference="question">' +
+            '<div class="li" data-type="NodeListItem" data-node-id="question" fold="1">' +
+            '<div class="protyle-action"></div><div class="p">Question</div>' +
+            '<div class="list"><div class="li" data-type="NodeListItem" fold="1">Answer</div></div>' +
+            "</div></div></div>";
+        const reference = card.querySelector("[data-flashcard-reference]");
+        const answer = card.querySelector(".list");
+        const visible = () => getComputedStyle(answer).display !== "none";
+        if (visible()) { throw Error("The source should start folded"); }
+        exports.prepareFlashcardBlockReference(reference);
+        if (!visible() || !answer.firstElementChild.hasAttribute("fold")) {
+            throw Error("Only the source list item should unfold");
+        }
+        const config = {list: true, mark: false, heading: false, blockquote: false, callout: false, superBlock: false};
+        if (exports.hasFlashcardAnswer(reference.parentElement, {...config, list: false}) ||
+            !exports.hasFlashcardAnswer(reference.parentElement, config)) {
+            throw Error("The list setting should control answer detection");
+        }
+        exports.hideFlashcardAnswer(card, config);
+        if (visible()) { throw Error("The answer should be hidden before reveal"); }
+        exports.showFlashcardAnswer(card);
+        if (!visible()) { throw Error("The answer should be visible after reveal"); }
+        return "Folded list answer verified";
+    }, {mode}, css);
+    assert.match(output, /Folded list answer verified/);
+});
+
 test("moving a session retires the old host without destroying state", async () => {
     const titleClasses = new Set<string>();
     const content = {className: "", innerHTML: "", dataset: {}, isConnected: true, focus() {}, remove() {},

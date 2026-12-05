@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "ללמוד עכשיו לפני המועד",
+	"flashcardReinforcementTruncated": "נטענו ${loaded} הכרטיסים הראשונים (מתוך ${total})",
+	"flashcardReinforcementRetry": "הכרטיס חזר לתור",
 	"tableFitWidth": "התאמה לרוחב הדף",
 	"localFileOpenConfirmation": "אישור לפני פתיחת קבצים מקומיים ביישום ברירת המחדל",
 	"localFileOpenConfirmationTip": "בחירה באילו קבצים מקומיים יוצג הנתיב המלא ויידרש אישור לפני הפתיחה",

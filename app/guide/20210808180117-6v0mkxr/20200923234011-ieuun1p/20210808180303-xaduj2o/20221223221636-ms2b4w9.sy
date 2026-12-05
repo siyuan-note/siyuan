@@ -964,7 +964,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reveal the answer side, then rate your recall:"
+					"Data": " to reveal the answer side, then rate your recall in normal review:"
 				}
 			]
 		},
@@ -1306,7 +1306,130 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " also trigger the \"Good\" rating. Ratings directly affect the review interval for each card — higher ratings extend the time before the next review, and lower ratings shorten it. The system uses the FSRS algorithm to automatically optimize each user's review schedule based on their rating history. In normal review, each rating button shows the estimated time until the next review."
+					"Data": " activate the focused button. When focus is on the card, they trigger the “Good” rating. Ratings directly affect the review interval for each card — higher ratings extend the time before the next review, and lower ratings shorten it. The system uses the FSRS algorithm to automatically optimize each user's review schedule based on their rating history. In normal review, each rating button shows the estimated time until the next review."
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-a6a2ed8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-a6a2ed8",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reinforcement review offers two ratings. “Again” ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "J"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "A"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") brings the card back later in this session. “Good” ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "L"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "D"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") completes it. The shortcuts for “Hard” and “Easy” are disabled. Practice leaves the normal FSRS schedule and suspension state intact."
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-7ba04c6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-7ba04c6",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose a temporary order when starting reinforcement review. A session loads up to 500 matching cards and shows the number loaded and the total when the limit is reached."
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-1d24ce3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-1d24ce3",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When only short-term learning cards are left in normal review, the countdown continues by default. While waiting, you can open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pending edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Practice weak cards again"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " when available, or select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Study ahead now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to answer a short-term card from this session. The schedule uses the time you answer."
 				}
 			]
 		},
@@ -1380,7 +1503,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, tap the top-left button to expand or collapse the review counts and breadcrumb. Reveal the answer to see four equally wide rating buttons. Queue actions are on the row below. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
+					"Data": "On mobile, tap the top-left button to expand or collapse the review counts and breadcrumb. Reveal the answer to see the rating buttons for the current review mode. Queue actions are on the row below. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
 				}
 			]
 		},

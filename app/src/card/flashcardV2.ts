@@ -14,7 +14,7 @@ import {
     isFlashcardV2ImageRegion,
     type IFlashcardV2ImageRegion,
 } from "./flashcardV2ImageRegion";
-import {bindFlashcardV2ReviewOptions, flashcardV2ReviewOptionsHTML} from "./flashcardV2ReviewOptions";
+import {bindFlashcardV2ReviewOptions, flashcardV2ReviewOptionsHTML, flashcardV2StudyOrderHTML} from "./flashcardV2ReviewOptions";
 import {bindFlashcardV2Pinch} from "./flashcardV2ImageViewport";
 import {openFlashcardImageExplanationSearch, readFlashcardImageExplanationSummary} from "./flashcardV2ImageControls";
 import {showFlashcardImageOutline} from "./flashcardV2ImageOutline";
@@ -1008,7 +1008,8 @@ const openFlashcardV2ReviewSetSession = (app: App, reviewSetID: string, name: st
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionMode}</div>
 <select data-type="reviewMode" class="b3-select fn__block"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
 <div data-type="modeTip" class="ft__on-surface"></div>
-${flashcardV2ReviewOptionsHTML()}</div>
+${flashcardV2ReviewOptionsHTML()}
+${flashcardV2StudyOrderHTML()}</div>
 <div class="b3-dialog__action">
     <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
     <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
@@ -3675,9 +3676,14 @@ export const openFlashcardV2Management = () => {
     ensureFlashcardV2(() => openFlashcardManagement("", window.siyuan.languages.flashcardManageCards, "global"));
 };
 
-export const openFlashcardV2PendingEdits = () => {
-    ensureFlashcardV2(() => openFlashcardV2ReviewSetCards("", window.siyuan.languages.flashcardManageCards,
-        0, {editLater: "true"}, undefined, false));
+export const openFlashcardV2PendingEdits = (mount?: IFlashcardManagementMount) => {
+    ensureFlashcardV2(() => {
+        if (mount?.signal.aborted) { return; }
+        const view = new FlashcardV2ManagementView();
+        mount?.signal.addEventListener("abort", () => view.close(), {once: true});
+        openFlashcardV2ReviewSetCards("", window.siyuan.languages.flashcardManageCards,
+            0, {editLater: "true"}, undefined, false, {view, mount});
+    });
 };
 
 export const countFlashcardV2PendingEdits = async (isCurrent: () => boolean) => {
@@ -3862,7 +3868,7 @@ export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
             menu.addItem({icon: "iconRiffCard", label: lang.flashcardReviewAll, click: () =>
                 openFlashcardV2ReviewSession(app, "", lang.riffCard, {reviewMode: "normal"})});
             menu.addItem({icon: "iconList", label: lang.flashcardChooseDeck, click: () => openFlashcardV2ReviewPicker(app)});
-            menu.addItem({icon: "iconEdit", label: lang.flashcardPendingEdits, click: openFlashcardV2PendingEdits});
+            menu.addItem({icon: "iconEdit", label: lang.flashcardPendingEdits, click: () => openFlashcardV2PendingEdits()});
             if (decks.length > 0 || selected) {
                 menu.addItem({label: lang.flashcardPreferredDeck, icon: "iconSettings", submenu: [
                     {type: "submenu", label: lang.flashcardChooseDeck, checked: !decks.some(deck => deck.id === selected),
@@ -3930,6 +3936,7 @@ ${revisions.map((revision, index) => {
 <label class="fn__flex"><span class="fn__flex-1">${window.siyuan.languages.reviewMode}</span><select data-type="reviewMode" class="b3-select"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
 <div data-type="modeTip" class="ft__on-surface"></div>
 ${flashcardV2ReviewOptionsHTML()}
+${flashcardV2StudyOrderHTML()}
 </div></div>
 <div class="b3-dialog__action card__v2-picker-actions"><button data-type="pendingEdits" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardPendingEdits}</button><button data-type="manage" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardManageDecks}</button><button data-type="multiple" class="b3-button b3-button--outline" aria-pressed="false"${revisions.length === 0 ? " disabled" : ""}>${window.siyuan.languages.multiSelect}</button><button data-type="start" class="b3-button b3-button--text fn__none" disabled>${window.siyuan.languages.flashcardStudy}</button></div>`,
                 });
@@ -3981,16 +3988,17 @@ ${flashcardV2ReviewOptionsHTML()}
                     if (target.dataset.type === "resume") {
                         next = () => resumePreviousFlashcardReview(app);
                     } else if (target.dataset.type === "pendingEdits") {
-                        next = openFlashcardV2PendingEdits;
+                        next = () => openFlashcardV2PendingEdits();
                     } else if (target.dataset.type === "manage") {
                         next = () => openFlashcardV2ReviewSets(app);
                     } else if (target.dataset.type === "all") {
                         next = () => openFlashcardV2ReviewSession(app, "", window.siyuan.languages.riffCard, {reviewMode: "normal"});
                     } else if (target.dataset.type === "review") {
                         const revision = revisions[Number(target.dataset.index)];
-                        next = () => openFlashcardV2ReviewSession(app, revision.entityID, getFlashcardDeckDisplayName(revision.payload), {
-                            reviewMode: revision.payload.defaultReviewMode || "normal",
-                        });
+                        const name = getFlashcardDeckDisplayName(revision.payload);
+                        next = revision.payload.defaultReviewMode === "reinforcement" ?
+                            () => openFlashcardV2ReviewSetSession(app, revision.entityID, name, "reinforcement") :
+                            () => openFlashcardV2ReviewSession(app, revision.entityID, name, {reviewMode: "normal"});
                     } else if (target.dataset.type === "start") {
                         const selected = checkboxes.filter((checkbox) => checkbox.checked)
                             .map((checkbox) => revisions[Number(checkbox.dataset.index)]);

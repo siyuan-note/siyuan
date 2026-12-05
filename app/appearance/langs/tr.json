@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Şimdi erkenden çalış",
+	"flashcardReinforcementTruncated": "İlk ${loaded} kart yüklendi (toplam ${total})",
+	"flashcardReinforcementRetry": "Kart kuyruğa geri alındı",
 	"tableFitWidth": "Sayfa genişliğine sığdır",
 	"localFileOpenConfirmation": "Yerel dosyaları varsayılan uygulamayla açmadan önce onayla",
 	"localFileOpenConfirmationTip": "Açılmadan önce tam yolu gösterilecek ve onay istenecek yerel dosyaları seçin",

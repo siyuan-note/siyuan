@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Вчити достроково",
+	"flashcardReinforcementTruncated": "Завантажено перші ${loaded} карток (усього ${total})",
+	"flashcardReinforcementRetry": "Картку повернуто в чергу",
 	"tableFitWidth": "Припасувати до ширини сторінки",
 	"localFileOpenConfirmation": "Підтверджувати відкриття локальних файлів у типовій програмі",
 	"localFileOpenConfirmationTip": "Виберіть, для яких локальних файлів перед відкриттям відображається повний шлях і запитується підтвердження",

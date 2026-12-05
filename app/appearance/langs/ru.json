@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Учить досрочно",
+	"flashcardReinforcementTruncated": "Загружено первых ${loaded} карточек (всего ${total})",
+	"flashcardReinforcementRetry": "Карточка возвращена в очередь",
 	"tableFitWidth": "Подогнать под ширину страницы",
 	"localFileOpenConfirmation": "Подтверждать открытие локальных файлов в приложении по умолчанию",
 	"localFileOpenConfirmationTip": "Выберите локальные файлы, для которых перед открытием показывается полный путь и запрашивается подтверждение",

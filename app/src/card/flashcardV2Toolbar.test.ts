@@ -29,6 +29,7 @@ const launcher = (preferredReviewSetID?: string) => {
         isFlashcardReviewSet: () => true,
         availableFlashcardV2ReviewResume: (): undefined => undefined,
         flashcardV2ReviewOptionsHTML: () => "",
+        flashcardV2StudyOrderHTML: () => "",
         bindFlashcardV2ReviewOptions: () => () => ({}),
         fetchSyncPost: async (url: string, payload: {entityID?: string}) => {
             assert.equal(url, "/api/flashcard/getEntity");

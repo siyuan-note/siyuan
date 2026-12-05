@@ -34968,6 +34968,16 @@
             }
           ]
         },
+        "learnAhead": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "operationID": {
           "anyOf": [
             {
@@ -34982,6 +34992,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requeueAgain": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -35609,6 +35629,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "practiceAttempt": {
+          "type": "integer"
         },
         "sessionID": {
           "type": "string"
@@ -36959,6 +36982,32 @@
             }
           ]
         },
+        "reinforcementLimit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reinforcementOrder": {
+          "enum": [
+            "due",
+            "difficulty",
+            "lapses",
+            "random"
+          ],
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "reviewDayEnd": {
           "anyOf": [
             {
@@ -37104,6 +37153,21 @@
         },
         "queryAST": {
           "$ref": "#/$defs/JSONValue"
+        },
+        "reinforcementLimit": {
+          "type": "integer"
+        },
+        "reinforcementOrder": {
+          "type": "string",
+          "enum": [
+            "due",
+            "difficulty",
+            "lapses",
+            "random"
+          ]
+        },
+        "reinforcementTotal": {
+          "type": "integer"
         },
         "reviewDayEnd": {
           "type": "integer"

@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "지금 미리 학습",
+	"flashcardReinforcementTruncated": "처음 ${loaded}장의 카드를 불러왔습니다(총 ${total}장)",
+	"flashcardReinforcementRetry": "카드를 대기열에 다시 넣었습니다",
 	"tableFitWidth": "페이지 너비에 맞추기",
 	"localFileOpenConfirmation": "기본 앱으로 로컬 파일을 열기 전에 확인",
 	"localFileOpenConfirmationTip": "열기 전에 전체 경로를 표시하고 확인할 로컬 파일을 선택합니다",

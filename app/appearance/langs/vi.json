@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Học trước ngay",
+	"flashcardReinforcementTruncated": "Đã tải ${loaded} thẻ đầu tiên (tổng cộng ${total})",
+	"flashcardReinforcementRetry": "Đã đưa thẻ trở lại hàng đợi",
 	"tableFitWidth": "Vừa với chiều rộng trang",
 	"localFileOpenConfirmation": "Xác nhận trước khi mở tệp cục bộ bằng ứng dụng mặc định",
 	"localFileOpenConfirmationTip": "Chọn các tệp cục bộ cần hiển thị đường dẫn đầy đủ và yêu cầu xác nhận trước khi mở",

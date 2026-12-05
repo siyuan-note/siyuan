@@ -969,7 +969,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で答え面を表示して、自分の理解度に応じて評価します："
+					"Data": " で答え面を表示します。通常の復習では、理解度に応じて評価します："
 				}
 			]
 		},
@@ -1311,7 +1311,130 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でも「良い」評価を直接トリガーできます。評価はカードの復習間隔に直接影響します——高い評価は次回復習までの時間を延長し、低い評価は短縮します。システムは FSRS アルゴリズムを使用して、各ユーザーの評価履歴に基づいて復習スケジュールを自動的に最適化します。通常の復習では、各評価ボタンに次回までの目安が表示されます。"
+					"Data": " はフォーカス中のボタンを実行します。カードにフォーカスしている場合は「普通」で評価します。評価はカードの復習間隔に直接影響します——高い評価は次回復習までの時間を延長し、低い評価は短縮します。システムは FSRS アルゴリズムを使用して、各ユーザーの評価履歴に基づいて復習スケジュールを自動的に最適化します。通常の復習では、各評価ボタンに次回までの目安が表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-d5b6ce0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-d5b6ce0",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "強化復習の評価は2種類です。「もう一度」（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "J"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "A"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）でカードが今回の復習の後方に戻り、「普通」（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "L"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "D"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）で完了します。「難しい」と「簡単」のショートカットは無効です。強化復習は FSRS の予定や停止状態を変更しません。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-5148155",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-5148155",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "強化復習を始めるときに今回だけの並べ替え順を選べます。条件に合うカードを最大500枚読み込み、上限を超えたときは読み込んだ枚数と合計枚数を表示します。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-b326620",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-b326620",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常の復習で短期学習カードだけが残ると、既定ではカウントダウンが続きます。待ち時間に、該当するカードがあれば "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編集待ち"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " や "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "苦手なカードをもう一度練習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開けます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "今すぐ先に学習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、今回の短期学習カードに早めに解答できます。予定は実際の解答時刻で更新されます。"
 				}
 			]
 		},
@@ -1385,7 +1508,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルでは復習パネルが画面下部から開きます。左上のボタンで復習の進捗とパンくずリストの表示を切り替えられます。解答を表示すると同じ場所に同じ幅の評価ボタンが4つ並び、キューの操作はその下に表示されます。モバイルでカードやページ、復習範囲を切り替えたり、評価の送信、期限の設定、カードのリセットや削除を行ったりするときは、現在の編集内容の保存を待ちます。保存に失敗した場合は現在のカードと下書きが保持されるため、接続が回復してから操作をやり直せます。"
+					"Data": "モバイルでは復習パネルが画面下部から開きます。左上のボタンで復習の進捗とパンくずリストの表示を切り替えられます。解答を表示すると現在のモードの評価ボタンが並び、キューの操作はその下に表示されます。モバイルでカードやページ、復習範囲を切り替えたり、評価の送信、期限の設定、カードのリセットや削除を行ったりするときは、現在の編集内容の保存を待ちます。保存に失敗した場合は現在のカードと下書きが保持されるため、接続が回復してから操作をやり直せます。"
 				}
 			]
 		},

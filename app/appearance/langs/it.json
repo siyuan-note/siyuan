@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Studia ora in anticipo",
+	"flashcardReinforcementTruncated": "Caricate le prime ${loaded} schede (su ${total})",
+	"flashcardReinforcementRetry": "La scheda è tornata in coda",
 	"tableFitWidth": "Adatta alla larghezza della pagina",
 	"localFileOpenConfirmation": "Chiedi conferma prima di aprire file locali con l’app predefinita",
 	"localFileOpenConfirmationTip": "Scegli per quali file locali mostrare il percorso completo e chiedere conferma prima dell’apertura",

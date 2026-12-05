@@ -852,9 +852,11 @@
       justify-content: center;
       gap: 8px;
       margin-top: 24px;
+      max-width: 100%;
 
       > .b3-button {
         min-width: 96px;
+        max-width: 100%;
       }
     }
   }
@@ -2531,6 +2533,10 @@
 }
 
 @container flashcard-review (max-width: 480px) {
+  .card__v2-session-heading {
+    flex: 1 1 11rem;
+  }
+
   .card__v2-session-actions {
     flex-wrap: wrap;
 

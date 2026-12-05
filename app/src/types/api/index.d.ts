@@ -1578,7 +1578,7 @@ export type FlashcardV2ReorderAdvancedSourceResult = { "batch": FlashcardV2Opera
 
 export type FlashcardV2RestoreSourceHistoryRequestInput = { "expectedRevisionID"?: string | null; "operationID"?: string | null; "revisionID"?: string | null; "sourceID"?: string | null; "updatedAt"?: number | null; };
 
-export type FlashcardV2ReviewRequestInput = { "answerResult"?: JSONValue | null; "buryUntil"?: number | null; "cardID"?: string | null; "durationMS"?: number | null; "operationID"?: string | null; "rating"?: string | null; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewedAt"?: number | null; "sessionID"?: string | null; "stateRevisionID"?: string | null; };
+export type FlashcardV2ReviewRequestInput = { "answerResult"?: JSONValue | null; "buryUntil"?: number | null; "cardID"?: string | null; "durationMS"?: number | null; "learnAhead"?: boolean | null; "operationID"?: string | null; "rating"?: string | null; "requeueAgain"?: boolean | null; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewedAt"?: number | null; "sessionID"?: string | null; "stateRevisionID"?: string | null; };
 
 export type FlashcardV2ReviewResult = { "afterState"?: FlashcardV2ReviewStateSnapshot; "batch": FlashcardV2OperationBatch; "beforeState": FlashcardV2ReviewStateSnapshot; "buriedSiblingIDs": Array<string> | null; "event": FlashcardV2Event; "leechTagged": boolean; "presetRevisionID": string; "schedulerVersion": string; "sessionCard"?: FlashcardV2SessionCard; "skippedSessionCardIDs": Array<string> | null; };
 
@@ -1600,7 +1600,7 @@ export type FlashcardV2SaveStudyPolicyRequestInput = { "defaultPresetID"?: strin
 
 export type FlashcardV2SaveTagRequestInput = { "expectedRevisionID"?: string | null; "name"?: string | null; "operationID"?: string | null; "parentID"?: string | null; "tagID"?: string | null; "updatedAt"?: number | null; };
 
-export type FlashcardV2SessionCard = { "cardID": string; "dynamicOptions"?: Array<FlashcardV2SessionChoiceOption>; "id": string; "optionOrder"?: Array<string>; "sessionID": string; "skipReason"?: string; "sort": number; "stateRevisionID"?: string; "status": "queued" | "shown" | "reviewed" | "skipped"; "stepResults"?: JSONValue; };
+export type FlashcardV2SessionCard = { "cardID": string; "dynamicOptions"?: Array<FlashcardV2SessionChoiceOption>; "id": string; "optionOrder"?: Array<string>; "practiceAttempt"?: number; "sessionID": string; "skipReason"?: string; "sort": number; "stateRevisionID"?: string; "status": "queued" | "shown" | "reviewed" | "skipped"; "stepResults"?: JSONValue; };
 
 export type FlashcardV2SessionCardUpdateRequestInput = { "cardID"?: string | null; "operationID"?: string | null; "sessionID"?: string | null; "skipReason"?: string | null; "status"?: string | null; "updatedAt"?: number | null; };
 
@@ -1652,11 +1652,11 @@ export type FlashcardV2StatisticsStudyDay = { "correct": number; "durationKnown"
 
 export type FlashcardV2StatisticsTimePoint = { "correct": number; "durationKnown": number; "durationTotalMS": number; "reviews": number; "start": number; "uniqueCards": number; };
 
-export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
+export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reinforcementLimit"?: number | null; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
 
 export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
 
-export type FlashcardV2StudySession = { "cardIDs"?: Array<string>; "endedAt"?: number; "id": string; "includeBuried": boolean; "includePaused": boolean; "includeSuspended": boolean; "newLimit": number; "queryAST"?: JSONValue; "reviewDayEnd"?: number; "reviewDayStart"?: number; "reviewLimit": number; "reviewMode": string; "reviewSetID"?: string; "reviewSetIDs"?: Array<string>; "seed": string; "selectionDigest": string; "startedAt": number; "status": string; };
+export type FlashcardV2StudySession = { "cardIDs"?: Array<string>; "endedAt"?: number; "id": string; "includeBuried": boolean; "includePaused": boolean; "includeSuspended": boolean; "newLimit": number; "queryAST"?: JSONValue; "reinforcementLimit"?: number; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reinforcementTotal"?: number; "reviewDayEnd"?: number; "reviewDayStart"?: number; "reviewLimit": number; "reviewMode": string; "reviewSetID"?: string; "reviewSetIDs"?: Array<string>; "seed": string; "selectionDigest": string; "startedAt": number; "status": string; };
 
 export type FlashcardV2SummariesData = { "summaries": Record<string, FlashcardV2ReviewSetSummary> | null; };
 
@@ -7043,7 +7043,9 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 记录正常或强化评分；失败返回 code=-1 和空 data。
+     * 强化会话可用 requeueAgain 将 Again 卡片留在本轮，仍不更新正常排期。
+     * 正常会话可用 learnAhead 提前作答本会话产生的当日短期学习或重学卡，按实际作答时间更新排期。
      */
     "/api/flashcard/reviewCard": {
         request: FlashcardV2ReviewRequestInput;
@@ -7100,7 +7102,9 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 创建闪卡会话；失败返回 code=-1 和空 data。
+     * 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
+     * 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
      */
     "/api/flashcard/startSession": {
         request: FlashcardV2StudyQueueRequestInput;

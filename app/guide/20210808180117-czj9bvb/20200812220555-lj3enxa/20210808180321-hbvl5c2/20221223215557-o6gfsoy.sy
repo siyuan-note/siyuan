@@ -964,7 +964,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 展示答案面，然后根据自己的掌握程度选择评级："
+					"Data": " 展示答案面。正常复习时，根据自己的掌握程度选择评级："
 				}
 			]
 		},
@@ -1306,7 +1306,130 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 也可直接触发「良好」评级。评级直接影响卡片的复习间隔——高评级延长下次复习时间，低评级缩短下次复习时间。系统使用 FSRS 算法根据历史评级数据自动优化每个人的复习安排。正式复习时，每个评级按钮会显示预计下次复习间隔。"
+					"Data": " 会触发当前聚焦的按钮；焦点在卡面时直接评为「良好」。评级直接影响卡片的复习间隔——高评级延长下次复习时间，低评级缩短下次复习时间。系统使用 FSRS 算法根据历史评级数据自动优化每个人的复习安排。正式复习时，每个评级按钮会显示预计下次复习间隔。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-5a49534",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-5a49534",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "强化复习只有两档评级。「重来」（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "J"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "A"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）会让卡片在本轮稍后再次出现，「良好」（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "L"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "D"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）才算过关。「困难」和「简单」的快捷键在强化复习中停用。练习保留卡片的 FSRS 排期和暂停状态。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-05046f1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-05046f1",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "开始强化复习时可选择本次排序。每轮最多加载 500 张符合条件的卡片，超出时会显示加载张数和匹配总数。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-14aa534",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-14aa534",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "正常复习只剩短期学习卡时，默认继续等待倒计时。等待期间可在有相应卡片时打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "待编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "再练薄弱卡片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，也可选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "立即提前学习"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 提前作答本轮的短期学习卡。排期按实际作答时间更新。"
 				}
 			]
 		},
@@ -1380,7 +1503,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在移动端，复习界面从底部展开。点左上角按钮可展开或收起复习进度和面包屑。显示答案后，原处会出现四个等宽的评分按钮，队列操作在下一行。在移动端切换卡片、翻页、改变复习范围、提交评分以及设置到期时间、重置或移除闪卡时，会先等待当前编辑保存完成。保存失败时保留当前卡片和草稿，连接恢复后可重新执行该操作。"
+					"Data": "在移动端，复习界面从底部展开。点左上角按钮可展开或收起复习进度和面包屑。显示答案后，原处会出现当前模式的评分按钮，队列操作在下一行。在移动端切换卡片、翻页、改变复习范围、提交评分以及设置到期时间、重置或移除闪卡时，会先等待当前编辑保存完成。保存失败时保留当前卡片和草稿，连接恢复后可重新执行该操作。"
 				}
 			]
 		},

@@ -193,6 +193,7 @@ test("subset cancellation preserves management and confirmation passes the callb
             orderFlashcardV2StudyCards: () => ["qa"],
             flashcardV2SubsetOptions: () => ({cardIDs: ["qa"]}),
             flashcardV2ReviewOptionsHTML: () => "",
+            flashcardV2StudyOrderHTML: () => "",
             bindFlashcardV2ReviewOptions: () => () => ({reviewMode: "reinforcement",
                 includeSuspended: true, includeBuried: false, includePaused: true}),
             openFlashcardV2ReviewSession: (...args: unknown[]) => {

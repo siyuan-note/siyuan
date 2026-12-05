@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Učiť sa v predstihu",
+	"flashcardReinforcementTruncated": "Načítaných prvých ${loaded} kariet (z ${total})",
+	"flashcardReinforcementRetry": "Karta sa vrátila do poradia",
 	"tableFitWidth": "Prispôsobiť šírke stránky",
 	"localFileOpenConfirmation": "Potvrdiť pred otvorením lokálnych súborov v predvolenej aplikácii",
 	"localFileOpenConfirmationTip": "Vyberte, pri ktorých lokálnych súboroch sa pred otvorením zobrazí celá cesta a vyžiada sa potvrdenie",

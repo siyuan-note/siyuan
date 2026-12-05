@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Jetzt vorzeitig lernen",
+	"flashcardReinforcementTruncated": "Die ersten ${loaded} Karten geladen (von ${total})",
+	"flashcardReinforcementRetry": "Die Karte ist wieder in der Warteschlange",
 	"tableFitWidth": "An Seitenbreite anpassen",
 	"localFileOpenConfirmation": "Vor dem Öffnen lokaler Dateien mit der Standardanwendung bestätigen",
 	"localFileOpenConfirmationTip": "Wähle, bei welchen lokalen Dateien vor dem Öffnen der vollständige Pfad angezeigt und eine Bestätigung angefordert wird",

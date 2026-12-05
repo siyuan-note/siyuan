@@ -13,26 +13,31 @@ import (
 	"strings"
 )
 
+// MaxReinforcementSessionCards 限制一次强化会话持久化的卡片数量。
+const MaxReinforcementSessionCards = 500
+
 // StudyQueueRequest 保存启动复习会话时冻结的范围、模式和限制。
 type StudyQueueRequest struct {
-	OperationID      string                                `json:"operationID"`
-	SessionID        string                                `json:"sessionID"`
-	ReviewSetID      string                                `json:"reviewSetID,omitempty"`
-	ReviewSetIDs     []string                              `json:"reviewSetIDs,omitempty"`
-	CardIDs          []string                              `json:"cardIDs,omitempty"`
-	Query            *QueryAST                             `json:"query,omitempty"`
-	ReviewMode       string                                `json:"reviewMode,omitempty"`
-	Seed             string                                `json:"seed,omitempty"`
-	Now              int64                                 `json:"now"`
-	ReviewDayStart   int64                                 `json:"reviewDayStart,omitempty"`
-	ReviewDayEnd     int64                                 `json:"reviewDayEnd,omitempty"`
-	NewLimit         int                                   `json:"newLimit"`
-	ReviewLimit      int                                   `json:"reviewLimit"`
-	IncludeSuspended bool                                  `json:"includeSuspended"`
-	IncludeBuried    bool                                  `json:"includeBuried"`
-	IncludePaused    bool                                  `json:"includePaused"`
-	ValidateCardIDs  func(context.Context, []string) error `json:"-"`
-	ValidateBlockIDs func([]string) error                  `json:"-"`
+	OperationID        string                                `json:"operationID"`
+	SessionID          string                                `json:"sessionID"`
+	ReviewSetID        string                                `json:"reviewSetID,omitempty"`
+	ReviewSetIDs       []string                              `json:"reviewSetIDs,omitempty"`
+	CardIDs            []string                              `json:"cardIDs,omitempty"`
+	Query              *QueryAST                             `json:"query,omitempty"`
+	ReviewMode         string                                `json:"reviewMode,omitempty"`
+	Seed               string                                `json:"seed,omitempty"`
+	Now                int64                                 `json:"now"`
+	ReviewDayStart     int64                                 `json:"reviewDayStart,omitempty"`
+	ReviewDayEnd       int64                                 `json:"reviewDayEnd,omitempty"`
+	NewLimit           int                                   `json:"newLimit"`
+	ReviewLimit        int                                   `json:"reviewLimit"`
+	IncludeSuspended   bool                                  `json:"includeSuspended"`
+	IncludeBuried      bool                                  `json:"includeBuried"`
+	IncludePaused      bool                                  `json:"includePaused"`
+	ReinforcementLimit int                                   `json:"reinforcementLimit,omitempty"`
+	ReinforcementOrder string                                `json:"reinforcementOrder,omitempty"`
+	ValidateCardIDs    func(context.Context, []string) error `json:"-"`
+	ValidateBlockIDs   func([]string) error                  `json:"-"`
 }
 
 // StudyQueueResult 返回持久化的会话与稳定卡片顺序。
@@ -166,6 +171,9 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	if mode != "normal" && mode != "reinforcement" {
 		return StudyQueueResult{}, fmt.Errorf("unsupported flashcard review mode [%s]", mode)
 	}
+	if mode != "reinforcement" && (request.ReinforcementLimit != 0 || request.ReinforcementOrder != "") {
+		return StudyQueueResult{}, errors.New("flashcard reinforcement options require reinforcement mode")
+	}
 	if mode == "normal" && (request.IncludeSuspended || request.IncludeBuried || request.IncludePaused) {
 		return StudyQueueResult{}, errors.New("normal flashcard review cannot include paused, suspended or buried cards")
 	}
@@ -256,13 +264,23 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 		}
 		sort.Slice(results, func(i, j int) bool { return positions[results[i].Card.ID] < positions[results[j].Card.ID] })
 	}
+	if request.ReinforcementOrder != "" {
+		sortReinforcementQueue(results, request.ReinforcementOrder, seed)
+	}
 	if mode == "normal" {
 		results, err = store.projection.limitStudyQueueByPreset(ctx, results, request.ReviewDayStart, request.ReviewDayEnd)
 		if err != nil {
 			return StudyQueueResult{}, err
 		}
 	}
-	selected := limitStudyQueue(results, newLimit, reviewLimit)
+	var selected []CardSearchResult
+	reinforcementTotal := 0
+	if request.ReinforcementLimit > 0 {
+		reinforcementTotal = len(results)
+		selected = results[:min(reinforcementTotal, request.ReinforcementLimit)]
+	} else {
+		selected = limitStudyQueue(results, newLimit, reviewLimit)
+	}
 	cardIDs := make([]string, len(selected))
 	for index := range selected {
 		cardIDs[index] = selected[index].Card.ID
@@ -282,6 +300,8 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 		IncludeSuspended: request.IncludeSuspended, IncludeBuried: request.IncludeBuried,
 		IncludePaused: request.IncludePaused, SelectionDigest: selectionDigest, StartedAt: request.Now,
 		ReviewDayStart: request.ReviewDayStart, ReviewDayEnd: request.ReviewDayEnd,
+		ReinforcementLimit: request.ReinforcementLimit, ReinforcementOrder: request.ReinforcementOrder,
+		ReinforcementTotal: reinforcementTotal,
 	}
 	sessionRevision, err := NewOperationEntityRevision(request.OperationID, EntityStudySession, session.ID, nil,
 		request.Now, false, session)
@@ -542,6 +562,14 @@ func (request *StudyQueueRequest) validate() error {
 	if request.ReviewMode != "" && request.ReviewMode != "normal" && request.ReviewMode != "reinforcement" {
 		return fmt.Errorf("unsupported flashcard review mode [%s]", request.ReviewMode)
 	}
+	if request.ReinforcementLimit < 0 || request.ReinforcementLimit > MaxReinforcementSessionCards {
+		return errors.New("flashcard reinforcement session limit is invalid")
+	}
+	switch request.ReinforcementOrder {
+	case "", "due", "difficulty", "lapses", "random":
+	default:
+		return errors.New("flashcard reinforcement session order is invalid")
+	}
 	if request.ReviewSetID == "" && request.ReviewMode != "reinforcement" &&
 		(request.IncludeSuspended || request.IncludeBuried || request.IncludePaused) {
 		return errors.New("normal flashcard review cannot include paused, suspended or buried cards")
@@ -592,6 +620,25 @@ func sortStudyQueue(results []CardSearchResult, order ReviewSetOrder, seed strin
 			}
 		}
 		return left.Card.ID < right.Card.ID
+	})
+}
+
+// sortReinforcementQueue 保留临时排序中并列卡片原有的顺序。
+func sortReinforcementQueue(results []CardSearchResult, order, seed string) {
+	if order == "random" {
+		sortStudyQueue(results, ReviewSetOrder{Mode: ReviewSetOrderRandom}, seed)
+		return
+	}
+	sort.SliceStable(results, func(i, j int) bool {
+		left, right := results[i].ReviewState, results[j].ReviewState
+		switch order {
+		case "due":
+			return left.Due < right.Due
+		case "difficulty":
+			return left.Difficulty > right.Difficulty
+		default:
+			return left.Lapses > right.Lapses
+		}
 	})
 }
 
@@ -657,6 +704,10 @@ func studyQueueResultFromBatch(batch OperationBatch, request StudyQueueRequest) 
 	}
 	if (result.Session.ReviewDayStart != 0 || result.Session.ReviewDayEnd != 0) && (result.Session.ReviewDayStart != request.ReviewDayStart ||
 		result.Session.ReviewDayEnd != request.ReviewDayEnd) {
+		return StudyQueueResult{}, ErrOperationConflict
+	}
+	if result.Session.ReinforcementLimit != request.ReinforcementLimit ||
+		result.Session.ReinforcementOrder != request.ReinforcementOrder {
 		return StudyQueueResult{}, ErrOperationConflict
 	}
 	if request.ReviewMode != "" && result.Session.ReviewMode != request.ReviewMode {

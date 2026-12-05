@@ -2241,7 +2241,9 @@ var ResolveFlashcardConflict = define[FlashcardV2ConflictResolutionRequest, Flas
 // RestoreFlashcardSourceHistory 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var RestoreFlashcardSourceHistory = define[FlashcardV2RestoreSourceHistoryRequest, FlashcardV2EntityRevision]("restoreFlashcardSourceHistory", "/api/flashcard/restoreSourceHistory", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// ReviewFlashcard 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// ReviewFlashcard 记录正常或强化评分；失败返回 code=-1 和空 data。
+// 强化会话可用 requeueAgain 将 Again 卡片留在本轮，仍不更新正常排期。
+// 正常会话可用 learnAhead 提前作答本会话产生的当日短期学习或重学卡，按实际作答时间更新排期。
 var ReviewFlashcard = define[FlashcardV2ReviewRequest, FlashcardV2ReviewResult]("reviewFlashcard", "/api/flashcard/reviewCard", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // SaveFlashcardStudyPolicy 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2256,7 +2258,9 @@ var SetFlashcardReviewSetMemberships = define[FlashcardV2SetReviewSetMemberships
 // SetFlashcardTagAssignments 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var SetFlashcardTagAssignments = define[FlashcardV2SetTagAssignmentsRequest, FlashcardV2SetTagAssignmentsResult]("setFlashcardTagAssignments", "/api/flashcard/setTagAssignments", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// StartFlashcardSession 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// StartFlashcardSession 创建闪卡会话；失败返回 code=-1 和空 data。
+// 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
+// 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
 var StartFlashcardSession = define[FlashcardV2StudyQueueRequest, FlashcardV2StudyQueueResult]("startFlashcardSession", "/api/flashcard/startSession", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // SummarizeFlashcardReviewSets 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。

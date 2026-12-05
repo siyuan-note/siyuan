@@ -605,7 +605,13 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
     let keydown: (event: object) => void;
     let enabled = true;
     let speechVisible = true;
-    runInNewContext(compiled, {
+    const context = {
+        closeWaitingActivity: undefined as (() => void) | undefined,
+        reinforcement: false,
+        completedPending: false,
+        inlineSource: undefined as HTMLElement | undefined,
+        revealedSources: new Map(),
+        startInlineEdit: () => false,
         getFlashcardV2ReviewShortcutAction,
         inlineEditing: () => false,
         canUseReviewActions: () => enabled,
@@ -614,16 +620,23 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
         window: {siyuan: {config: {keymap: {general: {}}}}},
         dialog: {element: {
             addEventListener: (_type: string, listener: typeof keydown) => { keydown = listener; },
-            querySelector: (selector: string) => selector.includes("read-aloud") ?
-                (speechVisible ? {click: () => actions.push("read-aloud")} : null) :
-                {click: () => actions.push("study-later")},
+            querySelector: (selector: string) => {
+                if (selector.includes("read-aloud")) { return speechVisible ? {click: () => actions.push("read-aloud")} : null; }
+                if (selector.includes("study-later")) { return {click: () => actions.push("study-later")}; }
+                return {
+                    classList: {contains: () => selector.includes("finish")},
+                    querySelector: () => ({click: () => actions.push("good")}),
+                };
+            },
         }},
-    });
-    const send = (key: string, input = false) => {
+    };
+    runInNewContext(compiled, context);
+    const send = (key: string, input = false, button = false) => {
         let prevented = false;
         keydown({
             key,
-            target: {closest: (selector: string) => input && selector.startsWith("input"), matches: () => input},
+            target: {closest: (selector: string) => input && selector.startsWith("input") ||
+                button && selector.startsWith("button"), matches: () => input},
             preventDefault: () => { prevented = true; },
             stopPropagation() {},
         });
@@ -640,6 +653,52 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
     enabled = false;
     assert.equal(send("z"), false);
     assert.deepEqual(actions, ["read-aloud", "study-later"]);
+    context.reinforcement = true;
+    context.requestPending = true;
+    for (const key of ["2", "k", "s", "4", ";", "f"]) {
+        assert.equal(send(key), true);
+        assert.equal(send(key, true), false);
+    }
+    context.requestPending = false;
+    assert.equal(send(" ", false, true), false);
+    assert.equal(send("Enter", false, true), false);
+    assert.equal(send(" "), true);
+    assert.deepEqual(actions, ["read-aloud", "study-later", "good"]);
+});
+
+test("the global shortcut filter leaves focused review buttons to their own surface", () => {
+    const source = readFileSync("src/boot/globalEvent/commonHotkey.ts", "utf8");
+    const start = source.indexOf("export const filterHotkey");
+    const end = source.indexOf("// 仅处理以下快捷键操作", start);
+    const script = transpileModule(source.slice(start, end).replace("export const", "const") + "return false; }; filterHotkey;", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    const forwarded: string[] = [];
+    const card = {getAttribute: () => "review", querySelector: (): undefined => undefined,
+        firstElementChild: {dispatchEvent: (event: {detail: string}) => forwarded.push(event.detail)}};
+    const filter = runInNewContext(script, {
+        isNotCtrl: () => true,
+        document: {getElementById: (): undefined => undefined},
+        window: {siyuan: {dialogs: [{element: card}]}},
+        Constants: {DIALOG_OPENCARD: "review"},
+        CustomEvent: class {
+            detail: string;
+            constructor(_type: string, options: {detail: string}) { this.detail = options.detail; }
+        },
+    });
+    for (const key of [" ", "Enter", "2", "4"]) {
+        let prevented = false;
+        const event = {isTrusted: true, key, target: {tagName: "BUTTON", closest: () => card},
+            preventDefault: () => { prevented = true; }};
+        assert.equal(filter(event), true);
+        assert.equal(prevented, false);
+        assert.deepEqual(forwarded, []);
+    }
+    let prevented = false;
+    assert.equal(filter({isTrusted: true, key: " ", target: {tagName: "DIV", closest: (): null => null},
+        preventDefault: () => { prevented = true; }}), true);
+    assert.equal(prevented, true);
+    assert.deepEqual(forwarded, [" "]);
 });
 
 test("image clicks use the review fullscreen state and reset the image fit", () => {
@@ -778,52 +837,21 @@ test("clicking the review surface dismisses the source editor only after saving"
 test("review footer and toolbar adapt to the panel rather than clipping inside a split", () => {
     const styles = readFileSync("src/assets/scss/business/_card.scss", "utf8");
     assert.match(styles, /&__v2-session\s*\{\s*container: flashcard-review \/ inline-size;/);
-    assert.match(styles, /@container flashcard-review \(max-width: 480px\)\s*\{\s*\.card__v2-session-actions\s*\{\s*flex-wrap: wrap;[\s\S]*?flex-basis: calc\(50% - 4px\)/);
+    const compact = styles.slice(styles.indexOf("@container flashcard-review (max-width: 480px)"),
+        styles.indexOf("@container flashcard-review (max-width: 350px)"));
+    assert.match(compact, /\.card__v2-session-heading\s*\{\s*flex: 1 1 11rem;/);
+    assert.match(compact, /\.card__v2-session-actions\s*\{\s*flex-wrap: wrap;[\s\S]*?flex-basis: calc\(50% - 4px\)/);
     assert.match(styles, /@container flashcard-review \(max-width: 350px\)\s*\{\s*\.card__v2-session-toolbar\s*\{\s*flex-wrap: wrap;/);
     assert.match(styles, /&__v2-rating-label,\s*&__v2-rating-interval\s*\{\s*display: block;/);
-});
-
-test("waiting text stays outside the empty-state icon rule and actions share one row", () => {
-    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
-    const snippet = source.slice(source.indexOf("const showWaiting ="),
-        source.indexOf("const refreshQueueAfterFailedReview ="));
-    const script = transpileModule(`${snippet}\nshowWaiting(due);`, {
-        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
-    }).outputText;
-    for (const due of [0, 61000]) {
-        const label = {textContent: ""};
-        const front = {
-            innerHTML: "",
-            querySelector: (selector: string) => {
-                assert.equal(selector, "[data-flashcard-wait]");
-                return label;
-            },
-        };
-        runInNewContext(script, {
-            due, queue: [], completedPending: true, renderPending: false, index: 0,
-            requestPending: false, waitingTimer: undefined,
-            showCompletion: () => {}, nextCard: () => assert.fail("not due yet"),
-            Date: {now: () => 1000},
-            dialog: {element: {querySelector: () => front}},
-            window: {setInterval: () => 1, siyuan: {languages: {
-                flashcardFinishSession: "Finish", loading: "Loading", flashcardWaitingDue: "Next in ${time}",
-            }}},
-        });
-        assert.match(front.innerHTML, /<span data-flashcard-wait><\/span>/);
-        assert.doesNotMatch(front.innerHTML, /<div data-flashcard-wait/);
-        assert.match(front.innerHTML, /card__v2-completion-actions/);
-        assert.match(front.innerHTML, /data-type="finish"/);
-        assert.equal(label.textContent, due ? "Next in 1:00" : "Loading");
-    }
 });
 
 test("real waiting completion chain clears the previous locate target and invalidates its pending response", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const completion = source.slice(source.indexOf("const showCompletion ="), source.indexOf("const nextCard ="));
-    const waiting = source.slice(source.indexOf("const showWaiting ="),
-        source.indexOf("const refreshQueueAfterFailedReview ="));
+    const waiting = source.slice(source.indexOf("const showWaiting ="), source.indexOf("const openWaitingActivity ="));
+    const actions = source.slice(source.indexOf("const sessionCompletionActions ="), source.indexOf("const sessionCompletionContent ="));
     assert.ok(completion.includes("setFlashcardLocateBlockID(dialog.element)"));
-    const script = transpileModule(`${completion}\n${waiting}\nshowWaiting(due);`, {
+    const script = transpileModule(`${actions}\n${completion}\n${waiting}\nshowWaiting(due);`, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
     for (const due of [0, 61000]) {
@@ -840,7 +868,8 @@ test("real waiting completion chain clears the previous locate target and invali
             removeAttribute: (name: string) => attributes.delete(name),
             querySelector: (selector: string) => selector === ".card__block" ? content :
                 selector === "[data-flashcard-front]" ? front :
-                    selector === "[data-flashcard-count]" ? {textContent: ""} :
+                    selector === "[data-flashcard-wait]" ? label :
+                        selector === "[data-flashcard-count]" ? {textContent: ""} :
                         selector === ".card__v2-session-host" ? null : hidden,
         };
         const previousBlock = "synthetic-previous-source";
@@ -850,17 +879,19 @@ test("real waiting completion chain clears the previous locate target and invali
         let waitingClears = 0;
         const globals: Record<string, unknown> = {
             due, queue: [{}], index: 0, completedPending: false, renderPending: false, renderGeneration: 7,
-            options: {reviewMode: "normal"},
+            options: {reviewMode: "normal"}, reinforcement: false, waitingForLearning: false,
+            bookmarkReview: () => {}, selectFlashcardV2LearnAhead: () => 0, escapeHtml,
             requestPending: false, waitingTimer: undefined,
             dialog: {element}, setFlashcardLocateBlockID, revealController: undefined,
             surface: {classList: {add: (name: string) => completionClasses.add(name)}},
             outline: {update: () => { outlineResets++; }}, clearWaiting: () => { waitingClears++; },
             closeFlashcardPathPanels() {},
             setReviewActionsEnabled: () => {}, reviewProgress: () => ({}), reviewCounter: {update: () => {}},
-            sessionCompletionContent: () => "Completed", weakCards: {cards: (): unknown[] => []},
+            sessionCompletionContent: () => "Completed", weakCards: {cards: () => ["weak"]},
             updatePendingEditCount: () => {},
             nextCard: () => assert.fail("not due yet"), Date: {now: () => 1000},
-            window: {setInterval: () => 1, siyuan: {languages: {
+            window: {setInterval: () => 1, siyuan: {config: {readonly: false}, languages: {
+                flashcardRetryWeak: "Retry ${count}", flashcardLearnAhead: "Study ahead",
                 flashcardFinishSession: "Finish", loading: "Loading", flashcardWaitingDue: "Next in ${time}",
             }}},
         };
@@ -875,13 +906,18 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.equal(globals.completedPending, false);
         assert.equal(globals.renderPending, true);
         assert.equal(globals.index, 1);
+        assert.ok(front.innerHTML.includes("<span data-flashcard-wait></span>"));
+        assert.match(front.innerHTML, /card__v2-completion-actions/);
+        assert.match(front.innerHTML, /data-type="finish"/);
+        assert.equal(front.innerHTML.includes('data-type="learn-ahead"'), Boolean(due));
+        assert.equal(front.innerHTML.includes('data-type="practice-weak"'), Boolean(due));
         assert.equal(label.textContent, due ? "Next in 1:00" : "Loading");
     }
 });
 
 test("v2 completion explains normal eligibility and keeps the finish and practice actions", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
-    const start = source.indexOf("const sessionCompletionContent =");
+    const start = source.indexOf("const sessionCompletionActions =");
     const end = source.indexOf("const sessionContent =", start);
     assert.ok(start > 0 && end > start);
     const script = transpileModule(`${source.slice(start, end)}\nsessionCompletionContent(mode, weakCount);`, {
@@ -927,7 +963,7 @@ test("undo walks this session's ratings in reverse and retries the same event af
     let serial = 0;
     const context = {
         queue, reviewHistory: history, undoRequest: undefined as object | undefined, undoButton: {disabled: false},
-        sessionID: "round", reviewSetID: "deck", options: {reviewMode: "normal"}, app: {}, index: 2,
+        sessionID: "round", reviewSetID: "deck", options: {reviewMode: "normal"}, reinforcement: false, app: {}, index: 2,
         requestPending: false, sessionFinished: false, completedPending: true, dismissLeechNotice: () => {},
         reviewDisposed: false, trackReviewWrite: (operation: Promise<unknown>) => operation,
         window: {siyuan: {config: {readonly: false}}},

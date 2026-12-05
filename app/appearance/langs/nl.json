@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Nu vooruit leren",
+	"flashcardReinforcementTruncated": "De eerste ${loaded} kaarten geladen (van ${total})",
+	"flashcardReinforcementRetry": "De kaart staat weer in de wachtrij",
 	"tableFitWidth": "Aan paginabreedte aanpassen",
 	"localFileOpenConfirmation": "Bevestigen voordat lokale bestanden met de standaardapp worden geopend",
 	"localFileOpenConfirmationTip": "Kies bij welke lokale bestanden het volledige pad wordt getoond en om bevestiging wordt gevraagd",

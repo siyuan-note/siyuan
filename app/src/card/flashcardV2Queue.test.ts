@@ -1,6 +1,9 @@
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
-import {deferFlashcardV2QueueCard, flashcardV2QueueBreakdown, refreshFlashcardV2Queue, selectFlashcardV2Queue} from "./flashcardV2Queue";
+import {
+    deferFlashcardV2QueueCard, flashcardV2QueueBreakdown, refreshFlashcardV2Queue,
+    selectFlashcardV2LearnAhead, selectFlashcardV2Queue, selectFlashcardV2Reinforcement,
+} from "./flashcardV2Queue";
 
 const card = (id: string, status = "queued", repeatDue = 0, generationStatus = "active", state = "new") => ({
     card: {id, generationStatus}, sessionCard: {status}, repeatDue, reviewState: {state},
@@ -105,4 +108,40 @@ it("counts the current card once and preserves new and old groups through repeat
     assert.deepEqual(progress(0), [{position: 1, total: 1}, {position: 0, total: 1}]);
     queue[0] = card("new");
     assert.deepEqual(progress(1), [{position: 0, total: 1}, {position: 1, total: 1}]);
+});
+
+it("interleaves reinforcement retries, spaces siblings, and advances progress only on passing", () => {
+    const practice = (id: string, sourceID = id, practiceAttempt = 0) => {
+        const item = card(id);
+        return {...item, card: {...item.card, sourceID}, sessionCard: {...item.sessionCard, practiceAttempt}};
+    };
+    const queue = [practice("retry", "shared", 1), practice("sibling", "shared"), practice("first"),
+        practice("second"), practice("third"), practice("fourth")];
+    assert.equal(selectFlashcardV2Reinforcement(queue).index, 2);
+    assert.deepEqual(flashcardV2QueueBreakdown(queue, undefined, 0, true).newCards, {position: 0, total: 6});
+    for (const [offset, position] of [2, 1, 3].entries()) {
+        assert.equal(selectFlashcardV2Reinforcement(queue).index, position);
+        queue[position].sessionCard = {status: "reviewed", practiceAttempt: 2 + offset};
+    }
+    assert.equal(selectFlashcardV2Reinforcement(queue).index, 0);
+    assert.equal(selectFlashcardV2Reinforcement(queue, ["retry"]).index, 4);
+    assert.deepEqual(flashcardV2QueueBreakdown(queue, undefined, 0, true).newCards, {position: 3, total: 6});
+    assert.equal(selectFlashcardV2Reinforcement([queue[0]]).index, 0);
+    assert.equal(selectFlashcardV2Reinforcement([queue[0], practice("other", "shared")]).index, 1);
+    queue[0].sessionCard.status = "skipped";
+    assert.equal(selectFlashcardV2Reinforcement([queue[0]]).index, -1);
+});
+
+it("offers same-day learning repeats early and prefers a different card from the last answer", () => {
+    const now = new Date(2026, 11, 5, 12).getTime();
+    const due = (id: string, repeatDue: number, lastReview = now - 1000) => {
+        const item = card(id, "reviewed", repeatDue);
+        return {...item, reviewState: {...item.reviewState, lastReview}};
+    };
+    const queue = [due("previous", now + 100), due("another", now + 300), due("next-day", now + 86400000),
+        due("yesterday", now + 50, now - 86400000), due("ordinary", 0)];
+    assert.deepEqual(selectFlashcardV2Queue(queue, now), {index: -1, nextDue: now + 50});
+    assert.equal(selectFlashcardV2LearnAhead(queue, now, "previous"), 1);
+    assert.equal(selectFlashcardV2LearnAhead([queue[0]], now, "previous"), 0);
+    assert.equal(selectFlashcardV2LearnAhead(queue.slice(2), now), -1);
 });

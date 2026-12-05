@@ -28,21 +28,18 @@ test("filtered study preserves both the deck membership and the full query acros
     const options = flashcardV2SubsetOptions("deck", query, undefined, "normal");
     assert.deepEqual(options, {reviewMode: "normal", reviewSetIDs: ["deck"], query});
     assert.equal("cardIDs" in options, false);
-    assert.equal("practiceLimit" in options, false);
     const data = JSON.parse(JSON.stringify(createFlashcardReviewTabData("", "Study", options)));
     assert.deepEqual(data.review, options);
 });
 
-test("selected practice includes the whole explicit selection without changing normal limits", () => {
+test("selected practice preserves the explicit candidates for the session limit", () => {
     const ids = ["c", "b", "a"];
     const options = flashcardV2SubsetOptions("deck", undefined, ids, "reinforcement");
     assert.deepEqual(options, {
-        reviewMode: "reinforcement", reviewSetIDs: ["deck"], cardIDs: ids, practiceLimit: 3,
+        reviewMode: "reinforcement", reviewSetIDs: ["deck"], cardIDs: ids,
     });
     ids.pop();
     assert.equal(options.cardIDs?.length, 3);
-    assert.equal(flashcardV2SubsetOptions("", undefined, ids, "normal").practiceLimit, undefined);
-    assert.equal(flashcardV2SubsetOptions("", undefined, undefined, "reinforcement").practiceLimit, undefined);
     assert.throws(() => flashcardV2SubsetOptions("", undefined, [], "normal"));
 });
 

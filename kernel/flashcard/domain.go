@@ -345,24 +345,27 @@ type StudyPolicy struct {
 
 // StudySession 保存一次连续复习过程的稳定参数和生命周期。
 type StudySession struct {
-	ID               string          `json:"id"`
-	ReviewSetID      string          `json:"reviewSetID,omitempty"`
-	ReviewSetIDs     []string        `json:"reviewSetIDs,omitempty"`
-	CardIDs          []string        `json:"cardIDs,omitempty"`
-	QueryAST         json.RawMessage `json:"queryAST,omitempty"`
-	ReviewMode       string          `json:"reviewMode"`
-	Status           string          `json:"status"`
-	Seed             string          `json:"seed"`
-	NewLimit         int             `json:"newLimit"`
-	ReviewLimit      int             `json:"reviewLimit"`
-	IncludeSuspended bool            `json:"includeSuspended"`
-	IncludeBuried    bool            `json:"includeBuried"`
-	IncludePaused    bool            `json:"includePaused"`
-	SelectionDigest  string          `json:"selectionDigest"`
-	StartedAt        int64           `json:"startedAt"`
-	ReviewDayStart   int64           `json:"reviewDayStart,omitempty"`
-	ReviewDayEnd     int64           `json:"reviewDayEnd,omitempty"`
-	EndedAt          *int64          `json:"endedAt,omitempty"`
+	ID                 string          `json:"id"`
+	ReviewSetID        string          `json:"reviewSetID,omitempty"`
+	ReviewSetIDs       []string        `json:"reviewSetIDs,omitempty"`
+	CardIDs            []string        `json:"cardIDs,omitempty"`
+	QueryAST           json.RawMessage `json:"queryAST,omitempty"`
+	ReviewMode         string          `json:"reviewMode"`
+	Status             string          `json:"status"`
+	Seed               string          `json:"seed"`
+	NewLimit           int             `json:"newLimit"`
+	ReviewLimit        int             `json:"reviewLimit"`
+	IncludeSuspended   bool            `json:"includeSuspended"`
+	IncludeBuried      bool            `json:"includeBuried"`
+	IncludePaused      bool            `json:"includePaused"`
+	ReinforcementLimit int             `json:"reinforcementLimit,omitempty"`
+	ReinforcementOrder string          `json:"reinforcementOrder,omitempty"`
+	ReinforcementTotal int             `json:"reinforcementTotal,omitempty"`
+	SelectionDigest    string          `json:"selectionDigest"`
+	StartedAt          int64           `json:"startedAt"`
+	ReviewDayStart     int64           `json:"reviewDayStart,omitempty"`
+	ReviewDayEnd       int64           `json:"reviewDayEnd,omitempty"`
+	EndedAt            *int64          `json:"endedAt,omitempty"`
 }
 
 // SessionCard 保存会话内卡片顺序、跳过状态和确定性选项顺序。
@@ -376,6 +379,7 @@ type SessionCard struct {
 	SkipReason      string                `json:"skipReason,omitempty"`
 	OptionOrder     []string              `json:"optionOrder,omitempty"`
 	DynamicOptions  []SessionChoiceOption `json:"dynamicOptions,omitempty"`
+	PracticeAttempt int                   `json:"practiceAttempt,omitempty"`
 	StepResults     json.RawMessage       `json:"stepResults,omitempty"`
 }
 

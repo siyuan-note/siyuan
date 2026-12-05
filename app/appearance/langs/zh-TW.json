@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "立即提前學習",
+	"flashcardReinforcementTruncated": "本次載入前 ${loaded} 張（共 ${total} 張）",
+	"flashcardReinforcementRetry": "卡片已回到本輪佇列",
 	"tableFitWidth": "配合頁面寬度",
 	"localFileOpenConfirmation": "使用系統預設應用程式開啟本機檔案前確認",
 	"localFileOpenConfirmationTip": "選擇哪些本機檔案在開啟前需要顯示完整路徑並要求確認",

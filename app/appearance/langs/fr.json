@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Étudier dès maintenant",
+	"flashcardReinforcementTruncated": "Les ${loaded} premières cartes ont été chargées (sur ${total})",
+	"flashcardReinforcementRetry": "La carte a été remise dans la file d’attente",
 	"tableFitWidth": "Adapter à la largeur de la page",
 	"localFileOpenConfirmation": "Confirmer avant d’ouvrir les fichiers locaux avec l’application par défaut",
 	"localFileOpenConfirmationTip": "Choisissez les fichiers locaux dont le chemin complet s’affiche et dont l’ouverture demande une confirmation",

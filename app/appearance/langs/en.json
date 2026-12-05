@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Study ahead now",
+	"flashcardReinforcementTruncated": "Loaded the first ${loaded} cards (${total} total)",
+	"flashcardReinforcementRetry": "Card returned to the queue",
 	"tableFitWidth": "Fit to page width",
 	"localFileOpenConfirmation": "Confirm before opening local files with the default application",
 	"localFileOpenConfirmationTip": "Choose which local files show the full path and require confirmation before opening",

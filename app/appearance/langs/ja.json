@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "今すぐ先に学習",
+	"flashcardReinforcementTruncated": "最初の ${loaded} 枚を読み込みました（全 ${total} 枚）",
+	"flashcardReinforcementRetry": "カードをキューに戻しました",
 	"tableFitWidth": "ページ幅に合わせる",
 	"localFileOpenConfirmation": "既定のアプリでローカルファイルを開く前に確認",
 	"localFileOpenConfirmationTip": "完全なパスを表示して開く前に確認するローカルファイルを選択します",

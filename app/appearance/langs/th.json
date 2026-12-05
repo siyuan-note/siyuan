@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "เรียนล่วงหน้าตอนนี้",
+	"flashcardReinforcementTruncated": "โหลด ${loaded} การ์ดแรก (จากทั้งหมด ${total})",
+	"flashcardReinforcementRetry": "นำการ์ดกลับเข้าคิวแล้ว",
 	"tableFitWidth": "ปรับให้พอดีกับความกว้างของหน้า",
 	"localFileOpenConfirmation": "ยืนยันก่อนเปิดไฟล์ในเครื่องด้วยแอปเริ่มต้น",
 	"localFileOpenConfirmationTip": "เลือกไฟล์ในเครื่องที่จะแสดงเส้นทางแบบเต็มและขอการยืนยันก่อนเปิด",

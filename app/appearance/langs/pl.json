@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Ucz się wcześniej",
+	"flashcardReinforcementTruncated": "Wczytano pierwsze ${loaded} kart (z ${total})",
+	"flashcardReinforcementRetry": "Karta wróciła do kolejki",
 	"tableFitWidth": "Dopasuj do szerokości strony",
 	"localFileOpenConfirmation": "Potwierdzaj otwieranie plików lokalnych w aplikacji domyślnej",
 	"localFileOpenConfirmationTip": "Wybierz pliki lokalne, dla których przed otwarciem zostanie wyświetlona pełna ścieżka i prośba o potwierdzenie",

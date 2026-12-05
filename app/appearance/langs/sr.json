@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Учи сада пре рока",
+	"flashcardReinforcementTruncated": "Учитано је првих ${loaded} картица (од ${total})",
+	"flashcardReinforcementRetry": "Картица је враћена у ред",
 	"tableFitWidth": "Прилагоди ширини странице",
 	"localFileOpenConfirmation": "Потврда пре отварања локалних датотека у подразумеваној апликацији",
 	"localFileOpenConfirmationTip": "Изаберите за које локалне датотеке се приказује путања и тражи потврда пре отварања",

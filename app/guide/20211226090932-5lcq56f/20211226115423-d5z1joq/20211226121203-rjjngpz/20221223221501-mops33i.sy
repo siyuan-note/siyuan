@@ -964,7 +964,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 展示答案面，然後根據自己的掌握程度選擇評級："
+					"Data": " 展示答案面。一般複習時，根據自己的掌握程度選擇評級："
 				}
 			]
 		},
@@ -1306,7 +1306,130 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 也可直接觸發「良好」評級。評級直接影響卡片的複習間隔——高評級延長下次複習時間，低評級縮短下次複習時間。系統使用 FSRS 演算法根據歷史評級資料自動最佳化每個人的複習安排。正式複習時，每個評級按鈕會顯示預計下次複習間隔。"
+					"Data": " 會觸發目前聚焦的按鈕；焦點在卡片上時直接評為「良好」。評級直接影響卡片的複習間隔——高評級延長下次複習時間，低評級縮短下次複習時間。系統使用 FSRS 演算法根據歷史評級資料自動最佳化每個人的複習安排。正式複習時，每個評級按鈕會顯示預計下次複習間隔。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-55ebf87",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-55ebf87",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "強化複習只有兩種評級。「重來」（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "J"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "A"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）會讓卡片在本輪稍後再次出現，「良好」（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "L"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " / "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "D"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）才算通過。「困難」和「簡單」的快捷鍵在強化複習中停用。練習保留卡片的 FSRS 排程與暫停狀態。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-80fd531",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-80fd531",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開始強化複習時可選擇本次排序。每輪最多載入 500 張符合條件的卡片，超出時會顯示載入張數與符合條件的總數。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120000-683d4d6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-683d4d6",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一般複習只剩短期學習卡時，預設繼續等待倒數。等待期間，若有相對應的卡片，可開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "待編輯"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "再練習薄弱卡片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，也可選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "立即提前學習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 提前作答本輪的短期學習卡。排程會依實際作答時間更新。"
 				}
 			]
 		},
@@ -1380,7 +1503,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在行動端，複習介面從底部展開。點按左上角按鈕可展開或收合複習進度和麵包屑。顯示答案後，原處會出現四個等寬的評級按鈕，佇列操作在下一列。在行動端切換卡片、翻頁、變更複習範圍、提交評級以及設定到期時間、重設或移除閃卡時，會先等待目前的編輯儲存完成。儲存失敗時保留目前的卡片與草稿，連線恢復後可重新執行該操作。"
+					"Data": "在行動端，複習介面從底部展開。點按左上角按鈕可展開或收合複習進度和麵包屑。顯示答案後，原處會出現目前模式的評級按鈕，佇列操作在下一列。在行動端切換卡片、翻頁、變更複習範圍、提交評級以及設定到期時間、重設或移除閃卡時，會先等待目前的編輯儲存完成。儲存失敗時保留目前的卡片與草稿，連線恢復後可重新執行該操作。"
 				}
 			]
 		},

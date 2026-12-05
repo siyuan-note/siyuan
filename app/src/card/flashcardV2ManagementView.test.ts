@@ -32,6 +32,7 @@ test("global and pending-edit entries use the full flashcard management title", 
         window: {siyuan: {languages: {manage: "Manage", flashcardManageCards: "Manage flashcards", flashcardPendingEdits: "Pending edits"}}},
         ensureFlashcardV2: (callback: () => void) => callback(),
         openFlashcardManagement: (...values: unknown[]) => { global = values; },
+        FlashcardV2ManagementView,
         openFlashcardV2ReviewSetCards: (...values: unknown[]) => { pending = values; },
     });
     assert.deepEqual(global, ["", "Manage flashcards", "global"]);

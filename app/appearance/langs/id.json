@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "Belajar lebih awal sekarang",
+	"flashcardReinforcementTruncated": "${loaded} kartu pertama dimuat (dari ${total})",
+	"flashcardReinforcementRetry": "Kartu telah dikembalikan ke antrean",
 	"tableFitWidth": "Sesuaikan dengan lebar halaman",
 	"localFileOpenConfirmation": "Konfirmasi sebelum membuka berkas lokal dengan aplikasi bawaan",
 	"localFileOpenConfirmationTip": "Pilih berkas lokal yang menampilkan jalur lengkap dan memerlukan konfirmasi sebelum dibuka",

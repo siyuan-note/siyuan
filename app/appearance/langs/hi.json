@@ -1,4 +1,7 @@
 {
+	"flashcardLearnAhead": "अभी समय से पहले पढ़ें",
+	"flashcardReinforcementTruncated": "पहले ${loaded} कार्ड लोड किए गए (कुल ${total})",
+	"flashcardReinforcementRetry": "कार्ड वापस कतार में आ गया",
 	"tableFitWidth": "पृष्ठ की चौड़ाई में फ़िट करें",
 	"localFileOpenConfirmation": "डिफ़ॉल्ट ऐप में स्थानीय फ़ाइलें खोलने से पहले पुष्टि करें",
 	"localFileOpenConfirmationTip": "चुनें कि किन स्थानीय फ़ाइलों को खोलने से पहले पूरा पथ दिखाया जाए और पुष्टि माँगी जाए",

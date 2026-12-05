@@ -2076,7 +2076,8 @@ var SystemUploadLockScreenWallpaper = define[SystemWallpaperUploadRequest, Null]
 var SystemRemoveLockScreenWallpaper = define[EmptyRequest, Null]("removeLockScreenWallpaper", "/api/system/removeLockScreenWallpaper", AuthenticatedAccess|AdminAccess|WritableAccess, NoBody, ResponseOptions{}, "POST")
 
 // SystemGetLockScreenWallpaper 无需登录，仅返回已启用的单张壁纸，不接受文件路径或笔记本参数。
-// 成功返回 image/jpeg 且禁止缓存；未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
+// 浏览器中仅允许同源页面读取或嵌入壁纸。成功返回 image/jpeg 且禁止缓存。
+// 未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
 var SystemGetLockScreenWallpaper = define[EmptyRequest, BinaryContent]("getLockScreenWallpaper", "/api/system/getLockScreenWallpaper", PublicAccess, NoBody, ResponseOptions{Output: BinaryOutput, ErrorStatus: 404, ContentVariants: []HTTPContentVariant{{Status: 200, ContentType: "image/jpeg"}}, EmptyResponseStatuses: []int{404}}, "GET")
 
 // SystemLogoutAuth 撤销当前工作空间的登录会话，关闭依赖该会话的推送连接，并清除当前 Cookie 中的会话。

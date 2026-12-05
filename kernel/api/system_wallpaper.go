@@ -53,6 +53,7 @@ var removeLockScreenWallpaper = contractHandler(apicontract.SystemRemoveLockScre
 var getLockScreenWallpaper = contractHandler(apicontract.SystemGetLockScreenWallpaper, func(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.BinaryContent] {
 	c.Header("Cache-Control", "no-store")
 	c.Header("X-Content-Type-Options", "nosniff")
+	c.Header("Cross-Origin-Resource-Policy", "same-origin")
 	if !model.Conf.LoadAppearance().LockScreenWallpaper {
 		return apicontract.EmptyHTTPResponse[apicontract.BinaryContent](http.StatusNotFound)
 	}

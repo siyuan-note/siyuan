@@ -32,6 +32,7 @@ import (
 	"github.com/olahol/melody"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/api"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cmd"
 	"github.com/siyuan-note/siyuan/kernel/heif"
@@ -2391,8 +2392,18 @@ func corsMiddleware() gin.HandlerFunc {
 	allowWebDavMethods := strings.Join(WebDavMethods, ", ")
 	allowCalDavMethods := strings.Join(CalDavMethods, ", ")
 	allowCardDavMethods := strings.Join(CardDavMethods, ", ")
+	wallpaperPath := apicontract.SystemGetLockScreenWallpaper.Definition().Path
 
 	return func(c *gin.Context) {
+		// 登录页同源加载壁纸，读图请求和预检均不授予跨源访问权限。
+		if c.Request.URL.Path == wallpaperPath {
+			if c.Request.Method == http.MethodOptions {
+				c.AbortWithStatus(http.StatusNoContent)
+				return
+			}
+			c.Next()
+			return
+		}
 		c.Header("Access-Control-Allow-Origin", "*")
 		c.Header("Access-Control-Allow-Credentials", "true")
 		c.Header("Access-Control-Allow-Headers", "origin, Content-Length, Content-Type, Authorization, X-SiYuan-App-ID")

@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 )
 
 func TestCORSMiddlewareAllowsAppIDHeader(t *testing.T) {
@@ -27,5 +28,39 @@ func TestCORSMiddlewareAllowsAppIDHeader(t *testing.T) {
 	allowedHeaders := strings.ToLower(recorder.Header().Get("Access-Control-Allow-Headers"))
 	if !strings.Contains(allowedHeaders, strings.ToLower("X-SiYuan-App-ID")) {
 		t.Fatalf("app id header is not allowed by CORS: %s", allowedHeaders)
+	}
+}
+
+func TestCORSMiddlewareDoesNotAllowCrossOriginWallpaper(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	engine := gin.New()
+	engine.Use(corsMiddleware())
+	wallpaperPath := apicontract.SystemGetLockScreenWallpaper.Definition().Path
+	engine.GET(wallpaperPath, func(c *gin.Context) { c.Status(http.StatusOK) })
+
+	for _, test := range []struct {
+		method string
+		status int
+	}{
+		{http.MethodGet, http.StatusOK},
+		{http.MethodOptions, http.StatusNoContent},
+	} {
+		t.Run(test.method, func(t *testing.T) {
+			request := httptest.NewRequest(test.method, wallpaperPath+"?v=1", nil)
+			request.Header.Set("Origin", "https://other.example")
+			if test.method == http.MethodOptions {
+				request.Header.Set("Access-Control-Request-Method", http.MethodGet)
+			}
+			response := httptest.NewRecorder()
+			engine.ServeHTTP(response, request)
+			if response.Code != test.status {
+				t.Fatalf("expected status %d, got %d", test.status, response.Code)
+			}
+			for header := range response.Header() {
+				if strings.HasPrefix(header, "Access-Control-") {
+					t.Errorf("wallpaper response advertised CORS: %s", header)
+				}
+			}
+		})
 	}
 }

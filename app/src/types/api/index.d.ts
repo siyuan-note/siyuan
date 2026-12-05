@@ -3315,7 +3315,8 @@ export interface APIGETRoutes {
     };
     /**
      * 无需登录，仅返回已启用的单张壁纸，不接受文件路径或笔记本参数。
-     * 成功返回 image/jpeg 且禁止缓存；未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
+     * 浏览器中仅允许同源页面读取或嵌入壁纸。成功返回 image/jpeg 且禁止缓存。
+     * 未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
      */
     "/api/system/getLockScreenWallpaper": {
         request: EmptyRequestInput;

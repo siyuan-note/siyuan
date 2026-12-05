@@ -261,6 +261,59 @@ test("practice replaces a mounted session without closing its tab or leaving abo
         "cleanup-second", "remove-surface"]);
 });
 
+test("review reuses the modal shell while restoring its active header and close lifecycle", async () => {
+    for (const mobile of [false, true]) {
+        const calls: string[] = [];
+        const hidden = new Set<string>();
+        const attributes = new Map([["aria-labelledby", "completion"]]);
+        const header = {id: "completion", textContent: "Review scope", innerHTML: "Review scope",
+            classList: {toggle: (name: string, value: boolean) => value ? hidden.add(name) : hidden.delete(name)}};
+        const body = {replaceChildren: () => calls.push("mount-review")};
+        const container = {style: {width: "520px", height: ""}, querySelector: () => header,
+            setAttribute: (name: string, value: string) => attributes.set(name, value),
+            removeAttribute: (name: string) => attributes.delete(name)};
+        const titleClasses = new Set<string>();
+        const content = {className: "", innerHTML: "", dataset: {}, style: {}, remove() {},
+            querySelector: () => ({classList: {toggle: (name: string, value: boolean) =>
+                value ? titleClasses.add(name) : titleClasses.delete(name)}})};
+        let finishClosing: () => void;
+        let rootKey: string;
+        class Shell {
+            element = {
+                setAttribute: (_name: string, value: string) => { rootKey = value; },
+                querySelector: (selector: string) => selector === ".b3-dialog__body" ? body : container,
+            };
+            constructor(options: {destroyCallback: () => void}) {
+                finishClosing = () => options.destroyCallback();
+            }
+            destroy() { calls.push("close-shell"); }
+        }
+        const globals = {Dialog: Shell, AdaptiveDialog: Shell, AbortController, Constants: {DIALOG_OPENCARD: "cards"},
+            document: {createElement: () => content}};
+        const openCompletion = loadSurface(globals);
+        const completion = openCompletion({title: "Review scope", mobileSheet: mobile ? {} : undefined}, undefined, true);
+        const surface = loadSurface(globals, mobile ? "createSessionSurface" : "createMovableSessionSurface")(
+            {title: mobile ? undefined : "Review scope", content: "active", width: "80vw", height: "70vh",
+                destroyCallback: () => calls.push("cleanup")}, completion.dialogMount);
+        assert.equal(rootKey, "cards");
+        assert.equal(surface.mount, undefined);
+        assert.deepEqual([...hidden], ["fn__none"]);
+        assert.equal(attributes.get("aria-label"), "Review scope");
+        assert.equal(attributes.has("aria-labelledby"), false);
+        assert.equal(container.style.width, mobile ? "520px" : "80vw");
+        if (!mobile) {
+            assert.deepEqual([...titleClasses], ["resize__move"]);
+            assert.equal(surface.move(), false);
+        }
+        surface.dispose(() => calls.push("open-pending"));
+        assert.deepEqual(calls, ["mount-review", "close-shell"]);
+        finishClosing();
+        assert.deepEqual(calls, ["mount-review", "close-shell", "cleanup"]);
+        await Promise.resolve();
+        assert.deepEqual(calls, ["mount-review", "close-shell", "cleanup", "open-pending"]);
+    }
+});
+
 test("mobile and desktop review group marks, management and scheduling controls", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const flashcardSessionTitle =");

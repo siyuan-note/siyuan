@@ -1,4 +1,5 @@
 {
+	"flashcardReviewBlock": "현재 블록의 카드 복습",
 	"flashcardCustomReview": "사용자 지정 복습",
 	"flashcardIncludeChildBlocks": "하위 블록 포함",
 	"flashcardIncludeChildDocuments": "하위 문서의 블록 포함",

@@ -21,7 +21,8 @@ test("scoped review options and statistics use the selected notebook or document
     const app = {};
     const calls: unknown[][] = [];
     runInNewContext(scope, {
-        exports, window: {siyuan: {languages: {flashcardReviewDocumentTree: "Document tree", flashcardIncludeChildDocuments: "Include children"}}},
+        exports, window: {siyuan: {languages: {flashcardReviewDocumentTree: "Document tree", flashcardReviewDocument: "Current document",
+            flashcardIncludeChildDocuments: "Include children"}}},
         ensureFlashcardV2: (action: () => void) => action(),
         fetchPost: (_path: string, _payload: object, callback: (response: object) => void) =>
             callback({data: {notebook: "box", path: "/parent/doc.sy"}}),
@@ -35,7 +36,8 @@ test("scoped review options and statistics use the selected notebook or document
     const treeQuery = flashcardV2DocumentTreeQuery("doc", "box", "/parent/doc.sy");
     assert.deepEqual(structuredClone(calls), [
         [app, "", "Notebook", "normal", flashcardV2LocationQuery("notebookID", "box"), undefined, true],
-        [app, "", "Document tree", "normal", treeQuery, {label: "Include children", query: flashcardV2LocationQuery("rootID", "doc")}],
+        [app, "", "Document tree", "normal", treeQuery,
+            {name: "Current document", label: "Include children", query: flashcardV2LocationQuery("rootID", "doc")}],
         ["", treeQuery],
     ]);
 });
@@ -53,7 +55,8 @@ test("block review shortcut starts normal review directly with the same scope as
     let pending: Promise<void>;
     let scopeAvailable = true;
     runInNewContext(scope, {
-        exports, window: {siyuan: {dialogs, languages: {flashcardReviewSubtree: "Block review", flashcardIncludeChildBlocks: "Include blocks"}}},
+        exports, window: {siyuan: {dialogs, languages: {flashcardReviewSubtree: "Block review", flashcardReviewBlock: "Current block",
+            flashcardIncludeChildBlocks: "Include blocks"}}},
         Constants: {DIALOG_OPENCARD: "openCard"},
         ensureFlashcardV2: (action: () => Promise<void>) => { pending = action(); },
         getFlashcardV2BlockScope: async (id: string, type: string) => {
@@ -78,7 +81,31 @@ test("block review shortcut starts normal review directly with the same scope as
     await open("directReview");
     assert.deepEqual(structuredClone(calls), [
         ["direct", app, "", "Block review", {reviewMode: "normal", query}],
-        ["menu", app, "", "Block review", "normal", query, {label: "Include blocks", query: {blockIDs: ["heading"]}}],
+        ["menu", app, "", "Block review", "normal", query, {name: "Current block", label: "Include blocks", query: {blockIDs: ["heading"]}}],
+    ]);
+});
+
+test("configured session uses the name that matches the submitted scope", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const start = source.indexOf("const openFlashcardV2ReviewSetSession");
+    const wrapper = compile(source.slice(start, source.indexOf("const flashcardV2SourceTypeLabels", start)) +
+        "\nexports.open = openFlashcardV2ReviewSetSession;");
+    const exports: Record<string, (...args: unknown[]) => unknown> = {};
+    const calls: unknown[][] = [];
+    let configure: (options: {query?: object; reviewMode: string}) => void;
+    runInNewContext(wrapper, {
+        exports, window: {siyuan: {languages: {flashcardCustomReview: "Custom review"}}},
+        openFlashcardV2ReviewConfig: (_name: string, _mode: string, start: typeof configure) => { configure = start; },
+        openFlashcardV2ReviewSession: (...args: unknown[]) => calls.push(args),
+    });
+    const root = flashcardV2LocationQuery("rootID", "root");
+    const tree = flashcardV2DocumentTreeQuery("root", "notebook", "/root.sy");
+    exports.open({}, "", "With descendants", "normal", tree, {name: "Current document", label: "Include children", query: root});
+    configure({reviewMode: "normal"});
+    configure({reviewMode: "reinforcement", query: root});
+    assert.deepEqual(structuredClone(calls.map(call => call.slice(2))), [
+        ["With descendants", {reviewMode: "normal", query: tree}],
+        ["Current document", {reviewMode: "reinforcement", query: root}],
     ]);
 });
 

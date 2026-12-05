@@ -1,4 +1,5 @@
 {
+	"flashcardReviewBlock": "このブロックのカードを復習",
 	"flashcardCustomReview": "カスタム復習",
 	"flashcardIncludeChildBlocks": "子ブロックを含める",
 	"flashcardIncludeChildDocuments": "子ドキュメントのブロックを含める",

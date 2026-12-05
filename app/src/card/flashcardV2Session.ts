@@ -296,7 +296,8 @@ export interface IFlashcardSessionMount {
     embedded?: boolean;
     dialog?: {
         mobile: boolean;
-        prepareReview: (options: ConstructorParameters<typeof AdaptiveDialog>[0]) => void;
+        update: (options: ConstructorParameters<typeof AdaptiveDialog>[0], active: boolean) => void;
+        dispose: IFlashcardSessionSurface["dispose"];
     };
     signal: AbortSignal;
     close: () => void;
@@ -331,6 +332,10 @@ const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDial
             },
         });
         const registerEditor = (editor: Protyle) => registerDialogEditor(dialog, editor);
+        const disposeDialog: IFlashcardSessionSurface["dispose"] = callback => {
+            disposed = callback;
+            dialog.destroy();
+        };
         const dialogMount: IFlashcardSessionMount = controller && {
             element: dialog.element.querySelector(".b3-dialog__body"),
             signal: controller.signal,
@@ -338,38 +343,48 @@ const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDial
             registerEditor,
             dialog: {
                 mobile: Boolean(options.mobileSheet),
-                prepareReview: next => {
+                update: (next, active) => {
                     reviewOptions = next;
+                    const container = dialog.element.querySelector<HTMLElement>(".b3-dialog__container");
+                    const header = container.querySelector<HTMLElement>(".b3-dialog__header");
+                    if (active) {
+                        container.setAttribute("aria-label", next.title || header.textContent.trim());
+                        container.removeAttribute("aria-labelledby");
+                        dialog.element.setAttribute("data-key", Constants.DIALOG_OPENCARD);
+                    } else {
+                        header.innerHTML = next.title || "";
+                        container.removeAttribute("aria-label");
+                        if (next.title) { container.setAttribute("aria-labelledby", header.id); }
+                    }
+                    header.classList.toggle("fn__none", active || !next.title);
                     if (!options.mobileSheet) {
-                        const container = dialog.element.querySelector<HTMLElement>(".b3-dialog__container");
                         container.style.width = next.width;
-                        container.style.height = next.height;
+                        container.style.height = next.height || "auto";
                     }
                 },
+                dispose: disposeDialog,
             },
         };
         return {element: dialog.element, destroy: () => dialog.destroy(), dialogMount,
-            registerEditor, dispose: (callback) => {
-            disposed = callback;
-            dialog.destroy();
-        }};
+            registerEditor, dispose: disposeDialog};
     }
     const element = document.createElement("div");
     element.className = "fn__flex-column fn__flex-1";
     element.style.minHeight = "0";
     element.innerHTML = options.content;
     mount.element.replaceChildren(element);
-    mount.dialog?.prepareReview(options);
+    mount.dialog?.update(options, !reusable);
     const dispose = () => {
         mount.signal.removeEventListener("abort", dispose);
         options.destroyCallback?.();
         element.remove();
     };
     mount.signal.addEventListener("abort", dispose, {once: true});
-    return {element, mount, destroy: mount.close, registerEditor: mount.registerEditor, dispose: (callback) => {
-        dispose();
-        callback?.();
-    }};
+    return {element, mount: mount.dialog ? undefined : mount, destroy: mount.close, registerEditor: mount.registerEditor,
+        dispose: mount.dialog?.dispose ?? (callback => {
+            dispose();
+            callback?.();
+        })};
 };
 
 const createMovableSessionSurface = (options: ConstructorParameters<typeof Dialog>[0],
@@ -397,11 +412,12 @@ const createMovableSessionSurface = (options: ConstructorParameters<typeof Dialo
             if (generation === version && !ended) { finish(); }
         };
         mount = target;
-        title.classList.toggle("fn__none", Boolean(mount));
-        title.classList.toggle("resize__move", !mount);
+        const inTab = Boolean(mount && !mount.dialog);
+        title.classList.toggle("fn__none", inTab);
+        title.classList.toggle("resize__move", !inTab);
         if (mount) {
             mount.element.replaceChildren(element);
-            mount.dialog?.prepareReview(options);
+            mount.dialog?.update(options, true);
             mount.signal.addEventListener("abort", onClose, {once: true});
             host = {close: mount.close, detach: () => target.signal.removeEventListener("abort", onClose),
                 registerEditor: mount.registerEditor};
@@ -427,19 +443,19 @@ const createMovableSessionSurface = (options: ConstructorParameters<typeof Dialo
     attach(initialMount);
     return {
         element,
-        get mount() { return mount; },
+        get mount() { return mount?.dialog ? undefined : mount; },
         destroy: () => host.close(),
         registerEditor: editor => host.registerEditor?.(editor),
         dispose: (callback) => {
             afterClose = callback;
-            if (mount) {
+            if (mount && !mount.dialog) {
                 finish();
             } else {
                 host.close();
             }
         },
         move: (target) => {
-            if (ended || target?.signal.aborted || !element.isConnected || !target && !mount) {
+            if (ended || target?.signal.aborted || !element.isConnected || !target && (!mount || mount.dialog)) {
                 return false;
             }
             const previous = host;
@@ -1614,7 +1630,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     completionDialog.element.querySelector('[data-type="finish"]').addEventListener("click", () =>
                         completionDialog.destroy());
                     completionDialog.element.querySelector('[data-type="pending-edits"]').addEventListener("click", () => {
-                        if (mount) {
+                        if (completionDialog.mount) {
                             openPendingEditList();
                         } else {
                             completionDialog.dispose(openPendingEditList);

@@ -1,4 +1,5 @@
 {
+	"flashcardReviewBlock": "复习当前块的闪卡",
 	"flashcardCustomReview": "自定义复习",
 	"flashcardIncludeChildBlocks": "包含子块",
 	"flashcardIncludeChildDocuments": "包含子文档块",

@@ -89,10 +89,10 @@ const browserCases = async (workspaceModule: string, outlineModule: string, css:
     check.notEqual(getComputedStyle(ordinary).display, "none");
     check.notEqual(getComputedStyle(host.querySelector("input")).display, "none");
 
-    surface.innerHTML = '<div class="b3-dialog"><div class="card__block"></div></div>';
+    surface.innerHTML = '<div class="b3-dialog"><div data-moved-session><div class="card__block"></div></div></div>';
     siyuan.dialogs = [{element: surface}] as typeof siyuan.dialogs;
     const layout = document.querySelector<HTMLElement>(".layout__dockl");
-    controller = bindWorkspaceReviewOutline({} as never, surface, false, id => opened.push(id));
+    controller = bindWorkspaceReviewOutline({} as never, surface.querySelector("[data-moved-session]"), false, id => opened.push(id));
     controller.update("modal");
     await waitFrame();
     check.equal(host.querySelector(listSelector), null);

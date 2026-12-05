@@ -1001,10 +1001,12 @@ export const openFlashcardV2Presets = () => {
 };
 
 const openFlashcardV2ReviewSetSession = (app: App, reviewSetID: string, name: string,
-    defaultMode: "normal" | "reinforcement", query?: IFlashcardQueryAST, scope?: {label: string; query: IFlashcardQueryAST},
+    defaultMode: "normal" | "reinforcement", query?: IFlashcardQueryAST,
+    scope?: {name: string; label: string; query: IFlashcardQueryAST},
     custom = Boolean(scope)) => {
     openFlashcardV2ReviewConfig(custom ? window.siyuan.languages.flashcardCustomReview : name, defaultMode, options =>
-        openFlashcardV2ReviewSession(app, reviewSetID, name, {...options, query: options.query ?? query}), scope);
+        openFlashcardV2ReviewSession(app, reviewSetID, (options.query && scope?.name) || name,
+            {...options, query: options.query ?? query}), scope);
 };
 
 const flashcardV2SourceTypeLabels = () => {
@@ -3704,6 +3706,7 @@ export const openFlashcardV2BlockScope = (app: App, id: string, type: string, mo
         const query = flashcardManagementQuery({blockIDs});
         if (mode === "review") {
             openFlashcardV2ReviewSetSession(app, "", name, "normal", query, {
+                name: window.siyuan.languages.flashcardReviewBlock,
                 label: window.siyuan.languages.flashcardIncludeChildBlocks, query: flashcardManagementQuery({blockIDs: [id]}),
             });
         } else if (!window.siyuan.dialogs.some(item => item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD ||
@@ -3808,6 +3811,7 @@ export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review"
             const query = flashcardV2DocumentTreeQuery(id, data.notebook, data.path);
             if (mode === "review") {
                 openFlashcardV2ReviewSetSession(app, "", window.siyuan.languages.flashcardReviewDocumentTree, "normal", query, {
+                    name: window.siyuan.languages.flashcardReviewDocument,
                     label: window.siyuan.languages.flashcardIncludeChildDocuments, query: flashcardV2LocationQuery("rootID", id),
                 });
             } else if (mode === "statistics") {

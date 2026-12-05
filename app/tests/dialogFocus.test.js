@@ -285,7 +285,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
     const tick = () => new Promise(resolve => setTimeout(resolve, 40));
     const open = mobile ? render.createSessionSurface : render.createMovableSessionSurface;
     const surface = open({title: mobile ? undefined : "Review", mobileSheet: mobile ? {initiallyExpanded: true} : undefined,
-        ...sources.bounds, content: render.sessionContent(mobile, "Review"), disableAnimation: true});
+        ...sources.bounds, content: render.sessionContent(mobile, "Review", false), disableAnimation: true});
     const progress = counter.bindFlashcardV2ReviewCounter(surface.element, mobile, () => undefined);
     try {
         const modal = document.querySelector(".b3-dialog__container");
@@ -837,7 +837,7 @@ if (process.versions.electron && process.type === "browser") {
             const reviewSource = fs.readFileSync(path.join(__dirname, "../src/card/flashcardV2Session.ts"), "utf8");
             const reviewHeaderSource = [
                 reviewSource.slice(reviewSource.indexOf("const createSessionSurface ="), reviewSource.indexOf("let flashcardV2ReviewOpening")),
-                reviewSource.slice(reviewSource.indexOf("const sessionCompletionContent ="), reviewSource.indexOf("const renderFlashcardV2Card =")),
+                reviewSource.slice(reviewSource.indexOf("const sessionCompletionActions ="), reviewSource.indexOf("const renderFlashcardV2Card =")),
             ].join("\n");
             const layoutOptions = reviewSource.match(/positionId: Constants\.DIALOG_OPENCARD,\s*width: "([^"]+)",\s*height: "([^"]+)"/);
             assert.ok(layoutOptions);

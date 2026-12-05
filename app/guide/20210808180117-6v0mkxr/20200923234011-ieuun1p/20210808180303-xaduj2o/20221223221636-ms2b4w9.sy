@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261205153300"
+		"updated": "20261205223321"
 	},
 	"Children": [
 		{
@@ -2230,7 +2230,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-xuit9cg",
-				"updated": "20261205153300"
+				"updated": "20261205223321"
 			},
 			"Children": [
 				{
@@ -2284,7 +2284,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to clear the pending flag."
+					"Data": " to clear the pending flag. On desktop, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in New Tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the Pending edits dialog title bar to keep the list and its scroll position while you work in the editor."
 				}
 			]
 		},

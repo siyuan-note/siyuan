@@ -2156,23 +2156,26 @@ interface IFlashcardManagementDialog {
     batchOperation?: ReturnType<typeof createFlashcardV2Operation>;
     refreshBatch?: () => void;
     pendingEdits?: boolean;
+    pendingSourceScroll?: IFlashcardManagementScroll;
 }
 
-let pendingEditsReturn: {
-    reviewSetID: string;
+interface IFlashcardPendingEditsState {
     filters: IFlashcardManagementFilters;
     grouped: boolean;
     sort: IFlashcardManagementDialog["sort"];
     loadedPages: number;
     scroll: IFlashcardManagementScroll;
-};
+}
+
+let pendingEditsReturn: IFlashcardPendingEditsState & {reviewSetID: string};
 
 export interface IFlashcardManagementTabData {
     reviewSetID: string;
     name: string;
-    filterKey: string;
-    scope: IFlashcardManagementFilters;
+    filterKey?: string;
+    scope?: IFlashcardManagementFilters;
     layout?: "table" | "gallery";
+    pendingEdits?: true | IFlashcardPendingEditsState;
 }
 
 interface IFlashcardManagementMount {
@@ -2195,7 +2198,14 @@ const openFlashcardManagement = (reviewSetID: string, name: string, filterKey: s
 };
 
 export const mountFlashcardManagement = (data: IFlashcardManagementTabData, mount: IFlashcardManagementMount) => {
-    ensureFlashcardV2(() => openFlashcardManagement(data.reviewSetID, data.name, data.filterKey, data.scope, mount, data.layout));
+    ensureFlashcardV2(() => {
+        if (data.pendingEdits) {
+            openFlashcardPendingEditsView(data.reviewSetID, data.name, mount,
+                data.pendingEdits === true ? undefined : data.pendingEdits, data.layout);
+        } else {
+            openFlashcardManagement(data.reviewSetID, data.name, data.filterKey, data.scope, mount, data.layout);
+        }
+    });
 };
 
 const openFlashcardManagementTab = async (data: IFlashcardManagementTabData) => {
@@ -2456,7 +2466,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
                     containerClassName: "card__dashboard-dialog", mobileSheet: {initiallyExpanded: true},
                     content, beforeClose: () => { owner.view.close(); return true; },
                     destroyCallback: () => owner.view.close()});
-                if (owner.filterKey && !isMobile()) {
+                if ((owner.filterKey || owner.pendingEdits) && !isMobile()) {
                     const header = owner.dialog.element.querySelector(".b3-dialog__header");
                     header.classList.add("card__manage-dialog-title");
                     header.insertAdjacentHTML("afterend", `<button type="button" data-type="managementTab" class="block__icon block__icon--show ariaLabel card__manage-open-tab" aria-label="${escapeAttr(lang.openInNewTab)}">
@@ -2467,11 +2477,17 @@ ${escapeHtml(lang.more)}</button></li></ul>
             const listenerOptions = owner.view.bind();
             const list = dialog.element.querySelector<HTMLElement>(".card__v2-management-list");
             let openingPendingSource = false;
+            const capturePendingEdits = (cardID?: string): IFlashcardPendingEditsState => ({
+                filters, grouped, sort, loadedPages: owner.loadedPages, scroll: captureFlashcardManagementScroll(list, cardID),
+            });
             const openPendingSourceInEditor = async (card: IFlashcardSearchResult | undefined) => {
                 if (!owner.pendingEdits || !card?.card.editLater || !card.sourceBlockID ||
                     openingPendingSource || !isCurrent()) { return; }
                 openingPendingSource = true;
-                const scroll = captureFlashcardManagementScroll(list, card.card.id);
+                const resume = owner.mount ? undefined : capturePendingEdits(card.card.id);
+                if (owner.mount) {
+                    owner.pendingSourceScroll = captureFlashcardManagementScroll(list);
+                }
                 const app = window.siyuan.ws.app;
                 const action: TProtyleAction[] = [Constants.CB_GET_FOCUS, Constants.CB_GET_CONTEXT];
                 try {
@@ -2486,13 +2502,15 @@ ${escapeHtml(lang.more)}</button></li></ul>
                     /// #endif
                     if (!isCurrent() || dialog.element.dataset.dialogClosing === "true") { return; }
                     if (!opened) {
+                        owner.pendingSourceScroll = undefined;
                         showMessage(lang.flashcardLoadFailed);
                     } else if (!owner.mount) {
-                        pendingEditsReturn = {reviewSetID, filters, grouped, sort, loadedPages: owner.loadedPages, scroll};
+                        pendingEditsReturn = {reviewSetID, ...resume};
                         owner.view.close();
                         dialog.destroy();
                     }
                 } catch (error) {
+                    owner.pendingSourceScroll = undefined;
                     console.error("Opening the flashcard source failed", error);
                     if (isCurrent()) { showMessage(lang.flashcardLoadFailed); }
                 } finally {
@@ -2534,7 +2552,16 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 else if (!owner.collapsedSections.delete(key)) { owner.collapsedSections.add(key); }
                 updateSections();
             }, listenerOptions));
-            const sidebarObserver = new ResizeObserver(updateSections);
+            let listWasHidden = !list.clientHeight;
+            const sidebarObserver = new ResizeObserver(() => {
+                updateSections();
+                const hidden = !list.clientHeight;
+                if (listWasHidden && !hidden && owner.pendingSourceScroll) {
+                    owner.view.restoreScroll(list, owner.pendingSourceScroll);
+                    owner.pendingSourceScroll = undefined;
+                }
+                listWasHidden = hidden;
+            });
             sidebarObserver.observe(management);
             updateSections();
             listenerOptions.signal.addEventListener("abort", () => sidebarObserver.disconnect(), {once: true});
@@ -3135,7 +3162,15 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 const type = target.dataset.type;
                 if (type === "managementTab") {
-                    void openFlashcardManagementTab({reviewSetID, name, filterKey: owner.filterKey, scope: owner.scope, layout: owner.layout})
+                    const data: IFlashcardManagementTabData = {reviewSetID, name, layout: owner.layout};
+                    if (owner.pendingEdits) {
+                        data.name = lang.flashcardPendingEdits;
+                        data.pendingEdits = capturePendingEdits();
+                    } else {
+                        data.filterKey = owner.filterKey;
+                        data.scope = owner.scope;
+                    }
+                    void openFlashcardManagementTab(data)
                         .then(tab => {
                             if (tab && dialog.element.isConnected && !listenerOptions.signal.aborted) { dialog.destroy(); }
                         }).catch(error => console.error(error));
@@ -3725,17 +3760,22 @@ export const openFlashcardV2Management = () => {
     ensureFlashcardV2(() => openFlashcardManagement("", window.siyuan.languages.flashcardManageCards, "global"));
 };
 
+const openFlashcardPendingEditsView = (reviewSetID: string, name: string, mount?: IFlashcardManagementMount,
+    resume?: IFlashcardPendingEditsState, layout?: "table" | "gallery") => {
+    if (mount?.signal.aborted) { return; }
+    const view = new FlashcardV2ManagementView(resume?.scroll);
+    const sort = resume ? resume.sort : normalizeFlashcardManagementSort(window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.managementSort);
+    mount?.signal.addEventListener("abort", () => view.close(), {once: true});
+    openFlashcardV2ReviewSetCards(reviewSetID, name, 0, resume?.filters ?? {editLater: "true"}, undefined, resume?.grouped ?? false,
+        {view, mount, pendingEdits: true, sort, loadedPages: resume?.loadedPages, layout});
+};
+
 export const openFlashcardV2PendingEdits = (mount?: IFlashcardManagementMount) => {
     ensureFlashcardV2(() => {
         if (mount?.signal.aborted) { return; }
         const resume = pendingEditsReturn;
         pendingEditsReturn = undefined;
-        const view = new FlashcardV2ManagementView(resume?.scroll);
-        const sort = resume ? resume.sort : normalizeFlashcardManagementSort(window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.managementSort);
-        mount?.signal.addEventListener("abort", () => view.close(), {once: true});
-        openFlashcardV2ReviewSetCards(resume?.reviewSetID ?? "", window.siyuan.languages.flashcardManageCards,
-            0, resume?.filters ?? {editLater: "true"}, undefined, resume?.grouped ?? false,
-            {view, mount, pendingEdits: true, sort, loadedPages: resume?.loadedPages});
+        openFlashcardPendingEditsView(resume?.reviewSetID ?? "", window.siyuan.languages.flashcardManageCards, mount, resume);
     });
 };
 

@@ -72,6 +72,48 @@ test("pending edits restores the saved filters and scroll position once", () => 
     assert.equal((next[3] as {content?: string}).content, undefined);
 });
 
+test("a pending edits tab restores the transferred list and a saved tab starts with the pending filter", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const mountSource = source.slice(source.indexOf("export const mountFlashcardManagement ="),
+        source.indexOf("const openFlashcardManagementTab ="));
+    const viewSource = source.slice(source.indexOf("const openFlashcardPendingEditsView ="),
+        source.indexOf("export const openFlashcardV2PendingEdits ="));
+    const transfer = {
+        reviewSetID: "deck", name: "Pending edits", layout: "gallery",
+        pendingEdits: {filters: {editLater: "true", content: "draft"}, grouped: true, sort: {sortBy: "due", sortDescending: true},
+            loadedPages: 3, scroll: {top: 320, left: 95}},
+    };
+    const controller = new AbortController();
+    const mount = {signal: controller.signal};
+    const calls: unknown[][] = [];
+    runInNewContext(transpileModule(`${mountSource.replace("export const", "const")}\n${viewSource}
+        mountFlashcardManagement(transfer, mount);
+        mountFlashcardManagement({...transfer, pendingEdits: true}, mount);
+    `, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText, {
+        transfer, mount, FlashcardV2ManagementView, normalizeFlashcardManagementSort,
+        ensureFlashcardV2: (callback: () => void) => callback(),
+        window: {siyuan: {storage: {}}}, Constants: {LOCAL_FLASHCARD: "flashcard"},
+        openFlashcardV2ReviewSetCards: (...args: unknown[]) => calls.push(args),
+    });
+    const [transferred, restored] = calls;
+    assert.equal(transferred[0], "deck");
+    assert.equal(transferred[3], transfer.pendingEdits.filters);
+    assert.equal(transferred[5], true);
+    const owner = transferred[6] as {view: FlashcardV2ManagementView; loadedPages: number; layout: string; mount: unknown; sort: unknown};
+    assert.equal(owner.mount, mount);
+    assert.equal(owner.layout, "gallery");
+    assert.equal(owner.loadedPages, 3);
+    assert.equal(owner.sort, transfer.pendingEdits.sort);
+    const ui = surface();
+    owner.view.restore(ui.element);
+    assert.equal(ui.list.scrollTop, 320);
+    assert.equal((restored[3] as {editLater: string}).editLater, "true");
+    assert.equal(restored[5], false);
+    const current = owner.view.request();
+    controller.abort();
+    assert.equal(current(), false);
+});
+
 test("management starts ungrouped and saves explicit grouping choices without changing other layout state", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf("const openFlashcardV2ReviewSetCards =");
@@ -324,7 +366,7 @@ test("management exposes desktop actions and puts flag and tag settings beside t
             assert.doesNotMatch(html, /managementTab/);
         }
     }
-    assert.match(source, /if \(owner\.filterKey && !isMobile\(\)\)[\s\S]*?header\.insertAdjacentHTML\("afterend", [\s\S]*?data-type="managementTab"[^>]*aria-label="\$\{escapeAttr\(lang\.openInNewTab\)\}"[^>]*>\s*<svg/);
+    assert.match(source, /if \(\(owner\.filterKey \|\| owner\.pendingEdits\) && !isMobile\(\)\)[\s\S]*?header\.insertAdjacentHTML\("afterend", [\s\S]*?data-type="managementTab"[^>]*aria-label="\$\{escapeAttr\(lang\.openInNewTab\)\}"[^>]*>\s*<svg/);
     const aside = source.indexOf('<aside class="card__manage-sidebar">');
     const sidebar = source.slice(aside, source.indexOf("</aside>", aside));
     assert.deepEqual([...sidebar.matchAll(/\$\{section\("([^"]+)"/g)].map(match => match[1]), ["decks", "status", "flags", "tags"]);

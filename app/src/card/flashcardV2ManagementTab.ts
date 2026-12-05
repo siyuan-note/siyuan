@@ -5,10 +5,12 @@ import type {IFlashcardManagementTabData} from "./flashcardV2";
 
 export const newFlashcardManagementModel = (app: App, tab: Tab, data: IFlashcardManagementTabData) => {
     const controller = new AbortController();
+    // 筛选和滚动快照仅用于从弹窗转入页签。
+    const savedData = data?.pendingEdits ? {...data, pendingEdits: true} : data;
     return new Custom({
         app,
         tab,
-        data,
+        data: savedData,
         type: "siyuan-card-management",
         init() {
             const host = this.element as HTMLElement;
@@ -16,7 +18,7 @@ export const newFlashcardManagementModel = (app: App, tab: Tab, data: IFlashcard
             host.textContent = window.siyuan.languages.loading;
             void import("./flashcardV2").then(({mountFlashcardManagement}) => {
                 if (controller.signal.aborted) { return; }
-                mountFlashcardManagement(data?.filterKey && data.name ? data : {
+                mountFlashcardManagement((data?.filterKey || data?.pendingEdits) && data.name ? data : {
                     filterKey: "global", reviewSetID: "", name: window.siyuan.languages.flashcardManageCards, scope: {},
                 }, {
                     element: host,

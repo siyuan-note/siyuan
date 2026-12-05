@@ -8,7 +8,7 @@
 		"id": "20240530101000-ynpmvl7",
 		"title": "フラッシュカード",
 		"type": "doc",
-		"updated": "20261205153300"
+		"updated": "20261205223321"
 	},
 	"Children": [
 		{
@@ -2227,7 +2227,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-n9tx7la",
-				"updated": "20261205153300"
+				"updated": "20261205223321"
 			},
 			"Children": [
 				{
@@ -2272,7 +2272,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選ぶと、編集待ちの印が外れます。"
+					"Data": " を選ぶと、編集待ちの印が外れます。デスクトップでは、編集待ちダイアログのタイトルバーで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新しいタブで開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、カードソースを開いた後も、一覧タブに戻って元のスクロール位置から作業を続けられます。"
 				}
 			]
 		},

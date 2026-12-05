@@ -7,7 +7,7 @@
 		"id": "20221223215557-o6gfsoy",
 		"title": "闪卡",
 		"type": "doc",
-		"updated": "20261205153300"
+		"updated": "20261205223321"
 	},
 	"Children": [
 		{
@@ -2234,7 +2234,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-ighnp7z",
-				"updated": "20261205153300"
+				"updated": "20261205223321"
 			},
 			"Children": [
 				{
@@ -2288,7 +2288,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 清除待编辑标记。"
+					"Data": " 清除待编辑标记。桌面端可点击待编辑弹窗标题栏中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在新页签中打开"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，这样打开卡源块后，切回待编辑页签即可从原来的列表位置继续。"
 				}
 			]
 		},

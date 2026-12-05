@@ -7,7 +7,7 @@
 		"id": "20221223221501-mops33i",
 		"title": "閃卡",
 		"type": "doc",
-		"updated": "20261205153300"
+		"updated": "20261205223321"
 	},
 	"Children": [
 		{
@@ -2234,7 +2234,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-whd95pv",
-				"updated": "20261205153300"
+				"updated": "20261205223321"
 			},
 			"Children": [
 				{
@@ -2288,7 +2288,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 清除待編輯標記。"
+					"Data": " 清除待編輯標記。桌面端可點按待編輯彈窗標題列中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在新分頁中打開"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，這樣開啟卡片來源區塊後，切回待編輯分頁即可從原來的清單位置繼續。"
 				}
 			]
 		},

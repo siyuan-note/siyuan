@@ -18,9 +18,13 @@ const cardOffset = (list: HTMLElement, row: HTMLElement) => {
     return bounds.height ? offset * list.offsetHeight / bounds.height : offset;
 };
 
-export const captureFlashcardManagementScroll = (list: HTMLElement, cardID: string): IFlashcardManagementScroll => {
-    const row = getCardRow(list, cardID);
-    return {top: list.scrollTop, left: list.scrollLeft, anchor: row ? {cardID, top: cardOffset(list, row)} : undefined};
+export const captureFlashcardManagementScroll = (list: HTMLElement, cardID?: string): IFlashcardManagementScroll => {
+    const bounds = list.getBoundingClientRect();
+    const row = cardID ? getCardRow(list, cardID) : Array.from(list.querySelectorAll<HTMLElement>(".card__v2-managed-card")).find(item => {
+        const rect = item.getBoundingClientRect();
+        return rect.height > 0 && rect.bottom > bounds.top && rect.top < bounds.bottom;
+    });
+    return {top: list.scrollTop, left: list.scrollLeft, anchor: row ? {cardID: row.dataset.id, top: cardOffset(list, row)} : undefined};
 };
 
 export class FlashcardV2ManagementView {
@@ -115,7 +119,13 @@ export class FlashcardV2ManagementView {
                 target.setSelectionRange(...this.searchSelection);
             }
         }
-        const anchor = this.scrollAnchor;
+        this.restoreScroll(list, {top: this.scrollTop, left: this.scrollLeft, anchor: this.scrollAnchor});
+        this.scrollAnchor = undefined;
+        this.restoreFocus = false;
+    }
+
+    public restoreScroll(list: HTMLElement, scroll: IFlashcardManagementScroll) {
+        const anchor = scroll.anchor;
         const row = anchor ? getCardRow(list, anchor.cardID) : undefined;
         if (row) {
             const positionCard = () => {
@@ -138,10 +148,8 @@ export class FlashcardV2ManagementView {
             }
             signal?.addEventListener("abort", stopPositioning, {signal: interactions.signal, once: true});
         } else {
-            list.scrollTop = this.scrollTop;
+            list.scrollTop = scroll.top;
         }
-        list.scrollLeft = this.scrollLeft;
-        this.scrollAnchor = undefined;
-        this.restoreFocus = false;
+        list.scrollLeft = scroll.left;
     }
 }

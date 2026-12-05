@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Настраиваемое повторение",
+	"flashcardIncludeChildBlocks": "Включить дочерние блоки",
+	"flashcardIncludeChildDocuments": "Включить блоки дочерних документов",
+	"flashcardReinforceCurrentScope": "Закрепить текущий диапазон",
+	"flashcardReinforceInactiveTip": "Выберите приостановленные, отложенные или имеющие приостановленный приоритет карточки для закрепления",
 	"flashcardLearnAhead": "Учить досрочно",
 	"flashcardReinforcementTruncated": "Загружено первых ${loaded} карточек (всего ${total})",
 	"flashcardReinforcementRetry": "Карточка возвращена в очередь",

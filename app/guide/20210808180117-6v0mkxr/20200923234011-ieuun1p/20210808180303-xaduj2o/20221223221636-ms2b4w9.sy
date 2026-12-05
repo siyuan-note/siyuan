@@ -768,25 +768,34 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "To include subdocuments, choose "
+									"Data": "Choose "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Review cards in this document and its subdocuments"
+									"TextMarkTextContent": "Flashcards"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " from the document's "
+									"Data": "- "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Flashcard"
+									"TextMarkTextContent": "Custom review"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " menu"
+									"Data": " in a document menu to configure normal or reinforcement review. Clear "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Include blocks in child documents"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to review only this document"
 								}
 							]
 						}
@@ -860,16 +869,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Choose "
+									"Data": "Use "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Flashcard"
+									"TextMarkTextContent": "Flashcards"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
+									"Data": "- "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -878,7 +887,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " from the main menu to review due cards across the workspace"
+									"Data": " in the main menu to start a new review"
 								}
 							]
 						}
@@ -2311,7 +2320,101 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. Open Spaced Repetition from the main menu or its shortcut to continue an unfinished review in the current workspace or start a new round if none is available. On desktop, right-click the flashcard icon on the toolbar to review all cards, choose decks, or open cards marked Edit later. Use Preferred deck in the same menu to choose the deck started by a left-click. A left-click opens the deck picker when no preferred deck is available. To resume an interrupted review, choose Resume last review in the deck picker, toolbar menu, or card management. The workspace restores the previous queue and progress and checks whether each card is still available. Open in New Tab keeps card management or statistics open while you switch documents. In card management, the Open in New Tab icon is at the top right. Use Invalid on the toolbar to check for invalid flashcards and Conflict to review conflicts. On narrow screens, choose Detect invalid flashcards or Conflict under More. In card management, cards in closed notebooks may appear to have missing sources. Before removing a card, use Detect invalid flashcards. It lists closed notebooks separately and allows deletion only for confirmed missing sources. Use the settings buttons beside the Flags and Tags headings to rename flags or create, rename, and move flashcard tags."
+					"Data": "The main menu’s Flashcards section contains workspace-wide card management, decks, scheduling presets, statistics, and Anki package import. "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "From the main menu, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "- "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Spaced Repetition"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to open the preferred deck. The default desktop shortcut Alt+0 and the Flashcards item in the Ctrl+Tab list do the same. If the deck is unset or unavailable, review all cards. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Continue last review"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to resume an unfinished review."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " On desktop, right-click the flashcard icon on the toolbar to review all cards, choose decks, or open cards marked Edit later. Use Preferred deck in the same menu to choose the deck started by a left-click. A left-click opens the deck picker when no preferred deck is available. To resume an interrupted review, choose Resume last review in the deck picker, toolbar menu, or card management. The workspace restores the previous queue and progress and checks whether each card is still available. Open in New Tab keeps card management or statistics open while you switch documents. In card management, the Open in New Tab icon is at the top right. Use Invalid on the toolbar to check for invalid flashcards and Conflict to review conflicts. On narrow screens, choose Detect invalid flashcards or Conflict under More. In card management, cards in closed notebooks may appear to have missing sources. Before removing a card, use Detect invalid flashcards. It lists closed notebooks separately and allows deletion only for confirmed missing sources. Use the settings buttons beside the Flags and Tags headings to rename flags or create, rename, and move flashcard tags."
+				}
+			]
+		},
+		{
+			"ID": "20261205120156-67tmk5m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120156-67tmk5m",
+				"updated": "20261205120156"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On mobile, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "- "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Choose deck"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the main menu to review one deck or combine several. In a notebook menu, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Custom review"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " selects the review mode. For block review, clear "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include child blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to limit the scope. When normal review has no due cards but reinforcement is available, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reinforce this scope"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " keeps the same scope and review surface."
 				}
 			]
 		},

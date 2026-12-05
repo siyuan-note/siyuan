@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "사용자 지정 복습",
+	"flashcardIncludeChildBlocks": "하위 블록 포함",
+	"flashcardIncludeChildDocuments": "하위 문서의 블록 포함",
+	"flashcardReinforceCurrentScope": "이 범위 강화 복습",
+	"flashcardReinforceInactiveTip": "강화 복습에 포함할 중지된 카드, 숨긴 카드 또는 우선순위가 일시 중지된 카드를 선택하세요",
 	"flashcardLearnAhead": "지금 미리 학습",
 	"flashcardReinforcementTruncated": "처음 ${loaded}장의 카드를 불러왔습니다(총 ${total}장)",
 	"flashcardReinforcementRetry": "카드를 대기열에 다시 넣었습니다",

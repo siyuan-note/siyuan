@@ -21,7 +21,7 @@ test("scoped review options and statistics use the selected notebook or document
     const app = {};
     const calls: unknown[][] = [];
     runInNewContext(scope, {
-        exports, window: {siyuan: {languages: {flashcardReviewDocumentTree: "Document tree"}}},
+        exports, window: {siyuan: {languages: {flashcardReviewDocumentTree: "Document tree", flashcardIncludeChildDocuments: "Include children"}}},
         ensureFlashcardV2: (action: () => void) => action(),
         fetchPost: (_path: string, _payload: object, callback: (response: object) => void) =>
             callback({data: {notebook: "box", path: "/parent/doc.sy"}}),
@@ -33,9 +33,9 @@ test("scoped review options and statistics use the selected notebook or document
     exports.openFlashcardV2DocumentTree(app, "doc", "review");
     exports.openFlashcardV2DocumentTree(app, "doc", "statistics");
     const treeQuery = flashcardV2DocumentTreeQuery("doc", "box", "/parent/doc.sy");
-    assert.deepEqual(calls, [
-        [app, "", "Notebook", "normal", flashcardV2LocationQuery("notebookID", "box")],
-        [app, "", "Document tree", "normal", treeQuery],
+    assert.deepEqual(structuredClone(calls), [
+        [app, "", "Notebook", "normal", flashcardV2LocationQuery("notebookID", "box"), undefined, true],
+        [app, "", "Document tree", "normal", treeQuery, {label: "Include children", query: flashcardV2LocationQuery("rootID", "doc")}],
         ["", treeQuery],
     ]);
 });
@@ -53,7 +53,7 @@ test("block review shortcut starts normal review directly with the same scope as
     let pending: Promise<void>;
     let scopeAvailable = true;
     runInNewContext(scope, {
-        exports, window: {siyuan: {dialogs, languages: {flashcardReviewSubtree: "Block review"}}},
+        exports, window: {siyuan: {dialogs, languages: {flashcardReviewSubtree: "Block review", flashcardIncludeChildBlocks: "Include blocks"}}},
         Constants: {DIALOG_OPENCARD: "openCard"},
         ensureFlashcardV2: (action: () => Promise<void>) => { pending = action(); },
         getFlashcardV2BlockScope: async (id: string, type: string) => {
@@ -61,10 +61,7 @@ test("block review shortcut starts normal review directly with the same scope as
             assert.equal(type, "NodeHeading");
             return scopeAvailable ? blockIDs : undefined;
         },
-        flashcardManagementQuery: ({blockIDs: ids}: typeof query) => {
-            assert.equal(ids, blockIDs);
-            return query;
-        },
+        flashcardManagementQuery: ({blockIDs: ids}: typeof query) => ({blockIDs: ids}),
         openFlashcardV2ReviewSetSession: (...args: unknown[]) => calls.push(["menu", ...args]),
         openFlashcardV2ReviewSession: (...args: unknown[]) => calls.push(["direct", ...args.slice(0, 3), {...args[3] as object}]),
     });
@@ -79,9 +76,9 @@ test("block review shortcut starts normal review directly with the same scope as
     dialogs.length = 0;
     scopeAvailable = false;
     await open("directReview");
-    assert.deepEqual(calls, [
+    assert.deepEqual(structuredClone(calls), [
         ["direct", app, "", "Block review", {reviewMode: "normal", query}],
-        ["menu", app, "", "Block review", "normal", query],
+        ["menu", app, "", "Block review", "normal", query, {label: "Include blocks", query: {blockIDs: ["heading"]}}],
     ]);
 });
 

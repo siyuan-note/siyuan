@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Ôn tập tùy chỉnh",
+	"flashcardIncludeChildBlocks": "Bao gồm khối con",
+	"flashcardIncludeChildDocuments": "Bao gồm khối trong tài liệu con",
+	"flashcardReinforceCurrentScope": "Ôn tập củng cố phạm vi này",
+	"flashcardReinforceInactiveTip": "Chọn các thẻ bị tạm ngưng, bị ẩn hoặc có độ ưu tiên tạm dừng để đưa vào ôn tập củng cố",
 	"flashcardLearnAhead": "Học trước ngay",
 	"flashcardReinforcementTruncated": "Đã tải ${loaded} thẻ đầu tiên (tổng cộng ${total})",
 	"flashcardReinforcementRetry": "Đã đưa thẻ trở lại hàng đợi",

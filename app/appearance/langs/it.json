@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Ripasso personalizzato",
+	"flashcardIncludeChildBlocks": "Includi i blocchi figli",
+	"flashcardIncludeChildDocuments": "Includi i blocchi nei documenti figli",
+	"flashcardReinforceCurrentScope": "Rinforza questo ambito",
+	"flashcardReinforceInactiveTip": "Seleziona quali schede sospese, accantonate o con priorità in pausa includere nel ripasso di rinforzo",
 	"flashcardLearnAhead": "Studia ora in anticipo",
 	"flashcardReinforcementTruncated": "Caricate le prime ${loaded} schede (su ${total})",
 	"flashcardReinforcementRetry": "La scheda è tornata in coda",

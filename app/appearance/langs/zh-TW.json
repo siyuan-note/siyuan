@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "自訂複習",
+	"flashcardIncludeChildBlocks": "包含子區塊",
+	"flashcardIncludeChildDocuments": "包含子文件區塊",
+	"flashcardReinforceCurrentScope": "強化複習目前範圍",
+	"flashcardReinforceInactiveTip": "請勾選要納入強化複習的已暫停、已擱置或優先順序為暫停的卡片",
 	"flashcardLearnAhead": "立即提前學習",
 	"flashcardReinforcementTruncated": "本次載入前 ${loaded} 張（共 ${total} 張）",
 	"flashcardReinforcementRetry": "卡片已回到本輪佇列",

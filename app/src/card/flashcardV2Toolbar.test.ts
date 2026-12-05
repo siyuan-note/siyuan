@@ -9,6 +9,8 @@ const start = source.indexOf("let flashcardReviewPickerPending =");
 const end = source.indexOf("export const openFlashcardV2ReviewSets =", start);
 const compiled = transpileModule(source.slice(start, end).replaceAll("export const", "const") +
     "\n({openFlashcardV2ReviewPicker, openFlashcardV2ToolbarMenu});", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+type OpeningMode = "choose" | "preferredOrChoose" | "preferredOrAll";
+
 const tick = () => new Promise<void>(resolve => setImmediate(resolve));
 
 const launcher = (preferredReviewSetID?: string) => {
@@ -59,8 +61,8 @@ const launcher = (preferredReviewSetID?: string) => {
                 close = () => { this.element.isConnected = false; options.destroyCallback(); };
             }
         },
-    }) as {openFlashcardV2ReviewPicker: (app: object, usePreferred?: boolean) => void};
-    return {sessions, show: (preferred = true) => testState.openFlashcardV2ReviewPicker({}, preferred),
+    }) as {openFlashcardV2ReviewPicker: (app: object, mode?: OpeningMode) => void};
+    return {sessions, show: (mode: OpeningMode = "preferredOrChoose") => testState.openFlashcardV2ReviewPicker({}, mode),
         listCount: () => lists, dialogCount: () => dialogs, finishList: () => resolveList(), close: () => close()};
 };
 
@@ -74,7 +76,7 @@ test("toolbar opens a valid preferred deck using the deck's review mode", async 
 });
 
 test("unavailable or bypassed preference uses a single picker for concurrent clicks", async () => {
-    for (const [preferred, usePreferred] of [[undefined, true], ["missing", true], ["preferred", false]] as const) {
+    for (const [preferred, usePreferred] of [[undefined, "preferredOrChoose"], ["missing", "preferredOrChoose"], ["preferred", "choose"]] as const) {
         const h = launcher(preferred);
         h.show(usePreferred);
         h.show(usePreferred);
@@ -90,5 +92,18 @@ test("unavailable or bypassed preference uses a single picker for concurrent cli
         h.show(usePreferred);
         await tick();
         assert.equal(h.listCount(), 2);
+    }
+});
+
+test("global review uses a valid preferred deck and falls back to all cards without showing the picker", async () => {
+    for (const [preferred, expected] of [["preferred", ["preferred", "reinforcement"]],
+        [undefined, ["", "normal"]], ["missing", ["", "normal"]]] as const) {
+        const h = launcher(preferred);
+        h.show("preferredOrAll");
+        h.show("preferredOrAll");
+        await tick();
+        assert.deepEqual(h.sessions, [expected]);
+        assert.equal(h.listCount(), 0);
+        assert.equal(h.dialogCount(), 0);
     }
 });

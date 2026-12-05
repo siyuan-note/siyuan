@@ -42,8 +42,6 @@ import {
 import {setFold} from "../protyle/util/blockFold";
 import {openFlashcardV2ReviewSession} from "./flashcardV2Session";
 import {openFlashcardV2ReviewPicker} from "./flashcardV2";
-import {availableFlashcardV2ReviewResume, clearFlashcardV2ReviewResume} from "./flashcardV2Resume";
-import {isFlashcardV2Object} from "./flashcardV2Contract";
 import {flashcardV2LocationQuery} from "./flashcardV2Query";
 import {forEachPluginSubscriber} from "../plugin/EventBusCore";
 import {appendRemoteQuery} from "../util/hostCapabilities";
@@ -851,41 +849,6 @@ const hasOpenFlashcardDialog = () => window.siyuan.dialogs.some((item) =>
     item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD ||
     item.element.hasAttribute("data-flashcard-v2-review"));
 
-let checkingGlobalReview = false;
-const openGlobalFlashcardV2Review = async (app: App, openOnly: boolean) => {
-    const canOpen = () => !window.siyuan.config.readonly && (!openOnly || !hasOpenFlashcardDialog());
-    if (checkingGlobalReview || !canOpen()) { return; }
-    const start = () => openFlashcardV2ReviewSession(app, "", window.siyuan.languages.riffCard, {reviewMode: "normal"});
-    const saved = availableFlashcardV2ReviewResume();
-    if (!saved) {
-        start();
-        return;
-    }
-
-    checkingGlobalReview = true;
-    try {
-        const {code, data} = await fetchSyncPost("/api/flashcard/getEntity", {entityType: "studySession", entityID: saved.sessionID});
-        const current = availableFlashcardV2ReviewResume();
-        if (code !== 0 || !canOpen() || current?.sessionID !== saved.sessionID) { return; }
-        const revision = data?.revision;
-        const payload = revision?.payload;
-        const status = isFlashcardV2Object(payload) ? payload.status : undefined;
-        if (data?.found === false || revision?.deleted || status === "completed" || status === "abandoned") {
-            clearFlashcardV2ReviewResume(saved.sessionID);
-            start();
-        } else if (data?.found === true && status === "active") {
-            openFlashcardV2ReviewSession(app, current.reviewSetID, current.name, {...current.options, resumeSessionID: current.sessionID});
-        } else {
-            showMessage(window.siyuan.languages.flashcardLoadFailed);
-        }
-    } catch (error) {
-        console.error("Checking flashcard review progress failed", error);
-        showMessage(window.siyuan.languages.flashcardLoadFailed);
-    } finally {
-        checkingGlobalReview = false;
-    }
-};
-
 export const openCard = (app: App, selectReviewSet = false, openOnly = false) => {
     if (window.siyuan.config.readonly) {
         return;
@@ -900,10 +863,8 @@ export const openCard = (app: App, selectReviewSet = false, openOnly = false) =>
             });
             return;
         }
-        if (selectReviewSet) {
-            openFlashcardV2ReviewPicker(app, true);
-        } else {
-            void openGlobalFlashcardV2Review(app, openOnly);
+        if (!window.siyuan.config.readonly && (!openOnly || !hasOpenFlashcardDialog())) {
+            openFlashcardV2ReviewPicker(app, selectReviewSet ? "preferredOrChoose" : "preferredOrAll");
         }
     });
 };
@@ -922,7 +883,7 @@ export const openCardByScope = (app: App, cardType: "doc" | "notebook", id: stri
             });
             return;
         }
-        openFlashcardV2ReviewSession(app, "", cardType === "doc" ? window.siyuan.languages.riffCard : title, {
+        openFlashcardV2ReviewSession(app, "", title || window.siyuan.languages.riffCard, {
             reviewMode: "normal",
             query: flashcardV2LocationQuery(cardType === "doc" ? "rootID" : "notebookID", id),
         });

@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "कस्टम समीक्षा",
+	"flashcardIncludeChildBlocks": "चाइल्ड ब्लॉक शामिल करें",
+	"flashcardIncludeChildDocuments": "चाइल्ड दस्तावेज़ों के ब्लॉक शामिल करें",
+	"flashcardReinforceCurrentScope": "इस दायरे का सुदृढ़ीकरण करें",
+	"flashcardReinforceInactiveTip": "चुनें कि सुदृढ़ीकरण समीक्षा में कौन-से निलंबित, छिपाए गए या रोकी गई प्राथमिकता वाले कार्ड शामिल करें",
 	"flashcardLearnAhead": "अभी समय से पहले पढ़ें",
 	"flashcardReinforcementTruncated": "पहले ${loaded} कार्ड लोड किए गए (कुल ${total})",
 	"flashcardReinforcementRetry": "कार्ड वापस कतार में आ गया",

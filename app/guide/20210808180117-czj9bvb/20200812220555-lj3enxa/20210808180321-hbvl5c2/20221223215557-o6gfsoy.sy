@@ -772,7 +772,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "需要包括子文档时，在文档的 "
+									"Data": "在文档菜单选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -781,12 +781,25 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 菜单选择 "
+									"Data": "- "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复习当前文档及子文档的闪卡"
+									"TextMarkTextContent": "自定义复习"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 来配置正常或强化复习。取消勾选 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "包含子文档块"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 后仅复习当前文档"
 								}
 							]
 						}
@@ -869,7 +882,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
+									"Data": "- "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -878,7 +891,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，复习工作空间中到期的卡片"
+									"Data": " 来开启新一轮复习"
 								}
 							]
 						}
@@ -2311,7 +2324,101 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "主菜单的「闪卡」提供全局闪卡管理、卡包管理、排期预设、闪卡统计和 Anki 卡包导入。从主菜单或快捷键打开「间隔重复」时，当前工作空间有未完成的复习就继续上一轮，否则开始新一轮。在桌面端，右键点击顶栏的闪卡图标，可进行「全部复习」「选择卡包」或打开「待编辑」。在同一菜单的「首选卡包」中设定一个卡包，之后左键点击图标即可直接复习。没有可用的首选卡包时，左键打开卡包选择器。关闭尚未完成的复习后，可从卡包选择器、顶栏右键菜单或管理闪卡点击「继续上次复习」。当前工作空间会恢复上一轮的队列和进度，并重新检查卡片是否可复习。可选择「在新页签中打开」，切换文档时仍保留管理闪卡或闪卡统计。闪卡管理窗口右上角是「在新页签中打开」图标。可在工具栏点击「无效」检测无效闪卡，或点击「冲突」查看冲突。窄屏下，「检测无效闪卡」和「冲突」位于「更多」菜单中。关闭笔记本后，其中的闪卡可能显示为「来源缺失卡片」。删除前可用「检测无效闪卡」核实。检测结果会区分「笔记本已关闭」和「必需块已缺失」，只允许删除已确认缺失的卡源。点击侧栏旗标或标签标题右侧的设置按钮，可修改旗标名称，或新建、重命名和移动闪卡标签。"
+					"Data": "主菜单的「闪卡」提供全局闪卡管理、卡包管理、排期预设、闪卡统计和 Anki 卡包导入。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "从主菜单选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "- "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "间隔重复"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，优先复习首选卡包。桌面端默认快捷键 Alt+0 和 Ctrl+Tab 切换列表中的「闪卡」使用相同规则。首选卡包未设置或不可用时复习全库。选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "继续上次复习"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可恢复未完成的复习。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "在桌面端，右键点击顶栏的闪卡图标，可进行「全部复习」「选择卡包」或打开「待编辑」。在同一菜单的「首选卡包」中设定一个卡包，之后左键点击图标即可直接复习。没有可用的首选卡包时，左键打开卡包选择器。关闭尚未完成的复习后，可从卡包选择器、顶栏右键菜单或管理闪卡点击「继续上次复习」。当前工作空间会恢复上一轮的队列和进度，并重新检查卡片是否可复习。可选择「在新页签中打开」，切换文档时仍保留管理闪卡或闪卡统计。闪卡管理窗口右上角是「在新页签中打开」图标。可在工具栏点击「无效」检测无效闪卡，或点击「冲突」查看冲突。窄屏下，「检测无效闪卡」和「冲突」位于「更多」菜单中。关闭笔记本后，其中的闪卡可能显示为「来源缺失卡片」。删除前可用「检测无效闪卡」核实。检测结果会区分「笔记本已关闭」和「必需块已缺失」，只允许删除已确认缺失的卡源。点击侧栏旗标或标签标题右侧的设置按钮，可修改旗标名称，或新建、重命名和移动闪卡标签。"
+				}
+			]
+		},
+		{
+			"ID": "20261205120156-0z7f2ed",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120156-0z7f2ed",
+				"updated": "20261205120156"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移动端可从主菜单选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "- "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "选择卡包"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，复习单个卡包或合并复习多个卡包。笔记本菜单中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自定义复习"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可选择复习模式。复习块时，取消勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含子块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可缩小范围。正常复习无到期卡但当前范围可强化时，可通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "强化复习当前范围"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 在当前界面沿用同一范围继续。"
 				}
 			]
 		},

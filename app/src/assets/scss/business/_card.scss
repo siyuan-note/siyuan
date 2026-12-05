@@ -1728,6 +1728,28 @@
     }
   }
 
+  &__v2-picker-dialog.b3-dialog__container {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+  }
+
+  &__v2-review-picker {
+    height: auto;
+
+    > .card__v2-panel-list {
+      max-height: 35vh;
+      max-height: 35dvh;
+      flex-shrink: 0;
+    }
+  }
+
+  &__v2-picker-resume {
+    max-width: 40%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   &__v2-picker-row {
     display: flex;
     align-items: center;
@@ -1749,10 +1771,16 @@
     gap: 8px;
     padding-top: 12px;
     border-top: 1px solid var(--b3-border-color);
+    word-break: normal;
+    overflow-wrap: anywhere;
 
     > label {
       align-items: center;
       gap: 8px;
+    }
+
+    > .b3-label {
+      padding-inline: 0;
     }
   }
 

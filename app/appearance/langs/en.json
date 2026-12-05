@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Custom review",
+	"flashcardIncludeChildBlocks": "Include child blocks",
+	"flashcardIncludeChildDocuments": "Include blocks in child documents",
+	"flashcardReinforceCurrentScope": "Reinforce this scope",
+	"flashcardReinforceInactiveTip": "Select which suspended, buried or paused cards to include in reinforcement review",
 	"flashcardLearnAhead": "Study ahead now",
 	"flashcardReinforcementTruncated": "Loaded the first ${loaded} cards (${total} total)",
 	"flashcardReinforcementRetry": "Card returned to the queue",

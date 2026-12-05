@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Powtórka niestandardowa",
+	"flashcardIncludeChildBlocks": "Uwzględnij bloki podrzędne",
+	"flashcardIncludeChildDocuments": "Uwzględnij bloki w dokumentach podrzędnych",
+	"flashcardReinforceCurrentScope": "Utrwal ten zakres",
+	"flashcardReinforceInactiveTip": "Wybierz zawieszone, odłożone lub wstrzymane priorytetem fiszki do powtórki utrwalającej",
 	"flashcardLearnAhead": "Ucz się wcześniej",
 	"flashcardReinforcementTruncated": "Wczytano pierwsze ${loaded} kart (z ${total})",
 	"flashcardReinforcementRetry": "Karta wróciła do kolejki",

@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Vlastné opakovanie",
+	"flashcardIncludeChildBlocks": "Zahrnúť podradené bloky",
+	"flashcardIncludeChildDocuments": "Zahrnúť bloky v podradených dokumentoch",
+	"flashcardReinforceCurrentScope": "Upevniť tento rozsah",
+	"flashcardReinforceInactiveTip": "Vyberte pozastavené, odložené alebo prioritou pozastavené kartičky na upevňovacie opakovanie",
 	"flashcardLearnAhead": "Učiť sa v predstihu",
 	"flashcardReinforcementTruncated": "Načítaných prvých ${loaded} kariet (z ${total})",
 	"flashcardReinforcementRetry": "Karta sa vrátila do poradia",

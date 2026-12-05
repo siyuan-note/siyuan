@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Özel tekrar",
+	"flashcardIncludeChildBlocks": "Alt blokları dahil et",
+	"flashcardIncludeChildDocuments": "Alt belgelerdeki blokları dahil et",
+	"flashcardReinforceCurrentScope": "Bu kapsamı pekiştir",
+	"flashcardReinforceInactiveTip": "Pekiştirme tekrarına dahil edilecek askıya alınmış, ertelenmiş veya önceliği duraklatılmış kartları seçin",
 	"flashcardLearnAhead": "Şimdi erkenden çalış",
 	"flashcardReinforcementTruncated": "İlk ${loaded} kart yüklendi (toplam ${total})",
 	"flashcardReinforcementRetry": "Kart kuyruğa geri alındı",

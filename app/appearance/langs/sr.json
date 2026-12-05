@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Прилагођено понављање",
+	"flashcardIncludeChildBlocks": "Укључи подређене блокове",
+	"flashcardIncludeChildDocuments": "Укључи блокове у подређеним документима",
+	"flashcardReinforceCurrentScope": "Утврди овај опсег",
+	"flashcardReinforceInactiveTip": "Изаберите суспендоване, одложене или картице са паузираним приоритетом за утврђивање",
 	"flashcardLearnAhead": "Учи сада пре рока",
 	"flashcardReinforcementTruncated": "Учитано је првих ${loaded} картица (од ${total})",
 	"flashcardReinforcementRetry": "Картица је враћена у ред",

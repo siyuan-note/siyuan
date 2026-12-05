@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "مراجعة مخصصة",
+	"flashcardIncludeChildBlocks": "تضمين الكتل الفرعية",
+	"flashcardIncludeChildDocuments": "تضمين كتل المستندات الفرعية",
+	"flashcardReinforceCurrentScope": "مراجعة تعزيزية لهذا النطاق",
+	"flashcardReinforceInactiveTip": "حدد البطاقات المعلقة أو المدفونة أو ذات الأولوية الموقوفة لتضمينها في المراجعة التعزيزية",
 	"flashcardLearnAhead": "ادرس مبكرًا الآن",
 	"flashcardReinforcementTruncated": "حُمّلت أول ${loaded} بطاقة (من أصل ${total})",
 	"flashcardReinforcementRetry": "عادت البطاقة إلى قائمة المراجعة",

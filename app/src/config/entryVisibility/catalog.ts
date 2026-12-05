@@ -156,7 +156,7 @@ const flashcardCreationEntry = (simple = true) => node("addToDeck", lang("config
 ]);
 
 const flashcardDocumentScopeEntries = () => [
-    node("flashcardReviewDocumentTree", lang("flashcardReviewDocumentTree"), false),
+    node("flashcardReviewDocumentTree", lang("flashcardCustomReview"), false),
     node("flashcardManageDocumentTree", lang("flashcardManageDocumentTree"), false),
     node("flashcardStatisticsDocumentTree", lang("flashcardStatisticsDocumentTree"), false),
     node("flashcardScopeSettings", lang("flashcardDocumentSettings"), false),
@@ -792,6 +792,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
         sortable: false,
         children: [node("riffCard", lang("riffCard"), true, [
             node("spaceRepetition", lang("spaceRepetition")),
+            node("resumeReview", lang("flashcardResumePreviousReview")),
             node("manage", lang("flashcardManageCards")),
             node("reviewSets", lang("flashcardManageDecks")),
             node("presets", lang("flashcardPreset")),
@@ -823,7 +824,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("sort", lang("sort"), true, sortChildren("sortByFiletree")),
             node("riffCard", lang("riffCard"), false, [
                 node("spaceRepetition", lang("flashcardReviewNotebook")),
-                node("flashcardSessionMode", lang("flashcardSessionMode"), false),
+                node("flashcardSessionMode", lang("flashcardCustomReview"), false),
                 node("manage", lang("flashcardManageNotebook")),
                 node("statistics", lang("flashcardStatistics"), false),
                 node("flashcardScopeSettings", lang("flashcardNotebookSettings"), false),

@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Aangepaste herhaling",
+	"flashcardIncludeChildBlocks": "Onderliggende blokken opnemen",
+	"flashcardIncludeChildDocuments": "Blokken in onderliggende documenten opnemen",
+	"flashcardReinforceCurrentScope": "Dit bereik versterken",
+	"flashcardReinforceInactiveTip": "Selecteer welke opgeschorte, uitgestelde of op pauze gezette kaarten je wilt opnemen in de versterkingsherhaling",
 	"flashcardLearnAhead": "Nu vooruit leren",
 	"flashcardReinforcementTruncated": "De eerste ${loaded} kaarten geladen (van ${total})",
 	"flashcardReinforcementRetry": "De kaart staat weer in de wachtrij",

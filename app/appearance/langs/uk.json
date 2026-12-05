@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Власне повторення",
+	"flashcardIncludeChildBlocks": "Включити дочірні блоки",
+	"flashcardIncludeChildDocuments": "Включити блоки дочірніх документів",
+	"flashcardReinforceCurrentScope": "Закріпити поточну область",
+	"flashcardReinforceInactiveTip": "Виберіть призупинені, відкладені або з призупиненим пріоритетом картки для закріплення",
 	"flashcardLearnAhead": "Вчити достроково",
 	"flashcardReinforcementTruncated": "Завантажено перші ${loaded} карток (усього ${total})",
 	"flashcardReinforcementRetry": "Картку повернуто в чергу",

@@ -77,6 +77,8 @@ import {
     snapshotFlashcardV2AnswerResult
 } from "./flashcardV2Plugin";
 import type {IFlashcardQueryAST} from "./flashcardV2Query";
+import {openFlashcardV2ReviewConfig} from "./flashcardV2ReviewConfig";
+import {flashcardV2ReinforcementAvailability} from "./flashcardV2ReinforceScope";
 import {
     canUseFlashcardV2ReviewActions,
     getFlashcardV2ReviewShortcutAction,
@@ -285,12 +287,17 @@ interface IFlashcardSessionSurface {
     dispose: (callback?: () => void) => void;
     mount?: IFlashcardSessionMount;
     move?: (mount?: IFlashcardSessionMount) => boolean;
+    dialogMount?: IFlashcardSessionMount;
     registerEditor?: (editor: Protyle) => (() => void) | undefined;
 }
 
 export interface IFlashcardSessionMount {
     element: HTMLElement;
     embedded?: boolean;
+    dialog?: {
+        mobile: boolean;
+        prepareReview: (options: ConstructorParameters<typeof AdaptiveDialog>[0]) => void;
+    };
     signal: AbortSignal;
     close: () => void;
     registerEditor?: (editor: Protyle) => () => void;
@@ -303,19 +310,46 @@ const registerDialogEditor = (dialog: Dialog, editor: Protyle) => {
 };
 
 const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDialog>[0],
-    mount?: IFlashcardSessionMount): IFlashcardSessionSurface => {
+    mount?: IFlashcardSessionMount, reusable = false): IFlashcardSessionSurface => {
     if (!mount) {
         let disposed: (() => void) | undefined;
         const Surface = options.mobileSheet ? AdaptiveDialog : Dialog;
-        const dialog = new Surface({...options, destroyCallback: (value) => {
-            options.destroyCallback?.(value);
-            // 等待对话框从全局列表移除，再打开下一轮练习。
-            if (disposed) {
-                queueMicrotask(disposed);
-            }
-        }});
-        return {element: dialog.element, destroy: () => dialog.destroy(),
-            registerEditor: editor => registerDialogEditor(dialog, editor), dispose: (callback) => {
+        const controller = reusable ? new AbortController() : undefined;
+        let reviewOptions: typeof options;
+        const dialog = new Surface({...options,
+            beforeClose: reusable ? () => reviewOptions?.beforeClose?.() !== false : options.beforeClose,
+            mobileSheet: reusable && options.mobileSheet ? {...options.mobileSheet,
+                beforeClose: reason => reviewOptions?.mobileSheet?.beforeClose?.(reason) ?? true,
+            } : options.mobileSheet,
+            destroyCallback: (value) => {
+                controller?.abort();
+                options.destroyCallback?.(value);
+                // 等待对话框从全局列表移除，再打开下一轮练习。
+                if (disposed) {
+                    queueMicrotask(disposed);
+                }
+            },
+        });
+        const registerEditor = (editor: Protyle) => registerDialogEditor(dialog, editor);
+        const dialogMount: IFlashcardSessionMount = controller && {
+            element: dialog.element.querySelector(".b3-dialog__body"),
+            signal: controller.signal,
+            close: () => dialog.destroy(),
+            registerEditor,
+            dialog: {
+                mobile: Boolean(options.mobileSheet),
+                prepareReview: next => {
+                    reviewOptions = next;
+                    if (!options.mobileSheet) {
+                        const container = dialog.element.querySelector<HTMLElement>(".b3-dialog__container");
+                        container.style.width = next.width;
+                        container.style.height = next.height;
+                    }
+                },
+            },
+        };
+        return {element: dialog.element, destroy: () => dialog.destroy(), dialogMount,
+            registerEditor, dispose: (callback) => {
             disposed = callback;
             dialog.destroy();
         }};
@@ -325,6 +359,7 @@ const createSessionSurface = (options: ConstructorParameters<typeof AdaptiveDial
     element.style.minHeight = "0";
     element.innerHTML = options.content;
     mount.element.replaceChildren(element);
+    mount.dialog?.prepareReview(options);
     const dispose = () => {
         mount.signal.removeEventListener("abort", dispose);
         options.destroyCallback?.();
@@ -366,6 +401,7 @@ const createMovableSessionSurface = (options: ConstructorParameters<typeof Dialo
         title.classList.toggle("resize__move", !mount);
         if (mount) {
             mount.element.replaceChildren(element);
+            mount.dialog?.prepareReview(options);
             mount.signal.addEventListener("abort", onClose, {once: true});
             host = {close: mount.close, detach: () => target.signal.removeEventListener("abort", onClose),
                 registerEditor: mount.registerEditor};
@@ -1451,7 +1487,7 @@ export const openFlashcardV2SourceEditor = (app: App, blockID: string, callback:
 
 export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name: string,
     options: IFlashcardV2ReviewSessionOptions = {reviewMode: "normal"}, mount?: IFlashcardSessionMount,
-    onTabOpened?: () => void, transfer?: IFlashcardV2SessionTransfer) => {
+    onTabOpened?: () => void, transfer?: IFlashcardV2SessionTransfer, onOpenFailed?: () => void) => {
     if (mount?.signal.aborted) {
         return;
     }
@@ -1477,7 +1513,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
     if (!mount) {
         flashcardV2ReviewOpening = true;
     }
-    const mobile = (!mount || mount.embedded) && isMobile();
+    const mobile = mount?.dialog?.mobile ?? ((!mount || mount.embedded) && isMobile());
     const reinforcement = options.reviewMode === "reinforcement";
     const mobileSheet = mobile ? {initiallyExpanded: true} : undefined;
     const releaseOpening = () => {
@@ -1533,14 +1569,48 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     if (mount?.signal.aborted) {
                         return;
                     }
+                    const completionProbe = new AbortController();
                     const completionDialog = createSessionSurface({
-                        title: mobile ? flashcardSessionTitle(name) : name,
+                        title: mobile ? flashcardSessionTitle(name) : escapeHtml(name),
                         mobileSheet,
                         width: "520px",
                         content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode)}</div>`,
-                    }, mount);
+                        destroyCallback: () => completionProbe.abort(),
+                    }, mount, true);
                     completionDialog.element.setAttribute("data-flashcard-v2-review", "");
                     updatePendingEditCount(completionDialog.element);
+                    if (!reinforcement && !window.siyuan.config.readonly) {
+                        const currentMount = mount ?? completionDialog.dialogMount;
+                        void flashcardV2ReinforcementAvailability(reviewSetID, options, completionProbe.signal).then(availability => {
+                            if (!availability || completionProbe.signal.aborted) { return; }
+                            const actions = completionDialog.element.querySelector(".card__v2-completion-actions");
+                            const button = document.createElement("button");
+                            button.type = "button";
+                            button.dataset.type = "reinforce-scope";
+                            button.className = "b3-button b3-button--outline b3-button--wrap";
+                            button.textContent = window.siyuan.languages.flashcardReinforceCurrentScope;
+                            actions.prepend(button);
+                            if (availability === "inactive") {
+                                const tip = document.createElement("span");
+                                tip.className = "ft__on-surface card__v2-completion-tip";
+                                tip.textContent = window.siyuan.languages.flashcardReinforceInactiveTip;
+                                actions.before(tip);
+                            }
+                            button.addEventListener("click", () => {
+                                if (window.siyuan.config.readonly) { return; }
+                                openFlashcardV2ReviewConfig(window.siyuan.languages.flashcardReinforceCurrentScope,
+                                    "reinforcement", settings => {
+                                        if (currentMount.signal.aborted || window.siyuan.config.readonly) { return; }
+                                        button.disabled = true;
+                                        openFlashcardV2ReviewSession(app, reviewSetID, name, {
+                                            ...options, ...settings, resumeSessionID: undefined,
+                                        }, currentMount, undefined, undefined, () => { button.disabled = false; });
+                                    }, undefined, true);
+                            });
+                        }).catch(error => {
+                            if (!completionProbe.signal.aborted) { console.error("Checking flashcard scope failed", error); }
+                        });
+                    }
                     completionDialog.element.querySelector('[data-type="finish"]').addEventListener("click", () =>
                         completionDialog.destroy());
                     completionDialog.element.querySelector('[data-type="pending-edits"]').addEventListener("click", () => {
@@ -3141,6 +3211,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
         }).then(() => {
             if (!queueLoaded) {
                 releaseOpening();
+                onOpenFailed?.();
                 if (resume) {
                     resumeReservation?.();
                     mount?.close();
@@ -3199,6 +3270,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
     }, onSessionReady).then(() => {
         if (!sessionStarted) {
             releaseOpening();
+            onOpenFailed?.();
             if (mount?.embedded) { mount.close(); }
         }
     });

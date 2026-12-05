@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "การทบทวนแบบกำหนดเอง",
+	"flashcardIncludeChildBlocks": "รวมบล็อกย่อย",
+	"flashcardIncludeChildDocuments": "รวมบล็อกในเอกสารย่อย",
+	"flashcardReinforceCurrentScope": "ทบทวนเสริมในขอบเขตนี้",
+	"flashcardReinforceInactiveTip": "เลือกการ์ดที่ถูกระงับ ถูกพักไว้ หรือมีลำดับความสำคัญที่หยุดชั่วคราวเพื่อรวมในการทบทวนเสริม",
 	"flashcardLearnAhead": "เรียนล่วงหน้าตอนนี้",
 	"flashcardReinforcementTruncated": "โหลด ${loaded} การ์ดแรก (จากทั้งหมด ${total})",
 	"flashcardReinforcementRetry": "นำการ์ดกลับเข้าคิวแล้ว",

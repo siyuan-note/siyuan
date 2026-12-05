@@ -127,7 +127,7 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
                 closePanel();
                 toggleMenu({
                     toggle: false,
-                    build: menu => flashcardMenuActions.forEach(action => menu.addItem({
+                    build: menu => flashcardMenuActions.filter(action => !action.hidden?.()).forEach(action => menu.addItem({
                         icon: action.icon, label: window.siyuan.languages[action.label], click: () => action.run(app),
                     })),
                     show: menu => menu.fullscreen("bottom"),
@@ -139,7 +139,7 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
             icon: action.icon,
             label: lang(action.label),
             searchOnly: true,
-            hidden: isReadonly,
+            hidden: () => isReadonly() || Boolean(action.hidden?.()),
             click(app: App) {
                 closePanel();
                 action.run(app);

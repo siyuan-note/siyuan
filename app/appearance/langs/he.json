@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "חזרה מותאמת אישית",
+	"flashcardIncludeChildBlocks": "הכללת בלוקי משנה",
+	"flashcardIncludeChildDocuments": "הכללת בלוקים במסמכי משנה",
+	"flashcardReinforceCurrentScope": "חזרת חיזוק לטווח זה",
+	"flashcardReinforceInactiveTip": "בחרו אילו כרטיסים מושהים, דחויים או בעלי עדיפות מושהית לכלול בחזרת החיזוק",
 	"flashcardLearnAhead": "ללמוד עכשיו לפני המועד",
 	"flashcardReinforcementTruncated": "נטענו ${loaded} הכרטיסים הראשונים (מתוך ${total})",
 	"flashcardReinforcementRetry": "הכרטיס חזר לתור",

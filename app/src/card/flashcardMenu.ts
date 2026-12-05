@@ -4,12 +4,20 @@ import {
     openFlashcardV2AnkiPreview,
     openFlashcardV2Management,
     openFlashcardV2Presets,
+    openFlashcardV2ReviewPicker,
     openFlashcardV2ReviewSets,
+    resumePreviousFlashcardReview,
     openFlashcardV2Statistics,
 } from "./flashcardV2";
 
-export const flashcardMenuActions: {id: string; label: string; icon: string; run: (app: App) => void}[] = [
+import {availableFlashcardV2ReviewResume} from "./flashcardV2Resume";
+
+export const flashcardMenuActions: {id: string; label: string; icon: string; run: (app: App) => void;
+    mobileOnly?: boolean; hidden?: () => boolean}[] = [
     {id: "spaceRepetition", label: "spaceRepetition", icon: "iconPlayOutline", run: app => openCard(app)},
+    {id: "resumeReview", label: "flashcardResumePreviousReview", icon: "iconPlay",
+        run: app => resumePreviousFlashcardReview(app), hidden: () => !availableFlashcardV2ReviewResume()},
+    {id: "chooseDeck", label: "flashcardChooseDeck", icon: "iconList", run: app => openFlashcardV2ReviewPicker(app), mobileOnly: true},
     {id: "manage", label: "flashcardManageCards", icon: "iconList", run: () => openFlashcardV2Management()},
     {id: "reviewSets", label: "flashcardManageDecks", icon: "iconDatabase", run: app => openFlashcardV2ReviewSets(app)},
     {id: "presets", label: "flashcardPreset", icon: "iconSettings", run: () => openFlashcardV2Presets()},

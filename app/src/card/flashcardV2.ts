@@ -14,6 +14,7 @@ import {
     isFlashcardV2ImageRegion,
     type IFlashcardV2ImageRegion,
 } from "./flashcardV2ImageRegion";
+import {openFlashcardV2ReviewConfig} from "./flashcardV2ReviewConfig";
 import {bindFlashcardV2ReviewOptions, flashcardV2ReviewOptionsHTML, flashcardV2StudyOrderHTML} from "./flashcardV2ReviewOptions";
 import {bindFlashcardV2Pinch} from "./flashcardV2ImageViewport";
 import {openFlashcardImageExplanationSearch, readFlashcardImageExplanationSummary} from "./flashcardV2ImageControls";
@@ -1000,30 +1001,10 @@ export const openFlashcardV2Presets = () => {
 };
 
 const openFlashcardV2ReviewSetSession = (app: App, reviewSetID: string, name: string,
-    defaultMode: "normal" | "reinforcement", query?: IFlashcardQueryAST) => {
-    const dialog = new Dialog({
-        title: name,
-        width: isMobile() ? "92vw" : "480px",
-        content: `<div class="b3-dialog__content card__v2-form">
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionMode}</div>
-<select data-type="reviewMode" class="b3-select fn__block"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
-<div data-type="modeTip" class="ft__on-surface"></div>
-${flashcardV2ReviewOptionsHTML()}
-${flashcardV2StudyOrderHTML()}</div>
-<div class="b3-dialog__action">
-    <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
-    <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
-</div>`,
-    });
-    const mode = dialog.element.querySelector('[data-type="reviewMode"]') as HTMLSelectElement;
-    mode.value = defaultMode || "normal";
-    const getReviewOptions = bindFlashcardV2ReviewOptions(dialog.element, mode);
-    const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
-    buttons[0].addEventListener("click", () => dialog.destroy());
-    buttons[1].addEventListener("click", () => {
-        openFlashcardV2ReviewSession(app, reviewSetID, name, {...getReviewOptions(), query});
-        dialog.destroy();
-    });
+    defaultMode: "normal" | "reinforcement", query?: IFlashcardQueryAST, scope?: {label: string; query: IFlashcardQueryAST},
+    custom = Boolean(scope)) => {
+    openFlashcardV2ReviewConfig(custom ? window.siyuan.languages.flashcardCustomReview : name, defaultMode, options =>
+        openFlashcardV2ReviewSession(app, reviewSetID, name, {...options, query: options.query ?? query}), scope);
 };
 
 const flashcardV2SourceTypeLabels = () => {
@@ -3722,7 +3703,9 @@ export const openFlashcardV2BlockScope = (app: App, id: string, type: string, mo
         const name = window.siyuan.languages.flashcardReviewSubtree;
         const query = flashcardManagementQuery({blockIDs});
         if (mode === "review") {
-            openFlashcardV2ReviewSetSession(app, "", name, "normal", query);
+            openFlashcardV2ReviewSetSession(app, "", name, "normal", query, {
+                label: window.siyuan.languages.flashcardIncludeChildBlocks, query: flashcardManagementQuery({blockIDs: [id]}),
+            });
         } else if (!window.siyuan.dialogs.some(item => item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD ||
             item.element.hasAttribute("data-flashcard-v2-review"))) {
             openFlashcardV2ReviewSession(app, "", name, {reviewMode: "normal", query});
@@ -3813,7 +3796,7 @@ export const confirmFlashcardV2RemovalByRoots = (rootIDs: string[]) => {
 
 export const openFlashcardV2NotebookReviewOptions = (app: App, id: string, name: string) => {
     ensureFlashcardV2(() =>
-        openFlashcardV2ReviewSetSession(app, "", name, "normal", flashcardV2LocationQuery("notebookID", id)));
+        openFlashcardV2ReviewSetSession(app, "", name, "normal", flashcardV2LocationQuery("notebookID", id), undefined, true));
 };
 
 export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review" | "manage" | "statistics") => {
@@ -3824,7 +3807,9 @@ export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review"
             }
             const query = flashcardV2DocumentTreeQuery(id, data.notebook, data.path);
             if (mode === "review") {
-                openFlashcardV2ReviewSetSession(app, "", window.siyuan.languages.flashcardReviewDocumentTree, "normal", query);
+                openFlashcardV2ReviewSetSession(app, "", window.siyuan.languages.flashcardReviewDocumentTree, "normal", query, {
+                    label: window.siyuan.languages.flashcardIncludeChildDocuments, query: flashcardV2LocationQuery("rootID", id),
+                });
             } else if (mode === "statistics") {
                 openFlashcardV2Statistics("", query);
             } else {
@@ -3834,7 +3819,7 @@ export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review"
     });
 };
 
-const resumePreviousFlashcardReview = (app: App) => {
+export const resumePreviousFlashcardReview = (app: App) => {
     const saved = availableFlashcardV2ReviewResume();
     if (saved) {
         openFlashcardV2ReviewSession(app, saved.reviewSetID, saved.name,
@@ -3883,27 +3868,34 @@ export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
     });
 };
 
-export const openFlashcardV2ReviewPicker = (app: App, usePreferredDeck = false) => {
+export const openFlashcardV2ReviewPicker = (app: App, mode: "choose" | "preferredOrChoose" | "preferredOrAll" = "choose") => {
     if (flashcardReviewPickerPending || flashcardReviewPicker?.element.isConnected) { return; }
     flashcardReviewPickerPending = true;
     const releasePicker = () => { flashcardReviewPickerPending = false; };
     ensureFlashcardV2(() => {
         void (async () => {
-            const preferredID = usePreferredDeck ? window.siyuan.config.flashcard.preferredReviewSetID : undefined;
+            const preferredID = mode !== "choose" ? window.siyuan.config.flashcard.preferredReviewSetID : undefined;
             if (preferredID) {
                 const response = await fetchSyncPost("/api/flashcard/getEntity", {
                     entityType: "reviewSet", entityID: preferredID,
                 }, undefined, true);
-                const revision = response.code === 0 && response.data?.found ? response.data.revision : undefined;
+                if (response.code !== 0) { return; }
+                const revision = response.data?.found ? response.data.revision : undefined;
                 if (revision && !revision.deleted) {
                     const preferred = readFlashcardV2Revision(revision, isFlashcardReviewSet);
-                    if (!window.siyuan.dialogs.some(item => item.element.hasAttribute("data-flashcard-v2-review"))) {
+                    if (!window.siyuan.config.readonly && !window.siyuan.dialogs.some(item => item.element.hasAttribute("data-flashcard-v2-review"))) {
                         openFlashcardV2ReviewSession(app, preferred.entityID, getFlashcardDeckDisplayName(preferred.payload), {
                             reviewMode: preferred.payload.defaultReviewMode || "normal",
                         });
                     }
                     return;
                 }
+            }
+            if (mode === "preferredOrAll") {
+                if (!window.siyuan.config.readonly && !window.siyuan.dialogs.some(item => item.element.hasAttribute("data-flashcard-v2-review"))) {
+                    openFlashcardV2ReviewSession(app, "", window.siyuan.languages.riffCard, {reviewMode: "normal"});
+                }
+                return;
             }
             await fetchPost("/api/flashcard/listEntities", {
                 entityType: "reviewSet",
@@ -3916,7 +3908,7 @@ export const openFlashcardV2ReviewPicker = (app: App, usePreferredDeck = false) 
                 const dialog = flashcardReviewPicker = new Dialog({
                     title: window.siyuan.languages.spaceRepetition,
                     width: isMobile() ? "92vw" : "520px",
-                    height: `min(70vh, ${240 + revisions.length * 36}px)`,
+                    containerClassName: "card__v2-picker-dialog",
                     destroyCallback: () => {
                         if (flashcardReviewPicker === dialog) { flashcardReviewPicker = undefined; }
                         if (next) {
@@ -3925,7 +3917,7 @@ export const openFlashcardV2ReviewPicker = (app: App, usePreferredDeck = false) 
                     },
                     content: `<div class="b3-dialog__content card__v2-panel card__v2-review-picker">
 <div class="b3-list b3-list--background card__v2-panel-list">
-${resumable ? `<button type="button" data-type="resume" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconPlay"></use></svg><span class="b3-list-item__text">${escapeHtml(window.siyuan.languages.flashcardResumePreviousReview)}</span><span class="b3-list-item__meta">${escapeHtml(resumable.name)}</span></button>` : ""}
+${resumable ? `<button type="button" data-type="resume" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconPlay"></use></svg><span class="b3-list-item__text">${escapeHtml(window.siyuan.languages.flashcardResumePreviousReview)}</span><span class="b3-list-item__meta card__v2-picker-resume" title="${escapeAttr(resumable.name)}">${escapeHtml(resumable.name)}</span></button>` : ""}
 <button data-type="all" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.all}</span></button>
 ${revisions.map((revision, index) => {
     const name = getFlashcardDeckDisplayName(revision.payload);

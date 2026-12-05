@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Ulasan kustom",
+	"flashcardIncludeChildBlocks": "Sertakan blok anak",
+	"flashcardIncludeChildDocuments": "Sertakan blok dalam dokumen anak",
+	"flashcardReinforceCurrentScope": "Perkuat ulasan dalam cakupan ini",
+	"flashcardReinforceInactiveTip": "Pilih kartu yang ditangguhkan, disembunyikan, atau berprioritas dijeda untuk disertakan dalam ulasan penguatan",
 	"flashcardLearnAhead": "Belajar lebih awal sekarang",
 	"flashcardReinforcementTruncated": "${loaded} kartu pertama dimuat (dari ${total})",
 	"flashcardReinforcementRetry": "Kartu telah dikembalikan ke antrean",

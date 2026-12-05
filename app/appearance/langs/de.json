@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Benutzerdefinierte Wiederholung",
+	"flashcardIncludeChildBlocks": "Untergeordnete Blöcke einbeziehen",
+	"flashcardIncludeChildDocuments": "Blöcke in Unterdokumenten einbeziehen",
+	"flashcardReinforceCurrentScope": "Diesen Bereich festigen",
+	"flashcardReinforceInactiveTip": "Wähle aus, welche ausgesetzten, zurückgestellten oder pausierten Karten in die Festigungswiederholung einbezogen werden",
 	"flashcardLearnAhead": "Jetzt vorzeitig lernen",
 	"flashcardReinforcementTruncated": "Die ersten ${loaded} Karten geladen (von ${total})",
 	"flashcardReinforcementRetry": "Die Karte ist wieder in der Warteschlange",

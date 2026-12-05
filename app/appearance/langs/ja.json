@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "カスタム復習",
+	"flashcardIncludeChildBlocks": "子ブロックを含める",
+	"flashcardIncludeChildDocuments": "子ドキュメントのブロックを含める",
+	"flashcardReinforceCurrentScope": "現在の範囲を強化復習",
+	"flashcardReinforceInactiveTip": "強化復習に含める停止中、保留中、または優先度が一時停止のカードを選択してください",
 	"flashcardLearnAhead": "今すぐ先に学習",
 	"flashcardReinforcementTruncated": "最初の ${loaded} 枚を読み込みました（全 ${total} 枚）",
 	"flashcardReinforcementRetry": "カードをキューに戻しました",

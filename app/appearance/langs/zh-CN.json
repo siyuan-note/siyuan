@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "自定义复习",
+	"flashcardIncludeChildBlocks": "包含子块",
+	"flashcardIncludeChildDocuments": "包含子文档块",
+	"flashcardReinforceCurrentScope": "强化复习当前范围",
+	"flashcardReinforceInactiveTip": "请勾选要纳入强化复习的已暂停、已搁置或优先级为暂停的卡片",
 	"flashcardLearnAhead": "立即提前学习",
 	"flashcardReinforcementTruncated": "本次加载前 ${loaded} 张（共 ${total} 张）",
 	"flashcardReinforcementRetry": "卡片已回到本轮队列",

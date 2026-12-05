@@ -1,4 +1,9 @@
 {
+	"flashcardCustomReview": "Revisão personalizada",
+	"flashcardIncludeChildBlocks": "Incluir blocos filhos",
+	"flashcardIncludeChildDocuments": "Incluir blocos em documentos filhos",
+	"flashcardReinforceCurrentScope": "Reforçar este escopo",
+	"flashcardReinforceInactiveTip": "Selecione quais cartões suspensos, ocultos ou com prioridade pausada incluir na revisão de reforço",
 	"flashcardLearnAhead": "Estudar agora com antecedência",
 	"flashcardReinforcementTruncated": "Os primeiros ${loaded} cartões foram carregados (de ${total})",
 	"flashcardReinforcementRetry": "O cartão voltou para a fila",

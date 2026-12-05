@@ -316,7 +316,7 @@ export const mainMenu = async (app: App, rect: DOMRect, openOnly = false, target
                             label: window.siyuan.languages.riffCard,
                             type: "submenu",
                             icon: "iconRiffCard",
-                            submenu: flashcardMenuActions.map(action => ({
+                            submenu: flashcardMenuActions.filter(action => !action.mobileOnly && !action.hidden?.()).map(action => ({
                                 id: action.id,
                                 icon: action.icon,
                                 label: window.siyuan.languages[action.label],

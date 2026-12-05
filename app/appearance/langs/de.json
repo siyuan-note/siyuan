@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "Im Editor öffnen",
 	"keymapFlashcardReviewWorkspaceTip": "Öffnet den bevorzugten Stapel. Ist keiner festgelegt oder verfügbar, werden alle Karten wiederholt",
 	"flashcardReviewBlock": "Karten in diesem Block wiederholen",
 	"flashcardCustomReview": "Benutzerdefinierte Wiederholung",

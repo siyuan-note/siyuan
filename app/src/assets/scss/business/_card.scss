@@ -1635,6 +1635,13 @@
     }
   }
 
+  &__v2-edit-later-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+
   &__v2-managed-title {
     padding: 0;
     border: 0;

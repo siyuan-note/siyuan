@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "在編輯器中開啟",
 	"keymapFlashcardReviewWorkspaceTip": "優先開啟首選卡包，未設定或卡包無法使用時複習全部卡片",
 	"flashcardReviewBlock": "複習目前區塊的閃卡",
 	"flashcardCustomReview": "自訂複習",

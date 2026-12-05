@@ -20,25 +20,50 @@ const surface = (inside = true) => {
     return {element: element as unknown as HTMLElement, list, focused: () => focused};
 };
 
-test("global and pending-edit entries use the full flashcard management title", () => {
+test("pending edits restores the saved filters and scroll position once", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const snippet = source.slice(source.indexOf("export const openFlashcardV2Management ="),
         source.indexOf("export const openFlashcardV2ManagementByNotebook =")).replaceAll("export const", "const");
     let global: unknown[];
-    let pending: unknown[];
-    runInNewContext(transpileModule(`${snippet}\nopenFlashcardV2Management();\nopenFlashcardV2PendingEdits();`, {
+    const pending: unknown[][] = [];
+    const resume = {
+        reviewSetID: "deck", filters: {editLater: "true", content: "draft"}, grouped: true,
+        sort: {sortBy: "due", sortDescending: true}, loadedPages: 3, scroll: {top: 320, left: 95},
+    };
+    runInNewContext(transpileModule(`${snippet}
+        let pendingEditsReturn;
+        openFlashcardV2Management();
+        openFlashcardV2PendingEdits();
+        pendingEditsReturn = resume;
+        openFlashcardV2PendingEdits();
+        openFlashcardV2PendingEdits();
+    `, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {
         window: {siyuan: {languages: {manage: "Manage", flashcardManageCards: "Manage flashcards", flashcardPendingEdits: "Pending edits"}}},
         ensureFlashcardV2: (callback: () => void) => callback(),
         openFlashcardManagement: (...values: unknown[]) => { global = values; },
         FlashcardV2ManagementView,
-        openFlashcardV2ReviewSetCards: (...values: unknown[]) => { pending = values; },
+        openFlashcardV2ReviewSetCards: (...values: unknown[]) => pending.push(values),
+        resume,
     });
     assert.deepEqual(global, ["", "Manage flashcards", "global"]);
-    assert.equal(pending[1], "Manage flashcards");
-    assert.equal((pending[3] as {editLater: string}).editLater, "true");
-    assert.equal(pending[5], false);
+    const [first, restored, next] = pending;
+    assert.equal(first[1], "Manage flashcards");
+    assert.equal((first[3] as {editLater: string}).editLater, "true");
+    assert.equal(first[5], false);
+    assert.equal(restored[0], resume.reviewSetID);
+    assert.equal(restored[3], resume.filters);
+    assert.equal(restored[5], true);
+    const owner = restored[6] as {view: FlashcardV2ManagementView; sort: typeof resume.sort; loadedPages: number};
+    assert.equal(owner.sort, resume.sort);
+    assert.equal(owner.loadedPages, 3);
+    const ui = surface();
+    owner.view.restore(ui.element);
+    assert.equal(ui.list.scrollTop, resume.scroll.top);
+    assert.equal(ui.element.querySelector<HTMLElement>(".card__v2-management-list").scrollLeft, resume.scroll.left);
+    assert.equal(next[0], "");
+    assert.equal((next[3] as {content?: string}).content, undefined);
 });
 
 test("management starts ungrouped and saves explicit grouping choices without changing other layout state", () => {
@@ -209,8 +234,13 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     const openTabStart = management.indexOf('if (type === "managementTab")');
     const openTabEnd = management.indexOf('if (type === "managementLayout")', openTabStart);
     assert.ok(openTabStart > 0 && openTabEnd > openTabStart && openTabEnd < studyStart);
-    // Review and management tabs can replace the source modal. Ordinary refresh reuses it.
-    assert.doesNotMatch(management.slice(0, openTabStart) + management.slice(openTabEnd, studyStart) + management.slice(studyEnd),
+    const openSourceStart = management.indexOf("const openPendingSourceInEditor =");
+    const openSourceEnd = management.indexOf("const sidebarCounts =", openSourceStart);
+    assert.ok(openSourceStart > 0 && openSourceEnd > openSourceStart && openSourceEnd < openTabStart);
+    // 打开编辑器时仅关闭独立弹窗，普通刷新继续复用管理界面。
+    assert.match(management.slice(openSourceStart, openSourceEnd), /else if \(!owner\.mount\) \{[\s\S]*?dialog\.destroy\(\)/);
+    assert.doesNotMatch(management.slice(0, openSourceStart) + management.slice(openSourceEnd, openTabStart) +
+        management.slice(openTabEnd, studyStart) + management.slice(studyEnd),
         /dialog\.destroy\(\)/);
     assert.match(management, /owner\.dialog\.element\.querySelector\("\.card__v2-management"\)\.outerHTML = content/);
     assert.match(management, /if \(!isCurrent\(\)\) \{ return; \}/);

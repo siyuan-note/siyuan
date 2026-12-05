@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "Open in editor",
 	"keymapFlashcardReviewWorkspaceTip": "Opens the preferred deck, or reviews all cards if no preferred deck is set or available",
 	"flashcardReviewBlock": "Review cards in this block",
 	"flashcardCustomReview": "Custom review",

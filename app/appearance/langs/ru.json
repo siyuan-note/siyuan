@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "Открыть в редакторе",
 	"keymapFlashcardReviewWorkspaceTip": "Открывает предпочитаемую колоду. Если колода не выбрана или недоступна, повторяются все карточки",
 	"flashcardReviewBlock": "Повторить карточки этого блока",
 	"flashcardCustomReview": "Настраиваемое повторение",

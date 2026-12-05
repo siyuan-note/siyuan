@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "エディターで開く",
 	"keymapFlashcardReviewWorkspaceTip": "優先デッキを開きます。未設定か利用できない場合は、すべてのカードを復習します",
 	"flashcardReviewBlock": "このブロックのカードを復習",
 	"flashcardCustomReview": "カスタム復習",

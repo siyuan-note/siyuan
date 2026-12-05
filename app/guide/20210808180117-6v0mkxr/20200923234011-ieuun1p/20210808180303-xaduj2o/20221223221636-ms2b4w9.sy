@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261205091508"
+		"updated": "20261205153300"
 	},
 	"Children": [
 		{
@@ -2173,7 +2173,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261204121414"
+				"updated": "20261205153300"
 			},
 			"Children": [
 				{
@@ -2230,12 +2230,61 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-xuit9cg",
-				"updated": "20261203143242"
+				"updated": "20261205153300"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Use the toolbar to set a flag, change card tags, or mark the card for later editing. The top right offers editing, read-aloud and more actions. On desktop, Open is beside the full-screen button. At the bottom right, the arrow beside the scheduling menu moves the card to the end of this session without changing its due date. The scheduling menu lets you skip the card for this session, set a due date, or reset its schedule. Under More at the top right, you can bury, suspend, reset, or remove cards from the same source, including cards in other decks. Before confirming, check how many cards will be changed and how many will be skipped because of unresolved conflicts. To remove the source itself, choose Remove card source and check the affected cards and their review counts before confirming. Removing this source takes all cards it generated out of review. Restoring the source preserves their review history and schedule. The session shows a notice when it buries sibling cards. During review, press E to edit after revealing all answers, or T to mark the card for later editing. In the editor or note dialog, press Ctrl+Enter (Cmd+Enter on macOS) to save and return to review. Outside the editing field, Esc closes the active editor before the review. When a leech is detected, the notice identifies the card just rated and offers Edit later and Suspend or Resume. Resuming keeps its grade and schedule. At the end of the session, Pending edits shows how many cards are waiting for editing."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pending edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " beside the card. On mobile, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the card row. Reopen the list to resume with the same filters and scroll position. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Done editing"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to clear the pending flag."
 				}
 			]
 		},

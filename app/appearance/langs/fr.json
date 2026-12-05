@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "Ouvrir dans l’éditeur",
 	"keymapFlashcardReviewWorkspaceTip": "Ouvre le paquet préféré. Si aucun paquet préféré n’est défini ou disponible, toutes les cartes sont révisées",
 	"flashcardReviewBlock": "Réviser les cartes de ce bloc",
 	"flashcardCustomReview": "Révision personnalisée",

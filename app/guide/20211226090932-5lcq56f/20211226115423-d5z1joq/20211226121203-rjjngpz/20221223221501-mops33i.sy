@@ -7,7 +7,7 @@
 		"id": "20221223221501-mops33i",
 		"title": "閃卡",
 		"type": "doc",
-		"updated": "20261205091508"
+		"updated": "20261205153300"
 	},
 	"Children": [
 		{
@@ -2177,7 +2177,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-bpgt86c",
-				"updated": "20261204121414"
+				"updated": "20261205153300"
 			},
 			"Children": [
 				{
@@ -2234,12 +2234,61 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-whd95pv",
-				"updated": "20261203143242"
+				"updated": "20261205153300"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "複習時，工具列可設定旗標、標籤或標記為稍後編輯。右上角可編輯、朗讀或開啟更多操作。桌面端可在全螢幕按鈕左側選擇「打開」，切換複習視窗的位置。右下角排程選單旁的箭頭可將目前卡片移到本輪佇列末尾，到期時間維持不變。排程選單可跳過本輪、設定到期時間或重設卡片。右上角的更多選單可擱置、暫停、重設或移除同源卡片，包括其他卡包中的同源卡片。確認前可核對將處理的卡片數量，以及因衝突尚未解決而略過的數量。要移除卡片來源，可選擇「移除卡源」，核對受影響的卡片及其複習次數後確認。移除後，此卡源產生的所有卡片都會退出複習。還原卡源後，卡片會沿用原有的複習紀錄和排程。評級自動擱置同源卡片時會顯示提示。 複習時，全部揭曉後按 E 編輯，按 T 標記為稍後編輯。編輯正文或填寫留言時，按 Ctrl+Enter（macOS 為 Cmd+Enter）儲存並返回複習。在編輯區外按 Esc 會先退出目前的編輯。觸發疑難時，提示會顯示剛評級的卡片，並提供稍後編輯和暫停或恢復。恢復複習會保留評級和排程。結束頁的「待編輯」會顯示待處理卡片的數量。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "待編輯"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 清單中，點按卡片旁的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在編輯器中開啟"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可定位卡片來源區塊。行動端可在卡片列選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在編輯器中開啟"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。重新開啟清單時會還原篩選條件和捲動位置。處理完畢後，點按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "完成編輯"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 清除待編輯標記。"
 				}
 			]
 		},

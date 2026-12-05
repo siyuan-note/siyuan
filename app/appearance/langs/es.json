@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "Abrir en el editor",
 	"keymapFlashcardReviewWorkspaceTip": "Abre el mazo preferido. Si no hay uno configurado o disponible, repasa todas las tarjetas",
 	"flashcardReviewBlock": "Repasar las tarjetas de este bloque",
 	"flashcardCustomReview": "Repaso personalizado",

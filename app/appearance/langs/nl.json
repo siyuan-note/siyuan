@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "Openen in editor",
 	"keymapFlashcardReviewWorkspaceTip": "Opent het voorkeursdeck. Als er geen voorkeursdeck is ingesteld of beschikbaar is, worden alle kaarten herhaald",
 	"flashcardReviewBlock": "Kaarten in dit blok herhalen",
 	"flashcardCustomReview": "Aangepaste herhaling",

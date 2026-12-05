@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "Mở trong trình soạn thảo",
 	"keymapFlashcardReviewWorkspaceTip": "Mở bộ thẻ ưu tiên. Nếu chưa thiết lập hoặc không thể dùng bộ đó, sẽ ôn tập tất cả thẻ",
 	"flashcardReviewBlock": "Ôn tập các thẻ trong khối này",
 	"flashcardCustomReview": "Ôn tập tùy chỉnh",

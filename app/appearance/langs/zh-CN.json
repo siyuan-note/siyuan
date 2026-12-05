@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "在编辑器中打开",
 	"keymapFlashcardReviewWorkspaceTip": "优先打开首选卡包，未设置或卡包不可用时复习全部卡片",
 	"flashcardReviewBlock": "复习当前块的闪卡",
 	"flashcardCustomReview": "自定义复习",

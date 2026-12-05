@@ -1,4 +1,5 @@
 {
+	"flashcardOpenSourceInEditor": "เปิดในตัวแก้ไข",
 	"keymapFlashcardReviewWorkspaceTip": "เปิดสำรับที่ต้องการ หากยังไม่ได้ตั้งค่าหรือใช้สำรับนั้นไม่ได้ จะทบทวนการ์ดทั้งหมด",
 	"flashcardReviewBlock": "ทบทวนการ์ดในบล็อกนี้",
 	"flashcardCustomReview": "การทบทวนแบบกำหนดเอง",

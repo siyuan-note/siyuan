@@ -135,15 +135,15 @@ func startPublishReverseProxyService() {
 		// 提前创建 HTTP/HTTPS 各自的 *http.Server 并传入，这样在服务运行期间就能持有它们的引用，
 		// closePublishListener 调用其 Shutdown/Close 时才能关闭已建立的活跃连接（含 HTTP/2 长连接），
 		// 避免切换工作空间后旧连接仍被旧内核接管。
-		httpServer = &http.Server{Handler: handler}
-		httpsServer = &http.Server{Handler: handler}
+		httpServer = util.NewInboundHTTPServer(handler)
+		httpsServer = util.NewInboundHTTPServer(handler)
 		if _, _, serveErr := util.ServeMultiplexed(listener, handler, certPath, keyPath, httpServer, httpsServer); serveErr != nil {
 			if !errors.Is(serveErr, cmux.ErrListenerClosed) && !errors.Is(serveErr, http.ErrServerClosed) {
 				logging.LogErrorf("publish service failed: %s", serveErr)
 			}
 		}
 	} else {
-		httpServer = &http.Server{Handler: handler}
+		httpServer = util.NewInboundHTTPServer(handler)
 		if err := httpServer.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			logging.LogErrorf("boot publish service failed: %s", err)
 		}
@@ -215,9 +215,10 @@ func (PublishServiceTransport) RoundTrip(request *http.Request) (response *http.
 
 		// 按来源 IP 限流，防止暴力破解与限流记录无限增长 https://github.com/siyuan-note/siyuan/security/advisories/GHSA-2x7j-p79w-7744
 		ip := util.GetRemoteAddr(request)
-		if retryAfter := util.AuthThrottleCheck(ip); 0 < retryAfter {
+		throttleKey := "publish-basic:" + ip
+		if retryAfter := util.AuthThrottleCheck(throttleKey); 0 < retryAfter {
 			// 锁定期间持续记录失败，以延长锁定时间
-			util.AuthThrottleFail(ip)
+			util.AuthThrottleFail(throttleKey)
 			logging.LogWarnf("publish service auth throttled [ip=%s, username=%s]", ip, username)
 			return publishAuthRejectResponse(request, http.StatusTooManyRequests, retryAfter), nil
 		}
@@ -226,10 +227,10 @@ func (PublishServiceTransport) RoundTrip(request *http.Request) (response *http.
 		if account == nil ||
 			"" == account.Username || // 匿名用户
 			!util.AuthCodeEquals(account.Password, password) { // 恒定时间比较，避免时序侧信道 https://github.com/siyuan-note/siyuan/security/advisories/GHSA-phg7-xcr4-q5wg
-			util.AuthThrottleFail(ip)
+			util.AuthThrottleFail(throttleKey)
 			return publishAuthRejectResponse(request, http.StatusUnauthorized, 0), nil
 		}
-		util.AuthThrottleReset(ip)
+		util.AuthThrottleReset(throttleKey)
 
 		// set session cookie，同一账户已有有效会话时复用其 ID，避免重复认证导致会话无限增长
 		sessionID := model.AddSession(username, account.CredentialVersion)

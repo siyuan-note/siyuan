@@ -56,7 +56,9 @@ func initFixedPortService(host, certPath, keyPath, fixedPort string) {
 			}
 		} else {
 			logging.LogInfof("fixed port service [%s] is running", addr)
-			if proxyErr := http.ListenAndServe(addr, proxy); nil != proxyErr {
+			server := util.NewInboundHTTPServer(proxy)
+			server.Addr = addr
+			if proxyErr := server.ListenAndServe(); nil != proxyErr {
 				logging.LogWarnf("boot fixed port service [%s] failed: %s", util.ServerURL, proxyErr)
 			}
 		}

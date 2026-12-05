@@ -194,7 +194,7 @@ func TestServeMultiplexed_HTTPSMustNotReuseExternalServer(t *testing.T) {
 	certPath, keyPath := writeSelfSignedCert(t)
 
 	// 主服务器模式：传入自己的 httpServer，HTTPS 交给内部创建
-	externalServer := &http.Server{Handler: handler}
+	externalServer := &http.Server{Handler: handler, ReadHeaderTimeout: 7 * time.Second}
 
 	type result struct {
 		httpSrv  *http.Server
@@ -229,6 +229,12 @@ func TestServeMultiplexed_HTTPSMustNotReuseExternalServer(t *testing.T) {
 	}
 	if res.httpsSrv == externalServer {
 		t.Fatal("returned https server must NOT reuse the external httpServer (would close cmux root on Close)")
+	}
+	if res.httpSrv.ReadHeaderTimeout != 7*time.Second || res.httpsSrv.ReadHeaderTimeout != inboundHTTPReadHeaderTimeout {
+		t.Fatalf("unexpected header timeouts: HTTP %s, HTTPS %s", res.httpSrv.ReadHeaderTimeout, res.httpsSrv.ReadHeaderTimeout)
+	}
+	if res.httpSrv.IdleTimeout != inboundHTTPIdleTimeout || res.httpsSrv.IdleTimeout != inboundHTTPIdleTimeout {
+		t.Fatalf("unexpected idle timeouts: HTTP %s, HTTPS %s", res.httpSrv.IdleTimeout, res.httpsSrv.IdleTimeout)
 	}
 
 	// 关键断言：外部 server 关闭后，cmux 派生 listener 的 Close 会连带关掉 root，

@@ -404,9 +404,10 @@ func CheckAuth(c *gin.Context) {
 		if username, password, ok := c.Request.BasicAuth(); ok {
 			// 使用锁屏密码作为密码
 			ip := c.ClientIP()
-			if retryAfter := util.AuthThrottleCheck(ip); 0 < retryAfter {
+			throttleKey := "workspace-basic:" + ip
+			if retryAfter := util.AuthThrottleCheck(throttleKey); 0 < retryAfter {
 				// 锁定期间持续记录失败，防止暴力破解 https://github.com/siyuan-note/siyuan/security/advisories/GHSA-w3xh-mmmh-r54v
-				util.AuthThrottleFail(ip)
+				util.AuthThrottleFail(throttleKey)
 				c.Header("Retry-After", strconv.Itoa(retryAfter))
 				c.JSON(http.StatusTooManyRequests, map[string]any{"code": -1, "msg": Conf.Language(354)})
 				c.Abort()
@@ -423,13 +424,13 @@ func CheckAuth(c *gin.Context) {
 					c.Abort()
 					return
 				}
-				util.AuthThrottleReset(ip)
+				util.AuthThrottleReset(throttleKey)
 				c.Set(RoleContextKey, RoleAdministrator)
 				c.Next()
 				return
 			}
 			logging.LogWarnf("invalid auth code [ip=%s]", ip)
-			util.AuthThrottleFail(ip)
+			util.AuthThrottleFail(throttleKey)
 		}
 	}
 
@@ -477,6 +478,10 @@ func CheckAuth(c *gin.Context) {
 	c.Next()
 }
 
+func apiTokenThrottleKey(ip string) string {
+	return "api-token:" + ip
+}
+
 // authByAPIToken 校验 API token，成功时赋予管理员角色并返回 true；
 // 校验失败或触发限流时直接结束请求并返回 true，token 为空时不处理并返回 false。
 func authByAPIToken(c *gin.Context, source, token string) (handled bool) {
@@ -485,22 +490,23 @@ func authByAPIToken(c *gin.Context, source, token string) (handled bool) {
 	}
 
 	ip := c.ClientIP()
-	if retryAfter := util.AuthThrottleCheck(ip); 0 < retryAfter {
+	throttleKey := apiTokenThrottleKey(ip)
+	if retryAfter := util.AuthThrottleCheck(throttleKey); 0 < retryAfter {
 		// 锁定期间持续记录失败，防止暴力破解 https://github.com/siyuan-note/siyuan/security/advisories/GHSA-m6w6-p7pc-fpg2
-		util.AuthThrottleFail(ip)
+		util.AuthThrottleFail(throttleKey)
 		c.Header("Retry-After", strconv.Itoa(retryAfter))
 		c.JSON(http.StatusTooManyRequests, map[string]any{"code": -1, "msg": Conf.Language(354)})
 		c.Abort()
 		return true
 	}
 	if util.AuthCodeEquals(Conf.Api.Load().Token, token) {
-		util.AuthThrottleReset(ip)
+		util.AuthThrottleReset(throttleKey)
 		c.Set(RoleContextKey, RoleAdministrator)
 		c.Next()
 		return true
 	}
 	logging.LogWarnf("invalid api token [ip=%s]", ip)
-	util.AuthThrottleFail(ip)
+	util.AuthThrottleFail(throttleKey)
 	c.JSON(http.StatusUnauthorized, map[string]any{"code": -1, "msg": "Auth failed [" + source + "]"})
 	c.Abort()
 	return true

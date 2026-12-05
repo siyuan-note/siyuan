@@ -286,12 +286,10 @@ func Serve(fastMode bool, cookieKey string) {
 	}()
 
 	httpHandler := ginServer.Handler()
-	util.HttpServer = &http.Server{
-		Handler: httpHandler,
-	}
+	util.HttpServer = util.NewInboundHTTPServer(httpHandler)
 
 	if "" != certPath {
-		util.HttpsServer = &http.Server{Handler: httpHandler}
+		util.HttpsServer = util.NewInboundHTTPServer(httpHandler)
 		if _, _, err = util.ServeMultiplexed(ln, httpHandler, certPath, keyPath, util.HttpServer, util.HttpsServer); err != nil {
 			// 服务退出时通过 cmux 派生 listener 关掉 root，
 			// m.Serve() 随后返回 *net.OpError("use of closed network connection")；

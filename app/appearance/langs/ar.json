@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "ابدأ بالحزمة المفضلة، وراجع جميع البطاقات إذا لم تحدد حزمة مفضلة أو لم تعد متاحة",
 	"flashcardReviewBlock": "مراجعة بطاقات هذه الكتلة",
 	"flashcardCustomReview": "مراجعة مخصصة",
 	"flashcardIncludeChildBlocks": "تضمين الكتل الفرعية",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "اختر الملفات المحلية التي يُعرض مسارها الكامل ويُطلب تأكيد فتحها",
 	"localFileOpenConfirmAll": "تأكيد جميع أنواع الملفات",
 	"localFileOpenConfirmRisky": "تأكيد الملفات عالية الخطورة أو غير المعروفة فقط",
-	"keymapFlashcardReviewWorkspace": "مراجعة البطاقات التعليمية في مساحة العمل",
 	"keymapFlashcardReviewScope": "مراجعة البطاقات التعليمية في النطاق الحالي",
 	"flashcardManagementShowAnswer": "عرض الإجابات",
 	"flashcardManagementShowAnswerTip": "عرض ملخّصات الإجابات في قائمة البطاقات عند توفّر إجابة منفصلة",

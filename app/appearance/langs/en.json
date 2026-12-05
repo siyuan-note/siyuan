@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Opens the preferred deck, or reviews all cards if no preferred deck is set or available",
 	"flashcardReviewBlock": "Review cards in this block",
 	"flashcardCustomReview": "Custom review",
 	"flashcardIncludeChildBlocks": "Include child blocks",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Choose which local files show the full path and require confirmation before opening",
 	"localFileOpenConfirmAll": "Confirm all file types",
 	"localFileOpenConfirmRisky": "Confirm only high-risk or unrecognized files",
-	"keymapFlashcardReviewWorkspace": "Review workspace flashcards",
 	"keymapFlashcardReviewScope": "Review flashcards in the current scope",
 	"flashcardManagementShowAnswer": "Show answers",
 	"flashcardManagementShowAnswerTip": "Show answer summaries in the card list when a card has a separate answer",

@@ -53,7 +53,7 @@ import {Backlink} from "../../layout/dock/Backlink";
 import {setZoom} from "../../layout/topBar";
 /// #endif
 import {openHistory} from "../../history/history";
-import {openCard, openCardByScope} from "../../card/openCard";
+import {openAllFlashcards, openCard, openCardByScope} from "../../card/openCard";
 import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree} from "../../card/flashcardV2";
 import {lockScreen} from "../../dialog/processSystem";
 import {isWindow} from "../../util/functions";
@@ -1477,8 +1477,13 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
     if (matchDock) {
         return;
     }
-    if (!isTabWindow && matchHotKey(window.siyuan.config.keymap.general.riffCard, event)) {
-        openCard(app, false, true);
+    const spacedRepetition = !isTabWindow && matchHotKey(window.siyuan.config.keymap.general.riffCard, event);
+    if (!isTabWindow && (spacedRepetition || matchHotKey(window.siyuan.config.keymap.general.flashcardReviewAll, event))) {
+        if (spacedRepetition) {
+            openCard(app, false, true);
+        } else {
+            openAllFlashcards(app, true);
+        }
         if (document.activeElement && !window.siyuan.dialogs.some(item =>
             item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD)) {
             (document.activeElement as HTMLElement).blur();

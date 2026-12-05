@@ -1,5 +1,5 @@
 import type {App} from "../index";
-import {openCard} from "./openCard";
+import {openAllFlashcards, openCard} from "./openCard";
 import {
     openFlashcardV2AnkiPreview,
     openFlashcardV2Management,
@@ -13,8 +13,10 @@ import {
 import {availableFlashcardV2ReviewResume} from "./flashcardV2Resume";
 
 export const flashcardMenuActions: {id: string; label: string; icon: string; run: (app: App) => void;
-    mobileOnly?: boolean; hidden?: () => boolean}[] = [
-    {id: "spaceRepetition", label: "spaceRepetition", icon: "iconPlayOutline", run: app => openCard(app)},
+    keymap?: string; mobileOnly?: boolean; hidden?: () => boolean}[] = [
+    {id: "spaceRepetition", label: "spaceRepetition", icon: "iconPlayOutline", keymap: "riffCard", run: app => openCard(app)},
+    {id: "flashcardReviewAll", label: "flashcardReviewAll", icon: "iconRiffCard", keymap: "flashcardReviewAll",
+        run: app => openAllFlashcards(app)},
     {id: "resumeReview", label: "flashcardResumePreviousReview", icon: "iconPlay",
         run: app => resumePreviousFlashcardReview(app), hidden: () => !availableFlashcardV2ReviewResume()},
     {id: "chooseDeck", label: "flashcardChooseDeck", icon: "iconList", run: app => openFlashcardV2ReviewPicker(app), mobileOnly: true},

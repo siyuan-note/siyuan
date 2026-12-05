@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Opent het voorkeursdeck. Als er geen voorkeursdeck is ingesteld of beschikbaar is, worden alle kaarten herhaald",
 	"flashcardReviewBlock": "Kaarten in dit blok herhalen",
 	"flashcardCustomReview": "Aangepaste herhaling",
 	"flashcardIncludeChildBlocks": "Onderliggende blokken opnemen",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Kies bij welke lokale bestanden het volledige pad wordt getoond en om bevestiging wordt gevraagd",
 	"localFileOpenConfirmAll": "Alle bestandstypen bevestigen",
 	"localFileOpenConfirmRisky": "Alleen risicovolle of niet-herkende bestanden bevestigen",
-	"keymapFlashcardReviewWorkspace": "Flashcards in de werkruimte herhalen",
 	"keymapFlashcardReviewScope": "Flashcards in het huidige bereik herhalen",
 	"flashcardManagementShowAnswer": "Antwoorden tonen",
 	"flashcardManagementShowAnswerTip": "Toon samenvattingen van antwoorden in de kaartlijst als een kaart een afzonderlijk antwoord heeft",

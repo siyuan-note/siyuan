@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Apre il mazzo preferito. Se non è impostato o disponibile, ripassa tutte le schede",
 	"flashcardReviewBlock": "Ripassa le schede in questo blocco",
 	"flashcardCustomReview": "Ripasso personalizzato",
 	"flashcardIncludeChildBlocks": "Includi i blocchi figli",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Scegli per quali file locali mostrare il percorso completo e chiedere conferma prima dell’apertura",
 	"localFileOpenConfirmAll": "Conferma tutti i tipi di file",
 	"localFileOpenConfirmRisky": "Conferma solo i file ad alto rischio o non riconosciuti",
-	"keymapFlashcardReviewWorkspace": "Ripassa le flashcard dello spazio di lavoro",
 	"keymapFlashcardReviewScope": "Ripassa le flashcard dell’ambito corrente",
 	"flashcardManagementShowAnswer": "Mostra risposte",
 	"flashcardManagementShowAnswerTip": "Mostra un riepilogo delle risposte nell’elenco delle schede quando hanno una risposta separata",

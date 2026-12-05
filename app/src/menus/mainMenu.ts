@@ -320,7 +320,7 @@ export const mainMenu = async (app: App, rect: DOMRect, openOnly = false, target
                                 id: action.id,
                                 icon: action.icon,
                                 label: window.siyuan.languages[action.label],
-                                accelerator: action.id === "spaceRepetition" ? window.siyuan.config.keymap.general.riffCard.custom : undefined,
+                                accelerator: action.keymap ? window.siyuan.config.keymap.general[action.keymap]?.custom : undefined,
                                 click: () => action.run(app),
                             })),
                         }).element);

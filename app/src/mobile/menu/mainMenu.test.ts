@@ -22,6 +22,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
             fullscreen: (position: string) => assert.equal(position, "bottom")};
         const actions = {
             openCard: () => flashcards.push("review"),
+            openAllFlashcards: () => flashcards.push("all"),
             openFlashcardV2ReviewPicker: () => flashcards.push("choose"),
             availableFlashcardV2ReviewResume: (): undefined => undefined,
             openFlashcardV2Management: () => flashcards.push("manage"),
@@ -68,16 +69,16 @@ test("native mobile menus list workspaces before navigation and omit the standal
         assert.doesNotMatch(html, /data-menu-group="flashcards"/);
         assert.match(html, /data-menu-group="navigation"[\s\S]*?id="menuFlashcards"[\s\S]*?data-menu-group="create"/);
         exports.getMobileMainMenuHandler("menuFlashcards")({});
-        assert.equal(sheetItems.length, 7);
+        assert.equal(sheetItems.length, 8);
         sheetItems.forEach(item => item.click());
-        assert.deepEqual(flashcards.splice(0), ["review", "choose", "manage", "decks", "presets", "statistics", "anki"]);
+        assert.deepEqual(flashcards.splice(0), ["review", "all", "choose", "manage", "decks", "presets", "statistics", "anki"]);
         assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);
         assert.match(html, /id="menuFlashcards-statistics"[^>]*><svg[^>]*><use xlink:href="#iconChartColumnIncreasing"/);
-        for (const id of ["menuCard", "menuFlashcards-chooseDeck", "menuFlashcards-manage", "menuFlashcards-reviewSets",
+        for (const id of ["menuCard", "menuFlashcards-flashcardReviewAll", "menuFlashcards-chooseDeck", "menuFlashcards-manage", "menuFlashcards-reviewSets",
             "menuFlashcards-presets", "menuFlashcards-statistics", "menuFlashcards-anki"]) {
             assert.ok(html.includes(`id="${id}" class="b3-menu__item config-search-hidden" data-menu-search-only="true"`));
             exports.getMobileMainMenuHandler(id)({});
         }
-        assert.deepEqual(flashcards, ["review", "choose", "manage", "decks", "presets", "statistics", "anki"]);
+        assert.deepEqual(flashcards, ["review", "all", "choose", "manage", "decks", "presets", "statistics", "anki"]);
     }
 });

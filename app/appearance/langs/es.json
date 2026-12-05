@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Abre el mazo preferido. Si no hay uno configurado o disponible, repasa todas las tarjetas",
 	"flashcardReviewBlock": "Repasar las tarjetas de este bloque",
 	"flashcardCustomReview": "Repaso personalizado",
 	"flashcardIncludeChildBlocks": "Incluir bloques secundarios",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Elige para qué archivos locales se muestra la ruta completa y se pide confirmación antes de abrirlos",
 	"localFileOpenConfirmAll": "Confirmar todos los tipos de archivo",
 	"localFileOpenConfirmRisky": "Confirmar solo archivos de alto riesgo o no reconocidos",
-	"keymapFlashcardReviewWorkspace": "Repasar las tarjetas del espacio de trabajo",
 	"keymapFlashcardReviewScope": "Repasar las tarjetas del ámbito actual",
 	"flashcardManagementShowAnswer": "Mostrar respuestas",
 	"flashcardManagementShowAnswerTip": "Mostrar resúmenes de las respuestas en la lista de tarjetas cuando tengan una respuesta independiente",

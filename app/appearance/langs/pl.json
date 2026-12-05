@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Otwiera preferowaną talię. Gdy nie jest ustawiona lub jest niedostępna, powtarza wszystkie fiszki",
 	"flashcardReviewBlock": "Powtórz fiszki w tym bloku",
 	"flashcardCustomReview": "Powtórka niestandardowa",
 	"flashcardIncludeChildBlocks": "Uwzględnij bloki podrzędne",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Wybierz pliki lokalne, dla których przed otwarciem zostanie wyświetlona pełna ścieżka i prośba o potwierdzenie",
 	"localFileOpenConfirmAll": "Potwierdzaj wszystkie typy plików",
 	"localFileOpenConfirmRisky": "Potwierdzaj tylko pliki wysokiego ryzyka lub nierozpoznane",
-	"keymapFlashcardReviewWorkspace": "Powtórz fiszki w obszarze roboczym",
 	"keymapFlashcardReviewScope": "Powtórz fiszki w bieżącym zakresie",
 	"flashcardManagementShowAnswer": "Pokaż odpowiedzi",
 	"flashcardManagementShowAnswerTip": "Pokazuje podsumowania odpowiedzi na liście kart, jeśli karta ma osobną odpowiedź",

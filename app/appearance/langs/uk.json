@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Відкриває бажану колоду. Якщо її не вибрано або вона недоступна, повторюються всі картки",
 	"flashcardReviewBlock": "Повторити картки в цьому блоці",
 	"flashcardCustomReview": "Власне повторення",
 	"flashcardIncludeChildBlocks": "Включити дочірні блоки",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Виберіть, для яких локальних файлів перед відкриттям відображається повний шлях і запитується підтвердження",
 	"localFileOpenConfirmAll": "Підтверджувати для всіх типів файлів",
 	"localFileOpenConfirmRisky": "Підтверджувати лише для небезпечних або нерозпізнаних файлів",
-	"keymapFlashcardReviewWorkspace": "Повторити картки робочого простору",
 	"keymapFlashcardReviewScope": "Повторити картки в поточній області",
 	"flashcardManagementShowAnswer": "Показувати відповіді",
 	"flashcardManagementShowAnswerTip": "Показувати стислий зміст відповідей у списку карток, якщо картка має окрему відповідь",

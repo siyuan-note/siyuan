@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Ouvre le paquet préféré. Si aucun paquet préféré n’est défini ou disponible, toutes les cartes sont révisées",
 	"flashcardReviewBlock": "Réviser les cartes de ce bloc",
 	"flashcardCustomReview": "Révision personnalisée",
 	"flashcardIncludeChildBlocks": "Inclure les blocs enfants",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Choisissez les fichiers locaux dont le chemin complet s’affiche et dont l’ouverture demande une confirmation",
 	"localFileOpenConfirmAll": "Confirmer tous les types de fichiers",
 	"localFileOpenConfirmRisky": "Confirmer uniquement les fichiers à risque élevé ou non reconnus",
-	"keymapFlashcardReviewWorkspace": "Réviser les cartes mémoire de l’espace de travail",
 	"keymapFlashcardReviewScope": "Réviser les cartes mémoire de la portée actuelle",
 	"flashcardManagementShowAnswer": "Afficher les réponses",
 	"flashcardManagementShowAnswerTip": "Afficher un résumé des réponses dans la liste pour les cartes qui ont une réponse distincte",

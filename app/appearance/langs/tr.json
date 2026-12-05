@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Tercih edilen desteyi açar. Deste ayarlanmamışsa veya kullanılamıyorsa tüm kartları tekrarlar",
 	"flashcardReviewBlock": "Bu bloktaki kartları tekrar et",
 	"flashcardCustomReview": "Özel tekrar",
 	"flashcardIncludeChildBlocks": "Alt blokları dahil et",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Açılmadan önce tam yolu gösterilecek ve onay istenecek yerel dosyaları seçin",
 	"localFileOpenConfirmAll": "Tüm dosya türlerini onayla",
 	"localFileOpenConfirmRisky": "Yalnızca yüksek riskli veya tanınmayan dosyaları onayla",
-	"keymapFlashcardReviewWorkspace": "Çalışma alanındaki bilgi kartlarını tekrarla",
 	"keymapFlashcardReviewScope": "Geçerli kapsamdaki bilgi kartlarını tekrarla",
 	"flashcardManagementShowAnswer": "Yanıtları göster",
 	"flashcardManagementShowAnswerTip": "Ayrı yanıtı olan kartların yanıt özetlerini kart listesinde göster",

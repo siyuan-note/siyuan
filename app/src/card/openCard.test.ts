@@ -38,7 +38,7 @@ const globalReviewFixture = (migration = "Active") => {
     const reviews: string[] = [];
     const dialogs: {element: {getAttribute: () => string; hasAttribute: () => boolean}}[] = [];
     let deliverStatus: () => void;
-    const {openCard} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
+    const {openAllFlashcards, openCard} = loadModule<typeof import("./openCard")>("src/card/openCard.ts", {
         require: () => ({
             Constants: {DIALOG_OPENCARD: "review"},
             fetchPost: (url: string, _data: unknown, callback: (response: unknown) => void) => {
@@ -53,7 +53,7 @@ const globalReviewFixture = (migration = "Active") => {
     });
     const app = {} as Parameters<typeof openCard>[0];
     return {requests, reviews, dialogs, open: (picker?: boolean, openOnly?: boolean) => openCard(app, picker, openOnly),
-        deliverStatus: () => deliverStatus()};
+        openAll: (openOnly = false) => openAllFlashcards(app, openOnly), deliverStatus: () => deliverStatus()};
 };
 
 test("menu and global shortcut both start a new review through the preferred deck or all cards", () => {
@@ -74,6 +74,18 @@ test("open-only review checks for a dialog before and after the migration lookup
     fixture.open(false, true);
     assert.deepEqual(fixture.requests, ["/api/flashcard/getMigrationStatus"]);
     assert.deepEqual(fixture.reviews, []);
+});
+
+test("explicit review of all cards bypasses the preferred deck and works before migration", () => {
+    const active = globalReviewFixture();
+    active.openAll(true);
+    active.deliverStatus();
+    assert.deepEqual(active.reviews, ["all"]);
+    const legacy = globalReviewFixture("Legacy");
+    legacy.openAll();
+    legacy.deliverStatus();
+    assert.deepEqual(legacy.requests, ["/api/flashcard/getMigrationStatus", "/api/riff/getRiffDueCards"]);
+    assert.deepEqual(legacy.reviews, []);
 });
 
 test("the toolbar picker and legacy review use their respective entry points", () => {

@@ -849,7 +849,7 @@ const hasOpenFlashcardDialog = () => window.siyuan.dialogs.some((item) =>
     item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD ||
     item.element.hasAttribute("data-flashcard-v2-review"));
 
-export const openCard = (app: App, selectReviewSet = false, openOnly = false) => {
+const openWorkspaceReview = (app: App, mode: Parameters<typeof openFlashcardV2ReviewPicker>[1], openOnly: boolean) => {
     if (window.siyuan.config.readonly) {
         return;
     }
@@ -864,10 +864,15 @@ export const openCard = (app: App, selectReviewSet = false, openOnly = false) =>
             return;
         }
         if (!window.siyuan.config.readonly && (!openOnly || !hasOpenFlashcardDialog())) {
-            openFlashcardV2ReviewPicker(app, selectReviewSet ? "preferredOrChoose" : "preferredOrAll");
+            openFlashcardV2ReviewPicker(app, mode);
         }
     });
 };
+
+export const openCard = (app: App, selectReviewSet = false, openOnly = false) =>
+    openWorkspaceReview(app, selectReviewSet ? "preferredOrChoose" : "preferredOrAll", openOnly);
+
+export const openAllFlashcards = (app: App, openOnly = false) => openWorkspaceReview(app, "all", openOnly);
 
 export const openCardByScope = (app: App, cardType: "doc" | "notebook", id: string, title: string, openOnly = false) => {
     if (window.siyuan.config.readonly) {

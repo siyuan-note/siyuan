@@ -792,6 +792,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
         sortable: false,
         children: [node("riffCard", lang("riffCard"), true, [
             node("spaceRepetition", lang("spaceRepetition")),
+            node("flashcardReviewAll", lang("flashcardReviewAll")),
             node("resumeReview", lang("flashcardResumePreviousReview")),
             node("manage", lang("flashcardManageCards")),
             node("reviewSets", lang("flashcardManageDecks")),

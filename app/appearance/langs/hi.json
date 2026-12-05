@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "पसंदीदा डेक खोलता है। पसंदीदा डेक सेट नहीं है या उपलब्ध नहीं है, तो सभी कार्ड की समीक्षा करता है",
 	"flashcardReviewBlock": "इस ब्लॉक के कार्ड की समीक्षा करें",
 	"flashcardCustomReview": "कस्टम समीक्षा",
 	"flashcardIncludeChildBlocks": "चाइल्ड ब्लॉक शामिल करें",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "चुनें कि किन स्थानीय फ़ाइलों को खोलने से पहले पूरा पथ दिखाया जाए और पुष्टि माँगी जाए",
 	"localFileOpenConfirmAll": "सभी फ़ाइल प्रकारों के लिए पुष्टि करें",
 	"localFileOpenConfirmRisky": "केवल ज़्यादा जोखिम वाली या अज्ञात फ़ाइलों के लिए पुष्टि करें",
-	"keymapFlashcardReviewWorkspace": "कार्यस्थान के फ़्लैशकार्ड की समीक्षा करें",
 	"keymapFlashcardReviewScope": "वर्तमान दायरे के फ़्लैशकार्ड की समीक्षा करें",
 	"flashcardManagementShowAnswer": "उत्तर दिखाएँ",
 	"flashcardManagementShowAnswerTip": "अलग उत्तर वाले कार्डों के उत्तरों का सारांश कार्ड सूची में दिखाएँ",

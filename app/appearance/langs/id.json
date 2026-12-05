@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Membuka dek pilihan. Jika belum ditetapkan atau tidak tersedia, semua kartu akan diulas",
 	"flashcardReviewBlock": "Ulas kartu dalam blok ini",
 	"flashcardCustomReview": "Ulasan kustom",
 	"flashcardIncludeChildBlocks": "Sertakan blok anak",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Pilih berkas lokal yang menampilkan jalur lengkap dan memerlukan konfirmasi sebelum dibuka",
 	"localFileOpenConfirmAll": "Konfirmasi semua jenis berkas",
 	"localFileOpenConfirmRisky": "Konfirmasi hanya berkas berisiko tinggi atau tidak dikenali",
-	"keymapFlashcardReviewWorkspace": "Ulangi kartu belajar di ruang kerja",
 	"keymapFlashcardReviewScope": "Ulangi kartu belajar dalam cakupan saat ini",
 	"flashcardManagementShowAnswer": "Tampilkan jawaban",
 	"flashcardManagementShowAnswerTip": "Tampilkan ringkasan jawaban pada daftar kartu yang memiliki jawaban terpisah",

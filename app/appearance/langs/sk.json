@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Otvorí preferovaný balík. Ak nie je nastavený alebo dostupný, zopakujú sa všetky kartičky",
 	"flashcardReviewBlock": "Zopakovať kartičky v tomto bloku",
 	"flashcardCustomReview": "Vlastné opakovanie",
 	"flashcardIncludeChildBlocks": "Zahrnúť podradené bloky",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Vyberte, pri ktorých lokálnych súboroch sa pred otvorením zobrazí celá cesta a vyžiada sa potvrdenie",
 	"localFileOpenConfirmAll": "Potvrdzovať všetky typy súborov",
 	"localFileOpenConfirmRisky": "Potvrdzovať len súbory s vysokým rizikom alebo nerozpoznané súbory",
-	"keymapFlashcardReviewWorkspace": "Opakovať kartičky v pracovnom priestore",
 	"keymapFlashcardReviewScope": "Opakovať kartičky v aktuálnom rozsahu",
 	"flashcardManagementShowAnswer": "Zobraziť odpovede",
 	"flashcardManagementShowAnswerTip": "Zobrazí súhrny odpovedí v zozname kariet, ak má karta samostatnú odpoveď",

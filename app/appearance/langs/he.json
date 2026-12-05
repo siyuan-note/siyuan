@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "פתיחת החפיסה המועדפת. אם לא הוגדרה חפיסה מועדפת או שהיא אינה זמינה, חוזרים על כל הכרטיסים",
 	"flashcardReviewBlock": "חזרה על הכרטיסים בבלוק הזה",
 	"flashcardCustomReview": "חזרה מותאמת אישית",
 	"flashcardIncludeChildBlocks": "הכללת בלוקי משנה",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "בחירה באילו קבצים מקומיים יוצג הנתיב המלא ויידרש אישור לפני הפתיחה",
 	"localFileOpenConfirmAll": "אישור לכל סוגי הקבצים",
 	"localFileOpenConfirmRisky": "אישור רק לקבצים בסיכון גבוה או שאינם מזוהים",
-	"keymapFlashcardReviewWorkspace": "חזרה על כרטיסיות בסביבת העבודה",
 	"keymapFlashcardReviewScope": "חזרה על כרטיסיות בתחום הנוכחי",
 	"flashcardManagementShowAnswer": "הצגת תשובות",
 	"flashcardManagementShowAnswerTip": "הצגת תקצירי תשובות ברשימת הכרטיסים כאשר לכרטיס יש תשובה נפרדת",

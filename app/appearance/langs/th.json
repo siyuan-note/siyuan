@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "เปิดสำรับที่ต้องการ หากยังไม่ได้ตั้งค่าหรือใช้สำรับนั้นไม่ได้ จะทบทวนการ์ดทั้งหมด",
 	"flashcardReviewBlock": "ทบทวนการ์ดในบล็อกนี้",
 	"flashcardCustomReview": "การทบทวนแบบกำหนดเอง",
 	"flashcardIncludeChildBlocks": "รวมบล็อกย่อย",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "เลือกไฟล์ในเครื่องที่จะแสดงเส้นทางแบบเต็มและขอการยืนยันก่อนเปิด",
 	"localFileOpenConfirmAll": "ยืนยันไฟล์ทุกประเภท",
 	"localFileOpenConfirmRisky": "ยืนยันเฉพาะไฟล์ที่มีความเสี่ยงสูงหรือไม่รู้จัก",
-	"keymapFlashcardReviewWorkspace": "ทบทวนแฟลชการ์ดในพื้นที่ทำงาน",
 	"keymapFlashcardReviewScope": "ทบทวนแฟลชการ์ดในขอบเขตปัจจุบัน",
 	"flashcardManagementShowAnswer": "แสดงคำตอบ",
 	"flashcardManagementShowAnswerTip": "แสดงสรุปคำตอบในรายการการ์ดเมื่อการ์ดมีคำตอบแยกต่างหาก",

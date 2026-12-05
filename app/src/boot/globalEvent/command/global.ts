@@ -36,7 +36,7 @@ import {Constants} from "../../../constants";
 import {editorConfigApi} from "../../../config/tabs/editorRuntime";
 import {lockScreen} from "../../../dialog/processSystem";
 import {newFile} from "../../../util/newFile";
-import {openCard} from "../../../card/openCard";
+import {openAllFlashcards, openCard} from "../../../card/openCard";
 import {syncGuide} from "../../../sync/syncGuide";
 import {unsplitCurrentWnd, unsplitWnd} from "../../../menus/tab";
 import {openFile} from "../../../editor/util";
@@ -473,6 +473,9 @@ export const globalCommand = (command: string, app: App, range?: Range, openOnly
             return true;
         case "riffCard":
             openCard(app, false, openOnly);
+            return true;
+        case "flashcardReviewAll":
+            openAllFlashcards(app, openOnly);
             return true;
         case "selectOpen1":
             selectOpenTab();

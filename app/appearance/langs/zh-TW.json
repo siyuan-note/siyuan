@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "優先開啟首選卡包，未設定或卡包無法使用時複習全部卡片",
 	"flashcardReviewBlock": "複習目前區塊的閃卡",
 	"flashcardCustomReview": "自訂複習",
 	"flashcardIncludeChildBlocks": "包含子區塊",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "選擇哪些本機檔案在開啟前需要顯示完整路徑並要求確認",
 	"localFileOpenConfirmAll": "確認所有類型的檔案",
 	"localFileOpenConfirmRisky": "僅確認高風險或無法識別的檔案",
-	"keymapFlashcardReviewWorkspace": "複習工作空間閃卡",
 	"keymapFlashcardReviewScope": "複習目前範圍的閃卡",
 	"flashcardManagementShowAnswer": "顯示答案",
 	"flashcardManagementShowAnswerTip": "在清單中顯示有獨立答案的卡片的答案摘要",

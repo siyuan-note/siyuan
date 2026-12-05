@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Mở bộ thẻ ưu tiên. Nếu chưa thiết lập hoặc không thể dùng bộ đó, sẽ ôn tập tất cả thẻ",
 	"flashcardReviewBlock": "Ôn tập các thẻ trong khối này",
 	"flashcardCustomReview": "Ôn tập tùy chỉnh",
 	"flashcardIncludeChildBlocks": "Bao gồm khối con",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Chọn các tệp cục bộ cần hiển thị đường dẫn đầy đủ và yêu cầu xác nhận trước khi mở",
 	"localFileOpenConfirmAll": "Xác nhận mọi loại tệp",
 	"localFileOpenConfirmRisky": "Chỉ xác nhận tệp có rủi ro cao hoặc không nhận dạng được",
-	"keymapFlashcardReviewWorkspace": "Ôn tập thẻ ghi nhớ trong không gian làm việc",
 	"keymapFlashcardReviewScope": "Ôn tập thẻ ghi nhớ trong phạm vi hiện tại",
 	"flashcardManagementShowAnswer": "Hiện câu trả lời",
 	"flashcardManagementShowAnswerTip": "Hiện phần tóm tắt câu trả lời trong danh sách thẻ khi thẻ có câu trả lời riêng",

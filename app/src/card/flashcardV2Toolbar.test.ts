@@ -9,12 +9,13 @@ const start = source.indexOf("let flashcardReviewPickerPending =");
 const end = source.indexOf("export const openFlashcardV2ReviewSets =", start);
 const compiled = transpileModule(source.slice(start, end).replaceAll("export const", "const") +
     "\n({openFlashcardV2ReviewPicker, openFlashcardV2ToolbarMenu});", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-type OpeningMode = "choose" | "preferredOrChoose" | "preferredOrAll";
+type OpeningMode = "choose" | "preferredOrChoose" | "preferredOrAll" | "all";
 
 const tick = () => new Promise<void>(resolve => setImmediate(resolve));
 
 const launcher = (preferredReviewSetID?: string) => {
     let lists = 0;
+    let preferenceLookups = 0;
     let dialogs = 0;
     let resolveList: () => void;
     let resolved = false;
@@ -35,6 +36,7 @@ const launcher = (preferredReviewSetID?: string) => {
         bindFlashcardV2ReviewOptions: () => () => ({}),
         fetchSyncPost: async (url: string, payload: {entityID?: string}) => {
             assert.equal(url, "/api/flashcard/getEntity");
+            preferenceLookups++;
             const found = payload.entityID === "preferred";
             return {code: 0, data: {found, revision: found ?
                 {entityID: "preferred", payload: {name: "Chosen deck", defaultReviewMode: "reinforcement"}} : null}};
@@ -63,7 +65,7 @@ const launcher = (preferredReviewSetID?: string) => {
         },
     }) as {openFlashcardV2ReviewPicker: (app: object, mode?: OpeningMode) => void};
     return {sessions, show: (mode: OpeningMode = "preferredOrChoose") => testState.openFlashcardV2ReviewPicker({}, mode),
-        listCount: () => lists, dialogCount: () => dialogs, finishList: () => resolveList(), close: () => close()};
+        listCount: () => lists, preferenceCount: () => preferenceLookups, dialogCount: () => dialogs, finishList: () => resolveList(), close: () => close()};
 };
 
 test("toolbar opens a valid preferred deck using the deck's review mode", async () => {
@@ -93,6 +95,16 @@ test("unavailable or bypassed preference uses a single picker for concurrent cli
         await tick();
         assert.equal(h.listCount(), 2);
     }
+});
+
+test("explicit all-card review opens the workspace without resolving the preferred deck or showing the picker", async () => {
+    const h = launcher("preferred");
+    h.show("all");
+    await tick();
+    assert.deepEqual(h.sessions, [["", "normal"]]);
+    assert.equal(h.listCount(), 0);
+    assert.equal(h.preferenceCount(), 0);
+    assert.equal(h.dialogCount(), 0);
 });
 
 test("global review uses a valid preferred deck and falls back to all cards without showing the picker", async () => {

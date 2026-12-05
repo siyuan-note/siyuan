@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "优先打开首选卡包，未设置或卡包不可用时复习全部卡片",
 	"flashcardReviewBlock": "复习当前块的闪卡",
 	"flashcardCustomReview": "自定义复习",
 	"flashcardIncludeChildBlocks": "包含子块",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "选择哪些本地文件在打开前需要显示完整路径并请求确认",
 	"localFileOpenConfirmAll": "确认所有类型的文件",
 	"localFileOpenConfirmRisky": "仅确认高风险或无法识别的文件",
-	"keymapFlashcardReviewWorkspace": "复习工作空间闪卡",
 	"keymapFlashcardReviewScope": "复习当前范围的闪卡",
 	"flashcardManagementShowAnswer": "显示答案",
 	"flashcardManagementShowAnswerTip": "在列表中显示有独立答案的卡片的答案摘要",
@@ -82,7 +82,7 @@
 	"flashcardResumePreviousReview": "继续上次复习",
 	"flashcardChooseDeck": "选择卡包",
 	"flashcardPreferredDeck": "首选卡包",
-	"flashcardReviewAll": "全部复习",
+	"flashcardReviewAll": "复习全部卡片",
 	"flashcardReplaceImage": "替换图片",
 	"flashcardImageAspectChanged": "图片宽高比已变化，请检查遮挡框位置",
 	"flashcardReplaceImageShared": "这张图片关联了多个卡源，暂时无法替换",

@@ -808,6 +808,12 @@
     div.config-keymap__row > .b3-list-item__text {
       padding-left: 0;
     }
+
+    &__description {
+      display: block;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 
   &-bazaar {

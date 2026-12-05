@@ -1,4 +1,5 @@
 {
+	"keymapFlashcardReviewWorkspaceTip": "Отвара жељени шпил. Ако није подешен или доступан, понављају се све картице",
 	"flashcardReviewBlock": "Понови картице у овом блоку",
 	"flashcardCustomReview": "Прилагођено понављање",
 	"flashcardIncludeChildBlocks": "Укључи подређене блокове",
@@ -13,7 +14,6 @@
 	"localFileOpenConfirmationTip": "Изаберите за које локалне датотеке се приказује путања и тражи потврда пре отварања",
 	"localFileOpenConfirmAll": "Потврда за све типове датотека",
 	"localFileOpenConfirmRisky": "Потврда само за ризичне или непрепознате датотеке",
-	"keymapFlashcardReviewWorkspace": "Понови картице у радном простору",
 	"keymapFlashcardReviewScope": "Понови картице у тренутном опсегу",
 	"flashcardManagementShowAnswer": "Prikaži odgovore",
 	"flashcardManagementShowAnswerTip": "Prikaži sažetke odgovora na listi kartica koje imaju zaseban odgovor",

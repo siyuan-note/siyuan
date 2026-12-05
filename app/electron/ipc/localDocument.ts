@@ -252,7 +252,7 @@ const matchesOfficeFormat = async (file: FileHandle, size: number, ext: string) 
 
 const matchesDocumentFormat = async (file: FileHandle, size: number, ext: string) => {
     if (officeMainPart.has(ext)) {
-        return size === 0 || await matchesOfficeFormat(file, size, ext);
+        return matchesOfficeFormat(file, size, ext);
     }
     if (textExtensions.has(ext)) {
         if (size > 1024 * 1024) {
@@ -293,7 +293,7 @@ export const getLocalDocumentToOpen = async (filePath: string, workspaceDir: str
         try {
             const before = await file.stat();
             if (!before.isFile() || (process.platform !== "win32" && (before.mode & 0o111) !== 0) ||
-                !(await matchesDocumentFormat(file, before.size, ext))) {
+                (before.size !== 0 && !(await matchesDocumentFormat(file, before.size, ext)))) {
                 return;
             }
             const after = await lstat(resolvedPath);

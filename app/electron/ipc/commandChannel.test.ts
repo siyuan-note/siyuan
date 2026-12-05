@@ -99,8 +99,8 @@ test("desktop opening confirms by default and only exempts recognized local docu
     const binarySource = path.join(temp, "binary.cpp");
     const docx = path.join(temp, "spaced-manifest.docx");
     const docxWithComment = path.join(temp, "with-comment.docx");
-    const emptyOfficeFiles = [".docx", ".xlsx", ".pptx"].map(ext => path.join(temp, "empty" + ext));
-    const emptyUnrecognizedFiles = [".exe", ".png", ".json"].map(ext => path.join(temp, "empty" + ext));
+    const emptyAllowedFiles = [".docx", ".xlsx", ".pptx", ".png", ".json"].map(ext => path.join(temp, "empty" + ext));
+    const emptyUnrecognizedFiles = [".exe", ".unknown"].map(ext => path.join(temp, "empty" + ext));
     const invalidDocx = path.join(temp, "invalid.docx");
     // 内容类型清单的属性使用不同引号，等号两侧有空格。
     const officeArchive = Buffer.from(
@@ -164,7 +164,7 @@ test("desktop opening confirms by default and only exempts recognized local docu
         writeFile(binarySource, Buffer.from([0, 1, 2, 3])),
         writeFile(docx, officeArchive),
         writeFile(docxWithComment, Buffer.concat([commentedArchive, zipComment])),
-        ...[...emptyOfficeFiles, ...emptyUnrecognizedFiles].map(filePath => writeFile(filePath, "")),
+        ...[...emptyAllowedFiles, ...emptyUnrecognizedFiles].map(filePath => writeFile(filePath, "")),
         writeFile(invalidDocx, "This is not an Office archive."),
         ...[...additionalText, ...invalidAdditionalFiles].map(([name, content]) => writeFile(path.join(temp, name), content)),
         ...media.map(([filePath, header]) => writeFile(filePath, Buffer.from(header, "hex"))),
@@ -185,7 +185,7 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await check(markdown, "prompt");
     await check(sourceFiles[0], "prompt");
     await check(docx, "prompt");
-    for (const filePath of emptyOfficeFiles) {
+    for (const filePath of emptyAllowedFiles) {
         await check(filePath, "prompt");
     }
     await saveMode("risky-or-unknown");
@@ -197,7 +197,7 @@ test("desktop opening confirms by default and only exempts recognized local docu
     await check(badJSON, "prompt");
     await check(docx, "open");
     await check(docxWithComment, "open");
-    for (const filePath of emptyOfficeFiles) {
+    for (const filePath of emptyAllowedFiles) {
         await check(filePath, "open");
     }
     for (const filePath of [...emptyUnrecognizedFiles, invalidDocx]) {

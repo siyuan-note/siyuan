@@ -2516,7 +2516,7 @@
   position: sticky;
   inset-block-end: 0;
   padding-block-start: 8px;
-  background: var(--b3-theme-background);
+  background: var(--flashcard-management-surface, var(--b3-theme-background));
 }
 
 @container flashcard-statistics (max-width: 720px) {

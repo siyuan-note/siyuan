@@ -2355,7 +2355,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In a wide desktop window, click a card title to view its source block on the right. Use the row’s preview button to open the card preview."
+					"Data": "In a wide desktop window, click a card title to view its source block on the right. Use Suspend or Resume reviewing at the bottom of the source preview to change the card’s review status. Use the row’s preview button to open the card preview."
 				}
 			]
 		},

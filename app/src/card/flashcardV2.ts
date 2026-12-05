@@ -2666,7 +2666,8 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 sourcePreviewBody.textContent = window.siyuan.languages.loading;
                 const state = card.reviewState;
                 const suspend = sourcePreview.querySelector<HTMLButtonElement>("[data-type=drawerSuspend]");
-                suspend.textContent = state.suspended ? lang.flashcardResumeReview : lang.flashcardSuspendUntilResumed;
+                suspend.textContent = state.suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend;
+                suspend.title = state.suspended ? "" : lang.flashcardReviewSuspendTip;
                 sourceDetails.innerHTML = `<div class="card__manage-drawer-face"><strong>${escapeHtml(lang.flashcardManagementPrompt)}</strong>
 <p data-drawer-front>${escapeHtml(card.sourceTitle || "")}</p><strong>${escapeHtml(lang.flashcardManagementAnswer)}</strong>
 <p data-drawer-back>—</p><strong>${escapeHtml(lang.flashcardManagementParentBlock)}</strong><p data-drawer-parent>—</p></div>
@@ -2881,33 +2882,35 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             };
             const openBatchMenu = (target: HTMLButtonElement, position?: {x: number, y: number}) => {
                 const lang = window.siyuan.languages;
-                const option = (value: string, label: string): IMenu => ({
-                    label, click: () => applyBatchAction(value, target),
+                const option = (value: string, label: string, icon?: string, description?: string): IMenu => ({
+                    label, icon, click: () => applyBatchAction(value, target),
+                    bind: description ? (element) => { element.title = description; } : undefined,
                 });
                 toggleMenu({target, toggle: position ? false : undefined, build: (_menu, session) => {
                     const menu = new Menu();
                     menu.element.classList.add("b3-menu--compact-icons");
-                    menu.addItem(option("tags", lang.tag));
-                    menu.addItem(option("editLater", lang.flashcardEditLater));
-                    menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet));
-                    menu.addItem({label: lang.flashcardReviewState, submenu: [
-                        option("suspend", lang.flashcardSuspendUntilResumed), option("resume", lang.flashcardResumeReview),
-                        option("bury", lang.flashcardBury), option("unbury", lang.flashcardUnbury),
+                    menu.addItem(option("tags", lang.tag, "iconTag"));
+                    menu.addItem(option("editLater", lang.flashcardEditLater, "iconClock"));
+                    menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet, reviewSetID ? "iconClose" : "iconDatabase"));
+                    menu.addItem({label: lang.flashcardReviewState, icon: "iconPause", submenu: [
+                        option("suspend", lang.flashcardReviewSuspend, "iconPause", lang.flashcardSuspendUntilResumed),
+                        option("resume", lang.flashcardResumeReview, "iconPlay"),
+                        option("bury", lang.flashcardBury, "iconClock"), option("unbury", lang.flashcardUnbury, "iconClock"),
                     ]});
-                    menu.addItem({label: lang.setDueTime, submenu: [
-                        option("setDue", lang.setDueTime), option("reset", lang.reset),
+                    menu.addItem({label: lang.setDueTime, icon: "iconCalendar", submenu: [
+                        option("setDue", lang.setDueTime, "iconCalendar"), option("reset", lang.reset, "iconUndo"),
                     ]});
-                    menu.addItem({label: lang.flashcardFlag, submenu: Array.from({length: 8}, (_, flag) =>
-                        option("setFlag:" + flag, flashcardV2FlagLabel(flag, flagDefinitions)))});
-                    menu.addItem({label: lang.flashcardPreset, submenu: [option("setPreset:", lang.default),
+                    menu.addItem({label: lang.flashcardFlag, icon: "iconFlag", submenu:
+                        flashcardV2FlagMenuItems(-1, flagDefinitions, flag => applyBatchAction("setFlag:" + flag, target))});
+                    menu.addItem({label: lang.flashcardPreset, icon: "iconSettings", submenu: [option("setPreset:", lang.default),
                         ...managementOptions.presets.map(preset => option("setPreset:" + preset.id, preset.name))]});
-                    menu.addItem({label: lang.flashcardPriority, submenu: ["", "exam", "learning", "retaining", "paused"]
+                    menu.addItem({label: lang.flashcardPriority, icon: "iconUp", submenu: ["", "exam", "learning", "retaining", "paused"]
                         .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
                     if (!window.siyuan.config.readonly) {
-                        menu.addItem({...option("remove", lang.removeCard), icon: "iconTrashcan"});
+                        menu.addItem(option("remove", lang.removeCard, "iconTrashcan"));
                     }
                     menu.addSeparator();
-                    menu.addItem({label: lang.cancel, click: () => {
+                    menu.addItem({label: lang.cancel, icon: "iconClose", click: () => {
                         if (listenerOptions.signal.aborted || isBatchPending()) { return; }
                         selectedCardIDs.clear();
                         refreshSelection();

@@ -252,8 +252,8 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     assert.match(reload, /owner\.view\.refresh\(\)/);
     assert.doesNotMatch(reload, /signal\.aborted/);
     assert.doesNotMatch(management, /<select data-type="batchAction"/);
-    assert.match(management, /label: lang\.flashcardReviewState, submenu:/);
-    assert.match(management, /label: lang\.flashcardPreset, submenu:/);
+    assert.match(management, /label: lang\.flashcardReviewState, icon: "iconPause", submenu:/);
+    assert.match(management, /label: lang\.flashcardPreset, icon: "iconSettings", submenu:/);
     assert.match(management, /if \(action === "reset"\) \{\s*confirmDialog\(\{\s*title: window\.siyuan\.languages\.reset,/);
 });
 
@@ -758,12 +758,18 @@ test("management gallery reserves its footer and the table keeps status badges i
         list.style.overflow = "auto";
         row.setAttribute("data-selected", "");
         const actions = row.querySelector<HTMLElement>(".card__manage-row-actions");
+        const drawerActions = dialog.appendChild(document.createElement("div"));
+        drawerActions.className = "card__manage-drawer-actions";
         for (const [surface, editor, expected] of [["#f6f6f6", "#fff", "rgb(246, 246, 246)"],
             ["#2c2c2c", "#1e1e1e", "rgb(44, 44, 44)"]]) {
             dialog.style.setProperty("--b3-theme-surface", surface);
             dialog.style.setProperty("--b3-theme-background", editor);
             if (getComputedStyle(actions).backgroundColor !== expected) {
                 throw new Error("Pinned actions use a different surface than the dialog");
+            }
+            const footer = getComputedStyle(drawerActions);
+            if (footer.backgroundColor !== expected || footer.position !== "sticky") {
+                throw new Error("Source preview actions should stay pinned and match the dialog surface");
             }
         }
         const controls = actions.querySelectorAll("button");

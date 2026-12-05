@@ -1952,9 +1952,17 @@ func serveWebSocket(ginServer *gin.Engine) {
 
 		// 未设置锁屏密码时只放行本机连接，与 HTTP 接口的放行策略保持一致，
 		// 否则远程客户端可以完全跳过认证接收内核推送
-		authOk := !model.IsAccessAuthRequired() && (util.SiYuanAccessAuthCodeBypass || isLocalWebSocketRequest(s.Request))
+		accessEpoch := model.AccessAuthCodeEpoch()
+		authRequired := model.IsAccessAuthRequired()
+		authOk := !authRequired && (util.SiYuanAccessAuthCodeBypass || isLocalWebSocketRequest(s.Request))
+		var revalidate func() bool
+		if authOk {
+			revalidate = func() bool {
+				return accessEpoch == model.AccessAuthCodeEpoch() && !model.IsAccessAuthRequired()
+			}
+		}
 
-		if model.IsAccessAuthRequired() {
+		if authRequired {
 			session, err := sessionStore.Get(s.Request, util.SessionCookieName)
 			if err != nil {
 				authOk = false
@@ -1974,6 +1982,12 @@ func serveWebSocket(ginServer *gin.Engine) {
 						accessCodeAuth := model.IsAccessCodeSessionAuthenticated(workspaceSess)
 						oidcAuth := model.IsOIDCSessionAuthenticated(workspaceSess)
 						authOk = accessCodeAuth || oidcAuth
+						if authOk {
+							revalidate = func() bool {
+								return (accessEpoch == model.AccessAuthCodeEpoch() && model.IsAccessCodeSessionAuthenticated(workspaceSess)) ||
+									model.IsOIDCSessionAuthenticated(workspaceSess)
+							}
+						}
 						if oidcAuth && !accessCodeAuth {
 							s.Set("oidcSessionVersion", workspaceSess.OIDCSessionVersion)
 						}
@@ -1983,13 +1997,16 @@ func serveWebSocket(ginServer *gin.Engine) {
 		}
 
 		// REF: https://github.com/siyuan-note/siyuan/issues/11364
-		if !authOk {
-			if token := model.ParseXAuthToken(s.Request); token != nil {
-				authOk = token.Valid && model.IsValidRole(model.GetClaimRole(model.GetTokenClaims(token)), []model.Role{
-					model.RoleAdministrator,
-					model.RoleEditor,
-					model.RoleReader,
-				})
+		token := model.ParseXAuthToken(s.Request)
+		if token != nil {
+			if token.Valid && model.IsValidRole(model.GetClaimRole(model.GetTokenClaims(token)), []model.Role{
+				model.RoleAdministrator,
+				model.RoleEditor,
+				model.RoleReader,
+			}) {
+				authOk = true
+				revalidate = nil
+				s.UnSet("oidcSessionVersion")
 			}
 		}
 
@@ -2008,13 +2025,13 @@ func serveWebSocket(ginServer *gin.Engine) {
 		}
 
 		// 标记发布服务的连接
-		if token := model.ParseXAuthToken(s.Request); token != nil {
+		if token != nil {
 			if model.IsPublishServiceToken(token) {
 				s.Set("isPublish", true)
 			}
 		}
 
-		util.AddPushChan(s)
+		util.AddPushChan(s, revalidate)
 		//sessionId, _ := s.Get("id")
 		//logging.LogInfof("ws [%s] connected", sessionId)
 	})
@@ -2054,15 +2071,8 @@ func handleWebSocketMessage(s *melody.Session, msg []byte) {
 	start := time.Now()
 	logging.LogTracef("request [%s]", shortReqMsg(msg))
 
-	if util.IsAuthSession(s) {
+	if util.IsAuthSession(s) || !util.RevalidatePushChannel(s) {
 		return
-	}
-	if value, ok := s.Get("oidcSessionVersion"); ok {
-		version, valid := value.(string)
-		if !valid || !model.IsOIDCSessionVersionCurrent(version) {
-			s.CloseWithMsg([]byte("  OIDC session expired"))
-			return
-		}
 	}
 
 	request := map[string]any{}

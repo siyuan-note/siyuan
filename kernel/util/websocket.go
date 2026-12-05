@@ -148,7 +148,10 @@ func isPublishSession(session *melody.Session) bool {
 	return ok && isPublish == true
 }
 
-func AddPushChan(session *melody.Session) {
+func AddPushChan(session *melody.Session, checks ...func() bool) {
+	if len(checks) > 0 && checks[0] != nil {
+		session.Set("pushAuthCheck", checks[0])
+	}
 	appID := strings.TrimSpace(session.Request.URL.Query().Get("app"))
 	if "" == appID {
 		logging.LogErrorf("app id is required")
@@ -176,6 +179,10 @@ func AddPushChan(session *melody.Session) {
 
 	pushChanLock.Lock()
 	defer pushChanLock.Unlock()
+	if !pushChannelAuthorized(session) {
+		closeExpiredPushChannel(session)
+		return
+	}
 	if IsAuthSession(session) {
 		if appSessions, ok := authSessions.Load(appID); !ok {
 			appSess := &sync.Map{}
@@ -191,6 +198,38 @@ func AddPushChan(session *melody.Session) {
 			sessions.Store(appID, appSess)
 		} else {
 			(appSessions.(*sync.Map)).Store(id, session)
+		}
+	}
+}
+
+func pushChannelAuthorized(session *melody.Session) bool {
+	value, exists := session.Get("pushAuthCheck")
+	return !exists || value.(func() bool)()
+}
+
+func closeExpiredPushChannel(session *melody.Session) {
+	session.CloseWithMsg(websocket.FormatCloseMessage(websocket.ClosePolicyViolation, "authentication expired"))
+}
+
+// RevalidatePushChannel 将认证失效的连接从推送池移除。
+func RevalidatePushChannel(session *melody.Session) bool {
+	if pushChannelAuthorized(session) {
+		return true
+	}
+	RemovePushChan(session)
+	closeExpiredPushChannel(session)
+	return false
+}
+
+// CloseInvalidPushChannels 在锁屏密码变化或会话撤销后检查已建立的主服务连接。
+func CloseInvalidPushChannels() {
+	if WebSocketServer == nil {
+		return
+	}
+	connections, err := WebSocketServer.Sessions()
+	if err == nil {
+		for _, connection := range connections {
+			RevalidatePushChannel(connection)
 		}
 	}
 }

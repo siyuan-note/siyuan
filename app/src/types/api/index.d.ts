@@ -9827,6 +9827,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["public"];
     };
+    /**
+     * 撤销当前工作空间的登录会话，关闭依赖该会话的推送连接，并清除当前 Cookie 中的会话。
+     */
     "/api/system/logoutAuth": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1 | 1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -9935,6 +9938,7 @@ export interface APIPOSTRoutes {
     /**
      * 修改锁屏密码并更新当前会话；已有有效会话保留其启动绑定及记住策略。
      * 没有有效会话时，本机桌面端新建的会话绑定本次内核启动。
+     * 密码实际变更时，关闭认证已失效的主服务 WebSocket 连接。
      */
     "/api/system/setAccessAuthCode": {
         request: SystemAccessAuthCodeRequestInput;

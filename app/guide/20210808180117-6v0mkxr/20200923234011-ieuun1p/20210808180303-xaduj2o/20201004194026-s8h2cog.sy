@@ -177,7 +177,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Leaving it blank disables password login; normal nonlocal access still requires a password or valid OIDC configuration. Configure authentication before making the kernel accessible to other devices."
+					"Data": ". Leaving it blank disables password login; normal nonlocal access still requires a password or valid OIDC configuration. Configure authentication before making the kernel accessible to other devices. Changing the password disconnects clients still using the previous password. Locking the screen or signing out ends the current login session, including any windows that share it."
 				}
 			]
 		},

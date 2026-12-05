@@ -26,8 +26,9 @@ import (
 func TestLogoutAuthBroadcastRequiresAuthenticatedSession(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 
-	oldConf, oldWorkspaceDir, oldLangs := model.Conf, util.WorkspaceDir, util.Langs
+	oldConf, oldWorkspaceDir, oldConfDir, oldLangs := model.Conf, util.WorkspaceDir, util.ConfDir, util.Langs
 	util.WorkspaceDir = "logout-auth-broadcast-test"
+	util.ConfDir = t.TempDir()
 	model.Conf = model.NewAppConf()
 	model.Conf.Lang = "test"
 	model.Conf.CookieKey = "logout-auth-broadcast-cookie-key"
@@ -37,7 +38,7 @@ func TestLogoutAuthBroadcastRequiresAuthenticatedSession(t *testing.T) {
 		"en":   {86: "Access authentication is not enabled"},
 	}
 	t.Cleanup(func() {
-		model.Conf, util.WorkspaceDir, util.Langs = oldConf, oldWorkspaceDir, oldLangs
+		model.Conf, util.WorkspaceDir, util.ConfDir, util.Langs = oldConf, oldWorkspaceDir, oldConfDir, oldLangs
 	})
 
 	push := melody.New()
@@ -74,9 +75,12 @@ func TestLogoutAuthBroadcastRequiresAuthenticatedSession(t *testing.T) {
 	engine := gin.New()
 	store := cookie.NewStore([]byte("logout-auth-broadcast-session-key"))
 	engine.Use(ginSessions.Sessions(util.SessionCookieName, store))
+	var issued util.WorkspaceSession
 	engine.GET("/fixture", func(c *gin.Context) {
 		session := util.GetSession(c)
-		model.SetAccessCodeSession(util.GetWorkspaceSession(session), model.Conf.AccessAuthCode)
+		workspace := util.GetWorkspaceSession(session)
+		model.SetAccessCodeSession(workspace, model.Conf.AccessAuthCode)
+		issued = *workspace
 		if err := session.Save(c); err != nil {
 			t.Errorf("save fixture session failed: %v", err)
 		}
@@ -145,12 +149,21 @@ func TestLogoutAuthBroadcastRequiresAuthenticatedSession(t *testing.T) {
 	// 已认证会话退出时仍然广播，保留多窗口登出行为
 	fixture := httptest.NewRecorder()
 	engine.ServeHTTP(fixture, httptest.NewRequest(http.MethodGet, "/fixture", nil))
+	loggedOut := issued
 	cookies := fixture.Result().Cookies()
 	if len(cookies) == 0 {
 		t.Fatal("fixture did not issue a session cookie")
 	}
+	engine.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "/fixture", nil))
+	independent := issued
 	if code := logoutResponseCode(post(cookies)); code != 0 {
 		t.Fatalf("authenticated logout response code = %d, want 0", code)
+	}
+	if model.IsWorkspaceSessionAuthenticated(&loggedOut) {
+		t.Fatal("the server still authorizes the logged-out session")
+	}
+	if !model.IsWorkspaceSessionAuthenticated(&independent) || independent.AuthSessionID == loggedOut.AuthSessionID {
+		t.Fatal("a separate session did not retain independent authorization")
 	}
 	if commands := readUntilBarrier("authenticated logout"); !contains(commands, "logoutAuth") {
 		t.Fatalf("authenticated logout did not broadcast: %v", commands)

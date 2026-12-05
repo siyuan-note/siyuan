@@ -39,9 +39,21 @@ func LogoutAuth(c *gin.Context, request apicontract.EmptyRequest) (ret apicontra
 	}
 
 	session := util.GetSession(c)
+	workspaceSession := util.GetWorkspaceSession(session)
 	// 只有此前已认证的会话才广播登出，未认证请求不得迫使其他客户端重新认证
 	// https://github.com/siyuan-note/siyuan/security/advisories/GHSA-4w2q-xjc2-gwvv
-	authenticated := IsWorkspaceSessionAuthenticated(util.GetWorkspaceSession(session))
+	revoked := false
+	if IsWorkspaceSessionAuthenticated(workspaceSession) {
+		var err error
+		revoked, err = revokedWorkspaceSessions.revoke(authRevocationPath(), workspaceSessionRevocationKey(workspaceSession), time.Now())
+		if err != nil {
+			logging.LogErrorf("revoke authentication session failed: %s", err)
+			return apicontract.Failure[apicontract.Null](1, Conf.Language(258))
+		}
+		if revoked {
+			defer util.CloseInvalidPushChannels()
+		}
+	}
 	util.RemoveWorkspaceSession(session)
 	if err := session.Save(c); err != nil {
 		logging.LogError("saves session failed: " + err.Error())
@@ -50,7 +62,7 @@ func LogoutAuth(c *gin.Context, request apicontract.EmptyRequest) (ret apicontra
 		return
 	}
 
-	if authenticated {
+	if revoked {
 		util.BroadcastByType("main", "logoutAuth", 0, "", nil)
 	}
 	return
@@ -102,7 +114,8 @@ func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret 
 	authCode = strings.TrimSpace(authCode)
 
 	matched, retryAfter := util.AuthThrottleVerify(throttleKey, func() bool {
-		return Conf.AccessAuthCode != "" && util.AuthCodeEquals(Conf.AccessAuthCode, authCode)
+		current := CurrentAccessAuthCode()
+		return current != "" && util.AuthCodeEquals(current, authCode)
 	})
 	if retryAfter > 0 {
 		return loginAuthThrottled(c, retryAfter)
@@ -125,6 +138,7 @@ func LoginAuth(c *gin.Context, request apicontract.SystemLoginAuthRequest) (ret 
 		return apicontract.Failure[apicontract.Null](code, Conf.Language(83))
 	}
 
+	workspaceSession.AuthSessionID = ""
 	SetAccessCodeSession(workspaceSession, authCode)
 	workspaceSession.OIDCSessionVersion = ""
 	BindDesktopSession(c, workspaceSession, request.RememberMe)
@@ -386,7 +400,7 @@ func CheckAuth(c *gin.Context) {
 	}
 
 	// 通过 BasicAuth (header: Authorization)
-	if Conf.AccessAuthCode != "" {
+	if CurrentAccessAuthCode() != "" {
 		if username, password, ok := c.Request.BasicAuth(); ok {
 			// 使用锁屏密码作为密码
 			ip := c.ClientIP()
@@ -398,7 +412,8 @@ func CheckAuth(c *gin.Context) {
 				c.Abort()
 				return
 			}
-			if util.WorkspaceName == username && util.AuthCodeEquals(Conf.AccessAuthCode, password) {
+			accessCode := CurrentAccessAuthCode()
+			if accessCode != "" && util.WorkspaceName == username && util.AuthCodeEquals(accessCode, password) {
 				// 浏览器可能自动附带缓存的 HTTP Basic 凭据，仍须校验请求来源。
 				// 不携带 Origin 和 Fetch Metadata 的普通接口客户端保持兼容。
 				if !util.IsSessionOriginAllowedRequest(c.Request) {

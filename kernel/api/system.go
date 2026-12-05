@@ -838,7 +838,7 @@ var setAccessAuthCode = contractHandler(apicontract.SystemSetAccessAuthCode, fun
 	aac := request.AccessAuthCode
 	masked := model.MaskedAccessAuthCode == aac
 	if masked {
-		aac = model.Conf.AccessAuthCode
+		aac = model.CurrentAccessAuthCode()
 	}
 
 	originalLen := len(aac)
@@ -876,8 +876,13 @@ var setAccessAuthCode = contractHandler(apicontract.SystemSetAccessAuthCode, fun
 	workspaceSession := util.GetWorkspaceSession(session)
 	if !model.IsWorkspaceSessionAuthenticated(workspaceSession) {
 		model.BindDesktopSession(c, workspaceSession, false)
+		workspaceSession.AuthSessionID = ""
 	}
-	model.Conf.AccessAuthCode = aac
+	if masked {
+		aac = model.CurrentAccessAuthCode()
+	} else {
+		model.UpdateAccessAuthCode(aac)
+	}
 	model.Conf.Save()
 
 	model.SetAccessCodeSession(workspaceSession, aac)

@@ -2477,6 +2477,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                             const buryLabel = buried ? lang.flashcardUnbury : lang.flashcardReviewBury;
                             menu.addItem({
                                 id: "flashcardV2Bury",
+                                icon: "iconClock",
                                 label: buryLabel,
                                 ...reviewActionTip(buryLabel, buried ? lang.flashcardReviewUnburyTip : lang.flashcardReviewBuryTip),
                                 click: () => {

@@ -4,7 +4,7 @@ import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {createSourceFile, forEachChild, isCallExpression, ModuleKind, ScriptTarget, transpileModule, type Node} from "typescript";
 
-const harness = (id: string) => {
+const harness = (id: string, buried = false) => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const file = createSourceFile("session.ts", source, ScriptTarget.Latest);
     let action = "";
@@ -22,7 +22,7 @@ const harness = (id: string) => {
     const script = transpileModule(helpers + action, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
-    let item: {click: () => void | Promise<void>};
+    let item: {icon?: string, label: string, click: () => void | Promise<void>};
     let confirm: () => void;
     let query: (response: unknown) => void;
     let queryData: {query: {root: {field: string, value: string}}, options: {includeConflicts: boolean}};
@@ -31,8 +31,10 @@ const harness = (id: string) => {
     const mutations: Array<{ids: string[], action: string}> = [];
     const history: string[] = [];
     const current = {card: {id: "card", sourceID: "source"}};
+    const recordMutation = (ids: string[], action: string) => mutations.push({ids, action});
     const state = {
         current, queue: [current], index: 0, sessionFinished: false, requestPending: false,
+        buried, buryLabel: buried ? "Unbury" : "Bury",
         dialog: {element: {isConnected: true, dataset: {}}},
         lang: {flashcardReviewHistory: "Review history", flashcardReviewRemoveCard: "Remove card", selected: "Selected"},
         canUseReviewActions: () => !state.requestPending && !state.sessionFinished,
@@ -57,19 +59,31 @@ const harness = (id: string) => {
             message = options.text;
             confirm = options.confirm;
         },
-        manageAndSkip: (ids: string[], action: string) => mutations.push({ids, action}),
+        manageAndSkip: recordMutation,
+        manageWithoutSkipping: recordMutation,
         fetchPost: (_url: string, payload: typeof queryData, callback: typeof query) => {
             queryData = payload; query = callback; return Promise.resolve();
         },
     };
     runInNewContext(script, state);
-    return {state, mutations, history, click: () => item.click(), confirm: () => confirm(), message: () => message,
+    return {state, mutations, history, item: () => item, click: () => item.click(), confirm: () => confirm(), message: () => message,
         notice: () => notice, queryData: () => queryData,
         query: (ids: string[], conflicted: string[] = [], unknown: string[] = []) => query({data: {cards: ids.map(id => ({
             card: {id, generationStatus: id === "deleted" ? "deleted" : "active"},
             hasUnresolvedConflict: unknown.includes(id) ? undefined : conflicted.includes(id),
         }))}})};
 };
+
+test("review bury and unbury share the clock icon and keep their respective actions", () => {
+    for (const buried of [false, true]) {
+        const h = harness("flashcardV2Bury", buried);
+        assert.equal(h.item().icon, "iconClock");
+        assert.equal(h.item().label, buried ? "Unbury" : "Bury");
+        h.click();
+        assert.equal(h.mutations[0].action, buried ? "unbury" : "bury");
+        assert.deepEqual(Array.from(h.mutations[0].ids), ["card"]);
+    }
+});
 
 test("review reset requires confirmation and refuses a stale card or ended session", () => {
     for (const stale of [false, true]) {

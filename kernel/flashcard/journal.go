@@ -79,6 +79,11 @@ type operationEntry struct {
 	digest string
 }
 
+type segmentRead struct {
+	segment Segment
+	digest  [sha256.Size]byte
+}
+
 // Journal 管理 v2 权威操作分段。
 type Journal struct {
 	root                 string
@@ -99,6 +104,7 @@ type Journal struct {
 	writerSequences      map[string]string
 	legacyChecksums      map[string]string
 	activationAliases    map[string]string
+	segmentReads         map[string]segmentRead
 	mu                   sync.Mutex
 	closed               bool
 }
@@ -370,6 +376,7 @@ func (journal *Journal) loadSegments() (err error) {
 	writersDir := filepath.Join(journal.root, "writers")
 	writersInfo, err := os.Lstat(writersDir)
 	if os.IsNotExist(err) {
+		journal.segmentReads = nil
 		return nil
 	}
 	if err != nil {
@@ -383,15 +390,18 @@ func (journal *Journal) loadSegments() (err error) {
 		return fmt.Errorf("read flashcard writers: %w", err)
 	}
 	segmentChecksums := map[string]string{}
+	segmentReads := make(map[string]segmentRead, len(journal.segmentReads))
 	previousCount := len(journal.rawBatches)
 	defer func() {
-		if err != nil {
-			for _, batch := range journal.rawBatches[previousCount:] {
-				delete(journal.batchChecksums, batch.BatchID)
-				delete(journal.writerSequences, writerSequenceKey(batch.WriterID, batch.Sequence))
-			}
-			journal.rawBatches = journal.rawBatches[:previousCount]
+		if err == nil {
+			journal.segmentReads = segmentReads
+			return
 		}
+		for _, batch := range journal.rawBatches[previousCount:] {
+			delete(journal.batchChecksums, batch.BatchID)
+			delete(journal.writerSequences, writerSequenceKey(batch.WriterID, batch.Sequence))
+		}
+		journal.rawBatches = journal.rawBatches[:previousCount]
 	}()
 	for _, writerEntry := range writerEntries {
 		if writerEntry.Type()&os.ModeSymlink != 0 {
@@ -427,13 +437,16 @@ func (journal *Journal) loadSegments() (err error) {
 				return fmt.Errorf("%w: segment is a symbolic link", ErrCorruptSegment)
 			}
 			path := filepath.Join(segmentsDir, entry.Name())
-			segment, loadErr := loadSegment(path)
+			read, loadErr := loadSegment(path, journal.segmentReads[path])
 			if loadErr != nil {
 				return loadErr
 			}
+			segment := read.segment
 			if segment.WriterID != writerID {
 				return fmt.Errorf("%w: writer path and segment writer differ", ErrCorruptSegment)
 			}
+			read.segment.Batches = nil
+			segmentReads[path] = read
 			if previous, ok := segmentChecksums[segment.SegmentID]; ok {
 				if previous != segment.Checksum {
 					return fmt.Errorf("%w: duplicate segment ID has different content", ErrCorruptSegment)
@@ -534,29 +547,34 @@ func (journal *Journal) canonicalLegacyActivationID(eventID string) string {
 	return eventID
 }
 
-func loadSegment(path string) (Segment, error) {
+func loadSegment(path string, previous segmentRead) (segmentRead, error) {
 	info, err := os.Lstat(path)
 	if err != nil {
-		return Segment{}, fmt.Errorf("read flashcard segment info: %w", err)
+		return segmentRead{}, fmt.Errorf("read flashcard segment info: %w", err)
 	}
 	if info.Mode()&fs.ModeSymlink != 0 || !info.Mode().IsRegular() {
-		return Segment{}, fmt.Errorf("%w: segment is not a regular file", ErrCorruptSegment)
+		return segmentRead{}, fmt.Errorf("%w: segment is not a regular file", ErrCorruptSegment)
 	}
 	if info.Size() <= 0 || info.Size() > maxSegmentBytes {
-		return Segment{}, fmt.Errorf("%w: invalid segment size [%d]", ErrCorruptSegment, info.Size())
+		return segmentRead{}, fmt.Errorf("%w: invalid segment size [%d]", ErrCorruptSegment, info.Size())
 	}
 	data, err := filelock.ReadFile(path)
 	if err != nil {
-		return Segment{}, fmt.Errorf("read flashcard segment: %w", err)
+		return segmentRead{}, fmt.Errorf("read flashcard segment: %w", err)
+	}
+	digest := sha256.Sum256(data)
+	// 已读批次仍在日志索引中。只有原始字节一致时才复用分段元数据。
+	if previous.segment.SegmentID != "" && previous.digest == digest {
+		return previous, nil
 	}
 	var segment Segment
 	if err = decodeStrictJSON(data, &segment); err != nil {
-		return Segment{}, fmt.Errorf("%w: decode segment [%s]: %v", ErrCorruptSegment, path, err)
+		return segmentRead{}, fmt.Errorf("%w: decode segment [%s]: %v", ErrCorruptSegment, path, err)
 	}
 	if err = validateSegment(&segment); err != nil {
-		return Segment{}, fmt.Errorf("%w: validate segment [%s]: %v", ErrCorruptSegment, path, err)
+		return segmentRead{}, fmt.Errorf("%w: validate segment [%s]: %v", ErrCorruptSegment, path, err)
 	}
-	return segment, nil
+	return segmentRead{segment: segment, digest: digest}, nil
 }
 
 func validateSegment(segment *Segment) error {

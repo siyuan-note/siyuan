@@ -79,6 +79,16 @@ func TestRefreshInvalidatesStoreWhenSyncedManifestIsIncompatible(t *testing.T) {
 }
 
 func TestRefreshInvalidatesStoreWhenSyncedSegmentIsCorrupt(t *testing.T) {
+	t.Run("unseen segment", func(t *testing.T) {
+		testRefreshRejectsCorruptSegment(t, false)
+	})
+	t.Run("previously loaded segment with identical stat metadata", func(t *testing.T) {
+		testRefreshRejectsCorruptSegment(t, true)
+	})
+}
+
+func testRefreshRejectsCorruptSegment(t *testing.T, loadBeforeCorruption bool) {
+	t.Helper()
 	ctx := context.Background()
 	workspace := t.TempDir()
 	root := filepath.Join(workspace, "v2")
@@ -98,13 +108,28 @@ func TestRefreshInvalidatesStoreWhenSyncedSegmentIsCorrupt(t *testing.T) {
 	if err = synced.Close(); err != nil {
 		t.Fatal(err)
 	}
+	if loadBeforeCorruption {
+		if err = store.Refresh(ctx); err != nil {
+			t.Fatal(err)
+		}
+	}
 	path := firstSegmentPath(t, root)
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}
-	data = []byte(strings.Replace(string(data), "original", "tampered", 1))
-	if err = os.WriteFile(path, data, 0600); err != nil {
+	corrupted := bytes.Replace(data, []byte("original"), []byte("tampered"), 1)
+	if bytes.Equal(corrupted, data) || len(corrupted) != len(data) {
+		t.Fatal("the test requires a same-size content change")
+	}
+	if err = os.WriteFile(path, corrupted, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.Chtimes(path, info.ModTime(), info.ModTime()); err != nil {
 		t.Fatal(err)
 	}
 	if err = store.Refresh(ctx); !errors.Is(err, ErrCorruptSegment) {
@@ -116,6 +141,26 @@ func TestRefreshInvalidatesStoreWhenSyncedSegmentIsCorrupt(t *testing.T) {
 	}
 	if err = store.Close(); err != nil {
 		t.Fatalf("closing an invalidated store was not idempotent: %v", err)
+	}
+}
+
+func TestProjectionApplyBatchRejectsChangedPayloadForAppliedBatch(t *testing.T) {
+	ctx := context.Background()
+	workspace := t.TempDir()
+	store, err := OpenStore(ctx, filepath.Join(workspace, "v2"), filepath.Join(workspace, "flashcards.db"),
+		"device-a", &JournalOptions{WriterID: testWriterA})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	event := fixedEvent("test", "event-1", "card-1", 1, `{"value":"original"}`)
+	batch, err := store.Apply(ctx, "operation-1", []Change{{Kind: RecordEvent, Event: &event}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	batch.Changes[0].Event.Payload = json.RawMessage(`{"value":"changed"}`)
+	if err = store.Projection().ApplyBatch(ctx, batch); err == nil {
+		t.Fatal("the projection trusted the batch checksum from the caller")
 	}
 }
 
@@ -300,11 +345,11 @@ func TestJournalSealsAndReloadsMultipleSegments(t *testing.T) {
 		if strings.Contains(filepath.Base(path), "-open-") {
 			t.Fatalf("segment was not sealed: %s", path)
 		}
-		segment, err := loadSegment(path)
+		read, err := loadSegment(path, segmentRead{})
 		if err != nil {
 			t.Fatal(err)
 		}
-		canonical, err := CanonicalJSON(segment)
+		canonical, err := CanonicalJSON(read.segment)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -375,10 +420,11 @@ func TestJournalRotatesByBatchBytesAndReplaysLargeSingleBatch(t *testing.T) {
 		t.Fatalf("segment count = %d, want %d", len(paths), len(want))
 	}
 	for index, path := range paths {
-		segment, err := loadSegment(path)
+		read, err := loadSegment(path, segmentRead{})
 		if err != nil {
 			t.Fatal(err)
 		}
+		segment := read.segment
 		if got := [2]uint64{segment.StartSequence, segment.EndSequence}; got != want[index] ||
 			segment.Sealed != (index < len(paths)-1) {
 			t.Fatalf("segment %d: range=%v, sealed=%t", index, got, segment.Sealed)

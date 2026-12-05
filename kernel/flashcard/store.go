@@ -183,7 +183,7 @@ func (store *Store) hasOutdatedLegacyProjection(ctx context.Context) (bool, erro
 
 func (store *Store) replayJournal(ctx context.Context, batches []OperationBatch) error {
 	for _, batch := range batches {
-		if err := store.projection.ApplyBatch(ctx, batch); err != nil {
+		if err := store.projection.applyBatch(ctx, batch, true); err != nil {
 			return fmt.Errorf("replay flashcard operation [%s]: %w", batch.OperationID, err)
 		}
 	}

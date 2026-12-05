@@ -4,6 +4,7 @@ import {Menu} from "../../../plugin/Menu";
 import {hasClosestByAttribute, hasClosestByClassName, hasTopClosestByClassName} from "../../util/hasClosest";
 import {UDLRHint} from "../../../util/upDownHint";
 import {fetchPost, fetchSyncPost} from "../../../util/fetch";
+import {processMessage} from "../../../util/processMessage";
 import {fetchWithDocumentSelection} from "../../../util/documentSelectionRequest";
 import type {AVRelationItemPreview, AVRelationItemCellInput} from "../../../types/api";
 import {escapeAttr, escapeHtml, escapeLessThans, escapeHtmlTextAndAttr} from "../../../util/escape";
@@ -18,7 +19,7 @@ import {getColIconByType, getColId} from "./col";
 import {getFieldIdByCellElement} from "./row";
 import {isMobile} from "../../../util/functions";
 import {showMessage} from "../../../dialog/message";
-import {writeText} from "../../util/compatibility";
+import {setStorageVal, writeText} from "../../util/compatibility";
 import {Constants} from "../../../constants";
 import {openDatabaseRowByData} from "./openDatabaseRow";
 import {getAVColumnTextMeasurer, getAVRelationColumnWidth, getAVTableFitWidths} from "./columnWidth";
@@ -44,6 +45,11 @@ interface IAVItem {
     viewName: string;
     viewID: string;
     viewLayout: string;
+}
+
+interface IRelationCandidateSort {
+    column: string;
+    order: "ASC" | "DESC";
 }
 
 type TSearchAVPurpose = "addToDatabase" | "selectRelation";
@@ -444,7 +450,7 @@ const getRelationPrimaryCell = (row: IAVRow) => {
     return row.cells.find((cell) => cell.value?.type === "block");
 };
 
-const genRelationHeaderHTML = (columns: IAVColumn[], gridTemplate: string, sort?: {column: string, order: "ASC" | "DESC"}) => {
+const genRelationHeaderHTML = (columns: IAVColumn[], gridTemplate: string, sort?: IRelationCandidateSort) => {
     let html = `<div class="av__relation-table-header" data-relation-type="header" style="grid-template-columns:${gridTemplate}">
 <span class="av__relation-table-check"></span>`;
     columns.forEach((column, index) => {
@@ -568,6 +574,9 @@ export const bindRelationEvent = (options: {
     const listElement = options.menuElement.querySelector(".b3-menu__items") as HTMLElement;
     // 移动端菜单顶部会插入抓手标题，关联面板根节点按类名定位
     const relationElement = options.menuElement.querySelector(".av__relation") as HTMLElement;
+    const {sourceAvId, keyId, avId: targetAVID} = relationElement.dataset;
+    const sortStorageKey = Constants.LOCAL_AV_RELATION_SORT_PREFIX + sourceAvId + ":" + keyId;
+    const savedSort = window.siyuan.storage[sortStorageKey] as (IRelationCandidateSort & {targetAVID: string}) | undefined;
     const measureText = getAVColumnTextMeasurer(initialBlock);
     const state = {
         page: 0,
@@ -578,8 +587,14 @@ export const bindRelationEvent = (options: {
         refreshPending: false,
         columns: [] as IAVColumn[],
         gridTemplate: "",
-        sort: undefined as {column: string, order: "ASC" | "DESC"} | undefined,
+        sort: savedSort && savedSort.targetAVID === targetAVID && typeof savedSort.column === "string" && savedSort.column &&
+            (savedSort.order === "ASC" || savedSort.order === "DESC") ? {column: savedSort.column, order: savedSort.order} : undefined,
         controller: undefined as AbortController | undefined,
+    };
+    const saveSort = (sort: IRelationCandidateSort) => {
+        const value = {targetAVID, ...sort};
+        window.siyuan.storage[sortStorageKey] = value;
+        setStorageVal(sortStorageKey, value);
     };
     let searchTimer: number;
     let loaderTimer: number | undefined;
@@ -776,7 +791,7 @@ ${genRelationLoaderHTML(false)}`;
         getRelationKeyboardTarget(listElement, state.keyword.trim() !== "");
         updateCopyRelatedItems(options.menuElement);
     };
-    const loadPage = (reset: boolean, preservePosition = false) => {
+    const loadPage = async (reset: boolean, preservePosition = false) => {
         const block = getCurrentBlock();
         if (!block || searchTimer) return;
         if (state.loading && !reset) {
@@ -800,6 +815,7 @@ ${genRelationLoaderHTML(false)}`;
         const page = reset ? 1 : state.page + 1;
         const pageSize = reset ? pageCount * RELATION_PAGE_SIZE : RELATION_PAGE_SIZE;
         const keyword = state.keyword;
+        const sort = state.sort;
         const controller = new AbortController();
         const selectedItems = getSelectedItems();
         state.controller = controller;
@@ -807,22 +823,43 @@ ${genRelationLoaderHTML(false)}`;
         // 已有条目刷新时保留列表尺寸，首次加载和追加分页显示底部加载提示。
         setLoading(initialLoad || !reset, initialLoad && reset, controller);
         let succeeded = false;
-        fetchPost("/api/av/getAttributeViewRelationCandidates", {
+        const request = {
             includeNewItemPreview: true,
             blockID: getAVHostBlockID(block),
             ...(cellScope.context ? {relationCellContext: cellScope.context} : {}),
-            avID: relationElement.getAttribute("data-source-av-id"),
-            keyID: relationElement.getAttribute("data-key-id"),
+            avID: sourceAvId,
+            keyID: keyId,
             keyword,
             page,
             pageSize,
             selectedBlockIDs: selectedItems.map((item) => item.id),
             excludeItemIDs: relationElement.dataset.subItemsParent === "true" ? options.cellElements.map(cell =>
                 getFieldIdByCellElement(cell, block.getAttribute("data-av-type") as TAVView)) : undefined,
-            sort: state.sort,
-        }, response => {
-            if (controller.signal.aborted || keyword !== state.keyword || !getCurrentBlock() ||
-                response.code !== 0 || !response.data) {
+            sort,
+        };
+        const isCurrent = () => !controller.signal.aborted && keyword === state.keyword && getCurrentBlock();
+        try {
+            let response = await fetchSyncPost("/api/av/getAttributeViewRelationCandidates", request, undefined, false, controller.signal);
+            if (sort && response.code === -1 && isCurrent()) {
+                // 已记住的排序列可能已被删除，查询第一页以恢复默认顺序。
+                const fallback = await fetchSyncPost("/api/av/getAttributeViewRelationCandidates",
+                    {...request, sort: undefined, page: 1}, undefined, false, controller.signal);
+                if (isCurrent() && fallback.code === 0 && fallback.data?.columns?.some(column => column.id === sort.column) === false) {
+                    const stored = window.siyuan.storage[sortStorageKey] as typeof savedSort;
+                    if (stored?.targetAVID === targetAVID && stored?.column === sort.column && stored.order === sort.order) {
+                        delete window.siyuan.storage[sortStorageKey];
+                        if (!window.siyuan.config.readonly && !window.siyuan.isPublish) {
+                            fetchPost("/api/storage/removeLocalStorageVal", {app: Constants.SIYUAN_APPID, key: sortStorageKey});
+                        }
+                    }
+                    state.sort = undefined;
+                    response = fallback;
+                    reset = true;
+                    preservePosition = false;
+                    listElement.scrollTop = 0;
+                }
+            }
+            if (!isCurrent() || !processMessage(response) || response.code !== 0 || !response.data) {
                 return;
             }
             const rows = response.data.rows as IAVRow[] || [];
@@ -878,16 +915,19 @@ ${genRelationLoaderHTML(false)}`;
             }
             positionMenu();
             succeeded = true;
-        }, undefined, undefined, controller.signal).finally(() => {
-            if (state.controller !== controller) {
-                return;
+        } catch (error) {
+            if (!controller.signal.aborted) {
+                console.warn("Relation candidates request failed", error);
             }
-            state.loading = false;
-            setLoading(false);
-            if (succeeded) {
-                ensureListFilled();
+        } finally {
+            if (state.controller === controller) {
+                state.loading = false;
+                setLoading(false);
+                if (succeeded) {
+                    ensureListFilled();
+                }
             }
-        });
+        }
     };
     listElement.addEventListener("mousedown", event => {
         const target = event.target as HTMLElement;
@@ -907,6 +947,7 @@ ${genRelationLoaderHTML(false)}`;
         event.stopPropagation();
         const column = header.dataset.relationColumn;
         state.sort = {column, order: state.sort?.column === column && state.sort.order === "ASC" ? "DESC" : "ASC"};
+        saveSort(state.sort);
         listElement.scrollTop = 0;
         loadPage(true);
     });

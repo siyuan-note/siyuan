@@ -7,7 +7,7 @@ import {getAVHostBlockID} from "./host";
 
 it("keeps the footer loader hidden while refreshing existing candidates", () => {
     const source = readFileSync(join(__dirname, "relation.ts"), "utf8");
-    const start = source.indexOf("    const loadPage = (reset: boolean, preservePosition = false) => {");
+    const start = source.indexOf("    const loadPage = async (reset: boolean, preservePosition = false) => {");
     const end = source.indexOf('    listElement.addEventListener("mousedown"', start);
     assert.ok(start > 0 && end > start);
     for (const test of [{initial: true, reset: true, loader: true},
@@ -20,12 +20,14 @@ it("keeps the footer loader hidden while refreshing existing candidates", () => 
             hasMore: () => true,
             getSelectedItems: (): {id: string}[] => [],
             setLoading: (show: boolean) => loading.push(show),
-            relationElement: {dataset: {}, getAttribute: () => "database"},
+            relationElement: {dataset: {}},
+            sourceAvId: "database",
+            keyId: "relation",
             getAVHostBlockID,
             getCurrentBlock: () => ({dataset: {nodeId: "carrier"}, getAttribute: () => "carrier"}),
             cellScope: {context: undefined as undefined},
             RELATION_PAGE_SIZE: 16,
-            fetchPost: () => ({finally() {}}),
+            fetchSyncPost: () => new Promise(() => {}),
         };
         const loadPage = new Function(...Object.keys(dependencies), transpileModule(source.slice(start, end), {
             compilerOptions: {target: ScriptTarget.ES2021},
@@ -70,9 +72,9 @@ it("toggles one candidate sort, resets paging, and ignores width dragging", () =
     const state = {sort: undefined as {column: string, order: string} | undefined};
     const requests: unknown[] = [];
     const loadPage = (reset: boolean) => requests.push({reset, sort: {...state.sort}});
-    new Function("listElement", "state", "loadPage", transpileModule(source.slice(start, end), {
+    new Function("listElement", "state", "loadPage", "saveSort", transpileModule(source.slice(start, end), {
         compilerOptions: {target: ScriptTarget.ES2021},
-    }).outputText)(list, state, loadPage);
+    }).outputText)(list, state, loadPage, () => {});
     const click = (column: string, width = false) => {
         handlers.get("click")({target: {closest: (selector: string) => selector === ".av__widthdrag" ?
             (width ? {} : null) : {dataset: {relationColumn: column}}}, stopPropagation() {}});

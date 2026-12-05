@@ -288,6 +288,7 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
             style.textContent = (width === 320 ? data.dark : data.light) + (mobile ? data.mobileStyles : desktopStyles);
             document.body.style.setProperty("--b3-font-size", width === 430 ? "20px" : "16px");
             document.body.classList.toggle("mobile-bottom-sheet-dialog", mobile);
+            document.body.toggleAttribute("data-flashcard-v2-review", !mobile);
             document.body.innerHTML = mobile ? data.mobile : data.desktop;
             const surface = document.querySelector<HTMLElement>(".card__v2-session");
             surface.style.width = width + "px";
@@ -302,11 +303,21 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 if (!panel.hidden) { throw Error("Progress should start collapsed"); }
                 toggle.click();
                 bound.update({newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4}} as Parameters<typeof bound.update>[0]);
-                if (panel.hidden || toggle.getAttribute("aria-expanded") !== "true" || !panel.textContent.includes("New 1 / 3") ||
-                    !panel.textContent.includes("Review 2 / 4")) { throw Error("Expanded progress"); }
+                const count = panel.querySelector("[data-flashcard-count]");
+                if (panel.hidden || toggle.getAttribute("aria-expanded") !== "true" || count.textContent !== "1 / 3 + 2 / 4" ||
+                    count.nextElementSibling?.querySelector("use")?.getAttribute("xlink:href") !== "#iconInfo") {
+                    throw Error("Expanded progress");
+                }
                 toggle.click();
                 if (!panel.hidden || toggle.getAttribute("aria-expanded") !== "false") { throw Error("Collapse progress"); }
                 bound.destroy();
+            } else {
+                header.querySelector("[data-flashcard-title]").classList.add("fn__none");
+                const count = header.querySelector("[data-flashcard-count]");
+                count.textContent = "1 / 3 + 2 / 4";
+                const counter = count.parentElement.getBoundingClientRect();
+                const heading = count.closest(".card__v2-session-heading").getBoundingClientRect();
+                if (Math.abs(heading.width - counter.width) > 1) { throw Error("Mounted review reserves space for a hidden title"); }
             }
             if (mobile && (header.scrollWidth > width || ![...header.querySelectorAll("button")].every(button =>
                 Math.abs(button.getBoundingClientRect().top - header.querySelector("button").getBoundingClientRect().top) <= 1))) {
@@ -331,6 +342,22 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                         Math.abs(rect.width - first.width) > 1 || rect.top !== first.top)) { throw Error("Rating columns at " + width); }
                     if (actionBottom !== undefined && Math.abs(first.bottom - actionBottom) > 1) { throw Error("Footer shifted at " + width); }
                     actionBottom = first.bottom;
+                    if (revealed) {
+                        const footer = surface.querySelector(".card__v2-session-footer");
+                        const short = footer.getBoundingClientRect();
+                        const intervals = [...surface.querySelectorAll<HTMLElement>("[data-rating-interval]")];
+                        for (const interval of JSON.parse(data.longIntervals) as string[]) {
+                            intervals[3].textContent = interval;
+                            const long = footer.getBoundingClientRect();
+                            if (Math.abs(long.height - short.height) > 1 || Math.abs(long.bottom - short.bottom) > 1) {
+                                throw Error(JSON.stringify({width, interval, short: short.height, long: long.height}));
+                            }
+                            if (intervals[3].scrollHeight > intervals[3].clientHeight + 1) {
+                                throw Error("Clipped rating interval at " + width);
+                            }
+                        }
+                        intervals[3].textContent = "10 分钟";
+                    }
                     if (later.getBoundingClientRect().top < first.bottom) { throw Error("Queue controls overlap ratings"); }
                 }
                 const left = undo.getBoundingClientRect();
@@ -347,8 +374,9 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
         }
         return "Layout verified";
     }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile"), counterSource,
+        longIntervals: JSON.stringify(["3 个月 30 天", "1年 2个月 23天 18小时", "12 Jahre 11 Monate 24 Tage", "12 месяцев 24 дня 22 часа"]),
         dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
-        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"));
+        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640});
     assert.match(result, /Layout verified/);
 });
 

@@ -36,8 +36,8 @@ import {readFlashcardV2RenderModel} from "./flashcardV2Render";
 import {captureFlashcardManagementScroll, FlashcardV2ManagementView, type IFlashcardManagementScroll} from "./flashcardV2ManagementView";
 import {
     bindFlashcardManagementColumns, countFlashcardManagementPage, flashcardManagementColumns, flashcardManagementSortColumns,
-    normalizeFlashcardManagementColumns, renderFlashcardManagementTagTree,
-    type IFlashcardManagementColumnLayout, type TFlashcardManagementSort,
+    flashcardManagementSortOptions, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort,
+    renderFlashcardManagementTagTree, type IFlashcardManagementColumnLayout, type IFlashcardManagementSort,
 } from "./flashcardV2ManagementLayout";
 import {flashcardV2ConflictSummary, FlashcardV2ConflictProgress} from "./flashcardV2ConflictSummary";
 import {confirmDialog} from "../dialog/confirmDialog";
@@ -2141,7 +2141,7 @@ interface IFlashcardManagementDialog {
     filterKey?: string;
     scope?: IFlashcardManagementFilters;
     view: FlashcardV2ManagementView;
-    sort?: {sortBy: TFlashcardManagementSort, sortDescending: boolean};
+    sort?: IFlashcardManagementSort;
     dialog?: Pick<Dialog, "element" | "destroy">;
     mount?: IFlashcardManagementMount;
     decks?: ReturnType<typeof loadFlashcardDeckOptions>;
@@ -2184,12 +2184,14 @@ interface IFlashcardManagementMount {
 const openFlashcardManagement = (reviewSetID: string, name: string, filterKey: string,
     scope: IFlashcardManagementFilters = {}, mount?: IFlashcardManagementMount, layout?: "table" | "gallery") => {
     if (mount?.signal.aborted) { return; }
-    const filters = window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.managementFilters?.[filterKey];
+    const settings = window.siyuan.storage[Constants.LOCAL_FLASHCARD];
+    const filters = settings?.managementFilters?.[filterKey];
     const view = new FlashcardV2ManagementView();
     mount?.signal.addEventListener("abort", () => view.close(), {once: true});
-    openFlashcardV2ReviewSetCards(reviewSetID, name, 0, {...filters, ...scope}, undefined, undefined,
-        {view, filterKey, scope, mount, layout: layout ?? (window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.managementLayout === "gallery" ?
-            "gallery" : "table")});
+    openFlashcardV2ReviewSetCards(reviewSetID, name, 0, {...filters, ...scope}, undefined, undefined, {
+        view, filterKey, scope, mount, layout: layout ?? (settings?.managementLayout === "gallery" ? "gallery" : "table"),
+        sort: normalizeFlashcardManagementSort(settings?.managementSort),
+    });
 };
 
 export const mountFlashcardManagement = (data: IFlashcardManagementTabData, mount: IFlashcardManagementMount) => {
@@ -2400,7 +2402,7 @@ ${(["table", "gallery"] as const).map(layout => `<button data-type="managementLa
 <svg aria-hidden="true"><use xlink:href="#icon${layout === "table" ? "Table" : "Gallery"}"></use></svg></button>`).join("")}</div>
 <div class="card__manage-sort">
 <button data-type="managementSort" data-menu="true" type="button" class="b3-button b3-button--outline" aria-haspopup="menu" aria-label="${escapeAttr(lang.sort)}"${grouped ? " disabled" : ""}>
-${escapeHtml(sort ? lang[flashcardManagementSortColumns.find(column => column.key === sort.sortBy).label] : lang.sort)}
+${escapeHtml(sort ? lang[flashcardManagementSortOptions.find(option => option.key === sort.sortBy).label] : lang.sort)}
 <svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg></button>
 </div>
 <button data-type="managementAnswers" type="button" class="b3-button${owner.showAnswer ? "" : " b3-button--outline"} b3-button--focus-visible" aria-pressed="${owner.showAnswer}"
@@ -2542,6 +2544,11 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 const layout = {...window.siyuan.storage[Constants.LOCAL_FLASHCARD], ...settings};
                 window.siyuan.storage[Constants.LOCAL_FLASHCARD] = layout;
                 void setStorageVal(Constants.LOCAL_FLASHCARD, layout);
+            };
+            const changeSort = (nextSort?: IFlashcardManagementSort) => {
+                owner.sort = nextSort;
+                saveLayout({managementSort: nextSort});
+                openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, grouped, owner, false);
             };
             bindFlashcardManagementColumns(list, columns,
                 () => saveLayout({managementColumns: columns.map(column => ({...column}))}), listenerOptions.signal);
@@ -3213,18 +3220,18 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 if (type === "managementSort") {
                     toggleMenu({target, build: (_menu, session) => {
                         const menu = new Menu();
-                        const activate = (key?: TFlashcardManagementSort, descending = false) => {
-                            owner.sort = key ? {sortBy: key, sortDescending: descending} : undefined;
-                            openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, grouped, owner, false);
-                        };
-                        menu.addItem({label: lang.sortDefault, type: "submenu", checked: !sort, click: () => activate()});
-                        flashcardManagementSortColumns.forEach(({key, label}) =>
-                            menu.addItem({label: lang[label], type: "submenu", checked: sort?.sortBy === key, click: () => activate(key, sort?.sortDescending)}));
+                        menu.addItem({label: lang.sortDefault, type: "submenu", checked: !sort, click: () => changeSort()});
+                        flashcardManagementSortOptions.forEach(({key, label}) => {
+                            const sortDescending = key === "createdAt" && sort?.sortBy !== key ? true : sort?.sortDescending ?? false;
+                            menu.addItem({label: lang[label], type: "submenu", checked: sort?.sortBy === key,
+                                click: () => changeSort({sortBy: key, sortDescending})});
+                        });
                         if (sort) {
                             menu.addSeparator();
                             for (const descending of [false, true]) {
                                 menu.addItem({label: descending ? lang.desc : lang.asc, type: "submenu",
-                                    checked: sort.sortDescending === descending, click: () => activate(sort.sortBy, descending)});
+                                    checked: sort.sortDescending === descending,
+                                    click: () => changeSort({sortBy: sort.sortBy, sortDescending: descending})});
                             }
                         }
                         if (isMobile()) {
@@ -3239,8 +3246,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 if (type === "sortColumn") {
                     const sortBy = flashcardManagementSortColumns.find(column => column.key === target.dataset.sortKey)?.key;
                     if (sortBy) {
-                        owner.sort = {sortBy, sortDescending: sort?.sortBy === sortBy && !sort.sortDescending};
-                        openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, grouped, owner, false);
+                        changeSort({sortBy, sortDescending: sort?.sortBy === sortBy && !sort.sortDescending});
                     }
                     return;
                 }
@@ -3725,10 +3731,11 @@ export const openFlashcardV2PendingEdits = (mount?: IFlashcardManagementMount) =
         const resume = pendingEditsReturn;
         pendingEditsReturn = undefined;
         const view = new FlashcardV2ManagementView(resume?.scroll);
+        const sort = resume ? resume.sort : normalizeFlashcardManagementSort(window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.managementSort);
         mount?.signal.addEventListener("abort", () => view.close(), {once: true});
         openFlashcardV2ReviewSetCards(resume?.reviewSetID ?? "", window.siyuan.languages.flashcardManageCards,
             0, resume?.filters ?? {editLater: "true"}, undefined, resume?.grouped ?? false,
-            {view, mount, pendingEdits: true, sort: resume?.sort, loadedPages: resume?.loadedPages});
+            {view, mount, pendingEdits: true, sort, loadedPages: resume?.loadedPages});
     });
 };
 

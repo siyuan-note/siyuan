@@ -183,6 +183,35 @@ func TestCardSearchSortsAcrossPagesAndReviewSetMembership(t *testing.T) {
 	}
 }
 
+func TestCardSearchSortsByCreationTime(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	now := int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true,
+		SortBy: "createdAt", SortDescending: true, Limit: 2, ReturnCards: true}
+	first, err := store.Projection().SearchCards(ctx, nil, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, first, []string{"card-query-1", "card-query-3"})
+	options.Offset = 2
+	second, err := store.Projection().SearchCards(ctx, nil, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, second, []string{"card-query-4", "card-query-2"})
+
+	options.SortDescending = false
+	options.Offset = 0
+	page, err := store.Projection().ReviewSetCardPage(ctx, "review-set-query", options)
+	if err != nil || page.Total != 2 || len(page.CardIDs) != 2 ||
+		page.CardIDs[0] != "card-query-4" || page.CardIDs[1] != "card-query-3" {
+		t.Fatalf("review set did not sort by creation time: %+v (%v)", page, err)
+	}
+}
+
 func TestReviewSetCombinesDynamicMembersIncludesAndExclusions(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)
@@ -819,11 +848,11 @@ func setupQueryFixtures(t *testing.T, ctx context.Context, store *Store, now int
 		{EntityCard, "card-query-1", queryFixtureCard("card-query-1", "source-query-1", "template-1", "a",
 			GenerationActive, 1, now)},
 		{EntityCard, "card-query-2", queryFixtureCard("card-query-2", "source-query-1", "template-2", "b",
-			GenerationActive, 2, now)},
+			GenerationActive, 2, now-2000)},
 		{EntityCard, "card-query-3", queryFixtureCard("card-query-3", "source-query-2", "template-3", "c",
 			GenerationActive, 3, now)},
 		{EntityCard, "card-query-4", queryFixtureCard("card-query-4", "source-query-2", "template-4", "d",
-			GenerationActive, 4, now)},
+			GenerationActive, 4, now-1000)},
 		{EntityCard, "card-query-5", queryFixtureCard("card-query-5", "source-query-2", "template-5", "e",
 			GenerationDisabledByTemplate, 5, now)},
 		{EntityTag, "tag-root", Tag{ID: "tag-root", Name: "Root", NormalizedName: "root"}},

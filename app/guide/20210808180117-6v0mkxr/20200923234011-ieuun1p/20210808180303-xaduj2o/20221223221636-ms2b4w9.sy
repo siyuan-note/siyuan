@@ -2554,7 +2554,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deck counts show the number of cards in each deck. Status, flag, and tag counts reflect the loaded results. The ≥ sign indicates that more results are available. The list shows the prompt and answer in one column. Open card details to see the parent block. Compact mode arranges status and flag filters in columns on desktop, with the count below each option. On a narrow screen, tap a filter heading to expand it and collapse the previous group. Turn off grouping by source to sort by review data. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
+					"Data": "Deck counts show the number of cards in each deck. Status, flag, and tag counts reflect the loaded results. The ≥ sign indicates that more results are available. The list shows the prompt and answer in one column. Open card details to see the parent block. Compact mode arranges status and flag filters in columns on desktop, with the count below each option. On a narrow screen, tap a filter heading to expand it and collapse the previous group. Turn off grouping by source to sort by review data or creation time. The first time you select creation time, the newest cards appear first. The list remembers the sort field and direction when you reopen it. Deleted cards are hidden by default; use Generation status to view them. On mobile, open "
 				},
 				{
 					"Type": "NodeTextMark",

@@ -31177,7 +31177,8 @@
             "reps",
             "interval",
             "difficulty",
-            "stability"
+            "stability",
+            "createdAt"
           ],
           "anyOf": [
             {
@@ -32836,7 +32837,8 @@
             "reps",
             "interval",
             "difficulty",
-            "stability"
+            "stability",
+            "createdAt"
           ],
           "anyOf": [
             {

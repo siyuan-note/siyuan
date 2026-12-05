@@ -232,18 +232,20 @@ type FlashcardV2CardSchemaField struct {
 }
 
 type FlashcardV2CardSearchOptions struct {
-	Now              int64  `json:"now" api:"optional,nullable"`
-	IncludeInactive  bool   `json:"includeInactive" api:"optional,nullable"`
-	IncludeSuspended bool   `json:"includeSuspended" api:"optional,nullable"`
-	IncludeBuried    bool   `json:"includeBuried" api:"optional,nullable"`
-	IncludePaused    bool   `json:"includePaused" api:"optional,nullable"`
-	IncludeConflicts bool   `json:"includeConflicts" api:"optional,nullable"`
-	GroupBySource    bool   `json:"groupBySource" api:"optional,nullable"`
-	ReturnCards      bool   `json:"returnCards" api:"optional,nullable"`
-	SortBy           string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability"`
-	SortDescending   bool   `json:"sortDescending,omitempty" api:"optional,nullable"`
-	Limit            int    `json:"limit" api:"optional,nullable"`
-	Offset           int    `json:"offset" api:"optional,nullable"`
+	Now              int64 `json:"now" api:"optional,nullable"`
+	IncludeInactive  bool  `json:"includeInactive" api:"optional,nullable"`
+	IncludeSuspended bool  `json:"includeSuspended" api:"optional,nullable"`
+	IncludeBuried    bool  `json:"includeBuried" api:"optional,nullable"`
+	IncludePaused    bool  `json:"includePaused" api:"optional,nullable"`
+	IncludeConflicts bool  `json:"includeConflicts" api:"optional,nullable"`
+	GroupBySource    bool  `json:"groupBySource" api:"optional,nullable"`
+	ReturnCards      bool  `json:"returnCards" api:"optional,nullable"`
+	// SortBy 指定未按卡源分组的卡片排序字段。createdAt 按卡片创建时间排序。
+	SortBy string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability|createdAt"`
+	// SortDescending 为 true 时按降序排列，默认升序。
+	SortDescending bool `json:"sortDescending,omitempty" api:"optional,nullable"`
+	Limit          int  `json:"limit" api:"optional,nullable"`
+	Offset         int  `json:"offset" api:"optional,nullable"`
 }
 
 type FlashcardV2CardSearchResult struct {

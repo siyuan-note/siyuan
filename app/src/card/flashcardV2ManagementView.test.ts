@@ -6,7 +6,7 @@ import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
-import {countFlashcardManagementPage, flashcardManagementColumns, normalizeFlashcardManagementColumns, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
+import {countFlashcardManagementPage, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 const surface = (inside = true) => {
@@ -40,7 +40,12 @@ test("pending edits restores the saved filters and scroll position once", () => 
     `, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText, {
-        window: {siyuan: {languages: {manage: "Manage", flashcardManageCards: "Manage flashcards", flashcardPendingEdits: "Pending edits"}}},
+        window: {siyuan: {
+            languages: {manage: "Manage", flashcardManageCards: "Manage flashcards", flashcardPendingEdits: "Pending edits"},
+            storage: {flashcard: {managementSort: {sortBy: "createdAt", sortDescending: false}}},
+        }},
+        Constants: {LOCAL_FLASHCARD: "flashcard"},
+        normalizeFlashcardManagementSort,
         ensureFlashcardV2: (callback: () => void) => callback(),
         openFlashcardManagement: (...values: unknown[]) => { global = values; },
         FlashcardV2ManagementView,
@@ -52,6 +57,7 @@ test("pending edits restores the saved filters and scroll position once", () => 
     assert.equal(first[1], "Manage flashcards");
     assert.equal((first[3] as {editLater: string}).editLater, "true");
     assert.equal(first[5], false);
+    assert.deepEqual((first[6] as {sort?: unknown}).sort, {sortBy: "createdAt", sortDescending: false});
     assert.equal(restored[0], resume.reviewSetID);
     assert.equal(restored[3], resume.filters);
     assert.equal(restored[5], true);
@@ -439,7 +445,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
         source.indexOf("const openFlashcardV2ReviewSetEditor ="));
     const helpers = source.slice(source.indexOf("const openFlashcardManagement ="), source.indexOf("export const mountFlashcardManagement =")) +
         source.slice(source.indexOf("const saveFlashcardManagementFilters ="), source.indexOf("const openFlashcardV2ReviewSetCards ="));
-    const storage = {flashcards: {groupBySource: true, managementFilters: {
+    const storage = {flashcards: {groupBySource: true, managementSort: {sortBy: "createdAt", sortDescending: true}, managementFilters: {
         global: {flag: "2"},
         "notebook:fixed": {content: "find me", notebookID: "other"},
     }}};
@@ -451,6 +457,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
         }).outputText, {
         window: {siyuan: {storage}},
         Constants: {LOCAL_FLASHCARD: "flashcards"},
+        normalizeFlashcardManagementSort,
         FlashcardV2ManagementView,
         setStorageVal: (key: keyof typeof storage, value: typeof storage.flashcards) => assert.equal(storage[key], value),
         openFlashcardV2ReviewSetCards: (_id: string, _name: string, _offset: number, value: typeof filters,
@@ -464,6 +471,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
     assert.equal(storage.flashcards.managementFilters.global.flag, "2");
     assert.equal(storage.flashcards.groupBySource, true);
     open("", "Manage", "notebook:fixed", {notebookID: "fixed"});
+    assert.deepEqual((owner as {sort?: unknown}).sort, {sortBy: "createdAt", sortDescending: true});
     assert.equal(filters.content, undefined);
     assert.equal(filters.notebookID, "fixed");
 });
@@ -536,6 +544,16 @@ const managementRenderers = () => {
         flashcardFlagStyle: () => "",
     });
 };
+
+test("saved management sorting accepts creation time in both directions", () => {
+    for (const sortDescending of [true, false]) {
+        const sort = {sortBy: "createdAt", sortDescending};
+        assert.deepEqual(normalizeFlashcardManagementSort(JSON.parse(JSON.stringify(sort))), sort);
+    }
+    for (const invalid of [undefined, null, {sortBy: "tags", sortDescending: false}, {sortBy: "createdAt", sortDescending: "true"}]) {
+        assert.equal(normalizeFlashcardManagementSort(invalid), undefined);
+    }
+});
 
 test("grouped and ungrouped management use the same columns with sorting in the ungrouped view", () => {
     const [renderHeader, renderCards] = managementRenderers();

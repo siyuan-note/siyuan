@@ -156,7 +156,7 @@ var numericQueryFields = map[string]struct{}{
 
 var flashcardSearchSortColumns = map[string]string{
 	"due": "rs.due", "reps": "rs.reps", "interval": "rs.scheduled_days",
-	"difficulty": "rs.difficulty", "stability": "rs.stability",
+	"difficulty": "rs.difficulty", "stability": "rs.stability", "createdAt": "c.created_at",
 }
 
 func cardSearchOrder(options CardSearchOptions) (string, error) {

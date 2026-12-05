@@ -15,9 +15,29 @@ export const flashcardManagementColumns = [
 
 type TColumn = typeof flashcardManagementColumns[number];
 type TColumnKey = TColumn["key"];
-export type TFlashcardManagementSort = Extract<TColumn, {sortable: true}>["key"];
 export const flashcardManagementSortColumns = flashcardManagementColumns
     .filter((column): column is Extract<TColumn, {sortable: true}> => "sortable" in column);
+
+export const flashcardManagementSortOptions = [
+    ...flashcardManagementSortColumns,
+    {key: "createdAt", label: "createdTime"},
+] as const;
+
+type TFlashcardManagementSort = typeof flashcardManagementSortOptions[number]["key"];
+
+export interface IFlashcardManagementSort {
+    sortBy: TFlashcardManagementSort;
+    sortDescending: boolean;
+}
+
+export const normalizeFlashcardManagementSort = (value: unknown): IFlashcardManagementSort | undefined => {
+    if (!value || typeof value !== "object" || !("sortBy" in value) ||
+        !("sortDescending" in value) || typeof value.sortDescending !== "boolean") {
+        return undefined;
+    }
+    const option = flashcardManagementSortOptions.find(({key}) => key === value.sortBy);
+    return option ? {sortBy: option.key, sortDescending: value.sortDescending} : undefined;
+};
 
 export interface IFlashcardManagementColumnLayout {
     key: TColumnKey;

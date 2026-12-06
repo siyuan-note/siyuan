@@ -1201,13 +1201,19 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 					args, parseErr := parseToolArgs(tc.Function.Arguments)
 					parsedArgs[i] = args
 					parseErrors[i] = parseErr
+					var sources *[]string
+					if managed {
+						// 执行前仅保存内核生成的占位结果。工具返回后再记录实际读取的加密笔记本。
+						sources = &[]string{}
+					}
 					checkpointMsg.ToolCalls = append(checkpointMsg.ToolCalls, AgentToolCall{
-						ID:            tc.ID,
-						Name:          tc.Function.Name,
-						Arguments:     args,
-						ArgumentsJSON: tc.Function.Arguments,
-						State:         "pending",
-						ProviderData:  geminiToolCallProviderData(thoughtSignatureState.Get(tc.ID)),
+						ID:                tc.ID,
+						Name:              tc.Function.Name,
+						Arguments:         args,
+						ArgumentsJSON:     tc.Function.Arguments,
+						State:             "pending",
+						ProviderData:      geminiToolCallProviderData(thoughtSignatureState.Get(tc.ID)),
+						SourceNotebookIDs: sources,
 					})
 				}
 				checkpointMsgs = append(checkpointMsgs, checkpointMsg)

@@ -5,13 +5,16 @@
 package agent
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
+	"time"
 
 	"github.com/sashabaranov/go-openai"
 	kernelModel "github.com/siyuan-note/siyuan/kernel/model"
@@ -84,7 +87,7 @@ func ReadBuiltinAIHistory(id string) (BuiltinAIHistory, error) {
 			result.BlockIDs = append(result.BlockIDs, ctx.VisibleBlockIDs...)
 		}
 		for _, call := range entry.ToolCalls {
-			if call.Result != "" && call.SourceNotebookIDs == nil && hasEncryptedNotebooks {
+			if call.Result != "" && call.SourceNotebookIDs == nil && hasEncryptedNotebooks && !isLegacySystemTimeResult(call) {
 				return result, errUnverifiedAgentToolHistory
 			}
 			if call.SourceNotebookIDs != nil {
@@ -99,6 +102,23 @@ func ReadBuiltinAIHistory(id string) (BuiltinAIHistory, error) {
 }
 
 var errUnverifiedAgentToolHistory = errors.New("agent history contains tool results with unverified notebook sources")
+
+// 旧版提交丢失工具来源时，只接纳格式与内置时间工具完全一致的结果。
+func isLegacySystemTimeResult(call AgentToolCall) bool {
+	if call.Name != "system" || call.State != "finished" || len(call.Attachments) != 0 ||
+		len(call.Arguments) != 1 || call.Arguments["action"] != "current_time" {
+		return false
+	}
+	if call.ArgumentsJSON != "" {
+		var args bytes.Buffer
+		if err := json.Compact(&args, []byte(call.ArgumentsJSON)); err != nil || args.String() != `{"action":"current_time"}` {
+			return false
+		}
+	}
+	stamp := strings.TrimSuffix(strings.TrimPrefix(call.Result, "[tool_output]\n"), "\n[/tool_output]")
+	value, err := time.Parse(time.RFC3339, stamp)
+	return err == nil && value.Format(time.RFC3339) == stamp && call.Result == wrapToolOutput(stamp)
+}
 
 // BindImages 记录本次请求的图片指纹，发送时核对图片有没有被替换。
 func (history *BuiltinAIHistory) BindImages() {

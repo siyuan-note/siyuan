@@ -597,10 +597,10 @@ const startTaskStream = async (task: IAIEditorTask) => {
             if (!session || task.builtinSelectionScope !== getBuiltinAISelectionScope()) throw new BuiltinAISendCancelled();
             if (previousRequestKey && previousSession === session && getPendingBuiltinAIRequests().includes(previousRequestKey)) {
                 const previous = await lookupBuiltinAIRequest(previousRequestKey);
+                if (abortController.signal.aborted || session !== getBuiltinAISession()) return;
                 if (previous && !previous.terminal) {
                     task.builtinRequestKey = previousRequestKey;
                     task.builtinSession = previousSession;
-                    showMessage(window.siyuan.languages.aiBuiltinPending);
                     return;
                 }
             }

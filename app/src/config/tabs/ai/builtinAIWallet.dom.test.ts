@@ -19,6 +19,8 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
     const money = compile(sources.money);
     const escape = compile(sources.escape);
     const calls: string[] = [];
+    const messages: string[] = [];
+    let connected: boolean;
     let session: string;
     let account: AIBuiltinAccount | undefined;
     let surface: HTMLElement;
@@ -97,7 +99,9 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
                 throw new Error(action);
             },
         };
-        if (name.endsWith("/builtinPending")) return {getPendingBuiltinAIRequests: (): string[] => []};
+        if (name.endsWith("/builtinPending")) return {getPendingBuiltinAIRequests: () => ["unsettled-test"]};
+        if (name.endsWith("/builtinModelTest")) return {testBuiltinAIModel: () => Promise.resolve(connected)};
+        if (name.endsWith("/dialog/message")) return {showMessage: (message: string) => messages.push(message)};
         if (name.endsWith("/builtinSelection")) return {getBuiltinAIModels: () => [{id: "builtin:deepseek/deepseek-flash"}]};
         if (name.endsWith("/compatibility")) return {isInIOS: () => false};
         if (name.endsWith("/util/functions")) return {isMobile: () => document.documentElement.dataset.themeMode === "dark"};
@@ -174,7 +178,19 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
             }))});
         check.equal(details.querySelector<HTMLAnchorElement>("a").href, "https://ld246.com/ai/recharge?expectedUserId=scope-test");
         check.ok(details.textContent.includes("¥9.99"));
-        check.ok(details.querySelector('[data-wallet="test"]'));
+        const testConnection = details.querySelector<HTMLButtonElement>('[data-wallet="test"]');
+        check.ok(testConnection);
+        check.equal(details.querySelector('[data-wallet="pending"]'), null);
+        messages.length = 0;
+        connected = false;
+        testConnection.click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check.deepEqual(messages, []);
+        connected = true;
+        testConnection.click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check.deepEqual(messages, [languages.testConnectionSuccess]);
+        check.equal(details.querySelector('[data-wallet="pending"]'), null);
         check.ok(card.scrollWidth <= card.clientWidth + 1);
         check.equal(calls.filter(action => action === "prepare").length, 0);
         await new Promise(resolve => setTimeout(resolve, 0));

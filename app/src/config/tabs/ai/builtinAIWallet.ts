@@ -10,7 +10,6 @@ import {formatBuiltinAIMoney} from "../../../ai/builtinMoney";
 import {testBuiltinAIModel} from "../../../ai/builtinModelTest";
 import {BuiltinAISendCancelled} from "../../../ai/builtinDisclosure";
 import {getBuiltinAIModels} from "../../../ai/builtinSelection";
-import {getPendingBuiltinAIRequests, lookupBuiltinAIRequest} from "../../../ai/builtinPending";
 import {AdaptiveDialog} from "../../../dialog/adaptiveDialog";
 import {showMessage} from "../../../dialog/message";
 import {isInIOS} from "../../../protyle/util/compatibility";
@@ -151,27 +150,6 @@ const showPrices = (account: AIBuiltinAccount, body: HTMLElement) => {
 </table></div></section>`;
     }).join("");
     body.innerHTML = `${groups || escape(lang.empty)}<div class="b3-label__text">${escape(lang.aiBuiltinPriceBasis)}</div>`;
-};
-
-const showPending = () => {
-    const lang = window.siyuan.languages;
-    const {dialog, body} = makeWalletDialog(lang.aiBuiltinPending);
-    const refresh = async () => {
-        body.textContent = lang.loading;
-        const keys = getPendingBuiltinAIRequests();
-        const rows = await Promise.allSettled(keys.map(lookupBuiltinAIRequest));
-        if (!dialog.element.isConnected) return;
-        body.innerHTML = rows.flatMap((result, index) => {
-            if (result.status === "rejected") {
-                return [`<p>${escape(keys[index])} · ${escape(lang.aiBuiltinReadFailed)}</p>`];
-            }
-            const state = result.value;
-            return state ? [`<p>${escape(state.requestId)} · ${escape(state.terminal ? lang.aiBuiltinCharged : lang.aiBuiltinPending)} ${moneyHTML(state.chargedUnits)}</p>`] : [];
-        }).join("") || `<p>${escape(lang.empty)}</p>`;
-        body.insertAdjacentHTML("beforeend", control("reload", lang.refresh));
-        body.querySelector<HTMLButtonElement>("[data-wallet=reload]").onclick = () => void refresh();
-    };
-    void refresh();
 };
 
 const billDetail = (id: string) => {
@@ -420,7 +398,6 @@ ${account.debtUnits && BigInt(account.debtUnits) > 0n ? `<div class="b3-label__t
 ${snapshot.failed ? control("retry", lang.retry) : ""}
 ${purchaseControl(account)}
 ${canTest ? control("test", lang.testConnection, "text") : ""}
-${getPendingBuiltinAIRequests().length ? control("pending", lang.aiBuiltinPending) : ""}
 </div></div>`;
         showPrices(account, detail.body.querySelector<HTMLElement>('[data-wallet-section="prices"]'));
     };
@@ -462,15 +439,14 @@ ${getPendingBuiltinAIRequests().length ? control("pending", lang.aiBuiltinPendin
         switch (button.dataset.wallet) {
             case "retry": void refreshBuiltinAIAccount(); break;
             case "appstore": showBuiltinAIRecharge(account); break;
-            case "pending": showPending(); break;
             case "test": {
                 const model = getBuiltinAIModels()[0];
                 const session = getBuiltinAISession();
                 if (!model || button.disabled) break;
                 button.disabled = true;
-                void testBuiltinAIModel(model.id).then(state => {
-                    if (state && session === getBuiltinAISession() && state.billingState !== "WAIVED") {
-                        showMessage(state.terminal ? lang.testConnectionSuccess : lang.aiBuiltinPending);
+                void testBuiltinAIModel(model.id).then(connected => {
+                    if (connected && session === getBuiltinAISession()) {
+                        showMessage(lang.testConnectionSuccess);
                     }
                 }, (error: Error) => {
                     if (error.message === "INSUFFICIENT_FUNDS" && session === getBuiltinAISession()) {

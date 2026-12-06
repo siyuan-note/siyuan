@@ -14,7 +14,8 @@ test("AI editor sends a bounded context snapshot with the location of the select
         range.setStart(editable.firstChild, start);
         range.setEnd(editable.firstChild, start + 5);
         const protyle = {wysiwyg: {element: block.parentElement}, lute: {BlockDOM2StdMd: (s: string) => s}};
-        let payload: {input: string, action: string};
+        const requests: {input: string, action: string}[] = [];
+        const messages: string[] = [];
         const selection = new Function("exports", "require", modules.selection + ";return exports;")({},
             () => ({Constants: {ZWSP: "\u200b"}}));
         const deps = {
@@ -26,24 +27,31 @@ test("AI editor sends a bounded context snapshot with the location of the select
             getBuiltinAISelectionScope: () => "alice:workspace",
             genUUID: () => "direct-edit",
             trackBuiltinAIRequest: () => new Promise<void>(() => {}),
-            lookupBuiltinAIRequest: () => Promise.resolve(),
+            lookupBuiltinAIRequest: () => Promise.resolve({terminal: false}),
+            getPendingBuiltinAIRequests: () => ["direct-edit"],
+            showMessage: (message: string) => messages.push(message),
             refreshBuiltinAIAccount: () => Promise.resolve(),
             CLOUD_USER_CHANGED_EVENT: "cloud-user-changed",
             getBlockRanges: () => [{blockElement: block, editableElement: editable, range, start, end: start + 5}],
-            fetchAIEditorSSE: (request: typeof payload) => { payload = request; return Promise.resolve(); },
+            fetchAIEditorSSE: (request: typeof requests[number]) => { requests.push(request); return Promise.resolve(); },
         };
         window.siyuan = {config: {ai: {}}, languages: {}} as typeof window.siyuan;
         const api = new Function("exports", "require", modules.editor + ";return {buildSelectionSource,startTaskStream};")({}, () => deps);
         const source = api.buildSelectionSource(protyle, range, "Polish {{input}}");
         editable.textContent = "subsequent document edit";
         const element = document.createElement("div");
-        api.startTaskStream({protyle, source, id: "edit", modelId: "builtin:deepseek/deepseek-flash",
+        const task = {protyle, source, id: "edit", modelId: "builtin:deepseek/deepseek-flash",
             builtinSelectionScope: "alice:workspace", thinkingElement: element, thinkingBody: element, thinkingReasoningElement: element,
             thinkingLatestElement: element, thinkingTextElement: element, body: element,
-            statusElement: element, stopButton: element, actionsElement: element});
-        return JSON.stringify(payload);
+            statusElement: element, stopButton: element, actionsElement: element};
+        await api.startTaskStream(task);
+        await api.startTaskStream(task);
+        return JSON.stringify({requests, messages});
     }, browserSources({editor: "src/ai/editor.ts", selection: "src/ai/selectionMarkdown.ts"}), "");
-    const request = JSON.parse(result);
+    const {requests, messages} = JSON.parse(result);
+    assert.equal(requests.length, 1);
+    assert.deepEqual(messages, []);
+    const [request] = requests;
     assert.equal(request.builtinRequestKey, "direct-edit");
     assert.equal(request.snapshotId, undefined);
     assert.equal(request.input, "users");

@@ -7,6 +7,7 @@ test("model detection sends immediately and queries the same billing receipt aft
     const models = [{id: modelId, providerKey: "deepseek", modelKey: "deepseek-flash", label: "siyuan-dsf"}];
     const receipt = {terminal: true, billingState: "SETTLED"};
     const visited: string[] = [];
+    let confirmed = false;
     const window = Object.assign(new EventTarget(), {siyuan: {languages: {}}});
     class BuiltinAISendCancelled extends Error {}
     const {testBuiltinAIModel} = loadModule<typeof import("./builtinModelTest")>("src/ai/builtinModelTest.ts", {
@@ -25,15 +26,23 @@ test("model detection sends immediately and queries the same billing receipt aft
                     model: "deepseek-flash", modelId, builtinRequestKey: "stable-receipt",
                 });
                 visited.push(path);
+                if (confirmed) {
+                    return new Response(JSON.stringify({code: 0, data: {matched: true}}));
+                }
                 throw new Error("response not delivered");
             },
             refreshBuiltinAIAccount: async () => {},
             lookupBuiltinAIRequest: async (key: string) => {
                 visited.push("lookup " + key);
+                if (confirmed) return new Promise(() => {});
                 return receipt;
             },
         }),
     });
-    assert.equal(await testBuiltinAIModel(modelId), receipt);
+    assert.equal(await testBuiltinAIModel(modelId), true);
+    assert.deepEqual(visited, ["track stable-receipt", "/api/ai/testModel", "lookup stable-receipt"]);
+    confirmed = true;
+    visited.length = 0;
+    assert.equal(await testBuiltinAIModel(modelId), true);
     assert.deepEqual(visited, ["track stable-receipt", "/api/ai/testModel", "lookup stable-receipt"]);
 });

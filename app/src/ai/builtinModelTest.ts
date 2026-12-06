@@ -29,20 +29,22 @@ export const testBuiltinAIModel = async (modelId: string) => {
             signal: abort.signal,
         });
         const result: APIPOSTRoutes["/api/ai/testModel"]["response"] = await response.json();
-        if (!response.ok || result.code !== 0 || !result.data?.matched) {
-            testFailure = (result.code === 0 ? result.data?.msg : result.msg) || window.siyuan.languages.aiBuiltinReadFailed;
+        if (response.ok && result.code === 0 && result.data?.matched) {
+            if (session !== getBuiltinAISession()) return false;
+            void lookupBuiltinAIRequest(builtinRequestKey).catch((): void => {});
+            return true;
         }
+        testFailure = (result.code === 0 ? result.data?.msg : result.msg) || window.siyuan.languages.aiBuiltinReadFailed;
     } catch (error) {
         requestFailure = error;
     } finally {
         window.removeEventListener(CLOUD_USER_CHANGED_EVENT, accountChanged);
         if (session === getBuiltinAISession()) void refreshBuiltinAIAccount();
     }
-    if (session !== getBuiltinAISession()) return;
-    const state = await lookupBuiltinAIRequest(builtinRequestKey);
-    if (session !== getBuiltinAISession()) return;
-    if (state?.billingState === "WAIVED") return state;
+    if (session !== getBuiltinAISession()) return false;
+    const state = await lookupBuiltinAIRequest(builtinRequestKey).catch((): undefined => undefined);
+    if (session !== getBuiltinAISession() || state?.billingState === "WAIVED") return false;
     if (testFailure) throw new Error(testFailure);
     if (!state && requestFailure) throw requestFailure;
-    return state;
+    return state?.terminal === true && state.billingState === "SETTLED";
 };

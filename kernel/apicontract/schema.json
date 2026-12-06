@@ -28,9 +28,6 @@
         },
         "modelId": {
           "type": "string"
-        },
-        "snapshotId": {
-          "type": "string"
         }
       },
       "required": [
@@ -281,9 +278,6 @@
               "type": "null"
             }
           ]
-        },
-        "snapshotId": {
-          "type": "string"
         },
         "userEntryID": {
           "anyOf": [
@@ -916,6 +910,15 @@
       ],
       "additionalProperties": false
     },
+    "AIBuiltinAutomationRequestInput": {
+      "type": "object",
+      "properties": {
+        "reasoningEffort": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "AIBuiltinBilling": {
       "type": "object",
       "properties": {
@@ -1267,152 +1270,6 @@
           "type": "integer"
         }
       },
-      "additionalProperties": false
-    },
-    "AIBuiltinPrepareRequestInput": {
-      "type": "object",
-      "properties": {
-        "agent": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/AIAgentChatRequestInput"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "assetPath": {
-          "type": "string"
-        },
-        "editor": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/AIEditorChatRequestInput"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "legacyAction": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/AIActionRequestInput"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "legacyMessage": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/AIMessageRequestInput"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "memoryMaintain": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/AIMemoryMaintainRequestInput"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "memoryTranslate": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/AIMemoryTranslateRequestInput"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "modelKey": {
-          "type": "string"
-        },
-        "providerKey": {
-          "type": "string"
-        },
-        "reasoningEffort": {
-          "type": "string"
-        },
-        "scene": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "modelKey",
-        "providerKey",
-        "scene"
-      ],
-      "additionalProperties": false
-    },
-    "AIBuiltinPrepared": {
-      "type": "object",
-      "properties": {
-        "disclosureVersion": {
-          "type": "string"
-        },
-        "expiresAt": {
-          "type": "integer"
-        },
-        "includesAttachments": {
-          "type": "boolean"
-        },
-        "includesHistory": {
-          "type": "boolean"
-        },
-        "includesTools": {
-          "type": "boolean"
-        },
-        "modelKey": {
-          "type": "string"
-        },
-        "previewImage": {
-          "type": "string"
-        },
-        "previewMemory": {
-          "type": "string"
-        },
-        "previewText": {
-          "type": "string"
-        },
-        "providerKey": {
-          "type": "string"
-        },
-        "reason": {
-          "type": "string"
-        },
-        "retryAfterSeconds": {
-          "type": "integer"
-        },
-        "scene": {
-          "type": "string"
-        },
-        "snapshotId": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "disclosureVersion",
-        "expiresAt",
-        "includesAttachments",
-        "includesHistory",
-        "includesTools",
-        "modelKey",
-        "previewText",
-        "providerKey",
-        "scene",
-        "snapshotId"
-      ],
       "additionalProperties": false
     },
     "AIBuiltinPrice": {
@@ -1800,14 +1657,10 @@
       "properties": {
         "requestKey": {
           "type": "string"
-        },
-        "snapshotId": {
-          "type": "string"
         }
       },
       "required": [
-        "requestKey",
-        "snapshotId"
+        "requestKey"
       ],
       "additionalProperties": false
     },
@@ -2347,9 +2200,6 @@
               "type": "null"
             }
           ]
-        },
-        "snapshotId": {
-          "type": "string"
         },
         "taskID": {
           "anyOf": [
@@ -2937,9 +2787,6 @@
         "operationId": {
           "type": "string"
         },
-        "snapshotId": {
-          "type": "string"
-        },
         "sourceIDs": {
           "type": "array",
           "items": {
@@ -3258,9 +3105,6 @@
         },
         "memory": {
           "type": "string"
-        },
-        "snapshotId": {
-          "type": "string"
         }
       },
       "required": [
@@ -3279,9 +3123,6 @@
           "type": "string"
         },
         "msg": {
-          "type": "string"
-        },
-        "snapshotId": {
           "type": "string"
         }
       },
@@ -3321,9 +3162,6 @@
               "type": "null"
             }
           ]
-        },
-        "snapshotId": {
-          "type": "string"
         }
       },
       "required": [
@@ -3468,9 +3306,6 @@
           "type": "string"
         },
         "path": {
-          "type": "string"
-        },
-        "snapshotId": {
           "type": "string"
         }
       },
@@ -144662,7 +144497,7 @@
       ],
       "body": "json",
       "request": {
-        "$ref": "#/$defs/AIBuiltinStreamRequestInput"
+        "$ref": "#/$defs/AIBuiltinAutomationRequestInput"
       },
       "response": {
         "anyOf": [
@@ -144742,7 +144577,7 @@
       ],
       "body": "json",
       "request": {
-        "$ref": "#/$defs/AIBuiltinStreamRequestInput"
+        "$ref": "#/$defs/AIBuiltinAutomationRequestInput"
       },
       "response": {
         "anyOf": [
@@ -145369,89 +145204,6 @@
                   },
                   {
                     "$ref": "#/$defs/AIBuiltinRechargeBills"
-                  }
-                ]
-              },
-              "msg": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "code",
-              "msg",
-              "data"
-            ],
-            "additionalProperties": true
-          }
-        ]
-      }
-    },
-    {
-      "method": "POST",
-      "path": "/api/ai/builtin/prepare",
-      "handler": "builtinAIPrepare",
-      "authorization": [
-        "authenticated",
-        "admin",
-        "writable"
-      ],
-      "body": "json",
-      "request": {
-        "$ref": "#/$defs/AIBuiltinPrepareRequestInput"
-      },
-      "response": {
-        "anyOf": [
-          {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "integer",
-                "enum": [
-                  0
-                ]
-              },
-              "data": {
-                "$ref": "#/$defs/AIBuiltinPrepared"
-              },
-              "msg": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "code",
-              "msg",
-              "data"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "integer",
-                "enum": [
-                  -1
-                ]
-              },
-              "data": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "closeTimeout": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "closeTimeout"
-                    ],
-                    "additionalProperties": false
-                  },
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "$ref": "#/$defs/AIBuiltinPrepared"
                   }
                 ]
               },

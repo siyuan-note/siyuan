@@ -164,19 +164,10 @@ func TestBuiltinAIMemoryUsesSharedMaintenanceAndResumesUnacceptedStage(t *testin
 	Conf.AI.Store(cfg)
 	ctx := context.Background()
 	req := apicontract.AIMemoryMaintainRequest{Text: "I always use local synthetic notes", OperationID: "workflow-resume"}
-	digest, preview, _, err := PreviewBuiltinMemoryMaintain(ctx, req)
-	if err != nil || preview != req.Text {
-		t.Fatalf("prepare: %q, %v", preview, err)
+	if _, err := StartAIMemory(ctx, req, false); BuiltinAIErrorReason(err) != "FORBIDDEN" {
+		t.Fatalf("maintenance without an explicit model request: %v", err)
 	}
-	if _, err = StartAIMemory(ctx, req, false); BuiltinAIErrorReason(err) != "FORBIDDEN" {
-		t.Fatalf("maintenance without explicit consent: %v", err)
-	}
-	authorized := ContextWithBuiltinMemoryConsent(ctx, round, digest)
-	changed := req
-	changed.Text += ". Different material."
-	if _, err = StartAIMemory(authorized, changed, false); BuiltinAIErrorReason(err) != "FORBIDDEN" {
-		t.Fatalf("maintenance with mismatched consent: %v", err)
-	}
+	authorized := ContextWithBuiltinMemoryRound(ctx, round)
 	if sends, _ := fixture.keys(); len(sends) != 0 {
 		t.Fatalf("unauthorized generation: %v", sends)
 	}
@@ -196,13 +187,13 @@ func TestBuiltinAIMemoryUsesSharedMaintenanceAndResumesUnacceptedStage(t *testin
 		t.Fatal("maintenance did not complete")
 		return apicontract.AIMemoryTaskData{}
 	}
-	if _, err = StartAIMemory(authorized, req, false); err != nil {
+	if _, err := StartAIMemory(authorized, req, false); err != nil {
 		t.Fatal(err)
 	}
 	if state := wait(); state.State != "failed" || state.Error != "SERVICE_UNAVAILABLE" {
 		t.Fatalf("expected staged failure: %#v", state)
 	}
-	if _, err = StartAIMemory(authorized, req, false); err != nil {
+	if _, err := StartAIMemory(authorized, req, false); err != nil {
 		t.Fatal(err)
 	}
 	if state := wait(); state.State != "completed" {
@@ -218,8 +209,8 @@ func TestBuiltinAIMemoryUsesSharedMaintenanceAndResumesUnacceptedStage(t *testin
 		t.Fatal(err)
 	}
 	round.Session = otherSession
-	authorized = ContextWithBuiltinMemoryConsent(ctx, round, digest)
-	if _, err = StartAIMemory(authorized, req, false); BuiltinAIErrorReason(err) != "STATUS_CHANGED" {
+	authorized = ContextWithBuiltinMemoryRound(ctx, round)
+	if _, err := StartAIMemory(authorized, req, false); BuiltinAIErrorReason(err) != "STATUS_CHANGED" {
 		t.Fatalf("account switch reused a selected model: %v", err)
 	}
 	if _, err = GetAIMemoryTask(req.OperationID); err == nil {

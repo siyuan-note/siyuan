@@ -2091,18 +2091,4 @@
     display: flex;
     justify-content: space-between;
   }
-
-  &__preview {
-    max-height: 35dvh;
-    overflow: auto;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  &__preview-image {
-    display: block;
-    max-width: 100%;
-    max-height: 35dvh;
-    object-fit: contain;
-  }
 }

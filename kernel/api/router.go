@@ -164,7 +164,6 @@ func registerAiRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/ai/builtin/listRechargeBills", contractRouteHandlers(apicontract.AIBuiltinListRechargeBills, builtinAIListRechargeBills)...)
 	ginServer.Handle("POST", "/api/ai/builtin/listGrantBills", contractRouteHandlers(apicontract.AIBuiltinListGrantBills, builtinAIListGrantBills)...)
 	ginServer.Handle("POST", "/api/ai/builtin/prepareAppStoreRecharge", contractRouteHandlers(apicontract.AIBuiltinPrepareAppStore, builtinAIPrepareAppStoreRecharge)...)
-	ginServer.Handle("POST", "/api/ai/builtin/prepare", contractRouteHandlers(apicontract.AIBuiltinPrepare, builtinAIPrepare)...)
 	ginServer.Handle("POST", "/api/ai/builtin/stream", contractRouteHandlers(apicontract.AIBuiltinStream, builtinAIStream)...)
 	ginServer.Handle("POST", "/api/ai/builtin/authorizeOCR", contractRouteHandlers(apicontract.AIBuiltinAuthorizeOCR, builtinAIAuthorizeOCR)...)
 	ginServer.Handle("POST", "/api/ai/builtin/authorizeMemory", contractRouteHandlers(apicontract.AIBuiltinAuthorizeMemory, builtinAIAuthorizeMemory)...)

@@ -70,10 +70,7 @@ func overviewAIMemoryContract(c *gin.Context, q apicontract.EmptyRequest) apicon
 var translateAIMemory = contractHandler(apicontract.AIMemoryTranslate, translateAIMemoryContract)
 
 func translateAIMemoryContract(c *gin.Context, q apicontract.AIMemoryTranslateRequest) apicontract.Response[apicontract.AIMemoryTranslateData] {
-	ctx, err := withBuiltinMemoryConsent(c, "memoryTranslate", q.AIBuiltinMemoryConsent, func() ([32]byte, error) {
-		digest, _, _, err := model.PreviewBuiltinMemoryTranslate(c.Request.Context(), q)
-		return digest, err
-	})
+	ctx, err := withBuiltinMemoryRound(c, q.BuiltinRequestKey)
 	if err != nil {
 		return memoryResponse(apicontract.AIMemoryTranslateData{}, err)
 	}
@@ -83,43 +80,36 @@ func translateAIMemoryContract(c *gin.Context, q apicontract.AIMemoryTranslateRe
 var maintainAIMemory = contractHandler(apicontract.AIMemoryMaintain, maintainAIMemoryContract)
 
 func maintainAIMemoryContract(c *gin.Context, q apicontract.AIMemoryMaintainRequest) apicontract.Response[apicontract.AIMemoryTaskStarted] {
-	ctx, err := withBuiltinMemoryConsent(c, "memoryMaintain", q.AIBuiltinMemoryConsent, func() ([32]byte, error) {
-		digest, _, _, err := model.PreviewBuiltinMemoryMaintain(c.Request.Context(), q)
-		return digest, err
-	})
+	ctx, err := withBuiltinMemoryRound(c, q.BuiltinRequestKey)
 	if err != nil {
 		return memoryResponse(apicontract.AIMemoryTaskStarted{}, err)
 	}
 	return memoryResponse(model.StartAIMemory(ctx, q, false))
 }
 
-func withBuiltinMemoryConsent(c *gin.Context, scene string, consent apicontract.AIBuiltinMemoryConsent,
-	material func() ([32]byte, error)) (context.Context, error) {
+func withBuiltinMemoryRound(c *gin.Context, requestKey string) (context.Context, error) {
 	ctx := c.Request.Context()
-	if !model.UsesBuiltinMemoryModel(model.Conf.LoadAI()) {
-		if consent.SnapshotID != "" || consent.BuiltinRequestKey != "" {
+	cfg := model.Conf.LoadAI()
+	if !model.UsesBuiltinMemoryModel(cfg) {
+		if requestKey != "" {
 			return ctx, &model.BuiltinAICloudError{Reason: "STATUS_CHANGED"}
 		}
 		return ctx, nil
 	}
-	if consent.SnapshotID == "" || consent.BuiltinRequestKey == "" {
+	if util.ReadOnly || !model.ValidBuiltinAIRequestKey(requestKey) {
 		return ctx, &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
 	}
-	digest, err := material()
+	round, err := builtinAIRoundForAccount(ctx, cfg.Memory.ReasoningEffort)
 	if err != nil {
 		return ctx, err
 	}
-	round, err := consumeBuiltinAISnapshot(c, consent.SnapshotID, consent.BuiltinRequestKey, scene, digest)
-	if err != nil {
-		return ctx, err
-	}
-	return model.ContextWithBuiltinMemoryConsent(ctx, round, digest), nil
+	return model.ContextWithBuiltinMemoryRound(ctx, round), nil
 }
 
 var builtinAIAuthorizeMemory = contractHandler(apicontract.AIBuiltinAuthorizeMemory, builtinAIAuthorizeMemoryContract)
 
-func builtinAIAuthorizeMemoryContract(c *gin.Context, req apicontract.AIBuiltinStreamRequest) apicontract.Response[apicontract.Null] {
-	round, err := consumeBuiltinAISnapshot(c, req.SnapshotID, req.RequestKey, "automaticMemory", [32]byte{})
+func builtinAIAuthorizeMemoryContract(c *gin.Context, req apicontract.AIBuiltinAutomationRequest) apicontract.Response[apicontract.Null] {
+	round, err := builtinAIRoundForAccount(c.Request.Context(), req.ReasoningEffort)
 	if err == nil {
 		err = model.SaveBuiltinAutomaticMemoryScope(round)
 	}

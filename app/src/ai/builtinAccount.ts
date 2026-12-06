@@ -18,7 +18,7 @@ export const getBuiltinAISession = () => {
 };
 
 type BuiltinAIAction = "getAccount" | "getUsage" | "listRechargeBills" | "listGrantBills" | "getRecharge" | "prepareAppStoreRecharge" |
-    "prepare" | "authorizeOCR" | "authorizeMemory" | "getRequest" | "cancelRequest";
+    "authorizeOCR" | "authorizeMemory" | "getRequest" | "cancelRequest";
 
 type BuiltinAIRoute<T extends BuiltinAIAction> = APIPOSTRoutes[`/api/ai/builtin/${T}`];
 type BuiltinAIData<T extends BuiltinAIAction> = Extract<BuiltinAIRoute<T>["response"], {code: 0}>["data"];

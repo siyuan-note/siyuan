@@ -440,10 +440,14 @@ ${getPendingBuiltinAIRequests().length ? control("pending", lang.aiBuiltinPendin
 <div class="fn__flex-1 fn__flex-column">
     <div class="b3-card__info b3-card__info--left fn__flex-1">
         <div class="fn__ellipsis config-name">${escape(lang.aiBuiltinProvider)}</div>
-        <div class="b3-card__desc">${escape(lang.aiBuiltinMetered)}</div>
+        <div class="b3-card__desc">${escape(lang.aiBuiltinMetered)}<span data-wallet-model-names hidden><br><span></span></span></div>
     </div>
 </div>
 </div>`;
+            const models = snapshot.account.models?.map(model => model.modelKey).join(", ") || "";
+            const modelLine = host.querySelector<HTMLElement>("[data-wallet-model-names]");
+            modelLine.lastElementChild.textContent = models;
+            modelLine.hidden = !models;
         } else {
             host.replaceChildren();
         }

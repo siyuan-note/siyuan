@@ -158,9 +158,8 @@ func init() {
 		if err == nil {
 			value.Model = model
 			value.AIProviderRequest = aiProviderFields(fields)
-			// 保留旧调用忽略扩展字段的行为。内置模式仍需有效的模型标识、快照和原请求键。
+			// 普通模型测试兼容旧调用。内置模型测试需要明确的模型 ID 和有效请求键。
 			_ = json.Unmarshal(fields["modelId"], &value.ModelID)
-			_ = json.Unmarshal(fields["snapshotId"], &value.BuiltinSnapshotID)
 			_ = json.Unmarshal(fields["builtinRequestKey"], &value.BuiltinRequestKey)
 		}
 		return

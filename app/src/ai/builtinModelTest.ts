@@ -1,19 +1,18 @@
+import {genUUID} from "../util/genID";
 import {fetchWithAppId} from "../util/fetchWithAppId";
 import {CLOUD_USER_CHANGED_EVENT} from "../config/tabs/cloudUser";
 import type {APIPOSTRoutes, AIModelRequestInput} from "../types/api";
 import {getBuiltinAISession, refreshBuiltinAIAccount} from "./builtinAccount";
-import {BuiltinAISendCancelled, prepareBuiltinAISend} from "./builtinDisclosure";
+import {BuiltinAISendCancelled} from "./builtinDisclosure";
 import {lookupBuiltinAIRequest, trackBuiltinAIRequest} from "./builtinPending";
 import {getBuiltinAIModels} from "./builtinSelection";
 
 export const testBuiltinAIModel = async (modelId: string) => {
     const session = getBuiltinAISession();
     const model = getBuiltinAIModels().find(item => item.id === modelId);
-    if (!model) throw new BuiltinAISendCancelled();
-    const {snapshotId, builtinRequestKey} = await prepareBuiltinAISend("modelTest", modelId);
-    if (session !== getBuiltinAISession()) return;
-    await trackBuiltinAIRequest(builtinRequestKey);
-    if (session !== getBuiltinAISession()) return;
+    if (!session || !model) throw new BuiltinAISendCancelled();
+    const builtinRequestKey = genUUID();
+    void trackBuiltinAIRequest(builtinRequestKey)?.catch((): void => {});
     const abort = new AbortController();
     const accountChanged = () => {
         if (session !== getBuiltinAISession()) abort.abort();
@@ -22,7 +21,7 @@ export const testBuiltinAIModel = async (modelId: string) => {
     let requestFailure: unknown;
     window.addEventListener(CLOUD_USER_CHANGED_EVENT, accountChanged);
     try {
-        const request: AIModelRequestInput = {model: model.modelKey, modelId, snapshotId, builtinRequestKey};
+        const request: AIModelRequestInput = {model: model.modelKey, modelId, builtinRequestKey};
         const response = await fetchWithAppId("/api/ai/testModel", {
             method: "POST",
             headers: {"Content-Type": "application/json"},

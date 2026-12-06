@@ -128,7 +128,6 @@ type AIFrontendCapability struct {
 
 type AIAgentChatRequest struct {
 	// 兼容先获取发送快照的客户端。直接发送思源内置模型请求时只需提供计费请求键。
-	BuiltinSnapshotID    string                 `json:"snapshotId,omitempty" api:"optional"`
 	BuiltinRequestKey    string                 `json:"builtinRequestKey,omitempty" api:"optional"`
 	SessionID            string                 `json:"sessionID" api:"optional,nullable"`
 	UserEntryID          string                 `json:"userEntryID" api:"optional,nullable"`

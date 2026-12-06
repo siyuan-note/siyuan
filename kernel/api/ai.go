@@ -6,7 +6,6 @@ package api
 
 import (
 	"context"
-	"crypto/sha256"
 	"errors"
 	"net/http"
 	"strings"
@@ -89,7 +88,7 @@ func aiChatContract(c *gin.Context, req apicontract.AIMessageRequest) apicontrac
 		if req.Msg == "Clear context" {
 			return apicontract.Success("")
 		}
-		return builtinAILegacyCompletion(c, req.AIBuiltinSelection, "legacyMessage", req.Msg, sha256.Sum256([]byte(req.Msg)), false)
+		return builtinAILegacyCompletion(c, req.BuiltinRequestKey, req.Msg, false)
 	}
 	return apicontract.Success(model.ChatGPT(req.Msg))
 }
@@ -101,17 +100,17 @@ func aiChatWithActionContract(c *gin.Context, req apicontract.AIActionRequest) a
 		if req.Action == "Clear context" {
 			return apicontract.Success("")
 		}
-		digest, prompt, err := builtinAILegacyAction(c, req)
+		prompt, err := builtinAIEditorPrompt(c, req.IDs, "", req.Action)
 		if err != nil {
 			return apicontract.Failure[string](-1, model.BuiltinAIErrorReason(err))
 		}
-		return builtinAILegacyCompletion(c, req.AIBuiltinSelection, "legacyAction", prompt, digest, req.Background)
+		return builtinAILegacyCompletion(c, req.BuiltinRequestKey, prompt, req.Background)
 	}
 	return apicontract.Success(model.ChatGPTWithAction(req.IDs, req.Action, req.Background))
 }
 
-func builtinAILegacyCompletion(c *gin.Context, selection apicontract.AIBuiltinSelection, scene, prompt string, digest [32]byte, background bool) apicontract.Response[string] {
-	round, err := consumeBuiltinAISnapshot(c, selection.BuiltinSnapshotID, selection.BuiltinRequestKey, scene, digest)
+func builtinAILegacyCompletion(c *gin.Context, key, prompt string, background bool) apicontract.Response[string] {
+	round, err := builtinAIDirectRound(c.Request.Context(), key, "high")
 	if err != nil {
 		return apicontract.Failure[string](-1, model.BuiltinAIErrorReason(err))
 	}
@@ -127,11 +126,15 @@ var aiEditorChat = contractHandler(apicontract.AIEditorChat, aiEditorChatContrac
 func aiEditorChatContract(c *gin.Context, request apicontract.AIEditorChatRequest) apicontract.Response[apicontract.Null] {
 	req := aiEditorRequest(request)
 	if request.ModelID == model.BuiltinAIModelID {
-		digest, prompt, err := builtinAIEditorMaterial(c, request)
+		prompt, err := builtinAIEditorPrompt(c, request.IDs, request.Input, request.Action)
 		if err != nil {
 			return apicontract.Failure[apicontract.Null](-1, err.Error())
 		}
-		round, err := consumeBuiltinAISnapshot(c, request.BuiltinSnapshotID, request.BuiltinRequestKey, "editor", digest)
+		effort := model.Conf.LoadAI().Editing.ReasoningEffort
+		if request.ReasoningEffort != nil {
+			effort = *request.ReasoningEffort
+		}
+		round, err := builtinAIDirectRound(c.Request.Context(), request.BuiltinRequestKey, effort)
 		if err != nil {
 			return apicontract.Failure[apicontract.Null](-1, err.Error())
 		}
@@ -295,7 +298,7 @@ func testBuiltinAIModel(c *gin.Context, req apicontract.AIModelRequest) ([]strin
 	if req.Model != model.BuiltinAIModel || req.Provider != "" || req.ProviderConfig != nil || req.ProviderError() != nil {
 		return available, false, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
 	}
-	round, err := consumeBuiltinAISnapshot(c, req.BuiltinSnapshotID, req.BuiltinRequestKey, "modelTest", [32]byte{})
+	round, err := builtinAIDirectRound(c.Request.Context(), req.BuiltinRequestKey, "high")
 	if err != nil {
 		return available, false, &model.BuiltinAICloudError{Reason: model.BuiltinAIErrorReason(err)}
 	}

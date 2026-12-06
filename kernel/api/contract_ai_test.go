@@ -111,9 +111,9 @@ func TestAPIContractAIScalarCompatibility(t *testing.T) {
 
 func TestAPIContractAIChatBuiltinSelection(t *testing.T) {
 	want := apicontract.AIBuiltinSelection{
-		ModelID: model.BuiltinAIModelID, BuiltinSnapshotID: "snapshot", BuiltinRequestKey: "request-key",
+		ModelID: model.BuiltinAIModelID, BuiltinRequestKey: "request-key",
 	}
-	selection := fmt.Sprintf(`"modelId":%q,"snapshotId":"snapshot","builtinRequestKey":"request-key"`, want.ModelID)
+	selection := fmt.Sprintf(`"modelId":%q,"builtinRequestKey":"request-key"`, want.ModelID)
 	chat, err := apicontract.AIChat.Decode(strings.NewReader(`{"msg":" hello ",` + selection + `}`))
 	if err != nil || chat.AIBuiltinSelection != want || chat.Msg != "hello" {
 		t.Errorf("chat decoded the built-in selection as %+v (%v)", chat, err)
@@ -129,40 +129,14 @@ func TestAPIContractAIChatBuiltinBackgroundAction(t *testing.T) {
 	region := util.CurrentCloudRegion
 	util.CurrentCloudRegion = 0
 	t.Cleanup(func() { util.CurrentCloudRegion = region })
-	model.Conf.SetUser(&conf.User{UserId: "legacy-action-test", UserToken: "test-session"})
-	session, err := model.CurrentBuiltinAICloudSession()
-	if err != nil {
-		t.Fatal(err)
-	}
 	c, _ := gin.CreateTestContext(httptest.NewRecorder())
 	c.Request = httptest.NewRequest("POST", "/api/ai/chatWithAction", nil)
-	selection := apicontract.AIBuiltinSelection{ModelID: model.BuiltinAIModelID, BuiltinRequestKey: "legacy-action-test"}
+	selection := apicontract.AIBuiltinSelection{ModelID: model.BuiltinAIModelID, BuiltinRequestKey: ""}
 	foreground := apicontract.AIActionRequest{AIBuiltinSelection: selection, Action: "Summarize"}
 	background := foreground
 	background.Background = true
 	if result := aiChatWithActionContract(c, background); result.Code() == 0 || result.Message() != "FORBIDDEN" {
 		t.Fatalf("background action bypassed its approval: %d %q", result.Code(), result.Message())
-	}
-	digest, prompt, err := builtinAILegacyAction(c, foreground)
-	if err != nil {
-		t.Fatal(err)
-	}
-	backgroundDigest, backgroundPrompt, err := builtinAILegacyAction(c, background)
-	if err != nil || backgroundDigest != digest || backgroundPrompt != prompt {
-		t.Fatalf("background flag changed the authorized material: %v", err)
-	}
-	snapshot := apicontract.AIBuiltinPrepared{Scene: "legacyAction"}
-	if err = storeBuiltinAISnapshot(c, &snapshot, model.BuiltinAIRound{Session: session}, digest, [32]byte{}); err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() {
-		builtinAISnapshots.Lock()
-		delete(builtinAISnapshots.values, snapshot.SnapshotID)
-		builtinAISnapshots.Unlock()
-	})
-	round, err := consumeBuiltinAISnapshot(c, snapshot.SnapshotID, selection.BuiltinRequestKey, "legacyAction", backgroundDigest)
-	if err != nil || round.RequestKey != selection.BuiltinRequestKey {
-		t.Fatalf("background action could not use the approved original key: %v", err)
 	}
 
 	model.Conf.SetUser(nil)
@@ -184,31 +158,12 @@ func TestAPIContractAITestModelBuiltinAdmission(t *testing.T) {
 		util.CurrentCloudRegion, util.ReadOnly = region, readOnly
 		util.SetAIModelPolicy("full")
 	})
-	model.Conf.SetUser(&conf.User{UserId: "model-test-owner", UserToken: "test-session"})
-	session, err := model.CurrentBuiltinAICloudSession()
-	if err != nil {
-		t.Fatal(err)
-	}
 	engine := gin.New()
 	engine.POST("/api/ai/testModel", testModel)
-	request := httptest.NewRequest("POST", "/api/ai/testModel", nil)
-	request.Header.Set("X-SiYuan-App-ID", "model-test-app")
-	context, _ := gin.CreateTestContext(httptest.NewRecorder())
-	context.Request = request
-	wrongScene := apicontract.AIBuiltinPrepared{Scene: "automaticOCR"}
-	if err = storeBuiltinAISnapshot(context, &wrongScene, model.BuiltinAIRound{Session: session}, [32]byte{}, [32]byte{}); err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() {
-		builtinAISnapshots.Lock()
-		delete(builtinAISnapshots.values, wrongScene.SnapshotID)
-		builtinAISnapshots.Unlock()
-	})
-
 	decode, err := apicontract.AITestModel.Decode(strings.NewReader(fmt.Sprintf(
-		`{"model":" deepseek-flash ","modelId":%q,"snapshotId":"snapshot","builtinRequestKey":"key"}`, model.BuiltinAIModelID)))
+		`{"model":" deepseek-flash ","modelId":%q,"builtinRequestKey":"key"}`, model.BuiltinAIModelID)))
 	if err != nil || decode.Model != model.BuiltinAIModel || decode.ModelID != model.BuiltinAIModelID ||
-		decode.BuiltinSnapshotID != "snapshot" || decode.BuiltinRequestKey != "key" {
+		decode.BuiltinRequestKey != "key" {
 		t.Fatalf("managed model test did not retain its explicit selection: %+v (%v)", decode, err)
 	}
 	legacy, err := apicontract.AITestModel.Decode(strings.NewReader(
@@ -224,9 +179,8 @@ func TestAPIContractAITestModelBuiltinAdmission(t *testing.T) {
 				body, reason string
 				code         int
 			}{
-				{fmt.Sprintf(`{"model":"deepseek-flash","modelId":%q,"builtinRequestKey":%q}`, model.BuiltinAIModelID, key), "FORBIDDEN", 0},
-				{fmt.Sprintf(`{"model":"deepseek-flash","modelId":%q,"snapshotId":%q,"builtinRequestKey":%q}`,
-					model.BuiltinAIModelID, wrongScene.SnapshotID, key), "FORBIDDEN", 0},
+				{fmt.Sprintf(`{"model":"deepseek-flash","modelId":%q}`, model.BuiltinAIModelID), "FORBIDDEN", 0},
+				{fmt.Sprintf(`{"model":"deepseek-flash","modelId":%q,"builtinRequestKey":%q}`, model.BuiltinAIModelID, key), "AUTH_REQUIRED", 0},
 				{fmt.Sprintf(`{"model":"deepseek-flash","modelId":%q,"provider":"custom","builtinRequestKey":%q}`,
 					model.BuiltinAIModelID, key), "INVALID_REQUEST", 0},
 				{`{"model":"deepseek-flash","provider":"missing-provider","snapshotId":"ignored","builtinRequestKey":"ignored"}`, "", -1},

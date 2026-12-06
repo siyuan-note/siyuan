@@ -109,7 +109,6 @@ type AIMemoryMaintainRequest struct {
 }
 
 type AIBuiltinMemoryConsent struct {
-	SnapshotID        string `json:"snapshotId,omitempty" api:"optional"`
 	BuiltinRequestKey string `json:"builtinRequestKey,omitempty" api:"optional"`
 }
 type AIMemoryTaskRequest struct {

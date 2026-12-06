@@ -86,7 +86,7 @@ test("turning on paid memory requires background consent before the scoped setti
         compilerOptions: {module: ModuleKind.CommonJS},
     }).outputText, {
         exports: exported,
-        window: {siyuan: {languages: {}, config: {ai: {memory, providers: []}}}},
+        window: {siyuan: {languages: {aiBuiltinAutomaticMemoryScope: "Scope of automatic memory"}, config: {ai: {memory, providers: []}}}},
         document: {getElementById: (): null => null},
         require: (name: string) => {
             if (name.endsWith("/aiRuntime")) return {aiConfigApi: {patch: async (path: string, value: boolean) => {
@@ -95,8 +95,7 @@ test("turning on paid memory requires background consent before the scoped setti
             }}};
             if (name.endsWith("/builtinAccount")) return {requestBuiltinAI: async (action: string, input: Record<string, string>) => {
                 calls.push(action);
-                assert.equal(input.snapshotId, "approved");
-                assert.equal(input.requestKey, "background-consent");
+                assert.equal(input.reasoningEffort, "max");
             }};
             if (name.endsWith("/builtinSelection")) return {
                 getBuiltinAIDefault: () => scope.startsWith("alice:") ? modelId : "",
@@ -105,13 +104,11 @@ test("turning on paid memory requires background consent before the scoped setti
             };
             if (name.endsWith("/builtinDisclosure")) return {
                 BuiltinAISendCancelled,
-                prepareBuiltinAISend: async (scene: string, selected: string, input: {reasoningEffort: string}) => {
-                    calls.push(scene);
-                    assert.equal(selected, modelId);
-                    assert.equal(input.reasoningEffort, "max");
-                    if (outcome === "cancel") throw new BuiltinAISendCancelled();
+                confirmBuiltinAutomation: async (scopeText: string) => {
+                    assert.equal(scopeText, "Scope of automatic memory");
+                    calls.push("automaticMemory");
                     if (outcome === "switch") scope = "bob:2:workspace";
-                    return {snapshotId: "approved", builtinRequestKey: "background-consent"};
+                    return outcome !== "cancel";
                 },
             };
             return {};
@@ -320,7 +317,7 @@ test("memory reasoning uses Agent options and saves, resets, and reloads model s
     }).outputText, {
         exports: exported,
         MutationObserver: ObserverStub,
-        window: {siyuan: {languages: {}, config: {ai: {memory, providers: []}}}},
+        window: {siyuan: {languages: {aiBuiltinAutomaticMemoryScope: "Scope of automatic memory"}, config: {ai: {memory, providers: []}}}},
         document: {createElement: () => new ControlStub()},
         require: (name: string) => {
             if (name.endsWith("/aiRuntime")) { return {aiConfigApi: {patch: async (path: string, value: unknown) => {

@@ -14,7 +14,7 @@ import {trackSettingSave} from "./setting/pending";
 import {getReasoningEffortOptions} from "../ai/reasoningEffort";
 import {getBuiltinAIModels, getBuiltinAISelectionScope, isBuiltinAIModelID} from "../ai/builtinSelection";
 import {requestBuiltinAI, subscribeBuiltinAIAccount} from "../ai/builtinAccount";
-import {BuiltinAISendCancelled, prepareBuiltinAISend} from "../ai/builtinDisclosure";
+import {BuiltinAISendCancelled, confirmBuiltinAutomation} from "../ai/builtinDisclosure";
 
 const mounts = new WeakMap<HTMLElement, () => void>();
 
@@ -387,9 +387,11 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
             authorizing = true;
             updateControls();
             try {
-                const {snapshotId, builtinRequestKey} = await prepareBuiltinAISend("automaticOCR", model.value, {reasoningEffort}, controller.signal);
+                if (!await confirmBuiltinAutomation(window.siyuan.languages.aiBuiltinAutomaticOCRScope, controller.signal)) {
+                    throw new BuiltinAISendCancelled();
+                }
                 if (closed || scope !== getBuiltinAISelectionScope()) throw new BuiltinAISendCancelled();
-                await requestBuiltinAI("authorizeOCR", {snapshotId, requestKey: builtinRequestKey}, controller.signal);
+                await requestBuiltinAI("authorizeOCR", {reasoningEffort}, controller.signal);
                 if (closed || scope !== getBuiltinAISelectionScope()) throw new BuiltinAISendCancelled();
             } catch (error) {
                 if (!(error instanceof BuiltinAISendCancelled)) handleError(error);

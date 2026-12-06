@@ -205,17 +205,14 @@ var AIBuiltinListGrantBills = define[AIBuiltinPageRequest, AIBuiltinGrantBills](
 // 原生 iOS 取当前链滴账号的苹果消耗包原单和 appAccountToken。同一 requestKey 与同一商品返回原单。
 var AIBuiltinPrepareAppStore = define[AIBuiltinAppStoreRequest, AIBuiltinAppStoreOrder]("builtinAIPrepareAppStoreRecharge", "/api/ai/builtin/prepareAppStoreRecharge", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
 
-// 预览一次明确选用的内置 AI 操作。快照限当前账号、工作空间、操作和内容，五分钟过期；预览不向模型发送。
-var AIBuiltinPrepare = define[AIBuiltinPrepareRequest, AIBuiltinPrepared]("builtinAIPrepare", "/api/ai/builtin/prepare", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
-
-// 同意发送后提交准备快照与稳定请求键。收到 accepted 后继续读取输出和 billing；断线使用原键查询。
+// 测试内置模型时直接发送固定测试语句。
 var AIBuiltinStream = define[AIBuiltinStreamRequest, AIBuiltinStreamFailure]("builtinAIStream", "/api/ai/builtin/stream", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, aiBuiltinStreamOptions(), "POST")
 
 // 确认当前账号、工作空间和思考级别的自动图片识别范围。仅授权，不读取图片或发起模型请求。
-var AIBuiltinAuthorizeOCR = define[AIBuiltinStreamRequest, Null]("builtinAIAuthorizeOCR", "/api/ai/builtin/authorizeOCR", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+var AIBuiltinAuthorizeOCR = define[AIBuiltinAutomationRequest, Null]("builtinAIAuthorizeOCR", "/api/ai/builtin/authorizeOCR", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // 确认当前账号、工作空间和思考级别的自动记忆范围。仅保存授权，不发送对话或记忆。
-var AIBuiltinAuthorizeMemory = define[AIBuiltinStreamRequest, Null]("builtinAIAuthorizeMemory", "/api/ai/builtin/authorizeMemory", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+var AIBuiltinAuthorizeMemory = define[AIBuiltinAutomationRequest, Null]("builtinAIAuthorizeMemory", "/api/ai/builtin/authorizeMemory", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // 按请求 ID 或稳定键读取当前账号的单次调用状态。尚待结算的消费与未知用量返回 null。
 var AIBuiltinGetRequest = define[AIBuiltinLookupRequest, AIBuiltinRequest]("builtinAIGetRequest", "/api/ai/builtin/getRequest", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
@@ -2000,6 +1997,7 @@ var AIManageSkills = define[AISkillFileRequest, AISkillFileData]("manageSkills",
 // modelId 可覆盖智能编辑的模型，必须是已启用模型的 ID；省略、null 或空字符串沿用设置。
 // reasoningEffort 省略或为 null 时沿用设置，空字符串使用模型默认值。覆盖仅作用于本次请求。
 // 可选档位为 none、low、medium、high、xhigh、max，实际支持范围由供应商和模型决定。
+// 显式选择思源内置模型时，提供 builtinRequestKey 后可直接发送。
 var AIEditorChat = define[AIEditorChatRequest, Null]("aiEditorChat", "/api/ai/editor/chat", AuthenticatedAccess|AdminAccess, StructJSONBody, aiEditorSSEOptions(), "POST")
 
 // gemini-interactions 使用 store=false 和本地会话历史，nativeContent 版本 1 保留完整原生步骤及思考签名。

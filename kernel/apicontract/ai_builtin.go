@@ -183,39 +183,8 @@ type AIBuiltinAppStoreOrder struct {
 	OrderAmountFen  int    `json:"orderAmountFen"`
 }
 
-type AIBuiltinPrepareRequest struct {
-	ProviderKey     string                    `json:"providerKey"`
-	ModelKey        string                    `json:"modelKey"`
-	ReasoningEffort string                    `json:"reasoningEffort,omitempty" api:"optional"`
-	Scene           string                    `json:"scene"`
-	Editor          *AIEditorChatRequest      `json:"editor,omitempty" api:"optional"`
-	Agent           *AIAgentChatRequest       `json:"agent,omitempty" api:"optional"`
-	AssetPath       string                    `json:"assetPath,omitempty" api:"optional"`
-	LegacyMessage   *AIMessageRequest         `json:"legacyMessage,omitempty" api:"optional"`
-	LegacyAction    *AIActionRequest          `json:"legacyAction,omitempty" api:"optional"`
-	MemoryMaintain  *AIMemoryMaintainRequest  `json:"memoryMaintain,omitempty" api:"optional"`
-	MemoryTranslate *AIMemoryTranslateRequest `json:"memoryTranslate,omitempty" api:"optional"`
-}
-
-type AIBuiltinPrepared struct {
-	AIBuiltinFailure
-	SnapshotID          string `json:"snapshotId"`
-	ExpiresAt           int64  `json:"expiresAt"`
-	ProviderKey         string `json:"providerKey"`
-	ModelKey            string `json:"modelKey"`
-	Scene               string `json:"scene"`
-	DisclosureVersion   string `json:"disclosureVersion"`
-	PreviewText         string `json:"previewText"`
-	PreviewImage        string `json:"previewImage,omitempty"`
-	PreviewMemory       string `json:"previewMemory,omitempty" api:"optional"`
-	IncludesHistory     bool   `json:"includesHistory"`
-	IncludesAttachments bool   `json:"includesAttachments"`
-	IncludesTools       bool   `json:"includesTools"`
-}
-
 type AIBuiltinSelection struct {
 	ModelID           string `json:"modelId,omitempty" api:"optional"`
-	BuiltinSnapshotID string `json:"snapshotId,omitempty" api:"optional"`
 	BuiltinRequestKey string `json:"builtinRequestKey,omitempty" api:"optional"`
 }
 
@@ -225,8 +194,11 @@ type AIOCRAssetRequest struct {
 }
 
 type AIBuiltinStreamRequest struct {
-	SnapshotID string `json:"snapshotId"`
 	RequestKey string `json:"requestKey"`
+}
+
+type AIBuiltinAutomationRequest struct {
+	ReasoningEffort string `json:"reasoningEffort,omitempty" api:"optional"`
 }
 
 type AIBuiltinLookupRequest struct {

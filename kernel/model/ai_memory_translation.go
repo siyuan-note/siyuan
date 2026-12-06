@@ -137,11 +137,13 @@ func TranslateAIMemoryOverview(ctx context.Context, q apicontract.AIMemoryTransl
 	var builtin *builtinMemoryOperation
 	if UsesBuiltinMemoryModel(cfg) {
 		digest := builtinMemoryTranslationDigest(q)
-		builtin, err = newBuiltinManualMemoryOperation(ctx, cfg, "translate:"+hex.EncodeToString(digest[:]), digest)
+		builtin, err = newBuiltinManualMemoryOperation(ctx, cfg, "translate:"+hex.EncodeToString(digest[:]))
 		if err != nil {
 			return empty, err
 		}
 		key += ":" + builtinMemoryTaskOwner(builtin.round.Session)
+	} else if q.BuiltinRequestKey != "" {
+		return empty, &BuiltinAICloudError{Reason: "STATUS_CHANGED"}
 	}
 	memoryTranslations.Lock()
 	pruneMemoryTranslations(time.Now(), false)

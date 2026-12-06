@@ -8,7 +8,7 @@ import {memoryModelOptions} from "../../../ai/memory/state";
 import {getReasoningEffortOptions} from "../../../ai/reasoningEffort";
 import {genConfigItemMainHtml} from "../../render/fragments";
 import {requestBuiltinAI, subscribeBuiltinAIAccount} from "../../../ai/builtinAccount";
-import {BuiltinAISendCancelled, prepareBuiltinAISend} from "../../../ai/builtinDisclosure";
+import {BuiltinAISendCancelled, confirmBuiltinAutomation} from "../../../ai/builtinDisclosure";
 import {createBuiltinAIDefault, getBuiltinAIDefault, getBuiltinAIModels, getBuiltinAISelectionScope, getConfiguredBuiltinAIDefault, isBuiltinAIModelID} from "../../../ai/builtinSelection";
 import {CLOUD_USER_CHANGED_EVENT} from "../cloudUser";
 
@@ -32,11 +32,11 @@ const saveMemory = async (patch: Partial<Config.IMemory>, field?: "enabled" | "r
                     previous.builtinDefault?.userId === config.builtinDefault?.userId &&
                     previous.builtinDefault?.statusVersion === config.builtinDefault?.statusVersion;
             };
-            const {snapshotId, builtinRequestKey} = await prepareBuiltinAISend("automaticMemory", next.modelId, {
-                reasoningEffort: next.reasoningEffort,
-            });
+            if (!await confirmBuiltinAutomation(window.siyuan.languages.aiBuiltinAutomaticMemoryScope)) {
+                throw new BuiltinAISendCancelled();
+            }
             if (!current()) throw new BuiltinAISendCancelled();
-            await requestBuiltinAI("authorizeMemory", {snapshotId, requestKey: builtinRequestKey});
+            await requestBuiltinAI("authorizeMemory", {reasoningEffort: next.reasoningEffort});
             if (!current()) throw new BuiltinAISendCancelled();
         }
         await aiConfigApi.patch(field ? `memory.${field}` : "memory", field ? patch[field] : patch);

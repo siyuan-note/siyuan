@@ -141,11 +141,19 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         session = "0:test:1";
         dispatch({...baseline, accountStatus: 0});
         check.equal(card.childElementCount, 0);
-        dispatch({...baseline, accountStatus: 1, availableUnits: "-1"});
+        dispatch({...baseline, accountStatus: 1, availableUnits: "-1", models: [{
+            modelKey: "deepseek-flash", providerKey: "deepseek", name: "DeepSeek Flash",
+            capabilities: {text: true, reasoning: true, vision: false, tools: true},
+            defaultReasoningEffort: "high", reasoningEfforts: ["high"],
+        }]});
         const provider = card.querySelector<HTMLElement>("[data-wallet-provider]");
         check.equal(provider.querySelector("img").getAttribute("src"), "/stage/icon.png");
         check.equal(provider.querySelector(".config-name").textContent, languages.aiBuiltinProvider);
-        check.equal(provider.querySelector(".b3-card__desc").textContent, languages.aiBuiltinMetered);
+        const description = provider.querySelector(".b3-card__desc");
+        check.equal(description.firstChild.textContent, languages.aiBuiltinMetered);
+        const modelLine = description.querySelector("[data-wallet-model-names]");
+        check.equal(modelLine.textContent, "deepseek-flash");
+        check.ok(modelLine.querySelector("br"));
         check.equal(provider.querySelector(".b3-card__actions"), null);
         check.equal(provider.querySelector("[data-wallet]"), null);
         provider.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));

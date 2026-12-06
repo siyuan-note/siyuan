@@ -46,47 +46,37 @@ test("AI OCR prevents duplicate requests, refreshes saved results, and recovers 
     assert.ok(messages.includes("Network failure"));
 });
 
-test("paid OCR sends the original path only after approval and discards an old account's approval", async () => {
+test("paid OCR sends the selected image directly and ignores results after switching accounts", async () => {
     const source = transpileModule(readFileSync("src/asset/imageAIOCR.ts", "utf8")
         .replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, ""), {
         compilerOptions: {target: ScriptTarget.ES2022},
     }).outputText;
     const path = "assets/screenshot.png";
     const model = "builtin:deepseek/deepseek-flash";
-    class BuiltinAISendCancelled extends Error {}
-    let currentSession = "0:first:1";
-    let accept: (value: {snapshotId: string; builtinRequestKey: string}) => void;
-    const sent: {url: string; body: unknown}[] = [];
+    let session = "0:first:1";
+    let resolve: (value: {code: number}) => void;
+    const sent: unknown[] = [];
+    const opened: string[] = [];
     const saved: string[] = [];
     const run = new Function("window", "fetchSyncPost", "showMessage", "hideMessage", "genUUID",
-        "invalidateImageOCRStatus", "openImageOCR", "getBuiltinAISession", "prepareBuiltinAISend",
-        "trackBuiltinAIRequest", "lookupBuiltinAIRequest", "refreshBuiltinAIAccount", "BuiltinAISendCancelled",
+        "invalidateImageOCRStatus", "openImageOCR", "getBuiltinAISession", "getBuiltinAIModels",
+        "trackBuiltinAIRequest", "lookupBuiltinAIRequest", "refreshBuiltinAIAccount",
         source + "\nreturn reImageAIOCR;")(
         {siyuan: {languages: {loading: "Loading"}}},
-        async (url: string, body: unknown) => { sent.push({url, body}); return {code: 0}; },
-        () => {}, () => {}, () => "progress-id", () => {}, () => {},
-        () => currentSession,
-        (scene: string, modelId: string, body: {assetPath: string}) => {
-            assert.equal(scene, "ocr");
-            assert.equal(modelId, model);
-            assert.deepEqual(body, {assetPath: path});
-            return new Promise(resolve => { accept = resolve; });
+        (url: string, body: unknown) => {
+            sent.push({url, body});
+            return new Promise(done => { resolve = done; });
         },
-        (key: string) => { saved.push(key); },
-        async () => {}, () => {}, BuiltinAISendCancelled,
+        () => {}, () => {}, () => "key", () => {}, (image: string) => opened.push(image),
+        () => session, () => [{id: model, capabilities: {vision: true}}],
+        (key: string) => { saved.push(key); }, async () => {}, () => {},
     );
-    const stale = run(path, model);
-    assert.equal(sent.length, 0);
-    currentSession = "0:other:2";
-    accept({snapshotId: "old-snapshot", builtinRequestKey: "old-key"});
-    await stale;
-    assert.deepEqual(saved, []);
-    assert.deepEqual(sent, []);
-    const approved = run(path, model);
-    assert.equal(sent.length, 0);
+    const started = run(path, model);
     await run(path, model);
-    accept({snapshotId: "snapshot", builtinRequestKey: "key"});
-    await approved;
     assert.deepEqual(saved, ["key"]);
-    assert.deepEqual(sent, [{url: "/api/ai/ocr", body: {path, modelId: model, snapshotId: "snapshot", builtinRequestKey: "key"}}]);
+    assert.deepEqual(sent, [{url: "/api/ai/ocr", body: {path, modelId: model, builtinRequestKey: "key"}}]);
+    session = "0:other:2";
+    resolve({code: 0});
+    await started;
+    assert.deepEqual(opened, []);
 });

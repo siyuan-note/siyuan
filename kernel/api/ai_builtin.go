@@ -8,7 +8,6 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/sha256"
-	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -153,145 +152,35 @@ func builtinAICancelRequestContract(c *gin.Context, req apicontract.AIBuiltinLoo
 	})
 }
 
-type builtinAISnapshot struct {
-	prepared    apicontract.AIBuiltinPrepared
-	round       model.BuiltinAIRound
-	appID       string
-	digest      [32]byte
-	titleDigest [32]byte
-	requestKey  string
+type builtinAITitleSnapshot struct {
+	round     model.BuiltinAIRound
+	appID     string
+	expiresAt time.Time
+	digest    [32]byte
 }
 
-var builtinAISnapshots = struct {
+var builtinAITitles = struct {
 	sync.Mutex
-	values map[string]builtinAISnapshot
-}{values: make(map[string]builtinAISnapshot)}
+	values map[string]builtinAITitleSnapshot
+}{values: make(map[string]builtinAITitleSnapshot)}
 
-var builtinAIPrepare = contractHandler(apicontract.AIBuiltinPrepare, builtinAIPrepareContract)
-
-func builtinAIPrepareContract(c *gin.Context, request apicontract.AIBuiltinPrepareRequest) apicontract.Response[apicontract.AIBuiltinPrepared] {
-	prepared, err := prepareBuiltinAI(c, request)
-	return builtinAIResult(apicontract.AIBuiltinPrepare, prepared, err, func(data *apicontract.AIBuiltinPrepared, failure apicontract.AIBuiltinFailure) {
-		data.AIBuiltinFailure = failure
-	})
-}
-
-func prepareBuiltinAI(c *gin.Context, request apicontract.AIBuiltinPrepareRequest) (apicontract.AIBuiltinPrepared, error) {
-	prepared := apicontract.AIBuiltinPrepared{
-		ProviderKey: request.ProviderKey, ModelKey: request.ModelKey, Scene: request.Scene,
-		DisclosureVersion: model.BuiltinAIDisclosure,
+func builtinAIDirectRound(ctx context.Context, key, effort string) (model.BuiltinAIRound, error) {
+	if util.ReadOnly || !model.ValidBuiltinAIRequestKey(key) {
+		return model.BuiltinAIRound{}, &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
 	}
-	if request.ProviderKey != model.BuiltinAIProvider || request.ModelKey != model.BuiltinAIModel {
-		return prepared, &model.BuiltinAICloudError{Reason: "MODEL_UNAVAILABLE"}
-	}
-	if (request.Editor != nil && request.Scene != "editor") || (request.Agent != nil && request.Scene != "agent") ||
-		(request.AssetPath != "" && request.Scene != "ocr") || (request.LegacyMessage != nil && request.Scene != "legacyMessage") ||
-		(request.LegacyAction != nil && request.Scene != "legacyAction") ||
-		(request.MemoryMaintain != nil && request.Scene != "memoryMaintain") ||
-		(request.MemoryTranslate != nil && request.Scene != "memoryTranslate") {
-		return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-	}
-	effort := request.ReasoningEffort
-	var digest [32]byte
-	var titleDigest [32]byte
-	switch request.Scene {
-	case "modelTest":
-		prepared.PreviewText = builtinAIModelTestPrompt
-	case "automaticOCR":
-		prepared.IncludesAttachments = true
-	case "automaticMemory":
-		prepared.IncludesHistory = true
-	case "memoryMaintain":
-		if request.MemoryMaintain == nil {
-			return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-		}
-		var err error
-		digest, prepared.PreviewText, effort, err = model.PreviewBuiltinMemoryMaintain(c.Request.Context(), *request.MemoryMaintain)
-		if err != nil {
-			return prepared, err
-		}
-	case "memoryTranslate":
-		if request.MemoryTranslate == nil {
-			return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-		}
-		var err error
-		digest, prepared.PreviewText, effort, err = model.PreviewBuiltinMemoryTranslate(c.Request.Context(), *request.MemoryTranslate)
-		if err != nil {
-			return prepared, err
-		}
-	case "editor":
-		if request.Editor == nil || request.Editor.ModelID != model.BuiltinAIModelID {
-			return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-		}
-		if request.Editor.ReasoningEffort != nil {
-			effort = *request.Editor.ReasoningEffort
-		}
-		var err error
-		digest, prepared.PreviewText, err = builtinAIEditorMaterial(c, *request.Editor)
-		if err != nil {
-			return prepared, err
-		}
-		prepared.IncludesHistory = len(request.Editor.History) > 0
-	case "agent":
-		if request.Agent == nil || request.Agent.Model != model.BuiltinAIModelID {
-			return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-		}
-		agentRequest, err := aiAgentRequest(*request.Agent)
-		if err != nil {
-			return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-		}
-		var history agent.BuiltinAIHistory
-		memoryIDs := agent.AIMemorySourceIDs(agentRequest.EditorContext, agentRequest.References)
-		digest, prepared.PreviewText, history, err = builtinAIAgentMaterial(c, *request.Agent, memoryIDs)
-		if err != nil {
-			return prepared, err
-		}
-		effort = request.Agent.ReasoningEffort
-		titleDigest = builtinAITitleSourceDigest(request.Agent.Message, history.ResolvedMessage)
-		prepared.IncludesHistory = history.IncludesHistory
-		prepared.IncludesAttachments = history.IncludesAttachments || request.Agent.BlockHTML != nil
-		prepared.IncludesTools = true
-		prepared.PreviewMemory = history.MemoryContext
-	case "ocr":
-		if request.AssetPath == "" {
-			return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-		}
-		image, err := model.BuiltinAIOCRImage(c.Request.Context(), request.AssetPath)
-		if err != nil {
-			return prepared, err
-		}
-		digest = builtinAIOCRDigest(request.AssetPath, image)
-		prepared.PreviewText = request.AssetPath
-		prepared.PreviewImage = "data:" + image.MIMEType + ";base64," + base64.StdEncoding.EncodeToString(image.Data)
-		prepared.IncludesAttachments = true
-	case "legacyMessage":
-		if request.LegacyMessage == nil || request.LegacyMessage.ModelID != model.BuiltinAIModelID {
-			return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-		}
-		prepared.PreviewText = request.LegacyMessage.Msg
-		digest = sha256.Sum256([]byte(prepared.PreviewText))
-	case "legacyAction":
-		if request.LegacyAction == nil || request.LegacyAction.ModelID != model.BuiltinAIModelID {
-			return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-		}
-		var err error
-		digest, prepared.PreviewText, err = builtinAILegacyAction(c, *request.LegacyAction)
-		if err != nil {
-			return prepared, err
-		}
-	default:
-		return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-	}
-	if (prepared.PreviewText == "" && request.Scene != "automaticOCR" && request.Scene != "automaticMemory") ||
-		(request.Scene == "legacyMessage" && prepared.PreviewText == "Clear context") {
-		return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
-	}
-	round, err := builtinAIRoundForAccount(c.Request.Context(), effort)
+	round, err := builtinAIRoundForAccount(ctx, effort)
 	if err != nil {
-		return prepared, err
+		return model.BuiltinAIRound{}, err
 	}
-	err = storeBuiltinAISnapshot(c, &prepared, round, digest, titleDigest)
-	return prepared, err
+	round.RequestKey = key
+	session := round.Session
+	round.BeforeSend = func() error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		return session.TrackBuiltinAIRequest(key)
+	}
+	return round, nil
 }
 
 func builtinAIRoundForAccount(ctx context.Context, effort string) (model.BuiltinAIRound, error) {
@@ -323,70 +212,27 @@ func builtinAIRoundForAccount(ctx context.Context, effort string) (model.Builtin
 	}, nil
 }
 
-func storeBuiltinAISnapshot(c *gin.Context, prepared *apicontract.AIBuiltinPrepared, round model.BuiltinAIRound, digest, titleDigest [32]byte) error {
+func storeBuiltinAITitle(c *gin.Context, round model.BuiltinAIRound, digest [32]byte) string {
 	var nonce [24]byte
 	if _, err := rand.Read(nonce[:]); err != nil {
-		return err
+		return ""
 	}
+	id := hex.EncodeToString(nonce[:])
 	now := time.Now()
-	prepared.SnapshotID = hex.EncodeToString(nonce[:])
-	prepared.ExpiresAt = now.Add(5 * time.Minute).UnixMilli()
-	builtinAISnapshots.Lock()
-	defer builtinAISnapshots.Unlock()
-	for id, snapshot := range builtinAISnapshots.values {
-		if snapshot.prepared.ExpiresAt <= now.UnixMilli() || snapshot.round.Session != round.Session {
-			delete(builtinAISnapshots.values, id)
+	builtinAITitles.Lock()
+	defer builtinAITitles.Unlock()
+	for key, snapshot := range builtinAITitles.values {
+		if !snapshot.expiresAt.After(now) || snapshot.round.Session != round.Session {
+			delete(builtinAITitles.values, key)
 		}
 	}
-	if len(builtinAISnapshots.values) >= 128 {
-		return &model.BuiltinAICloudError{Reason: "RATE_LIMITED"}
+	if len(builtinAITitles.values) >= 128 {
+		return ""
 	}
-	stored := *prepared
-	stored.PreviewText = ""
-	stored.PreviewImage = ""
-	stored.PreviewMemory = ""
-	builtinAISnapshots.values[prepared.SnapshotID] = builtinAISnapshot{
-		prepared: stored, round: round, appID: c.GetHeader("X-SiYuan-App-ID"), digest: digest,
-		requestKey: round.RequestKey, titleDigest: titleDigest,
+	builtinAITitles.values[id] = builtinAITitleSnapshot{
+		round: round, appID: c.GetHeader("X-SiYuan-App-ID"), expiresAt: now.Add(5 * time.Minute), digest: digest,
 	}
-	return nil
-}
-
-func builtinAIOCRDigest(path string, image util.PreparedImage) (digest [32]byte) {
-	hash := sha256.New()
-	_, _ = io.WriteString(hash, path+"\x00"+image.MIMEType+"\x00")
-	_, _ = hash.Write(image.Data)
-	hash.Sum(digest[:0])
-	return
-}
-
-func consumeBuiltinAISnapshot(c *gin.Context, snapshotID, requestKey, scene string, digest [32]byte) (model.BuiltinAIRound, error) {
-	deny := &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
-	if !model.ValidBuiltinAIRequestKey(requestKey) {
-		return model.BuiltinAIRound{}, deny
-	}
-	session, err := model.CurrentBuiltinAICloudSession()
-	if err != nil {
-		return model.BuiltinAIRound{}, err
-	}
-	builtinAISnapshots.Lock()
-	defer builtinAISnapshots.Unlock()
-	snapshot, exists := builtinAISnapshots.values[snapshotID]
-	if !exists || snapshot.round.Session != session || snapshot.appID != c.GetHeader("X-SiYuan-App-ID") ||
-		snapshot.prepared.Scene != scene || snapshot.digest != digest ||
-		snapshot.prepared.ExpiresAt <= time.Now().UnixMilli() ||
-		(snapshot.requestKey != "" && snapshot.requestKey != requestKey) {
-		return model.BuiltinAIRound{}, deny
-	}
-	snapshot.requestKey = requestKey
-	if scene == "automaticMemory" {
-		delete(builtinAISnapshots.values, snapshotID)
-	} else {
-		builtinAISnapshots.values[snapshotID] = snapshot
-	}
-	round := snapshot.round
-	round.RequestKey = requestKey
-	return round, nil
+	return id
 }
 
 func builtinAITitleSourceDigest(message, resolved string) [32]byte {
@@ -398,21 +244,20 @@ func consumeBuiltinAITitle(c *gin.Context, req apicontract.AITitleRequest) (mode
 	if !model.ValidBuiltinAIRequestKey(req.BuiltinRequestKey) || req.Message == "" {
 		return model.BuiltinAIRound{}, deny
 	}
-	builtinAISnapshots.Lock()
-	snapshot, found := builtinAISnapshots.values[req.BuiltinSnapshotID]
-	builtinAISnapshots.Unlock()
-	if !found || snapshot.requestKey == "" || (snapshot.prepared.Scene != "agent" && snapshot.prepared.Scene != "agentTitle") ||
-		snapshot.appID != c.GetHeader("X-SiYuan-App-ID") || snapshot.prepared.ExpiresAt <= time.Now().UnixMilli() ||
-		req.BuiltinRequestKey != snapshot.requestKey+":title" ||
-		snapshot.titleDigest != builtinAITitleSourceDigest(req.Message, model.Conf.Variables.Load().Resolve(req.Message)) {
+	builtinAITitles.Lock()
+	snapshot, found := builtinAITitles.values[req.BuiltinSnapshotID]
+	builtinAITitles.Unlock()
+	if !found || snapshot.appID != c.GetHeader("X-SiYuan-App-ID") || !snapshot.expiresAt.After(time.Now()) ||
+		req.BuiltinRequestKey != snapshot.round.RequestKey+":title" ||
+		snapshot.digest != builtinAITitleSourceDigest(req.Message, model.Conf.Variables.Load().Resolve(req.Message)) {
 		return model.BuiltinAIRound{}, deny
 	}
 	round := snapshot.round
-	original, err := round.Session.Lookup(c.Request.Context(), snapshot.requestKey)
+	original, err := round.Session.Lookup(c.Request.Context(), snapshot.round.RequestKey)
 	if err != nil {
 		return model.BuiltinAIRound{}, err
 	}
-	if !original.Terminal || original.BillingState != "SETTLED" || original.RequestKey != snapshot.requestKey {
+	if !original.Terminal || original.BillingState != "SETTLED" || original.RequestKey != snapshot.round.RequestKey {
 		return model.BuiltinAIRound{}, deny
 	}
 	round.RequestKey = req.BuiltinRequestKey
@@ -426,8 +271,8 @@ var builtinAIStream = contractHandler(apicontract.AIBuiltinStream, builtinAIStre
 
 var builtinAIAuthorizeOCR = contractHandler(apicontract.AIBuiltinAuthorizeOCR, builtinAIAuthorizeOCRContract)
 
-func builtinAIAuthorizeOCRContract(c *gin.Context, req apicontract.AIBuiltinStreamRequest) apicontract.Response[apicontract.Null] {
-	round, err := consumeBuiltinAISnapshot(c, req.SnapshotID, req.RequestKey, "automaticOCR", [32]byte{})
+func builtinAIAuthorizeOCRContract(c *gin.Context, req apicontract.AIBuiltinAutomationRequest) apicontract.Response[apicontract.Null] {
+	round, err := builtinAIRoundForAccount(c.Request.Context(), req.ReasoningEffort)
 	if err == nil {
 		err = model.SaveBuiltinAutomaticOCRScope(round)
 	}
@@ -438,7 +283,7 @@ func builtinAIAuthorizeOCRContract(c *gin.Context, req apicontract.AIBuiltinStre
 }
 
 func builtinAIStreamContract(c *gin.Context, req apicontract.AIBuiltinStreamRequest) apicontract.Response[apicontract.AIBuiltinStreamFailure] {
-	round, err := consumeBuiltinAISnapshot(c, req.SnapshotID, req.RequestKey, "modelTest", [32]byte{})
+	round, err := builtinAIDirectRound(c.Request.Context(), req.RequestKey, "high")
 	var stream *model.BuiltinAIStream
 	if err == nil {
 		round.MaxOutputTokens = min(round.MaxOutputTokens, 256)
@@ -499,24 +344,15 @@ func writeBuiltinAISSE(w http.ResponseWriter, name string, payload []byte) error
 	return err
 }
 
-func builtinAIEditorMaterial(c *gin.Context, req apicontract.AIEditorChatRequest) ([32]byte, string, error) {
-	if err := holdEncryptedBlockRequests(c, "", req.IDs, false); err != nil {
-		return [32]byte{}, "", &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
+func builtinAIEditorPrompt(c *gin.Context, ids []string, input, action string) (string, error) {
+	if err := holdEncryptedBlockRequests(c, "", ids, false); err != nil {
+		return "", &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
 	}
-	req.BuiltinRequestKey, req.BuiltinSnapshotID = "", ""
-	prompt := model.ResolveAIEditorPrompt(req.IDs, req.Input, req.Action)
+	prompt := model.ResolveAIEditorPrompt(ids, input, action)
 	if prompt == "" {
-		return [32]byte{}, "", &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
+		return "", &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
 	}
-	encoded, err := json.Marshal(req)
-	return sha256.Sum256(append(append(encoded, 0), prompt...)), prompt, err
-}
-
-func builtinAILegacyAction(c *gin.Context, req apicontract.AIActionRequest) ([32]byte, string, error) {
-	if req.Action == "Clear context" {
-		return [32]byte{}, "", &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
-	}
-	return builtinAIEditorMaterial(c, apicontract.AIEditorChatRequest{ModelID: req.ModelID, IDs: req.IDs, Action: req.Action})
+	return prompt, nil
 }
 
 func builtinAIAgentHistory(c *gin.Context, req apicontract.AIAgentChatRequest) (agent.BuiltinAIHistory, error) {
@@ -546,27 +382,4 @@ func builtinAIAgentHistory(c *gin.Context, req apicontract.AIAgentChatRequest) (
 	history.ResolvedMessage = model.Conf.Variables.Load().Resolve(req.Message)
 	history.BindImages()
 	return history, nil
-}
-
-func builtinAIAgentMaterial(c *gin.Context, req apicontract.AIAgentChatRequest, memoryIDs []string) ([32]byte, string, agent.BuiltinAIHistory, error) {
-	history, err := builtinAIAgentHistory(c, req)
-	if err != nil {
-		return [32]byte{}, "", history, err
-	}
-	history.MemoryContext, err = model.BuildAIMemoryContext(c.Request.Context(), req.Message, memoryIDs, agent.AIMemoryContextBudget)
-	if err != nil {
-		return [32]byte{}, "", history, &model.BuiltinAICloudError{Reason: "STATUS_CHANGED"}
-	}
-	history.UsePreparedMemory = true
-	req.BuiltinRequestKey, req.BuiltinSnapshotID = "", ""
-	encoded, err := json.Marshal(req)
-	preview := history.ResolvedMessage
-	if history.Preview != "" {
-		preview += "\n\n" + history.Preview
-	}
-	data := append(append(append(encoded, 0), preview...), history.Digest[:]...)
-	notebooks, _ := json.Marshal(history.AllowedNotebookIDs)
-	memory := sha256.Sum256([]byte(history.MemoryContext))
-	data = append(append(append(data, history.ImageDigest[:]...), memory[:]...), notebooks...)
-	return sha256.Sum256(data), preview, history, err
 }

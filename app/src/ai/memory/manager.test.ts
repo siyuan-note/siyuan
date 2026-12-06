@@ -25,11 +25,10 @@ class ElementStub {
 type Request = {url: string; data: Record<string, unknown>; signal?: AbortSignal};
 const harness = (respond?: (url: string, data: Record<string, unknown>) => unknown | Promise<unknown>,
                  options: {readonly?: boolean; configured?: boolean; translate?: boolean; mac?: boolean; mobile?: boolean;
-                     builtin?: boolean; cancelConsent?: boolean; foreignSelection?: boolean} = {}) => {
+                     builtin?: boolean; foreignSelection?: boolean} = {}) => {
     const requests: Request[] = [];
     const messages: string[] = [];
     const rendered: string[] = [];
-    const consents: Array<{scene: string; modelId: string; data: unknown}> = [];
     const nodes = new Map<string, ElementStub>();
     const root = {querySelector: (selector: string) => {
         if (!nodes.has(selector)) { nodes.set(selector, new ElementStub()); }
@@ -75,14 +74,7 @@ const harness = (respond?: (url: string, data: Record<string, unknown>) => unkno
                 getBuiltinAIDefault: () => options.builtin && !options.foreignSelection ? builtinModelId : "",
                 getBuiltinAISelectionScope: () => options.builtin ? "alice:1:workspace" : "",
             };
-            if (name === "../builtinDisclosure") return {
-                BuiltinAISendCancelled,
-                prepareBuiltinAISend: async (scene: string, modelId: string, data: unknown) => {
-                    consents.push({scene, modelId, data});
-                    if (options.cancelConsent) throw new BuiltinAISendCancelled();
-                    return {snapshotId: "approved-snapshot", builtinRequestKey: "explicit-key"};
-                },
-            };
+            if (name === "../builtinDisclosure") return {BuiltinAISendCancelled};
             if (name === "../../menus/Menu") { return {MenuItem: class {
                 element: unknown;
                 constructor(spec: unknown) { this.element = spec; }
@@ -144,7 +136,7 @@ const harness = (respond?: (url: string, data: Record<string, unknown>) => unkno
         next[1].callback();
         await flush();
     };
-    return {field, input, button, requests, messages, rendered, timers, confirmations, confirmationOptions, config, flush, tick, menuItems, refreshed, remounted, consents,
+    return {field, input, button, requests, messages, rendered, timers, confirmations, confirmationOptions, config, flush, tick, menuItems, refreshed, remounted,
         get destroyed() { return destroyed; },
         more: () => field("[data-memory-more]").listeners.get("click")({stopPropagation: () => {}} as KeyboardEvent),
         get content() { return content; },
@@ -171,37 +163,25 @@ const harness = (respond?: (url: string, data: Record<string, unknown>) => unkno
         close: () => beforeClose(), destroy: () => destroy(), reopen: () => exported.openMemoryManager()};
 };
 
-test("managed overview only translates after explicit consent", async () => {
+test("managed overview sends translation only when explicitly requested", async () => {
     const f = harness(url => {
         if (url.endsWith("/overview")) return {code: 0, data: {memory: "original", stale: false}};
         if (url.endsWith("/translate")) return {code: 0, data: {memory: "translated", language: "zh-CN"}};
     }, {builtin: true, translate: true});
     await f.flush();
-    assert.deepEqual(f.consents, []);
     assert.equal(f.requests.filter(request => request.url.endsWith("/translate")).length, 0);
     const translate = f.field('[data-memory-action="translate"]');
     assert.equal(translate.hidden, false);
     translate.click();
     await f.flush();
     const request = f.requests.find(item => item.url.endsWith("/translate"));
-    assert.equal(f.consents[0].scene, "memoryTranslate");
     assert.equal(request.data.memory, "original");
-    assert.equal(request.data.snapshotId, "approved-snapshot");
-    assert.equal(request.data.builtinRequestKey, "explicit-key");
+    assert.equal(request.data.snapshotId, undefined);
+    assert.match(String(request.data.builtinRequestKey), /^operation-/);
     assert.equal(f.rendered.at(-1), "translated");
 });
 
-test("declining managed memory organization preserves the draft and submits zero requests", async () => {
-    const f = harness(undefined, {builtin: true, cancelConsent: true});
-    await f.flush();
-    f.enter("retain this draft");
-    await f.click();
-    assert.equal(f.consents[0].scene, "memoryMaintain");
-    assert.equal(f.requests.filter(request => request.url.endsWith("/maintain")).length, 0);
-    assert.equal(f.input.value, "retain this draft");
-});
-
-test("a memory model selected under another account cannot prepare or send", async () => {
+test("a memory model selected under another account cannot send", async () => {
     const f = harness(url => {
         if (url.endsWith("/overview")) return {code: 0, data: {memory: "original", stale: false}};
     }, {builtin: true, translate: true, foreignSelection: true});
@@ -210,7 +190,6 @@ test("a memory model selected under another account cannot prepare or send", asy
     await f.click();
     assert.equal(f.button.disabled, true);
     assert.equal(f.field('[data-memory-action="translate"]').hidden, true);
-    assert.deepEqual(f.consents, []);
     assert.equal(f.requests.some(request => /\/(maintain|translate)$/.test(request.url)), false);
 });
 

@@ -28,8 +28,8 @@ const (
 	builtinAgentPendingNotFound
 )
 
-// TrackAgentRound 在发送模型请求前保存原键，客户端退出后可查询其结算结果。
-func (session BuiltinAICloudSession) TrackAgentRound(key string) error {
+// TrackBuiltinAIRequest 在发送模型请求前保存原键，客户端退出后可查询其结算结果。
+func (session BuiltinAICloudSession) TrackBuiltinAIRequest(key string) error {
 	return session.updateAgentRound(key, builtinAgentPendingTrack, time.Time{})
 }
 

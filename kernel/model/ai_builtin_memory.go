@@ -20,7 +20,6 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/memory"
-	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 const builtinMemoryScopeKey = "builtinAI.automaticMemory"
@@ -52,65 +51,14 @@ func validateSelectedMemoryModel(cfg *conf.AI) error {
 
 type builtinManualMemoryContextKey struct{}
 
-type builtinManualMemoryConsent struct {
-	round  BuiltinAIRound
-	digest [32]byte
-}
-
-func ContextWithBuiltinMemoryConsent(ctx context.Context, round BuiltinAIRound, digest [32]byte) context.Context {
-	return context.WithValue(ctx, builtinManualMemoryContextKey{}, builtinManualMemoryConsent{round: round, digest: digest})
-}
-
-func builtinMemoryInputDigest(req apicontract.AIMemoryMaintainRequest, sources []memory.Source) [32]byte {
-	req.AIBuiltinMemoryConsent = apicontract.AIBuiltinMemoryConsent{}
-	data, _ := json.Marshal(struct {
-		Request apicontract.AIMemoryMaintainRequest
-		Sources []memory.Source
-	}{req, sources})
-	return sha256.Sum256(data)
-}
-
-// PreviewBuiltinMemoryMaintain 读取与实际维护相同的来源快照，供界面在发送前展示。
-func PreviewBuiltinMemoryMaintain(ctx context.Context, req apicontract.AIMemoryMaintainRequest) ([32]byte, string, string, error) {
-	cfg := Conf.LoadAI()
-	if err := memoryWriteAllowed(); err != nil {
-		return [32]byte{}, "", "", err
-	}
-	if !UsesBuiltinMemoryModel(cfg) || validateSelectedMemoryModel(cfg) != nil {
-		return [32]byte{}, "", "", &BuiltinAICloudError{Reason: "MODEL_UNAVAILABLE"}
-	}
-	sources, err := memoryMaintainSources(newMemoryReadScope(ctx), req, false)
-	if err != nil {
-		return [32]byte{}, "", "", err
-	}
-	preview := []string{req.Text}
-	for _, source := range sources {
-		if source.Kind != "user" {
-			preview = append(preview, source.Evidence)
-		}
-	}
-	return builtinMemoryInputDigest(req, sources), strings.TrimSpace(strings.Join(preview, "\n\n")), cfg.Memory.ReasoningEffort, nil
+func ContextWithBuiltinMemoryRound(ctx context.Context, round BuiltinAIRound) context.Context {
+	return context.WithValue(ctx, builtinManualMemoryContextKey{}, round)
 }
 
 func builtinMemoryTranslationDigest(req apicontract.AIMemoryTranslateRequest) [32]byte {
 	req.AIBuiltinMemoryConsent = apicontract.AIBuiltinMemoryConsent{}
 	data, _ := json.Marshal(req)
 	return sha256.Sum256(data)
-}
-
-// PreviewBuiltinMemoryTranslate 只允许预览当前语言与有效概览。
-func PreviewBuiltinMemoryTranslate(ctx context.Context, req apicontract.AIMemoryTranslateRequest) ([32]byte, string, string, error) {
-	cfg, err := memoryTranslationAllowed(req)
-	if err != nil {
-		return [32]byte{}, "", "", err
-	}
-	if !UsesBuiltinMemoryModel(cfg) {
-		return [32]byte{}, "", "", &BuiltinAICloudError{Reason: "MODEL_UNAVAILABLE"}
-	}
-	if err = validateMemoryTranslation(ctx, req, util.DataDir, memoryConfigHash(cfg)); err != nil {
-		return [32]byte{}, "", "", err
-	}
-	return builtinMemoryTranslationDigest(req), req.Memory, cfg.Memory.ReasoningEffort, nil
 }
 
 func (session BuiltinAICloudSession) memoryScopeSignature(version uint64, effort string) string {
@@ -197,16 +145,16 @@ func (op *builtinMemoryOperation) context(ctx context.Context) context.Context {
 	return context.WithValue(ctx, builtinMemoryOperationContextKey{}, op)
 }
 
-func newBuiltinManualMemoryOperation(ctx context.Context, cfg *conf.AI, name string, digest [32]byte) (*builtinMemoryOperation, error) {
-	consent, ok := ctx.Value(builtinManualMemoryContextKey{}).(builtinManualMemoryConsent)
+func newBuiltinManualMemoryOperation(ctx context.Context, cfg *conf.AI, name string) (*builtinMemoryOperation, error) {
+	round, ok := ctx.Value(builtinManualMemoryContextKey{}).(BuiltinAIRound)
 	effort, valid := BuiltinAIReasoningEffort(cfg.Memory.ReasoningEffort)
-	if !ok || consent.digest != digest || !consent.round.Session.Current() || !valid || consent.round.ReasoningEffort != effort {
+	if !ok || !round.Session.Current() || !valid || round.ReasoningEffort != effort {
 		return nil, &BuiltinAICloudError{Reason: "FORBIDDEN"}
 	}
-	if !consent.round.Session.matchesMemoryModel(cfg.Memory.BuiltinDefault, consent.round.StatusVersion) {
+	if !round.Session.matchesMemoryModel(cfg.Memory.BuiltinDefault, round.StatusVersion) {
 		return nil, &BuiltinAICloudError{Reason: "STATUS_CHANGED"}
 	}
-	return &builtinMemoryOperation{round: consent.round, name: name}, nil
+	return &builtinMemoryOperation{round: round, name: name}, nil
 }
 
 func newBuiltinAutomaticMemoryOperation(cfg *conf.AI, name string) *builtinMemoryOperation {

@@ -11,7 +11,6 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
-	"strings"
 	"sync"
 
 	"github.com/sashabaranov/go-openai"
@@ -19,19 +18,13 @@ import (
 )
 
 type BuiltinAIHistory struct {
-	Digest              [32]byte
-	BlockIDs            []string
-	NotebookIDs         []string
-	Preview             string
-	IncludesHistory     bool
-	IncludesAttachments bool
-	AllowedNotebookIDs  []string
-	ResolvedMessage     string
-	MemoryContext       string
-	UsePreparedMemory   bool
-	ImageDigest         [32]byte
-	latestImages        []AgentAttachment
-	images              *builtinAIImageScope
+	Digest             [32]byte
+	BlockIDs           []string
+	NotebookIDs        []string
+	AllowedNotebookIDs []string
+	ResolvedMessage    string
+	latestImages       []AgentAttachment
+	images             *builtinAIImageScope
 }
 
 type builtinAIImageScope struct {
@@ -72,15 +65,10 @@ func ReadBuiltinAIHistory(id string) (BuiltinAIHistory, error) {
 		return result, err
 	}
 	_, result.latestImages = latestAgentMessageAttachments(entriesToAgentMessages(checkpoint.Entries))
-	var preview strings.Builder
 	hasEncryptedNotebooks := len(kernelModel.ListAllEncryptedBoxIDs()) != 0
 	for _, entry := range checkpoint.Entries {
 		if entry.Type != "user" && entry.Type != "assistant" {
 			continue
-		}
-		result.IncludesHistory = true
-		if entry.BlockHTML != "" {
-			result.IncludesAttachments = true
 		}
 		for _, reference := range entry.References {
 			if reference.MessageID == "" {
@@ -102,43 +90,30 @@ func ReadBuiltinAIHistory(id string) (BuiltinAIHistory, error) {
 			if call.SourceNotebookIDs != nil {
 				result.NotebookIDs = append(result.NotebookIDs, (*call.SourceNotebookIDs)...)
 			}
-			if len(call.Attachments) != 0 {
-				result.IncludesAttachments = true
-			}
 			for _, attachment := range call.Attachments {
 				result.BlockIDs = append(result.BlockIDs, attachment.DocumentID)
 			}
 		}
-		if preview.Len() < 8192 && entry.Content != "" {
-			preview.WriteString(entry.Content)
-			preview.WriteString("\n\n")
-		}
 	}
-	result.Preview = strings.ToValidUTF8(preview.String()[:min(preview.Len(), 8192)], "")
 	return result, nil
 }
 
 var errUnverifiedAgentToolHistory = errors.New("agent history contains tool results with unverified notebook sources")
 
-// BindImages 记录当前发送会用到的图片指纹，确认之后仅允许发出相同图片。
+// BindImages 记录本次请求的图片指纹，发送时核对图片有没有被替换。
 func (history *BuiltinAIHistory) BindImages() {
 	attachments := agentMessageAttachments(AgentMessage{Role: "user", Content: history.ResolvedMessage})
 	if len(attachments) == 0 {
 		attachments = history.latestImages
 	}
 	history.latestImages = nil
-	history.IncludesAttachments = history.IncludesAttachments || len(attachments) != 0
 	history.images = &builtinAIImageScope{digests: map[[32]byte]struct{}{}}
-	hash := sha256.New()
-	for _, digest := range history.allowToolImages(attachments) {
-		_, _ = hash.Write(digest[:])
-	}
-	copy(history.ImageDigest[:], hash.Sum(nil))
+	history.allowToolImages(attachments)
 }
 
-func (history BuiltinAIHistory) allowToolImages(attachments []AgentAttachment) (digests [][32]byte) {
+func (history BuiltinAIHistory) allowToolImages(attachments []AgentAttachment) {
 	if history.images == nil {
-		return nil
+		return
 	}
 	message, _ := buildAttachmentMessage(attachments)
 	history.images.Lock()
@@ -149,9 +124,7 @@ func (history BuiltinAIHistory) allowToolImages(attachments []AgentAttachment) (
 		}
 		digest := sha256.Sum256([]byte(part.ImageURL.URL))
 		history.images.digests[digest] = struct{}{}
-		digests = append(digests, digest)
 	}
-	return digests
 }
 
 // AllowsImages 核对实际发出的图片，拒绝授权后替换的文件或来源不明的图片。

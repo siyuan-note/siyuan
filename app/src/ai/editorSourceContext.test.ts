@@ -21,7 +21,14 @@ test("AI editor sends a bounded context snapshot with the location of the select
             ...selection,
             Constants: {ZWSP: "\u200b", ATTRIBUTE_EDITING: "data-editing"},
             BLOCK_SELECTION_MODE_CLASS: "selected",
-            isBuiltinAIModelID: () => false,
+            isBuiltinAIModelID: () => true,
+            getBuiltinAISession: () => "alice",
+            getBuiltinAISelectionScope: () => "alice:workspace",
+            genUUID: () => "direct-edit",
+            trackBuiltinAIRequest: () => new Promise<void>(() => {}),
+            lookupBuiltinAIRequest: () => Promise.resolve(),
+            refreshBuiltinAIAccount: () => Promise.resolve(),
+            CLOUD_USER_CHANGED_EVENT: "cloud-user-changed",
             getBlockRanges: () => [{blockElement: block, editableElement: editable, range, start, end: start + 5}],
             fetchAIEditorSSE: (request: typeof payload) => { payload = request; return Promise.resolve(); },
         };
@@ -30,12 +37,15 @@ test("AI editor sends a bounded context snapshot with the location of the select
         const source = api.buildSelectionSource(protyle, range, "Polish {{input}}");
         editable.textContent = "subsequent document edit";
         const element = document.createElement("div");
-        api.startTaskStream({protyle, source, id: "edit", thinkingElement: element, thinkingBody: element, thinkingReasoningElement: element,
+        api.startTaskStream({protyle, source, id: "edit", modelId: "builtin:deepseek/deepseek-flash",
+            builtinSelectionScope: "alice:workspace", thinkingElement: element, thinkingBody: element, thinkingReasoningElement: element,
             thinkingLatestElement: element, thinkingTextElement: element, body: element,
             statusElement: element, stopButton: element, actionsElement: element});
         return JSON.stringify(payload);
     }, browserSources({editor: "src/ai/editor.ts", selection: "src/ai/selectionMarkdown.ts"}), "");
     const request = JSON.parse(result);
+    assert.equal(request.builtinRequestKey, "direct-edit");
+    assert.equal(request.snapshotId, undefined);
     assert.equal(request.input, "users");
     const context = JSON.parse(request.action.split("\n")[1]);
     assert.deepEqual(context.locations, [{blockID: "20261122191258-k4cjj1j", startOffset: 521, endOffset: 526}]);

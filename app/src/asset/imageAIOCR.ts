@@ -6,7 +6,6 @@ import {openImageOCR} from "./imageOCR";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {getBuiltinAISession, refreshBuiltinAIAccount} from "../ai/builtinAccount";
 import {getBuiltinAIModels, getBuiltinAISelectionScope} from "../ai/builtinSelection";
-import {BuiltinAISendCancelled, prepareBuiltinAISend} from "../ai/builtinDisclosure";
 import {lookupBuiltinAIRequest, trackBuiltinAIRequest} from "../ai/builtinPending";
 import {escapeHtmlTextAndAttr as escape} from "../util/escape";
 
@@ -19,36 +18,35 @@ export const reImageAIOCR = async (path: string, modelId?: string) => {
     }
     pending.add(path);
     const session = modelId ? getBuiltinAISession() : "";
-    let paid: Awaited<ReturnType<typeof prepareBuiltinAISend>>;
+    let builtinRequestKey: string;
     const messageId = genUUID();
     let loading = false;
     try {
         if (modelId) {
-            paid = await prepareBuiltinAISend("ocr", modelId, {assetPath: path});
-            if (!session || session !== getBuiltinAISession()) return;
-            await trackBuiltinAIRequest(paid.builtinRequestKey);
-            if (!session || session !== getBuiltinAISession()) return;
+            if (!session || !getBuiltinAIModels().some(model => model.id === modelId && model.capabilities.vision)) return;
+            builtinRequestKey = genUUID();
+            void trackBuiltinAIRequest(builtinRequestKey)?.catch((): void => {});
         }
         showMessage(window.siyuan.languages.loading, -1, "info", messageId);
         loading = true;
-        const response = paid
-            ? await fetchSyncPost("/api/ai/ocr", {path, modelId, ...paid}, {}, false)
+        const response = builtinRequestKey
+            ? await fetchSyncPost("/api/ai/ocr", {path, modelId, builtinRequestKey}, {}, false)
             : await fetchSyncPost("/api/ai/ocr", {path});
-        if (response.code === 0 && (!paid || session === getBuiltinAISession())) {
+        if (response.code === 0 && (!builtinRequestKey || session === getBuiltinAISession())) {
             openImageOCR(path);
-        } else if (paid && session === getBuiltinAISession()) {
+        } else if (builtinRequestKey && session === getBuiltinAISession()) {
             showMessage(response.msg, 7000, "error");
         }
     } catch (error) {
-        if (!modelId || (!(error instanceof BuiltinAISendCancelled) && session === getBuiltinAISession())) {
+        if (!modelId || session === getBuiltinAISession()) {
             showMessage(error.message, 7000, "error");
         }
     } finally {
         invalidateImageOCRStatus(path);
         pending.delete(path);
         if (loading) hideMessage(messageId);
-        if (paid && session === getBuiltinAISession()) {
-            void lookupBuiltinAIRequest(paid.builtinRequestKey).catch((): void => {});
+        if (builtinRequestKey && session === getBuiltinAISession()) {
+            void lookupBuiltinAIRequest(builtinRequestKey).catch((): void => {});
             void refreshBuiltinAIAccount();
         }
     }

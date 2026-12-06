@@ -217,7 +217,7 @@ type AIEditorChatOptions struct {
 	Builtin         *AIEditorBuiltinMaterial
 }
 
-// AIEditorBuiltinMaterial 只携带编辑器快照已经核对的材料和本次调用授权。
+// AIEditorBuiltinMaterial 携带本次编辑的材料和内置模型调用。
 type AIEditorBuiltinMaterial struct {
 	Prompt string
 	Round  BuiltinAIRound
@@ -306,7 +306,7 @@ func NewAIEditorChatStream(ctx context.Context, ids []string, input, action stri
 
 	messages := buildAIEditorMessages(prompt, history, editing.MaxHistoryMessages)
 	if round == nil {
-		// 编辑器的按量发送快照只授权本次材料和编辑历史。
+		// 按量编辑发送本次材料和编辑历史。
 		memoryContext, memoryErr := BuildAIMemoryContext(ctx, prompt, ids, 6000)
 		if memoryErr == nil && memoryContext != "" {
 			messages = append(messages[:1], append([]openai.ChatCompletionMessage{{Role: openai.ChatMessageRoleUser, Content: memoryContext}}, messages[1:]...)...)

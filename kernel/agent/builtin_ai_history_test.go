@@ -10,26 +10,18 @@ import (
 	"github.com/sashabaranov/go-openai"
 )
 
-func TestBuiltinAIImagesMustMatchPreviewOrAuthorizedToolResult(t *testing.T) {
+func TestBuiltinAIImagesMustMatchRequestOrAuthorizedToolResult(t *testing.T) {
 	first := AgentAttachment{Type: "image", MIMEType: "image/png", Data: []byte("original")}
 	replacement := AgentAttachment{Type: "image", MIMEType: "image/png", Data: []byte("changed")}
 	history := BuiltinAIHistory{latestImages: []AgentAttachment{first}}
 	history.BindImages()
-	if !history.IncludesAttachments {
-		t.Fatal("preview omitted its image scope")
-	}
 	original, _ := buildAttachmentMessage([]AgentAttachment{first})
 	changed, _ := buildAttachmentMessage([]AgentAttachment{replacement})
 	if !history.AllowsImages([]openai.ChatCompletionMessage{original}) {
-		t.Fatal("previewed image was refused")
+		t.Fatal("request image was refused")
 	}
 	if history.AllowsImages([]openai.ChatCompletionMessage{changed}) {
-		t.Fatal("an image changed after preview was allowed")
-	}
-	revised := BuiltinAIHistory{latestImages: []AgentAttachment{replacement}}
-	revised.BindImages()
-	if revised.ImageDigest == history.ImageDigest {
-		t.Fatal("replacing attachment bytes did not change the prepared material digest")
+		t.Fatal("an image replaced during the request was allowed")
 	}
 	history.allowToolImages([]AgentAttachment{replacement})
 	if !history.AllowsImages([]openai.ChatCompletionMessage{changed}) {

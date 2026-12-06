@@ -15,7 +15,7 @@ import {refreshSettingConfigAfter} from "../../config/setting/sync";
 import {aiConfigApi} from "../../config/tabs/ai/aiRuntime";
 import {remountOpenSettingTab} from "../../config/setting/mount";
 import {subscribeBuiltinAIAccount} from "../builtinAccount";
-import {BuiltinAISendCancelled, prepareBuiltinAISend} from "../builtinDisclosure";
+import {BuiltinAISendCancelled} from "../builtinDisclosure";
 import {getBuiltinAIDefault, getBuiltinAISelectionScope, isBuiltinAIModelID} from "../builtinSelection";
 
 // 当前页面重新打开管理器时继续查询后台任务，关闭窗口不取消模型处理。
@@ -160,12 +160,12 @@ export const openMemoryManager = () => {
             entry.promise = (async () => {
                 try {
                     const body = {memory, language};
-                    const paid = managed ? await prepareBuiltinAISend("memoryTranslate", modelId, body, controller.signal) : undefined;
                     if (managed && (scope !== getBuiltinAISelectionScope() || controller.signal.aborted ||
                         getBuiltinAIDefault("memory") !== modelId || overviewSource !== memory)) {
                         throw new BuiltinAISendCancelled();
                     }
-                    const response = await fetchSyncPost("/api/ai/memory/translate", {...body, ...paid}, undefined, false, controller.signal);
+                    const response = await fetchSyncPost("/api/ai/memory/translate", managed ? {...body, builtinRequestKey: genUUID()} : body,
+                        undefined, false, controller.signal);
                     if (response.code !== 0) { throw new Error(response.msg); }
                     if (response.data.language !== language || typeof response.data.memory !== "string") { throw new Error(lang.embeddingFailed); }
                     return {memory: response.data.memory};
@@ -345,11 +345,11 @@ export const openMemoryManager = () => {
             let submitted = false;
             try {
                 const body = {text, operationId};
-                const paid = managed ? await prepareBuiltinAISend("memoryMaintain", modelId, body) : undefined;
                 if (closed || (managed && (!scope || scope !== getBuiltinAISelectionScope() ||
                     getBuiltinAIDefault("memory") !== modelId))) { return; }
                 submitted = true;
-                const response = await fetchSyncPost("/api/ai/memory/maintain", {...body, ...paid}, undefined, false);
+                const response = await fetchSyncPost("/api/ai/memory/maintain", managed ? {...body, builtinRequestKey: operationId} : body,
+                    undefined, false);
                 if (closed || (managed && scope !== getBuiltinAISelectionScope())) { return; }
                 if (response.code !== 0) {
                     // A rejected changed request has not started; the next explicit click needs a new identity.

@@ -1,12 +1,12 @@
 // 此文件由内核契约生成，请运行 pnpm run api:generate 更新。
 
-export type AIActionRequestInput = { "action": string; "background"?: boolean | null; "builtinRequestKey"?: string; "ids": Array<string>; "modelId"?: string; "snapshotId"?: string; };
+export type AIActionRequestInput = { "action": string; "background"?: boolean | null; "builtinRequestKey"?: string; "ids": Array<string>; "modelId"?: string; };
 
 export type AIAgentAttachment = { "detail"?: string; "documentId": string; "height"?: number; "mimeType"?: string; "path": string; "pdfImage"?: AIPDFImageSelection; "type": string; "width"?: number; };
 
 export type AIAgentAttachmentInput = { "detail"?: string | null; "documentId"?: string | null; "height"?: number | null; "mimeType"?: string | null; "path"?: string | null; "pdfImage"?: AIPDFImageSelectionInput | null; "type"?: string | null; "width"?: number | null; };
 
-export type AIAgentChatRequestInput = { "blockHTML"?: string | null; "builtinRequestKey"?: string; "contentRevision"?: number | null; "editorContext"?: AIEditorContextInput | null; "frontendCapabilities"?: Array<AIFrontendCapabilityInput> | null; "language"?: string | null; "message"?: string | null; "model"?: string | null; "reasoningEffort"?: string | null; "references"?: Array<AIReferenceInput> | null; "regenerate"?: boolean | null; "sessionID"?: string | null; "snapshotId"?: string; "userEntryID"?: string | null; };
+export type AIAgentChatRequestInput = { "blockHTML"?: string | null; "builtinRequestKey"?: string; "contentRevision"?: number | null; "editorContext"?: AIEditorContextInput | null; "frontendCapabilities"?: Array<AIFrontendCapabilityInput> | null; "language"?: string | null; "message"?: string | null; "model"?: string | null; "reasoningEffort"?: string | null; "references"?: Array<AIReferenceInput> | null; "regenerate"?: boolean | null; "sessionID"?: string | null; "userEntryID"?: string | null; };
 
 export type AIAgentGoogleToolCallProviderData = { "thoughtSignature"?: string; };
 
@@ -38,6 +38,8 @@ export type AIBuiltinAppStoreOrder = { "appAccountToken": string; "id": string; 
 
 export type AIBuiltinAppStoreRequestInput = { "productId": string; "requestKey": string; };
 
+export type AIBuiltinAutomationRequestInput = { "reasoningEffort"?: string; };
+
 export type AIBuiltinBilling = { "availableUnits": string; "billingState": string; "cashChargedUnits": string | null; "chargedUnits": string | null; "debtIncurredUnits": string | null; "generationState": string; "giftChargedUnits": string | null; "reason"?: string; "requestId": string; "requestKey": string; "retryAfterSeconds"?: number; "settlementReason": string | null; "terminal": boolean; "totalTokens": number | null; };
 
 export type AIBuiltinCapabilities = { "reasoning": boolean; "text": boolean; "tools": boolean; "vision": boolean; };
@@ -60,10 +62,6 @@ export type AIBuiltinOutputDone = { "finishReason": string; "generationState": s
 
 export type AIBuiltinPageRequestInput = { "cursor"?: string; "limit"?: number; };
 
-export type AIBuiltinPrepareRequestInput = { "agent"?: AIAgentChatRequestInput | null; "assetPath"?: string; "editor"?: AIEditorChatRequestInput | null; "legacyAction"?: AIActionRequestInput | null; "legacyMessage"?: AIMessageRequestInput | null; "memoryMaintain"?: AIMemoryMaintainRequestInput | null; "memoryTranslate"?: AIMemoryTranslateRequestInput | null; "modelKey": string; "providerKey": string; "reasoningEffort"?: string; "scene": string; };
-
-export type AIBuiltinPrepared = { "disclosureVersion": string; "expiresAt": number; "includesAttachments": boolean; "includesHistory": boolean; "includesTools": boolean; "modelKey": string; "previewImage"?: string; "previewMemory"?: string; "previewText": string; "providerKey": string; "reason"?: string; "retryAfterSeconds"?: number; "scene": string; "snapshotId": string; };
-
 export type AIBuiltinPrice = { "currency": string; "effectiveAt": number; "hitPriceUnits": string; "meteringMode": string; "missPriceUnits": string; "modelKey": string; "outputPriceUnits": string; "priceSlot": string; "providerKey": string; "timeZone": string; "tokensPerUnit": number; };
 
 export type AIBuiltinRecharge = { "alipayPayDeadlineAt": number | null; "availableAfterCreditUnits": string | null; "createdAt": number; "creditedUnits": string; "debtRepaidAtCreditUnits": string; "id": string; "orderAmountFen": number; "orderState": string; "paidAmount": string | null; "paidAt": number | null; "paidCurrency": string | null; "paymentChannel": string; "reason"?: string; "retryAfterSeconds"?: number; "transactionId": string | null; };
@@ -80,7 +78,7 @@ export type AIBuiltinStreamError = { "availableUnits"?: string; "reason"?: strin
 
 export type AIBuiltinStreamFailure = { "availableUnits"?: string; "reason"?: string; "retryAfterSeconds"?: number; };
 
-export type AIBuiltinStreamRequestInput = { "requestKey": string; "snapshotId": string; };
+export type AIBuiltinStreamRequestInput = { "requestKey": string; };
 
 export type AIBuiltinToolDelta = { "arguments"?: string; "id"?: string; "index": number; "name"?: string; };
 
@@ -112,7 +110,7 @@ export type AIEditorActionIDRequestInput = { "id": string; };
 
 export type AIEditorActionSaveRequestInput = { "action": string; "id"?: string | null; "name": string; };
 
-export type AIEditorChatRequestInput = { "action"?: string | null; "builtinRequestKey"?: string; "history"?: Array<AIEditorMessageInput> | null; "ids"?: Array<string> | null; "input"?: string | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "snapshotId"?: string; "taskID"?: string | null; };
+export type AIEditorChatRequestInput = { "action"?: string | null; "builtinRequestKey"?: string; "history"?: Array<AIEditorMessageInput> | null; "ids"?: Array<string> | null; "input"?: string | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "taskID"?: string | null; };
 
 export type AIEditorContext = { "activeDocID"?: string; "activeDocTitle"?: string; "focusedBlockID"?: string; "notebookID"?: string; "selectedBlockIDs"?: Array<string>; "visibleBlockIDs"?: Array<string>; };
 
@@ -148,7 +146,7 @@ export type AIMemoryListData = { "errors": Array<string> | null; "incomplete": b
 
 export type AIMemoryListRequestInput = { "limit"?: number; "offset"?: number; "query"?: string; };
 
-export type AIMemoryMaintainRequestInput = { "builtinRequestKey"?: string; "operationId": string; "snapshotId"?: string; "sourceIDs"?: Array<string>; "text": string; };
+export type AIMemoryMaintainRequestInput = { "builtinRequestKey"?: string; "operationId": string; "sourceIDs"?: Array<string>; "text": string; };
 
 export type AIMemoryOverviewData = { "count": number; "countComplete": boolean; "memory": string; "stale": boolean; "user": string; };
 
@@ -170,11 +168,11 @@ export type AIMemoryTaskStarted = { "taskId": string; };
 
 export type AIMemoryTranslateData = { "language": string; "memory": string; };
 
-export type AIMemoryTranslateRequestInput = { "builtinRequestKey"?: string; "language": string; "memory": string; "snapshotId"?: string; };
+export type AIMemoryTranslateRequestInput = { "builtinRequestKey"?: string; "language": string; "memory": string; };
 
-export type AIMessageRequestInput = { "builtinRequestKey"?: string; "modelId"?: string; "msg": string; "snapshotId"?: string; };
+export type AIMessageRequestInput = { "builtinRequestKey"?: string; "modelId"?: string; "msg": string; };
 
-export type AIModelRequestInput = { "builtinRequestKey"?: string; "model": string; "modelId"?: string; "provider"?: string | null; "providerConfig"?: SettingProviderInput | null; "snapshotId"?: string; };
+export type AIModelRequestInput = { "builtinRequestKey"?: string; "model": string; "modelId"?: string; "provider"?: string | null; "providerConfig"?: SettingProviderInput | null; };
 
 export type AIModelTestData = { "available": Array<string> | null; "matched": boolean; "msg"?: string; };
 
@@ -184,7 +182,7 @@ export type AINativeContent = { "blocks": Array<JSONValue> | null; "protocol": s
 
 export type AINativeContentInput = { "blocks": Array<JSONValue>; "protocol": string; "version": number; };
 
-export type AIOCRAssetRequestInput = { "builtinRequestKey"?: string; "modelId"?: string; "path": string; "snapshotId"?: string; };
+export type AIOCRAssetRequestInput = { "builtinRequestKey"?: string; "modelId"?: string; "path": string; };
 
 export type AIPDFImageSelection = { "object": number; "page": number; "revision": string; };
 
@@ -3745,7 +3743,7 @@ export interface APIPOSTRoutes {
      * 确认当前账号、工作空间和思考级别的自动记忆范围。仅保存授权，不发送对话或记忆。
      */
     "/api/ai/builtin/authorizeMemory": {
-        request: AIBuiltinStreamRequestInput;
+        request: AIBuiltinAutomationRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
@@ -3755,7 +3753,7 @@ export interface APIPOSTRoutes {
      * 确认当前账号、工作空间和思考级别的自动图片识别范围。仅授权，不读取图片或发起模型请求。
      */
     "/api/ai/builtin/authorizeOCR": {
-        request: AIBuiltinStreamRequestInput;
+        request: AIBuiltinAutomationRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
@@ -3832,16 +3830,6 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 预览一次明确选用的内置 AI 操作。快照限当前账号、工作空间、操作和内容，五分钟过期；预览不向模型发送。
-     */
-    "/api/ai/builtin/prepare": {
-        request: AIBuiltinPrepareRequestInput;
-        response: { "code": 0; "data": AIBuiltinPrepared; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "disclosureVersion"?: never; "expiresAt"?: never; "includesAttachments"?: never; "includesHistory"?: never; "includesTools"?: never; "modelKey"?: never; "previewImage"?: never; "previewMemory"?: never; "previewText"?: never; "providerKey"?: never; "reason"?: never; "retryAfterSeconds"?: never; "scene"?: never; "snapshotId"?: never; }) | null | (AIBuiltinPrepared & { "closeTimeout"?: never; }); "msg": string; };
-        body: "json";
-        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
-        authorization?: readonly ["authenticated","admin","writable"];
-    };
-    /**
      * 原生 iOS 取当前链滴账号的苹果消耗包原单和 appAccountToken。同一 requestKey 与同一商品返回原单。
      */
     "/api/ai/builtin/prepareAppStoreRecharge": {
@@ -3852,7 +3840,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 同意发送后提交准备快照与稳定请求键。收到 accepted 后继续读取输出和 billing；断线使用原键查询。
+     * 测试内置模型时直接发送固定测试语句。
      */
     "/api/ai/builtin/stream": {
         request: AIBuiltinStreamRequestInput;
@@ -3966,6 +3954,7 @@ export interface APIPOSTRoutes {
      * modelId 可覆盖智能编辑的模型，必须是已启用模型的 ID；省略、null 或空字符串沿用设置。
      * reasoningEffort 省略或为 null 时沿用设置，空字符串使用模型默认值。覆盖仅作用于本次请求。
      * 可选档位为 none、low、medium、high、xhigh、max，实际支持范围由供应商和模型决定。
+     * 显式选择思源内置模型时，提供 builtinRequestKey 后可直接发送。
      */
     "/api/ai/editor/chat": {
         request: AIEditorChatRequestInput;

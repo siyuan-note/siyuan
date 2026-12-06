@@ -12,7 +12,6 @@ func RequiresAI(path string) bool {
 }
 
 type AIEditorChatRequest struct {
-	BuiltinSnapshotID string            `json:"snapshotId,omitempty" api:"optional"`
 	BuiltinRequestKey string            `json:"builtinRequestKey,omitempty" api:"optional"`
 	ModelID           string            `json:"modelId" api:"optional,nullable"`
 	ReasoningEffort   *string           `json:"reasoningEffort" api:"optional,nullable"`

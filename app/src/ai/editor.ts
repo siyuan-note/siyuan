@@ -28,7 +28,7 @@ import {toggleMenu} from "../menus/menuToggle";
 import {Menu} from "../plugin/Menu";
 import {getReasoningEffortOptions, type ReasoningEffort} from "./reasoningEffort";
 import {rangeMarkdown} from "./selectionMarkdown";
-import {BuiltinAISendCancelled, prepareBuiltinAISend} from "./builtinDisclosure";
+import {BuiltinAISendCancelled} from "./builtinDisclosure";
 import {getBuiltinAIDefault, getBuiltinAISelectionScope, getConfiguredBuiltinAIDefault, isBuiltinAIModelID} from "./builtinSelection";
 import {getBuiltinAIAccount, getBuiltinAISession, refreshBuiltinAIAccount} from "./builtinAccount";
 import {cancelBuiltinAIRequest, getPendingBuiltinAIRequests, lookupBuiltinAIRequest, trackBuiltinAIRequest} from "./builtinPending";
@@ -580,7 +580,7 @@ const startTaskStream = async (task: IAIEditorTask) => {
     const previousSession = task.builtinSession;
     task.builtinRequestKey = undefined;
     task.builtinSession = undefined;
-    let builtin: Awaited<ReturnType<typeof prepareBuiltinAISend>>;
+    let builtinRequestKey: string;
     if (isBuiltinAIModelID(task.modelId)) {
         try {
             const session = getBuiltinAISession();
@@ -604,12 +604,11 @@ const startTaskStream = async (task: IAIEditorTask) => {
                     return;
                 }
             }
-            builtin = await prepareBuiltinAISend("editor", request.modelId, request, abortController.signal);
-            if (abortController.signal.aborted || !session || session !== getBuiltinAISession()) return;
-            await trackBuiltinAIRequest(builtin.builtinRequestKey);
             if (abortController.signal.aborted || session !== getBuiltinAISession()) return;
-            task.builtinRequestKey = builtin.builtinRequestKey;
+            builtinRequestKey = genUUID();
+            task.builtinRequestKey = builtinRequestKey;
             task.builtinSession = session;
+            void trackBuiltinAIRequest(builtinRequestKey)?.catch((): void => {});
         } catch (error) {
             if (abortController.signal.aborted || task.abortController !== abortController || getState(task.protyle).task !== task) return;
             task.status = task.content ? "done" : "stopped";
@@ -656,10 +655,10 @@ const startTaskStream = async (task: IAIEditorTask) => {
             task.updateModel?.();
         }
     };
-    if (builtin) window.addEventListener(CLOUD_USER_CHANGED_EVENT, onAccountChange);
-    await fetchAIEditorSSE({...request, ...builtin}, event => {
+    if (builtinRequestKey) window.addEventListener(CLOUD_USER_CHANGED_EVENT, onAccountChange);
+    await fetchAIEditorSSE(builtinRequestKey ? {...request, builtinRequestKey} : request, event => {
         if (!abortController.signal.aborted && !getState(task.protyle).stopping &&
-            task.abortController === abortController && (!builtin || session === getBuiltinAISession())) {
+            task.abortController === abortController && (!builtinRequestKey || session === getBuiltinAISession())) {
             handleTaskEvent(task, event);
         }
     }, abortController.signal).catch(error => {
@@ -670,16 +669,16 @@ const startTaskStream = async (task: IAIEditorTask) => {
         task.status = "error";
         finishTaskReasoning(task);
         task.notice = error instanceof Error ? error.message : String(error);
-        if (builtin && task.notice === "INSUFFICIENT_FUNDS") void showBuiltinAIInsufficientFunds();
+        if (builtinRequestKey && task.notice === "INSUFFICIENT_FUNDS") void showBuiltinAIInsufficientFunds();
         task.stopButton.classList.add("fn__none");
         task.actionsElement.classList.remove("fn__none");
         renderTaskPreview(task, true);
         updateTaskActions(task);
     }).finally(() => {
-        if (builtin) {
+        if (builtinRequestKey) {
             window.removeEventListener(CLOUD_USER_CHANGED_EVENT, onAccountChange);
             if (session === getBuiltinAISession()) {
-                void lookupBuiltinAIRequest(builtin.builtinRequestKey).catch((): void => {});
+                void lookupBuiltinAIRequest(builtinRequestKey).catch((): void => {});
                 void refreshBuiltinAIAccount();
             }
         }

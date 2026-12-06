@@ -71,7 +71,7 @@ func TestBuiltinAIAgentPendingJournalLookup(t *testing.T) {
 		}
 	}
 	for _, key := range []string{recent, settled, refreshed} {
-		if err := session.TrackAgentRound(key); err != nil {
+		if err := session.TrackBuiltinAIRequest(key); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -131,21 +131,21 @@ func TestBuiltinAIAgentPendingJournalOwnerAndCapacity(t *testing.T) {
 	if _, err := SetLocalStorageVals(map[string]any{builtinAgentPendingStorageKey: map[string]map[string]int64{owner: entries}}); err != nil {
 		t.Fatal(err)
 	}
-	if err := original.TrackAgentRound("extra"); err == nil {
+	if err := original.TrackBuiltinAIRequest("extra"); err == nil {
 		t.Fatal("full journal silently evicted a recoverable original")
 	}
-	if err := original.TrackAgentRound("existing-0"); err != nil {
+	if err := original.TrackBuiltinAIRequest("existing-0"); err != nil {
 		t.Fatal(err)
 	}
 	Conf.SetUser(&conf.User{UserId: "other-account", UserToken: "other-test-session"})
-	if err := original.TrackAgentRound("stale"); BuiltinAIErrorReason(err) != "STATUS_CHANGED" {
+	if err := original.TrackBuiltinAIRequest("stale"); BuiltinAIErrorReason(err) != "STATUS_CHANGED" {
 		t.Fatalf("stale login could still add a journal entry: %v", err)
 	}
 	other, err := CurrentBuiltinAICloudSession()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err = other.TrackAgentRound("existing-0"); err != nil {
+	if err = other.TrackBuiltinAIRequest("existing-0"); err != nil {
 		t.Fatal(err)
 	}
 	if err = other.updateAgentRound("existing-0", builtinAgentPendingTerminal, time.Now()); err != nil {

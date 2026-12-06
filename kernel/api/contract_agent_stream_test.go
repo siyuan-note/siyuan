@@ -110,53 +110,6 @@ func TestAPIContractAgentBuiltinRoundKeyDelivery(t *testing.T) {
 	}
 }
 
-func TestAPIContractAgentBuiltinMemoryMaterial(t *testing.T) {
-	aiContractConfiguration(t)
-	model.Conf.Sync.Store(conf.NewSync())
-	model.Conf.AI.Load().Memory.Enabled = true
-	c, _ := gin.CreateTestContext(httptest.NewRecorder())
-	c.Request = httptest.NewRequest(http.MethodPost, "/api/ai/builtin/prepare", nil)
-	const original = "Prefer a short answer"
-	save := apicontract.AIMemorySaveRequest{
-		Revision: "missing", OperationID: "test-recall-original", Content: original,
-		Kind: "preference", Subject: "user", Scope: "workspace", State: "active",
-	}
-	stored, err := model.SaveAIMemory(c.Request.Context(), save)
-	if err != nil || !stored.Saved {
-		t.Fatalf("save recall fixture: %v", err)
-	}
-	request := apicontract.AIAgentChatRequest{
-		SessionID: "20261010121212-abcdefg", Model: model.BuiltinAIModelID, Message: "answer",
-	}
-	direct, err := builtinAIAgentHistory(c, request)
-	if err != nil || direct.UsePreparedMemory || direct.MemoryContext != "" {
-		t.Fatalf("direct chat must retrieve memory in the model loop: %+v (%v)", direct, err)
-	}
-	first, _, history, err := builtinAIAgentMaterial(c, request, nil)
-	if err != nil || !strings.Contains(history.MemoryContext, original) {
-		t.Fatalf("recall missing from disclosed material: %v", err)
-	}
-	stable, _, _, err := builtinAIAgentMaterial(c, request, nil)
-	if err != nil || stable != first {
-		t.Fatalf("unchanged recall did not match: %v", err)
-	}
-	save.ID, save.Revision, save.OperationID = stored.ID, stored.Revision, "test-recall-replacement"
-	save.Content = "Prefer a detailed answer"
-	if _, err := model.SaveAIMemory(c.Request.Context(), save); err != nil {
-		t.Fatal(err)
-	}
-	changed, _, history, err := builtinAIAgentMaterial(c, request, nil)
-	if err != nil || changed == first || !strings.Contains(history.MemoryContext, save.Content) ||
-		strings.Contains(history.MemoryContext, original) {
-		t.Fatalf("changed memory did not invalidate disclosed material: %v", err)
-	}
-	model.Conf.AI.Load().Memory.Enabled = false
-	disabled, _, history, err := builtinAIAgentMaterial(c, request, nil)
-	if err != nil || disabled == changed || history.MemoryContext != "" {
-		t.Fatalf("disabled recall remained in disclosed material: %v", err)
-	}
-}
-
 func TestAgentBuiltinStopUsesActiveRoundAndFencesSubsequentRequests(t *testing.T) {
 	aiContractConfiguration(t)
 	model.Conf.SetUser(&conf.User{UserId: "synthetic-agent-owner", UserToken: "synthetic-session"})

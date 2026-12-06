@@ -540,12 +540,14 @@ func StartAIMemory(ctx context.Context, q apicontract.AIMemoryMaintainRequest, a
 				err = &BuiltinAICloudError{Reason: "FORBIDDEN"}
 			}
 		} else {
-			builtin, err = newBuiltinManualMemoryOperation(ctx, cfg, "maintain:"+q.OperationID, builtinMemoryInputDigest(q, sources))
+			builtin, err = newBuiltinManualMemoryOperation(ctx, cfg, "maintain:"+q.OperationID)
 		}
 		if err != nil {
 			return apicontract.AIMemoryTaskStarted{}, err
 		}
 		owner = builtinMemoryTaskOwner(builtin.round.Session)
+	} else if q.BuiltinRequestKey != "" {
+		return apicontract.AIMemoryTaskStarted{}, &BuiltinAICloudError{Reason: "STATUS_CHANGED"}
 	}
 	identity, _ := json.Marshal(struct {
 		Text      string

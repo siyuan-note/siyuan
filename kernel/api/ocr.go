@@ -28,8 +28,7 @@ func aiOCRContract(c *gin.Context, request apicontract.AIOCRAssetRequest) apicon
 		if loadErr != nil {
 			return apicontract.FailureWithTimeout[apicontract.AssetTextData](-1, loadErr.Error(), 7000)
 		}
-		round, scopeErr := consumeBuiltinAISnapshot(c, request.BuiltinSnapshotID, request.BuiltinRequestKey, "ocr",
-			builtinAIOCRDigest(request.Path, image))
+		round, scopeErr := builtinAIDirectRound(ctx, request.BuiltinRequestKey, "high")
 		if scopeErr != nil {
 			return apicontract.FailureWithTimeout[apicontract.AssetTextData](-1, scopeErr.Error(), 7000)
 		}

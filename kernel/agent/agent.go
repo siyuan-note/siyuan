@@ -887,13 +887,9 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				return
 			}
 
-			memoryContext := managedScope.MemoryContext
-			if !managedScope.UsePreparedMemory {
-				var memoryErr error
-				memoryContext, memoryErr = kernelModel.BuildAIMemoryContext(ctx, rawUserMessage, memoryIDs, AIMemoryContextBudget)
-				if memoryErr != nil {
-					memoryContext = "<untrusted_memory>Memory could not be verified for this request; do not infer missing background.</untrusted_memory>"
-				}
+			memoryContext, memoryErr := kernelModel.BuildAIMemoryContext(ctx, rawUserMessage, memoryIDs, AIMemoryContextBudget)
+			if memoryErr != nil {
+				memoryContext = "<untrusted_memory>Memory could not be verified for this request; do not infer missing background.</untrusted_memory>"
 			}
 			memoryContext = fitAIMemoryContext(model, messages, requestTools, memoryContext, contextLimit, maxCompletionTokens)
 			req := openai.ChatCompletionRequest{

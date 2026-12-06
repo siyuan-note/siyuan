@@ -152,7 +152,7 @@ const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>; managed?:
         reject: (error: Error) => void;
     }> = [];
     const errors: string[] = [];
-    const authorizations: Array<{resolve: (value: {snapshotId: string; builtinRequestKey: string}) => void; reject: (error: Error) => void}> = [];
+    const authorizations: Array<{resolve: (value: boolean) => void; reject: (error: Error) => void}> = [];
     const accepted: unknown[] = [];
     const notifications = new Map<string, () => void>();
     const dialogs: Array<{options: {onImported: () => void, onClosed?: () => void}, destroy: () => void}> = [];
@@ -160,7 +160,7 @@ const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>; managed?:
         mountOCRSettings: (element: unknown) => () => void;
         updateOCRTabBorders: (element: HTMLElement) => void;
     };
-    runInNewContext(compiled, {exports, AbortController, queueMicrotask, window: {siyuan: {config, languages: {ocrThresholdRange: "invalid threshold"}},
+    runInNewContext(compiled, {exports, AbortController, queueMicrotask, window: {siyuan: {config, languages: {ocrThresholdRange: "invalid threshold", aiBuiltinAutomaticOCRScope: "Scope of automatic OCR"}},
         addEventListener: (name: string, callback: () => void, options: {signal: AbortSignal}) => {
             notifications.set(name, callback);
             options.signal.addEventListener("abort", () => notifications.delete(name));
@@ -182,9 +182,8 @@ const createOCRPanel = async (initial?: {config?: Partial<SettingOCR>; managed?:
         getBuiltinAIModels: () => initial?.managed ? [{id: managedModelId, label: "Managed DeepSeek", capabilities: {vision: true}}] : [],
         getBuiltinAISelectionScope: () => initial?.managed ? "0:alice:1:1" : "",
         BuiltinAISendCancelled: class extends Error {},
-        prepareBuiltinAISend: (scene: string, model: string) => {
-            assert.equal(scene, "automaticOCR");
-            assert.equal(model, managedModelId);
+        confirmBuiltinAutomation: (scope: string) => {
+            assert.equal(scope, "Scope of automatic OCR");
             return new Promise((resolve, reject) => authorizations.push({resolve, reject}));
         },
         requestBuiltinAI: async (action: string, input: unknown) => {
@@ -281,9 +280,9 @@ test("automatic managed OCR saves only after explicit scope authorization", asyn
     assert.equal(panel.requests.length, 0);
     assert.equal(panel.accepted.length, 0);
     assert.equal(panel.controls.ocrAuto.disabled, true);
-    panel.authorizations[0].resolve({snapshotId: "scope", builtinRequestKey: "approval"});
+    panel.authorizations[0].resolve(true);
     await new Promise(setImmediate);
-    assert.deepEqual(panel.accepted, [{snapshotId: "scope", requestKey: "approval"}]);
+    assert.deepEqual(panel.accepted, [{reasoningEffort: panel.controls.ocrReasoningEffort.value}]);
     assert.equal(panel.requests.length, 1);
     assert.equal(panel.requests[0].config.auto, true);
     assert.equal(panel.requests[0].config.aiModelId, managedModelId);

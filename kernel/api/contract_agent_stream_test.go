@@ -5,6 +5,7 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"net/http"
@@ -81,6 +82,132 @@ func TestAPIContractAgentSSEDelivery(t *testing.T) {
 		if event.Type == "error" && strings.Contains(writer.Body.String(), `"snapshotFailed":true`) != event.SnapshotFailed {
 			t.Fatal("incorrect snapshot failure marker in error event")
 		}
+	}
+}
+
+func TestAPIContractAgentBuiltinRoundKeyDelivery(t *testing.T) {
+	bundle, err := apicontract.BuildBundle()
+	if err != nil {
+		t.Fatal(err)
+	}
+	writer := &agentDeadlineWriter{ResponseRecorder: httptest.NewRecorder()}
+	c, _ := gin.CreateTestContext(writer)
+	if err = flushAgentSSE(c, func() error {
+		return writeSSEEvent(c, "builtin_request", apicontract.AISSEBuiltinRequest{RequestKey: "paid-agent-round-key"})
+	}); err != nil {
+		t.Fatal(err)
+	}
+	lines := strings.SplitN(strings.TrimSpace(writer.Body.String()), "\n", 2)
+	if writer.flushes != 1 || len(lines) != 2 || lines[0] != "event:builtin_request" {
+		t.Fatalf("managed round key was not delivered before dispatch: %q", writer.Body.String())
+	}
+	if err = bundle.ValidateSSEEvent("POST", "/api/ai/agent/chat", "builtin_request",
+		[]byte(strings.TrimPrefix(lines[1], "data:"))); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestAPIContractAgentBuiltinMemoryMaterial(t *testing.T) {
+	aiContractConfiguration(t)
+	model.Conf.Sync.Store(conf.NewSync())
+	model.Conf.AI.Load().Memory.Enabled = true
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/api/ai/builtin/prepare", nil)
+	const original = "Prefer a short answer"
+	save := apicontract.AIMemorySaveRequest{
+		Revision: "missing", OperationID: "test-recall-original", Content: original,
+		Kind: "preference", Subject: "user", Scope: "workspace", State: "active",
+	}
+	stored, err := model.SaveAIMemory(c.Request.Context(), save)
+	if err != nil || !stored.Saved {
+		t.Fatalf("save recall fixture: %v", err)
+	}
+	request := apicontract.AIAgentChatRequest{
+		SessionID: "20261010121212-abcdefg", Model: model.BuiltinAIModelID, Message: "answer",
+	}
+	first, _, history, err := builtinAIAgentMaterial(c, request, nil)
+	if err != nil || !strings.Contains(history.MemoryContext, original) {
+		t.Fatalf("recall missing from disclosed material: %v", err)
+	}
+	stable, _, _, err := builtinAIAgentMaterial(c, request, nil)
+	if err != nil || stable != first {
+		t.Fatalf("unchanged recall did not match: %v", err)
+	}
+	save.ID, save.Revision, save.OperationID = stored.ID, stored.Revision, "test-recall-replacement"
+	save.Content = "Prefer a detailed answer"
+	if _, err := model.SaveAIMemory(c.Request.Context(), save); err != nil {
+		t.Fatal(err)
+	}
+	changed, _, history, err := builtinAIAgentMaterial(c, request, nil)
+	if err != nil || changed == first || !strings.Contains(history.MemoryContext, save.Content) ||
+		strings.Contains(history.MemoryContext, original) {
+		t.Fatalf("changed memory did not invalidate disclosed material: %v", err)
+	}
+	model.Conf.AI.Load().Memory.Enabled = false
+	disabled, _, history, err := builtinAIAgentMaterial(c, request, nil)
+	if err != nil || disabled == changed || history.MemoryContext != "" {
+		t.Fatalf("disabled recall remained in disclosed material: %v", err)
+	}
+}
+
+func TestAgentBuiltinStopUsesActiveRoundAndFencesSubsequentRequests(t *testing.T) {
+	aiContractConfiguration(t)
+	model.Conf.SetUser(&conf.User{UserId: "synthetic-agent-owner", UserToken: "synthetic-session"})
+	session, err := model.CurrentBuiltinAICloudSession()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const root = "paid-agent-root-key"
+	const app = "paid-agent-app"
+	const sessionID = "paid-agent-session"
+	initial := model.BuiltinAIRound{Session: session, RequestKey: root}
+	ctx, cancel := context.WithCancelCause(context.Background())
+	defer cancel(nil)
+	operation := &builtinAgentOperation{initial: initial, cancel: cancel}
+	sessionsMu.Lock()
+	runningSessions[sessionID] = &runningSession{app: app, builtin: operation}
+	sessionsMu.Unlock()
+	t.Cleanup(func() {
+		sessionsMu.Lock()
+		delete(runningSessions, sessionID)
+		sessionsMu.Unlock()
+	})
+
+	first, err := operation.nextRound()
+	if err != nil || first.RequestKey != root {
+		t.Fatalf("initial round key: %q (%v)", first.RequestKey, err)
+	}
+	second, err := operation.nextRound()
+	if err != nil || second.RequestKey == root || !model.ValidBuiltinAIRequestKey(second.RequestKey) {
+		t.Fatalf("tool continuation round key: %q (%v)", second.RequestKey, err)
+	}
+	if key, stop := stopBuiltinAgentOperation(session, "other-app", root); key != root || stop != nil {
+		t.Fatalf("different app targeted the active round: %q", key)
+	}
+	if key, stop := stopBuiltinAgentOperation(model.BuiltinAICloudSession{}, app, root); key != root || stop != nil {
+		t.Fatalf("different account session targeted the active round: %q", key)
+	}
+	for range 2 {
+		key, stop := stopBuiltinAgentOperation(session, app, root)
+		if key != second.RequestKey || stop == nil {
+			t.Fatalf("stop should target the active round, got %q", key)
+		}
+		stop(context.Canceled)
+	}
+	if !errors.Is(ctx.Err(), context.Canceled) {
+		t.Fatal("local operation was still running after stop")
+	}
+	if err = second.BeforeSend(); !errors.Is(err, context.Canceled) {
+		t.Fatalf("stop did not fence the prepared round: %v", err)
+	}
+	if _, err = operation.nextRound(); !errors.Is(err, context.Canceled) {
+		t.Fatalf("stopped operation opened another round: %v", err)
+	}
+	replay := &builtinAgentOperation{initial: initial}
+	_, _ = replay.nextRound()
+	round, err := replay.nextRound()
+	if err != nil || round.RequestKey != second.RequestKey {
+		t.Fatalf("same operation did not derive the same round key: %q (%v)", round.RequestKey, err)
 	}
 }
 

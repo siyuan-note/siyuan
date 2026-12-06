@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/sashabaranov/go-openai"
+	kernelModel "github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -40,7 +41,9 @@ var errCompactionLimit = errors.New("agent context compaction limit reached")
 
 func isContextOverflow(err error) bool {
 	msg := err.Error()
-	return strings.Contains(msg, "context_length_exceeded") ||
+	// 链滴在请求受理前检查文本字节上限，超限可走现有上下文压缩流程。
+	return kernelModel.BuiltinAIErrorReason(err) == "TEXT_LIMIT" ||
+		strings.Contains(msg, "context_length_exceeded") ||
 		strings.Contains(msg, "maximum context length") ||
 		strings.Contains(msg, "reduce the length") ||
 		strings.Contains(msg, "too many tokens") ||

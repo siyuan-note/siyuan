@@ -13,6 +13,9 @@ import {moveModelItem} from "./aiModelOrder";
 import {hasProviderHeaderAuth, parseProviderHeaders} from "./aiProviderHeaders";
 import {getModelTestMessage} from "./aiModelTestResult";
 import {genChatGPTAccountHTML, mountChatGPTAccount} from "./chatGPTAccount";
+import {mountBuiltinAIWalletCard} from "./builtinAIWallet";
+import {getBuiltinAISession, refreshBuiltinAIAccount} from "../../../ai/builtinAccount";
+import {createBuiltinAIDefault, getBuiltinAIDefault, getBuiltinAIModels, getBuiltinAISelectionScope, getConfiguredBuiltinAIDefault, isBuiltinAIModelID} from "../../../ai/builtinSelection";
 import {
     findProviderPreset,
     getDefaultProviderProtocol,
@@ -155,6 +158,7 @@ export const genProviderCardsHtml = (): string => `<div class="b3-label config-i
         </button>
     </div>
     <div class="fn__hr"></div>
+    <div data-builtin-ai-wallet></div>
     <div id="aiProviderCards"></div>
 </div>`;
 
@@ -994,6 +998,10 @@ export const mountProviderCards = (root: HTMLElement) => {
         return;
     }
     renderProviderCards(root);
+    const wallet = block.querySelector<HTMLElement>("[data-builtin-ai-wallet]");
+    if (wallet) {
+        mountBuiltinAIWalletCard(wallet, () => syncGroupedModelPickers(root));
+    }
     block.addEventListener("click", (event) => {
         const actionElement = (event.target as HTMLElement).closest<HTMLElement>("[data-action]");
         const action = actionElement?.dataset.action;
@@ -1030,13 +1038,15 @@ const getEnabledModelGroups = (group?: ModelPickerGroup) => window.siyuan.config
     .filter((provider) => provider.enabled && (group !== "imageGeneration" || provider.authType !== "chatgpt"))
     .map((provider) => ({
         provider,
-        models: provider.models.filter((model) => model.enabled),
+        models: provider.models.filter((model) => model.enabled && !isBuiltinAIModelID(model.id)),
     }))
     .filter((group) => group.models.length > 0);
 
 const getFirstEnabledModelId = () => getEnabledModelGroups()[0]?.models[0]?.id || "";
 
 const getSelectedModelId = (group: ModelPickerGroup) => {
+    const builtin = group === "imageGeneration" ? "" : getBuiltinAIDefault(group);
+    if (builtin) return builtin;
     const savedModelId = window.siyuan.config.ai[group].modelId;
     const valid = getEnabledModelGroups(group).some((item) => item.models.some((model) => model.id === savedModelId));
     if (valid || group === "imageGeneration") {
@@ -1046,6 +1056,9 @@ const getSelectedModelId = (group: ModelPickerGroup) => {
 };
 
 const getModelPickerLabel = (modelId: string) => {
+    if (isBuiltinAIModelID(modelId)) {
+        return getBuiltinAIModels().find(model => model.id === modelId)?.label || window.siyuan.languages.noModelConfigured;
+    }
     for (const {models} of getEnabledModelGroups()) {
         const model = models.find((item) => item.id === modelId);
         if (model) {
@@ -1071,7 +1084,7 @@ const setGroupedModelPickerLabel = (element: GroupedModelPickerElement, label: s
 const updateGroupedModelPicker = (element: GroupedModelPickerElement, selectedModelId: string, group: ModelPickerGroup) => {
     element.dataset.modelId = selectedModelId;
     setGroupedModelPickerLabel(element, getModelPickerLabel(selectedModelId));
-    element.disabled = getEnabledModelGroups(group).length === 0;
+    element.disabled = getEnabledModelGroups(group).length === 0 && (group === "imageGeneration" || !getBuiltinAIModels().some(model => model.capabilities.text));
 };
 
 const getGroupedModelMenuId = (group: ModelPickerGroup, options?: IGroupedModelPickerOptions) =>
@@ -1102,20 +1115,38 @@ const openGroupedModelMenu = (
             if (menu.isOpen) {
                 return;
             }
+            const builtinModels = group === "imageGeneration" ? [] : getBuiltinAIModels().filter(model => model.capabilities.text);
+            const builtinScope = builtinModels.length ? getBuiltinAISelectionScope() : "";
             const selectModel = (modelId: string, label: string) => {
                 if (modelId === selectedModelId) {
                     return;
                 }
+                const paid = isBuiltinAIModelID(modelId);
+                if (paid && (!builtinScope || builtinScope !== getBuiltinAISelectionScope())) return;
                 if (options.onSelect) {
                     options.onSelect(modelId);
                     update();
+                    return;
+                }
+                if (group !== "imageGeneration") {
+                    const builtinDefault = paid ? createBuiltinAIDefault(modelId) : null;
+                    if (paid && !builtinDefault) return;
+                    const clearDefault = !paid && getConfiguredBuiltinAIDefault(group);
+                    const settings = paid ? {builtinDefault} : {
+                        ...(modelId ? {modelId} : {}),
+                        ...(clearDefault ? {builtinDefault: null} : {}),
+                    };
+                    void aiConfigApi.patch(group, settings, () => syncGroupedModelPickers(root)).catch((error: Error) => {
+                        showMessage(error.message);
+                    });
                     return;
                 }
                 element.dataset.modelId = modelId;
                 setGroupedModelPickerLabel(element, label);
                 aiConfigApi.patch(`${group}.modelId`, modelId, () => syncGroupedModelPickers(root));
             };
-            const optional = group === "imageGeneration";
+            const optional = group === "imageGeneration" ||
+                (!options.onSelect && isBuiltinAIModelID(selectedModelId) && modelGroups.length === 0);
             if (optional) {
                 menu.addItem({
                     iconHTML: "",
@@ -1144,6 +1175,14 @@ const openGroupedModelMenu = (
                     });
                 });
             });
+            if (builtinModels.length) {
+                if (modelGroups.length) menu.addSeparator();
+                menu.addItem({iconHTML: "", type: "readonly", label: escapeHTML(window.siyuan.languages.aiBuiltinProvider)});
+                builtinModels.forEach(model => menu.addItem({
+                    iconHTML: "", label: escapeHTML(model.label), current: model.id === selectedModelId,
+                    click: () => selectModel(model.id, model.label),
+                }));
+            }
             const rect = element.getBoundingClientRect();
             menu.element.style.minWidth = `${rect.width}px`;
             session.show(() => menu.open({x: rect.left, y: rect.bottom, h: rect.height, w: rect.width, target: element}));
@@ -1152,7 +1191,7 @@ const openGroupedModelMenu = (
     });
 };
 
-const syncGroupedModelPickers = (root: HTMLElement) => {
+export const syncGroupedModelPickers = (root: HTMLElement) => {
     (["editing", "agent", "imageGeneration"] as const).forEach((group) => {
         const input = root.querySelector<HTMLInputElement>(`[data-type="groupedModelPicker"][data-group="${group}"]`);
         if (!input) {
@@ -1196,8 +1235,21 @@ export const mountGroupedModelPicker = (
         options.getSelectedModelId ? options.getSelectedModelId() : getSelectedModelId(group),
         group,
     );
-    const openMenu = () => openGroupedModelMenu(root, element, group, options, update);
+    const refresh = () => {
+        if (group === "imageGeneration") return;
+        const session = getBuiltinAISession();
+        if (!session) return;
+        void refreshBuiltinAIAccount().then(() => {
+            if (element.isConnected && session === getBuiltinAISession()) update();
+        }).catch((): void => {});
+    };
+    const openMenu = () => {
+        update();
+        openGroupedModelMenu(root, element, group, options, update);
+        refresh();
+    };
     update();
+    refresh();
     element.addEventListener("click", openMenu);
     element.addEventListener("keydown", (event: KeyboardEvent) => {
         if (!["Enter", " ", "ArrowDown"].includes(event.key)) {

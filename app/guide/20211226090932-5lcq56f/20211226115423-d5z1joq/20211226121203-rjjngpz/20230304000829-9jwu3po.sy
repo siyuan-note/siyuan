@@ -6,7 +6,7 @@
 		"id": "20230304000829-9jwu3po",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261204105418"
+		"updated": "20261205215444"
 	},
 	"Children": [
 		{
@@ -35,6 +35,108 @@
 				{
 					"Type": "NodeText",
 					"Data": "思源提供 AI 編輯、AI 智能體和語意搜尋功能。使用這些功能前，需要依照實際用途設定相應的 API 提供商和模型。官方服務商的預設 API 基礎網址為唯讀。模型聚合平台、本機服務和自訂提供商可以編輯 API 基礎網址。"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-dd1a75f",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261205212628-dd1a75f",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用思源 DeepSeek"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-9548841",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-9548841",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鏈滴帳號開通思源 DeepSeek 後，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "模型提供商"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 查看餘額、價格、用量和帳單。透過鏈滴儲值，原生 iOS 使用 Apple App 內購買。支付寶付款時間已過時，可稍後重新開啟儲值帳單查看確認結果。iOS 暫時無法讀取 App 內購買的價格時，可點選「重試」重新載入。"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-bd93adb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-bd93adb",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在支援的模型選擇器中選取標示「思源按量計費」的 DeepSeek Flash。傳送前確認資料範圍，同意後由思源將資料轉送至 DeepSeek。依核實用量計費，優先扣除贈額。下次儲值優先償還欠費。 在人工智慧設定中可分別為編輯器和智慧體設定目前帳號與工作空間的預設模型。在記憶設定選用按量計費模型後，開啟自動整理前須同意背景傳送範圍。要翻譯記憶概覽時，請點選「翻譯」並確認傳送。"
+				}
+			]
+		},
+		{
+			"ID": "20261205215444-007d226",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205215444-007d226",
+				"updated": "20261205215444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用思源 DeepSeek 自動辨識圖片時，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中選擇 AI 提供商和思源按量計費模型，再開啟自動辨識並同意傳送範圍。背景傳送需要這項授權。"
 				}
 			]
 		},
@@ -162,12 +264,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126162137-m78c1vz",
-				"updated": "20261126162137"
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "中國大陸應用商店版 Android、HarmonyOS 原生版和中國大陸 App Store 版使用 DeepSeek 官方服務的 deepseek-flash 模型進行 AI 編輯和智慧體對話。請在 "
+					"Data": "使用自備 API Key 時，中國大陸應用商店版 Android、HarmonyOS 原生版和中國大陸 App Store 版使用 DeepSeek 官方服務的 deepseek-flash 模型進行 AI 編輯和智慧體對話。請在 "
 				},
 				{
 					"Type": "NodeTextMark",

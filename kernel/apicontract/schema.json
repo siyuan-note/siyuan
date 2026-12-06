@@ -17,11 +17,20 @@
             }
           ]
         },
+        "builtinRequestKey": {
+          "type": "string"
+        },
         "ids": {
           "type": "array",
           "items": {
             "type": "string"
           }
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "snapshotId": {
+          "type": "string"
         }
       },
       "required": [
@@ -164,6 +173,9 @@
             }
           ]
         },
+        "builtinRequestKey": {
+          "type": "string"
+        },
         "contentRevision": {
           "anyOf": [
             {
@@ -269,6 +281,9 @@
               "type": "null"
             }
           ]
+        },
+        "snapshotId": {
+          "type": "string"
         },
         "userEntryID": {
           "anyOf": [
@@ -554,6 +569,19 @@
         "result": {
           "type": "string"
         },
+        "sourceNotebookIds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "state": {
           "type": "string"
         }
@@ -637,6 +665,19 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceNotebookIds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             },
             {
               "type": "null"
@@ -737,6 +778,954 @@
       },
       "additionalProperties": false
     },
+    "AIBuiltinAccepted": {
+      "type": "object",
+      "properties": {
+        "priceVersion": {
+          "type": "string"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "requestKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "priceVersion",
+        "requestId",
+        "requestKey"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinAccount": {
+      "type": "object",
+      "properties": {
+        "accountStatus": {
+          "type": "integer"
+        },
+        "availableUnits": {
+          "type": "string"
+        },
+        "cashAvailableUnits": {
+          "type": "string"
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AIBuiltinChannel"
+          }
+        },
+        "contractVersion": {
+          "type": "integer"
+        },
+        "debtUnits": {
+          "type": "string"
+        },
+        "giftAvailableUnits": {
+          "type": "string"
+        },
+        "hasAIHistory": {
+          "type": "boolean"
+        },
+        "hasPaidAIRecharge": {
+          "type": "boolean"
+        },
+        "limits": {
+          "$ref": "#/$defs/AIBuiltinLimits"
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AIBuiltinModel"
+          }
+        },
+        "priceVersion": {
+          "type": "string"
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AIBuiltinPrice"
+          }
+        },
+        "reason": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        },
+        "serviceState": {
+          "type": "string"
+        },
+        "statusVersion": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "accountStatus",
+        "contractVersion",
+        "hasAIHistory",
+        "statusVersion"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinAppStoreOrder": {
+      "type": "object",
+      "properties": {
+        "appAccountToken": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "orderAmountFen": {
+          "type": "integer"
+        },
+        "productId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "appAccountToken",
+        "id",
+        "orderAmountFen",
+        "productId"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinAppStoreRequestInput": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string"
+        },
+        "requestKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "productId",
+        "requestKey"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinBilling": {
+      "type": "object",
+      "properties": {
+        "availableUnits": {
+          "type": "string"
+        },
+        "billingState": {
+          "type": "string"
+        },
+        "cashChargedUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chargedUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "debtIncurredUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generationState": {
+          "type": "string"
+        },
+        "giftChargedUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "requestKey": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        },
+        "settlementReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "terminal": {
+          "type": "boolean"
+        },
+        "totalTokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "availableUnits",
+        "billingState",
+        "cashChargedUnits",
+        "chargedUnits",
+        "debtIncurredUnits",
+        "generationState",
+        "giftChargedUnits",
+        "requestId",
+        "requestKey",
+        "settlementReason",
+        "terminal",
+        "totalTokens"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinCapabilities": {
+      "type": "object",
+      "properties": {
+        "reasoning": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "boolean"
+        },
+        "tools": {
+          "type": "boolean"
+        },
+        "vision": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reasoning",
+        "text",
+        "tools",
+        "vision"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinChannel": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxAmountFen": {
+          "type": "integer"
+        },
+        "minAmountFen": {
+          "type": "integer"
+        },
+        "orderAmountFen": {
+          "type": "integer"
+        },
+        "paymentChannel": {
+          "type": "string"
+        },
+        "productId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "enabled",
+        "paymentChannel"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinDelta": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinGrantBill": {
+      "type": "object",
+      "properties": {
+        "createdAt": {
+          "type": "integer"
+        },
+        "grantReason": {
+          "type": "string"
+        },
+        "grantState": {
+          "type": "string"
+        },
+        "grantedUnits": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "remainingUnits": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "createdAt",
+        "grantReason",
+        "grantState",
+        "grantedUnits",
+        "id",
+        "remainingUnits"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinGrantBills": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AIBuiltinGrantBill"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "nextCursor"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinLimits": {
+      "type": "object",
+      "properties": {
+        "maxImageBytes": {
+          "type": "integer"
+        },
+        "maxImages": {
+          "type": "integer"
+        },
+        "maxOutputTokens": {
+          "type": "integer"
+        },
+        "maxRequestBytes": {
+          "type": "integer"
+        },
+        "maxStreamSeconds": {
+          "type": "integer"
+        },
+        "maxTextBytes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maxImageBytes",
+        "maxImages",
+        "maxOutputTokens",
+        "maxRequestBytes",
+        "maxStreamSeconds",
+        "maxTextBytes"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinLookupRequestInput": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "requestKey": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AIBuiltinModel": {
+      "type": "object",
+      "properties": {
+        "capabilities": {
+          "$ref": "#/$defs/AIBuiltinCapabilities"
+        },
+        "defaultReasoningEffort": {
+          "type": "string"
+        },
+        "modelKey": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "providerKey": {
+          "type": "string"
+        },
+        "reasoningEfforts": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "capabilities",
+        "defaultReasoningEffort",
+        "modelKey",
+        "name",
+        "providerKey",
+        "reasoningEfforts"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinOutputDone": {
+      "type": "object",
+      "properties": {
+        "finishReason": {
+          "type": "string"
+        },
+        "generationState": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "finishReason",
+        "generationState"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinPageRequestInput": {
+      "type": "object",
+      "properties": {
+        "cursor": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AIBuiltinPrepareRequestInput": {
+      "type": "object",
+      "properties": {
+        "agent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIAgentChatRequestInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assetPath": {
+          "type": "string"
+        },
+        "editor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIEditorChatRequestInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "legacyAction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIActionRequestInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "legacyMessage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIMessageRequestInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "memoryMaintain": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIMemoryMaintainRequestInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "memoryTranslate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIMemoryTranslateRequestInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modelKey": {
+          "type": "string"
+        },
+        "providerKey": {
+          "type": "string"
+        },
+        "reasoningEffort": {
+          "type": "string"
+        },
+        "scene": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "modelKey",
+        "providerKey",
+        "scene"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinPrepared": {
+      "type": "object",
+      "properties": {
+        "disclosureVersion": {
+          "type": "string"
+        },
+        "expiresAt": {
+          "type": "integer"
+        },
+        "includesAttachments": {
+          "type": "boolean"
+        },
+        "includesHistory": {
+          "type": "boolean"
+        },
+        "includesTools": {
+          "type": "boolean"
+        },
+        "modelKey": {
+          "type": "string"
+        },
+        "previewImage": {
+          "type": "string"
+        },
+        "previewMemory": {
+          "type": "string"
+        },
+        "previewText": {
+          "type": "string"
+        },
+        "providerKey": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        },
+        "scene": {
+          "type": "string"
+        },
+        "snapshotId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "disclosureVersion",
+        "expiresAt",
+        "includesAttachments",
+        "includesHistory",
+        "includesTools",
+        "modelKey",
+        "previewText",
+        "providerKey",
+        "scene",
+        "snapshotId"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinPrice": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "effectiveAt": {
+          "type": "integer"
+        },
+        "hitPriceUnits": {
+          "type": "string"
+        },
+        "meteringMode": {
+          "type": "string"
+        },
+        "missPriceUnits": {
+          "type": "string"
+        },
+        "modelKey": {
+          "type": "string"
+        },
+        "outputPriceUnits": {
+          "type": "string"
+        },
+        "priceSlot": {
+          "type": "string"
+        },
+        "providerKey": {
+          "type": "string"
+        },
+        "timeZone": {
+          "type": "string"
+        },
+        "tokensPerUnit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "currency",
+        "effectiveAt",
+        "hitPriceUnits",
+        "meteringMode",
+        "missPriceUnits",
+        "modelKey",
+        "outputPriceUnits",
+        "priceSlot",
+        "providerKey",
+        "timeZone",
+        "tokensPerUnit"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinRecharge": {
+      "type": "object",
+      "properties": {
+        "alipayPayDeadlineAt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availableAfterCreditUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "integer"
+        },
+        "creditedUnits": {
+          "type": "string"
+        },
+        "debtRepaidAtCreditUnits": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "orderAmountFen": {
+          "type": "integer"
+        },
+        "orderState": {
+          "type": "string"
+        },
+        "paidAmount": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paidAt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paidCurrency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paymentChannel": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        },
+        "transactionId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "alipayPayDeadlineAt",
+        "availableAfterCreditUnits",
+        "createdAt",
+        "creditedUnits",
+        "debtRepaidAtCreditUnits",
+        "id",
+        "orderAmountFen",
+        "orderState",
+        "paidAmount",
+        "paidAt",
+        "paidCurrency",
+        "paymentChannel",
+        "transactionId"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinRechargeBills": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AIBuiltinRecharge"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "items",
+        "nextCursor"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinRechargeRequestInput": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinRequest": {
+      "type": "object",
+      "properties": {
+        "billingState": {
+          "type": "string"
+        },
+        "cashChargedUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chargedUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "debtIncurredUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "generationState": {
+          "type": "string"
+        },
+        "giftChargedUnits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "requestKey": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        },
+        "settlementReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "terminal": {
+          "type": "boolean"
+        },
+        "totalTokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "billingState",
+        "cashChargedUnits",
+        "chargedUnits",
+        "debtIncurredUnits",
+        "generationState",
+        "giftChargedUnits",
+        "requestId",
+        "requestKey",
+        "settlementReason",
+        "terminal",
+        "totalTokens"
+      ],
+      "additionalProperties": false
+    },
     "AIBuiltinSkillInfo": {
       "type": "object",
       "properties": {
@@ -770,6 +1759,322 @@
         "name",
         "source",
         "version"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinStreamError": {
+      "type": "object",
+      "properties": {
+        "availableUnits": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AIBuiltinStreamFailure": {
+      "type": "object",
+      "properties": {
+        "availableUnits": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AIBuiltinStreamRequestInput": {
+      "type": "object",
+      "properties": {
+        "requestKey": {
+          "type": "string"
+        },
+        "snapshotId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "requestKey",
+        "snapshotId"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinToolDelta": {
+      "type": "object",
+      "properties": {
+        "arguments": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "index"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinUsage": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "integer"
+        },
+        "availableUnits": {
+          "type": "string"
+        },
+        "daily": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AIBuiltinUsageDay"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifetimeChargedUnits": {
+          "type": "string"
+        },
+        "models": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AIBuiltinUsageModel"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "period": {
+          "$ref": "#/$defs/AIBuiltinUsagePeriod"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "retryAfterSeconds": {
+          "type": "integer"
+        },
+        "timeZone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "asOf",
+        "availableUnits",
+        "daily",
+        "lifetimeChargedUnits",
+        "models",
+        "period",
+        "timeZone"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinUsageDay": {
+      "type": "object",
+      "properties": {
+        "cashChargedUnits": {
+          "type": "string"
+        },
+        "chargedUnits": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string"
+        },
+        "debtIncurredUnits": {
+          "type": "string"
+        },
+        "giftChargedUnits": {
+          "type": "string"
+        },
+        "requestCount": {
+          "type": "integer"
+        },
+        "totalTokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cashChargedUnits",
+        "chargedUnits",
+        "day",
+        "debtIncurredUnits",
+        "giftChargedUnits",
+        "requestCount",
+        "totalTokens"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinUsageModel": {
+      "type": "object",
+      "properties": {
+        "daily": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AIBuiltinUsageDay"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modelKey": {
+          "type": "string"
+        },
+        "providerKey": {
+          "type": "string"
+        },
+        "sums": {
+          "$ref": "#/$defs/AIBuiltinUsageTotals"
+        }
+      },
+      "required": [
+        "daily",
+        "modelKey",
+        "providerKey",
+        "sums"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinUsagePeriod": {
+      "type": "object",
+      "properties": {
+        "cashChargedUnits": {
+          "type": "string"
+        },
+        "chargedUnits": {
+          "type": "string"
+        },
+        "debtIncurredUnits": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "giftChargedUnits": {
+          "type": "string"
+        },
+        "requestCount": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "string"
+        },
+        "totalTokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cashChargedUnits",
+        "chargedUnits",
+        "debtIncurredUnits",
+        "from",
+        "giftChargedUnits",
+        "requestCount",
+        "to",
+        "totalTokens"
+      ],
+      "additionalProperties": false
+    },
+    "AIBuiltinUsageRequestInput": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "modelKey": {
+          "type": "string"
+        },
+        "providerKey": {
+          "type": "string"
+        },
+        "range": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AIBuiltinUsageTotals": {
+      "type": "object",
+      "properties": {
+        "cashChargedUnits": {
+          "type": "string"
+        },
+        "chargedUnits": {
+          "type": "string"
+        },
+        "debtIncurredUnits": {
+          "type": "string"
+        },
+        "giftChargedUnits": {
+          "type": "string"
+        },
+        "requestCount": {
+          "type": "integer"
+        },
+        "totalTokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cashChargedUnits",
+        "chargedUnits",
+        "debtIncurredUnits",
+        "giftChargedUnits",
+        "requestCount",
+        "totalTokens"
       ],
       "additionalProperties": false
     },
@@ -984,6 +2289,9 @@
             }
           ]
         },
+        "builtinRequestKey": {
+          "type": "string"
+        },
         "history": {
           "anyOf": [
             {
@@ -1039,6 +2347,9 @@
               "type": "null"
             }
           ]
+        },
+        "snapshotId": {
+          "type": "string"
         },
         "taskID": {
           "anyOf": [
@@ -1620,7 +2931,13 @@
     "AIMemoryMaintainRequestInput": {
       "type": "object",
       "properties": {
+        "builtinRequestKey": {
+          "type": "string"
+        },
         "operationId": {
+          "type": "string"
+        },
+        "snapshotId": {
           "type": "string"
         },
         "sourceIDs": {
@@ -1933,10 +3250,16 @@
     "AIMemoryTranslateRequestInput": {
       "type": "object",
       "properties": {
+        "builtinRequestKey": {
+          "type": "string"
+        },
         "language": {
           "type": "string"
         },
         "memory": {
+          "type": "string"
+        },
+        "snapshotId": {
           "type": "string"
         }
       },
@@ -1949,7 +3272,16 @@
     "AIMessageRequestInput": {
       "type": "object",
       "properties": {
+        "builtinRequestKey": {
+          "type": "string"
+        },
+        "modelId": {
+          "type": "string"
+        },
         "msg": {
+          "type": "string"
+        },
+        "snapshotId": {
           "type": "string"
         }
       },
@@ -1961,7 +3293,13 @@
     "AIModelRequestInput": {
       "type": "object",
       "properties": {
+        "builtinRequestKey": {
+          "type": "string"
+        },
         "model": {
+          "type": "string"
+        },
+        "modelId": {
           "type": "string"
         },
         "provider": {
@@ -1983,6 +3321,9 @@
               "type": "null"
             }
           ]
+        },
+        "snapshotId": {
+          "type": "string"
         }
       },
       "required": [
@@ -2114,6 +3455,27 @@
         "blocks",
         "protocol",
         "version"
+      ],
+      "additionalProperties": false
+    },
+    "AIOCRAssetRequestInput": {
+      "type": "object",
+      "properties": {
+        "builtinRequestKey": {
+          "type": "string"
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "snapshotId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
       ],
       "additionalProperties": false
     },
@@ -2386,6 +3748,18 @@
         "capabilityID",
         "generation",
         "name"
+      ],
+      "additionalProperties": false
+    },
+    "AISSEBuiltinRequest": {
+      "type": "object",
+      "properties": {
+        "requestKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "requestKey"
       ],
       "additionalProperties": false
     },
@@ -3720,6 +5094,19 @@
             }
           ]
         },
+        "sourceNotebookIds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "state": {
           "anyOf": [
             {
@@ -3808,6 +5195,19 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceNotebookIds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             },
             {
               "type": "null"
@@ -6352,6 +7752,9 @@
     "AITitleRequestInput": {
       "type": "object",
       "properties": {
+        "builtinRequestKey": {
+          "type": "string"
+        },
         "language": {
           "anyOf": [
             {
@@ -6381,6 +7784,9 @@
               "type": "null"
             }
           ]
+        },
+        "snapshotId": {
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -55160,6 +56566,16 @@
             }
           ]
         },
+        "builtinDefault": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SettingBuiltinAIDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "capabilityPolicy": {
           "anyOf": [
             {
@@ -55210,6 +56626,7 @@
       },
       "required": [
         "approvalPolicy",
+        "builtinDefault",
         "capabilityPolicy",
         "confirmTimeout",
         "maxCompletionTokens",
@@ -55231,6 +56648,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/SettingApprovalPolicyInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "builtinDefault": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SettingBuiltinAIDefaultInput"
             },
             {
               "type": "null"
@@ -56844,6 +58271,70 @@
       ],
       "additionalProperties": false
     },
+    "SettingBuiltinAIDefault": {
+      "type": "object",
+      "properties": {
+        "cloudRegion": {
+          "type": "integer"
+        },
+        "deviceId": {
+          "type": "string"
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "statusVersion": {
+          "type": "integer"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "workspaceDir": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cloudRegion",
+        "deviceId",
+        "modelId",
+        "statusVersion",
+        "userId",
+        "workspaceDir"
+      ],
+      "additionalProperties": false
+    },
+    "SettingBuiltinAIDefaultInput": {
+      "type": "object",
+      "properties": {
+        "cloudRegion": {
+          "type": "integer"
+        },
+        "deviceId": {
+          "type": "string"
+        },
+        "modelId": {
+          "type": "string"
+        },
+        "statusVersion": {
+          "type": "integer"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "workspaceDir": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cloudRegion",
+        "deviceId",
+        "modelId",
+        "statusVersion",
+        "userId",
+        "workspaceDir"
+      ],
+      "additionalProperties": false
+    },
     "SettingCapabilityApproval": {
       "type": "object",
       "properties": {
@@ -57163,6 +58654,16 @@
     "SettingEditing": {
       "type": "object",
       "properties": {
+        "builtinDefault": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SettingBuiltinAIDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "maxCompletionTokens": {
           "type": "integer"
         },
@@ -57180,6 +58681,7 @@
         }
       },
       "required": [
+        "builtinDefault",
         "maxCompletionTokens",
         "maxHistoryMessages",
         "modelId",
@@ -57191,6 +58693,16 @@
     "SettingEditingInput": {
       "type": "object",
       "properties": {
+        "builtinDefault": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SettingBuiltinAIDefaultInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "maxCompletionTokens": {
           "anyOf": [
             {
@@ -60727,6 +62239,16 @@
     "SettingMemory": {
       "type": "object",
       "properties": {
+        "builtinDefault": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SettingBuiltinAIDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "enabled": {
           "type": "boolean"
         },
@@ -60738,6 +62260,7 @@
         }
       },
       "required": [
+        "builtinDefault",
         "enabled",
         "modelId",
         "reasoningEffort"
@@ -60747,6 +62270,16 @@
     "SettingMemoryInput": {
       "type": "object",
       "properties": {
+        "builtinDefault": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SettingBuiltinAIDefaultInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "enabled": {
           "anyOf": [
             {
@@ -141491,6 +143024,9 @@
           "browser_capability_call": {
             "$ref": "#/$defs/AISSEBrowserCapabilityCall"
           },
+          "builtin_request": {
+            "$ref": "#/$defs/AISSEBuiltinRequest"
+          },
           "confirm": {
             "$ref": "#/$defs/AISSEConfirm"
           },
@@ -143114,8 +144650,998 @@
     },
     {
       "method": "POST",
-      "path": "/api/ai/chatGPT",
-      "handler": "chatGPT",
+      "path": "/api/ai/builtin/authorizeMemory",
+      "handler": "builtinAIAuthorizeMemory",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinStreamRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/authorizeOCR",
+      "handler": "builtinAIAuthorizeOCR",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinStreamRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/cancelRequest",
+      "handler": "builtinAICancelRequest",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinLookupRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinRequest"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinRequest"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/getAccount",
+      "handler": "builtinAIGetAccount",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "none",
+      "request": {
+        "$ref": "#/$defs/EmptyRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinAccount"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinAccount"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/getRecharge",
+      "handler": "builtinAIGetRecharge",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinRechargeRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinRecharge"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinRecharge"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/getRequest",
+      "handler": "builtinAIGetRequest",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinLookupRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinRequest"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinRequest"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/getUsage",
+      "handler": "builtinAIGetUsage",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinUsageRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinUsage"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinUsage"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/listGrantBills",
+      "handler": "builtinAIListGrantBills",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinPageRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinGrantBills"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinGrantBills"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/listRechargeBills",
+      "handler": "builtinAIListRechargeBills",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinPageRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinRechargeBills"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinRechargeBills"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/prepare",
+      "handler": "builtinAIPrepare",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinPrepareRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinPrepared"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinPrepared"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/prepareAppStoreRecharge",
+      "handler": "builtinAIPrepareAppStoreRecharge",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinAppStoreRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIBuiltinAppStoreOrder"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinAppStoreOrder"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/builtin/stream",
+      "handler": "builtinAIStream",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIBuiltinStreamRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/AIBuiltinStreamFailure"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "output": "sse",
+      "sse": {
+        "events": {
+          "accepted": {
+            "$ref": "#/$defs/AIBuiltinAccepted"
+          },
+          "billing": {
+            "$ref": "#/$defs/AIBuiltinBilling"
+          },
+          "content": {
+            "$ref": "#/$defs/AIBuiltinDelta"
+          },
+          "error": {
+            "$ref": "#/$defs/AIBuiltinStreamError"
+          },
+          "output_done": {
+            "$ref": "#/$defs/AIBuiltinOutputDone"
+          },
+          "reasoning": {
+            "$ref": "#/$defs/AIBuiltinDelta"
+          },
+          "tool_call_delta": {
+            "$ref": "#/$defs/AIBuiltinToolDelta"
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/chat",
+      "handler": "aiChat",
       "authorization": [
         "authenticated",
         "admin"
@@ -143193,8 +145719,8 @@
     },
     {
       "method": "POST",
-      "path": "/api/ai/chatGPTWithAction",
-      "handler": "chatGPTWithAction",
+      "path": "/api/ai/chatWithAction",
+      "handler": "aiChatWithAction",
       "authorization": [
         "authenticated",
         "admin"
@@ -145724,7 +148250,7 @@
       ],
       "body": "json",
       "request": {
-        "$ref": "#/$defs/AssetPathRequestInput"
+        "$ref": "#/$defs/AIOCRAssetRequestInput"
       },
       "response": {
         "anyOf": [

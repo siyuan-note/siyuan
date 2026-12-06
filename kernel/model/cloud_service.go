@@ -392,6 +392,10 @@ func GetCloudUser(token string, cached bool) (*conf.User, error) {
 func RefreshUser(token string) (ret *conf.User, err error) {
 	release := lockAssetSourceChange()
 	defer release()
+	if user := Conf.GetUser(); token != "" && (user == nil || user.UserToken != token) {
+		finish := beginBuiltinAICloudAuthChange()
+		defer finish()
+	}
 	previousUserID := ""
 	if previousUser := Conf.GetUser(); nil != previousUser {
 		previousUserID = previousUser.UserId
@@ -825,6 +829,8 @@ func CheckActivationcode(code string) (retCode int, msg string) {
 func Login(userName, password, captcha string, cloudRegion int) (data *apicontract.AccountLoginData, code int, msg string) {
 	release := lockAssetSourceChange()
 	defer release()
+	finish := beginBuiltinAICloudAuthChange()
+	defer finish()
 	previousCloudRegion := util.CurrentCloudRegion
 	if Conf.Sync.Load().Provider == conf.ProviderSiYuan && previousCloudRegion != cloudRegion {
 		if err := requireCompleteAssetDownloads(); err != nil {

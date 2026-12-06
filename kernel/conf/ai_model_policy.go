@@ -11,6 +11,7 @@ import (
 )
 
 const distributionDeepSeekID = "siyuan-deepseek-flash"
+const builtinDeepSeekModelID = "builtin:deepseek/" + util.DeepSeekModel
 
 // EffectiveAI 将渠道允许的模型和能力投影到运行时，工作区的完整配置用于持久化。
 func (ai *AI) EffectiveAI(policy util.AIModelPolicy) *AI {
@@ -21,6 +22,16 @@ func (ai *AI) EffectiveAI(policy util.AIModelPolicy) *AI {
 	if policy == util.AIModelsDeepSeek {
 		key := ""
 		if ai != nil {
+			if ai.Agent != nil {
+				effective.Agent.BuiltinDefault = normalizeBuiltinAIDefault(ai.Agent.BuiltinDefault)
+			}
+			if ai.Editing != nil {
+				effective.Editing.BuiltinDefault = normalizeBuiltinAIDefault(ai.Editing.BuiltinDefault)
+			}
+			if ai.Memory != nil && ai.Memory.ModelID == builtinDeepSeekModelID {
+				memory := *ai.Memory
+				effective.Memory = &memory
+			}
 			for _, provider := range ai.Providers {
 				if isDistributionDeepSeek(provider) {
 					key = provider.APIKey
@@ -43,6 +54,32 @@ func (ai *AI) WithDistributionDeepSeekKey(request *AI) (*AI, error) {
 		ai = NewAI()
 	}
 	next := *ai
+	if next.Agent == nil {
+		next.Agent = defaultAgent()
+	} else {
+		agent := *ai.Agent
+		next.Agent = &agent
+	}
+	if next.Editing == nil {
+		next.Editing = defaultEditing()
+	} else {
+		editing := *ai.Editing
+		next.Editing = &editing
+	}
+	if request.Agent != nil {
+		next.Agent.BuiltinDefault = normalizeBuiltinAIDefault(request.Agent.BuiltinDefault)
+	}
+	if request.Editing != nil {
+		next.Editing.BuiltinDefault = normalizeBuiltinAIDefault(request.Editing.BuiltinDefault)
+	}
+	if request.Memory != nil && request.Memory.ModelID == builtinDeepSeekModelID {
+		memory := *request.Memory
+		memory.Normalize()
+		next.Memory = &memory
+	} else if request.Memory != nil && request.Memory.ModelID == "" && ai.Memory != nil &&
+		ai.Memory.ModelID == builtinDeepSeekModelID {
+		next.Memory = defaultMemory()
+	}
 	next.Providers = make([]*Provider, 0, len(ai.Providers)+1)
 	for _, provider := range ai.Providers {
 		if provider == nil || provider.ID != distributionDeepSeekID {

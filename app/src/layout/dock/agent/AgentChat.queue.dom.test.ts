@@ -40,14 +40,15 @@ const browserCases = async (sources: Record<string, string>) => {
             let running = true;
             let local = true;
             let resumed = false;
+            const controller = new AbortController();
             Object.assign(chat, {
                 host: {mobile}, sessionId: "first", queueElement,
                 queuedMessages: new queueModule.exports.AgentMessageQueue(),
                 composerHost: document.createElement("div"), sendBtn: document.createElement("button"),
                 imageUploadButton: document.createElement("button"),
                 composer: {isUploading: () => false}, hasComposerInput: () => true,
-                modelOptions: [{id: "model"}], isCurrentSessionRunning: () => running,
-                sessionRuns: {get: () => local ? {} : undefined},
+                modelOptions: [{id: "model"}], selectedModel: "model", isCurrentSessionRunning: () => running,
+                sessionRuns: {get: () => local ? {controller} : undefined},
                 sendQueuedMessage: (resume: boolean) => { resumed = resume; },
             });
             for (let index = 0; index < 20; index++) {
@@ -69,6 +70,9 @@ const browserCases = async (sources: Record<string, string>) => {
             check.equal(queueElement.children[1], firstRow);
             (firstRow.querySelector("button") as HTMLButtonElement).click();
             check.equal(chat.queuedMessages.get("first").length, 19);
+            controller.abort();
+            chat.updateSendButtonState();
+            check.equal(chat.sendBtn.disabled, true);
             local = false;
             chat.updateSendButtonState();
             check.equal(chat.sendBtn.disabled, true);

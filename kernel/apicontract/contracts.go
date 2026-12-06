@@ -187,6 +187,42 @@ var (
 	UpdatePinnedDocs = define[UpdatePinnedDocsRequest, Null]("updatePinnedDocs", "/api/filetree/updatePinnedDocs", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 )
 
+// 读取当前链滴账号状态。未开通视为 0；仅正常账号返回模型目录、价目、充值渠道与余额。金额单位为人民币 10⁻⁸ 元的十进制整数字符串。
+var AIBuiltinGetAccount = define[EmptyRequest, AIBuiltinAccount]("builtinAIGetAccount", "/api/ai/builtin/getAccount", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 读取北京时间内的已结算日用量。range 缺省为 month；custom 包含首尾日期。全部用量未知时 totalTokens 为 null。
+var AIBuiltinGetUsage = define[AIBuiltinUsageRequest, AIBuiltinUsage]("builtinAIGetUsage", "/api/ai/builtin/getUsage", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 读取当前账号的充值原单。渠道实付按主币单位返回，入账后余额保存原入账时点。
+var AIBuiltinGetRecharge = define[AIBuiltinRechargeRequest, AIBuiltinRecharge]("builtinAIGetRecharge", "/api/ai/builtin/getRecharge", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 按创建时间倒序读取当前账号的充值原单，limit 默认为 20，最多 50。nextCursor 为 null 表示最后一页。
+var AIBuiltinListRechargeBills = define[AIBuiltinPageRequest, AIBuiltinRechargeBills]("builtinAIListRechargeBills", "/api/ai/builtin/listRechargeBills", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 按创建时间倒序读取当前账号的赠额账单，limit 默认为 20，最多 50。
+var AIBuiltinListGrantBills = define[AIBuiltinPageRequest, AIBuiltinGrantBills]("builtinAIListGrantBills", "/api/ai/builtin/listGrantBills", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 原生 iOS 取当前链滴账号的苹果消耗包原单和 appAccountToken。同一 requestKey 与同一商品返回原单。
+var AIBuiltinPrepareAppStore = define[AIBuiltinAppStoreRequest, AIBuiltinAppStoreOrder]("builtinAIPrepareAppStoreRecharge", "/api/ai/builtin/prepareAppStoreRecharge", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 预览一次明确选用的内置 AI 操作。快照限当前账号、工作空间、操作和内容，五分钟过期；预览不向模型发送。
+var AIBuiltinPrepare = define[AIBuiltinPrepareRequest, AIBuiltinPrepared]("builtinAIPrepare", "/api/ai/builtin/prepare", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 同意发送后提交准备快照与稳定请求键。收到 accepted 后继续读取输出和 billing；断线使用原键查询。
+var AIBuiltinStream = define[AIBuiltinStreamRequest, AIBuiltinStreamFailure]("builtinAIStream", "/api/ai/builtin/stream", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, aiBuiltinStreamOptions(), "POST")
+
+// 确认当前账号、工作空间和思考级别的自动图片识别范围。仅授权，不读取图片或发起模型请求。
+var AIBuiltinAuthorizeOCR = define[AIBuiltinStreamRequest, Null]("builtinAIAuthorizeOCR", "/api/ai/builtin/authorizeOCR", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
+// 确认当前账号、工作空间和思考级别的自动记忆范围。仅保存授权，不发送对话或记忆。
+var AIBuiltinAuthorizeMemory = define[AIBuiltinStreamRequest, Null]("builtinAIAuthorizeMemory", "/api/ai/builtin/authorizeMemory", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
+// 按请求 ID 或稳定键读取当前账号的单次调用状态。尚待结算的消费与未知用量返回 null。
+var AIBuiltinGetRequest = define[AIBuiltinLookupRequest, AIBuiltinRequest]("builtinAIGetRequest", "/api/ai/builtin/getRequest", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
+// 取消当前账号按 ID 或稳定键指定的一次调用。原键重放读取同一终态。
+var AIBuiltinCancelRequest = define[AIBuiltinLookupRequest, AIBuiltinRequest]("builtinAICancelRequest", "/api/ai/builtin/cancelRequest", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
+
 func define[Request, Data any](name, path string, authorization Authorization, body BodyMode, response ResponseOptions, methods ...string) Endpoint[Request, Data] {
 	d := Definition{Name: name, Path: path, Methods: methods, Authorization: authorization, Body: body,
 		Request: reflect.TypeFor[Request](), Data: reflect.TypeFor[Data](),
@@ -1472,7 +1508,8 @@ var AssetOCR = define[AssetOCRRequest, AssetOCRData]("ocr", "/api/asset/ocr", Au
 // 请求上限为两分钟，提供商配置的更短超时仍生效；模型不支持图片时返回错误，不降级为纯文本请求。
 // 成功将完整文本（含换行和空白，图片无文字时可为空）保存到现有 OCR 存储并更新索引。
 // 失败、取消、拒绝或截断时保留已有文本；不返回虚构的坐标和置信度。
-var AIOCR = define[AssetPathRequest, AssetTextData]("aiOCR", "/api/ai/ocr", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+// 保留原 OCR 请求。按量计费 OCR 需要当前图片预览的授权快照和稳定请求键。
+var AIOCR = define[AIOCRAssetRequest, AssetTextData]("aiOCR", "/api/ai/ocr", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 var GetOCRConfig = define[EmptyRequest, OCRConfigData]("getOCRConfig", "/api/asset/getOCRConfig", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 var SetOCRConfig = define[SettingOCR, SettingOCR]("setOCRConfig", "/api/asset/setOCRConfig", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "ocr", Merge: true}}, "POST")
@@ -1856,16 +1893,20 @@ var SetAttributeViewBlockAttr = define[SetAttributeViewBlockAttrRequest, AVValue
 var BatchSetAttributeViewBlockAttrs = define[BatchSetAttributeViewBlockAttrsRequest, Null]("batchSetAttributeViewBlockAttrs", "/api/av/batchSetAttributeViewBlockAttrs", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var GetAttributeViewRowSort = define[GetAttributeViewRowSortRequest, AVRowSortPreview]("getAttributeViewRowSort", "/api/av/getAttributeViewRowSort", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-var AIChatGPT = define[AIMessageRequest, string]("chatGPT", "/api/ai/chatGPT", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+// AIChat 使用已配置的编辑模型处理文本。明确选择内置模型时需要提交对应的材料授权快照和请求键。
+var AIChat = define[AIMessageRequest, string]("aiChat", "/api/ai/chat", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
 
-// AIChatGPTWithAction 使用已配置的编辑模型处理指定内容块和操作。省略 background 或传 false 时，
+// AIChatWithAction 使用已配置的编辑模型处理指定内容块和操作。省略 background 或传 false 时，
 // 进度遮罩在所有前台 AI 请求结束后关闭。传 true 时不显示全局进度和提示，取材范围和响应格式一致。
-var AIChatGPTWithAction = define[AIActionRequest, string]("chatGPTWithAction", "/api/ai/chatGPTWithAction", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+// 明确选择内置模型时需要提交对应的材料授权快照和请求键。
+var AIChatWithAction = define[AIActionRequest, string]("aiChatWithAction", "/api/ai/chatWithAction", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+
 var AIListEditorActions = define[EmptyRequest, []*AIEditorAction]("lsAIEditorActions", "/api/ai/editor/lsActions", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 var AISaveEditorAction = define[AIEditorActionSaveRequest, *AIEditorAction]("saveAIEditorAction", "/api/ai/editor/saveAction", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var AIRemoveEditorAction = define[AIEditorActionIDRequest, Null]("removeAIEditorAction", "/api/ai/editor/removeAction", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // 按提供商协议验证实际生成能力，模型清单命中本身不代表测试通过。
+// 明确选择内置模型并提交检测快照时，使用原键发送固定的极简提示词，等待该笔结算。
 // gemini-interactions 使用原生端点、store=false 和有限输出预算，必须收到已校验的流式终止事件。
 // 测试允许无上游错误且不含工具调用的 incomplete 响应，避免思考耗尽测试预算导致误判；正常生成仍报错。
 var AITestModel = define[AIModelRequest, AIModelTestData]("testModel", "/api/ai/testModel", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")

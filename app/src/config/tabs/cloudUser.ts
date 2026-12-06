@@ -9,17 +9,22 @@ interface ICloudUserRefreshAction {
 let cloudLoginUserName = "";
 let cloudUserSession = 0;
 
+export const CLOUD_USER_CHANGED_EVENT = "siyuan-cloud-user-changed";
 export const getCloudLoginUserName = () => cloudLoginUserName;
 export const getCloudUserSession = () => cloudUserSession;
 
 export const setCloudUser = (user: TCloudUser | null, userName = "") => {
     // 重复的响应和推送保持登录状态，新增登录或切换账号时报告状态变化。
     const loggedIn = Boolean(user && (!window.siyuan.user || window.siyuan.user.userId !== user.userId));
-    if (window.siyuan.user?.userId !== user?.userId) {
+    const changed = window.siyuan.user?.userId !== user?.userId;
+    if (changed) {
         cloudUserSession++;
     }
     window.siyuan.user = user;
     cloudLoginUserName = user ? "" : userName;
+    if (changed) {
+        window.dispatchEvent?.(new Event(CLOUD_USER_CHANGED_EVENT));
+    }
     return loggedIn;
 };
 

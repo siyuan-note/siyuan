@@ -487,9 +487,11 @@ var exportConf = contractHandler(apicontract.SystemExportConf, func(c *gin.Conte
 		}
 		clonedConf.Appearance.Load().GlobalFontFamilies = fonts
 	}
-	if clonedConf.AI.Load() != nil {
-		clonedConf.AI.Load().ClearChatGPTAccountIDs()
+	if ai := clonedConf.AI.Load(); ai != nil {
+		ai.ClearChatGPTAccountIDs()
+		preserveLocalBuiltinAIChoices(ai, nil)
 	}
+	preserveLocalBuiltinOCRChoice(clonedConf.OCR.Load(), nil)
 	if nil != clonedConf.Editor.Load() {
 		clonedConf.Editor.Load().Emoji = []string{}
 		fonts := make([]*conf.EditorFont, 0, len(clonedConf.Editor.Load().FontFamilies))
@@ -643,9 +645,11 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 		return
 	}
 	model.NormalizeAppConf(importedConf)
+	preserveLocalBuiltinAIChoices(importedConf.AI.Load(), model.Conf.AI.Load())
 	if current := model.Conf.System.Load(); current != nil {
 		system := importedConf.System.Load()
 		system.CopyLocalPathsFrom(current)
+		system.ID = current.ID
 		system.UpdateChannel = current.UpdateChannel
 		system.NetworkProxy = current.NetworkProxy
 	}
@@ -671,7 +675,9 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 		model.Conf.Appearance.Store(appearance)
 	}
 	if importOCR {
-		model.Conf.OCR.Store(importedConf.OCR.Load())
+		ocr := importedConf.OCR.Load()
+		preserveLocalBuiltinOCRChoice(ocr, model.Conf.OCR.Load())
+		model.Conf.OCR.Store(ocr)
 	}
 	if importSnippet {
 		model.Conf.Snippet.Store(importedConf.Snippet.Load())
@@ -697,6 +703,45 @@ var importConf = contractHandler(apicontract.SystemImportConf, func(c *gin.Conte
 	logging.LogInfof("imported conf")
 	return
 }, limitConfigUpload[apicontract.Null])
+
+// preserveLocalBuiltinAIChoices 使付费模型选择仅留在原工作空间；导出时不提供本地配置。
+func preserveLocalBuiltinAIChoices(next, local *conf.AI) {
+	if next.Agent != nil {
+		next.Agent.BuiltinDefault = nil
+		if local != nil && local.Agent != nil {
+			next.Agent.BuiltinDefault = local.Agent.BuiltinDefault
+		}
+	}
+	if next.Editing != nil {
+		next.Editing.BuiltinDefault = nil
+		if local != nil && local.Editing != nil {
+			next.Editing.BuiltinDefault = local.Editing.BuiltinDefault
+		}
+	}
+	if local != nil && local.Memory != nil && local.Memory.ModelID == model.BuiltinAIModelID {
+		memory := *local.Memory
+		next.Memory = &memory
+	} else if next.Memory != nil && next.Memory.ModelID == model.BuiltinAIModelID {
+		next.Memory.ModelID = ""
+		next.Memory.ReasoningEffort = ""
+		next.Memory.Enabled = false
+		next.Memory.BuiltinDefault = nil
+	}
+}
+
+func preserveLocalBuiltinOCRChoice(next, local *conf.OCR) {
+	if next == nil {
+		return
+	}
+	if local != nil && local.Provider == "ai" && local.AIModelID == model.BuiltinAIModelID {
+		next.Provider, next.AIModelID, next.ReasoningEffort, next.Auto = local.Provider, local.AIModelID, local.ReasoningEffort, local.Auto
+	} else if next.AIModelID == model.BuiltinAIModelID {
+		next.AIModelID, next.ReasoningEffort = "", ""
+		if next.Provider == "ai" {
+			next.Provider, next.Auto = conf.NewOCR().Provider, false
+		}
+	}
+}
 
 func preserveImportedAISecrets(imported, current *conf.AI) {
 	if imported == nil || current == nil {

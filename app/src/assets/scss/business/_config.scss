@@ -1978,3 +1978,77 @@
   object-fit: contain;
   margin: 8px 0;
 }
+.config-ai-wallet {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+
+  &__card {
+    margin-bottom: 8px;
+    padding: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__heading {
+    > button {
+      margin-inline-start: auto;
+    }
+  }
+
+  &__metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+    gap: 8px;
+  }
+
+  &__metric {
+    display: grid;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__list {
+    display: grid;
+    gap: 12px;
+    margin: 8px 0;
+  }
+
+  &__table {
+    overflow-x: auto;
+
+    table {
+      width: 100%;
+      text-align: start;
+    }
+
+    th,
+    td {
+      padding: 4px;
+    }
+
+    meter {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__preview {
+    max-height: 35dvh;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__preview-image {
+    display: block;
+    max-width: 100%;
+    max-height: 35dvh;
+    object-fit: contain;
+  }
+}

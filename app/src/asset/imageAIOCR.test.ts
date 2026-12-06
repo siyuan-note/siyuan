@@ -45,3 +45,48 @@ test("AI OCR prevents duplicate requests, refreshes saved results, and recovers 
     assert.deepEqual(hidden, ["progress-id", "progress-id", "progress-id"]);
     assert.ok(messages.includes("Network failure"));
 });
+
+test("paid OCR sends the original path only after approval and discards an old account's approval", async () => {
+    const source = transpileModule(readFileSync("src/asset/imageAIOCR.ts", "utf8")
+        .replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, ""), {
+        compilerOptions: {target: ScriptTarget.ES2022},
+    }).outputText;
+    const path = "assets/screenshot.png";
+    const model = "builtin:deepseek/deepseek-flash";
+    class BuiltinAISendCancelled extends Error {}
+    let currentSession = "0:first:1";
+    let accept: (value: {snapshotId: string; builtinRequestKey: string}) => void;
+    const sent: {url: string; body: unknown}[] = [];
+    const saved: string[] = [];
+    const run = new Function("window", "fetchSyncPost", "showMessage", "hideMessage", "genUUID",
+        "invalidateImageOCRStatus", "openImageOCR", "getBuiltinAISession", "prepareBuiltinAISend",
+        "trackBuiltinAIRequest", "lookupBuiltinAIRequest", "refreshBuiltinAIAccount", "BuiltinAISendCancelled",
+        source + "\nreturn reImageAIOCR;")(
+        {siyuan: {languages: {loading: "Loading"}}},
+        async (url: string, body: unknown) => { sent.push({url, body}); return {code: 0}; },
+        () => {}, () => {}, () => "progress-id", () => {}, () => {},
+        () => currentSession,
+        (scene: string, modelId: string, body: {assetPath: string}) => {
+            assert.equal(scene, "ocr");
+            assert.equal(modelId, model);
+            assert.deepEqual(body, {assetPath: path});
+            return new Promise(resolve => { accept = resolve; });
+        },
+        (key: string) => { saved.push(key); },
+        async () => {}, () => {}, BuiltinAISendCancelled,
+    );
+    const stale = run(path, model);
+    assert.equal(sent.length, 0);
+    currentSession = "0:other:2";
+    accept({snapshotId: "old-snapshot", builtinRequestKey: "old-key"});
+    await stale;
+    assert.deepEqual(saved, []);
+    assert.deepEqual(sent, []);
+    const approved = run(path, model);
+    assert.equal(sent.length, 0);
+    await run(path, model);
+    accept({snapshotId: "snapshot", builtinRequestKey: "key"});
+    await approved;
+    assert.deepEqual(saved, ["key"]);
+    assert.deepEqual(sent, [{url: "/api/ai/ocr", body: {path, modelId: model, snapshotId: "snapshot", builtinRequestKey: "key"}}]);
+});

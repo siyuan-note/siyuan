@@ -29,11 +29,23 @@ func TestAIModelPolicyPreservesWorkspaceProviders(t *testing.T) {
 		t.Fatal("restricted configuration resolved an existing model")
 	}
 	view.Providers[0].APIKey = " preview-key "
+	view.Agent.BuiltinDefault = &BuiltinAIDefault{
+		ModelID: "builtin:deepseek/" + util.DeepSeekModel, UserID: "user", WorkspaceDir: "/workspace", DeviceID: "device", StatusVersion: 1,
+	}
 	updated, err := workspace.WithDistributionDeepSeekKey(view)
 	if err != nil {
 		t.Fatal(err)
 	}
 	restricted := updated.EffectiveAI(util.AIModelsDeepSeek)
+	if restricted.Agent.BuiltinDefault == nil || restricted.Agent.BuiltinDefault != updated.Agent.BuiltinDefault ||
+		workspace.Agent.BuiltinDefault != nil {
+		t.Fatal("saving managed defaults changed the original snapshot or failed to project the new choice")
+	}
+	restricted.Agent.BuiltinDefault = nil
+	cleared, err := updated.WithDistributionDeepSeekKey(restricted)
+	if err != nil || cleared.Agent.BuiltinDefault != nil || updated.Agent.BuiltinDefault == nil {
+		t.Fatal("clearing a managed default did not preserve the previous snapshot")
+	}
 	for _, lookup := range []func() (*Provider, *Model){restricted.GetAgentModel, restricted.GetEditingModel} {
 		provider, model := lookup()
 		if provider == nil || model == nil || provider.APIKey != "preview-key" ||

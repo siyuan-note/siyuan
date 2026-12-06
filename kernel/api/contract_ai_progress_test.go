@@ -35,9 +35,9 @@ func TestAPIContractAIActionBackgroundCompatibility(t *testing.T) {
 		{`,"background":true`, true},
 	} {
 		body := strings.NewReader(`{"ids":[],"action":"summarize"` + testCase.field + `}`)
-		request, err := apicontract.AIChatGPTWithAction.Decode(body)
+		request, err := apicontract.AIChatWithAction.Decode(body)
 		if err != nil || request.Background != testCase.want || request.IDs == nil || request.Action != "summarize" {
-			t.Errorf("AI action request with %q decoded as %+v (%v)", testCase.field, request, err)
+			t.Errorf("chatWithAction with %q decoded as %+v (%v)", testCase.field, request, err)
 		}
 	}
 }
@@ -139,8 +139,8 @@ func TestAPIContractAIActionProgress(t *testing.T) {
 	}
 
 	engine := gin.New()
-	const route = "/api/ai/chatGPTWithAction"
-	engine.POST(route, chatGPTWithAction)
+	const route = "/api/ai/chatWithAction"
+	engine.POST(route, aiChatWithAction)
 	var requests sync.WaitGroup
 	defer func() {
 		releaseAlpha()

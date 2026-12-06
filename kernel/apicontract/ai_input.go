@@ -51,6 +51,23 @@ func aiJSONDecoder[Request, Data any](endpoint *Endpoint[Request, Data], bind fu
 	}
 }
 
+func aiChatFields(fields fileTreeFields) (value AIMessageRequest, err error) {
+	if value.Msg, err = aiLegacyString(fields, "msg", true, true); err != nil {
+		return
+	}
+	value.AIBuiltinSelection, err = fileTreeBind[AIBuiltinSelection](fields)
+	return
+}
+
+func aiChatActionFields(fields fileTreeFields) (AIActionRequest, error) {
+	// background 在旧请求中是未知字段，兼容非布尔值。
+	background := bytes.Equal(bytes.TrimSpace(fields["background"]), []byte("true"))
+	delete(fields, "background")
+	value, err := fileTreeBind[AIActionRequest](fields)
+	value.Background = background
+	return value, err
+}
+
 func aiProviderFields(fields fileTreeFields) AIProviderRequest {
 	request := AIProviderRequest{}
 	_ = json.Unmarshal(fields["provider"], &request.Provider)
@@ -107,18 +124,8 @@ func init() {
 	aiStructDecoder(&AISaveSkill, "skillSaveReq")
 	aiStructDecoder(&AIRemoveSkill, "skillRemoveReq")
 	aiStructDecoder(&AIRenameSkill, "skillRenameReq")
-	aiJSONDecoder(&AIChatGPT, func(fields fileTreeFields) (value AIMessageRequest, err error) {
-		value.Msg, err = aiLegacyString(fields, "msg", true, true)
-		return
-	})
-	aiJSONDecoder(&AIChatGPTWithAction, func(fields fileTreeFields) (AIActionRequest, error) {
-		// background 在旧请求中是未知字段，兼容非布尔值。
-		background := bytes.Equal(bytes.TrimSpace(fields["background"]), []byte("true"))
-		delete(fields, "background")
-		value, err := fileTreeBind[AIActionRequest](fields)
-		value.Background = background
-		return value, err
-	})
+	aiJSONDecoder(&AIChat, aiChatFields)
+	aiJSONDecoder(&AIChatWithAction, aiChatActionFields)
 	aiJSONDecoder(&AISaveEditorAction, func(fields fileTreeFields) (value AIEditorActionSaveRequest, err error) {
 		if value.ID, err = aiLegacyString(fields, "id", false, false); err != nil {
 			return
@@ -151,6 +158,10 @@ func init() {
 		if err == nil {
 			value.Model = model
 			value.AIProviderRequest = aiProviderFields(fields)
+			// 保留旧调用忽略扩展字段的行为。内置模式仍需有效的模型标识、快照和原请求键。
+			_ = json.Unmarshal(fields["modelId"], &value.ModelID)
+			_ = json.Unmarshal(fields["snapshotId"], &value.BuiltinSnapshotID)
+			_ = json.Unmarshal(fields["builtinRequestKey"], &value.BuiltinRequestKey)
 		}
 		return
 	}

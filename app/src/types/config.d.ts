@@ -146,6 +146,8 @@ declare namespace Config {
         enabled: boolean;
         modelId: string;
         reasoningEffort: string;
+        /** 按量付费模型与当前账号的显式选择，后台处理单独授权。 */
+        builtinDefault?: IBuiltinAIDefault;
     }
 
     /** 网页服务独立于对话模型；省略配置时搜索使用 Exa、抓取使用直接请求。 */
@@ -167,6 +169,8 @@ declare namespace Config {
         /** 流式输出渲染 Markdown，默认关闭，重置普通设置时随 AI 配置保留 */
         streamingMarkdown: boolean;
         modelId: string;
+        /** 本地付费模型默认选择，发送前仍须授权。 */
+        builtinDefault?: IBuiltinAIDefault;
         sessionTimeout: number;
         streamIdleTimeout: number;
         /** 确认等待秒数；负数回退 600，0 保留无限等待语义 */
@@ -202,10 +206,21 @@ declare namespace Config {
      */
     export interface IEditing {
         modelId: string;
+        /** 本地付费模型默认选择，发送前仍须授权。 */
+        builtinDefault?: IBuiltinAIDefault;
         reasoningEffort: string;
         maxHistoryMessages: number;
         temperature: number;
         maxCompletionTokens: number;
+    }
+
+    export interface IBuiltinAIDefault {
+        modelId: string;
+        userId: string;
+        cloudRegion: number;
+        workspaceDir: string;
+        deviceId: string;
+        statusVersion: number;
     }
 
     export interface IImageGeneration {

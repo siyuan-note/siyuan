@@ -68,7 +68,7 @@ func testNativeProviderContract(t *testing.T, baseURL, protocol string) {
 	model.Conf.AI.Load().Editing.ModelID = "model"
 	engine := gin.New()
 	engine.POST("/api/ai/editor/chat", aiEditorChat)
-	engine.POST("/api/ai/chatGPT", chatGPT)
+	engine.POST("/api/ai/chat", aiChat)
 	engine.POST("/api/ai/listModels", listModels)
 	engine.POST("/api/ai/testModel", testModel)
 	bundle, err := apicontract.BuildBundle()
@@ -82,7 +82,7 @@ func testNativeProviderContract(t *testing.T, baseURL, protocol string) {
 	}{
 		{"/api/ai/listModels", map[string]any{"provider": "provider"}, `"test"`},
 		{"/api/ai/testModel", map[string]any{"providerConfig": provider, "model": "test"}, `"matched":true`},
-		{"/api/ai/chatGPT", map[string]any{"msg": "hello"}, "answer"},
+		{"/api/ai/chat", map[string]any{"msg": "hello"}, "answer"},
 		{"/api/ai/editor/chat", map[string]any{"taskID": "task", "input": "hello"}, "event:done"},
 	} {
 		t.Run(tc.path, func(t *testing.T) {

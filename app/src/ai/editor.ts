@@ -28,6 +28,12 @@ import {toggleMenu} from "../menus/menuToggle";
 import {Menu} from "../plugin/Menu";
 import {getReasoningEffortOptions, type ReasoningEffort} from "./reasoningEffort";
 import {rangeMarkdown} from "./selectionMarkdown";
+import {BuiltinAISendCancelled, prepareBuiltinAISend} from "./builtinDisclosure";
+import {getBuiltinAIDefault, getBuiltinAISelectionScope, getConfiguredBuiltinAIDefault, isBuiltinAIModelID} from "./builtinSelection";
+import {getBuiltinAIAccount, getBuiltinAISession, refreshBuiltinAIAccount} from "./builtinAccount";
+import {cancelBuiltinAIRequest, getPendingBuiltinAIRequests, lookupBuiltinAIRequest, trackBuiltinAIRequest} from "./builtinPending";
+import {CLOUD_USER_CHANGED_EVENT} from "../config/tabs/cloudUser";
+import {showBuiltinAIInsufficientFunds} from "../config/tabs/ai/builtinAIWallet";
 
 type TAIEditorSourceKind = "selection" | "blocks" | "writing";
 type TAIEditorTaskStatus = "streaming" | "done" | "stopped" | "error";
@@ -82,11 +88,17 @@ interface IAIEditorTask {
     historySnapshot: IAIEditorMessage[];
     historyCommitted: boolean;
     renderFrame?: number;
+    builtinRequestKey?: string;
+    builtinSession?: string;
+    builtinSelectionScope?: string;
+    pendingBuiltinDefaultSession?: string;
+    updateModel?: () => void;
     updatePosition: () => void;
 }
 
 interface IAIEditorState {
     task?: IAIEditorTask;
+    stopping?: IAIEditorTask;
     history: IAIEditorMessage[];
 }
 
@@ -474,7 +486,7 @@ const finishTask = (task: IAIEditorTask) => {
     task.updatePosition();
 };
 
-const stopTask = (task: IAIEditorTask) => {
+const abortTask = (task: IAIEditorTask) => {
     if (task.status !== "streaming") {
         return;
     }
@@ -485,6 +497,25 @@ const stopTask = (task: IAIEditorTask) => {
     task.actionsElement.classList.remove("fn__none");
     renderTaskPreview(task, true);
     updateTaskActions(task);
+};
+
+const stopTask = async (task: IAIEditorTask) => {
+    const state = getState(task.protyle);
+    if (task.status !== "streaming" || state.stopping) return;
+    const {abortController, builtinRequestKey, builtinSession} = task;
+    if (!builtinRequestKey || !builtinSession || builtinSession !== getBuiltinAISession()) {
+        abortTask(task);
+        return;
+    }
+    state.stopping = task;
+    task.stopButton.disabled = true;
+    try {
+        await cancelBuiltinAIRequest(builtinRequestKey, builtinSession);
+    } finally {
+        if (state.stopping === task) state.stopping = undefined;
+        if (task.abortController === abortController && !abortController.signal.aborted) abortTask(task);
+        task.stopButton.disabled = false;
+    }
 };
 
 const handleTaskEvent = (task: IAIEditorTask, event: TAIEditorSSEEvent) => {
@@ -506,6 +537,9 @@ const handleTaskEvent = (task: IAIEditorTask, event: TAIEditorSSEEvent) => {
     } else if (event.type === "truncated") {
         task.notice = event.message;
     } else if (event.type === "error") {
+        if (task.builtinRequestKey && event.message === "INSUFFICIENT_FUNDS") {
+            void showBuiltinAIInsufficientFunds();
+        }
         task.status = "error";
         finishTaskReasoning(task);
         task.notice = event.message;
@@ -528,11 +562,67 @@ const buildEditorAction = (source: IAIEditorSource) => {
     return "Read-only source context (use for orientation; edit only the input):\n" + context + "\n\n" + template;
 };
 
-const startTaskStream = (task: IAIEditorTask) => {
+const startTaskStream = async (task: IAIEditorTask) => {
+    if (getState(task.protyle).stopping) return;
     const abortController = new AbortController();
     task.abortController = abortController;
-    task.status = "streaming";
     const action = buildEditorAction(task.source);
+    const request = {
+        taskID: task.id,
+        ids: task.source.ids,
+        input: task.source.input,
+        action,
+        history: task.source.kind === "writing" ? task.historySnapshot : [],
+        modelId: task.modelId,
+        reasoningEffort: task.reasoningEffort,
+    };
+    const previousRequestKey = task.builtinRequestKey;
+    const previousSession = task.builtinSession;
+    task.builtinRequestKey = undefined;
+    task.builtinSession = undefined;
+    let builtin: Awaited<ReturnType<typeof prepareBuiltinAISend>>;
+    if (isBuiltinAIModelID(task.modelId)) {
+        try {
+            const session = getBuiltinAISession();
+            if (task.pendingBuiltinDefaultSession) {
+                if (task.pendingBuiltinDefaultSession !== session) throw new BuiltinAISendCancelled();
+                await refreshBuiltinAIAccount();
+                if (abortController.signal.aborted || session !== getBuiltinAISession()) throw new BuiltinAISendCancelled();
+                if (!getBuiltinAIAccount()?.account) throw new Error(window.siyuan.languages.aiBuiltinReadFailed);
+                task.pendingBuiltinDefaultSession = undefined;
+                if (getBuiltinAIDefault("editing") !== task.modelId) throw new BuiltinAISendCancelled();
+                task.builtinSelectionScope = getBuiltinAISelectionScope();
+                task.updateModel?.();
+            }
+            if (!session || task.builtinSelectionScope !== getBuiltinAISelectionScope()) throw new BuiltinAISendCancelled();
+            if (previousRequestKey && previousSession === session && getPendingBuiltinAIRequests().includes(previousRequestKey)) {
+                const previous = await lookupBuiltinAIRequest(previousRequestKey);
+                if (previous && !previous.terminal) {
+                    task.builtinRequestKey = previousRequestKey;
+                    task.builtinSession = previousSession;
+                    showMessage(window.siyuan.languages.aiBuiltinPending);
+                    return;
+                }
+            }
+            builtin = await prepareBuiltinAISend("editor", request.modelId, request, abortController.signal);
+            if (abortController.signal.aborted || !session || session !== getBuiltinAISession()) return;
+            await trackBuiltinAIRequest(builtin.builtinRequestKey);
+            if (abortController.signal.aborted || session !== getBuiltinAISession()) return;
+            task.builtinRequestKey = builtin.builtinRequestKey;
+            task.builtinSession = session;
+        } catch (error) {
+            if (abortController.signal.aborted || task.abortController !== abortController || getState(task.protyle).task !== task) return;
+            task.status = task.content ? "done" : "stopped";
+            task.stopButton.classList.add("fn__none");
+            task.actionsElement.classList.remove("fn__none");
+            updateTaskActions(task);
+            if (!(error instanceof BuiltinAISendCancelled)) {
+                showMessage(error instanceof Error ? error.message : String(error));
+            }
+            return;
+        }
+    }
+    task.status = "streaming";
     task.agentSessionID = undefined;
     task.prompt = task.source.kind === "blocks" ? undefined : action.split("{{input}}").join(task.source.input);
     task.content = "";
@@ -559,41 +649,52 @@ const startTaskStream = (task: IAIEditorTask) => {
     task.statusElement.textContent = "";
     task.stopButton.classList.remove("fn__none");
     task.actionsElement.classList.add("fn__none");
-    fetchAIEditorSSE({
-        taskID: task.id,
-        ids: task.source.ids,
-        input: task.source.input,
-        action,
-        history: task.source.kind === "writing" ? task.historySnapshot : [],
-        modelId: task.modelId,
-        reasoningEffort: task.reasoningEffort,
-    }, event => {
-        if (task.abortController === abortController) {
+    const session = task.builtinSession;
+    const onAccountChange = () => {
+        if (session !== getBuiltinAISession() && task.abortController === abortController) {
+            abortTask(task);
+            task.updateModel?.();
+        }
+    };
+    if (builtin) window.addEventListener(CLOUD_USER_CHANGED_EVENT, onAccountChange);
+    await fetchAIEditorSSE({...request, ...builtin}, event => {
+        if (!abortController.signal.aborted && !getState(task.protyle).stopping &&
+            task.abortController === abortController && (!builtin || session === getBuiltinAISession())) {
             handleTaskEvent(task, event);
         }
     }, abortController.signal).catch(error => {
-        if (abortController.signal.aborted || task.abortController !== abortController ||
+        if (abortController.signal.aborted || getState(task.protyle).stopping || task.abortController !== abortController ||
             getState(task.protyle).task !== task) {
             return;
         }
         task.status = "error";
         finishTaskReasoning(task);
         task.notice = error instanceof Error ? error.message : String(error);
+        if (builtin && task.notice === "INSUFFICIENT_FUNDS") void showBuiltinAIInsufficientFunds();
         task.stopButton.classList.add("fn__none");
         task.actionsElement.classList.remove("fn__none");
         renderTaskPreview(task, true);
         updateTaskActions(task);
+    }).finally(() => {
+        if (builtin) {
+            window.removeEventListener(CLOUD_USER_CHANGED_EVENT, onAccountChange);
+            if (session === getBuiltinAISession()) {
+                void lookupBuiltinAIRequest(builtin.builtinRequestKey).catch((): void => {});
+                void refreshBuiltinAIAccount();
+            }
+        }
     });
 };
 
 const retryTask = (task: IAIEditorTask) => {
+    if (getState(task.protyle).stopping) return;
     if (task.historyCommitted) {
         const state = getState(task.protyle);
         state.history.splice(Math.max(0, state.history.length - 2), 2);
         task.historyCommitted = false;
     }
     task.abortController.abort();
-    startTaskStream(task);
+    void startTaskStream(task);
 };
 
 const createTaskButton = (action: string, label: string, primary = false) => {
@@ -618,6 +719,9 @@ const createTask = (protyle: IProtyle, source: IAIEditorSource) => {
     const panel = document.createElement("div");
     const mobile = isMobile();
     const languages = window.siyuan.languages;
+    const builtinDefault = getBuiltinAIDefault("editing");
+    const configuredDefault = getConfiguredBuiltinAIDefault("editing");
+    const pendingBuiltinDefaultSession = !builtinDefault && configuredDefault && !getBuiltinAIAccount()?.account ? getBuiltinAISession() : "";
     const effortOptions = getReasoningEffortOptions(languages);
     const selectedEffort = effortOptions.find(({value}) => value === window.siyuan.config.ai.editing?.reasoningEffort) || effortOptions[0];
     panel.className = `ai-editor-panel${mobile ? " ai-editor-panel--mobile" : ""}`;
@@ -681,7 +785,10 @@ const createTask = (protyle: IProtyle, source: IAIEditorSource) => {
         thinkingTextElement: panel.querySelector(".agent-chat__thinking-text") as HTMLElement,
         thinkingLatestElement: panel.querySelector(".agent-chat__thinking-latest") as HTMLElement,
         thinkingStartedAt: Date.now(),
-        modelId: window.siyuan.config.ai.editing?.modelId || "",
+        modelId: builtinDefault || (pendingBuiltinDefaultSession ? configuredDefault.modelId : "") ||
+            (isBuiltinAIModelID(window.siyuan.config.ai.editing?.modelId) ? "" : window.siyuan.config.ai.editing?.modelId || ""),
+        builtinSelectionScope: builtinDefault ? getBuiltinAISelectionScope() : "",
+        pendingBuiltinDefaultSession,
         reasoningEffort: selectedEffort.value,
         statusElement: panel.querySelector(".ai-editor-panel__status") as HTMLElement,
         stopButton: panel.querySelector(".ai-editor-panel__stop") as HTMLButtonElement,
@@ -691,16 +798,20 @@ const createTask = (protyle: IProtyle, source: IAIEditorSource) => {
         historyCommitted: false,
         updatePosition: () => undefined,
     };
-    mountGroupedModelPicker(panel, "editing", {
+    const modelPicker = mountGroupedModelPicker(panel, "editing", {
         menuId: "ai-editor-model",
-        getSelectedModelId: () => task.modelId,
+        getSelectedModelId: () => isBuiltinAIModelID(task.modelId) && task.builtinSelectionScope !== getBuiltinAISelectionScope() ?
+            "" : task.modelId,
         onSelect: (modelId) => {
-            if (panel.isConnected && !task.continuing) {
+            if (panel.isConnected && !task.continuing && !getState(protyle).stopping) {
                 task.modelId = modelId;
+                task.pendingBuiltinDefaultSession = undefined;
+                task.builtinSelectionScope = isBuiltinAIModelID(modelId) ? getBuiltinAISelectionScope() : "";
                 retryTask(task);
             }
         },
     });
+    task.updateModel = modelPicker?.update;
     const effortButton = panel.querySelector<HTMLButtonElement>('[data-type="reasoningEffort"]');
     effortButton.textContent = selectedEffort.label;
     effortButton.addEventListener("click", () => {
@@ -709,13 +820,14 @@ const createTask = (protyle: IProtyle, source: IAIEditorSource) => {
             target: effortButton,
             build: (_menu, session) => {
                 const menu = new Menu("ai-editor-reasoning-effort");
-                effortOptions.forEach(({value, label}) => {
+                const available = isBuiltinAIModelID(task.modelId) ? effortOptions.filter(option => !["medium", "xhigh"].includes(option.value)) : effortOptions;
+                available.forEach(({value, label}) => {
                     menu.addItem({
                         iconHTML: "",
                         label: escapeHtml(label),
                         current: value === task.reasoningEffort,
                         click: () => {
-                            if (panel.isConnected && !task.continuing && value !== task.reasoningEffort) {
+                            if (panel.isConnected && !task.continuing && !getState(protyle).stopping && value !== task.reasoningEffort) {
                                 task.reasoningEffort = value;
                                 effortButton.textContent = label;
                                 retryTask(task);
@@ -729,7 +841,7 @@ const createTask = (protyle: IProtyle, source: IAIEditorSource) => {
     });
     (panel.querySelector(".ai-editor-panel__close") as HTMLButtonElement).addEventListener("click", () => cleanupTask(task));
     bindThinkingCardToggle(task.thinkingElement);
-    task.stopButton.addEventListener("click", () => stopTask(task));
+    task.stopButton.addEventListener("click", () => void stopTask(task));
     actionsElement.addEventListener("click", async event => {
         const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-action]");
         if (!button || button.disabled) {
@@ -795,13 +907,15 @@ const beginTask = (protyle: IProtyle, source: IAIEditorSource) => {
         return;
     }
     const state = getState(protyle);
+    if (state.stopping) return;
     const start = () => {
+        if (state.stopping) return;
         if (state.task) {
             cleanupTask(state.task);
         }
         const task = createTask(protyle, source);
         state.task = task;
-        startTaskStream(task);
+        void startTaskStream(task);
     };
     if (!state.task) {
         start();

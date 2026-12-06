@@ -34,6 +34,7 @@ const setup = () => {
         CustomEvent: class {},
         require: (name: string) => {
             if (name === "./cloudUser") return cloudUser;
+            if (name === "../../ai/builtinPending") return {restorePendingBuiltinAIRequests: () => {}};
             if (name === "../../dialog/message") return {showMessage: (message: string) => messages.push(message)};
             if (name === "../../dialog/processSystem") return {processSync: () => {}};
             if (name === "../../util/fetch") return {fetchPost: (

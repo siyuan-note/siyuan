@@ -636,7 +636,7 @@ func BuildBundle() (*Bundle, error) {
 			return nil, fmt.Errorf("SSE output requires event declarations: %s", definition.Name)
 		}
 		if definition.SSE != nil {
-			if definition.DataOnError || definition.ErrorStatus != 0 || definition.DataNonNullable {
+			if (definition.DataOnError && definition.SSE.Raw != nil) || definition.ErrorStatus != 0 || definition.DataNonNullable {
 				return nil, fmt.Errorf("invalid SSE response options: %s", definition.Name)
 			}
 			var err error

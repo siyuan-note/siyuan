@@ -395,10 +395,15 @@ for (const mobile of [false, true]) {
         const agentClass = agentSource.statements.find(statement => isClassDeclaration(statement) && statement.name.text === "AgentChat");
         assert.ok(isClassDeclaration(agentClass));
         const checkConfig = agentClass.members.find(member => isMethodDeclaration(member) && member.name.getText(agentSource) === "checkConfigChanged");
-        const agentExports = {} as {Observer: {prototype: {checkConfigChanged: () => void}}};
+        const availableModels = agentClass.members.find(member => isMethodDeclaration(member) && member.name.getText(agentSource) === "availableModels");
+        const agentExports = {} as {Observer: {prototype: {
+            checkConfigChanged: () => void;
+            availableModels: () => {options: ReturnType<typeof getUsableAgentModels>; customDefault: string; defaultID: string};
+        }}};
         const agent = {
             modelOptions: getUsableAgentModels(config.ai), defaultModelID: "", entries: [{}],
             checkStreamingMarkdownChanged() {},
+            availableModels() { return agentExports.Observer.prototype.availableModels.call(this); },
             refreshModelOptions() {
                 const options = getUsableAgentModels(config.ai);
                 this.modelOptions = options;
@@ -411,9 +416,10 @@ for (const mobile of [false, true]) {
             changed++;
             agentExports.Observer.prototype.checkConfigChanged.call(agent);
         }};
-        runInNewContext(transpileModule(`export class Observer {${checkConfig.getText(agentSource)}}`, {
+        runInNewContext(transpileModule(`export class Observer {${checkConfig.getText(agentSource)} ${availableModels.getText(agentSource)}}`, {
             compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
-        }).outputText, {exports: agentExports, window: windowContext, getUsableAgentModels, getAgentDefaultModelID});
+        }).outputText, {exports: agentExports, window: windowContext, getUsableAgentModels, getAgentDefaultModelID,
+            getBuiltinAIDefault: () => "", getBuiltinAIModels: (): never[] => [], isBuiltinAIModelID: () => false});
         const aiExports = {} as {aiConfigApi: {apply: (value: AIConfig) => void}};
         runInNewContext(compile("src/config/tabs/ai/aiRuntime.ts"), {
             exports: aiExports, window: windowContext, CustomEvent: class {constructor(public type: string) {}},

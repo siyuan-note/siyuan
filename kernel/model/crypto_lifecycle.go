@@ -206,6 +206,7 @@ var (
 	ErrEncryptedBoxNotUnlocked = errors.New("encrypted notebook is not unlocked")
 	// ErrEncryptedBoxOperationScopeClosed 表示响应级操作作用域已经关闭。
 	ErrEncryptedBoxOperationScopeClosed = errors.New("encrypted notebook operation scope is closed")
+	errEncryptedBoxOutsideSendScope     = errors.New("encrypted notebook is outside the allowed send scope")
 )
 
 // WithEncryptedBoxOperationScope 创建覆盖整个外层响应过程的租约作用域。
@@ -213,6 +214,34 @@ func WithEncryptedBoxOperationScope(ctx context.Context) (context.Context, func(
 	scope := &encryptedBoxOperationScope{boxIDSet: map[string]struct{}{}}
 	scopedContext := context.WithValue(ctx, encryptedBoxOperationScopeKey{}, scope)
 	return scopedContext, scope.release
+}
+
+// CheckEncryptedBoxSendScope 复核该响应实际接触的加密笔记本和发送前已获准的范围。
+func CheckEncryptedBoxSendScope(ctx context.Context, allowed []string) ([]string, error) {
+	scope, ok := ctx.Value(encryptedBoxOperationScopeKey{}).(*encryptedBoxOperationScope)
+	if !ok {
+		return nil, ErrEncryptedBoxOperationScopeClosed
+	}
+	scope.lock.Lock()
+	defer scope.lock.Unlock()
+	if scope.closed {
+		return nil, ErrEncryptedBoxOperationScopeClosed
+	}
+	for _, id := range scope.boxIDs {
+		if !slices.Contains(allowed, id) {
+			return nil, errEncryptedBoxOutsideSendScope
+		}
+	}
+	for _, id := range allowed {
+		lifecycle := getEncryptedBoxLifecycle(id)
+		lifecycle.lock.Lock()
+		ready := lifecycle.state == EncryptedBoxStateUnlocked && lifecycle.acceptOperations
+		lifecycle.lock.Unlock()
+		if !ready {
+			return nil, ErrEncryptedBoxNotUnlocked
+		}
+	}
+	return append([]string{}, scope.boxIDs...), nil
 }
 
 // AcquireEncryptedBoxOperations 按固定顺序取得多个笔记本的响应级租约。

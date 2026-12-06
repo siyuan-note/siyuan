@@ -280,7 +280,7 @@ func TestAnthropicTitleAndCompaction(t *testing.T) {
 	}))
 	defer server.Close()
 	client := util.NewAIClientWithModel("", server.URL, "test")
-	if title := GenerateTitle(client, server.URL, util.AnthropicProtocolMessages, "test", "hello", "en"); title != "Native title" {
+	if title := GenerateTitle(context.Background(), client, server.URL, util.AnthropicProtocolMessages, "test", "hello", "en"); title != "Native title" {
 		t.Fatalf("unexpected title %q", title)
 	}
 	summary, input, output, err := createProtocolCompactionSummary(context.Background(), client, util.AnthropicProtocolMessages,

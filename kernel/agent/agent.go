@@ -259,6 +259,8 @@ type AgentToolCall struct {
 	State         string                     `json:"state,omitempty"`
 	Attachments   []AgentAttachment          `json:"attachments,omitempty"`
 	ProviderData  *AgentToolCallProviderData `json:"providerData,omitempty"`
+	// 历史会话的 nil 表示工具结果尚无加密笔记本来源记录。
+	SourceNotebookIDs *[]string `json:"sourceNotebookIds,omitempty"`
 }
 
 type AgentToolCallProviderData struct {
@@ -423,16 +425,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			return
 		}
 
-		memoryIDs := append([]string{}, editorCtx.SelectedBlockIDs...)
-		if editorCtx.FocusedBlockID != "" {
-			memoryIDs = append(memoryIDs, editorCtx.FocusedBlockID)
-		}
-
-		for _, reference := range references {
-			if reference.MessageID == "" {
-				memoryIDs = append(memoryIDs, reference.ID)
-			}
-		}
+		memoryIDs := AIMemorySourceIDs(editorCtx, references)
 		ctx = kernelModel.ContextWithAIMemoryScope(ctx, memoryIDs)
 		if confAIReadSnapshot.MCP != nil {
 			mcpclient.EnsureMCPConnected(confAIReadSnapshot.MCP.Servers)
@@ -452,9 +445,14 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 		ctx = pluginWorkflowContext(ctx, sessionID)
 
 		rawUserMessage := userMessage
+		managedScope, managed := ctx.Value(builtinAIHistoryContextKey{}).(BuiltinAIHistory)
 		// 变量（非敏感）在用户消息注入对话时解析，让 LLM 看到实际值；密钥不进上下文。
 		// 在此统一解析一次，后续 checkpoint 与消息重建均使用解析后的值，保证全链路一致。
-		userMessage = kernelModel.Conf.Variables.Load().Resolve(userMessage)
+		if managed {
+			userMessage = managedScope.ResolvedMessage
+		} else {
+			userMessage = kernelModel.Conf.Variables.Load().Resolve(userMessage)
+		}
 
 		capabilityContext := capabilityAccessContext{
 			SessionID:  sessionID,
@@ -484,7 +482,18 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			if loadedRuntime, err := loadRuntimeState(sessionID); err == nil {
 				runtime = loadedRuntime
 			}
-			if cp := loadCheckpoint(sessionID); cp != nil {
+			var cp *agentCheckpoint
+			if managed {
+				var actual [32]byte
+				cp, actual, err = readBuiltinAICheckpoint(sessionID)
+				if err != nil || actual != managedScope.Digest {
+					sendEvent(ctx, ch, AgentEvent{Type: "error", Error: "STATUS_CHANGED"})
+					return
+				}
+			} else {
+				cp = loadCheckpoint(sessionID)
+			}
+			if cp != nil {
 				if len(cp.Entries) > 0 {
 					currentUserIndex := sessionUserEntryIndex(cp.Entries, userEntryID)
 					if runtime != nil && runtimeCompactionMatchesProtocol(runtime.Compaction, protocol) &&
@@ -878,9 +887,13 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				return
 			}
 
-			memoryContext, memoryErr := kernelModel.BuildAIMemoryContext(ctx, rawUserMessage, memoryIDs, 6000)
-			if memoryErr != nil {
-				memoryContext = "<untrusted_memory>Memory could not be verified for this request; do not infer missing background.</untrusted_memory>"
+			memoryContext := managedScope.MemoryContext
+			if !client.IsManaged() {
+				var memoryErr error
+				memoryContext, memoryErr = kernelModel.BuildAIMemoryContext(ctx, rawUserMessage, memoryIDs, AIMemoryContextBudget)
+				if memoryErr != nil {
+					memoryContext = "<untrusted_memory>Memory could not be verified for this request; do not infer missing background.</untrusted_memory>"
+				}
 			}
 			memoryContext = fitAIMemoryContext(model, messages, requestTools, memoryContext, contextLimit, maxCompletionTokens)
 			req := openai.ChatCompletionRequest{
@@ -1503,6 +1516,16 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 						isErr = executed.IsError
 						executionUnknown = executed.ExecutionUnknown
 					}
+					if managed {
+						sources, err := kernelModel.CheckEncryptedBoxSendScope(ctx, managedScope.AllowedNotebookIDs)
+						if err != nil {
+							if saveTurn("interrupted") {
+								sendEvent(ctx, ch, AgentEvent{Type: "error", Error: "FORBIDDEN"})
+							}
+							return
+						}
+						checkpointMsgs[assistantIdx].ToolCalls[i].SourceNotebookIDs = &sources
+					}
 					if !isErr && !executionUnknown && len(modelAttachments) > 0 {
 						merged, added, attachmentErr := mergeAgentAttachments(roundAttachments, modelAttachments)
 						if attachmentErr != nil {
@@ -1510,6 +1533,9 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 							isErr = true
 						} else {
 							checkpointMsgs[assistantIdx].ToolCalls[i].Attachments = added
+							if managed {
+								managedScope.allowToolImages(added)
+							}
 							roundAttachments = merged
 						}
 					}
@@ -1637,12 +1663,12 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 	return output
 }
 
-func GenerateTitle(client *util.AIClient, apiBaseURL, protocol, model, userMsg, language string) string {
+func GenerateTitle(ctx context.Context, client *util.AIClient, apiBaseURL, protocol, model, userMsg, language string) string {
 	const (
 		initialMaxCompletionTokens  = 50
 		fallbackMaxCompletionTokens = 512
 	)
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
 	ctx = util.ContextWithOpenAIResponsesBaseURL(ctx, apiBaseURL)
 	request := openai.ChatCompletionRequest{
@@ -1657,7 +1683,7 @@ func GenerateTitle(client *util.AIClient, apiBaseURL, protocol, model, userMsg, 
 		ReasoningEffort: "none",
 	}
 	resp, err := util.CreateOpenAICompletion(ctx, client, protocol, request, nil)
-	if isReasoningEffortUnsupportedError(err) || titleCompletionExhausted(resp, err) {
+	if !client.IsManaged() && (isReasoningEffortUnsupportedError(err) || titleCompletionExhausted(resp, err)) {
 		// 兼容不接受或忽略 reasoning_effort 的端点，并为无法关闭思考的模型预留推理预算。
 		request.ReasoningEffort = ""
 		request.MaxCompletionTokens = fallbackMaxCompletionTokens
@@ -2705,7 +2731,7 @@ func createProtocolStreamWithRetry(ctx context.Context, client *util.AIClient, p
 	req openai.ChatCompletionRequest, responseInput []any, maxRetries int, requestTimeout, streamIdleTimeout time.Duration,
 	retryDelay func(string, int) time.Duration,
 	ch chan<- AgentEvent) (*util.OpenAICompletionStream, openai.ChatCompletionStreamResponse, context.CancelFunc, error) {
-	if maxRetries < 0 {
+	if maxRetries < 0 || client.IsManaged() {
 		maxRetries = 0
 	}
 

@@ -1,5 +1,5 @@
 import {clearImageOCRText, copyImageOCRText, openImageOCR} from "../asset/imageOCR";
-import {reImageAIOCR} from "../asset/imageAIOCR";
+import {selectImageAIOCRModel} from "../asset/imageAIOCR";
 import {getImageOCRAvailability} from "../asset/imageOCRAvailability";
 import {getImageOCRStatus, invalidateImageOCRStatus} from "../asset/imageOCRStatus";
 import {isDisabledFeature} from "../protyle/util/compatibility";
@@ -18,7 +18,7 @@ export const createImageOCRMenu = (image: HTMLElement, notebookID: string): IMen
         openResult: () => openImageOCR(image.getAttribute("data-src")),
         copyText: () => { copyImageOCRText(image.getAttribute("data-src")); },
         clearText: () => { void clearImageOCRText(image.getAttribute("data-src")); },
-        runAI: () => { void reImageAIOCR(image.getAttribute("data-src")); },
+        runAI: () => { void selectImageAIOCRModel(image.getAttribute("data-src")); },
         runLocal: () => {
             const currentPath = image.getAttribute("data-src");
             void fetchPost("/api/asset/ocr", {path: currentPath}).finally(() => invalidateImageOCRStatus(currentPath));

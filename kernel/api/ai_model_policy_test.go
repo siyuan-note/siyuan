@@ -15,8 +15,10 @@ func TestAIModelPolicyRoutes(t *testing.T) {
 	util.SetAIModelPolicy("deepseek")
 	for path, blocked := range map[string]bool{
 		"/api/setting/setAI": false, "/api/ai/agent/chat": false, "/api/ai/editor/chat": false,
-		"/api/ai/agent/title": false, "/api/ai/testModel": true, "/api/ai/listModels": true,
-		"/api/ai/testDecisionModel": true, "/api/ai/chatgpt/start": true, "/api/ai/ocr": true,
+		"/api/ai/chat": false, "/api/ai/chatWithAction": false,
+		"/api/ai/agent/title": false, "/api/ai/testModel": false, "/api/ai/listModels": true,
+		"/api/ai/testDecisionModel": true, "/api/ai/chatgpt/start": true, "/api/ai/ocr": false,
+		"/api/ai/builtin/stream":             false,
 		"/api/ai/mcp/oauth/callback/:flowID": true, "/api/system/getConf": false,
 	} {
 		if aiRouteUnavailable(path) != blocked {
@@ -24,7 +26,7 @@ func TestAIModelPolicyRoutes(t *testing.T) {
 		}
 	}
 	util.SetAIModelPolicy("unavailable")
-	if !aiRouteUnavailable("/api/ai/agent/chat") {
+	if !aiRouteUnavailable("/api/ai/agent/chat") || !aiRouteUnavailable("/api/ai/builtin/stream") {
 		t.Fatal("an unknown storefront may not dispatch AI requests")
 	}
 	util.SetAIModelPolicy("full")

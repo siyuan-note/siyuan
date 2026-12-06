@@ -48,6 +48,10 @@ const start = (failure?: string, render: (target: EventTarget) => Promise<void> 
                               onError: (error: unknown) => unknown) =>
             failure === "language" ? onError(new Error("language")) : callback({loading: "Loading"}),
         initializeEnglishCommandTranslations() {}, Menus: class {}, ensureOnboarding: async () => {},
+        restorePendingBuiltinAIRequests: () => {
+            calls.push("receipt recovery");
+            return new Promise<void>(() => {});
+        },
         initWindowWithLoading: async (callback: () => Promise<void>) => { await callback(); calls.push("rendered"); },
         onGetConfig: async () => { fail("interface"); await render(window); }, setTabPosition() {},
         ipcRenderer: {send: () => calls.push("shown")}, onSetaccount() {}, setTitle() {}, initMessage() {},
@@ -82,7 +86,7 @@ test("desktop startup records each phase and completes only after the interface 
         finish();
         await settle();
         assert.equal(fixture.ready(), true);
-        assert.deepEqual(fixture.calls, ["rendered", "shown", "flushed", "ready"]);
+        assert.deepEqual(fixture.calls, ["receipt recovery", "rendered", "shown", "flushed", "ready"]);
         assert.deepEqual(fixture.errors, []);
     } finally { fixture.dispose(); }
 });

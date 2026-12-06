@@ -14,7 +14,7 @@
 	"aiBuiltinAnnualFirst": "Первая годовая подписка",
 	"aiBuiltinAnnualRenewal": "Продление годовой подписки",
 	"aiBuiltinAppStore": "Покупка в App Store",
-	"aiBuiltinBalance": "Доступный баланс ИИ",
+	"aiBuiltinBalance": "Доступный баланс",
 	"aiBuiltinBills": "Расчёты",
 	"aiBuiltinBuy": "Купить за ${price}",
 	"aiBuiltinCacheHit": "Вход из кэша",

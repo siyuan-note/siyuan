@@ -7,7 +7,7 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import * as sass from "sass";
-import type {AIBuiltinAccount, AIBuiltinRecharge, AIBuiltinUsage} from "../../../types/api";
+import type {AIBuiltinAccount, AIBuiltinGrantBills, AIBuiltinRecharge, AIBuiltinUsage} from "../../../types/api";
 
 const browserCases = async (sources: Record<string, string>, languages: Record<string, string>) => {
     const check: typeof assert = require("node:assert/strict");
@@ -58,6 +58,8 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
             {day: "2026-12-03", ...noCharge, requestCount: 1, totalTokens: null},
         ],
     };
+    let usageResponse: Promise<AIBuiltinUsage>;
+    let grantsResponse: Promise<AIBuiltinGrantBills>;
     const recharge: AIBuiltinRecharge = {
         id: "R-0011", orderState: "CREDITED", paymentChannel: "appstore", orderAmountFen: 1200, paidAmount: "15.00",
         paidCurrency: "CNY", transactionId: "test-transaction", creditedUnits: "1200000000", debtRepaidAtCreditUnits: "1000000",
@@ -86,8 +88,9 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
             },
             requestBuiltinAI: async (action: string, input?: {id: string}) => {
                 calls.push(action);
-                if (action === "getUsage") return response;
+                if (action === "getUsage") return usageResponse ?? response;
                 if (action === "listRechargeBills") return {items: bills};
+                if (action === "listGrantBills") return grantsResponse;
                 if (action === "getRecharge") return bills.find(bill => bill.id === input.id);
                 throw new Error(action);
             },
@@ -109,6 +112,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
     Object.assign(window, {siyuan: {languages, user: {userId: "scope-test"}}});
     const baseline = {contractVersion: 121, statusVersion: 1, hasAIHistory: false};
     for (const [theme, css] of [["light", sources.desktop], ["dark", sources.mobile]]) {
+        usageResponse = undefined;
         const style = document.createElement("style");
         document.documentElement.dataset.themeMode = theme;
         style.textContent = (theme === "light" ? sources.daylight : sources.midnight) + css;
@@ -176,10 +180,30 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         check.ok(usage.textContent.includes("9,250"));
         check.ok(usage.textContent.includes("¥0.03"));
         check.ok(usage.textContent.includes("¥24.01"));
+        let resolveUsage: (data: AIBuiltinUsage) => void;
+        usageResponse = new Promise(resolve => { resolveUsage = resolve; });
+        usage.querySelector<HTMLButtonElement>('[data-wallet="reload"]').click();
+        check.equal(usage.querySelector(`[role="list"][aria-label="${languages.aiBuiltinVerifiedTokens}"]`), tokens);
+        check.ok(usage.textContent.includes("9,250"));
+        resolveUsage({...response, period: {...period, totalTokens: 9251}});
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check.ok(usage.textContent.includes("9,251"));
         const billsPage = details.querySelector('[data-wallet-section="bills"]');
         check.equal(billsPage.querySelectorAll("tbody tr").length, bills.length);
         check.equal(billsPage.querySelector("[data-wallet-order]").classList.contains("b3-button--touch"), theme === "dark");
         check.ok(billsPage.textContent.includes("¥15.00") && billsPage.textContent.includes("¥12.00"));
+        const rechargeTable = billsPage.querySelector("table");
+        const grants = billsPage.querySelector<HTMLButtonElement>('[data-wallet="grants"]');
+        let resolveGrants: (data: AIBuiltinGrantBills) => void;
+        grantsResponse = new Promise(resolve => { resolveGrants = resolve; });
+        grants.click();
+        check.equal(billsPage.querySelector("table"), rechargeTable);
+        check.equal(grants.getAttribute("aria-pressed"), "false");
+        resolveGrants({nextCursor: null, items: [{id: "G-0001", createdAt: Date.UTC(2026, 11, 1),
+            grantReason: "ANNUAL_CURRENT", grantState: "ACTIVE", grantedUnits: "800000000", remainingUnits: "800000000"}]});
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check.equal(grants.getAttribute("aria-pressed"), "true");
+        check.ok(billsPage.textContent.includes("¥8.00"));
         dispatch({...baseline, accountStatus: 2, hasAIHistory: true});
         check.equal(card.childElementCount, 0);
         check.equal(details.classList.contains("config__view--show"), false);
@@ -205,7 +229,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         style.remove();
         await new Promise(resolve => setTimeout(resolve, 0));
     }
-    const expectedCalls = ["getUsage", "listRechargeBills", "listRechargeBills", "getRecharge", "getRecharge"];
+    const expectedCalls = ["getUsage", "listRechargeBills", "getUsage", "listGrantBills", "listRechargeBills", "getRecharge", "getRecharge"];
     check.deepEqual(calls, [...expectedCalls, ...expectedCalls]);
     return "Managed AI desktop/mobile fixture checks passed";
 };

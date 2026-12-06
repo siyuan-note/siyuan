@@ -215,21 +215,24 @@ ${control("recharge", lang.aiBuiltinRechargeBills)}${control("grants", lang.aiBu
     let active: "recharge" | "grants" = "recharge";
     let generation = 0;
     let cursor: string;
-    const load = async (append = false) => {
-        const request = ++generation;
+    let hasPage = false;
+    const updateButtons = () => {
         body.querySelectorAll<HTMLButtonElement>("button[data-wallet=recharge], button[data-wallet=grants]").forEach(button => {
             const selected = button.dataset.wallet === active;
             button.setAttribute("aria-pressed", String(selected));
             button.classList.toggle("b3-button--outline", selected);
             button.classList.toggle("b3-button--text", !selected);
         });
-        if (!append) list.innerHTML = `<div class="b3-label config-item" role="status">${escape(lang.loading)}</div>`;
-        footer.textContent = "";
+    };
+    const load = async (kind = active, append = false) => {
+        const request = ++generation;
+        if (!hasPage) list.innerHTML = `<div class="b3-label config-item" role="status">${escape(lang.loading)}</div>`;
+        list.setAttribute("aria-busy", "true");
         try {
             const page = await requestBuiltinAI(
-                active === "recharge" ? "listRechargeBills" : "listGrantBills", append ? {cursor} : {});
+                kind === "recharge" ? "listRechargeBills" : "listGrantBills", append ? {cursor} : {});
             if (request !== generation || !body.isConnected) return;
-            const headings = active === "recharge" ? [
+            const headings = kind === "recharge" ? [
                 lang.aiBuiltinRechargeBills, lang.aiBuiltinStatus, lang.aiBuiltinPaid, lang.aiBuiltinCreditedAmount, lang.type, lang.date,
             ] : [lang.type, lang.aiBuiltinStatus, lang.aiBuiltinGranted, lang.aiBuiltinRemaining, lang.date];
             const pageHTML = (page.items || []).map(item => "orderState" in item
@@ -248,26 +251,31 @@ ${control("recharge", lang.aiBuiltinRechargeBills)}${control("grants", lang.aiBu
 </tr></thead><tbody>${pageHTML}</tbody></table>` : `<div class="b3-label config-item">${escape(lang.empty)}</div>`;
             }
             cursor = page.nextCursor;
-            if (cursor) footer.innerHTML = control("more", lang.more);
+            footer.innerHTML = cursor ? control("more", lang.more) : "";
+            hasPage = true;
+            active = kind;
+            updateButtons();
         } catch {
             if (request === generation && body.isConnected) {
-                renderKeyboardError(append ? footer : list, () => void load(append));
+                renderKeyboardError(hasPage ? footer : list, () => void load(kind, append));
             }
+        } finally {
+            if (request === generation) list.removeAttribute("aria-busy");
         }
     };
     body.addEventListener("click", event => {
         const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
         const name = button?.dataset.wallet;
         if (name === "recharge" || name === "grants") {
-            active = name;
-            void load();
+            void load(name);
         } else if (name === "more") {
-            void load(true);
+            void load(active, true);
         } else if (button?.dataset.walletOrder) {
             billDetail(button.dataset.walletOrder);
         }
     });
     if (!host) document.addEventListener("visibilitychange", refresh);
+    updateButtons();
     void load();
 };
 
@@ -308,12 +316,14 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
 <label>${escape(lang.startDate)} <input class="b3-text-field" type="date" data-wallet-from></label>
 <label>${escape(lang.endDate)} <input class="b3-text-field" type="date" data-wallet-to></label>
 </div></div>
+<div class="fn__none" data-wallet-usage-status></div>
 <div class="config-ai-wallet" data-wallet-result></div>`;
     const range = body.querySelector<HTMLSelectElement>("[data-wallet-range]");
     const modelFilter = body.querySelector<HTMLSelectElement>("[data-wallet-model]");
     const from = body.querySelector<HTMLInputElement>("[data-wallet-from]");
     const to = body.querySelector<HTMLInputElement>("[data-wallet-to]");
     const overview = body.querySelector<HTMLElement>("[data-wallet-usage-overview]");
+    const status = body.querySelector<HTMLElement>("[data-wallet-usage-status]");
     const result = body.querySelector<HTMLElement>("[data-wallet-result]");
     let generation = 0;
     let inFlight: {key: string; promise: Promise<AIBuiltinUsage>};
@@ -321,7 +331,11 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
         const request = ++generation;
         const custom = range.value === "custom";
         body.querySelector("[data-wallet-dates]").classList.toggle("fn__none", !custom);
-        if (custom && (!from.value || !to.value)) return;
+        if (custom && (!from.value || !to.value)) {
+            result.removeAttribute("aria-busy");
+            status.classList.add("fn__none");
+            return;
+        }
         const model = modelFilter?.value ? models[Number(modelFilter.value)] : undefined;
         const input = {
             range: range.value,
@@ -335,7 +349,11 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
             const clear = () => { if (inFlight === pending) inFlight = undefined; };
             void pending.promise.then(clear, clear);
         }
-        result.textContent = lang.loading;
+        if (!result.childElementCount) {
+            status.textContent = lang.loading;
+            status.classList.remove("fn__none");
+        }
+        result.setAttribute("aria-busy", "true");
         try {
             const usage = await inFlight.promise;
             if (request !== generation || !body.isConnected) return;
@@ -359,10 +377,15 @@ ${usageChart(lang.aiBuiltinCharged, daily, day => BigInt(day.chargedUnits), amou
 ${usageChart(lang.aiBuiltinRequestCount, daily, day => BigInt(day.requestCount), formatCount)}
 ${usageChart(lang.aiBuiltinVerifiedTokens, daily, day => day.totalTokens == null ? null : BigInt(day.totalTokens), formatCount)}
 </div>`;
+            status.classList.add("fn__none");
+            status.textContent = "";
         } catch {
             if (request === generation && body.isConnected) {
-                renderKeyboardError(result, () => void load());
+                status.classList.remove("fn__none");
+                renderKeyboardError(status, () => void load());
             }
+        } finally {
+            if (request === generation) result.removeAttribute("aria-busy");
         }
     };
     body.addEventListener("change", () => void load());

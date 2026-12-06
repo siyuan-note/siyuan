@@ -14,7 +14,7 @@
 	"aiBuiltinAnnualFirst": "การสมัครรายปีครั้งแรก",
 	"aiBuiltinAnnualRenewal": "การต่ออายุรายปี",
 	"aiBuiltinAppStore": "การซื้อใน App Store",
-	"aiBuiltinBalance": "ยอด AI ที่ใช้ได้",
+	"aiBuiltinBalance": "ยอดเงินที่ใช้ได้",
 	"aiBuiltinBills": "ประวัติการเรียกเก็บเงิน",
 	"aiBuiltinBuy": "ซื้อในราคา ${price}",
 	"aiBuiltinCacheHit": "อินพุตจากแคช",

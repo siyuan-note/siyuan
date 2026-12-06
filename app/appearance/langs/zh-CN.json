@@ -14,7 +14,7 @@
 	"aiBuiltinAnnualFirst": "首次购买年付",
 	"aiBuiltinAnnualRenewal": "年付续费",
 	"aiBuiltinAppStore": "苹果内购",
-	"aiBuiltinBalance": "AI 可用余额",
+	"aiBuiltinBalance": "可用余额",
 	"aiBuiltinBills": "账单",
 	"aiBuiltinBuy": "购买 ${price}",
 	"aiBuiltinCacheHit": "缓存命中输入",

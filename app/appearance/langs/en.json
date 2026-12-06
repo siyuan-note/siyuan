@@ -14,7 +14,7 @@
 	"aiBuiltinAnnualFirst": "First annual subscription",
 	"aiBuiltinAnnualRenewal": "Annual subscription renewal",
 	"aiBuiltinAppStore": "App Store purchase",
-	"aiBuiltinBalance": "Available AI balance",
+	"aiBuiltinBalance": "Available balance",
 	"aiBuiltinBills": "Billing",
 	"aiBuiltinBuy": "Buy ${price}",
 	"aiBuiltinCacheHit": "Cached input",

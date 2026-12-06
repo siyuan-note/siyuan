@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "Prošli mesec",
 	"aiBuiltinLifetime": "Stara doživotna pretplata",
 	"aiBuiltinLifetimeCharged": "Ukupna potrošnja",
-	"aiBuiltinMetered": "Ugrađena AI usluga u SiYuan-u naplaćuje se prema stvarnoj potrošnji",
+	"aiBuiltinMetered": "Usluga modela u oblaku SiYuan prosleđuje zahteve servisu DeepSeek i naplaćuje prema stvarnoj potrošnji",
 	"aiBuiltinModelLabel": "${model} · Plaćanje putem SiYuan-a",
 	"aiBuiltinMonth": "Ovaj mesec",
 	"aiBuiltinOffPeak": "Van špica",

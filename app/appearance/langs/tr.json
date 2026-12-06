@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "Geçen ay",
 	"aiBuiltinLifetime": "Eski ömür boyu abonelik",
 	"aiBuiltinLifetimeCharged": "Toplam harcama",
-	"aiBuiltinMetered": "SiYuan’ın yerleşik yapay zekâ hizmeti gerçek kullanıma göre ücretlendirilir",
+	"aiBuiltinMetered": "SiYuan’ın bulut model hizmeti istekleri DeepSeek’e iletir ve gerçek kullanıma göre ücret alır",
 	"aiBuiltinModelLabel": "${model} · SiYuan üzerinden kullandıkça öde",
 	"aiBuiltinMonth": "Bu ay",
 	"aiBuiltinOffPeak": "Yoğun olmayan saatler",

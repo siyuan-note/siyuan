@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "上月",
 	"aiBuiltinLifetime": "早期终身订阅",
 	"aiBuiltinLifetimeCharged": "累计消费",
-	"aiBuiltinMetered": "思源内置的 AI 服务，按实际用量计费",
+	"aiBuiltinMetered": "思源云端模型服务（中转 DeepSeek），按实际用量计费",
 	"aiBuiltinModelLabel": "${model} · 思源按量计费",
 	"aiBuiltinMonth": "本月",
 	"aiBuiltinOffPeak": "空闲时段",

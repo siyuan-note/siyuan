@@ -2041,16 +2041,18 @@
   &__table {
     overflow-x: auto;
 
-    table {
+    &.b3-typography table {
       width: 100%;
       text-align: start;
       margin: 0;
+      border: 0;
     }
 
     &.b3-typography table th,
     &.b3-typography table td {
       vertical-align: middle;
       white-space: nowrap;
+      border: 0;
     }
 
     td {

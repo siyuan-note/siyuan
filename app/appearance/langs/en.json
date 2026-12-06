@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "Last month",
 	"aiBuiltinLifetime": "Legacy lifetime subscription",
 	"aiBuiltinLifetimeCharged": "Total spending",
-	"aiBuiltinMetered": "SiYuan’s built-in AI service charges based on actual usage",
+	"aiBuiltinMetered": "SiYuan’s cloud model service forwards requests to DeepSeek and charges based on actual usage",
 	"aiBuiltinModelLabel": "${model} · SiYuan pay as you go",
 	"aiBuiltinMonth": "This month",
 	"aiBuiltinOffPeak": "Off-peak",

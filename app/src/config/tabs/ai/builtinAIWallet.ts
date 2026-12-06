@@ -205,16 +205,16 @@ const billDetail = (id: string) => {
 export const showBuiltinAIBills = (host?: HTMLElement) => {
     const lang = window.siyuan.languages;
     const orderButtonClass = walletButtonClass("text");
+    const limit = 24;
     const refresh = () => { if (!document.hidden) void load(); };
     const body = host || makeWalletDialog(lang.aiBuiltinBills, () => document.removeEventListener("visibilitychange", refresh)).body;
     body.innerHTML = `<div class="config-ai-wallet__actions">
 ${control("recharge", lang.aiBuiltinRechargeBills)}${control("grants", lang.aiBuiltinGrantBills)}
-</div><div data-wallet-list class="config-ai-wallet__table b3-typography"></div><div data-wallet-more></div>`;
+</div><div data-wallet-list class="config-ai-wallet__table b3-typography"></div><div data-wallet-bill-feedback></div>`;
     const list = body.querySelector<HTMLElement>("[data-wallet-list]");
-    const footer = body.querySelector<HTMLElement>("[data-wallet-more]");
+    const feedback = body.querySelector<HTMLElement>("[data-wallet-bill-feedback]");
     let active: "recharge" | "grants" = "recharge";
     let generation = 0;
-    let cursor: string;
     let hasPage = false;
     const updateButtons = () => {
         body.querySelectorAll<HTMLButtonElement>("button[data-wallet=recharge], button[data-wallet=grants]").forEach(button => {
@@ -224,13 +224,13 @@ ${control("recharge", lang.aiBuiltinRechargeBills)}${control("grants", lang.aiBu
             button.classList.toggle("b3-button--text", !selected);
         });
     };
-    const load = async (kind = active, append = false) => {
+    const load = async (kind = active) => {
         const request = ++generation;
         if (!hasPage) list.innerHTML = `<div class="b3-label config-item" role="status">${escape(lang.loading)}</div>`;
         list.setAttribute("aria-busy", "true");
         try {
             const page = await requestBuiltinAI(
-                kind === "recharge" ? "listRechargeBills" : "listGrantBills", append ? {cursor} : {});
+                kind === "recharge" ? "listRechargeBills" : "listGrantBills", {limit});
             if (request !== generation || !body.isConnected) return;
             const headings = kind === "recharge" ? [
                 lang.aiBuiltinRechargeBills, lang.aiBuiltinStatus, lang.aiBuiltinPaid, lang.aiBuiltinCreditedAmount, lang.type, lang.date,
@@ -244,20 +244,15 @@ ${control("recharge", lang.aiBuiltinRechargeBills)}${control("grants", lang.aiBu
 <td>${escape(BigInt(item.remainingUnits) === 0n ? lang.aiBuiltinExhausted : lang.enable)}</td>
 <td>${moneyHTML(item.grantedUnits)}</td><td>${moneyHTML(item.remainingUnits)}</td>
 <td>${escape(localDate(item.createdAt))}</td></tr>`).join("");
-            if (append) {
-                list.querySelector("tbody")?.insertAdjacentHTML("beforeend", pageHTML);
-            } else {
-                list.innerHTML = pageHTML ? `<table><thead><tr>${headings.map(label => `<th scope="col">${escape(label)}</th>`).join("")}
+            list.innerHTML = pageHTML ? `<table><thead><tr>${headings.map(label => `<th scope="col">${escape(label)}</th>`).join("")}
 </tr></thead><tbody>${pageHTML}</tbody></table>` : `<div class="b3-label config-item">${escape(lang.empty)}</div>`;
-            }
-            cursor = page.nextCursor;
-            footer.innerHTML = cursor ? control("more", lang.more) : "";
+            feedback.textContent = "";
             hasPage = true;
             active = kind;
             updateButtons();
         } catch {
             if (request === generation && body.isConnected) {
-                renderKeyboardError(hasPage ? footer : list, () => void load(kind, append));
+                renderKeyboardError(hasPage ? feedback : list, () => void load(kind));
             }
         } finally {
             if (request === generation) list.removeAttribute("aria-busy");
@@ -268,8 +263,6 @@ ${control("recharge", lang.aiBuiltinRechargeBills)}${control("grants", lang.aiBu
         const name = button?.dataset.wallet;
         if (name === "recharge" || name === "grants") {
             void load(name);
-        } else if (name === "more") {
-            void load(active, true);
         } else if (button?.dataset.walletOrder) {
             billDetail(button.dataset.walletOrder);
         }

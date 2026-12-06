@@ -89,8 +89,10 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
             requestBuiltinAI: async (action: string, input?: {id: string}) => {
                 calls.push(action);
                 if (action === "getUsage") return usageResponse ?? response;
-                if (action === "listRechargeBills") return {items: bills};
-                if (action === "listGrantBills") return grantsResponse;
+                if (action === "listRechargeBills" || action === "listGrantBills") {
+                    check.deepEqual(input, {limit: 24});
+                    return action === "listGrantBills" ? grantsResponse : {items: bills, nextCursor: "older"};
+                }
                 if (action === "getRecharge") return bills.find(bill => bill.id === input.id);
                 throw new Error(action);
             },
@@ -111,6 +113,13 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
     }) as typeof import("./aiProviderUi");
     Object.assign(window, {siyuan: {languages, user: {userId: "scope-test"}}});
     const baseline = {contractVersion: 121, statusVersion: 1, hasAIHistory: false};
+    const checkTableBorders = (container: Element) => {
+        for (const element of container.querySelectorAll("table, th, td")) {
+            const css = getComputedStyle(element);
+            check.deepEqual([css.borderTopWidth, css.borderRightWidth, css.borderBottomWidth, css.borderLeftWidth],
+                ["0px", "0px", "0px", "0px"]);
+        }
+    };
     for (const [theme, css] of [["light", sources.desktop], ["dark", sources.mobile]]) {
         usageResponse = undefined;
         const style = document.createElement("style");
@@ -165,6 +174,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         const prices = details.querySelector('[data-wallet-section="prices"]');
         check.equal(surface.scrollLeft, 0);
         check.equal(prices.querySelectorAll("tbody tr").length, 2);
+        checkTableBorders(prices);
         check.equal(prices.querySelectorAll("h3").length, 1);
         check.ok(prices.textContent.includes("¥0.022"));
         check.ok(prices.textContent.includes("¥0.044"));
@@ -190,6 +200,8 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         check.ok(usage.textContent.includes("9,251"));
         const billsPage = details.querySelector('[data-wallet-section="bills"]');
         check.equal(billsPage.querySelectorAll("tbody tr").length, bills.length);
+        checkTableBorders(billsPage);
+        check.equal(billsPage.querySelector('[data-wallet="more"]'), null);
         check.equal(billsPage.querySelector("[data-wallet-order]").classList.contains("b3-button--touch"), theme === "dark");
         check.ok(billsPage.textContent.includes("¥15.00") && billsPage.textContent.includes("¥12.00"));
         const rechargeTable = billsPage.querySelector("table");
@@ -199,11 +211,13 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         grants.click();
         check.equal(billsPage.querySelector("table"), rechargeTable);
         check.equal(grants.getAttribute("aria-pressed"), "false");
-        resolveGrants({nextCursor: null, items: [{id: "G-0001", createdAt: Date.UTC(2026, 11, 1),
+        resolveGrants({nextCursor: "older", items: [{id: "G-0001", createdAt: Date.UTC(2026, 11, 1),
             grantReason: "ANNUAL_CURRENT", grantState: "ACTIVE", grantedUnits: "800000000", remainingUnits: "800000000"}]});
         await new Promise(resolve => setTimeout(resolve, 0));
         check.equal(grants.getAttribute("aria-pressed"), "true");
         check.ok(billsPage.textContent.includes("¥8.00"));
+        checkTableBorders(billsPage);
+        check.equal(billsPage.querySelector('[data-wallet="more"]'), null);
         dispatch({...baseline, accountStatus: 2, hasAIHistory: true});
         check.equal(card.childElementCount, 0);
         check.equal(details.classList.contains("config__view--show"), false);

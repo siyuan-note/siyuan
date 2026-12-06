@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "Tháng trước",
 	"aiBuiltinLifetime": "Gói trọn đời cũ",
 	"aiBuiltinLifetimeCharged": "Tổng chi tiêu",
-	"aiBuiltinMetered": "Dịch vụ AI tích hợp của SiYuan tính phí theo mức sử dụng thực tế",
+	"aiBuiltinMetered": "Dịch vụ mô hình đám mây của SiYuan chuyển tiếp yêu cầu đến DeepSeek và tính phí theo mức sử dụng thực tế",
 	"aiBuiltinModelLabel": "${model} · Trả theo mức sử dụng qua SiYuan",
 	"aiBuiltinMonth": "Tháng này",
 	"aiBuiltinOffPeak": "Ngoài giờ cao điểm",

@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "Minulý mesiac",
 	"aiBuiltinLifetime": "Pôvodné doživotné predplatné",
 	"aiBuiltinLifetimeCharged": "Celkové výdavky",
-	"aiBuiltinMetered": "Vstavaná služba AI v SiYuan sa účtuje podľa skutočného využitia",
+	"aiBuiltinMetered": "Cloudová služba modelov SiYuan posiela požiadavky do DeepSeek a účtuje podľa skutočného využitia",
 	"aiBuiltinModelLabel": "${model} · Platba cez SiYuan",
 	"aiBuiltinMonth": "Tento mesiac",
 	"aiBuiltinOffPeak": "Mimo špičky",

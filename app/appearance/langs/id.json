@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "Bulan lalu",
 	"aiBuiltinLifetime": "Langganan seumur hidup lama",
 	"aiBuiltinLifetimeCharged": "Total pengeluaran",
-	"aiBuiltinMetered": "Layanan AI bawaan SiYuan dikenakan biaya sesuai penggunaan aktual",
+	"aiBuiltinMetered": "Layanan model cloud SiYuan meneruskan permintaan ke DeepSeek dan mengenakan biaya sesuai penggunaan aktual",
 	"aiBuiltinModelLabel": "${model} · Bayar sesuai penggunaan SiYuan",
 	"aiBuiltinMonth": "Bulan ini",
 	"aiBuiltinOffPeak": "Di luar jam sibuk",

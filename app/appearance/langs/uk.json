@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "Минулий місяць",
 	"aiBuiltinLifetime": "Попередня довічна підписка",
 	"aiBuiltinLifetimeCharged": "Загальні витрати",
-	"aiBuiltinMetered": "Вбудована служба ШІ в SiYuan оплачується за фактичне використання",
+	"aiBuiltinMetered": "Хмарна служба моделей SiYuan передає запити до DeepSeek і стягує плату за фактичне використання",
 	"aiBuiltinModelLabel": "${model} · Оплата через SiYuan",
 	"aiBuiltinMonth": "Цей місяць",
 	"aiBuiltinOffPeak": "Поза піковими годинами",

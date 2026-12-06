@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "เดือนที่แล้ว",
 	"aiBuiltinLifetime": "การสมัครตลอดชีพเดิม",
 	"aiBuiltinLifetimeCharged": "ค่าใช้จ่ายทั้งหมด",
-	"aiBuiltinMetered": "บริการ AI ในตัวของ SiYuan คิดค่าบริการตามการใช้งานจริง",
+	"aiBuiltinMetered": "บริการโมเดลบนคลาวด์ของ SiYuan ส่งต่อคำขอไปยัง DeepSeek และคิดค่าบริการตามการใช้งานจริง",
 	"aiBuiltinModelLabel": "${model} · จ่ายตามการใช้งานผ่าน SiYuan",
 	"aiBuiltinMonth": "เดือนนี้",
 	"aiBuiltinOffPeak": "นอกช่วงเร่งด่วน",

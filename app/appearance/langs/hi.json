@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "पिछला महीना",
 	"aiBuiltinLifetime": "पुरानी आजीवन सदस्यता",
 	"aiBuiltinLifetimeCharged": "कुल खर्च",
-	"aiBuiltinMetered": "SiYuan की अंतर्निहित AI सेवा का शुल्क वास्तविक उपयोग के आधार पर लगता है",
+	"aiBuiltinMetered": "SiYuan की क्लाउड मॉडल सेवा अनुरोधों को DeepSeek को भेजती है और वास्तविक उपयोग के आधार पर शुल्क लेती है",
 	"aiBuiltinModelLabel": "${model} · SiYuan के ज़रिए उपयोग के अनुसार भुगतान",
 	"aiBuiltinMonth": "इस महीने",
 	"aiBuiltinOffPeak": "कम व्यस्त समय",

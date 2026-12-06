@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "الشهر الماضي",
 	"aiBuiltinLifetime": "الاشتراك القديم مدى الحياة",
 	"aiBuiltinLifetimeCharged": "إجمالي الإنفاق",
-	"aiBuiltinMetered": "خدمة ذكاء اصطناعي مدمجة في SiYuan، تُحسب تكلفتها حسب الاستخدام الفعلي",
+	"aiBuiltinMetered": "خدمة النماذج السحابية من SiYuan (عبر DeepSeek)، تُحسب تكلفتها حسب الاستخدام الفعلي",
 	"aiBuiltinModelLabel": "${model} · الدفع حسب الاستخدام عبر SiYuan",
 	"aiBuiltinMonth": "هذا الشهر",
 	"aiBuiltinOffPeak": "خارج أوقات الذروة",

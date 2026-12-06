@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "החודש שעבר",
 	"aiBuiltinLifetime": "מינוי ותיק לכל החיים",
 	"aiBuiltinLifetimeCharged": "סך כל ההוצאות",
-	"aiBuiltinMetered": "שירות הבינה המלאכותית המובנה של SiYuan מחויב לפי השימוש בפועל",
+	"aiBuiltinMetered": "שירות המודלים בענן של SiYuan מעביר בקשות ל־DeepSeek ומחייב לפי השימוש בפועל",
 	"aiBuiltinModelLabel": "${model} · תשלום לפי שימוש דרך SiYuan",
 	"aiBuiltinMonth": "החודש",
 	"aiBuiltinOffPeak": "מחוץ לשעות השיא",

@@ -40,7 +40,7 @@
 	"aiBuiltinLastMonth": "先月",
 	"aiBuiltinLifetime": "旧無期限サブスクリプション",
 	"aiBuiltinLifetimeCharged": "累計利用額",
-	"aiBuiltinMetered": "SiYuan に組み込まれた AI サービスで、実際の利用量に応じて料金がかかります",
+	"aiBuiltinMetered": "SiYuan のクラウドモデルサービスがリクエストを DeepSeek に中継し、実際の利用量に応じて料金がかかります",
 	"aiBuiltinModelLabel": "${model} · SiYuan 従量課金",
 	"aiBuiltinMonth": "今月",
 	"aiBuiltinOffPeak": "オフピーク",

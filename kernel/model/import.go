@@ -1487,15 +1487,14 @@ func ImportData(zipPath string) (err error) {
 	defer unlockSync()
 
 	logging.LogInfof("import data from [%s]", zipPath)
-	baseName := filepath.Base(zipPath)
-	ext := filepath.Ext(baseName)
-	baseName = strings.TrimSuffix(baseName, ext)
-	unzipPath := filepath.Join(filepath.Dir(zipPath), baseName)
-	err = gulu.Zip.Unzip(zipPath, unzipPath)
+	unzipPath, err := os.MkdirTemp(filepath.Dir(zipPath), "data-import-")
 	if err != nil {
-		return
+		return err
 	}
 	defer os.RemoveAll(unzipPath)
+	if err = gulu.Zip.Unzip(zipPath, unzipPath); err != nil {
+		return err
+	}
 
 	files, err := filepath.Glob(filepath.Join(unzipPath, "*/*.sy"))
 	if err != nil {

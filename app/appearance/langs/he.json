@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "טעינות",
+	"aiBuiltinBillGifts": "יתרות מתנה",
 	"flashcardReviewPreferredDeck": "סקירת החפיסה המועדפת",
 	"aiBuiltinAppStorePendingHelp": "אם חלון התשלום לא נפתח, יש למסור לתמיכה את מספר ההזמנה ${id} לבדיקה ואז לרענן את המצב",
 	"aiBuiltinPaymentWindowExpired": "מועד התשלום חלף ומצב התשלום ממתין לאימות",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "מה יישלח",
 	"aiBuiltinExhausted": "נוצל במלואו",
 	"aiBuiltinGiftDeducted": "יתרת מתנה שנוצלה",
-	"aiBuiltinGrantBills": "היסטוריית יתרות מתנה",
 	"aiBuiltinGranted": "יתרת מתנה",
 	"aiBuiltinIncludesAuxiliary": "כותרות אוטומטיות ודחיסת הקשר עשויות להיות כרוכות בחיוב נפרד",
 	"aiBuiltinLastMonth": "החודש שעבר",

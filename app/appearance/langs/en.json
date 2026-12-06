@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Top-ups",
+	"aiBuiltinBillGifts": "Gift credits",
 	"flashcardReviewPreferredDeck": "Review preferred deck",
 	"aiBuiltinAppStorePendingHelp": "If the payment sheet did not open, give order ${id} to Support for review, then refresh the status",
 	"aiBuiltinPaymentWindowExpired": "Payment window expired. Payment status is pending verification",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "What will be sent",
 	"aiBuiltinExhausted": "Used up",
 	"aiBuiltinGiftDeducted": "Gift credit used",
-	"aiBuiltinGrantBills": "Gift credit history",
 	"aiBuiltinGranted": "Gift credit",
 	"aiBuiltinIncludesAuxiliary": "Automatic titles and context compression may be billed separately",
 	"aiBuiltinLastMonth": "Last month",

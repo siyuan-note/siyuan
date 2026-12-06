@@ -230,6 +230,8 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         check.ok(billsPage.textContent.includes("¥15.00") && billsPage.textContent.includes("¥12.00"));
         const rechargeTable = billsPage.querySelector("table");
         const grants = billsPage.querySelector<HTMLButtonElement>('[data-wallet="grants"]');
+        check.equal(billsPage.querySelector('[data-wallet="recharge"]').textContent, languages.aiBuiltinBillRecharges);
+        check.equal(grants.textContent, languages.aiBuiltinBillGifts);
         let resolveGrants: (data: AIBuiltinGrantBills) => void;
         grantsResponse = new Promise(resolve => { resolveGrants = resolve; });
         grants.click();

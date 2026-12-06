@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Isi ulang",
+	"aiBuiltinBillGifts": "Kredit hadiah",
 	"flashcardReviewPreferredDeck": "Ulangi dek pilihan",
 	"aiBuiltinAppStorePendingHelp": "Jika jendela pembayaran tidak terbuka, berikan nomor pesanan ${id} kepada dukungan untuk diperiksa, lalu muat ulang status",
 	"aiBuiltinPaymentWindowExpired": "Batas waktu pembayaran telah berakhir dan status pembayaran masih menunggu verifikasi",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Materi yang dikirim",
 	"aiBuiltinExhausted": "Habis",
 	"aiBuiltinGiftDeducted": "Kredit hadiah terpakai",
-	"aiBuiltinGrantBills": "Riwayat kredit hadiah",
 	"aiBuiltinGranted": "Kredit hadiah",
 	"aiBuiltinIncludesAuxiliary": "Judul otomatis dan kompresi konteks dapat ditagih terpisah",
 	"aiBuiltinLastMonth": "Bulan lalu",

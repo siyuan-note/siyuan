@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Bakiye yüklemeleri",
+	"aiBuiltinBillGifts": "Hediye kredileri",
 	"flashcardReviewPreferredDeck": "Tercih edilen desteyi tekrar et",
 	"aiBuiltinAppStorePendingHelp": "Ödeme ekranı açılmadıysa ${id} numaralı siparişi inceleme için desteğe iletin, ardından durumu yenileyin",
 	"aiBuiltinPaymentWindowExpired": "Ödeme süresi doldu, ödeme durumu doğrulama bekliyor",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Gönderilecek içerik",
 	"aiBuiltinExhausted": "Tükendi",
 	"aiBuiltinGiftDeducted": "Kullanılan hediye kredi",
-	"aiBuiltinGrantBills": "Hediye kredi geçmişi",
 	"aiBuiltinGranted": "Hediye kredi",
 	"aiBuiltinIncludesAuxiliary": "Otomatik başlıklar ve bağlam sıkıştırma ayrı ücretlendirilebilir",
 	"aiBuiltinLastMonth": "Geçen ay",

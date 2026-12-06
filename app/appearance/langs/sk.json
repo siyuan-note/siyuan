@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Dobitia",
+	"aiBuiltinBillGifts": "Darovaný kredit",
 	"flashcardReviewPreferredDeck": "Zopakovať preferovaný balíček",
 	"aiBuiltinAppStorePendingHelp": "Ak sa platobné okno neotvorilo, odošlite číslo objednávky ${id} podpore na overenie a potom obnovte stav",
 	"aiBuiltinPaymentWindowExpired": "Lehota na platbu uplynula a stav platby čaká na overenie",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Rozsah odoslania",
 	"aiBuiltinExhausted": "Vyčerpané",
 	"aiBuiltinGiftDeducted": "Použitý darovaný kredit",
-	"aiBuiltinGrantBills": "História darovaného kreditu",
 	"aiBuiltinGranted": "Darovaný kredit",
 	"aiBuiltinIncludesAuxiliary": "Automatické názvy a kompresia kontextu sa môžu účtovať samostatne",
 	"aiBuiltinLastMonth": "Minulý mesiac",

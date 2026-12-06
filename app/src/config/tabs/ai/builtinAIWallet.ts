@@ -187,7 +187,7 @@ export const showBuiltinAIBills = (host?: HTMLElement) => {
     const refresh = () => { if (!document.hidden) void load(); };
     const body = host || makeWalletDialog(lang.aiBuiltinBills, () => document.removeEventListener("visibilitychange", refresh)).body;
     body.innerHTML = `<div class="config-ai-wallet__actions">
-${control("recharge", lang.aiBuiltinRechargeBills)}${control("grants", lang.aiBuiltinGrantBills)}
+${control("recharge", lang.aiBuiltinBillRecharges)}${control("grants", lang.aiBuiltinBillGifts)}
 </div><div data-wallet-list class="config-ai-wallet__table b3-typography"></div><div data-wallet-bill-feedback></div>`;
     const list = body.querySelector<HTMLElement>("[data-wallet-list]");
     const feedback = body.querySelector<HTMLElement>("[data-wallet-bill-feedback]");

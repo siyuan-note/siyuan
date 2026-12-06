@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Aufladungen",
+	"aiBuiltinBillGifts": "Geschenkguthaben",
 	"flashcardReviewPreferredDeck": "Bevorzugten Stapel wiederholen",
 	"aiBuiltinAppStorePendingHelp": "Falls das Zahlungsfenster nie erschien, gib dem Support die Bestellnummer ${id} und aktualisiere danach den Status",
 	"aiBuiltinPaymentWindowExpired": "Zahlungsfrist abgelaufen, Zahlungsstatus wird noch geprüft",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Was wird gesendet?",
 	"aiBuiltinExhausted": "Aufgebraucht",
 	"aiBuiltinGiftDeducted": "Verbrauchtes Geschenkguthaben",
-	"aiBuiltinGrantBills": "Geschenkguthaben-Verlauf",
 	"aiBuiltinGranted": "Geschenkguthaben",
 	"aiBuiltinIncludesAuxiliary": "Automatische Titel und Kontextkomprimierung können separat berechnet werden",
 	"aiBuiltinLastMonth": "Letzter Monat",

@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Doładowania",
+	"aiBuiltinBillGifts": "Bonusy",
 	"flashcardReviewPreferredDeck": "Powtórz preferowaną talię",
 	"aiBuiltinAppStorePendingHelp": "Jeśli okno płatności się nie otworzyło, podaj pomocy technicznej numer zamówienia ${id} do sprawdzenia, a następnie odśwież stan",
 	"aiBuiltinPaymentWindowExpired": "Termin płatności minął, a status płatności oczekuje na weryfikację",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Zakres wysyłanych treści",
 	"aiBuiltinExhausted": "Wykorzystano",
 	"aiBuiltinGiftDeducted": "Wykorzystany bonus",
-	"aiBuiltinGrantBills": "Historia bonusów",
 	"aiBuiltinGranted": "Bonus",
 	"aiBuiltinIncludesAuxiliary": "Za automatyczne tytuły i kompresję kontekstu mogą zostać naliczone osobne opłaty",
 	"aiBuiltinLastMonth": "Poprzedni miesiąc",

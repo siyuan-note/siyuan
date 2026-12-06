@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "儲值",
+	"aiBuiltinBillGifts": "贈送",
 	"flashcardReviewPreferredDeck": "複習首選卡包",
 	"aiBuiltinAppStorePendingHelp": "如果付款視窗未開啟，請提供訂單編號 ${id} 給支援人員確認，再重新整理付款狀態",
 	"aiBuiltinPaymentWindowExpired": "付款時間已過，付款結果待確認",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "傳送範圍",
 	"aiBuiltinExhausted": "已用完",
 	"aiBuiltinGiftDeducted": "贈額折抵",
-	"aiBuiltinGrantBills": "贈送帳單",
 	"aiBuiltinGranted": "發放金額",
 	"aiBuiltinIncludesAuxiliary": "自動標題與上下文壓縮可能分別計費",
 	"aiBuiltinLastMonth": "上月",

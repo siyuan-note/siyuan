@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "شحن الرصيد",
+	"aiBuiltinBillGifts": "رصيد هدية",
 	"flashcardReviewPreferredDeck": "مراجعة المجموعة المفضلة",
 	"aiBuiltinAppStorePendingHelp": "إذا لم تظهر نافذة الدفع، أعطِ الدعم رقم الطلب ${id} للتحقق منه، ثم حدّث الحالة",
 	"aiBuiltinPaymentWindowExpired": "انتهت مهلة الدفع، وحالة الدفع بانتظار التحقق",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "ما سيُرسَل",
 	"aiBuiltinExhausted": "مستنفد",
 	"aiBuiltinGiftDeducted": "رصيد الهدية المستخدم",
-	"aiBuiltinGrantBills": "سجل رصيد الهدية",
 	"aiBuiltinGranted": "رصيد هدية",
 	"aiBuiltinIncludesAuxiliary": "قد تُحتسب رسوم منفصلة للعناوين التلقائية وضغط السياق",
 	"aiBuiltinLastMonth": "الشهر الماضي",

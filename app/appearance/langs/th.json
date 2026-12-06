@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "เติมเงิน",
+	"aiBuiltinBillGifts": "เครดิตของขวัญ",
 	"flashcardReviewPreferredDeck": "ทบทวนสำรับที่ต้องการ",
 	"aiBuiltinAppStorePendingHelp": "หากหน้าต่างชำระเงินไม่เปิด ให้ส่งหมายเลขคำสั่งซื้อ ${id} ให้ฝ่ายสนับสนุนตรวจสอบ แล้วรีเฟรชสถานะ",
 	"aiBuiltinPaymentWindowExpired": "หมดเวลาชำระเงินแล้ว สถานะการชำระเงินรอตรวจสอบ",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "เนื้อหาที่จะส่ง",
 	"aiBuiltinExhausted": "ใช้หมดแล้ว",
 	"aiBuiltinGiftDeducted": "เครดิตของขวัญที่ใช้",
-	"aiBuiltinGrantBills": "ประวัติเครดิตของขวัญ",
 	"aiBuiltinGranted": "เครดิตของขวัญ",
 	"aiBuiltinIncludesAuxiliary": "การสร้างชื่ออัตโนมัติและการย่อบริบทอาจมีค่าใช้จ่ายแยกกัน",
 	"aiBuiltinLastMonth": "เดือนที่แล้ว",

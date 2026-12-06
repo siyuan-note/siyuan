@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Поповнення",
+	"aiBuiltinBillGifts": "Подарункові кредити",
 	"flashcardReviewPreferredDeck": "Повторити бажану колоду",
 	"aiBuiltinAppStorePendingHelp": "Якщо вікно оплати не відкрилося, передайте номер замовлення ${id} службі підтримки для перевірки, а потім оновіть стан",
 	"aiBuiltinPaymentWindowExpired": "Строк оплати минув, результат платежу очікує на перевірку",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Що буде надіслано",
 	"aiBuiltinExhausted": "Вичерпано",
 	"aiBuiltinGiftDeducted": "Використаний подарунковий кредит",
-	"aiBuiltinGrantBills": "Історія подарункових кредитів",
 	"aiBuiltinGranted": "Подарунковий кредит",
 	"aiBuiltinIncludesAuxiliary": "Автоматичні заголовки й стиснення контексту можуть оплачуватися окремо",
 	"aiBuiltinLastMonth": "Минулий місяць",

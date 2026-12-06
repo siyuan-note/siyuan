@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "チャージ",
+	"aiBuiltinBillGifts": "付与",
 	"flashcardReviewPreferredDeck": "優先デッキを復習",
 	"aiBuiltinAppStorePendingHelp": "支払い画面が開かなかった場合は、注文番号 ${id} をサポートに伝えて確認を依頼し、その後ステータスを更新してください",
 	"aiBuiltinPaymentWindowExpired": "支払期限を過ぎました。支払い結果は確認待ちです",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "送信の範囲",
 	"aiBuiltinExhausted": "使用済み",
 	"aiBuiltinGiftDeducted": "付与残高の使用",
-	"aiBuiltinGrantBills": "付与履歴",
 	"aiBuiltinGranted": "付与額",
 	"aiBuiltinIncludesAuxiliary": "タイトルの自動生成とコンテキスト圧縮は別途課金される場合があります",
 	"aiBuiltinLastMonth": "先月",

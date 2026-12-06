@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "充值",
+	"aiBuiltinBillGifts": "赠送",
 	"flashcardReviewPreferredDeck": "复习首选卡包",
 	"aiBuiltinAppStorePendingHelp": "如果付款面板没有打开，请提供订单号 ${id} 给支持人员核实，再刷新支付状态",
 	"aiBuiltinPaymentWindowExpired": "付款时间已过，支付结果待核实",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "发送范围",
 	"aiBuiltinExhausted": "已用完",
 	"aiBuiltinGiftDeducted": "赠额抵扣",
-	"aiBuiltinGrantBills": "赠送账单",
 	"aiBuiltinGranted": "发放金额",
 	"aiBuiltinIncludesAuxiliary": "自动标题和上下文压缩可能分别计费",
 	"aiBuiltinLastMonth": "上月",

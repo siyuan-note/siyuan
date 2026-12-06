@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Nạp tiền",
+	"aiBuiltinBillGifts": "Tín dụng tặng",
 	"flashcardReviewPreferredDeck": "Ôn tập bộ thẻ ưu tiên",
 	"aiBuiltinAppStorePendingHelp": "Nếu cửa sổ thanh toán không mở, hãy gửi mã đơn ${id} cho bộ phận hỗ trợ kiểm tra rồi làm mới trạng thái",
 	"aiBuiltinPaymentWindowExpired": "Đã hết thời hạn thanh toán, trạng thái thanh toán đang chờ xác minh",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Nội dung sẽ gửi",
 	"aiBuiltinExhausted": "Đã dùng hết",
 	"aiBuiltinGiftDeducted": "Tín dụng tặng đã dùng",
-	"aiBuiltinGrantBills": "Lịch sử tín dụng tặng",
 	"aiBuiltinGranted": "Tín dụng tặng",
 	"aiBuiltinIncludesAuxiliary": "Tiêu đề tự động và nén ngữ cảnh có thể tính phí riêng",
 	"aiBuiltinLastMonth": "Tháng trước",

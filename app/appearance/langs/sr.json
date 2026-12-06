@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Dopune",
+	"aiBuiltinBillGifts": "Poklon-kredit",
 	"flashcardReviewPreferredDeck": "Ponovi željeni špil",
 	"aiBuiltinAppStorePendingHelp": "Ако се прозор за плаћање није отворио, пошаљите број поруџбине ${id} подршци на проверу, па освежите статус",
 	"aiBuiltinPaymentWindowExpired": "Рок за плаћање је истекао, а статус уплате чека проверу",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Sadržaj koji se šalje",
 	"aiBuiltinExhausted": "Potrošeno",
 	"aiBuiltinGiftDeducted": "Iskorišćen poklon-kredit",
-	"aiBuiltinGrantBills": "Istorija poklon-kredita",
 	"aiBuiltinGranted": "Poklon-kredit",
 	"aiBuiltinIncludesAuxiliary": "Automatski naslovi i sažimanje konteksta mogu se naplatiti posebno",
 	"aiBuiltinLastMonth": "Prošli mesec",

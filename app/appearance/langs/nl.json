@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Opwaarderingen",
+	"aiBuiltinBillGifts": "Cadeautegoed",
 	"flashcardReviewPreferredDeck": "Voorkeursstapel herhalen",
 	"aiBuiltinAppStorePendingHelp": "Als het betaalvenster niet is geopend, geef dan bestelnummer ${id} door aan de ondersteuning en vernieuw daarna de status",
 	"aiBuiltinPaymentWindowExpired": "De betaaltermijn is verstreken en de betaalstatus moet nog worden geverifieerd",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Wat wordt verzonden",
 	"aiBuiltinExhausted": "Opgebruikt",
 	"aiBuiltinGiftDeducted": "Gebruikt cadeautegoed",
-	"aiBuiltinGrantBills": "Geschiedenis van cadeautegoed",
 	"aiBuiltinGranted": "Cadeautegoed",
 	"aiBuiltinIncludesAuxiliary": "Automatische titels en contextcompressie kunnen apart in rekening worden gebracht",
 	"aiBuiltinLastMonth": "Vorige maand",

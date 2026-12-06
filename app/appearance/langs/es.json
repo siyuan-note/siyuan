@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Recargas",
+	"aiBuiltinBillGifts": "Créditos de regalo",
 	"flashcardReviewPreferredDeck": "Repasar el mazo preferido",
 	"aiBuiltinAppStorePendingHelp": "Si no apareció la ventana de pago, envía el pedido ${id} a soporte para su revisión y luego actualiza el estado",
 	"aiBuiltinPaymentWindowExpired": "El plazo de pago venció y el estado del pago está pendiente de verificación",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Qué se enviará",
 	"aiBuiltinExhausted": "Agotado",
 	"aiBuiltinGiftDeducted": "Crédito de regalo utilizado",
-	"aiBuiltinGrantBills": "Historial de créditos de regalo",
 	"aiBuiltinGranted": "Crédito de regalo",
 	"aiBuiltinIncludesAuxiliary": "Los títulos automáticos y la compresión del contexto pueden cobrarse por separado",
 	"aiBuiltinLastMonth": "Mes pasado",

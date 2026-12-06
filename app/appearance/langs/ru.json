@@ -1,4 +1,6 @@
 {
+	"aiBuiltinBillRecharges": "Пополнения",
+	"aiBuiltinBillGifts": "Бонусы",
 	"flashcardReviewPreferredDeck": "Повторить предпочтительную колоду",
 	"aiBuiltinAppStorePendingHelp": "Если окно оплаты не открылось, передайте номер заказа ${id} в службу поддержки для проверки, затем обновите статус",
 	"aiBuiltinPaymentWindowExpired": "Срок оплаты истёк, результат платежа ожидает проверки",
@@ -26,7 +28,6 @@
 	"aiBuiltinDisclosureTitle": "Что будет отправлено",
 	"aiBuiltinExhausted": "Израсходовано",
 	"aiBuiltinGiftDeducted": "Списано с бонусного баланса",
-	"aiBuiltinGrantBills": "История бонусов",
 	"aiBuiltinGranted": "Начисленный бонус",
 	"aiBuiltinIncludesAuxiliary": "Автозаголовок и сжатие контекста могут оплачиваться отдельно",
 	"aiBuiltinLastMonth": "Прошлый месяц",

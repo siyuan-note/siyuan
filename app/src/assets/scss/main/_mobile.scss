@@ -384,8 +384,13 @@ body.mobile-keyboard--open {
 
       > .mobile-document-title-editor {
         max-height: 30px;
-        overflow: auto;
+        scrollbar-width: none;
         cursor: text;
+
+        > .protyle-title__rich {
+          width: max-content;
+          min-width: 100%;
+        }
 
         .protyle-wysiwyg {
           font-size: inherit;

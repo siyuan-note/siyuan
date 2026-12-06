@@ -611,6 +611,7 @@ export const handleTouchMove = (event: TouchEvent) => {
         longPressTouchRange = undefined;
     }
     if (!clientX || !clientY ||
+        target.closest(".mobile-document-title-editor") ||
         target.tagName === "AUDIO" ||
         document.getElementById("dragGhost") ||
         hasClosestByClassName(target, "b3-dialog", true) ||

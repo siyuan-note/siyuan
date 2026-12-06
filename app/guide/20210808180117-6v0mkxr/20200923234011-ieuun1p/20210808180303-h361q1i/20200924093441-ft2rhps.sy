@@ -2199,6 +2199,29 @@
 			]
 		},
 		{
+			"ID": "20261206103200-8p3r2nv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206103200-8p3r2nv",
+				"updated": "20261206103200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the empty paragraph at the end of a callout to continue writing below it."
+				}
+			]
+		},
+		{
 			"ID": "20251211094305-py67twd",
 			"Type": "NodeCallout",
 			"Properties": {

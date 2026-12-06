@@ -2324,6 +2324,29 @@
 			]
 		},
 		{
+			"ID": "20261206103200-b3f8hg2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206103200-b3f8hg2",
+				"updated": "20261206103200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "コールアウトブロック末尾の空の段落で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと、ブロックの下に続けて入力できます。"
+				}
+			]
+		},
+		{
 			"ID": "20251211094239-hhtrwax",
 			"Type": "NodeCallout",
 			"Properties": {

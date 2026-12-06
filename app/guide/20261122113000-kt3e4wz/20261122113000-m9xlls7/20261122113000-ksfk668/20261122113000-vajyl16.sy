@@ -2254,6 +2254,29 @@
 			]
 		},
 		{
+			"ID": "20261206103200-5c2q9jb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206103200-5c2q9jb",
+				"updated": "20261206103200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы продолжить ввод под блоком-выноской, нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в пустом абзаце в конце блока."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-a62sqge",
 			"Type": "NodeCallout",
 			"Properties": {

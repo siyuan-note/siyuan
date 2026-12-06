@@ -2202,6 +2202,29 @@
 			]
 		},
 		{
+			"ID": "20261206103200-k4r6t8a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206103200-k4r6t8a",
+				"updated": "20261206103200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在提示块末尾的空段落中按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，可在提示块下方继续输入。"
+				}
+			]
+		},
+		{
 			"ID": "20251211093951-xtkv05z",
 			"Type": "NodeCallout",
 			"Properties": {

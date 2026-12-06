@@ -1984,8 +1984,26 @@
   min-width: 0;
 
   &__card {
-    margin-bottom: 8px;
-    padding: 12px;
+    margin-bottom: 16px;
+  }
+
+  &__sections {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    margin: 8px var(--b3-ui-config-padding, 24px);
+
+    h2 {
+      margin: 0 16px 12px;
+    }
+  }
+
+  &__overview {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
   }
 
   &__actions {
@@ -1995,10 +2013,11 @@
     gap: 8px;
   }
 
-  &__heading {
-    > button {
-      margin-inline-start: auto;
-    }
+  &__balance {
+    margin-top: 8px;
+    font-size: 1.5em;
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
   &__metrics {
@@ -2025,17 +2044,50 @@
     table {
       width: 100%;
       text-align: start;
+      margin: 0;
     }
 
-    th,
+    &.b3-typography table th,
+    &.b3-typography table td {
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
     td {
-      padding: 4px;
+      font-variant-numeric: tabular-nums;
     }
+  }
 
-    meter {
-      display: block;
-      width: 100%;
-    }
+  &__usage-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 8px;
+  }
+
+  &__usage-overview:empty {
+    display: none;
+  }
+
+  &__chart {
+    display: flex;
+    align-items: end;
+    gap: clamp(1px, .5vw, 4px);
+    height: 96px;
+    margin-top: 10px;
+    border-bottom: 1px solid var(--b3-theme-surface-lighter);
+  }
+
+  &__bar {
+    flex: 1;
+    height: var(--ai-usage-height);
+    min-width: 0;
+    background-color: var(--b3-theme-primary);
+    border-radius: var(--b3-border-radius-s) var(--b3-border-radius-s) 0 0;
+  }
+
+  &__chart-dates {
+    display: flex;
+    justify-content: space-between;
   }
 
   &__preview {

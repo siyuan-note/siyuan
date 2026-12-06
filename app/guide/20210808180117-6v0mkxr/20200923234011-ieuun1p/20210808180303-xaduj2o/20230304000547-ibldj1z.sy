@@ -90,7 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to check availability, prices, usage, or bill history. Recharge through LD246 or use the App Store purchase on native iOS. When the Alipay payment window expires, open the recharge bill again to check the latest payment status. If the iOS app cannot load the App Store price, tap Retry to reload it."
+					"Data": " and open the SiYuan DeepSeek card to see your balance, prices, usage, and bills. Recharge through LD246 or use the App Store purchase on native iOS. When the Alipay payment window expires, open the recharge bill again to check the latest payment status. If the iOS app cannot load the App Store price, tap Retry to reload it."
 				}
 			]
 		},
@@ -104,7 +104,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In a supported model selector, choose DeepSeek Flash marked as SiYuan pay as you go and review the material to be sent. Confirming the send lets SiYuan forward the material to DeepSeek. Charges use verified usage, using gift credit first. The next recharge pays off any outstanding debt. Set the editor and agent defaults separately in AI settings. Each choice belongs to the current account and workspace. In the Memory settings, select the paid model and approve the background sending scope before enabling automatic organization. Use Translate in the memory overview to review and approve a paid translation."
+					"Data": "Choose siyuan-dsf in a supported model selector. In Agent, clicking Send forwards the message and relevant conversation context to DeepSeek. In the editor, review the material before confirming the send. Charges use verified usage, using gift credit first. The next recharge pays off any outstanding debt. Set the editor and agent defaults separately in AI settings. Each choice belongs to the current account and workspace. In the Memory settings, select the paid model and approve the background sending scope before enabling automatic organization. Use Translate in the memory overview to review and approve a paid translation."
 				}
 			]
 		},

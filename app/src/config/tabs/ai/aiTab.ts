@@ -17,9 +17,9 @@ import {
 import {
     genProviderCardsHtml,
     mountProviderCards,
+    mountBuiltinAIProviderCard,
     genGroupedModelPickerHtml,
     mountGroupedModelPicker,
-    syncGroupedModelPickers,
 } from "./aiProviderUi";
 import {
     getAgentCapabilityKeywords,
@@ -41,7 +41,6 @@ import {registerAiMemoryGroup} from "./aiMemory";
 import {getReasoningEffortOptions} from "../../../ai/reasoningEffort";
 import {isDisabledFeature} from "../../../protyle/util/compatibility";
 import {aiConfigApi} from "./aiRuntime";
-import {mountBuiltinAIWalletCard} from "./builtinAIWallet";
 
 const registerAiProvidersGroup = (tab: SettingTabBuilder) => {
     const group = tab.group("providers", window.siyuan.languages.apiProvider);
@@ -400,10 +399,7 @@ export const registerAiTab = (tab: SettingTabBuilder) => {
             key: "builtinAI",
             keywords: [window.siyuan.languages.aiBuiltinProvider],
             html: () => "<div data-builtin-ai-wallet></div>",
-            afterMount: root => {
-                const host = root.querySelector<HTMLElement>("[data-builtin-ai-wallet]");
-                if (host) mountBuiltinAIWalletCard(host, () => syncGroupedModelPickers(root));
-            },
+            afterMount: root => mountBuiltinAIProviderCard(root),
         });
         if (provider) {
             group.textBlock("deepSeekApiKey", {

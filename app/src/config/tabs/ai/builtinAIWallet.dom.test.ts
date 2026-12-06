@@ -99,6 +99,11 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         if (name.endsWith("/builtinMoney")) return money;
         return {};
     }) as typeof import("./builtinAIWallet");
+    const providers = compile(sources.providers, (name: string) => {
+        if (name === "./builtinAIWallet") return wallet;
+        if (name.endsWith("/escape")) return escape;
+        return {};
+    }) as typeof import("./aiProviderUi");
     Object.assign(window, {siyuan: {languages, user: {userId: "scope-test"}}});
     const baseline = {contractVersion: 121, statusVersion: 1, hasAIHistory: false};
     for (const [theme, css] of [["light", sources.desktop], ["dark", sources.mobile]]) {
@@ -108,11 +113,13 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         document.head.append(style);
         surface = document.createElement("div");
         surface.style.width = theme === "light" ? "760px" : "320px";
-        surface.innerHTML = '<div data-card></div><div data-history class="fn__none"><button data-builtin-ai-history></button></div>';
+        surface.style.position = "relative";
+        surface.style.overflow = "hidden";
+        surface.innerHTML = '<div data-builtin-ai-wallet></div><div data-history class="fn__none"><button data-builtin-ai-history></button></div>';
         document.body.append(surface);
-        const card = surface.querySelector<HTMLElement>("[data-card]");
+        const card = surface.querySelector<HTMLElement>("[data-builtin-ai-wallet]");
         const history = surface.querySelector<HTMLElement>("[data-history]");
-        wallet.mountBuiltinAIWalletCard(card, () => {});
+        providers.mountBuiltinAIProviderCard(surface);
         wallet.mountBuiltinAIHistoryEntry(surface);
         dispatch(undefined);
         check.equal(card.childElementCount, 0);
@@ -120,8 +127,14 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         dispatch({...baseline, accountStatus: 0});
         check.equal(card.childElementCount, 0);
         dispatch({...baseline, accountStatus: 1, availableUnits: "-1"});
-        check.ok(card.textContent.includes("−¥<0.01"));
-        check.ok(card.textContent.includes("−¥0.00000001"));
+        const provider = card.querySelector<HTMLElement>("[data-wallet-provider]");
+        check.equal(provider.querySelector("img").getAttribute("src"), "/stage/icon.png");
+        check.equal(provider.querySelector(".config-name").textContent, languages.aiBuiltinProvider);
+        check.equal(provider.querySelector("[data-wallet]"), null);
+        provider.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));
+        const details = surface.querySelector<HTMLElement>(".config-ai-provider__view.config__view--show");
+        check.ok(details.textContent.includes("−¥<0.01"));
+        check.ok(details.textContent.includes("−¥0.00000001"));
         dispatch({...baseline, accountStatus: 1, availableUnits: response.availableUnits,
             channels: [{paymentChannel: "alipay", enabled: true}],
             prices: ["OFF_PEAK", "PEAK"].map(priceSlot => ({
@@ -131,31 +144,40 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
                 missPriceUnits: priceSlot === "PEAK" ? "220000000" : "110000000",
                 outputPriceUnits: priceSlot === "PEAK" ? "880000000" : "440000000",
             }))});
-        check.equal(card.querySelector<HTMLAnchorElement>("a").href, "https://ld246.com/ai/recharge?expectedUserId=scope-test");
-        check.ok(card.textContent.includes("¥9.99"));
+        check.equal(details.querySelector<HTMLAnchorElement>("a").href, "https://ld246.com/ai/recharge?expectedUserId=scope-test");
+        check.ok(details.textContent.includes("¥9.99"));
         check.ok(card.scrollWidth <= card.clientWidth + 1);
         check.equal(calls.filter(action => action === "prepare").length, 0);
-        card.querySelector<HTMLButtonElement>('[data-wallet="prices"]').click();
-        check.ok(dialog.element.textContent.includes("¥0.022"));
-        check.ok(dialog.element.textContent.includes("¥0.044"));
-        check.ok(dialog.element.textContent.includes("09:00–12:00") && dialog.element.textContent.includes("14:00–18:00"));
-        check.ok(dialog.element.textContent.includes("Holidays and makeup workdays follow the same day-of-week rule"));
-        check.ok(dialog.element.scrollWidth <= dialog.element.clientWidth + 1);
-        dialog.destroy();
-        const use = card.querySelector<HTMLButtonElement>('[data-wallet="usage"]');
-        if (theme === "dark") check.ok(use.getBoundingClientRect().height >= 44);
-        use.click();
-        await new Promise(resolve => setTimeout(resolve, 0));
-        const table = dialog.element.querySelector("table");
+        const expand = async (type: string) => {
+            const section = details.querySelector<HTMLDetailsElement>(`[data-wallet-section="${type}"]`);
+            await new Promise<void>(resolve => {
+                section.addEventListener("toggle", () => resolve(), {once: true});
+                section.open = true;
+            });
+            return section;
+        };
+        const prices = await expand("prices");
+        check.equal(surface.scrollLeft, 0);
+        check.equal(prices.querySelectorAll("tbody tr").length, 2);
+        check.equal(prices.querySelectorAll("h3").length, 1);
+        check.ok(prices.textContent.includes("¥0.022"));
+        check.ok(prices.textContent.includes("¥0.044"));
+        check.ok(prices.textContent.includes("09:00–12:00") && prices.textContent.includes("14:00–18:00"));
+        check.ok(prices.textContent.includes("Holidays and makeup workdays follow the same day-of-week rule"));
+        const usage = await expand("usage");
+        check.equal(usage.querySelectorAll(".config-ai-wallet__chart").length, 3);
+        const table = usage.querySelector("table");
         check.equal(table.querySelectorAll("tbody tr").length, 3);
         check.equal(table.querySelector("tbody tr:last-child td:last-child").textContent, "—");
-        check.ok(dialog.element.textContent.includes("9,250"));
-        check.ok(dialog.element.textContent.includes("¥0.03"));
-        check.ok(dialog.element.textContent.includes("¥24.01"));
-        check.ok(dialog.element.scrollWidth <= dialog.element.clientWidth + 1);
-        dialog.destroy();
+        check.ok(usage.textContent.includes("9,250"));
+        check.ok(usage.textContent.includes("¥0.03"));
+        check.ok(usage.textContent.includes("¥24.01"));
+        const billsPage = await expand("bills");
+        check.equal(billsPage.querySelectorAll("tbody tr").length, bills.length);
+        check.ok(billsPage.textContent.includes("¥15.00") && billsPage.textContent.includes("¥12.00"));
         dispatch({...baseline, accountStatus: 2, hasAIHistory: true});
         check.equal(card.childElementCount, 0);
+        check.equal(details.classList.contains("config__view--show"), false);
         check.equal(history.classList.contains("fn__none"), false);
         history.querySelector("button").click();
         await new Promise(resolve => setTimeout(resolve, 0));
@@ -178,7 +200,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         style.remove();
         await new Promise(resolve => setTimeout(resolve, 0));
     }
-    const expectedCalls = ["getUsage", "listRechargeBills", "getRecharge", "getRecharge"];
+    const expectedCalls = ["getUsage", "listRechargeBills", "listRechargeBills", "getRecharge", "getRecharge"];
     check.deepEqual(calls, [...expectedCalls, ...expectedCalls]);
     return "Managed AI desktop/mobile fixture checks passed";
 };
@@ -189,6 +211,7 @@ test("managed AI draws read-only wallet and usage states at desktop and 320px mo
     }).outputText;
     const sources = {
         wallet: compile("src/config/tabs/ai/builtinAIWallet.ts"),
+        providers: compile("src/config/tabs/ai/aiProviderUi.ts"),
         money: compile("src/ai/builtinMoney.ts"),
         escape: compile("src/util/escape.ts"),
         desktop: sass.compile("src/assets/scss/base.scss", {logger: sass.Logger.silent}).css,

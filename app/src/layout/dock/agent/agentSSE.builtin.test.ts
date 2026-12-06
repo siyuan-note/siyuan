@@ -3,7 +3,7 @@ import {test} from "node:test";
 import {ScriptTarget} from "typescript";
 import {loadModule} from "../../../testSupport/loadModule";
 
-test("compiled Agent stream requires paid consent and derives a title key only from a settled original request", async () => {
+test("compiled Agent stream sends the selected paid model directly and derives a title key only from a settled original request", async () => {
     const paidID = "builtin:deepseek/deepseek-flash";
     const paidSession = "0:alice:1";
     const calls: {path: string; body: Record<string, unknown>}[] = [];
@@ -13,8 +13,24 @@ test("compiled Agent stream requires paid consent and derives a title key only f
     const errors: Error[] = [];
     let deny = false;
     let settled = true;
-    class BuiltinAISendCancelled extends Error {}
     class BuiltinAIError extends Error {}
+    const disclosure = loadModule<typeof import("../../../ai/builtinDisclosure")>("src/ai/builtinDisclosure.ts", {
+        require: () => ({
+            AdaptiveDialog: class {
+                constructor() { throw new Error("Agent Send must not open a confirmation dialog"); }
+            },
+            BuiltinAIError,
+            genUUID: () => "test-key",
+            getBuiltinAISession: () => paidSession,
+            getBuiltinAIModels: () => [{id: paidID, providerKey: "deepseek", modelKey: "deepseek-flash", label: "siyuan-dsf"}],
+            refreshBuiltinAIAccount: async () => {},
+            requestBuiltinAI: async (action: string, input: {scene: string; agent: {message: string}}) => {
+                calls.push({path: action, body: {scene: input.scene, message: input.agent.message}});
+                if (deny) throw new BuiltinAIError();
+                return {snapshotId: "snapshot"};
+            },
+        }),
+    }, ScriptTarget.ES2022);
     const api = loadModule<typeof import("./agentSSE")>("src/layout/dock/agent/agentSSE.ts", {
         window: new EventTarget(),
         Response,
@@ -32,7 +48,7 @@ test("compiled Agent stream requires paid consent and derives a title key only f
                     headers: {"Content-Type": "text/event-stream"},
                 });
             },
-            BuiltinAISendCancelled,
+            ...disclosure,
             BuiltinAIError,
             isBuiltinAIModelID: (id: string) => id === paidID,
             getBuiltinAISession: () => paidSession,
@@ -41,11 +57,6 @@ test("compiled Agent stream requires paid consent and derives a title key only f
             lookupBuiltinAIRequest: async (key: string) => {
                 lookups.push(key);
                 return {terminal: settled, billingState: settled ? "SETTLED" : "PENDING"};
-            },
-            prepareBuiltinAISend: async (scene: string, model: string, body: {message: string}) => {
-                calls.push({path: "prepare", body: {scene, model, message: body.message}});
-                if (deny) throw new BuiltinAISendCancelled();
-                return {snapshotId: "snapshot", builtinRequestKey: "test-key"};
             },
             CLOUD_USER_CHANGED_EVENT: "siyuan-cloud-user-changed",
         }),
@@ -62,12 +73,13 @@ test("compiled Agent stream requires paid consent and derives a title key only f
     assert.equal(await send(paidID), undefined);
     assert.deepEqual(calls.map(call => call.path), ["prepare"]);
     assert.deepEqual(tracked, []);
-    assert.ok(errors[0] instanceof BuiltinAISendCancelled);
+    assert.ok(errors[0] instanceof BuiltinAIError);
     deny = false;
     calls.length = 0;
     events.length = 0;
     const title = await send(paidID);
     assert.deepEqual(calls.map(call => call.path), ["prepare", "/api/ai/agent/chat"]);
+    assert.equal(calls[1].body.message, "原始消息");
     assert.equal(calls[1].body.snapshotId, "snapshot");
     assert.equal(calls[1].body.builtinRequestKey, "test-key");
     assert.equal(title && title.builtinRequestKey, "test-key:title");

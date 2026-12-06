@@ -10,7 +10,7 @@ export class BuiltinAISendCancelled extends Error {}
 
 type Scene = "editor" | "agent" | "modelTest" | "ocr" | "automaticOCR" | "memoryMaintain" | "memoryTranslate" | "automaticMemory";
 
-const confirm = (scene: Scene, model: string, preview: AIBuiltinPrepared, signal?: AbortSignal) => new Promise<boolean>(resolve => {
+const confirm = (scene: Exclude<Scene, "agent">, model: string, preview: AIBuiltinPrepared, signal?: AbortSignal) => new Promise<boolean>(resolve => {
     const lang = window.siyuan.languages;
     const scopeText: Partial<Record<Scene, string>> = {
         automaticOCR: lang.aiBuiltinAutomaticOCRScope,
@@ -33,14 +33,12 @@ const confirm = (scene: Scene, model: string, preview: AIBuiltinPrepared, signal
 <p><strong>${escape(model)}</strong></p>
 <p>${escape(scopeText[scene] || lang.aiBuiltinDisclosure)}</p>
 ${preview.previewText ? `<pre class="config-ai-wallet__preview">${escape(preview.previewText)}</pre>` : ""}
-${scene === "agent" && preview.previewMemory ? `<p>${escape(lang.aiMemory)}</p><pre class="config-ai-wallet__preview">${escape(preview.previewMemory)}</pre>` : ""}
 ${/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(preview.previewImage || "") ?
             `<img class="config-ai-wallet__preview-image" src="${escape(preview.previewImage)}" alt="${escape(lang.ocrAIModel)}">` : ""}
 <ul>${[
             preview.includesHistory && scene !== "automaticMemory" ? lang.aiBuiltinIncludesHistory : "",
             preview.includesAttachments ? lang.aiBuiltinIncludesAttachments : "",
-            preview.includesTools || scene === "agent" ? lang.aiBuiltinIncludesTools : "",
-            scene === "agent" ? lang.aiBuiltinIncludesAuxiliary : "",
+            preview.includesTools ? lang.aiBuiltinIncludesTools : "",
         ].filter(Boolean).map(text => `<li>${escape(text)}</li>`).join("")}</ul>
 </div><div class="b3-dialog__action">
 <button type="button" class="b3-button b3-button--touch b3-button--cancel" data-ai-consent="back">${escape(lang.back)}</button>
@@ -79,8 +77,9 @@ export const prepareBuiltinAISend = async (scene: Scene, modelID: string, body?:
         if (error instanceof BuiltinAIError && error.reason) void refreshBuiltinAIAccount();
         throw error;
     }
-    if (signal?.aborted || session !== getBuiltinAISession() || !await confirm(scene, model.label, preview, signal) ||
-        session !== getBuiltinAISession() || signal?.aborted) {
+    if (signal?.aborted || session !== getBuiltinAISession() ||
+        (scene !== "agent" && (!await confirm(scene, model.label, preview, signal) ||
+            session !== getBuiltinAISession() || signal?.aborted))) {
         throw new BuiltinAISendCancelled();
     }
     return {snapshotId: preview.snapshotId, builtinRequestKey: genUUID()};

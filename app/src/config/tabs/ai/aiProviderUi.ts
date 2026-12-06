@@ -148,6 +148,26 @@ export const createProviderView = (root: HTMLElement, backLabel: string, stacked
     return view;
 };
 
+export const mountBuiltinAIProviderCard = (root: HTMLElement) => {
+    const host = root.querySelector<HTMLElement>("[data-builtin-ai-wallet]");
+    if (!host) return;
+    mountBuiltinAIWalletCard(host, () => syncGroupedModelPickers(root), (onBack) => {
+        const view = createProviderView(root, window.siyuan.languages.apiProvider);
+        const back = view.querySelector<HTMLElement>('[data-action="back"]');
+        back.addEventListener("click", onBack);
+        back.setAttribute("role", "button");
+        back.tabIndex = 0;
+        back.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onBack();
+            }
+        });
+        back.focus({preventScroll: true});
+        return {body: view.querySelector<HTMLElement>(".b3-dialog__body"), close: () => removeProviderView(root, view)};
+    });
+};
+
 export const genProviderCardsHtml = (): string => `<div class="b3-label config-item" id="aiProviderCardsBlock">
     <div class="fn__flex">
         ${genConfigItemMainHtml(window.siyuan.languages.apiProvider, window.siyuan.languages.apiProviderTip)}
@@ -998,10 +1018,7 @@ export const mountProviderCards = (root: HTMLElement) => {
         return;
     }
     renderProviderCards(root);
-    const wallet = block.querySelector<HTMLElement>("[data-builtin-ai-wallet]");
-    if (wallet) {
-        mountBuiltinAIWalletCard(wallet, () => syncGroupedModelPickers(root));
-    }
+    mountBuiltinAIProviderCard(root);
     block.addEventListener("click", (event) => {
         const actionElement = (event.target as HTMLElement).closest<HTMLElement>("[data-action]");
         const action = actionElement?.dataset.action;

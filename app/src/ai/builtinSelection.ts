@@ -24,7 +24,9 @@ export const getBuiltinAIModels = () => {
     return account?.accountStatus === 1 && !isDisabledFeature("ai") ? (account.models || []).map(model => ({
         ...model,
         id: `builtin:${model.providerKey}/${model.modelKey}`,
-        label: window.siyuan.languages.aiBuiltinModelLabel.replace("${model}", model.name),
+        label: model.providerKey === "deepseek" && model.modelKey === "deepseek-flash"
+            ? "siyuan-dsf"
+            : window.siyuan.languages.aiBuiltinModelLabel.replace("${model}", model.name),
     })) : [];
 };
 

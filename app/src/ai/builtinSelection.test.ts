@@ -33,6 +33,8 @@ test("paid model defaults are restored only for the explicitly configured scene 
         return exports as typeof import("./builtinSelection");
     };
     const selection = load();
+    assert.equal(selection.getBuiltinAIModels()[0].label, "siyuan-dsf");
+    assert.equal(selection.getBuiltinAIModels()[0].id, modelId);
     assert.equal(selection.getBuiltinAIDefault("agent"), "");
     assert.equal(selection.getBuiltinAIDefault("editing"), "");
     assert.equal(selection.getBuiltinAIDefault("memory"), "");

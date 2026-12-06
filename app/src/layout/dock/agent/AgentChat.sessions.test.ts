@@ -20,6 +20,7 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
     setPermission = async (_id: string, mode: AgentPermissionMode) => mode) => {
     const exports = {} as {AgentChat: {prototype: object}};
     const writes: {key: string; value: unknown}[] = [];
+    const modelWrites: {scene: string; model: string}[] = [];
     let nextSession = 0;
     const account = {session: "alice:1", defaultModel: ""};
     runInNewContext(compiled, {
@@ -31,6 +32,7 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
             setStorageVal: (key: string, value: unknown) => writes.push({key, value}), SessionRevisionConflict,
             getBuiltinAISession: () => account.session,
             getBuiltinAIDefault: () => account.defaultModel,
+            saveDefaultAIModel: (scene: string, model: string) => { modelWrites.push({scene, model}); },
             getBuiltinAISelectionScope: () => account.session,
             isBuiltinAIModelID: (id?: string) => Boolean(id?.startsWith("builtin:")),
             getBuiltinAIModels: () => account.defaultModel ? [
@@ -93,7 +95,7 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
         "clearThinking", "observeStickTarget", "flushThinkingStep"]) {
         chat[method] = (): void => undefined;
     }
-    return {chat, account, attributes, storage, writes};
+    return {chat, account, attributes, storage, writes, modelWrites};
 };
 
 test("navigation can leave a conflicted session while other save failures still block it", async () => {
@@ -182,6 +184,25 @@ test("a late paid catalogue refresh preserves the model explicitly picked in the
     f.chat.checkConfigChanged();
     assert.equal(f.chat.selectedModel, "model");
     assert.equal(f.chat.availableModels().defaultID, f.account.defaultModel);
+});
+
+test("the Agent remembers explicit choices and restores the saved model once the startup account is available", async () => {
+    const f = createPermissionChat();
+    const model = "builtin:deepseek/deepseek-flash";
+    f.account.session = "";
+    delete f.chat.refreshModelOptions;
+    f.chat.updateModelLabel = () => {};
+    f.chat.checkStreamingMarkdownChanged = () => {};
+    f.chat.messagesContainer.querySelector = (): null => null;
+    await f.chat.initSessions();
+    assert.equal(f.chat.selectedModel, "model");
+    f.account.session = "alice:1";
+    f.account.defaultModel = model;
+    f.chat.checkConfigChanged();
+    assert.equal(f.chat.selectedModel, model);
+    assert.deepEqual(f.modelWrites, []);
+    f.chat.chooseModel("model");
+    assert.deepEqual(f.modelWrites, [{scene: "agent", model: "model"}]);
 });
 
 test("an existing session remembers the selected mode after the kernel accepts it", async () => {

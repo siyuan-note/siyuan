@@ -104,7 +104,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose siyuan-dsf in a supported model selector. In Agent, clicking Send forwards the message and relevant conversation context to DeepSeek. In the editor, review the material before confirming the send. Charges use verified usage, using gift credit first. The next recharge pays off any outstanding debt. Set the editor and agent defaults separately in AI settings. Each choice belongs to the current account and workspace. In the Memory settings, select the paid model and approve the background sending scope before enabling automatic organization. Use Translate in the memory overview to review and approve a paid translation."
+					"Data": "Choose siyuan-dsf in a supported model selector. In Agent, clicking Send forwards the message and relevant conversation context to DeepSeek. In the editor, review the material before confirming the send. Charges use verified usage, using gift credit first. The next recharge pays off any outstanding debt. SiYuan remembers the last model selected in the editor and Agent separately. The managed model selection belongs to the current account and workspace. In the Memory settings, select the paid model and approve the background sending scope before enabling automatic organization. Use Translate in the memory overview to review and approve a paid translation."
 				}
 			]
 		},

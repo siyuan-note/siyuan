@@ -46,12 +46,13 @@ test("AI editor sends a bounded context snapshot with the location of the select
     assert.ok(request.action.endsWith("Polish {{input}}"));
 });
 
-test("AI editor applies panel selections to the current task on desktop and mobile", async () => {
+test("AI editor applies and remembers panel model selections on desktop and mobile", async () => {
     const result = await runBrowserCase(async modules => {
         const config = {ai: {editing: {modelId: "default-id", reasoningEffort: "high"}}, readonly: true};
         window.siyuan = {config, languages: {}, zIndex: 1} as typeof window.siyuan;
         const {getReasoningEffortOptions} = new Function("exports", modules.effort + ";return exports;")({});
         return JSON.stringify([false, true].map(mobile => {
+            config.ai.editing.modelId = "default-id";
             document.body.innerHTML = "<main><div></div></main>";
             const element = document.querySelector("main");
             const protyle = {element, wysiwyg: {element: element.firstElementChild}};
@@ -74,6 +75,9 @@ test("AI editor applies panel selections to the current task on desktop and mobi
                 getBuiltinAIDefault: () => "",
                 getConfiguredBuiltinAIDefault: (): undefined => undefined,
                 isBuiltinAIModelID: () => false,
+                saveDefaultAIModel: (group: string, modelId: string) => {
+                    if (group === "editing") config.ai.editing.modelId = modelId;
+                },
                 mountGroupedModelPicker: (root: HTMLElement, group: string, options: {onSelect: typeof selectModel}) => {
                     if (group === "editing" && root.querySelector('[data-group="editing"]')) {
                         selectModel = options.onSelect;
@@ -109,7 +113,7 @@ test("AI editor applies panel selections to the current task on desktop and mobi
         }));
     }, browserSources({editor: "src/ai/editor.ts", effort: "src/ai/reasoningEffort.ts"}), "");
     const expected = {
-        options: [["default-id", "high"], ["other-id", "high"], ["other-id", ""], ["default-id", "high"]],
+        options: [["default-id", "high"], ["other-id", "high"], ["other-id", ""], ["other-id", "high"]],
         states: [true, true, true, false],
     };
     assert.deepEqual(JSON.parse(result), [expected, expected]);

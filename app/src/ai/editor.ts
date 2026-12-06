@@ -23,7 +23,7 @@ import {BLOCK_SELECTION_MODE_CLASS} from "../protyle/wysiwyg/blockSelection";
 import {normalizeHTMLAssetIFrameBlockDOM} from "../asset/html";
 import {bindEditorPanelPosition} from "./editorPanelPosition";
 import {isEncryptedBox} from "../util/pathName";
-import {mountGroupedModelPicker} from "../config/tabs/ai/aiProviderUi";
+import {mountGroupedModelPicker, saveDefaultAIModel} from "../config/tabs/ai/aiProviderUi";
 import {toggleMenu} from "../menus/menuToggle";
 import {Menu} from "../plugin/Menu";
 import {getReasoningEffortOptions, type ReasoningEffort} from "./reasoningEffort";
@@ -807,6 +807,7 @@ const createTask = (protyle: IProtyle, source: IAIEditorSource) => {
                 task.modelId = modelId;
                 task.pendingBuiltinDefaultSession = undefined;
                 task.builtinSelectionScope = isBuiltinAIModelID(modelId) ? getBuiltinAISelectionScope() : "";
+                saveDefaultAIModel("editing", modelId);
                 retryTask(task);
             }
         },

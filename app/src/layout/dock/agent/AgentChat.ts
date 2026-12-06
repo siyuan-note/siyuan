@@ -53,7 +53,7 @@ import {
 import {bindThinkingCardToggle, updateThinkingBody} from "../../../ai/thinkingCard";
 import {getAgentReasoningEffort, setAgentReasoningEffort} from "./AgentReasoning";
 import {getReasoningEffortOptions} from "../../../ai/reasoningEffort";
-import {mountGroupedModelPicker, type IGroupedModelPicker} from "../../../config/tabs/ai/aiProviderUi";
+import {mountGroupedModelPicker, saveDefaultAIModel, type IGroupedModelPicker} from "../../../config/tabs/ai/aiProviderUi";
 import {AI_CONFIG_CHANGED_EVENT} from "../../../config/tabs/ai/aiRuntime";
 import {
     AGENT_STREAMING_MARKDOWN_CHANGED_EVENT,
@@ -335,7 +335,7 @@ export class AgentChat extends Model {
     private groupedModelPicker?: IGroupedModelPicker;
     private selectedModel: string;
     private builtinSelectionSession: string;
-    private builtinDefaultOwner = "";
+    private builtinDefaultOwner?: string;
     private modelPickedForView = false;
     private stopBuiltinAccountWatch?: () => void;
     private defaultModelID = "";
@@ -464,6 +464,9 @@ export class AgentChat extends Model {
     // 有会话内容时不重绘（避免破坏对话），refreshModelOptions 内已刷新 trigger 显示。
     private checkConfigChanged() {
         this.checkStreamingMarkdownChanged();
+        if (this.builtinDefaultOwner === undefined && this.entries.length === 0 && !this.modelPickedForView) {
+            this.builtinDefaultOwner = getBuiltinAISession() || undefined;
+        }
         const {options: actualOptions, defaultID: actualDefaultModelID} = this.availableModels();
         const optionsChanged = actualOptions.length !== this.modelOptions.length || actualOptions.some((option, index) =>
             option.id !== this.modelOptions[index].id || option.name !== this.modelOptions[index].name);
@@ -751,8 +754,7 @@ export class AgentChat extends Model {
                     return;
                 }
                 if (!hasAgentModelSpecificContext(this.entries)) {
-                    this.modelPickedForView = true;
-                    this.selectModel(nextModel);
+                    this.chooseModel(nextModel);
                     return;
                 }
                 const sessionID = this.sessionId;
@@ -767,8 +769,7 @@ export class AgentChat extends Model {
                                 this.updateModelLabel();
                                 return;
                             }
-                        this.modelPickedForView = true;
-                        this.selectModel(nextModel);
+                        this.chooseModel(nextModel);
                         this.updateModelLabel();
                     },
                     cancel: () => {
@@ -911,6 +912,12 @@ export class AgentChat extends Model {
         this.selectedModel = modelID;
         this.builtinSelectionSession = isBuiltinAIModelID(modelID) ? getBuiltinAISelectionScope() : "";
         this.updateSendButtonState();
+    }
+
+    private chooseModel(modelID: string) {
+        this.modelPickedForView = true;
+        this.selectModel(modelID);
+        saveDefaultAIModel("agent", modelID);
     }
 
     refreshModelOptions(resetToDefault = false) {
@@ -1513,7 +1520,7 @@ export class AgentChat extends Model {
         await SessionStore.init();
         this.sessionId = SessionStore.newSessionId();
         this.modelPickedForView = false;
-        this.builtinDefaultOwner = getBuiltinAISession();
+        this.builtinDefaultOwner = getBuiltinAISession() || undefined;
         this.sessionCreatedAt = Date.now();
         this.sessionTitle = this.defaultTitle;
         this.pendingSessionTitle = null;
@@ -2294,7 +2301,7 @@ export class AgentChat extends Model {
         this.entries = [];
         this.sessionId = SessionStore.newSessionId();
         this.modelPickedForView = false;
-        this.builtinDefaultOwner = getBuiltinAISession();
+        this.builtinDefaultOwner = getBuiltinAISession() || undefined;
         this.refreshModelOptions(true);
         this.currentTurnID = "";
         this.currentRoundID = "";
@@ -2843,7 +2850,7 @@ export class AgentChat extends Model {
         }
         this.sessionId = SessionStore.newSessionId();
         this.modelPickedForView = false;
-        this.builtinDefaultOwner = getBuiltinAISession();
+        this.builtinDefaultOwner = getBuiltinAISession() || undefined;
         this.sessionRuns.markRead(this.sessionId);
         this.currentTurnID = "";
         this.currentRoundID = "";

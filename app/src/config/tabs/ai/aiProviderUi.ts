@@ -1061,6 +1061,18 @@ const getEnabledModelGroups = (group?: ModelPickerGroup) => window.siyuan.config
 
 const getFirstEnabledModelId = () => getEnabledModelGroups()[0]?.models[0]?.id || "";
 
+export const saveDefaultAIModel = (group: "agent" | "editing" | "memory", modelId: string, onApplied?: () => void) => {
+    const paid = isBuiltinAIModelID(modelId);
+    const builtinDefault = paid ? createBuiltinAIDefault(modelId) : null;
+    if (paid && !builtinDefault) return;
+    const clearDefault = !paid && getConfiguredBuiltinAIDefault(group);
+    const settings = paid ? {builtinDefault} : {
+        ...(modelId ? {modelId} : {}),
+        ...(clearDefault ? {builtinDefault: null} : {}),
+    };
+    void aiConfigApi.patch(group, settings, onApplied).catch((error: Error) => showMessage(error.message));
+};
+
 const getSelectedModelId = (group: ModelPickerGroup) => {
     const builtin = group === "imageGeneration" ? "" : getBuiltinAIDefault(group);
     if (builtin) return builtin;
@@ -1146,16 +1158,7 @@ const openGroupedModelMenu = (
                     return;
                 }
                 if (group !== "imageGeneration") {
-                    const builtinDefault = paid ? createBuiltinAIDefault(modelId) : null;
-                    if (paid && !builtinDefault) return;
-                    const clearDefault = !paid && getConfiguredBuiltinAIDefault(group);
-                    const settings = paid ? {builtinDefault} : {
-                        ...(modelId ? {modelId} : {}),
-                        ...(clearDefault ? {builtinDefault: null} : {}),
-                    };
-                    void aiConfigApi.patch(group, settings, () => syncGroupedModelPickers(root)).catch((error: Error) => {
-                        showMessage(error.message);
-                    });
+                    saveDefaultAIModel(group, modelId, () => syncGroupedModelPickers(root));
                     return;
                 }
                 element.dataset.modelId = modelId;

@@ -2467,7 +2467,7 @@ body.mobile-topbar--merged {
 }
 
 .av__row-actions {
-  .av__row-action {
+  > .av__cell-action {
     height: 28px;
     width: 28px;
 

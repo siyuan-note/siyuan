@@ -266,7 +266,7 @@
   .av__select-option {
     margin: 2px 0;
     width: 100%;
-    padding: 0;
+    padding: 0 8px;
     border: 0;
     border-radius: var(--b3-border-radius);
     background-color: transparent;
@@ -1743,11 +1743,6 @@
 
     &[data-wrap="false"] {
       white-space: nowrap;
-    }
-
-    &[data-dtype="block"] > .av__cell-action[data-type="copy"],
-    &[data-dtype="block"] > .av__cellcontent > .av__cell-action[data-type="copy"] {
-      display: none;
     }
 
     &.dragover__left::after,

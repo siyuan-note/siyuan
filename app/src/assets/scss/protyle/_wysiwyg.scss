@@ -1333,8 +1333,14 @@ body[data-format-painter] .protyle-wysiwyg[data-readonly="false"] {
       }
     }
 
-    .av__row .av__cell[data-dtype="block"] > .av__cell-action[data-type="copy"] {
-      display: flex;
+    .av__row .av__row-actions {
+      > [data-type="av-row-update"] {
+        display: none;
+      }
+
+      > [data-type="copy"] {
+        display: inline-flex;
+      }
     }
   }
 }

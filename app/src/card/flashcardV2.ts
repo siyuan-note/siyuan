@@ -7220,12 +7220,13 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
             }
             const suspensionItems: IMenu[] = active.map((card, index) => {
                 const suspended = card.reviewState.suspended;
-                const label = suspended ? lang.flashcardResumeReview : lang.flashcardSuspendUntilResumed;
+                const label = suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend;
                 const variant = card.card.variantKey === "forward" ? lang.flashcardDirectionForward :
                     card.card.variantKey === "reverse" ? lang.flashcardDirectionReverse : String(index + 1);
                 return {
                     label: active.length > 1 ? variant + " - " + label : label,
                     icon: suspended ? "iconPlay" : "iconPause",
+                    bind: suspended ? undefined : (element) => { element.title = lang.flashcardReviewSuspendTip; },
                     click: () => {
                         void fetchPost("/api/flashcard/manageCards", {
                             operationID: genUUID(), cardIDs: [card.card.id],

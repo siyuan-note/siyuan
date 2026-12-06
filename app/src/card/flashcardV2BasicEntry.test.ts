@@ -160,11 +160,13 @@ test("source badge uses its own card source for review, management and new advan
     });
     const lang = {new: "New", configGroupAdvanced: "Advanced", flashcardPreview: "Preview", flashcardDirectionSettings: "Direction", flashcardDirectionForward: "Forward",
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
+        flashcardReviewSuspend: "Suspend", flashcardReviewSuspendTip: "Suspend reviewing this card until manually resumed",
         flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset", flashcardSourceTags: "Source tags",
         flashcardRemoveSource: "Remove source", flashcardViewInManagement: "View in management",
         flashcardViewAllInManagement: "View all in management"};
     const list = result("list-card", "forward", "active", "list");
     list.sourceType = "block";
+    list.reviewState.suspended = false;
     list.card.sourceID = "list-source";
     const listQA = result("list-qa-card", "forward", "active", "list");
     listQA.card.sourceID = "list-qa-source";
@@ -258,6 +260,14 @@ test("source badge uses its own card source for review, management and new advan
     assert.deepEqual(requests, ["list", "origin", "unavailable"]);
     assert.deepEqual(items.map(item => item.label), ["1. Block", "1. QA", "2. QA", undefined, "View all in management", "Load failed"]);
     assert.equal(items.at(-1).disabled, true);
+    const suspend = items[0].submenu.find(item => item.label === "Suspend");
+    assert.equal(suspend.icon, "iconPause");
+    const button = {} as HTMLElement;
+    suspend.bind(button);
+    assert.equal(button.title, lang.flashcardReviewSuspendTip);
+    suspend.click(null, null);
+    assert.equal(changes.at(-1).options.action, "suspend");
+    assert.deepEqual([...changes.at(-1).options.cardIDs], ["list-card"]);
     items[0].submenu.find(item => item.label === "View in management").click(null, null);
     items.find(item => item.label === "View all in management").click(null, null);
     assert.deepEqual(managed.slice(1), [{sources: ["list-source"], block: "list"},

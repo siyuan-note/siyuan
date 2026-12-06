@@ -587,7 +587,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select the flashcard icon beside the source block to preview its cards, pause or resume individual cards, or open advanced card source settings. For a question-and-answer source, you can also switch between forward, reverse and bidirectional cards. To create a new advanced card source using the same blocks, select New. If the badge lists multiple sources, first choose the source whose blocks you want to reuse. When a list and its first paragraph share a badge position, the number on the badge shows how many blocks it represents. In the menu, card types with the same number belong to the same block."
+					"Data": "Select the flashcard icon beside the source block to preview its cards, suspend or resume individual cards, or open advanced card source settings. After choosing Suspend, that card stays out of review until you resume it manually. For a question-and-answer source, you can also switch between forward, reverse and bidirectional cards. To create a new advanced card source using the same blocks, select New. If the badge lists multiple sources, first choose the source whose blocks you want to reuse. When a list and its first paragraph share a badge position, the number on the badge shows how many blocks it represents. In the menu, card types with the same number belong to the same block."
 				}
 			]
 		},

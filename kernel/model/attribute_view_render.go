@@ -511,6 +511,7 @@ type AttributeViewRenderOptions struct {
 	ItemStatuses     map[string]string
 	Nested           *av.NestedRequest
 	ScopeFilter      func(av.Viewable) av.Viewable
+	TargetItemAccess func(*av.AttributeView, string) bool
 	ReadOnly         bool
 	CalendarRange    *av.CalendarRange
 	TemporarySort    *av.ViewSort
@@ -593,15 +594,22 @@ func RenderAttributeViewWithTargetOptions(blockID, avID, viewID, query string, p
 			view.Sorts = []*av.ViewSort{&sort}
 		}
 	}
+	var unavailableTarget *AttributeViewRenderTarget
 	if targetItemID != "" {
 		target = &AttributeViewRenderTarget{Status: "itemNotFound", ItemID: targetItemID}
-		if nil != attrView.GetBlockValue(targetItemID) {
+		if options.TargetItemAccess != nil && !options.TargetItemAccess(attrView, targetItemID) {
+			unavailableTarget, target = target, nil
+			targetGroupID = ""
+		} else if nil != attrView.GetBlockValue(targetItemID) {
 			target.Status = "filtered"
 		}
 	}
 
 	timing.Stage("render")
 	viewable, err = renderAttributeViewWithOptions(attrView, blockID, viewID, "", query, page, pageSize, groupPaging, ignoreRows, writable, target, targetGroupID, options)
+	if unavailableTarget != nil {
+		target = unavailableTarget
+	}
 	return
 }
 

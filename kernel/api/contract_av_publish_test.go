@@ -13,6 +13,7 @@ import (
 
 	"github.com/88250/lute/ast"
 	"github.com/gin-gonic/gin"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/model"
@@ -110,6 +111,67 @@ func TestAVContractPublishHidesDatabasesWithOnlyUnlistedCarriers(t *testing.T) {
 		}
 		if model.CheckAttributeViewBlockAccessableByPublishAccess(c, access, fixture.attrView.ID, "") != visible {
 			t.Fatalf("visibility %v: unexpected database access without a carrier", visible)
+		}
+	}
+}
+
+func TestAVContractPublishTargetRespectsItemAccess(t *testing.T) {
+	fixture := setupAttributeViewContextFilterAPITest(t)
+	database := fixture.attrView
+	carrier := treenode.GetBlockTree(fixture.databaseID)
+	disabledID, publicID, unknownID := ast.NewNodeID(), ast.NewNodeID(), ast.NewNodeID()
+	disabled := treenode.NewTree(carrier.BoxID, "/"+disabledID+".sy", "/Disabled", "Disabled")
+	if _, err := filesys.WriteTree(disabled); err != nil {
+		t.Fatal(err)
+	}
+	treenode.UpsertBlockTree(disabled)
+	primary := database.GetBlockKeyValues()
+	primary.Values = []*av.Value{
+		{ID: ast.NewNodeID(), BlockID: disabledID, KeyID: primary.Key.ID, Type: av.KeyTypeBlock,
+			Block: &av.ValueBlock{ID: disabledID, Content: "Disabled"}},
+		{ID: ast.NewNodeID(), BlockID: publicID, KeyID: primary.Key.ID, Type: av.KeyTypeBlock,
+			IsDetached: true, Block: &av.ValueBlock{Content: "Public"}},
+	}
+	database.Views[0].ItemIDs = []string{disabledID, publicID}
+	if err := av.SaveAttributeView(database); err != nil {
+		t.Fatal(err)
+	}
+	av.UpsertBlockRel(database.ID, fixture.databaseID)
+	previous := model.GetPublishAccess()
+	t.Cleanup(func() {
+		if err := model.SetPublishAccess(previous); err != nil {
+			t.Error(err)
+		}
+	})
+	if err := model.SetPublishAccess(model.PublishAccess{{ID: disabledID, Visible: true, Disable: true}}); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, test := range []struct {
+		id, query, status string
+	}{
+		{disabledID, "", "itemNotFound"},
+		{unknownID, "", "itemNotFound"},
+		{publicID, "", "visible"},
+		{publicID, "non-matching search", "filtered"},
+	} {
+		path := "/api/av/renderAttributeView"
+		response := callAttributeViewContextFilterAPIWithRole(t, path, map[string]any{
+			"id": database.ID, "targetItemID": test.id, "query": test.query, "pageSize": 10,
+		}, renderAttributeView, model.RoleReader)
+		var body struct {
+			Code int
+			Data struct {
+				Target apicontract.AVAttributeViewRenderTarget
+			}
+		}
+		if err := json.Unmarshal(response.Body.Bytes(), &body); err != nil || body.Code != 0 ||
+			body.Data.Target.ItemID != test.id || body.Data.Target.Status != test.status {
+			t.Fatalf("expected target status %q: %s, %v", test.status, response.Body, err)
+		}
+		if test.status == "itemNotFound" && (body.Data.Target.Index != 0 || body.Data.Target.Offset != 0 ||
+			body.Data.Target.PageSize != 0 || body.Data.Target.GroupID != "" || len(body.Data.Target.AncestorIDs) != 0) {
+			t.Fatalf("missing target returned positioning metadata: %+v", body.Data.Target)
 		}
 	}
 }

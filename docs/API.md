@@ -2240,7 +2240,7 @@ The field types (`keyType`) are:
 
 * `/api/av/renderAttributeView`
 
-For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access.
+For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access. A target item the reader cannot access returns `itemNotFound`.
 
 Ordinary HTTP template parsing or evaluation errors are returned in the affected field while the database remains available; cancellation, notebook locking, and execution limits still terminate rendering.
 

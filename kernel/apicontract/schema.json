@@ -31131,6 +31131,16 @@
             }
           ]
         },
+        "includeTotal": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "limit": {
           "anyOf": [
             {
@@ -31178,7 +31188,8 @@
             "interval",
             "difficulty",
             "stability",
-            "createdAt"
+            "createdAt",
+            "priority"
           ],
           "anyOf": [
             {
@@ -32838,7 +32849,8 @@
             "interval",
             "difficulty",
             "stability",
-            "createdAt"
+            "createdAt",
+            "priority"
           ],
           "anyOf": [
             {
@@ -32902,6 +32914,9 @@
               "type": "null"
             }
           ]
+        },
+        "hasUnresolvedConflict": {
+          "type": "boolean"
         },
         "inheritedPriority": {
           "type": "string"
@@ -47223,6 +47238,9 @@
           "items": {
             "$ref": "#/$defs/FlashcardSearchResult"
           }
+        },
+        "total": {
+          "type": "integer"
         }
       },
       "required": [

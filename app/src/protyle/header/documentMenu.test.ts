@@ -203,11 +203,10 @@ test("graph flashcards use the selected document for review, management, and car
     assert.equal(JSON.stringify(menu.calls.find(call => call.name === "manage").args),
         JSON.stringify([[menu.options.id], "Document"]));
     await cardItems.find(item => item.id === "flashcardReviewDocumentTree").click(null, null);
-    await cardItems.find(item => item.id === "flashcardManageDocumentTree").click(null, null);
+    assert.ok(!cardItems.some(item => item.id === "flashcardManageDocumentTree"));
     await cardItems.find(item => item.id === "flashcardStatisticsDocumentTree").click(null, null);
     assert.deepEqual(menu.calls.filter(call => call.name === "tree").map(call => call.args),
-        [[menu.options.app, menu.options.id, "review"], [menu.options.app, menu.options.id, "manage"],
-            [menu.options.app, menu.options.id, "statistics"]]);
+        [[menu.options.app, menu.options.id, "review"], [menu.options.app, menu.options.id, "statistics"]]);
     await cardItems.find(item => item.id === "flashcardScopeSettings").click(null, null);
     assert.deepEqual(menu.calls.find(call => call.name === "settings").args, ["document", menu.options.id]);
     assert.ok(!cardItems.some(item => item.id === "quickMakeCard"));

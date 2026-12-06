@@ -74,6 +74,8 @@ describe("flashcardV2State", () => {
         assert.equal(getFlashcardV2ReviewShortcutAction("t"), "editLater");
         assert.equal(getFlashcardV2ReviewShortcutAction("R"), "readAloud");
         assert.equal(getFlashcardV2ReviewShortcutAction("z"), "studyLater");
+        assert.equal(getFlashcardV2ReviewShortcutAction("u"), "setDue");
+        assert.equal(getFlashcardV2ReviewShortcutAction("b"), "manage");
         assert.equal(getFlashcardV2ReviewShortcutAction("Escape"), undefined);
     });
 

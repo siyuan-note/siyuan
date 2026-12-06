@@ -2672,7 +2672,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文档的闪卡菜单可以只复习或管理当前文档，也可以包含子文档。该菜单还可以查看当前文档及子文档的统计，以及打开当前文档的闪卡设置。笔记本的闪卡菜单提供整本笔记本的复习、复习会话模式选择、管理、统计和设置。"
+					"Data": "从文档的闪卡菜单选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理当前文档的闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在管理页工具栏勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含子文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可扩大范围，文档设置仍可用。文档菜单也可复习并统计当前文档及子文档的闪卡。笔记本菜单提供整本笔记本的复习、复习模式、管理、统计和设置。"
 				}
 			]
 		},
@@ -2701,7 +2719,157 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在卡片管理中先勾选要处理的卡片。「全选」只选中已加载的卡片，加载更多会保留已有选择；更改筛选或排序会清空选择。从工具栏的「管理」选择操作。在桌面端，右击卡片可打开它的「更多」菜单；右击未选中的卡片时，只选中该卡片。多选时右击已选中的卡片会打开批量菜单。选择旗标会立即应用，选择标签或到期时间会打开相应的设置窗口。"
+					"Data": "在卡片管理中先选中已加载的卡片。如有更多结果，可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "选择全部匹配的闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 跨页选择。更改筛选或排序会清空选择。从工具栏的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择操作。桌面端多选后右击已选中的卡片会打开批量菜单，右击未选中的卡片则只选中该卡片并打开其菜单。批量操作会跳过已知冲突的卡片，重置或移除前请核对数量。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-477e03f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-477e03f",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从块标菜单管理当前块及其子块，取消勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含子块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可缩小范围。多选块菜单只管理或移除选中块的闪卡，移除前需确认。点击正文闪卡徽标，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中查看"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可查看单个卡源，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中查看全部"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可查看徽标覆盖的所有卡源。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-cc13ba8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-cc13ba8",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "管理列表显示生效的优先级，关闭 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "按卡源分组"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后可按优先级排序。卡片详情显示生效的排期预设和继承的标签，也可从详情底部的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 操作卡片。顶部筛选标签可逐项移除，状态区可直接查看今日待复习或今日已复习的卡片。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-3828377",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-3828377",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "复习时按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "U"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可设置到期时间，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 确认。按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "B"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可在管理中查看当前卡片，或选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中查看本轮队列"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 查看本轮卡片。如果答案尚未揭晓，管理页默认隐藏答案。"
 				}
 			]
 		},

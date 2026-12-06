@@ -157,6 +157,7 @@ var numericQueryFields = map[string]struct{}{
 var flashcardSearchSortColumns = map[string]string{
 	"due": "rs.due", "reps": "rs.reps", "interval": "rs.scheduled_days",
 	"difficulty": "rs.difficulty", "stability": "rs.stability", "createdAt": "c.created_at",
+	"priority": "CASE " + effectivePrioritySQL + " WHEN 'paused' THEN 0 WHEN 'retaining' THEN 2 WHEN 'learning' THEN 3 WHEN 'exam' THEN 4 ELSE 1 END",
 }
 
 func cardSearchOrder(options CardSearchOptions) (string, error) {
@@ -211,6 +212,36 @@ func (projection *Projection) SearchCards(ctx context.Context, query *QueryAST,
 		order = "c.source_id, c.id"
 	}
 	return projection.searchCardsWithFilter(ctx, where, args, order, limit, offset, options.IncludeConflicts)
+}
+
+// CountMatchingCards 使用卡片查询的同一组条件统计分页前的卡片数。
+func (projection *Projection) CountMatchingCards(ctx context.Context, query *QueryAST, options CardSearchOptions) (int, []string, error) {
+	where, args, err := compileCardSearchFilter(query, options)
+	if err != nil {
+		return 0, nil, err
+	}
+	rows, err := projection.db.QueryContext(ctx, `SELECT c.source_id, COUNT(*), MAX(`+effectiveGenerationStatusSQL+` = 'active') `+
+		cardSearchFromSQL+` WHERE `+strings.Join(where, " AND ")+` GROUP BY c.source_id`,
+		append([]any{EntityCard, EntityReviewState}, args...)...)
+	if err != nil {
+		return 0, nil, err
+	}
+	defer rows.Close()
+	var total int
+	var activeSources []string
+	for rows.Next() {
+		var sourceID string
+		var count int
+		var active bool
+		if err = rows.Scan(&sourceID, &count, &active); err != nil {
+			return 0, nil, err
+		}
+		total += count
+		if active {
+			activeSources = append(activeSources, sourceID)
+		}
+	}
+	return total, activeSources, rows.Err()
 }
 
 func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]string, []any, error) {

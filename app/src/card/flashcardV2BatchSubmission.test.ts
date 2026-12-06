@@ -6,7 +6,7 @@ import {ScriptTarget, transpileModule} from "typescript";
 import {escapeHtml} from "../util/escape";
 import {getFlashcardV2TagSelection} from "./flashcardV2State";
 
-const harness = (reviewSetID = "", mobile = false) => {
+const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflicts = new Set<string>()) => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const start = source.indexOf("const applyBatchAction =");
     const end = source.indexOf('management.addEventListener("contextmenu"', start);
@@ -24,7 +24,7 @@ const harness = (reviewSetID = "", mobile = false) => {
     const owner: {batchPending?: symbol, membershipSubmission?: {pending: boolean}, refreshBatch?: () => void} = {};
     const element = {isConnected: true, dataset: {dialogClosing: "false"}};
     const signal = {aborted: false};
-    const selectedCardIDs = new Set(["a", "b"]);
+    const selectedCardIDs = new Set(targets);
     const commands = new Map<string, () => void>();
     const items = new Map<string, IMenu>();
     const forms: Array<[string, string[]]> = [];
@@ -57,7 +57,11 @@ const harness = (reviewSetID = "", mobile = false) => {
             open() { presentation = "desktop"; }
         },
         owner, dialog: {element}, listenerOptions: {signal}, selectedCardIDs,
-        cards: [{card: {id: "a"}}, {card: {id: "b"}}],
+        selectedManagementCards: () => targets.filter(id => selectedCardIDs.has(id)).map(id => ({
+            card: {id}, hasUnresolvedConflict: conflicts.has(id),
+        })),
+        flashcardV2ManagementBatchSize: 200,
+        lang,
         genUUID: () => `operation-${++serial}`, Date, Symbol, escapeHtml,
         window: {siyuan: {languages: lang, config: {readonly: false}}},
         reloadPage: () => { refreshed++; }, showMessage: (message: string) => { errors++; messages.push(message); },
@@ -88,6 +92,21 @@ const harness = (reviewSetID = "", mobile = false) => {
 };
 const tick = () => new Promise<void>((resolve) => setImmediate(resolve));
 
+test("matching cards are updated in bounded batches and conflicted cards are skipped", async () => {
+    const ids = Array.from({length: 203}, (_, index) => "card-" + index);
+    const h = harness("", false, ids, new Set([ids[0], ids[201]]));
+    h.apply(h.lang.flashcardReviewSuspend);
+    assert.deepEqual(Array.from(h.requests[0].payload.cardIDs as string[]), ids.slice(1, 201));
+    assert.match(h.messages[0], /201.*2/);
+    h.requests[0].complete(true);
+    await tick();
+    assert.deepEqual(Array.from(h.requests[1].payload.cardIDs as string[]), [ids[202]]);
+    assert.notEqual(h.requests[0].payload.operationID, h.requests[1].payload.operationID);
+    h.requests[1].complete(true);
+    await tick();
+    assert.equal(h.refreshed(), 1);
+});
+
 test("batch menu shows the prototype icons and a short pause label with its explanation", async () => {
     for (const mobile of [false, true]) {
         const {items, lang, apply, requests} = harness("", mobile);
@@ -116,7 +135,7 @@ const documentRemoval = () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const action = source.slice(source.indexOf("export const confirmFlashcardV2RemovalByRoots ="),
         source.indexOf("export const openFlashcardV2NotebookReviewOptions ="));
-    const script = transpileModule(action.replace("export const", "const") + "\nconfirmFlashcardV2RemovalByRoots;", {
+    const script = transpileModule(action.replaceAll("export const", "const") + "\nconfirmFlashcardV2RemovalByRoots;", {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     const item = (id: string, sourceBlockID: string, hasUnresolvedConflict?: boolean) => ({

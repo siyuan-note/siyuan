@@ -72,6 +72,32 @@ func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 	}
 }
 
+func TestAPIContractFlashcardQueryTotal(t *testing.T) {
+	request, err := apicontract.QueryFlashcards.Decode(strings.NewReader(
+		`{"options":{"groupBySource":true,"includeTotal":true}}`))
+	if err != nil || !request.Options.GroupBySource || !request.Options.IncludeTotal {
+		t.Fatalf("query total option was lost: %+v (%v)", request, err)
+	}
+	total := 0
+	engine := gin.New()
+	engine.POST("/api/flashcard/queryCards", contractHandler(apicontract.QueryFlashcards,
+		func(_ *gin.Context, request apicontract.QueryFlashcardsRequest) apicontract.Response[apicontract.QueryFlashcardsData] {
+			data := apicontract.QueryFlashcardsData{Cards: []apicontract.FlashcardSearchResult{}}
+			if request.Options.IncludeTotal {
+				data.Total = &total
+			}
+			return apicontract.Success(data)
+		}))
+	for _, input := range []string{`{}`, `{"options":{"includeTotal":true}}`} {
+		response := httptest.NewRecorder()
+		engine.ServeHTTP(response, httptest.NewRequest("POST", "/api/flashcard/queryCards", strings.NewReader(input)))
+		requireAPIContract(t, "POST", "/api/flashcard/queryCards", response)
+		if strings.Contains(response.Body.String(), `"total":0`) != (input != "{}") {
+			t.Fatalf("unexpected response for %s: %s", input, response.Body.String())
+		}
+	}
+}
+
 func compareFlashcardResponse[Data, Legacy any](t *testing.T, path string, legacy Legacy) {
 	t.Helper()
 	actual, err := json.Marshal(flashcardPayloadResponse[Data](legacy))

@@ -176,8 +176,8 @@ test("successful tab opening closes only the still-connected originating managem
         }}, destroy: () => calls.push("destroy")};
         const owner = {dialog: state === "replaced" ? {} : dialog, view: {close: () => calls.push("close")}};
         runInNewContext(script, {type: "study", window: {siyuan: {ws: {app: {}}}}, name: "QA",
-            reviewSetID: "qa-set", managementQuery: {}, cards: [{card: {id: "a"}}, {card: {id: "b"}}],
-            selectedCardIDs: new Set(["a"]), owner, dialog,
+            reviewSetID: "qa-set", managementQuery: {}, selectedManagementCards: () => [{card: {id: "a"}}],
+            owner, dialog,
             openFlashcardV2SubsetSession: (...args: unknown[]) => {
                 assert.equal((args[4] as unknown[]).length, 1);
                 callback = args[5] as () => void;

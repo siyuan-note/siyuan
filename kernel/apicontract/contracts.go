@@ -90,7 +90,8 @@ var CreateQuickFlashcardSources = define[CreateQuickFlashcardSourcesRequest, Qui
 var SetFlashcardEditLater = define[SetFlashcardEditLaterRequest, FlashcardEditLaterData](
 	"setFlashcardEditLater", "/api/flashcard/setCardEditLater", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
-// QueryFlashcards 可按到期、复习次数、间隔、难度或稳定度排序，再做分页。同值按卡片 ID 排序；按卡源分组时不使用按列排序。
+// QueryFlashcards 可按到期、复习次数、间隔、难度、稳定度、创建时间或有效优先级排序，同值按卡片 ID 排序。
+// 按卡源分组时不使用按列排序。includeTotal 为 true 时返回分页前匹配的卡片总数。
 // primaryBlockID 匹配主来源块；blockID 匹配任一引用块。includeConflicts 为 true 时，每张卡片返回 hasUnresolvedConflict。
 var QueryFlashcards = define[QueryFlashcardsRequest, QueryFlashcardsData](
 	"queryFlashcards", "/api/flashcard/queryCards", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")

@@ -146,6 +146,7 @@ test("source badge uses its own card source for review, management and new advan
     const presetsOpened: Array<[string, string, string]> = [];
     const tagSources: string[] = [];
     const removed: string[] = [];
+    const managed: Array<{sources: string[], block?: string}> = [];
     const anchor = {isConnected: true, getBoundingClientRect: () => ({left: 5, bottom: 8})};
     const isCurrent = () => anchor.isConnected;
     const requests: string[] = [];
@@ -159,7 +160,9 @@ test("source badge uses its own card source for review, management and new advan
     });
     const lang = {new: "New", configGroupAdvanced: "Advanced", flashcardPreview: "Preview", flashcardDirectionSettings: "Direction", flashcardDirectionForward: "Forward",
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
-        flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset", flashcardSourceTags: "Source tags", flashcardRemoveSource: "Remove source"};
+        flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset", flashcardSourceTags: "Source tags",
+        flashcardRemoveSource: "Remove source", flashcardViewInManagement: "View in management",
+        flashcardViewAllInManagement: "View all in management"};
     const list = result("list-card", "forward", "active", "list");
     list.sourceType = "block";
     list.card.sourceID = "list-source";
@@ -184,6 +187,9 @@ test("source badge uses its own card source for review, management and new advan
             if (current()) { removed.push(source); }
         },
         openFlashcardV2Preview: (ids: string[]) => opened.push(ids),
+        openFlashcardManagement: (_reviewSet: string, _name: string, _key: string, scope: {context: {value: string[]}},
+            _mount: unknown, _layout: unknown, toggle?: {wide: {value: string}}) =>
+            managed.push({sources: [...scope.context.value], block: toggle?.wide.value}),
         openFlashcardV2SourceTags: (id: string, current: () => boolean) => { if (current()) { tagSources.push(id); } },
         openFlashcardV2AdvancedSourceEditor: (ids: string[]) => created.push(ids),
         openFlashcardV2ExistingQuickSource: (card: typeof list) => editedQuick.push(card.card.sourceID),
@@ -205,18 +211,21 @@ test("source badge uses its own card source for review, management and new advan
     });
     const question = new Map([["origin", {}]]);
     items.push(...await getItems(question, true, isCurrent));
-    assert.deepEqual(items.map(item => item.label), ["New", "Preview", "Direction", "Resume", "Source preset", "Source tags", "Remove source"]);
+    assert.deepEqual(items.map(item => item.label), ["New", "Preview", "View in management", "Direction", "Resume",
+        "Source preset", "Source tags", "Remove source"]);
     items[1].click(null, null);
-    items[3].click(null, null);
+    items[2].click(null, null);
+    assert.deepEqual(managed[0], {sources: ["qa-source"], block: undefined});
+    items[4].click(null, null);
     assert.deepEqual([...opened[0]], ["f"]);
     assert.equal(changes[0].options.action, "resume");
     assert.deepEqual([...changes[0].options.cardIDs], ["f"]);
-    assert.deepEqual(Array.from(items[2].submenu, item => [item.label, item.checked]),
+    assert.deepEqual(Array.from(items[3].submenu, item => [item.label, item.checked]),
         [["Forward", true], ["Reverse", false], ["Both", false]]);
-    items[2].submenu[2].click(null, null);
+    items[3].submenu[2].click(null, null);
     assert.equal(changes[1].options.sourceID, "qa-source");
     assert.equal(changes[1].options.direction, "bidirectional");
-    items[4].click(null, null);
+    items[5].click(null, null);
     presetsLoaded({data: {entities: [{payload: {id: "preset"}}]}});
     assert.deepEqual(presetsOpened, [["qa-source", "default-preset", "preset"]]);
 
@@ -235,20 +244,24 @@ test("source badge uses its own card source for review, management and new advan
     assert.equal(created.length, 1);
     presetsLoaded({data: {entities: [{payload: {id: "late"}}]}});
     assert.equal(presetsOpened.length, 1);
-    items[6].click(null, null);
+    items[7].click(null, null);
     assert.deepEqual(removed, []);
 
     anchor.isConnected = true;
     items.length = 0;
     items.push(...await getItems(question, false, isCurrent));
-    assert.deepEqual(items.map(item => item.label), ["Preview"]);
+    assert.deepEqual(items.map(item => item.label), ["Preview", "View in management"]);
 
     items.length = 0;
     requests.length = 0;
     items.push(...await getItems(new Map([["list", {}], ["origin", {}], ["unavailable", {}]]), true, isCurrent));
     assert.deepEqual(requests, ["list", "origin", "unavailable"]);
-    assert.deepEqual(items.map(item => item.label), ["1. Block", "1. QA", "2. QA", "Load failed"]);
-    assert.equal(items[3].disabled, true);
+    assert.deepEqual(items.map(item => item.label), ["1. Block", "1. QA", "2. QA", undefined, "View all in management", "Load failed"]);
+    assert.equal(items.at(-1).disabled, true);
+    items[0].submenu.find(item => item.label === "View in management").click(null, null);
+    items.find(item => item.label === "View all in management").click(null, null);
+    assert.deepEqual(managed.slice(1), [{sources: ["list-source"], block: "list"},
+        {sources: ["list-source", "list-qa-source", "qa-source"], block: undefined}]);
     items[0].submenu.find(item => item.label === "Preview").click(null, null);
     items[0].submenu.find(item => item.label === "Advanced").click(null, null);
     assert.deepEqual(editedQuick, ["list-source"]);

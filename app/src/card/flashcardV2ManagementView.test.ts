@@ -245,7 +245,7 @@ test("review set batches stay scoped, resolve one title per source, and advance 
             const page = {cardIDs: empty ? null : ["first", "second"],
                 cards: empty ? undefined : members, total: empty ? 50 : 53};
             const queryPage = runInNewContext(script, {
-                reviewSetID: "review-set", listQuery, now: 1000, grouped,
+                reviewSetID: "review-set", listQuery, options: {now: 1000}, grouped,
                 flashcardV2ManagementPageSize: 50, sort: grouped ? undefined : {sortBy: "due", sortDescending: true},
                 fetchSyncPost: async (route: string, payload: {reviewSetID?: string; query: {root: {value: string[]}};
                     options: {offset: number; groupBySource?: boolean; sortBy?: string}}) => {
@@ -290,13 +290,15 @@ test("management reuses its dialog and groups batch commands in the menu", () =>
     assert.doesNotMatch(openPendingSource, /Constants\.CB_GET_(?:ROOT)?SCROLL/);
     // 打开编辑器时仅关闭独立弹窗，普通刷新继续复用管理界面。
     assert.match(openPendingSource, /else if \(!owner\.mount\) \{[\s\S]*?dialog\.destroy\(\)/);
+    const drawerOpen = management.indexOf('if (drawerCard && type === "drawerOriginal")');
+    const drawerEnd = management.indexOf('if ((type === "preview"', drawerOpen);
     assert.doesNotMatch(management.slice(0, openSourceStart) + management.slice(openSourceEnd, openTabStart) +
-        management.slice(openTabEnd, studyStart) + management.slice(studyEnd),
+        management.slice(openTabEnd, drawerOpen) + management.slice(drawerEnd, studyStart) + management.slice(studyEnd),
         /dialog\.destroy\(\)/);
     assert.match(management, /owner\.dialog\.element\.querySelector\("\.card__v2-management"\)\.outerHTML = content/);
     assert.match(management, /if \(!isCurrent\(\)\) \{ return; \}/);
     const reload = management.slice(management.indexOf("const reloadPage ="),
-        management.indexOf("const applyBatchAction =", management.indexOf("const reloadPage =")));
+        management.indexOf("const selectMatching =", management.indexOf("const reloadPage =")));
     assert.match(reload, /owner\.view\.refresh\(\)/);
     assert.doesNotMatch(reload, /signal\.aborted/);
     assert.doesNotMatch(management, /<select data-type="batchAction"/);
@@ -319,8 +321,8 @@ test("batch reset waits for confirmation and only submits selected cards in the 
         owner: {}, listenerOptions: {signal: {aborted: false}},
         dialog: {element: {isConnected: true, dataset: {}}},
         createFlashcardV2Operation: () => () => ({operationID: "operation", changedAt: 1000}),
-        selectedCardIDs: new Set(["selected", "not-on-page"]),
-        cards: [{card: {id: "selected"}}, {card: {id: "not-selected"}}],
+        selectedManagementCards: () => [{card: {id: "selected"}}],
+        flashcardV2ManagementBatchSize: 200,
         window: {siyuan: {languages: {reset: "Reset", resetCardTip: "Reset ${x}"}}},
         genUUID: () => "operation", reloadPage: (): void => {},
         confirmDialog: (options: {text: string, confirm: () => void}) => {
@@ -347,7 +349,7 @@ test("management exposes desktop actions and puts flag and tag settings beside t
     for (const reviewSetID of ["", "deck"]) {
         for (const policyScope of [undefined, {type: "document"}]) {
             const html = runInNewContext("`" + tools + "`", {window: {siyuan: {languages: lang}}, lang,
-                filters: {}, filterCount: 0, reviewSetID, policyScope, escapeHtml, escapeAttr: escapeHtml,
+                filters: {}, filterCount: 0, reviewSetID, policyScope, owner: {}, escapeHtml, escapeAttr: escapeHtml,
                 availableFlashcardV2ReviewResume: () => false});
             const buttons = [...html.matchAll(/<button[^>]*data-type="([^"]+)"[^>]*>/g)];
             const visible = buttons.filter(([tag]) => !tag.includes("fn__none")).map(([, type]) => type);
@@ -538,7 +540,9 @@ test("the source preview ignores a superseded request and a response after the m
     };
     const open = runInNewContext(script, {
         sourcePreview: {classList: {remove: () => {}}, querySelector: () => ({textContent: ""})}, sourcePreviewBody: body,
-        sourceDetails: {innerHTML: ""}, management: {dataset: {}}, lang: {}, escapeHtml, reviewStateLabel: () => "Review",
+        sourceDetails: {innerHTML: ""}, management: {dataset: {}}, owner: {showAnswer: true}, escapeHtml, reviewStateLabel: () => "Review",
+        lang: {loading: "Loading", flashcardInheritedPreset: "Inherit: ${name}", default: "Default"},
+        managementOptions: {presets: []}, tagNames: new Map(),
         deck: {querySelector: (): null => null}, loadFlashcardManagementText() {},
         listenerOptions: {signal: controller.signal},
         window: {siyuan: {languages: {loading: "Loading", emptyContent: "Empty"}},
@@ -681,7 +685,7 @@ test("desktop right click opens the card or batch menu and keeps checked rows in
     }).outputText;
     const output = await runBrowserCase(async data => {
         const management = document.body.appendChild(document.createElement("div"));
-        management.innerHTML = '<button data-type="batchMenu"></button><ul><li><input type="checkbox" data-type="selectPage"></li>' +
+        management.innerHTML = '<button data-type="batchMenu"></button><button data-type="selectMatching"></button><ul><li><input type="checkbox" data-type="selectPage"></li>' +
             ["a", "b", "c"].map(id => '<li class="card__v2-managed-card" data-id="' + id +
                 '"><input type="checkbox" data-type="selectCard"><button data-type="more"></button></li>').join("") + "</ul>";
         const list = management.querySelector("ul");
@@ -690,10 +694,10 @@ test("desktop right click opens the card or batch menu and keeps checked rows in
         const opened: string[] = [];
         const open = (menu: string, position: {x: number; y: number}) => opened.push([menu, position.x, position.y].join(":"));
         const refresh = new Function("management", "list", "cards", "selectedCardIDs", "dialog", "lang",
-            "isMobile", "isBatchPending", "openBatchMenu", "openCardMenu", "listenerOptions", data.script)(
-            management, list, cards, selectedCardIDs, {element: management}, {manage: "Manage"},
+            "isMobile", "isBatchPending", "openBatchMenu", "openCardMenu", "listenerOptions", "owner", "nextOffset", data.script)(
+            management, list, cards.map(element => ({card: {id: element.dataset.id}})), selectedCardIDs, {element: management}, {manage: "Manage"},
             () => false, () => false, (_target: HTMLElement, position: {x: number; y: number}) => open("batch", position),
-            (_target: HTMLElement, row: HTMLElement, position: {x: number; y: number}) => open(row.dataset.id, position), {});
+            (_target: HTMLElement, row: HTMLElement, position: {x: number; y: number}) => open(row.dataset.id, position), {}, {}, undefined);
         refresh();
         for (const index of [0, 2, 2]) {
             const card = cards[index];
@@ -767,8 +771,8 @@ test("management gallery reserves its footer and the table keeps status badges i
         row.style.fontSize = "";
         management.style.width = "1280px";
         style.textContent = desktopCSS;
-        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px 98px repeat(4, 64px) 72px");
-        ["flag", "front", "status", "due", "kind", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
+        management.style.setProperty("--flashcard-management-columns", "38px 42px 1fr 64px 80px 70px 90px 98px repeat(4, 64px) 72px");
+        ["flag", "front", "status", "due", "kind", "priority", "reps", "interval", "difficulty", "stability", "tags"].forEach((key, i) =>
             management.style.setProperty("--flashcard-column-" + key, String(i + 2)));
         management.style.setProperty("--flashcard-management-width", "820px");
         row.getBoundingClientRect();
@@ -794,7 +798,7 @@ test("management gallery reserves its footer and the table keeps status badges i
         if (bounds("[data-card-back]").height || emptyAnswer.getBoundingClientRect().height) {
             throw new Error("The answer switch did not hide the summary");
         }
-        for (const key of ["kind", "due", "reps", "interval", "difficulty", "stability"]) {
+        for (const key of ["kind", "priority", "due", "reps", "interval", "difficulty", "stability"]) {
             const selector = '[data-management-cell="' + key + '"]';
             const cell = bounds(selector);
             const heading = header.querySelector(selector).getBoundingClientRect();

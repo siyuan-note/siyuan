@@ -212,6 +212,8 @@ export const initWindow = async (app: App) => {
         }
     });
     if (!isWindow()) {
+        void import("../card/flashcardV2ManagementWindow").then(({bindFlashcardManagementMainWindow}) =>
+            bindFlashcardManagementMainWindow());
         ipcRenderer.on(Constants.SIYUAN_OPEN_URL, (event, url) => {
             processSiYuanUri(app, url);
         });

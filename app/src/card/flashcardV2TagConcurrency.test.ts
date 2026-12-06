@@ -45,7 +45,7 @@ test("source tag editing loads the selected source's direct tags and ignores a c
 test("review opens the shared tag editor for the current card, including an empty tag selection", async () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const queryCurrentCardTags =");
-    const end = source.indexOf("const openCurrentManagementMenu =", start);
+    const end = source.indexOf("const setCurrentDue =", start);
     const script = source.slice(start, end).replace('import("./flashcardV2")', "loadTagEditor()");
     const card = {id: "card-a", sourceID: "source-a"};
     const element = {isConnected: true, dataset: {}};
@@ -112,7 +112,8 @@ test("tag creation and child editing serialize assignment saves and unknown clos
         },
         openFlashcardV2TagEditor: (_revision: unknown, _tags: unknown, _saved: unknown, close: () => void) => {childClose = close;},
         FlashcardV2TagSave: class {close() {} async run(groups: any[], save: any) {return save(groups[0], {operationID: "save", changedAt: 1});}},
-        buildFlashcardV2TagAssignmentGroups: (_ids: unknown, _initial: unknown, changes: unknown) => {plans++; return [{changes}];},
+        buildFlashcardV2TagAssignmentGroups: (ids: string[]) => {plans++; return [{targetIDs: ids, tagIDs: ["old"]}];},
+        flashcardV2ManagementBatchSize: 200,
         submitFlashcardV2Form: async (_element: unknown, save: () => Promise<boolean>) => {
             attrs.set("aria-busy", "true");
             try {await save();} finally {attrs.delete("aria-busy");}

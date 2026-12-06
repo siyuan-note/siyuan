@@ -6,6 +6,7 @@ import {bindFlashcardV2EditorSaveKey, flashcardV2SaveShortcut} from "./flashcard
 import {Dialog} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
 import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
+import {onFlashcardReviewManagementChange} from "./flashcardV2ManagementWindow";
 import {openFlashcardV2CardHistory} from "./flashcardV2CardHistory";
 import {
     availableFlashcardV2ReviewResume, clearFlashcardV2ReviewResume, isFlashcardV2ReviewOpen,
@@ -34,7 +35,7 @@ import {openMobileReferencedBlock} from "../mobile/util/openReference";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
 import type {QueryFlashcardsData} from "../types/api";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
-import {isBrowser, isMobile} from "../util/functions";
+import {isBrowser, isMobile, isWindow} from "../util/functions";
 import {genUUID} from "../util/genID";
 import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
 import {
@@ -76,7 +77,7 @@ import {
     type IFlashcardV2PluginRenderResult,
     snapshotFlashcardV2AnswerResult
 } from "./flashcardV2Plugin";
-import type {IFlashcardQueryAST} from "./flashcardV2Query";
+import type {IFlashcardQueryAST, IFlashcardQueryExpression} from "./flashcardV2Query";
 import {openFlashcardV2ReviewConfig} from "./flashcardV2ReviewConfig";
 import {flashcardV2ReinforcementAvailability} from "./flashcardV2ReinforceScope";
 import {
@@ -162,6 +163,7 @@ interface IFlashcardV2SessionQueueCard {
         id: string;
         sourceID: string;
         flag: number;
+        updatedAt?: number;
         generationStatus: "active" | "disabledByTemplate" | "orphaned" | "deleted";
         editLater?: IFlashcardV2EditLater;
     };
@@ -1685,6 +1687,10 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             let waitingTimer: number | undefined;
             let waitingForLearning = false;
             let closeWaitingActivity: (() => void) | undefined;
+            let closeManagementActivity: (() => void) | undefined;
+            let managementVisited = false;
+            let managementOpening = false;
+            const managementLifecycle = new AbortController();
             const clearWaiting = () => {
                 window.clearInterval(waitingTimer);
                 waitingTimer = undefined;
@@ -1792,6 +1798,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 },
                 destroyCallback: () => {
                     reviewDisposed = true;
+                    managementLifecycle.abort();
+                    closeManagementActivity?.();
                     closeWaitingActivity?.();
                     dismissLeechNotice?.();
                     destroyFlashcardV2Tabs(dialog.element);
@@ -1900,7 +1908,8 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
                 updateUndoButton();
             };
-            const canUseReviewActions = () => !inlineEditing() && canUseFlashcardV2ReviewActions({
+            const canUseReviewActions = () => !inlineEditing() && !closeManagementActivity && !managementOpening &&
+                canUseFlashcardV2ReviewActions({
                 renderPending,
                 requestPending,
                 sessionFinished,
@@ -2592,6 +2601,157 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     if (!loaded) { requestPending = false; }
                 });
             };
+            const setCurrentDue = () => {
+                if (!canUseReviewActions() || window.siyuan.config.readonly) { return false; }
+                const current = queue[index];
+                openFlashcardV2Due([current.card.id], current.reviewState.due, () => {
+                    if (sessionFinished || queue[index]?.card.id !== current.card.id) { return; }
+                    requestPending = true;
+                    skipManagedSessionCards([current.card.id], "dueChanged");
+                });
+                return true;
+            };
+            const syncAfterManagement = async () => {
+                if (!managementVisited || closeManagementActivity || !canUseReviewActions() || reviewDisposed) { return; }
+                requestPending = true;
+                updateUndoButton();
+                const checkedAt = Date.now();
+                const current = queue[index];
+                const answer = {reveals, values: answerInputs().map(({value, checked}) => ({value, checked}))};
+                let refreshedCurrent = false;
+                try {
+                    const response = await fetchSyncPost("/api/flashcard/getSessionQueue", {
+                        sessionID, now: checkedAt, ...flashcardV2ReviewDay(checkedAt),
+                    }, undefined, true, managementLifecycle.signal);
+                    if (response.code !== 0 || reviewDisposed) { return; }
+                    const freshQueue = response.data.cards as IFlashcardV2SessionQueueCard[];
+                    let scoped: Set<string> | undefined;
+                    const reviewSetIDs = options.reviewSetIDs || (reviewSetID ? [reviewSetID] : []);
+                    if (options.query || reviewSetIDs.length || reinforcement && !options.includePaused) {
+                        const children: IFlashcardQueryExpression[] = [{
+                            operator: "predicate", field: "cardID", comparator: "in", value: freshQueue.map(item => item.card.id),
+                        }];
+                        if (options.query) { children.push(options.query.root); }
+                        const query: IFlashcardQueryAST = {version: 1, root: {operator: "and", children}};
+                        const queryOptions = {now: checkedAt, includePaused: options.includePaused,
+                            includeSuspended: true, includeBuried: true};
+                        scoped = new Set();
+                        if (freshQueue.length && reviewSetIDs.length) {
+                            for (const setID of reviewSetIDs) {
+                                const preview = await fetchSyncPost("/api/flashcard/previewReviewSet", {
+                                    reviewSetID: setID, query, options: queryOptions,
+                                }, undefined, true, managementLifecycle.signal);
+                                if (preview.code !== 0 || reviewDisposed) { return; }
+                                preview.data.cardIDs?.forEach(id => scoped.add(id));
+                            }
+                        } else if (freshQueue.length) {
+                            const filtered = await fetchSyncPost("/api/flashcard/queryCards", {query, options: queryOptions},
+                                undefined, true, managementLifecycle.signal);
+                            if (filtered.code !== 0 || reviewDisposed) { return; }
+                            filtered.data.cards.forEach(({card}) => scoped.add(card.id));
+                        }
+                    }
+                    const refreshed = freshQueue.map(item => {
+                        const unavailable = item.card.generationStatus !== "active" || item.card.editLater ||
+                            item.reviewState.suspended && !options.includeSuspended ||
+                            item.reviewState.buriedUntil > checkedAt && !options.includeBuried ||
+                            scoped && !scoped.has(item.card.id);
+                        return unavailable ? {...item, repeatDue: undefined,
+                            sessionCard: {...item.sessionCard, status: "skipped" as const}} : item;
+                    });
+                    const freshByID = new Map(refreshed.map(item => [item.card.id, item]));
+                    const changed = queue.filter(item => {
+                        const fresh = freshByID.get(item.card.id);
+                        return !fresh || item.reviewState.stateRevisionID !== fresh.reviewState.stateRevisionID ||
+                            item.card.generationStatus !== fresh.card.generationStatus || item.card.updatedAt !== fresh.card.updatedAt ||
+                            item.sessionCard.status !== fresh.sessionCard.status;
+                    }).map(item => item.card.id);
+                    refreshFlashcardV2Queue(queue, refreshed);
+                    invalidateUndo(changed);
+                    notifyDailyLimit();
+                    managementVisited = false;
+                    requestPending = false;
+                    if (queue[index]?.sessionCard.status === "skipped" ||
+                        current.repeatDue && !queue[index].repeatDue) {
+                        nextCard();
+                    } else {
+                        transferredAnswer = answer;
+                        renderCurrent();
+                    }
+                    refreshedCurrent = true;
+                } catch (error) {
+                    if (!reviewDisposed) { console.error(error); }
+                } finally {
+                    if (!reviewDisposed && !refreshedCurrent) {
+                        requestPending = false;
+                        updateUndoButton();
+                    }
+                }
+            };
+            const openManagement = async (showQueue: boolean) => {
+                if (!canUseReviewActions() || sourcePanel || outlineSourceOpen) { return; }
+                managementOpening = true;
+                const current = queue[index];
+                const context = {sessionID, cardID: current.card.id, sourceID: current.card.sourceID,
+                    blockID: sourceBlockID, queueCardIDs: queue.map(item => item.card.id), queue: showQueue,
+                    hideAnswers: dialog.element.querySelector('[data-flashcard-action="ratings"]').classList.contains("fn__none")};
+                try {
+                    const {openFlashcardReviewManagement, openFlashcardReviewManagementTab} = await import("./flashcardV2");
+                    if (reviewDisposed) { return; }
+                    managementVisited = true;
+                    if (dialog.mount && !mobile) {
+                        if (isWindow()) {
+                            const {openFlashcardManagementInMainWindow} = await import("./flashcardV2ManagementWindow");
+                            if (await openFlashcardManagementInMainWindow(context)) { return; }
+                        } else if (await openFlashcardReviewManagementTab(context)) {
+                            return;
+                        }
+                    }
+                    if (reviewDisposed) { return; }
+                    const controller = new AbortController();
+                    const lang = window.siyuan.languages;
+                    const management = new AdaptiveDialog({title: lang.flashcardManageCards, width: "min(1320px, 96vw)",
+                        height: "min(960px, 94vh)", containerClassName: "card__dashboard-dialog",
+                        mobileSheet: {initiallyExpanded: true}, content: "<div class=\"fn__flex-column fn__flex-1\" data-review-management></div>",
+                        destroyCallback: () => {
+                            controller.abort();
+                            closeManagementActivity = undefined;
+                            if (mobile) { surface.classList.remove("fn__none"); }
+                            if (!reviewDisposed) {
+                                dialog.element.focus({preventScroll: true});
+                                void syncAfterManagement();
+                            }
+                        }});
+                    closeManagementActivity = () => management.destroy();
+                    if (mobile) { surface.classList.add("fn__none"); }
+                    openFlashcardReviewManagement(context, {element: management.element.querySelector("[data-review-management]"),
+                        signal: controller.signal, close: closeManagementActivity});
+                } catch (error) {
+                    if (!reviewDisposed) {
+                        console.error(error);
+                        showMessage(window.siyuan.languages.flashcardLoadFailed);
+                    }
+                } finally {
+                    managementOpening = false;
+                }
+            };
+            const returnToReview = () => {
+                if (document.hasFocus() && dialog.element.getClientRects().length > 0 &&
+                    (dialog.mount || window.siyuan.dialogs.at(-1)?.element.contains(dialog.element))) {
+                    void syncAfterManagement();
+                }
+            };
+            onFlashcardReviewManagementChange(sessionID, managementLifecycle.signal, () => {
+                managementVisited = true;
+                returnToReview();
+            });
+            window.addEventListener("focus", returnToReview, {signal: managementLifecycle.signal});
+            dialog.element.addEventListener("focusin", returnToReview, {signal: managementLifecycle.signal});
+            if (mount) {
+                const visibility = new MutationObserver(returnToReview);
+                visibility.observe(mount.element, {attributes: true, attributeFilter: ["class", "hidden"]});
+                managementLifecycle.signal.addEventListener("abort", () => visibility.disconnect(), {once: true});
+            }
             const openCurrentManagementMenu = (button: HTMLElement, scheduling = false) => {
                 const current = queue[index];
                 toggleMenu({
@@ -2612,14 +2772,8 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                 id: "flashcardV2SetDue",
                                 icon: "iconCalendar",
                                 label: window.siyuan.languages.setDueTime,
-                                click: () => openFlashcardV2Due([current.card.id], current.reviewState.due,
-                                    () => {
-                                        if (sessionFinished) {
-                                            return;
-                                        }
-                                        requestPending = true;
-                                        skipManagedSessionCards([current.card.id], "dueChanged");
-                                    }),
+                                accelerator: "U",
+                                click: setCurrentDue,
                             });
                             menu.addItem({id: "flashcardV2Reset", icon: "iconRefresh", label: lang.reset,
                                 ...reviewActionTip(lang.reset, lang.flashcardReviewResetTip), click: () => resetCurrentCard(current)});
@@ -2635,6 +2789,10 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                                     }
                                 },
                             });
+                            menu.addItem({label: lang.flashcardViewCurrentInManagement, icon: "iconList",
+                                accelerator: "B", click: () => void openManagement(false)});
+                            menu.addItem({label: lang.flashcardViewQueueInManagement, icon: "iconList",
+                                click: () => void openManagement(true)});
                             menu.addSeparator();
                             const buried = (current.reviewState.buriedUntil || 0) > Date.now();
                             const buryLabel = buried ? lang.flashcardUnbury : lang.flashcardReviewBury;
@@ -2731,10 +2889,15 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                 });
             };
             const handleReviewShortcut = (shortcut: string, target?: HTMLElement) => {
-                if (inlineEditing()) { return false; }
+                if (inlineEditing() || closeManagementActivity || managementOpening) { return false; }
                 const action = getFlashcardV2ReviewShortcutAction(shortcut);
                 if (closeWaitingActivity) { return false; }
                 if (reinforcement && (action === "hard" || action === "easy")) { return true; }
+                if (action === "setDue") { return setCurrentDue(); }
+                if (action === "manage" && canUseReviewActions()) {
+                    void openManagement(false);
+                    return true;
+                }
                 if (action === "edit") {
                     if (editSourceButton.disabled || !canUseReviewActions()) { return false; }
                     const focused = target?.closest<HTMLElement>("[data-flashcard-inline-source]");

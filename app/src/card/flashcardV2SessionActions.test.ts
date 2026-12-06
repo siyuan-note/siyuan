@@ -18,7 +18,7 @@ const harness = (id: string, buried = false) => {
     };
     find(file);
     assert.ok(action, id);
-    const helpers = source.slice(source.indexOf("const resetCurrentCard ="), source.indexOf("const openCurrentManagementMenu ="));
+    const helpers = source.slice(source.indexOf("const resetCurrentCard ="), source.indexOf("const setCurrentDue ="));
     const script = transpileModule(helpers + action, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;

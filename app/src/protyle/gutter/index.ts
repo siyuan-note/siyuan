@@ -84,7 +84,7 @@ import {duplicateBlock} from "../wysiwyg/commonHotkey";
 import {isEncryptedBox, movePathTo, useShell} from "../../util/pathName";
 import {hintMoveBlock} from "../hint/extend";
 import {flashcardCreationMenu} from "../../card/makeCard";
-import {openFlashcardV2BlockScope, openFlashcardV2ManagementByBlocks} from "../../card/flashcardV2";
+import {confirmFlashcardV2RemovalByBlocks, openFlashcardV2BlockScope, openFlashcardV2ManagementByBlocks} from "../../card/flashcardV2";
 import {transferBlockRef} from "../../menus/block";
 import {isMobile} from "../../util/functions";
 import {AIActions} from "../../ai/actions";
@@ -1493,8 +1493,14 @@ export class Gutter {
                 label: window.siyuan.languages.removeCard,
                 icon: "iconTrashcan",
                 click() {
-                    openFlashcardV2ManagementByBlocks(ids, window.siyuan.languages.removeCard);
+                    confirmFlashcardV2RemovalByBlocks(ids);
                 }
+            }).element);
+            window.siyuan.menus.menu.append(new MenuItem({
+                id: "flashcardManageSelectedBlocks",
+                label: window.siyuan.languages.flashcardManageSelectedBlocks,
+                icon: "iconList",
+                click: () => openFlashcardV2ManagementByBlocks(ids, window.siyuan.languages.flashcardManageSelectedBlocks),
             }).element);
             window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu(ids)).element);
         }
@@ -2979,7 +2985,7 @@ export class Gutter {
                 icon: "iconTrashcan",
                 label: window.siyuan.languages.removeCard,
                 click() {
-                    openFlashcardV2ManagementByBlocks([id], window.siyuan.languages.removeCard);
+                    confirmFlashcardV2RemovalByBlocks([id]);
                 }
             }).element);
             window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu([id])).element);

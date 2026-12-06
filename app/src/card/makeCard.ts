@@ -16,7 +16,6 @@ import {
 export const flashcardDocumentTreeMenuItems = (app: App, id: string, onOpen?: () => void): IMenu[] => [
     ...([
         ["review", "flashcardReviewDocumentTree"],
-        ["manage", "flashcardManageDocumentTree"],
         ["statistics", "flashcardStatisticsDocumentTree"],
     ] as const).map(([mode, key]) => ({
         id: key,

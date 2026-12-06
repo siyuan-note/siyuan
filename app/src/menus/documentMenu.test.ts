@@ -274,12 +274,12 @@ for (const mobile of [false, true]) {
         const reviewTree = cardItems.find(item => item.id === "flashcardReviewDocumentTree");
         assert.equal(reviewTree.accelerator, "⌥⇧F");
         reviewTree.click(null, null);
-        cardItems.find(item => item.id === "flashcardManageDocumentTree").click(null, null);
+        assert.ok(!cardItems.some(item => item.id === "flashcardManageDocumentTree"));
         cardItems.find(item => item.id === "flashcardStatisticsDocumentTree").click(null, null);
         cardItems.find(item => item.id === "flashcardScopeSettings").click(null, null);
         cardItems.find(item => item.id === "removeCard").click(null, null);
         assert.equal(JSON.stringify(flashcards), JSON.stringify([
-            ["study", "doc", "doc", "Document"], ["manage", ["doc"], "Document"], ["tree", "doc", "review"], ["tree", "doc", "manage"],
+            ["study", "doc", "doc", "Document"], ["manage", ["doc"], "Document"], ["tree", "doc", "review"],
             ["tree", "doc", "statistics"], ["settings", "document", "doc"], ["remove", ["doc"]],
         ]));
     });

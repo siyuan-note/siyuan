@@ -176,6 +176,11 @@
   background-color: var(--b3-list-hover);
 }
 
+.card__v2-managed-card[data-review-current] {
+  outline: 1px solid var(--b3-theme-primary);
+  outline-offset: -1px;
+}
+
 .card__manage-row-status {
   display: inline-flex;
   flex-wrap: wrap;
@@ -523,7 +528,7 @@
       text-align: center;
     }
 
-    @each $column in flag, front, status, due, kind, reps, interval, difficulty, stability, tags {
+    @each $column in flag, front, status, due, kind, priority, reps, interval, difficulty, stability, tags {
       [data-management-cell="#{$column}"] {
         grid-column: var(--flashcard-column-#{$column});
       }

@@ -2668,7 +2668,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "From a document’s flashcard menu, you can review or manage cards in the current document alone or include its subdocuments. The same menu offers statistics for the document and its subdocuments and opens the current document’s flashcard settings. The notebook’s flashcard menu offers notebook-wide review, review mode selection, management, statistics, and settings."
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage cards in this document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the document’s flashcard menu. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include blocks in child documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the management toolbar to widen the range. The document settings stay available. The document menu also offers review and statistics for the entire document tree. The notebook menu offers review, review mode, management, statistics, and settings for the notebook."
 				}
 			]
 		},
@@ -2697,7 +2715,157 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In card management, tick the cards you want to change. Select all covers only the cards already loaded. Loading more keeps your selection, while changing the filter or sort clears it. Choose an action under Manage. Flags apply immediately. Choosing tags or a due date opens the corresponding dialog. On desktop, right-click a card to open its More menu. Right-clicking an unselected card selects only that card. Right-click an already selected card within a selection of two or more cards to open the batch menu."
+					"Data": "Select the loaded cards first. If there are more results, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Select all matching cards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to select cards across pages. Changing filters or sorting clears the selection. Choose an action under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". In the desktop list, right-click a selected card to open the batch menu if several cards are selected. Right-click an unselected card to select it and open its menu. The batch actions skip cards with known conflicts. Check the affected count before resetting or removing cards."
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-acab6c7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-acab6c7",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "From the block menu, manage the block and its descendants and clear "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include child blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to narrow the scope. The selected-blocks menu manages or removes cards from the selected blocks. Removal asks for confirmation. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "View in card management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from a flashcard badge to see one source, or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "View all in card management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to see the sources represented by that badge."
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-77dc7d1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-77dc7d1",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The list displays effective study priority. Turn off "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Group by source"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to sort by priority. Card details show the effective scheduling preset and inherited tags. Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the details to apply a card action. Remove filters one at a time at the top, or use the status shortcuts for cards due today and cards reviewed today."
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-7dc02cd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-7dc02cd",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "During review, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "U"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to set the due time and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to confirm. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "B"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to view the current card in management, or open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "View this review queue in management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to see the session’s cards. If the answer was still hidden, the management view opens with answers hidden."
 				}
 			]
 		},

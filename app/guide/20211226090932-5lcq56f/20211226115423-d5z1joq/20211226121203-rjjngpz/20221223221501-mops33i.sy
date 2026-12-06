@@ -2672,7 +2672,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文件的閃卡選單可只複習或管理目前文件，也可包含子文件。此選單也可查看目前文件及子文件的統計，並開啟目前文件的閃卡設定。筆記本的閃卡選單提供整本筆記本的複習、複習工作階段模式選擇、管理、統計和設定。"
+					"Data": "從文件的閃卡選單選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理目前文件的閃卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在管理頁工具列勾選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含子文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可擴大範圍，文件設定仍可使用。文件選單也能複習及統計目前文件與子文件的閃卡。筆記本選單提供整本筆記本的複習、複習模式、管理、統計和設定。"
 				}
 			]
 		},
@@ -2701,7 +2719,148 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在卡片管理中先勾選要處理的卡片。「全選」只選取已載入的卡片，載入更多會保留目前的選取；變更篩選或排序會清空選取。從工具列的「管理」選擇操作。在桌面端，在卡片上按右鍵可開啟該卡片的「更多」選單；在未選取的卡片上按右鍵時，只會選取該卡片。選取多張卡片時，在已選取的卡片上按右鍵會開啟批次選單。選擇旗標會立即套用，選擇標籤或到期時間會開啟對應的設定視窗。"
+					"Data": "先選取已載入的卡片。若還有更多結果，可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "選取所有符合條件的閃卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 跨頁選取。變更篩選或排序會清除選取項目。從工具列的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選擇操作。桌面端選取多張卡片後，在其中一張按右鍵可開啟批次選單。在未選取的卡片按右鍵則只選取該卡片並開啟它的選單。批次操作會略過已知衝突的卡片，重設或移除前請核對數量。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-d79f42c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-d79f42c",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從區塊標選單管理目前區塊及其子區塊，取消勾選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含子區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可縮小範圍。多選區塊選單只管理或移除所選區塊的閃卡，移除前需要確認。點擊正文的閃卡徽標，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中檢視"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可檢視單一卡源，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中檢視全部"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可檢視徽標涵蓋的所有卡源。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-2459b31",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-2459b31",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "管理清單顯示生效的優先級，關閉卡源分組後可按優先級排序。卡片詳細資訊顯示生效的排程預設和繼承的標籤，底部的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可操作卡片。頂部的篩選條件可逐項移除。狀態區可直接檢視今日待複習或今日已複習的卡片。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-22663f4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-22663f4",
+				"updated": "20261206150000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "複習時按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "U"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 設定到期時間，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 確認。按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "B"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可在管理中檢視目前卡片，也可選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中檢視本輪佇列"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。若尚未揭曉答案，管理頁預設隱藏答案。"
 				}
 			]
 		},

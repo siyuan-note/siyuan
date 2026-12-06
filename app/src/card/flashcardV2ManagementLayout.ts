@@ -6,6 +6,7 @@ export const flashcardManagementColumns = [
     {key: "status", label: "cardStatus", width: 110, min: 62},
     {key: "due", label: "flashcardDueCard", width: 86, min: 60, sortable: true},
     {key: "kind", label: "type", width: 100, min: 60},
+    {key: "priority", label: "flashcardPriority", width: 90, min: 64, sortable: true},
     {key: "reps", label: "flashcardReviews", width: 98, min: 94, sortable: true},
     {key: "interval", label: "flashcardInterval", width: 58, min: 48, sortable: true},
     {key: "difficulty", label: "flashcardDifficulty", width: 65, min: 50, sortable: true},

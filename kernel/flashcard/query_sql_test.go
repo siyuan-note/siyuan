@@ -152,6 +152,10 @@ func TestCardSearchGroupsBeforePagination(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertSearchCardIDs(t, second, []string{"card-query-3", "card-query-4", "card-query-5"})
+	total, sources, err := store.Projection().CountMatchingCards(ctx, nil, options)
+	if err != nil || total != 5 || len(sources) != 2 {
+		t.Fatalf("expected 5 cards across 2 active sources, got %d cards and %v (%v)", total, sources, err)
+	}
 }
 
 func TestCardSearchSortsAcrossPagesAndReviewSetMembership(t *testing.T) {
@@ -177,6 +181,13 @@ func TestCardSearchSortsAcrossPagesAndReviewSetMembership(t *testing.T) {
 	if err != nil || page.Total != 3 || len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-4" {
 		t.Fatalf("review set did not sort before paging: %+v (%v)", page, err)
 	}
+	options.SortBy = "priority"
+	options.Limit = 4
+	prioritized, err := store.Projection().SearchCards(ctx, nil, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, prioritized, []string{"card-query-1", "card-query-2", "card-query-3", "card-query-4"})
 	options.SortBy = "unrecognized column"
 	if _, err = store.Projection().SearchCards(ctx, nil, options); err == nil {
 		t.Fatal("unknown sort column was accepted")

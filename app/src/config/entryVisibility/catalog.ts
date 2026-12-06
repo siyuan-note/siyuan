@@ -157,7 +157,6 @@ const flashcardCreationEntry = (simple = true) => node("addToDeck", lang("config
 
 const flashcardDocumentScopeEntries = () => [
     node("flashcardReviewDocumentTree", lang("flashcardCustomReview"), false),
-    node("flashcardManageDocumentTree", lang("flashcardManageDocumentTree"), false),
     node("flashcardStatisticsDocumentTree", lang("flashcardStatisticsDocumentTree"), false),
     node("flashcardScopeSettings", lang("flashcardDocumentSettings"), false),
 ];
@@ -388,6 +387,7 @@ const gutterMultiple = () => [
     gutterHeight(),
     separator("separator_quickMakeCard"),
     node("removeCard", lang("removeCard"), false),
+    node("flashcardManageSelectedBlocks", lang("flashcardManageSelectedBlocks"), false),
     flashcardCreationEntry(false),
 ];
 

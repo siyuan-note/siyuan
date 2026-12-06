@@ -2515,6 +2515,8 @@
 
 .card__manage-drawer-actions {
   position: sticky;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   inset-block-end: 0;
   padding-block-start: 8px;
   background: var(--flashcard-management-surface, var(--b3-theme-background));

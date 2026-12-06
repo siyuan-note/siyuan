@@ -660,6 +660,10 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
     let speechVisible = true;
     const context = {
         closeWaitingActivity: undefined as (() => void) | undefined,
+        closeManagementActivity: undefined as (() => void) | undefined,
+        managementOpening: false,
+        setCurrentDue: () => enabled && !!actions.push("setDue"),
+        openManagement: () => actions.push("manage"),
         reinforcement: false,
         completedPending: false,
         inlineSource: undefined as HTMLElement | undefined,
@@ -697,6 +701,8 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
     };
     assert.equal(send("r", true), false);
     assert.equal(send("z", true), false);
+    assert.equal(send("u", true), false);
+    assert.equal(send("b", true), false);
     assert.deepEqual(actions, []);
     assert.equal(send("r"), true);
     assert.equal(send("z"), true);
@@ -717,6 +723,13 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
     assert.equal(send("Enter", false, true), false);
     assert.equal(send(" "), true);
     assert.deepEqual(actions, ["read-aloud", "study-later", "good"]);
+    enabled = true;
+    assert.equal(send("u"), true);
+    assert.equal(send("b"), true);
+    context.managementOpening = true;
+    assert.equal(send("u"), false);
+    assert.equal(send("b"), false);
+    assert.deepEqual(actions.slice(-2), ["setDue", "manage"]);
 });
 
 test("the global shortcut filter leaves focused review buttons to their own surface", () => {

@@ -240,8 +240,8 @@ type FlashcardV2CardSearchOptions struct {
 	IncludeConflicts bool  `json:"includeConflicts" api:"optional,nullable"`
 	GroupBySource    bool  `json:"groupBySource" api:"optional,nullable"`
 	ReturnCards      bool  `json:"returnCards" api:"optional,nullable"`
-	// SortBy 指定未按卡源分组的卡片排序字段。createdAt 按卡片创建时间排序。
-	SortBy string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability|createdAt"`
+	// SortBy 指定未按卡源分组的卡片排序字段。priority 使用生效的复习优先级。
+	SortBy string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability|createdAt|priority"`
 	// SortDescending 为 true 时按降序排列，默认升序。
 	SortDescending bool `json:"sortDescending,omitempty" api:"optional,nullable"`
 	Limit          int  `json:"limit" api:"optional,nullable"`
@@ -265,6 +265,8 @@ type FlashcardV2CardSearchResult struct {
 	SourceRootID      string                 `json:"sourceRootID,omitempty" api:"optional,nullable"`
 	SourcePath        string                 `json:"sourcePath,omitempty" api:"optional,nullable"`
 	SourceAvailable   bool                   `json:"sourceAvailable" api:"optional,nullable"`
+	// HasUnresolvedConflict 仅在 includeConflicts 为 true 时返回，表示卡片或其依赖存在未解决的冲突。
+	HasUnresolvedConflict *bool `json:"hasUnresolvedConflict,omitempty" api:"optional"`
 }
 
 type FlashcardV2CardSource struct {

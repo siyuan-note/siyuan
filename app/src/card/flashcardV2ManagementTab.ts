@@ -16,15 +16,16 @@ export const newFlashcardManagementModel = (app: App, tab: Tab, data: IFlashcard
             const host = this.element as HTMLElement;
             host.classList.add("fn__flex-column");
             host.textContent = window.siyuan.languages.loading;
-            void import("./flashcardV2").then(({mountFlashcardManagement}) => {
+            void import("./flashcardV2").then(({bindFlashcardReviewManagementTab, mountFlashcardManagement}) => {
                 if (controller.signal.aborted) { return; }
+                const mount = {element: host, signal: controller.signal, close: () => this.tab.parent.removeTab(this.tab.id)};
+                if (data?.reviewSessionID) {
+                    bindFlashcardReviewManagementTab(data.reviewSessionID, mount);
+                    return;
+                }
                 mountFlashcardManagement((data?.filterKey || data?.pendingEdits) && data.name ? data : {
                     filterKey: "global", reviewSetID: "", name: window.siyuan.languages.flashcardManageCards, scope: {},
-                }, {
-                    element: host,
-                    signal: controller.signal,
-                    close: () => this.tab.parent.removeTab(this.tab.id),
-                });
+                }, mount);
             }).catch(error => {
                 if (!controller.signal.aborted) {
                     host.textContent = window.siyuan.languages.flashcardLoadFailed;

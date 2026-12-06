@@ -614,6 +614,22 @@ func QueryFlashcardV2Cards(ctx context.Context, query *flashcardv2.QueryAST,
 	return decorateFlashcardV2SearchResults(ctx, store, results)
 }
 
+func CountFlashcardV2Cards(ctx context.Context, query *flashcardv2.QueryAST, options flashcardv2.CardSearchOptions) (int, error) {
+	store, err := requireFlashcardV2Store(ctx, false)
+	if err != nil {
+		return 0, err
+	}
+	total, sources, err := store.Projection().CountMatchingCards(ctx, query, options)
+	if err != nil {
+		return 0, err
+	}
+	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, sources)
+	if err != nil {
+		return 0, err
+	}
+	return total, ValidateFlashcardBlockIDs(blockIDs)
+}
+
 func decorateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,
 	results []flashcardv2.CardSearchResult) ([]FlashcardV2CardSearchResult, error) {
 	ret := make([]FlashcardV2CardSearchResult, len(results))

@@ -67,8 +67,10 @@ type FlashcardSearchOptions struct {
 	IncludeConflicts bool  `json:"includeConflicts" api:"optional,nullable"`
 	GroupBySource    bool  `json:"groupBySource" api:"optional,nullable"`
 	ReturnCards      bool  `json:"returnCards" api:"optional,nullable"`
-	// SortBy 指定未按卡源分组的卡片排序字段。createdAt 按卡片创建时间排序。
-	SortBy string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability|createdAt"`
+	// IncludeTotal 为 queryCards 返回分页前的匹配卡片数，分组时也按卡片计数。
+	IncludeTotal bool `json:"includeTotal,omitempty" api:"optional,nullable"`
+	// SortBy 指定未按卡源分组的卡片排序字段。priority 按暂停、未设置、保持、学习、考试的顺序排列。
+	SortBy string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability|createdAt|priority"`
 	// SortDescending 为 true 时按降序排列，默认升序。
 	SortDescending bool `json:"sortDescending,omitempty" api:"optional,nullable"`
 	Limit          int  `json:"limit" api:"optional,nullable"`
@@ -132,6 +134,7 @@ type FlashcardSearchResult struct {
 
 type QueryFlashcardsData struct {
 	Cards []FlashcardSearchResult `json:"cards" api:"nonnullable"`
+	Total *int                    `json:"total,omitempty" api:"optional"`
 }
 
 func init() {

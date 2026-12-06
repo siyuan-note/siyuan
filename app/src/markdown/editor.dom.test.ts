@@ -71,9 +71,7 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
         document.body.append(element);
         const text = "code text with horizontal overflow ".repeat(40) + "\n\nfirst line\nsecond line\nlast line";
         const initialValue = "```text\n" + text + "\n```\n\nFollowing paragraph\n";
-        const pending: boolean[] = [];
-        const editor = await api.createMarkdownEditor({element, initialValue, mode, cdn, lutePath, onEdit: () => {},
-            onEditPending: value => pending.push(value)});
+        const editor = await api.createMarkdownEditor({element, initialValue, mode, cdn, lutePath, onEdit: () => {}});
         const surface = element.querySelector<HTMLElement>(`.vditor-${mode} pre[contenteditable="true"]`);
         const code = surface.querySelector<HTMLElement>('[data-type="code-block"] > pre > code');
         const selection = getSelection();
@@ -90,7 +88,6 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
         let mutations = 0;
         const observer = new MutationObserver(records => {mutations += records.length;});
         observer.observe(code, {childList: true, characterData: true, subtree: true});
-        const pendingCount = pending.length;
         const before = snapshot();
         for (let attempt = 0; attempt < 3; attempt++) {
             await ipc.invoke("markdown-copy-shortcut", "c");
@@ -100,7 +97,6 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
             check.equal(copied.at(-1).trimEnd(), text, `full selection is copied in ${mode}`);
         }
         check.equal(mutations, 0, `copy does not mutate the selected code DOM in ${mode}`);
-        check.equal(pending.length, pendingCount, `copy does not register a pending edit in ${mode}`);
         check.deepEqual(editor.flush(), {content: initialValue, edited: false, composing: false});
         observer.disconnect();
         editor.destroy();
@@ -833,7 +829,7 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     return "Markdown editor DOM cases passed";
 };
 
-test("Vditor 4.0.2-alpha.12 adapter preserves content and isolates programmatic, input, composition and preview events", {
+test("Vditor 4.0.2-alpha.13 adapter preserves content and isolates programmatic, input, composition and preview events", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {

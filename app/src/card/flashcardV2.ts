@@ -43,7 +43,7 @@ import {
 import {flashcardV2ConflictSummary, FlashcardV2ConflictProgress} from "./flashcardV2ConflictSummary";
 import {confirmDialog} from "../dialog/confirmDialog";
 import {hideMessage, showMessage} from "../dialog/message";
-import {hideTooltip} from "../dialog/tooltip";
+import {hideTooltip, showTooltip} from "../dialog/tooltip";
 import {Menu} from "../plugin/Menu";
 import {toggleMenu} from "../menus/menuToggle";
 import type {FlashcardMarkReviewResult, QueryFlashcardsData} from "../types/api";
@@ -1733,8 +1733,14 @@ const renderFlashcardInheritedTags = (tags: IFlashcardTag[], inheritedTagIDs: re
         const tag = byID.get(id);
         return tag ? flashcardTagPath(tag, byID) : id;
     });
-    return `<div class="b3-label__text">${escapeHtml(window.siyuan.languages.flashcardDirectTagsTip)}</div>
-<div class="ft__breakword">${escapeHtml(window.siyuan.languages.flashcardInheritedTags)}: ${names.length ? names.map(escapeHtml).join("; ") : escapeHtml(window.siyuan.languages.empty)}</div>`;
+    const lang = window.siyuan.languages;
+    return `<div class="fn__flex">
+<span class="ft__breakword fn__flex-center">${escapeHtml(lang.flashcardInheritedTags)}: ${names.length ? names.map(escapeHtml).join("; ") : escapeHtml(lang.empty)}</span>
+<span class="fn__space--small"></span>
+<button type="button" data-inherited-tags-info class="block__icon block__icon--show block__icon--touch fn__flex-center ariaLabel" data-position="south"
+    data-tooltip-encoding="none" aria-label="${escapeAttr(lang.flashcardDirectTagsTip)}"${isMobile() ? ' aria-haspopup="dialog"' : ""}>
+    <svg aria-hidden="true"><use xlink:href="#iconInfo"></use></svg>
+</button></div>`;
 };
 
 export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions", targetID: string | string[], selectedTagIDs: string[],
@@ -1796,6 +1802,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
         const searchInput = dialog.element.querySelector<HTMLInputElement>("[data-tag-search]");
         const tagList = dialog.element.querySelector<HTMLElement>("[data-tag-list]");
         const selectedTags = dialog.element.querySelector<HTMLElement>("[data-selected-tags]");
+        const inheritedTags = dialog.element.querySelector<HTMLElement>("[data-inherited-tags]");
         const beginAuxiliary = () => {
             if (unavailable()) {
                 return;
@@ -1842,8 +1849,8 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             }
             refreshChoices();
             refreshSelectedTags();
-            if (inheritedTagIDs !== undefined) {
-                dialog.element.querySelector("[data-inherited-tags]").innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs);
+            if (inheritedTags) {
+                inheritedTags.innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs);
             }
             const parent = dialog.element.querySelector('[data-type="createTagParent"]') as HTMLSelectElement;
             const parentID = parent.value;
@@ -1851,6 +1858,22 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             parent.value = tags.some((tag) => tag.id === parentID) ? parentID : "";
         };
         applyMixedState();
+        inheritedTags?.addEventListener("click", (event) => {
+            const button = (event.target as Element).closest<HTMLButtonElement>("[data-inherited-tags-info]");
+            if (!button || unavailable()) {
+                return;
+            }
+            if (!isMobile()) {
+                showTooltip(escapeHtml(lang.flashcardDirectTagsTip), button);
+                return;
+            }
+            const tip = new AdaptiveDialog({
+                title: escapeHtml(lang.flashcardInheritedTags),
+                content: `<div class="b3-dialog__content">${escapeHtml(lang.flashcardDirectTagsTip)}</div>
+<div class="b3-dialog__action"><button type="button" class="b3-button b3-button--text">${escapeHtml(lang.close)}</button></div>`,
+            });
+            tip.element.querySelector("button.b3-button--text").addEventListener("click", () => tip.destroy());
+        });
         searchInput.addEventListener("input", () => {
             if (!unavailable()) {
                 refreshChoices();

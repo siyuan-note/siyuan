@@ -97,7 +97,7 @@ test("tag creation and child editing serialize assignment saves and unknown clos
     const element = {isConnected: true,
         getAttribute: (key: string) => attrs.get(key), setAttribute: (key: string, value: string) => attrs.set(key, value),
         removeAttribute: (key: string) => attrs.delete(key),
-        querySelector: node,
+        querySelector: (selector: string) => selector === "[data-inherited-tags]" ? null : node(selector),
         querySelectorAll: (selector: string) => selector.includes(".b3-dialog__action") ? buttons :
             selector === "input, select, button" ? [...nodes.values()] : []};
     const state = {

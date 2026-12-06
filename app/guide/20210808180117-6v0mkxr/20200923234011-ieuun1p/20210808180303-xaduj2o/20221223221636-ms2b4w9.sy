@@ -644,7 +644,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Flashcard tags are separate from note tags. Tag the source “Capital cities” and both cards inherit it. Tag only the reverse card “Easy to miss” and the forward card is unaffected. When filtering flashcards by tag, both inherited and directly added tags count. Open the flashcard badge beside the source block and choose “Card source tags”. You can also edit these tags in the advanced editor for an existing source, or in the source row’s More menu when cards are grouped by source. Search by tag name or path, use the edit button beside a result to change the tag, or press × on a selected tag to remove it from the selection."
+					"Data": "Flashcard tags are separate from note tags. Tag the source “Capital cities” and both cards inherit it. Tag only the reverse card “Easy to miss” and the forward card is unaffected. When filtering flashcards by tag, both inherited and directly added tags count. Open the flashcard badge beside the source block and choose “Card source tags”. You can also edit these tags in the advanced editor for an existing source, or in the source row’s More menu when cards are grouped by source. Search by tag name or path, use the edit button beside a result to change the tag, or press × on a selected tag to remove it from the selection. In a card’s tag dialog, select the info icon next to “Inherited from source” to see how direct and inherited tags are edited."
 				}
 			]
 		},

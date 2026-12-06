@@ -196,7 +196,7 @@ var AIBuiltinGetUsage = define[AIBuiltinUsageRequest, AIBuiltinUsage]("builtinAI
 // 读取当前账号的充值原单。渠道实付按主币单位返回，入账后余额保存原入账时点。
 var AIBuiltinGetRecharge = define[AIBuiltinRechargeRequest, AIBuiltinRecharge]("builtinAIGetRecharge", "/api/ai/builtin/getRecharge", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
 
-// 按创建时间倒序读取当前账号的充值原单，limit 默认为 20，最多 50。nextCursor 为 null 表示最后一页。
+// 按创建时间倒序读取当前账号已到账的充值账单，limit 默认为 20，最多 50。nextCursor 为 null 表示最后一页。
 var AIBuiltinListRechargeBills = define[AIBuiltinPageRequest, AIBuiltinRechargeBills]("builtinAIListRechargeBills", "/api/ai/builtin/listRechargeBills", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{DataOnError: true}, "POST")
 
 // 按创建时间倒序读取当前账号的赠额账单，limit 默认为 20，最多 50。

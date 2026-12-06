@@ -214,10 +214,11 @@ ${control("recharge", lang.aiBuiltinBillRecharges)}${control("grants", lang.aiBu
             const headings = kind === "recharge" ? [
                 lang.aiBuiltinRechargeBills, lang.aiBuiltinStatus, lang.aiBuiltinPaid, lang.aiBuiltinCreditedAmount, lang.type, lang.date,
             ] : [lang.type, lang.aiBuiltinStatus, lang.aiBuiltinGranted, lang.aiBuiltinRemaining, lang.date];
-            const pageHTML = (page.items || []).map(item => "orderState" in item
+            const items = (page.items || []).filter(item => !("orderState" in item) || item.orderState === "CREDITED");
+            const pageHTML = items.map(item => "orderState" in item
                 ? `<tr><th scope="row"><button type="button" class="${orderButtonClass}" data-wallet-order="${escape(item.id)}">${escape(item.id)}</button></th>
 <td>${escape(statusText(item))}</td><td>${escape(textAmount(item))}</td>
-<td>${moneyHTML(item.orderState === "CREDITED" ? item.creditedUnits : null)}</td>
+<td>${moneyHTML(item.creditedUnits)}</td>
 <td>${escape(channelText(item.paymentChannel))}</td><td>${escape(localDate(item.paidAt || item.createdAt))}</td></tr>`
                 : `<tr><th scope="row">${escape(grantText(item.grantReason))}</th>
 <td>${escape(BigInt(item.remainingUnits) === 0n ? lang.aiBuiltinExhausted : lang.enable)}</td>

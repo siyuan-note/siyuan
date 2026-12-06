@@ -90,7 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and open the SiYuan DeepSeek card to see your balance, prices, usage, and bills. Hover over or tap the usage charts to see the figures for each day. Recharge through LD246 or use the App Store purchase on native iOS. When the Alipay payment window expires, open the recharge bill again to check the latest payment status. If the iOS app cannot load the App Store price, tap Retry to reload it."
+					"Data": " and open the SiYuan DeepSeek card to see your balance, prices, usage, and bills. Hover over or tap the usage charts to see the figures for each day. Recharge through LD246 or use the App Store purchase on native iOS. Recharge history shows credited orders. If the Alipay payment window expires, check the payment status in Alipay. If the iOS app cannot load the App Store price, tap Retry to reload it."
 				}
 			]
 		},

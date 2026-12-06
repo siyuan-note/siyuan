@@ -3820,7 +3820,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 按创建时间倒序读取当前账号的充值原单，limit 默认为 20，最多 50。nextCursor 为 null 表示最后一页。
+     * 按创建时间倒序读取当前账号已到账的充值账单，limit 默认为 20，最多 50。nextCursor 为 null 表示最后一页。
      */
     "/api/ai/builtin/listRechargeBills": {
         request: AIBuiltinPageRequestInput;

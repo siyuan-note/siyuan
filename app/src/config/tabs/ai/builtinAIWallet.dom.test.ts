@@ -87,7 +87,9 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         recharge, alipayPending,
         {...alipayPending, id: "R-0013", alipayPayDeadlineAt: Date.now() + 60000},
         {...alipayPending, id: "R-0014", alipayPayDeadlineAt: null},
-        {...alipayPending, id: "R-0015", orderState: "CREDITED", paidAmount: "3.00", paidCurrency: "CNY"},
+        {...alipayPending, id: "R-0015", orderState: "CREDITED", paidAmount: "3.00", paidCurrency: "CNY", creditedUnits: "300000000"},
+        {...alipayPending, id: "R-0016", orderState: "CLOSED"},
+        {...alipayPending, id: "R-0017", orderState: "PAID_UNCREDITED", paidAmount: "3.00", paidCurrency: "CNY"},
     ];
     const wallet = compile(sources.wallet, (name: string) => {
         if (name === "./builtinAIUsageCharts") return charts;
@@ -247,7 +249,8 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         check.notEqual(chartInstances[0].getWidth(), initialChartWidth);
         check.equal(chartInstances[0].getWidth(), chartElements[0].clientWidth);
         const billsPage = details.querySelector('[data-wallet-section="bills"]');
-        check.equal(billsPage.querySelectorAll("tbody tr").length, bills.length);
+        check.deepEqual([...billsPage.querySelectorAll<HTMLButtonElement>("[data-wallet-order]")].map(order => order.dataset.walletOrder),
+            ["R-0011", "R-0015"]);
         checkTableBorders(billsPage);
         check.equal(billsPage.querySelector('[data-wallet="more"]'), null);
         check.equal(billsPage.querySelector("[data-wallet-order]").classList.contains("b3-button--touch"), theme === "dark");
@@ -277,12 +280,8 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         await new Promise(resolve => setTimeout(resolve, 0));
         const billsDialog = dialog;
         check.ok(dialog.element.textContent.includes("¥15.00") && dialog.element.textContent.includes("¥12.00"));
-        check.equal(dialog.element.textContent.split(languages.aiBuiltinPaymentWindowExpired).length - 1, 1);
-        check.equal(dialog.element.textContent.split(languages.aiBuiltinPending).length - 1, 2);
-        dialog.element.querySelector<HTMLButtonElement>('[data-wallet-order="R-0012"]').click();
-        await new Promise(resolve => setTimeout(resolve, 0));
-        check.ok(dialog.element.textContent.includes(languages.aiBuiltinPaymentWindowExpired));
-        dialog.destroy();
+        check.deepEqual([...dialog.element.querySelectorAll<HTMLButtonElement>("[data-wallet-order]")].map(order => order.dataset.walletOrder),
+            ["R-0011", "R-0015"]);
         billsDialog.element.querySelector<HTMLButtonElement>('[data-wallet-order="R-0011"]').click();
         await new Promise(resolve => setTimeout(resolve, 0));
         check.ok(dialog.element.textContent.includes("¥0.01") && dialog.element.textContent.includes("¥11.99"));
@@ -294,7 +293,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         style.remove();
         await new Promise(resolve => setTimeout(resolve, 0));
     }
-    const expectedCalls = ["getUsage", "listRechargeBills", "getUsage", "listGrantBills", "listRechargeBills", "getRecharge", "getRecharge"];
+    const expectedCalls = ["getUsage", "listRechargeBills", "getUsage", "listGrantBills", "listRechargeBills", "getRecharge"];
     check.deepEqual(calls, [...expectedCalls, ...expectedCalls]);
     return "Managed AI desktop/mobile fixture checks passed";
 };

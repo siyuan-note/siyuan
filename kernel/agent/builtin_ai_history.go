@@ -28,6 +28,7 @@ type BuiltinAIHistory struct {
 	AllowedNotebookIDs  []string
 	ResolvedMessage     string
 	MemoryContext       string
+	UsePreparedMemory   bool
 	ImageDigest         [32]byte
 	latestImages        []AgentAttachment
 	images              *builtinAIImageScope

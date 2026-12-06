@@ -2,7 +2,8 @@ import type {AIReference} from "../../../types/api";
 import {fetchWithAppId} from "../../../util/fetchWithAppId";
 import {buildAgentConfirmEvent, IToolEffects} from "./agentConfirmEvent";
 import {BuiltinAIError, getBuiltinAISession, refreshBuiltinAIAccount} from "../../../ai/builtinAccount";
-import {BuiltinAISendCancelled, prepareBuiltinAISend} from "../../../ai/builtinDisclosure";
+import {BuiltinAISendCancelled} from "../../../ai/builtinDisclosure";
+import {genUUID} from "../../../util/genID";
 import {isBuiltinAIModelID} from "../../../ai/builtinSelection";
 import {cancelBuiltinAIRequest, lookupBuiltinAIRequest, trackBuiltinAIRequest} from "../../../ai/builtinPending";
 import {CLOUD_USER_CHANGED_EVENT} from "../../../config/tabs/cloudUser";
@@ -188,17 +189,12 @@ export async function fetchAgentSSE(
         if (blockHTML !== undefined) { body.blockHTML = blockHTML; }
         if (isBuiltinAIModelID(model)) {
             paidSession = getBuiltinAISession();
-            const paid = await prepareBuiltinAISend("agent", model, body, signal);
-            if (signal?.aborted || paidSession !== getBuiltinAISession()) throw new BuiltinAISendCancelled();
-            await trackBuiltinAIRequest(paid.builtinRequestKey);
-            if (signal?.aborted || paidSession !== getBuiltinAISession()) throw new BuiltinAISendCancelled();
-            paidKey = paid.builtinRequestKey;
-            paidRequests.add(paidKey);
-            paidSnapshot = paid.snapshotId;
+            if (!paidSession || signal?.aborted) throw new BuiltinAISendCancelled();
+            paidKey = genUUID();
             paidNetwork = new AbortController();
             signal?.addEventListener("abort", forwardAbort, {once: true});
             window.addEventListener(CLOUD_USER_CHANGED_EVENT, abortOnAccountChange);
-            Object.assign(body, paid);
+            body.builtinRequestKey = paidKey;
         }
 
         const response = await fetchWithAppId("/api/ai/agent/chat", {
@@ -275,6 +271,9 @@ export async function fetchAgentSSE(
                 const key = data.requestKey;
                 if (paidKey && paidSession === getBuiltinAISession() && typeof key === "string" &&
                     key.length > 0 && key.length <= 96 && !paidRequests.has(key)) {
+                    if (key === paidKey && typeof data.titleSnapshotId === "string") {
+                        paidSnapshot = data.titleSnapshotId;
+                    }
                     paidRequests.add(key);
                     void trackBuiltinAIRequest(key)?.catch((): void => {});
                 }
@@ -330,7 +329,7 @@ export async function fetchAgentSSE(
         if (!terminalReceived && canDispatch()) {
             await reportError(new Error(window.siyuan.languages._kernel[28]));
         }
-        if (done && paidKey && canDispatch()) {
+        if (done && paidKey && paidSnapshot && canDispatch()) {
             const state = await lookupBuiltinAIRequest(paidKey).catch((): undefined => undefined);
             if (state?.terminal && state.billingState === "SETTLED" && canDispatch()) {
                 return {session: paidSession, snapshotId: paidSnapshot, builtinRequestKey: paidKey + ":title", model, message};

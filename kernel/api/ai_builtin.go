@@ -247,7 +247,7 @@ func prepareBuiltinAI(c *gin.Context, request apicontract.AIBuiltinPrepareReques
 			return prepared, err
 		}
 		effort = request.Agent.ReasoningEffort
-		titleDigest = builtinAITitleSourceDigest(request.Agent.Message)
+		titleDigest = builtinAITitleSourceDigest(request.Agent.Message, history.ResolvedMessage)
 		prepared.IncludesHistory = history.IncludesHistory
 		prepared.IncludesAttachments = history.IncludesAttachments || request.Agent.BlockHTML != nil
 		prepared.IncludesTools = true
@@ -286,35 +286,41 @@ func prepareBuiltinAI(c *gin.Context, request apicontract.AIBuiltinPrepareReques
 		(request.Scene == "legacyMessage" && prepared.PreviewText == "Clear context") {
 		return prepared, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
 	}
+	round, err := builtinAIRoundForAccount(c.Request.Context(), effort)
+	if err != nil {
+		return prepared, err
+	}
+	err = storeBuiltinAISnapshot(c, &prepared, round, digest, titleDigest)
+	return prepared, err
+}
+
+func builtinAIRoundForAccount(ctx context.Context, effort string) (model.BuiltinAIRound, error) {
 	effort, supported := model.BuiltinAIReasoningEffort(effort)
 	if !supported {
-		return prepared, &model.BuiltinAICloudError{Reason: "MODEL_UNAVAILABLE"}
+		return model.BuiltinAIRound{}, &model.BuiltinAICloudError{Reason: "MODEL_UNAVAILABLE"}
 	}
 	session, err := model.CurrentBuiltinAICloudSession()
 	if err != nil {
-		return prepared, err
+		return model.BuiltinAIRound{}, err
 	}
-	account, err := session.Account(c.Request.Context())
+	account, err := session.Account(ctx)
 	if err != nil {
-		return prepared, err
+		return model.BuiltinAIRound{}, err
 	}
 	if account.AccountStatus != 1 {
 		reason := "AI_NOT_ENABLED"
 		if account.AccountStatus == 2 {
 			reason = "AI_RESTRICTED"
 		}
-		return prepared, &model.BuiltinAICloudError{Reason: reason}
+		return model.BuiltinAIRound{}, &model.BuiltinAICloudError{Reason: reason}
 	}
 	if account.Limits == nil || account.Limits.MaxOutputTokens <= 0 {
-		return prepared, &model.BuiltinAICloudError{Reason: "SERVICE_PAUSED"}
+		return model.BuiltinAIRound{}, &model.BuiltinAICloudError{Reason: "SERVICE_PAUSED"}
 	}
-	if err := storeBuiltinAISnapshot(c, &prepared, model.BuiltinAIRound{
+	return model.BuiltinAIRound{
 		Session: session, StatusVersion: account.StatusVersion, ReasoningEffort: effort,
 		MaxOutputTokens: account.Limits.MaxOutputTokens, Limits: *account.Limits,
-	}, digest, titleDigest); err != nil {
-		return prepared, err
-	}
-	return prepared, nil
+	}, nil
 }
 
 func storeBuiltinAISnapshot(c *gin.Context, prepared *apicontract.AIBuiltinPrepared, round model.BuiltinAIRound, digest, titleDigest [32]byte) error {
@@ -340,7 +346,8 @@ func storeBuiltinAISnapshot(c *gin.Context, prepared *apicontract.AIBuiltinPrepa
 	stored.PreviewImage = ""
 	stored.PreviewMemory = ""
 	builtinAISnapshots.values[prepared.SnapshotID] = builtinAISnapshot{
-		prepared: stored, round: round, appID: c.GetHeader("X-SiYuan-App-ID"), digest: digest, titleDigest: titleDigest,
+		prepared: stored, round: round, appID: c.GetHeader("X-SiYuan-App-ID"), digest: digest,
+		requestKey: round.RequestKey, titleDigest: titleDigest,
 	}
 	return nil
 }
@@ -382,8 +389,7 @@ func consumeBuiltinAISnapshot(c *gin.Context, snapshotID, requestKey, scene stri
 	return round, nil
 }
 
-func builtinAITitleSourceDigest(message string) [32]byte {
-	resolved := model.Conf.Variables.Load().Resolve(message)
+func builtinAITitleSourceDigest(message, resolved string) [32]byte {
 	return sha256.Sum256([]byte(message + "\x00" + resolved))
 }
 
@@ -395,9 +401,10 @@ func consumeBuiltinAITitle(c *gin.Context, req apicontract.AITitleRequest) (mode
 	builtinAISnapshots.Lock()
 	snapshot, found := builtinAISnapshots.values[req.BuiltinSnapshotID]
 	builtinAISnapshots.Unlock()
-	if !found || snapshot.requestKey == "" || snapshot.prepared.Scene != "agent" ||
+	if !found || snapshot.requestKey == "" || (snapshot.prepared.Scene != "agent" && snapshot.prepared.Scene != "agentTitle") ||
 		snapshot.appID != c.GetHeader("X-SiYuan-App-ID") || snapshot.prepared.ExpiresAt <= time.Now().UnixMilli() ||
-		req.BuiltinRequestKey != snapshot.requestKey+":title" || snapshot.titleDigest != builtinAITitleSourceDigest(req.Message) {
+		req.BuiltinRequestKey != snapshot.requestKey+":title" ||
+		snapshot.titleDigest != builtinAITitleSourceDigest(req.Message, model.Conf.Variables.Load().Resolve(req.Message)) {
 		return model.BuiltinAIRound{}, deny
 	}
 	round := snapshot.round
@@ -512,10 +519,10 @@ func builtinAILegacyAction(c *gin.Context, req apicontract.AIActionRequest) ([32
 	return builtinAIEditorMaterial(c, apicontract.AIEditorChatRequest{ModelID: req.ModelID, IDs: req.IDs, Action: req.Action})
 }
 
-func builtinAIAgentMaterial(c *gin.Context, req apicontract.AIAgentChatRequest, memoryIDs []string) ([32]byte, string, agent.BuiltinAIHistory, error) {
+func builtinAIAgentHistory(c *gin.Context, req apicontract.AIAgentChatRequest) (agent.BuiltinAIHistory, error) {
 	history, err := agent.ReadBuiltinAIHistory(req.SessionID)
 	if err != nil {
-		return [32]byte{}, "", history, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
+		return history, &model.BuiltinAICloudError{Reason: "INVALID_REQUEST"}
 	}
 	editor := req.AIEditorContext
 	blocks := append(history.BlockIDs, editor.ActiveDocID, editor.FocusedBlockID)
@@ -528,20 +535,29 @@ func builtinAIAgentMaterial(c *gin.Context, req apicontract.AIAgentChatRequest, 
 	}
 	for _, notebook := range append(history.NotebookIDs, editor.NotebookID) {
 		if err := holdEncryptedBoxRequest(c, notebook); err != nil {
-			return [32]byte{}, "", history, &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
+			return history, &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
 		}
 	}
 	if err := holdEncryptedBlockRequests(c, "", blocks, false); err != nil {
-		return [32]byte{}, "", history, &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
+		return history, &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
 	}
 	history.AllowedNotebookIDs = slices.Clone(requestBoxLeases(c))
 	slices.Sort(history.AllowedNotebookIDs)
 	history.ResolvedMessage = model.Conf.Variables.Load().Resolve(req.Message)
+	history.BindImages()
+	return history, nil
+}
+
+func builtinAIAgentMaterial(c *gin.Context, req apicontract.AIAgentChatRequest, memoryIDs []string) ([32]byte, string, agent.BuiltinAIHistory, error) {
+	history, err := builtinAIAgentHistory(c, req)
+	if err != nil {
+		return [32]byte{}, "", history, err
+	}
 	history.MemoryContext, err = model.BuildAIMemoryContext(c.Request.Context(), req.Message, memoryIDs, agent.AIMemoryContextBudget)
 	if err != nil {
 		return [32]byte{}, "", history, &model.BuiltinAICloudError{Reason: "STATUS_CHANGED"}
 	}
-	history.BindImages()
+	history.UsePreparedMemory = true
 	req.BuiltinRequestKey, req.BuiltinSnapshotID = "", ""
 	encoded, err := json.Marshal(req)
 	preview := history.ResolvedMessage

@@ -155,7 +155,21 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 	var managedHistory agent.BuiltinAIHistory
 	var memoryIDs []string
 	managed := req.Model == model.BuiltinAIModelID
-	if managed {
+	direct := managed && request.BuiltinSnapshotID == ""
+	if direct {
+		if !model.ValidBuiltinAIRequestKey(request.BuiltinRequestKey) {
+			return apicontract.Failure[apicontract.Null](-1, "INVALID_REQUEST")
+		}
+		managedRound, err = builtinAIRoundForAccount(c.Request.Context(), req.ReasoningEffort)
+		if err != nil {
+			return apicontract.Failure[apicontract.Null](-1, model.BuiltinAIErrorReason(err))
+		}
+		managedRound.RequestKey = request.BuiltinRequestKey
+		managedHistory, err = builtinAIAgentHistory(c, request)
+		if err != nil {
+			return apicontract.Failure[apicontract.Null](-1, model.BuiltinAIErrorReason(err))
+		}
+	} else if managed {
 		memoryIDs = agent.AIMemorySourceIDs(req.EditorContext, req.References)
 		digest, _, history, scopeErr := builtinAIAgentMaterial(c, request, memoryIDs)
 		if scopeErr != nil {
@@ -193,7 +207,7 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 				if _, err := model.CheckEncryptedBoxSendScope(ctx, managedHistory.AllowedNotebookIDs); err != nil {
 					return &model.BuiltinAICloudError{Reason: "FORBIDDEN"}
 				}
-				if managedHistory.MemoryContext != "" {
+				if managedHistory.UsePreparedMemory && managedHistory.MemoryContext != "" {
 					current, err := model.BuildAIMemoryContext(ctx, request.Message, memoryIDs, agent.AIMemoryContextBudget)
 					if err != nil || current != managedHistory.MemoryContext {
 						return &model.BuiltinAICloudError{Reason: "STATUS_CHANGED"}
@@ -310,8 +324,16 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 					return
 				}
 			case notice := <-noticeCh:
+				data := apicontract.AISSEBuiltinRequest{RequestKey: notice.key}
+				if direct && notice.key == managedRound.RequestKey && request.Message != "" && managedRound.Session.Current() {
+					title := apicontract.AIBuiltinPrepared{Scene: "agentTitle"}
+					digest := builtinAITitleSourceDigest(request.Message, managedHistory.ResolvedMessage)
+					if err := storeBuiltinAISnapshot(c, &title, managedRound, [32]byte{}, digest); err == nil {
+						data.TitleSnapshotID = title.SnapshotID
+					}
+				}
 				if err := flushAgentSSE(c, func() error {
-					return writeSSEEvent(c, "builtin_request", apicontract.AISSEBuiltinRequest{RequestKey: notice.key})
+					return writeSSEEvent(c, "builtin_request", data)
 				}); err != nil {
 					return
 				}

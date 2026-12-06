@@ -14,21 +14,6 @@ test("compiled Agent stream sends the selected paid model directly and derives a
     let deny = false;
     let settled = true;
     class BuiltinAIError extends Error {}
-    const disclosure = loadModule<typeof import("../../../ai/builtinDisclosure")>("src/ai/builtinDisclosure.ts", {
-        require: () => ({
-            confirmDialog: () => { throw new Error("Agent Send must not open a confirmation dialog"); },
-            BuiltinAIError,
-            genUUID: () => "test-key",
-            getBuiltinAISession: () => paidSession,
-            getBuiltinAIModels: () => [{id: paidID, providerKey: "deepseek", modelKey: "deepseek-flash", label: "siyuan-dsf"}],
-            refreshBuiltinAIAccount: async () => {},
-            requestBuiltinAI: async (action: string, input: {scene: string; agent: {message: string}}) => {
-                calls.push({path: action, body: {scene: input.scene, message: input.agent.message}});
-                if (deny) throw new BuiltinAIError();
-                return {snapshotId: "snapshot"};
-            },
-        }),
-    }, ScriptTarget.ES2022);
     const api = loadModule<typeof import("./agentSSE")>("src/layout/dock/agent/agentSSE.ts", {
         window: new EventTarget(),
         Response,
@@ -38,7 +23,9 @@ test("compiled Agent stream sends the selected paid model directly and derives a
             Constants: {SIYUAN_APPID: "fixture"},
             fetchWithAppId: async (path: string, request: RequestInit) => {
                 calls.push({path, body: JSON.parse(String(request.body))});
-                return new Response('event: builtin_request\ndata: {"requestKey":"round-one"}\n\n' +
+                if (deny) return Response.json({msg: "INSUFFICIENT_FUNDS"}, {status: 409});
+                return new Response('event: builtin_request\ndata: {"requestKey":"test-key","titleSnapshotId":"snapshot"}\n\n' +
+                    'event: builtin_request\ndata: {"requestKey":"round-one"}\n\n' +
                     'event: builtin_request\ndata: {"requestKey":8}\n\n' +
                     'event: builtin_request\ndata: {"requestKey":"round-one"}\n\n' +
                     'event: content\ndata: {"token":"正文"}\n\nevent: done\ndata: {}\n\n' +
@@ -46,8 +33,9 @@ test("compiled Agent stream sends the selected paid model directly and derives a
                     headers: {"Content-Type": "text/event-stream"},
                 });
             },
-            ...disclosure,
+            BuiltinAISendCancelled: class extends Error {},
             BuiltinAIError,
+            genUUID: () => "test-key",
             isBuiltinAIModelID: (id: string) => id === paidID,
             getBuiltinAISession: () => paidSession,
             refreshBuiltinAIAccount: async () => {},
@@ -69,17 +57,18 @@ test("compiled Agent stream sends the selected paid model directly and derives a
     calls.length = 0;
     deny = true;
     assert.equal(await send(paidID), undefined);
-    assert.deepEqual(calls.map(call => call.path), ["prepare"]);
+    assert.deepEqual(calls.map(call => call.path), ["/api/ai/agent/chat"]);
     assert.deepEqual(tracked, []);
     assert.ok(errors[0] instanceof BuiltinAIError);
     deny = false;
     calls.length = 0;
     events.length = 0;
     const title = await send(paidID);
-    assert.deepEqual(calls.map(call => call.path), ["prepare", "/api/ai/agent/chat"]);
-    assert.equal(calls[1].body.message, "原始消息");
-    assert.equal(calls[1].body.snapshotId, "snapshot");
-    assert.equal(calls[1].body.builtinRequestKey, "test-key");
+    assert.deepEqual(calls.map(call => call.path), ["/api/ai/agent/chat"]);
+    assert.equal(calls[0].body.message, "原始消息");
+    assert.equal(calls[0].body.snapshotId, undefined);
+    assert.equal(calls[0].body.builtinRequestKey, "test-key");
+    assert.equal(title && title.snapshotId, "snapshot");
     assert.equal(title && title.builtinRequestKey, "test-key:title");
     assert.equal(title && title.message, "原始消息");
     assert.equal(title && title.session, paidSession);
@@ -131,7 +120,7 @@ test("Agent Stop cancels the paid root before aborting the stream and discards l
                 refreshBuiltinAIAccount: async () => {},
                 trackBuiltinAIRequest: async (key: string) => { tracked.push(key); },
                 lookupBuiltinAIRequest: async () => ({terminal: true, billingState: "SETTLED"}),
-                prepareBuiltinAISend: async () => ({snapshotId: "snapshot", builtinRequestKey: "root"}),
+                genUUID: () => "root",
                 cancelBuiltinAIRequest: (key: string, scope: string) => {
                     cancels.push([key, scope]);
                     return cancelled;
@@ -145,6 +134,10 @@ test("Agent Stop cancels the paid root before aborting the stream and discards l
             error => { errors.push(error); }, caller.signal, "session", model);
         await started;
         const emit = (event: string, data: string) => output.enqueue(new TextEncoder().encode(`event: ${event}\ndata: ${data}\n\n`));
+        if (mode !== "self") {
+            emit("builtin_request", '{"requestKey":"root"}');
+            await new Promise<void>(resolve => setImmediate(resolve));
+        }
         if (mode === "switch") {
             session = "0:bob:2";
             emit("builtin_request", '{"requestKey":"old-owner-round"}');

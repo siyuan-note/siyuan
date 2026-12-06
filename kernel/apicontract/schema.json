@@ -3756,6 +3756,9 @@
       "properties": {
         "requestKey": {
           "type": "string"
+        },
+        "titleSnapshotId": {
+          "type": "string"
         }
       },
       "required": [

@@ -93,12 +93,15 @@ func TestAPIContractAgentBuiltinRoundKeyDelivery(t *testing.T) {
 	writer := &agentDeadlineWriter{ResponseRecorder: httptest.NewRecorder()}
 	c, _ := gin.CreateTestContext(writer)
 	if err = flushAgentSSE(c, func() error {
-		return writeSSEEvent(c, "builtin_request", apicontract.AISSEBuiltinRequest{RequestKey: "paid-agent-round-key"})
+		return writeSSEEvent(c, "builtin_request", apicontract.AISSEBuiltinRequest{
+			RequestKey: "paid-agent-round-key", TitleSnapshotID: "title-snapshot",
+		})
 	}); err != nil {
 		t.Fatal(err)
 	}
 	lines := strings.SplitN(strings.TrimSpace(writer.Body.String()), "\n", 2)
-	if writer.flushes != 1 || len(lines) != 2 || lines[0] != "event:builtin_request" {
+	if writer.flushes != 1 || len(lines) != 2 || lines[0] != "event:builtin_request" ||
+		!strings.Contains(lines[1], `"titleSnapshotId":"title-snapshot"`) {
 		t.Fatalf("managed round key was not delivered before dispatch: %q", writer.Body.String())
 	}
 	if err = bundle.ValidateSSEEvent("POST", "/api/ai/agent/chat", "builtin_request",
@@ -124,6 +127,10 @@ func TestAPIContractAgentBuiltinMemoryMaterial(t *testing.T) {
 	}
 	request := apicontract.AIAgentChatRequest{
 		SessionID: "20261010121212-abcdefg", Model: model.BuiltinAIModelID, Message: "answer",
+	}
+	direct, err := builtinAIAgentHistory(c, request)
+	if err != nil || direct.UsePreparedMemory || direct.MemoryContext != "" {
+		t.Fatalf("direct chat must retrieve memory in the model loop: %+v (%v)", direct, err)
 	}
 	first, _, history, err := builtinAIAgentMaterial(c, request, nil)
 	if err != nil || !strings.Contains(history.MemoryContext, original) {

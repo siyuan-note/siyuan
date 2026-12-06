@@ -208,7 +208,7 @@ export type AISSEAgentError = { "message": string; "snapshotFailed"?: boolean; }
 
 export type AISSEBrowserCapabilityCall = { "arguments": { [key: string]: JSONValue } | null; "callID": string; "capabilityID": string; "generation": number; "name": string; };
 
-export type AISSEBuiltinRequest = { "requestKey": string; };
+export type AISSEBuiltinRequest = { "requestKey": string; "titleSnapshotId"?: string; };
 
 export type AISSEConfirm = { "arguments": { [key: string]: JSONValue } | null; "confirmID": string; "effects": AIToolEffects; "forced": boolean; "name": string; };
 

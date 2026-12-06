@@ -888,7 +888,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			}
 
 			memoryContext := managedScope.MemoryContext
-			if !client.IsManaged() {
+			if !managedScope.UsePreparedMemory {
 				var memoryErr error
 				memoryContext, memoryErr = kernelModel.BuildAIMemoryContext(ctx, rawUserMessage, memoryIDs, AIMemoryContextBudget)
 				if memoryErr != nil {

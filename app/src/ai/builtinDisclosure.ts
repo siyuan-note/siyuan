@@ -8,9 +8,9 @@ import {CLOUD_USER_CHANGED_EVENT} from "../config/tabs/cloudUser";
 
 export class BuiltinAISendCancelled extends Error {}
 
-type Scene = "editor" | "agent" | "modelTest" | "ocr" | "automaticOCR" | "memoryMaintain" | "memoryTranslate" | "automaticMemory";
+type Scene = "editor" | "modelTest" | "ocr" | "automaticOCR" | "memoryMaintain" | "memoryTranslate" | "automaticMemory";
 
-const confirm = (scene: Exclude<Scene, "agent">, model: string, preview: AIBuiltinPrepared, signal?: AbortSignal) => new Promise<boolean>(resolve => {
+const confirm = (scene: Scene, model: string, preview: AIBuiltinPrepared, signal?: AbortSignal) => new Promise<boolean>(resolve => {
     const lang = window.siyuan.languages;
     const scopeText: Partial<Record<Scene, string>> = {
         automaticOCR: lang.aiBuiltinAutomaticOCRScope,
@@ -73,8 +73,7 @@ export const prepareBuiltinAISend = async (scene: Scene, modelID: string, body?:
         throw error;
     }
     if (signal?.aborted || session !== getBuiltinAISession() ||
-        (scene !== "agent" && (!await confirm(scene, model.label, preview, signal) ||
-            session !== getBuiltinAISession() || signal?.aborted))) {
+        !await confirm(scene, model.label, preview, signal) || session !== getBuiltinAISession() || signal?.aborted) {
         throw new BuiltinAISendCancelled();
     }
     return {snapshotId: preview.snapshotId, builtinRequestKey: genUUID()};

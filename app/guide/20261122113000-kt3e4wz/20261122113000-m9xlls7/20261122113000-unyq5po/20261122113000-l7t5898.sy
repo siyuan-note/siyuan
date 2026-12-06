@@ -1536,6 +1536,56 @@
 			]
 		},
 		{
+			"ID": "20261206093000-bz5n3p4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-bz5n3p4",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Флеш-карточка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Повторение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Предустановка расписания"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы настроить целевое запоминание, дневные лимиты и параметры FSRS. Колоды с одной предустановкой делят дневную квоту. При значении 0 карточки этого типа сегодня не выделяются. Лимиты колоды действуют на один сеанс, а типовые лимиты сеанса применяются вне колоды и при создании колоды. Встроенную предустановку можно редактировать. Новая предустановка наследует её значения, а восстановленные веса применяются при сохранении."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-bkbhonx",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1568,7 +1618,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "Лимит новых карточек"
+					"TextMarkTextContent": "лимит новых карточек за сеанс по умолчанию"
 				},
 				{
 					"Type": "NodeText",
@@ -1577,7 +1627,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "Лимит старых карточек"
+					"TextMarkTextContent": "лимит карточек на повторение за сеанс по умолчанию"
 				},
 				{
 					"Type": "NodeText",

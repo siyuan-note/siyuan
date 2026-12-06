@@ -63,6 +63,10 @@ func OpenStore(ctx context.Context, journalRoot, projectionPath, deviceID string
 		_ = store.Close()
 		return nil, fmt.Errorf("catch up flashcard projection: %w", err)
 	}
+	if err = store.restoreDefaultPresetLocked(ctx); err != nil {
+		_ = store.Close()
+		return nil, fmt.Errorf("restore default flashcard preset: %w", err)
+	}
 	if _, err = store.resolveReviewConflictsLocked(ctx); err != nil {
 		_ = store.Close()
 		return nil, err
@@ -159,6 +163,9 @@ func (store *Store) Refresh(ctx context.Context) error {
 	if err = store.replayJournal(ctx, store.journal.Batches()); err != nil {
 		return store.invalidateLocked(err)
 	}
+	if err = store.restoreDefaultPresetLocked(ctx); err != nil {
+		return store.invalidateLocked(fmt.Errorf("restore default flashcard preset: %w", err))
+	}
 	_, err = store.resolveReviewConflictsLocked(ctx)
 	if err != nil {
 		return store.invalidateLocked(err)
@@ -204,7 +211,10 @@ func (store *Store) RebuildProjection(ctx context.Context) error {
 	if store.closed {
 		return errors.New("flashcard store is closed")
 	}
-	return store.rebuildProjectionLocked(ctx, store.journal.Batches())
+	if err := store.rebuildProjectionLocked(ctx, store.journal.Batches()); err != nil {
+		return err
+	}
+	return store.restoreDefaultPresetLocked(ctx)
 }
 
 func (store *Store) rebuildProjectionLocked(ctx context.Context, batches []OperationBatch) error {

@@ -790,7 +790,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 来配置正常或强化复习。取消勾选 "
+									"Data": " 来配置正常或强化练习。取消勾选 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -977,7 +977,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 展示答案面。正常复习时，根据自己的掌握程度选择评级："
+					"Data": " 展示答案面。间隔复习时，根据自己的掌握程度选择评级："
 				}
 			]
 		},
@@ -1333,7 +1333,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "强化复习只有两档评级。「重来」（"
+					"Data": "强化练习只有两档评级。「重来」（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1387,7 +1387,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）才算过关。「困难」和「简单」的快捷键在强化复习中停用。练习保留卡片的 FSRS 排期和暂停状态。"
+					"Data": "）才算过关。「困难」和「简单」的快捷键在强化练习中停用。练习保留卡片的 FSRS 排期和暂停状态。"
 				}
 			]
 		},
@@ -1401,7 +1401,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "开始强化复习时可选择本次排序。每轮最多加载 500 张符合条件的卡片，超出时会显示加载张数和匹配总数。"
+					"Data": "开始强化练习时可选择本次排序。每轮最多加载 500 张符合条件的卡片，超出时会显示加载张数和匹配总数。"
 				}
 			]
 		},
@@ -1415,7 +1415,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正常复习只剩短期学习卡时，默认继续等待倒计时。等待期间可在有相应卡片时打开 "
+					"Data": "间隔复习只剩短期学习卡时，默认继续等待倒计时。等待期间可在有相应卡片时打开 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1536,6 +1536,56 @@
 			]
 		},
 		{
+			"ID": "20261206093000-bz5n3p0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-bz5n3p0",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复习"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "排期预设"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可调整目标记忆率、每日额度和高级 FSRS 参数。使用同一预设的卡包共享每日额度，设为 0 时当天不给该类型的卡片分配名额。卡包的单轮上限只控制一轮能纳入多少张卡；设置页的默认单轮上限用于非卡包入口和新建卡包。带有「默认」标记的预设可编辑，不能删除。新建预设从默认预设复制初值，恢复默认权重后需要保存才会生效。"
+				}
+			]
+		},
+		{
 			"ID": "20260614194151-ic45461",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1568,7 +1618,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "新卡上限"
+					"TextMarkTextContent": "默认单轮新卡上限"
 				},
 				{
 					"Type": "NodeText",
@@ -1577,7 +1627,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "旧卡上限"
+					"TextMarkTextContent": "默认单轮旧卡上限"
 				},
 				{
 					"Type": "NodeText",
@@ -2225,7 +2275,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从单个卡包、多个卡包或卡片管理发起强化复习时，可选择纳入已暂停、已搁置或暂缓的卡片。在复习菜单中，桌面端悬停提示图标、移动端点按提示图标，可查看各项操作的说明。"
+					"Data": "从单个卡包、多个卡包或卡片管理发起强化练习时，可选择纳入已暂停、已搁置或暂缓的卡片。在复习菜单中，桌面端悬停提示图标、移动端点按提示图标，可查看各项操作的说明。"
 				}
 			]
 		},
@@ -2354,7 +2404,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在块标菜单复习或管理当前块及其子块的闪卡，标题块按章节确定范围。桌面端聚焦块后，按 Alt+F（macOS 为 ⌥F）可直接正常复习该块及其子块。普通文档视图中，快捷键复习整篇文档。卡片管理提供常用状态筛选。"
+					"Data": "可在块标菜单复习或管理当前块及其子块的闪卡，标题块按章节确定范围。桌面端聚焦块后，按 Alt+F（macOS 为 ⌥F）可直接间隔复习该块及其子块。普通文档视图中，快捷键复习整篇文档。卡片管理提供常用状态筛选。"
 				}
 			]
 		},
@@ -2503,12 +2553,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 即可缩小范围。正常复习无到期卡但当前范围可强化时，可通过 "
+					"Data": " 即可缩小范围。间隔复习无到期卡但当前范围可强化时，可通过 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "强化复习当前范围"
+					"TextMarkTextContent": "强化练习当前范围"
 				},
 				{
 					"Type": "NodeText",
@@ -2683,7 +2733,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，次日它就可以再次参加正常复习。想自己决定何时恢复，选 "
+					"Data": "，次日它就可以再次参加间隔复习。想自己决定何时恢复，选 "
 				},
 				{
 					"Type": "NodeTextMark",

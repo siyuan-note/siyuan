@@ -153,6 +153,7 @@ interface IFlashcardV2SessionQueueCard {
     sessionCard: {
         cardID: string;
         practiceAttempt?: number;
+        skipReason?: string;
         status: "queued" | "shown" | "reviewed" | "skipped";
         optionOrder?: string[];
         dynamicOptions?: Array<{ id: string, entityType: string, entityID: string }>;
@@ -950,9 +951,9 @@ ${weakCount ? `<button type="button" data-type="practice-weak" class="b3-button 
 };
 
 const sessionCompletionContent = (reviewMode: IFlashcardV2ReviewSessionOptions["reviewMode"],
-    weakCount = 0) => `<div class="card__empty-icon">🔮</div>
-<span>${escapeHtml(window.siyuan.languages.flashcardNoEligibleCards)}</span>
-${reviewMode === "normal" ? `<span class="ft__on-surface card__v2-completion-tip">${escapeHtml(window.siyuan.languages.flashcardNoEligibleCardsTip)}</span>` : ""}
+    weakCount = 0, presetDailyLimited = false) => `<div class="card__empty-icon">🔮</div>
+<span>${escapeHtml(presetDailyLimited ? window.siyuan.languages.flashcardPresetDailyLimited : window.siyuan.languages.flashcardNoEligibleCards)}</span>
+${reviewMode === "normal" && !presetDailyLimited ? `<span class="ft__on-surface card__v2-completion-tip">${escapeHtml(window.siyuan.languages.flashcardNoEligibleCardsTip)}</span>` : ""}
 ${weakCount ? `<div class="fn__hr"></div><span class="ft__on-surface">${window.siyuan.languages.flashcardReviewReinforcementTip}</span>` : ""}
 ${sessionCompletionActions(weakCount)}`;
 
@@ -1548,13 +1549,14 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
         return {...item, sessionCard: {...item.sessionCard, status: "skipped" as const}};
     }) : queue;
     let sessionStarted = false;
-    const onSessionReady = (response?: {data: {session: {reinforcementTotal?: number}, sessionCards: unknown[]}}) => {
+    const onSessionReady = (response?: {data: {session: {reinforcementTotal?: number}, sessionCards: unknown[], presetDailyLimited?: boolean}}) => {
         const total = response?.data?.session?.reinforcementTotal;
         const loaded = response?.data?.sessionCards?.length;
         if (total > loaded && !mount?.signal.aborted) {
             showMessage(window.siyuan.languages.flashcardReinforcementTruncated
                 .replace("${loaded}", loaded.toLocaleString()).replace("${total}", total.toLocaleString()), 8000);
         }
+        const initiallyLimited = Boolean(response?.data?.presetDailyLimited);
         sessionStarted = true;
         const renderQueue = (queue: IFlashcardV2SessionQueueCard[]) => {
             if (!transfer && !resume) {
@@ -1570,6 +1572,14 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 resumeReservation?.();
                 return;
             }
+            let dailyLimitNotified = false;
+            const queueHasDailyLimit = () => initiallyLimited || queue.some(item => item.sessionCard.skipReason === "preset-daily-limit");
+            const notifyDailyLimit = () => {
+                if (!dailyLimitNotified && queueHasDailyLimit()) {
+                    showMessage(window.siyuan.languages.flashcardPresetDailyLimited, 6000);
+                    dailyLimitNotified = true;
+                }
+            };
             if (queue.length === 0) {
                 resumeReservation?.();
                 let completionShown = false;
@@ -1590,7 +1600,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         title: mobile ? flashcardSessionTitle(name) : escapeHtml(name),
                         mobileSheet,
                         width: "520px",
-                        content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode)}</div>`,
+                        content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode, 0, initiallyLimited)}</div>`,
                         destroyCallback: () => completionProbe.abort(),
                     }, mount, true);
                     completionDialog.element.setAttribute("data-flashcard-v2-review", "");
@@ -1644,6 +1654,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 });
                 return;
             }
+            notifyDailyLimit();
             // 卡片在学习和重学时会改变排期状态，分项进度沿用会话开始时的分类。
             const initialNewCardIDs = new Set(transfer?.initialNewCardIDs ?? resume?.initialNewCardIDs ?? queue
                 .filter(item => item.reviewState.state === "new").map(item => item.card.id));
@@ -2051,7 +2062,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 frontElement.innerHTML = waiting ?
                     `<div class="card__empty-icon">⏳</div><span data-flashcard-wait></span>
 ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAhead)}` :
-                    sessionCompletionContent(options.reviewMode, weakCount);
+                    sessionCompletionContent(options.reviewMode, weakCount, queueHasDailyLimit());
                 if (!waiting || waiting.due) { updatePendingEditCount(dialog.element, Boolean(waiting)); }
                 contentElement.querySelector("[data-flashcard-answer]").classList.add("fn__none");
                 dialog.element.querySelector('[data-flashcard-action="reveal"]').classList.add("fn__none");
@@ -2084,6 +2095,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     }
                     refreshed = true;
                     refreshFlashcardV2Queue(queue, reviewQueue(response.data.cards as IFlashcardV2SessionQueueCard[], queueNow));
+                    notifyDailyLimit();
                     requestPending = false;
                     updateUndoButton();
                     const selection = selectQueue(Date.now());

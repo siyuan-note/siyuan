@@ -995,8 +995,8 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
             assert.equal(html.includes("Practice tip"), weakCount > 0);
         }
     }
-    assert.match(source, /sessionCompletionContent\(options.reviewMode\)/);
-    assert.match(source, /sessionCompletionContent\(options.reviewMode,/);
+    assert.match(source, /sessionCompletionContent\(options.reviewMode, 0, initiallyLimited\)/);
+    assert.match(source, /sessionCompletionContent\(options.reviewMode, weakCount, queueHasDailyLimit\(\)\)/);
 });
 
 test("undo walks this session's ratings in reverse and retries the same event after a failure", async () => {

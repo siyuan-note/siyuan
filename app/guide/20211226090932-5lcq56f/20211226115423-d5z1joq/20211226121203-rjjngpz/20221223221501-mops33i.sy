@@ -790,7 +790,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 來設定正常或強化複習。取消勾選 "
+									"Data": " 來設定正常或強化練習。取消勾選 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1333,7 +1333,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "強化複習只有兩種評級。「重來」（"
+					"Data": "強化練習只有兩種評級。「重來」（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1387,7 +1387,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）才算通過。「困難」和「簡單」的快捷鍵在強化複習中停用。練習保留卡片的 FSRS 排程與暫停狀態。"
+					"Data": "）才算通過。「困難」和「簡單」的快捷鍵在強化練習中停用。練習保留卡片的 FSRS 排程與暫停狀態。"
 				}
 			]
 		},
@@ -1401,7 +1401,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開始強化複習時可選擇本次排序。每輪最多載入 500 張符合條件的卡片，超出時會顯示載入張數與符合條件的總數。"
+					"Data": "開始強化練習時可選擇本次排序。每輪最多載入 500 張符合條件的卡片，超出時會顯示載入張數與符合條件的總數。"
 				}
 			]
 		},
@@ -1536,6 +1536,56 @@
 			]
 		},
 		{
+			"ID": "20261206093000-bz5n3p1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-bz5n3p1",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "閃卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "排程預設"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可調整目標記憶率、每日額度及進階 FSRS 參數。使用同一預設的卡包共用每日額度，設為 0 時當天不會為該類卡片分配名額。卡包的單輪上限只限制一輪可納入的卡片數，設定頁的預設單輪上限適用於卡包以外的入口及新建卡包。標示為「預設」的項目可以編輯，不能刪除。新建預設會從預設項目複製初始值，還原預設權重後需儲存才會生效。"
+				}
+			]
+		},
+		{
 			"ID": "20260614194439-02gn3hw",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1568,7 +1618,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "新卡上限"
+					"TextMarkTextContent": "預設單輪新卡上限"
 				},
 				{
 					"Type": "NodeText",
@@ -1577,7 +1627,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "舊卡上限"
+					"TextMarkTextContent": "預設單輪舊卡上限"
 				},
 				{
 					"Type": "NodeText",
@@ -2225,7 +2275,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從單一卡包、多個卡包或卡片管理開始強化複習時，可選擇納入已暫停、已擱置或暫緩的卡片。在複習選單中，桌面端將游標停在提示圖示上，行動端點按提示圖示，即可查看各項操作的說明。"
+					"Data": "從單一卡包、多個卡包或卡片管理開始強化練習時，可選擇納入已暫停、已擱置或暫緩的卡片。在複習選單中，桌面端將游標停在提示圖示上，行動端點按提示圖示，即可查看各項操作的說明。"
 				}
 			]
 		},
@@ -2354,7 +2404,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在區塊標選單複習或管理目前區塊及其子區塊的閃卡，標題區塊按章節決定範圍。桌面端聚焦區塊後，按 Alt+F（macOS 為 ⌥F）可直接正常複習該區塊及其子區塊。一般文件檢視中，快捷鍵複習整篇文件。卡片管理提供常用狀態篩選。"
+					"Data": "可在區塊標選單複習或管理目前區塊及其子區塊的閃卡，標題區塊按章節決定範圍。桌面端聚焦區塊後，按 Alt+F（macOS 為 ⌥F）可直接間隔複習該區塊及其子區塊。一般文件檢視中，快捷鍵複習整篇文件。卡片管理提供常用狀態篩選。"
 				}
 			]
 		},
@@ -2503,12 +2553,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 即可縮小範圍。正常複習沒有到期卡片，但目前範圍可強化時，可透過 "
+					"Data": " 即可縮小範圍。間隔複習沒有到期卡片，但目前範圍可強化時，可透過 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "強化複習目前範圍"
+					"TextMarkTextContent": "強化練習目前範圍"
 				},
 				{
 					"Type": "NodeText",

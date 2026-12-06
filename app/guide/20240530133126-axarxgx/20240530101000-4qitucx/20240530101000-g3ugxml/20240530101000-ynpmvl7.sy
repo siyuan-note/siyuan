@@ -1537,6 +1537,52 @@
 			]
 		},
 		{
+			"ID": "20261206093000-bz5n3p3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-bz5n3p3",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラッシュカード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "復習"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スケジュールプリセット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で目標記憶率、1日の上限、FSRS の詳細設定を変更できます。同じプリセットを使うデッキは1日の枠を共有します。0 を設定した種類のカードは当日割り当てられません。デッキの上限は各セッションに適用され、設定の標準セッション上限はデッキ外の復習と新規デッキに使われます。組み込みの既定プリセットは編集できます。新規プリセットはその値を引き継ぎ、既定の重みへ戻す操作は保存時に反映されます。"
+				}
+			]
+		},
+		{
 			"ID": "20260614194342-ym036b7",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1565,7 +1611,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "新規カード上限"
+					"TextMarkTextContent": "新規カードの標準セッション上限"
 				},
 				{
 					"Type": "NodeText",
@@ -1574,7 +1620,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "旧カード上限"
+					"TextMarkTextContent": "復習カードの標準セッション上限"
 				},
 				{
 					"Type": "NodeText",

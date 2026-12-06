@@ -121,6 +121,9 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 	if !selectedFound {
 		return EntityRevision{}, errors.New("selected flashcard conflict revision is not an unresolved branch")
 	}
+	if selected.EntityType == EntitySchedulerPreset && selected.EntityID == legacyPresetID && selected.Deleted {
+		return EntityRevision{}, errDeleteDefaultPreset
+	}
 	if request.ValidateSelected != nil {
 		if err = request.ValidateSelected(selected); err != nil {
 			return EntityRevision{}, err

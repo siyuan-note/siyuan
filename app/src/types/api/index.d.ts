@@ -1500,7 +1500,7 @@ export type FlashcardV2EntityMutationInput = { "deleted"?: boolean | null; "enti
 
 export type FlashcardV2EntityMutationResult = { "batch": FlashcardV2OperationBatch; "revisions": Array<FlashcardV2EntityRevision> | null; };
 
-export type FlashcardV2EntityPage = { "entities": Array<FlashcardV2EntityRevision> | null; "total": number; };
+export type FlashcardV2EntityPage = { "defaultPresetID"?: string; "defaultPresetWeights"?: Array<number>; "entities": Array<FlashcardV2EntityRevision> | null; "total": number; };
 
 export type FlashcardV2EntityRevision = { "deleted": boolean; "entityID": string; "entityType": string; "parentRevisionIDs"?: Array<string>; "payload": JSONValue; "revisionID": string; "updatedAt": number; };
 
@@ -1654,7 +1654,7 @@ export type FlashcardV2StatisticsTimePoint = { "correct": number; "durationKnown
 
 export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reinforcementLimit"?: number | null; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
 
-export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
+export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "presetDailyLimited"?: boolean; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
 
 export type FlashcardV2StudySession = { "cardIDs"?: Array<string>; "endedAt"?: number; "id": string; "includeBuried": boolean; "includePaused": boolean; "includeSuspended": boolean; "newLimit": number; "queryAST"?: JSONValue; "reinforcementLimit"?: number; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reinforcementTotal"?: number; "reviewDayEnd"?: number; "reviewDayStart"?: number; "reviewLimit": number; "reviewMode": string; "reviewSetID"?: string; "reviewSetIDs"?: Array<string>; "seed": string; "selectionDigest": string; "startedAt": number; "status": string; };
 

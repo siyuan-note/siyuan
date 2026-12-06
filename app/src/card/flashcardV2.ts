@@ -734,10 +734,10 @@ ${flashcardTagFilterFields(tags, tagFilters)}
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardPriority}</div><select data-filter="priority" class="b3-select fn__block"><option value="">${window.siyuan.languages.all}</option>${priorityOptions}</select></label>
 </div>
 </div>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.reviewMode}</div><select data-type="reviewMode" class="b3-select fn__block"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionMode}</div><select data-type="reviewMode" class="b3-select fn__block"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.sort}</div><select data-type="order" class="b3-select fn__block"><option value="priorityDue">${window.siyuan.languages.sortDefault}</option><option value="due">${window.siyuan.languages.setDueTime}</option><option value="added">${window.siyuan.languages.createdAt}</option><option value="random">${window.siyuan.languages.random}</option></select></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardNewCardLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardReviewCardLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"></label>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
         });
         const filterElements = [...dialog.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-filter]")];
@@ -814,19 +814,20 @@ ${flashcardTagFilterFields(tags, tagFilters)}
     });
 };
 
-const renderFlashcardV2Preset = (revision: IFlashcardEntityRevision<IFlashcardPreset>) => {
+const renderFlashcardV2Preset = (revision: IFlashcardEntityRevision<IFlashcardPreset>, defaultPresetID?: string) => {
+    const isDefault = revision.entityID === defaultPresetID;
     const retention = `${Number((revision.payload.requestRetention * 100).toFixed(10))}%`;
     return `<li class="b3-list-item b3-list-item--narrow card__v2-preset${isMobile() ? "" : " b3-list-item--hide-action"}" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}">
 <svg class="b3-list-item__graphic b3-list-item__graphic--first-line"><use xlink:href="#iconSettings"></use></svg>
-<div class="card__v2-preset-content"><div>${escapeHtml(revision.payload.name)}</div>
+<div class="card__v2-preset-content"><div>${escapeHtml(revision.payload.name)}${isDefault ? ` <span class="b3-list-item__meta">${escapeHtml(window.siyuan.languages.default)}</span>` : ""}</div>
 <dl class="card__v2-preset-summary">
-<div><dt>${escapeHtml(window.siyuan.languages.flashcardNewCardLimit)}</dt><dd>${revision.payload.newLimit}</dd></div>
-<div><dt>${escapeHtml(window.siyuan.languages.flashcardReviewCardLimit)}</dt><dd>${revision.payload.reviewLimit}</dd></div>
+<div><dt>${escapeHtml(window.siyuan.languages.flashcardDailyNewLimit)}</dt><dd>${revision.payload.newLimit}</dd></div>
+<div><dt>${escapeHtml(window.siyuan.languages.flashcardDailyReviewLimit)}</dt><dd>${revision.payload.reviewLimit}</dd></div>
 <div><dt>${escapeHtml(window.siyuan.languages.flashcardTargetRetention)}</dt><dd>${retention}</dd></div>
 </dl></div>
 <span data-type="copy" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.copy}"><svg><use xlink:href="#iconCopy"></use></svg></span>
 <span data-type="edit" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></span>
-<span data-type="delete" class="b3-list-item__action b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>
+${isDefault ? "" : `<span data-type="delete" class="b3-list-item__action b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>`}
 </li>`;
 };
 
@@ -840,25 +841,37 @@ const parseFlashcardV2PresetWeights = (value: string) => {
 };
 
 const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashcardPreset> | undefined,
-    callback: (saved: IFlashcardEntityRevision<IFlashcardPreset>) => void, initial?: IFlashcardPreset) => {
+    onSaved: (saved: IFlashcardEntityRevision<IFlashcardPreset>) => void, defaultWeights: number[], initial?: Partial<IFlashcardPreset>) => {
     const current = revision?.payload || initial;
-    const defaultWeights = window.siyuan.config.flashcard.weights.split(",").map((part) => Number(part.trim()));
+    const retention = current?.requestRetention ?? 0.9;
+    const interval = current?.maximumInterval ?? 36500;
+    const lang = window.siyuan.languages;
     const dialog = new Dialog({
         title: window.siyuan.languages.flashcardPreset,
         width: isMobile() ? "92vw" : "560px",
         height: "82vh",
         content: `<div class="b3-dialog__content card__v2-form">
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.name}</div><input data-type="name" required class="b3-text-field fn__block" value="${escapeAttr(current?.name || "")}"></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardTargetRetention}</div><input data-type="retention" class="b3-text-field fn__block" required type="number" min="0" max="1" step="any" value="${current?.requestRetention ?? window.siyuan.config.flashcard.requestRetention}"><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardFSRSParamRequestRetentionTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardNewCardLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardNewCardLimitTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardReviewCardLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardReviewCardLimitTip}</div></label>
-<details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.configGroupAdvanced}</span></summary><div class="card__v2-form-section">
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardFSRSParamMaximumInterval}</div><input data-type="maximumInterval" class="b3-text-field fn__block" required type="number" min="1" step="1" value="${current?.maximumInterval ?? window.siyuan.config.flashcard.maximumInterval}"><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardFSRSParamMaximumIntervalTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardFSRSParamWeights}</div><textarea data-type="weights" class="b3-text-field fn__block">${escapeHtml((current?.weights || defaultWeights).join(","))}</textarea><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardFSRSParamWeightsTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardLeeches}</div><input data-type="leechThreshold" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.leechThreshold ?? 8}"></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.manage}</div><select data-type="leechAction" class="b3-select fn__block"><option value="tag">${window.siyuan.languages.tag}</option><option value="suspend">${window.siyuan.languages.flashcardSuspendCard}</option><option value="tagAndSuspend">${window.siyuan.languages.tag} ${window.siyuan.languages.flashcardSuspendCard}</option></select></label>
-<label class="b3-label fn__flex-center"><input data-type="buryNew" class="b3-switch fn__flex-center" type="checkbox"${current?.buryNewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${window.siyuan.languages.flashcardBury} - ${window.siyuan.languages.flashcardNewCard}</label>
-<label class="b3-label fn__flex-center"><input data-type="buryReview" class="b3-switch fn__flex-center" type="checkbox"${current?.buryReviewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${window.siyuan.languages.flashcardBury} - ${window.siyuan.languages.flashcardReviewCard}</label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardTargetRetention}</div><input data-type="retention" class="b3-text-field fn__block" required type="number" min="0.01" max="0.99" step="0.01" value="${revision ? retention : Math.min(0.99, Math.max(0.01, Math.round(retention * 100) / 100))}"><div class="b3-label__text ft__on-surface">${lang.flashcardFSRSParamRequestRetentionTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.newLimit ?? 20}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.reviewLimit ?? 200}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
+<details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${lang.configGroupAdvanced}</span></summary><div class="card__v2-form-section">
+<div class="card__v2-form-section">
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardPresetMaximumInterval}</div><input data-type="maximumInterval" class="b3-text-field fn__block" required type="number" min="1" max="36500" step="1" value="${revision ? interval : Math.min(36500, interval)}"><div class="b3-label__text ft__on-surface">${lang.flashcardFSRSParamMaximumIntervalTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardPresetWeights}</div><textarea data-type="weights" class="b3-text-field fn__block">${escapeHtml((current?.weights || defaultWeights).join(","))}</textarea><div class="b3-label__text ft__on-surface">${lang.flashcardPresetWeightsTip}</div></label>
+<div class="fn__flex"><button data-type="reset-weights" type="button" class="b3-button b3-button--outline">${lang.flashcardResetPresetWeights}</button></div>
+</div>
+<div class="fn__hr"></div>
+<div class="card__v2-form-section">
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardLeechThreshold}</div><input data-type="leechThreshold" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.leechThreshold ?? 8}"><div class="b3-label__text ft__on-surface">${lang.flashcardLeechThresholdTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardLeechAction}</div><select data-type="leechAction" class="b3-select fn__block"><option value="tag">${lang.flashcardLeechMark}</option><option value="suspend">${lang.flashcardLeechAutoSuspend}</option><option value="tagAndSuspend">${lang.flashcardLeechMarkAndSuspend}</option></select></label>
+</div>
+<div class="fn__hr"></div>
+<div class="card__v2-form-section">
+<div class="ft__on-surface">${lang.flashcardBurySiblingsTip}</div>
+<label class="b3-label fn__flex-center"><input data-type="buryNew" class="b3-switch fn__flex-center" type="checkbox"${current?.buryNewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${lang.flashcardBuryNewSiblings}</label>
+<label class="b3-label fn__flex-center"><input data-type="buryReview" class="b3-switch fn__flex-center" type="checkbox"${current?.buryReviewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${lang.flashcardBuryReviewSiblings}</label>
+</div>
 </div></details>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
     });
@@ -867,9 +880,17 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
     const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
     const leechAction = dialog.element.querySelector('[data-type="leechAction"]') as HTMLSelectElement;
     leechAction.value = current?.leechAction || "tag";
+    const weightsField = dialog.element.querySelector<HTMLTextAreaElement>('[data-type="weights"]');
+    dialog.element.querySelector('[data-type="reset-weights"]').addEventListener("click", () => {
+        weightsField.value = defaultWeights.join(",");
+        weightsField.focus();
+    });
     buttons[0].addEventListener("click", () => dialog.destroy());
     buttons[1].addEventListener("click", () => {
-        if (!validateFlashcardV2Fields(dialog.element)) {
+        const unchanged = (field: HTMLInputElement) => Boolean(revision) &&
+            (field.dataset.type === "retention" && field.valueAsNumber === retention ||
+                field.dataset.type === "maximumInterval" && field.valueAsNumber === interval);
+        if (!validateFlashcardV2Fields(dialog.element, unchanged)) {
             return;
         }
         const name = (dialog.element.querySelector('[data-type="name"]') as HTMLInputElement).value.trim();
@@ -878,13 +899,11 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
         const newLimit = Number((dialog.element.querySelector('[data-type="newLimit"]') as HTMLInputElement).value);
         const reviewLimit = Number((dialog.element.querySelector('[data-type="reviewLimit"]') as HTMLInputElement).value);
         const leechThreshold = Number((dialog.element.querySelector('[data-type="leechThreshold"]') as HTMLInputElement).value);
-        const weights = parseFlashcardV2PresetWeights((dialog.element.querySelector('[data-type="weights"]') as HTMLTextAreaElement).value);
-        if (requestRetention <= 0) {
-            reportFlashcardV2Field(dialog.element.querySelector<HTMLInputElement>('[data-type="retention"]'));
-            return;
-        }
+        const weights = parseFlashcardV2PresetWeights(weightsField.value);
         if (!weights) {
-            reportFlashcardV2Field(dialog.element.querySelector<HTMLTextAreaElement>('[data-type="weights"]'));
+            weightsField.closest("details").open = true;
+            weightsField.focus();
+            showMessage(lang.flashcardPresetWeightsTip);
             return;
         }
         const payload: IFlashcardPreset = {
@@ -916,7 +935,7 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
                 }],
             }, (response) => {
                 saved = true;
-                callback(readFlashcardV2Revision(response.data.revisions[0], isFlashcardPreset));
+                onSaved(readFlashcardV2Revision(response.data.revisions[0], isFlashcardPreset));
                 dialog.destroy();
             });
             return saved;
@@ -925,31 +944,47 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
     (dialog.element.querySelector('[data-type="name"]') as HTMLInputElement).focus();
 };
 
-export const openFlashcardV2Presets = () => {
+let openingFlashcardV2Presets = false;
+
+export const openFlashcardV2Presets = (source?: HTMLElement) => {
+    if (openingFlashcardV2Presets || window.siyuan.config.readonly) { return; }
+    const isCurrent = () => !window.siyuan.config.readonly && (!source ||
+        source.isConnected && source.closest<HTMLElement>("[data-dialog-closing]")?.dataset.dialogClosing !== "true");
+    const release = () => { openingFlashcardV2Presets = false; };
+    openingFlashcardV2Presets = true;
     ensureFlashcardV2(() => {
+        let opened = false;
         fetchPost("/api/flashcard/listEntities", {
             entityType: "schedulerPreset",
             options: {limit: 1000, offset: 0},
         }, (response) => {
+            if (!isCurrent()) { return; }
+            const {defaultPresetID, defaultPresetWeights = []} = response.data;
             const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardPreset));
+            const renderPreset = (entry: IFlashcardEntityRevision<IFlashcardPreset>) => renderFlashcardV2Preset(entry, defaultPresetID);
             const dialog = new Dialog({
+                destroyCallback: release,
                 title: window.siyuan.languages.flashcardPreset,
                 width: isMobile() ? "92vw" : "640px",
                 height: "70vh",
                 content: `<div class="b3-dialog__content card__v2-panel">
 <div class="card__v2-panel-toolbar"><span class="fn__flex-1"></span><button data-type="create" class="b3-button b3-button--text"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button></div>
-<ul class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${revisions.map(renderFlashcardV2Preset).join("")}</ul></div>`,
+<ul class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${revisions.map(renderPreset).join("")}</ul></div>`,
             });
+            opened = true;
             dialog.element.addEventListener("click", (event) => {
                 const target = (event.target as HTMLElement).closest("[data-type]") as HTMLElement;
-                if (!target) {
+                if (!target || window.siyuan.config.readonly) {
                     return;
                 }
                 if (target.dataset.type === "create") {
                     openFlashcardV2PresetEditor(undefined, (saved) => {
                         revisions.unshift(saved);
                         dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
-                            renderFlashcardV2Preset(saved));
+                            renderPreset(saved));
+                    }, defaultPresetWeights, {
+                        ...(revisions.find((entry) => entry.entityID === defaultPresetID) || revisions[0])?.payload,
+                        name: "",
                     });
                     return;
                 }
@@ -961,19 +996,19 @@ export const openFlashcardV2Presets = () => {
                 if (target.dataset.type === "edit") {
                     openFlashcardV2PresetEditor(revisions[index], (saved) => {
                         revisions[index] = saved;
-                        item.outerHTML = renderFlashcardV2Preset(saved);
-                    });
+                        item.outerHTML = renderPreset(saved);
+                    }, defaultPresetWeights);
                     return;
                 }
                 if (target.dataset.type === "copy") {
                     openFlashcardV2PresetEditor(undefined, (saved) => {
                         revisions.unshift(saved);
                         dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
-                            renderFlashcardV2Preset(saved));
-                    }, {...revisions[index].payload, name: ""});
+                            renderPreset(saved));
+                    }, defaultPresetWeights, {...revisions[index].payload, name: ""});
                     return;
                 }
-                if (target.dataset.type === "delete") {
+                if (target.dataset.type === "delete" && revisions[index].entityID !== defaultPresetID) {
                     confirmDialog({
                         title: window.siyuan.languages.deleteOpConfirm,
                         text: window.siyuan.languages.confirmDelete,
@@ -996,8 +1031,8 @@ export const openFlashcardV2Presets = () => {
                     });
                 }
             });
-        });
-    });
+        }).finally(() => { if (!opened) { release(); } });
+    }, {isCurrent, cancelled: release, failed: release});
 };
 
 const openFlashcardV2ReviewSetSession = (app: App, reviewSetID: string, name: string,
@@ -4091,7 +4126,7 @@ ${revisions.map((revision, index) => {
 }).join("")}
 </div>
 <div data-type="selectionOptions" class="card__v2-picker-options fn__none">
-<label class="fn__flex"><span class="fn__flex-1">${window.siyuan.languages.reviewMode}</span><select data-type="reviewMode" class="b3-select"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
+<label class="fn__flex"><span class="fn__flex-1">${window.siyuan.languages.flashcardSessionMode}</span><select data-type="reviewMode" class="b3-select"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
 <div data-type="modeTip" class="ft__on-surface"></div>
 ${flashcardV2ReviewOptionsHTML()}
 ${flashcardV2StudyOrderHTML()}

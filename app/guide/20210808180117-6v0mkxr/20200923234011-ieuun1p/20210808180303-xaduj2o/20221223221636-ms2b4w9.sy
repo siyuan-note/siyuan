@@ -786,7 +786,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " in a document menu to configure normal or reinforcement review. Clear "
+									"Data": " in a document menu to configure normal or reinforcement practice. Clear "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -973,7 +973,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reveal the answer side, then rate your recall in normal review:"
+					"Data": " to reveal the answer side, then rate your recall in spaced review:"
 				}
 			]
 		},
@@ -1315,7 +1315,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " activate the focused button. When focus is on the card, they trigger the “Good” rating. Ratings directly affect the review interval for each card — higher ratings extend the time before the next review, and lower ratings shorten it. The system uses the FSRS algorithm to automatically optimize each user's review schedule based on their rating history. In normal review, each rating button shows the estimated time until the next review."
+					"Data": " activate the focused button. When focus is on the card, they trigger the “Good” rating. Ratings directly affect the review interval for each card — higher ratings extend the time before the next review, and lower ratings shorten it. The system uses the FSRS algorithm to automatically optimize each user's review schedule based on their rating history. In spaced review, each rating button shows the estimated time until the next review."
 				}
 			]
 		},
@@ -1329,7 +1329,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reinforcement review offers two ratings. “Again” ("
+					"Data": "Reinforcement practice offers two ratings. “Again” ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1397,7 +1397,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a temporary order when starting reinforcement review. A session loads up to 500 matching cards and shows the number loaded and the total when the limit is reached."
+					"Data": "Choose a temporary order when starting reinforcement practice. A session loads up to 500 matching cards and shows the number loaded and the total when the limit is reached."
 				}
 			]
 		},
@@ -1411,7 +1411,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When only short-term learning cards are left in normal review, the countdown continues by default. While waiting, you can open "
+					"Data": "When only short-term learning cards are left in spaced review, the countdown continues by default. While waiting, you can open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1532,6 +1532,56 @@
 			]
 		},
 		{
+			"ID": "20261206093000-bz5n3p2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-bz5n3p2",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Review"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Scheduling preset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to adjust target retention, daily limits and advanced FSRS settings. Decks using the same preset share a daily allowance. A daily limit of 0 allocates no cards of that type today. Deck limits apply to one session. The default session limits apply when you start outside a deck or create a deck. You can edit the built-in default preset. New presets inherit its values, and restoring the default weights takes effect when you save."
+				}
+			]
+		},
+		{
 			"ID": "20260614194307-81s55ey",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1564,7 +1614,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "New Card Limit"
+					"TextMarkTextContent": "default new cards per session"
 				},
 				{
 					"Type": "NodeText",
@@ -1573,7 +1623,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "strong",
-					"TextMarkTextContent": "Old Card Limit"
+					"TextMarkTextContent": "default review cards per session"
 				},
 				{
 					"Type": "NodeText",
@@ -2221,7 +2271,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reinforcement review can include suspended, buried or paused cards when starting from one deck, several decks or card management. In the review menu, hover over an information icon on desktop or tap it on mobile to see what that action does."
+					"Data": "Reinforcement practice can include suspended, buried or paused cards when starting from one deck, several decks or card management. In the review menu, hover over an information icon on desktop or tap it on mobile to see what that action does."
 				}
 			]
 		},
@@ -2350,7 +2400,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the block menu to review or manage cards in the selected block and its descendants. A heading includes its section. On desktop, press Alt+F (⌥F on macOS) to start normal review for the focused block and its descendants. In the regular document view, the shortcut reviews the whole document. Card management also has shortcuts for common review states."
+					"Data": "Open the block menu to review or manage cards in the selected block and its descendants. A heading includes its section. On desktop, press Alt+F (⌥F on macOS) to start spaced review for the focused block and its descendants. In the regular document view, the shortcut reviews the whole document. Card management also has shortcuts for common review states."
 				}
 			]
 		},
@@ -2499,7 +2549,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to limit the scope. When normal review has no due cards but reinforcement is available, "
+					"Data": " to limit the scope. When spaced review has no due cards but reinforcement is available, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2679,7 +2729,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to set this card aside for today. It becomes eligible for normal review tomorrow. To choose when it returns, select "
+					"Data": " to set this card aside for today. It becomes eligible for spaced review tomorrow. To choose when it returns, select "
 				},
 				{
 					"Type": "NodeTextMark",

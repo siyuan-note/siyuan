@@ -363,6 +363,9 @@ type FlashcardV2EntityMutationResult struct {
 type FlashcardV2EntityPage struct {
 	Entities []FlashcardV2EntityRevision `json:"entities" api:"optional,nullable"`
 	Total    int                         `json:"total" api:"optional,nullable"`
+	// 排期预设查询返回内置预设 ID 和调度器原始权重，普通实体查询省略。
+	DefaultPresetID      string    `json:"defaultPresetID,omitempty" api:"optional,nullable"`
+	DefaultPresetWeights []float64 `json:"defaultPresetWeights,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2EntityRevision struct {
@@ -966,6 +969,8 @@ type FlashcardV2StudyQueueResult struct {
 	Batch        FlashcardV2OperationBatch `json:"batch" api:"optional,nullable"`
 	Session      FlashcardV2StudySession   `json:"session" api:"optional,nullable"`
 	SessionCards []FlashcardV2SessionCard  `json:"sessionCards" api:"optional,nullable"`
+	// 首次创建正常复习时，每日额度减少了本轮可纳入的卡片。
+	PresetDailyLimited bool `json:"presetDailyLimited,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2StudySession struct {

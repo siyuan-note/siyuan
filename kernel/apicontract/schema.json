@@ -33489,6 +33489,15 @@
     "FlashcardV2EntityPage": {
       "type": "object",
       "properties": {
+        "defaultPresetID": {
+          "type": "string"
+        },
+        "defaultPresetWeights": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
         "entities": {
           "anyOf": [
             {
@@ -37101,6 +37110,9 @@
       "properties": {
         "batch": {
           "$ref": "#/$defs/FlashcardV2OperationBatch"
+        },
+        "presetDailyLimited": {
+          "type": "boolean"
         },
         "session": {
           "$ref": "#/$defs/FlashcardV2StudySession"

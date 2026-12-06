@@ -123,6 +123,19 @@ func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
 	compareFlashcardResponse[apicontract.FlashcardV2SourceHistoryVersion](t, "/api/flashcard/getSourceHistory", model.FlashcardV2SourceHistoryVersion{})
 }
 
+func TestAPIContractFlashcardPresetMetadataAndDailyLimit(t *testing.T) {
+	for _, page := range []flashcardv2.EntityPage{
+		{Entities: []flashcardv2.EntityRevision{}},
+		{Entities: []flashcardv2.EntityRevision{}, DefaultPresetID: flashcardv2.LegacyPresetID(), DefaultPresetWeights: make([]float64, 19)},
+	} {
+		compareFlashcardResponse[apicontract.FlashcardV2EntityPage](t, "/api/flashcard/listEntities", page)
+	}
+	for _, limited := range []bool{false, true} {
+		compareFlashcardResponse[apicontract.FlashcardV2StudyQueueResult](t, "/api/flashcard/startSession",
+			flashcardv2.StudyQueueResult{SessionCards: []flashcardv2.SessionCard{}, PresetDailyLimited: limited})
+	}
+}
+
 func TestAPIContractFlashcardMigratedMalformedRequestsAndUploadLimit(t *testing.T) {
 	for _, entry := range []struct {
 		path    string

@@ -32,12 +32,17 @@ func TestPresetDailyLimitsAreSharedAcrossSetsAndFrozenSessions(t *testing.T) {
 	}
 	first, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "daily-start-a", SessionID: "daily-a",
 		ReviewSetID: "daily-set-a", Now: now})
-	if err != nil || len(first.SessionCards) != 2 {
+	if err != nil || len(first.SessionCards) != 2 || !first.PresetDailyLimited {
 		t.Fatalf("preset limits did not cap the set queue: cards=%+v err=%v", first.SessionCards, err)
 	}
 	if _, err = store.StartStudySession(ctx, StudyQueueRequest{OperationID: "daily-start-b", SessionID: "daily-b",
 		ReviewSetID: "daily-set-b", Now: now}); err != nil {
 		t.Fatal(err)
+	}
+	limitedBySession, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "daily-session-cap",
+		SessionID: "daily-session-cap", NewLimit: 1, ReviewLimit: 1, Now: now})
+	if err != nil || len(limitedBySession.SessionCards) != 2 || limitedBySession.PresetDailyLimited {
+		t.Fatalf("session limit reported as a daily limit: %+v, %v", limitedBySession, err)
 	}
 	var reviewed []ReviewResult
 	for index, item := range first.SessionCards {
@@ -51,7 +56,7 @@ func TestPresetDailyLimitsAreSharedAcrossSetsAndFrozenSessions(t *testing.T) {
 	}
 	third, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "daily-start-c", SessionID: "daily-c",
 		ReviewSetID: "daily-set-b", Now: now + 10})
-	if err != nil || len(third.SessionCards) != 0 {
+	if err != nil || len(third.SessionCards) != 0 || !third.PresetDailyLimited {
 		t.Fatalf("another set received a fresh daily allowance: cards=%+v err=%v", third.SessionCards, err)
 	}
 	remaining := map[string]bool{}

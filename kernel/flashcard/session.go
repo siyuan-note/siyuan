@@ -42,9 +42,10 @@ type StudyQueueRequest struct {
 
 // StudyQueueResult 返回持久化的会话与稳定卡片顺序。
 type StudyQueueResult struct {
-	Batch        OperationBatch `json:"batch"`
-	Session      StudySession   `json:"session"`
-	SessionCards []SessionCard  `json:"sessionCards"`
+	Batch              OperationBatch `json:"batch"`
+	Session            StudySession   `json:"session"`
+	SessionCards       []SessionCard  `json:"sessionCards"`
+	PresetDailyLimited bool           `json:"presetDailyLimited,omitempty"`
 }
 
 // SessionQueueCard 返回会话位置与当前卡片、排期状态。
@@ -267,7 +268,9 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	if request.ReinforcementOrder != "" {
 		sortReinforcementQueue(results, request.ReinforcementOrder, seed)
 	}
+	var eligibleBeforeDailyLimit []CardSearchResult
 	if mode == "normal" {
+		eligibleBeforeDailyLimit = results
 		results, err = store.projection.limitStudyQueueByPreset(ctx, results, request.ReviewDayStart, request.ReviewDayEnd)
 		if err != nil {
 			return StudyQueueResult{}, err
@@ -281,6 +284,8 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	} else {
 		selected = limitStudyQueue(results, newLimit, reviewLimit)
 	}
+	presetDailyLimited := len(eligibleBeforeDailyLimit) > len(results) &&
+		len(limitStudyQueue(eligibleBeforeDailyLimit, newLimit, reviewLimit)) > len(selected)
 	cardIDs := make([]string, len(selected))
 	for index := range selected {
 		cardIDs[index] = selected[index].Card.ID
@@ -345,7 +350,7 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	if err != nil {
 		return StudyQueueResult{}, err
 	}
-	return StudyQueueResult{Batch: batch, Session: session, SessionCards: sessionCards}, nil
+	return StudyQueueResult{Batch: batch, Session: session, SessionCards: sessionCards, PresetDailyLimited: presetDailyLimited}, nil
 }
 
 func (store *Store) sessionCardChoiceOptions(ctx context.Context, card Card, seed string,

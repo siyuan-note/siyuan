@@ -22,7 +22,7 @@ export const openFlashcardV2SubsetSession = (app: App, name: string, reviewSetID
         content: `<div class="b3-dialog__content card__v2-form">
 <label class="b3-label"><div class="b3-label__text">${languages.flashcardStudyScope}</div>
 <select data-type="scope" class="b3-select fn__block">${cards.length ? `<option value="selected">${escapeHtml(languages.flashcardStudySelection.replace("${count}", cards.length.toString()))}</option>` : ""}<option value="filtered">${languages.flashcardStudyFiltered}</option></select></label>
-<label class="b3-label"><div class="b3-label__text">${languages.reviewMode}</div>
+<label class="b3-label"><div class="b3-label__text">${languages.flashcardSessionMode}</div>
 <select data-type="mode" class="b3-select fn__block"><option value="normal">${languages.flashcardReviewNormal}</option><option value="reinforcement">${languages.flashcardReviewReinforcement}</option></select>
 <div data-type="modeTip" class="b3-label__text"></div></label>
 ${flashcardV2ReviewOptionsHTML()}

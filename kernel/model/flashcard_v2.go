@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/siyuan-note/logging"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	kernelsql "github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -585,7 +586,12 @@ func ListFlashcardV2Entities(ctx context.Context, entityType flashcardv2.EntityT
 	if err != nil {
 		return flashcardv2.EntityPage{}, err
 	}
-	return store.Projection().ListEntities(ctx, entityType, options)
+	page, err := store.Projection().ListEntities(ctx, entityType, options)
+	if err == nil && entityType == flashcardv2.EntitySchedulerPreset {
+		page.DefaultPresetID = flashcardv2.LegacyPresetID()
+		page.DefaultPresetWeights = flashcardV2Weights(conf.DefaultFSRSWeights())
+	}
+	return page, err
 }
 
 // QueryFlashcardV2Cards 使用同一结构化 AST 查询管理范围。

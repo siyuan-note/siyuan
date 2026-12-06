@@ -37,7 +37,8 @@ func LogWebSocketError(session *melody.Session, channel string, err error) {
 }
 
 var (
-	WebSocketServer *melody.Melody
+	WebSocketServer     *melody.Melody
+	AuthWebSocketServer *melody.Melody
 
 	// map[string]map[string]*melody.Session{}
 	sessions     = sync.Map{} // {appId, {sessionId, session}}

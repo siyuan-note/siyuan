@@ -28,6 +28,7 @@ import (
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/cookie"
 	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 	"github.com/mssola/useragent"
 	"github.com/olahol/melody"
 	"github.com/siyuan-note/logging"
@@ -1921,15 +1922,32 @@ func isLocalHostHeader(host string) bool {
 }
 
 func serveWebSocket(ginServer *gin.Engine) {
-	util.WebSocketServer = melody.New()
+	server, authServer := melody.New(), melody.New()
+	util.WebSocketServer, util.AuthWebSocketServer = server, authServer
 	// 校验 Origin，防止跨站 WebSocket 劫持（CSWSH） https://github.com/siyuan-note/siyuan/security/advisories/GHSA-3cc2-h3v6-rqpq
-	util.WebSocketServer.Upgrader.CheckOrigin = func(r *http.Request) bool {
-		return util.IsSessionOriginAllowedRequest(r)
+	server.Upgrader.CheckOrigin = util.IsSessionOriginAllowedRequest
+	authServer.Upgrader.CheckOrigin = server.Upgrader.CheckOrigin
+	server.Config.MaxMessageSize = 1024 * 1024 * 8
+
+	// 授权页只使用控制帧保活，在读取前限制应用消息大小。
+	authServer.Config.MaxMessageSize = 1
+	authServer.HandleConnect(func(s *melody.Session) {
+		s.Set("authSession", true)
+		util.AddPushChan(s)
+	})
+	authServer.HandleDisconnect(util.RemovePushChan)
+	closeOnAuthMessage := func(s *melody.Session, _ []byte) {
+		s.CloseWithMsg(websocket.FormatCloseMessage(websocket.ClosePolicyViolation, "keepalive only"))
 	}
-	util.WebSocketServer.Config.MaxMessageSize = 1024 * 1024 * 8
+	authServer.HandleMessage(closeOnAuthMessage)
+	authServer.HandleMessageBinary(closeOnAuthMessage)
 
 	ginServer.GET("/ws", func(c *gin.Context) {
-		if err := util.WebSocketServer.HandleRequest(c.Writer, c.Request); err != nil {
+		ws := server
+		if util.IsAuthPageKeepaliveRequest(c.Request) && !util.HasDuplicateQueryValues(c.Request) {
+			ws = authServer
+		}
+		if err := ws.HandleRequest(c.Writer, c.Request); err != nil {
 			logging.LogErrorf("handle command failed: %s", err)
 		}
 	})
@@ -2006,14 +2024,6 @@ func serveWebSocket(ginServer *gin.Engine) {
 				authOk = true
 				revalidate = nil
 				s.UnSet("oidcSessionVersion")
-			}
-		}
-
-		if !authOk {
-			// 用于授权页保持连接，避免非常驻内存内核自动退出 https://github.com/siyuan-note/insider/issues/1099
-			if util.IsAuthPageKeepaliveRequest(s.Request) {
-				authOk = true
-				s.Set("authSession", true)
 			}
 		}
 

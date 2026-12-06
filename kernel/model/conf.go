@@ -935,6 +935,9 @@ func ExitKernel() {
 			diagnostic.Stage("close frontend websockets")
 			util.WebSocketServer.Close()
 		}
+		if nil != util.AuthWebSocketServer {
+			util.AuthWebSocketServer.Close()
+		}
 		util.HttpServing = false
 		diagnostic.Finish()
 		logging.LogInfof("exited kernel")

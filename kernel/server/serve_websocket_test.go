@@ -218,6 +218,31 @@ func TestWebSocketRejectsMalformedMessages(t *testing.T) {
 }
 
 // newWebSocketTestServer 启动真实的 /ws 接入处理器，用于认证与来源放行策略测试。
+func TestAuthPageWebSocketKeepsAliveWithoutApplicationMessages(t *testing.T) {
+	srv := newWebSocketTestServer(t)
+	url := "ws" + strings.TrimPrefix(srv.URL, "http") + "/ws?app=siyuan-test&id=auth&type=auth"
+	connection, _, err := websocket.DefaultDialer.Dial(url, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer connection.Close()
+	if err = connection.SetReadDeadline(time.Now().Add(5 * time.Second)); err != nil {
+		t.Fatal(err)
+	}
+
+	var pong string
+	connection.SetPongHandler(func(data string) error {
+		pong = data
+		return connection.WriteMessage(websocket.TextMessage, []byte("hello"))
+	})
+	if err = connection.WriteControl(websocket.PingMessage, []byte("keepalive"), time.Now().Add(time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err = connection.ReadMessage(); !websocket.IsCloseError(err, websocket.CloseMessageTooBig) || pong != "keepalive" {
+		t.Fatalf("expected pong and application message rejection, pong %q, error %v", pong, err)
+	}
+}
+
 func newWebSocketTestServer(t *testing.T) *httptest.Server {
 	t.Helper()
 
@@ -231,6 +256,7 @@ func newWebSocketTestServer(t *testing.T) *httptest.Server {
 	gin.SetMode(gin.ReleaseMode)
 	engine := gin.New()
 	serveWebSocket(engine)
+	t.Cleanup(func() { util.AuthWebSocketServer.Close() })
 	srv := httptest.NewServer(engine)
 	t.Cleanup(srv.Close)
 	return srv

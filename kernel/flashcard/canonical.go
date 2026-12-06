@@ -66,11 +66,7 @@ func canonicalRawMessage(raw json.RawMessage) (json.RawMessage, error) {
 	if err := ensureJSONEOF(decoder); err != nil {
 		return nil, err
 	}
-	canonical, err := CanonicalJSON(value)
-	if err != nil {
-		return nil, err
-	}
-	return canonical, nil
+	return json.Marshal(value)
 }
 
 func checksum(value any) (string, error) {
@@ -78,15 +74,16 @@ func checksum(value any) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	digest := sha256.Sum256(data)
-	return hex.EncodeToString(digest[:]), nil
+	return checksumBytes(data), nil
 }
 
-func validateChecksum(expected string, value any) error {
-	actual, err := checksum(value)
-	if err != nil {
-		return err
-	}
+func checksumBytes(data []byte) string {
+	digest := sha256.Sum256(data)
+	return hex.EncodeToString(digest[:])
+}
+
+func validateEncodedChecksum(expected string, data []byte) error {
+	actual := checksumBytes(data)
 	if expected != actual {
 		return fmt.Errorf("checksum mismatch: expected [%s], got [%s]", expected, actual)
 	}

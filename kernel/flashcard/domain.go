@@ -404,29 +404,30 @@ type LegacyCardAlias struct {
 
 // EntityRevision 保存实体的一次不可变修订。
 type EntityRevision struct {
-	EntityType        EntityType      `json:"entityType"`
-	EntityID          string          `json:"entityID"`
-	RevisionID        string          `json:"revisionID"`
-	ParentRevisionIDs []string        `json:"parentRevisionIDs,omitempty"`
-	UpdatedAt         int64           `json:"updatedAt"`
 	Deleted           bool            `json:"deleted"`
+	EntityID          string          `json:"entityID"`
+	EntityType        EntityType      `json:"entityType"`
+	ParentRevisionIDs []string        `json:"parentRevisionIDs,omitempty"`
 	Payload           json.RawMessage `json:"payload"`
+	RevisionID        string          `json:"revisionID"`
+	UpdatedAt         int64           `json:"updatedAt"`
 }
 
 // Event 保存不可变复习事件或领域事件。
 type Event struct {
-	EventType  string          `json:"eventType"`
-	EventID    string          `json:"eventID"`
 	EntityID   string          `json:"entityID,omitempty"`
+	EventID    string          `json:"eventID"`
+	EventType  string          `json:"eventType"`
 	OccurredAt int64           `json:"occurredAt"`
 	Payload    json.RawMessage `json:"payload"`
 }
 
 // Change 是操作批次中的一个有序记录。
+// Change、Event 和 EntityRevision 按 JSON 键排序，以便直接编码已校验的规范载荷。
 type Change struct {
+	Event    *Event          `json:"event,omitempty"`
 	Kind     RecordKind      `json:"kind"`
 	Revision *EntityRevision `json:"revision,omitempty"`
-	Event    *Event          `json:"event,omitempty"`
 }
 
 var deterministicIDNamespace = uuid.MustParse("61cb11fd-bf3c-54b7-8574-06a8167cf3ea")

@@ -1204,6 +1204,7 @@ func (tx *Transaction) doAddFlashcards(operation *Operation) (ret *TxErr) {
 }
 
 func LoadFlashcards() {
+	defer flashcardv2.StartStartupPhase("load_flashcards")()
 	loadFlashcards(true)
 }
 

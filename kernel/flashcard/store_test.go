@@ -345,7 +345,7 @@ func TestJournalSealsAndReloadsMultipleSegments(t *testing.T) {
 		if strings.Contains(filepath.Base(path), "-open-") {
 			t.Fatalf("segment was not sealed: %s", path)
 		}
-		read, err := loadSegment(path, segmentRead{})
+		read, err := loadSegment(path, segmentRead{}, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -420,7 +420,7 @@ func TestJournalRotatesByBatchBytesAndReplaysLargeSingleBatch(t *testing.T) {
 		t.Fatalf("segment count = %d, want %d", len(paths), len(want))
 	}
 	for index, path := range paths {
-		read, err := loadSegment(path, segmentRead{})
+		read, err := loadSegment(path, segmentRead{}, nil)
 		if err != nil {
 			t.Fatal(err)
 		}

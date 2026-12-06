@@ -152,6 +152,7 @@ func forgetFlashcardV2Store(store *flashcardv2.Store) {
 
 func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Store,
 	reconcile bool) error {
+	defer flashcardv2.StartStartupPhase("source_metadata_refresh")()
 	blockIDs, dependencies, err := store.Projection().BlockMetadataInputs(ctx)
 	if err != nil {
 		return err

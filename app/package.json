@@ -104,7 +104,7 @@
     "safer-buffer": "^2.1.2",
     "sass": "^1.108.2",
     "sass-loader": "^17.1.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "stylelint": "^17.16.0",
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

@@ -93,7 +93,9 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
             },
         };
         if (name.endsWith("/builtinPending")) return {getPendingBuiltinAIRequests: (): string[] => []};
+        if (name.endsWith("/builtinSelection")) return {getBuiltinAIModels: () => [{id: "builtin:deepseek/deepseek-flash"}]};
         if (name.endsWith("/compatibility")) return {isInIOS: () => false};
+        if (name.endsWith("/util/functions")) return {isMobile: () => document.documentElement.dataset.themeMode === "dark"};
         if (name.endsWith("/adaptiveDialog")) return {AdaptiveDialog: Dialog};
         if (name.endsWith("/escape")) return escape;
         if (name.endsWith("/builtinMoney")) return money;
@@ -130,11 +132,16 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         const provider = card.querySelector<HTMLElement>("[data-wallet-provider]");
         check.equal(provider.querySelector("img").getAttribute("src"), "/stage/icon.png");
         check.equal(provider.querySelector(".config-name").textContent, languages.aiBuiltinProvider);
+        check.equal(provider.querySelector(".b3-card__desc").textContent, languages.aiBuiltinMetered);
+        check.equal(provider.querySelector(".b3-card__actions"), null);
         check.equal(provider.querySelector("[data-wallet]"), null);
         provider.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true}));
         const details = surface.querySelector<HTMLElement>(".config-ai-provider__view.config__view--show");
         check.ok(details.textContent.includes("−¥<0.01"));
         check.ok(details.textContent.includes("−¥0.00000001"));
+        check.equal(details.querySelector('[data-wallet="test"]'), null);
+        dispatch({...baseline, accountStatus: 1, availableUnits: "0"});
+        check.equal(details.querySelector('[data-wallet="test"]'), null);
         dispatch({...baseline, accountStatus: 1, availableUnits: response.availableUnits,
             channels: [{paymentChannel: "alipay", enabled: true}],
             prices: ["OFF_PEAK", "PEAK"].map(priceSlot => ({
@@ -146,17 +153,12 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
             }))});
         check.equal(details.querySelector<HTMLAnchorElement>("a").href, "https://ld246.com/ai/recharge?expectedUserId=scope-test");
         check.ok(details.textContent.includes("¥9.99"));
+        check.ok(details.querySelector('[data-wallet="test"]'));
         check.ok(card.scrollWidth <= card.clientWidth + 1);
         check.equal(calls.filter(action => action === "prepare").length, 0);
-        const expand = async (type: string) => {
-            const section = details.querySelector<HTMLDetailsElement>(`[data-wallet-section="${type}"]`);
-            await new Promise<void>(resolve => {
-                section.addEventListener("toggle", () => resolve(), {once: true});
-                section.open = true;
-            });
-            return section;
-        };
-        const prices = await expand("prices");
+        await new Promise(resolve => setTimeout(resolve, 0));
+        check.equal(details.querySelectorAll("details, summary").length, 0);
+        const prices = details.querySelector('[data-wallet-section="prices"]');
         check.equal(surface.scrollLeft, 0);
         check.equal(prices.querySelectorAll("tbody tr").length, 2);
         check.equal(prices.querySelectorAll("h3").length, 1);
@@ -164,7 +166,8 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         check.ok(prices.textContent.includes("¥0.044"));
         check.ok(prices.textContent.includes("09:00–12:00") && prices.textContent.includes("14:00–18:00"));
         check.ok(prices.textContent.includes("Holidays and makeup workdays follow the same day-of-week rule"));
-        const usage = await expand("usage");
+        const usage = details.querySelector('[data-wallet-section="usage"]');
+        check.equal(usage.querySelector('[data-wallet="reload"]').classList.contains("b3-button--touch"), theme === "dark");
         check.equal(usage.querySelectorAll(".config-ai-wallet__chart").length, 3);
         const table = usage.querySelector("table");
         check.equal(table.querySelectorAll("tbody tr").length, 3);
@@ -172,8 +175,9 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         check.ok(usage.textContent.includes("9,250"));
         check.ok(usage.textContent.includes("¥0.03"));
         check.ok(usage.textContent.includes("¥24.01"));
-        const billsPage = await expand("bills");
+        const billsPage = details.querySelector('[data-wallet-section="bills"]');
         check.equal(billsPage.querySelectorAll("tbody tr").length, bills.length);
+        check.equal(billsPage.querySelector("[data-wallet-order]").classList.contains("b3-button--touch"), theme === "dark");
         check.ok(billsPage.textContent.includes("¥15.00") && billsPage.textContent.includes("¥12.00"));
         dispatch({...baseline, accountStatus: 2, hasAIHistory: true});
         check.equal(card.childElementCount, 0);

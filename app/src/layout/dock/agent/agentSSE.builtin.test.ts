@@ -16,9 +16,7 @@ test("compiled Agent stream sends the selected paid model directly and derives a
     class BuiltinAIError extends Error {}
     const disclosure = loadModule<typeof import("../../../ai/builtinDisclosure")>("src/ai/builtinDisclosure.ts", {
         require: () => ({
-            AdaptiveDialog: class {
-                constructor() { throw new Error("Agent Send must not open a confirmation dialog"); }
-            },
+            confirmDialog: () => { throw new Error("Agent Send must not open a confirmation dialog"); },
             BuiltinAIError,
             genUUID: () => "test-key",
             getBuiltinAISession: () => paidSession,

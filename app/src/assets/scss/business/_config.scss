@@ -2041,6 +2041,11 @@
   &__table {
     overflow-x: auto;
 
+    &--daily {
+      max-height: 16rem;
+      overflow: auto;
+    }
+
     table {
       width: 100%;
       text-align: start;

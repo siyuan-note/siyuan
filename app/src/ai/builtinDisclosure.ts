@@ -1,4 +1,4 @@
-import {AdaptiveDialog} from "../dialog/adaptiveDialog";
+import {confirmDialog} from "../dialog/confirmDialog";
 import {escapeHtmlTextAndAttr as escape} from "../util/escape";
 import {genUUID} from "../util/genID";
 import {BuiltinAIError, getBuiltinAISession, requestBuiltinAI, refreshBuiltinAIAccount} from "./builtinAccount";
@@ -18,46 +18,41 @@ const confirm = (scene: Exclude<Scene, "agent">, model: string, preview: AIBuilt
         memoryMaintain: lang.aiBuiltinMemoryMaintainScope,
     };
     const enabling = scene === "automaticOCR" || scene === "automaticMemory";
+    const testing = scene === "modelTest";
     const session = getBuiltinAISession();
-    let accepted = false;
     const stop = () => dialog.destroy();
+    const finish = (accepted: boolean) => {
+        signal?.removeEventListener("abort", stop);
+        window.removeEventListener(CLOUD_USER_CHANGED_EVENT, accountChanged);
+        resolve(accepted);
+    };
     const accountChanged = () => {
         if (session !== getBuiltinAISession()) {
             dialog.element.querySelector(".config-ai-wallet")?.replaceChildren();
-            dialog.invalidate();
+            stop();
         }
     };
-    const dialog = new AdaptiveDialog({
-        title: escape(lang.aiBuiltinDisclosureTitle),
-        content: `<div class="b3-dialog__content config-ai-wallet">
+    const scopes = [
+        preview.includesHistory && scene !== "automaticMemory" ? lang.aiBuiltinIncludesHistory : "",
+        preview.includesAttachments ? lang.aiBuiltinIncludesAttachments : "",
+        preview.includesTools ? lang.aiBuiltinIncludesTools : "",
+    ].filter(Boolean);
+    const dialog = confirmDialog({
+        title: escape(testing ? lang.testConnection : lang.aiBuiltinDisclosureTitle),
+        text: `<div class="config-ai-wallet">
 <p><strong>${escape(model)}</strong></p>
-<p>${escape(scopeText[scene] || lang.aiBuiltinDisclosure)}</p>
-${preview.previewText ? `<pre class="config-ai-wallet__preview">${escape(preview.previewText)}</pre>` : ""}
+<p>${escape(testing ? lang.aiBuiltinModelTestScope : scopeText[scene] || lang.aiBuiltinDisclosure)}</p>
+${!testing && preview.previewText ? `<pre class="config-ai-wallet__preview">${escape(preview.previewText)}</pre>` : ""}
 ${/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(preview.previewImage || "") ?
             `<img class="config-ai-wallet__preview-image" src="${escape(preview.previewImage)}" alt="${escape(lang.ocrAIModel)}">` : ""}
-<ul>${[
-            preview.includesHistory && scene !== "automaticMemory" ? lang.aiBuiltinIncludesHistory : "",
-            preview.includesAttachments ? lang.aiBuiltinIncludesAttachments : "",
-            preview.includesTools ? lang.aiBuiltinIncludesTools : "",
-        ].filter(Boolean).map(text => `<li>${escape(text)}</li>`).join("")}</ul>
-</div><div class="b3-dialog__action">
-<button type="button" class="b3-button b3-button--touch b3-button--cancel" data-ai-consent="back">${escape(lang.back)}</button>
-<button type="button" class="b3-button b3-button--touch b3-button--text" data-ai-consent="send">${escape(enabling ? lang.enable : scene === "modelTest" ? lang.aiBuiltinAgreeTest : lang.aiBuiltinAgreeSend)}</button>
+${scopes.length ? `<ul class="fn__list">${scopes.map(text => `<li>${escape(text)}</li>`).join("")}</ul>` : ""}
 </div>`,
-        width: "min(560px, calc(100vw - 24px))",
-        destroyCallback: () => {
-            signal?.removeEventListener("abort", stop);
-            window.removeEventListener(CLOUD_USER_CHANGED_EVENT, accountChanged);
-            resolve(accepted);
-        },
+        confirmLabel: escape(enabling ? lang.enable : testing ? lang.aiBuiltinAgreeTest : lang.aiBuiltinAgreeSend),
+        confirm: () => finish(session === getBuiltinAISession() && Date.now() < preview.expiresAt && !signal?.aborted),
+        cancel: () => finish(false),
     });
     signal?.addEventListener("abort", stop, {once: true});
     window.addEventListener(CLOUD_USER_CHANGED_EVENT, accountChanged);
-    dialog.element.querySelector<HTMLButtonElement>('[data-ai-consent="back"]').onclick = stop;
-    dialog.element.querySelector<HTMLButtonElement>('[data-ai-consent="send"]').onclick = () => {
-        accepted = session === getBuiltinAISession() && Date.now() < preview.expiresAt && !signal?.aborted;
-        stop();
-    };
 });
 
 export const prepareBuiltinAISend = async (scene: Scene, modelID: string, body?: Record<string, unknown>, signal?: AbortSignal) => {

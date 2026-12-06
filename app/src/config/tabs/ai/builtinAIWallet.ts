@@ -15,6 +15,7 @@ import {AdaptiveDialog} from "../../../dialog/adaptiveDialog";
 import {showMessage} from "../../../dialog/message";
 import {isInIOS} from "../../../protyle/util/compatibility";
 import {escapeHtmlTextAndAttr as escape} from "../../../util/escape";
+import {isMobile} from "../../../util/functions";
 import {openBuiltinAIAppStoreRecharge} from "../../../util/iOSPurchase";
 
 const money = (units: string | null | undefined, exact = false) => units == null ? "—" : formatBuiltinAIMoney(units, exact);
@@ -23,8 +24,10 @@ const moneyHTML = (units: string | null | undefined) => {
     const exact = escape(money(units, true));
     return `<span title="${exact}">${escape(display)}${display.includes("<") ? ` <small class="ft__secondary">(${exact})</small>` : ""}</span>`;
 };
+const walletButtonClass = (modifier: string) => `b3-button b3-button--${modifier}${isMobile() ? " b3-button--touch" : ""}`;
+
 const control = (action: string, label: string, modifier = "outline") =>
-    `<button type="button" class="b3-button b3-button--${modifier} b3-button--touch" data-wallet="${action}">${escape(label)}</button>`;
+    `<button type="button" class="${walletButtonClass(modifier)}" data-wallet="${action}">${escape(label)}</button>`;
 
 const purchaseControl = (account: AIBuiltinAccount | undefined) => {
     const channel = account?.channels?.find(item => item.enabled && item.paymentChannel === (isInIOS() ? "appstore" : "alipay"));
@@ -40,7 +43,7 @@ const purchaseControl = (account: AIBuiltinAccount | undefined) => {
     if (!userId || snapshot?.session !== getBuiltinAISession() || snapshot.account !== account) return "";
     const url = new URL("https://ld246.com/ai/recharge");
     url.searchParams.set("expectedUserId", userId);
-    return `<a class="b3-button b3-button--outline b3-button--touch" href="${escape(url.toString())}" target="_blank" rel="noopener">${escape(label)}</a>`;
+    return `<a class="${walletButtonClass("outline")}" href="${escape(url.toString())}" target="_blank" rel="noopener">${escape(label)}</a>`;
 };
 
 const localDate = (instant: number) => new Intl.DateTimeFormat(undefined, {
@@ -201,6 +204,7 @@ const billDetail = (id: string) => {
 
 export const showBuiltinAIBills = (host?: HTMLElement) => {
     const lang = window.siyuan.languages;
+    const orderButtonClass = walletButtonClass("text");
     const refresh = () => { if (!document.hidden) void load(); };
     const body = host || makeWalletDialog(lang.aiBuiltinBills, () => document.removeEventListener("visibilitychange", refresh)).body;
     body.innerHTML = `<div class="config-ai-wallet__actions">
@@ -229,7 +233,7 @@ ${control("recharge", lang.aiBuiltinRechargeBills)}${control("grants", lang.aiBu
                 lang.aiBuiltinRechargeBills, lang.aiBuiltinStatus, lang.aiBuiltinPaid, lang.aiBuiltinCreditedAmount, lang.type, lang.date,
             ] : [lang.type, lang.aiBuiltinStatus, lang.aiBuiltinGranted, lang.aiBuiltinRemaining, lang.date];
             const pageHTML = (page.items || []).map(item => "orderState" in item
-                ? `<tr><th scope="row"><button type="button" class="b3-button b3-button--text b3-button--touch" data-wallet-order="${escape(item.id)}">${escape(item.id)}</button></th>
+                ? `<tr><th scope="row"><button type="button" class="${orderButtonClass}" data-wallet-order="${escape(item.id)}">${escape(item.id)}</button></th>
 <td>${escape(statusText(item))}</td><td>${escape(textAmount(item))}</td>
 <td>${moneyHTML(item.orderState === "CREDITED" ? item.creditedUnits : null)}</td>
 <td>${escape(channelText(item.paymentChannel))}</td><td>${escape(localDate(item.paidAt || item.createdAt))}</td></tr>`
@@ -271,7 +275,7 @@ const usageChart = (label: string, days: AIBuiltinUsage["daily"], value: (day: A
                     format: (amount: bigint | null) => string) => {
     const amounts = days.map(value);
     const max = amounts.reduce((max, amount) => amount != null && amount > max ? amount : max, 0n);
-    return `<section class="config-items b3-label config-item">
+    return `<section class="config-items b3-label config-item config-item--last-visible">
 <h4 class="config-item__main">${escape(label)}</h4>
 <div aria-hidden="true">
 <div class="config-ai-wallet__chart">
@@ -339,7 +343,7 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
             const {period} = usage;
             const daily = usage.daily || [];
             const name = model?.name || (models.length === 1 && models[0].name) || lang.aiBuiltinDailyUsage;
-            const cards = (metrics: string[]) => metrics.map(html => `<div class="config-items b3-label config-item">${html}</div>`).join("");
+            const cards = (metrics: string[]) => metrics.map(html => `<div class="config-items b3-label config-item config-item--last-visible">${html}</div>`).join("");
             const formatCount = (amount: bigint | null) => amount == null ? "—" : amount.toLocaleString();
             overview.innerHTML = cards([
                 metric(lang.aiBuiltinBalance, moneyHTML(usage.availableUnits)),
@@ -356,22 +360,22 @@ ${usageChart(lang.aiBuiltinCharged, daily, day => BigInt(day.chargedUnits), amou
 ${usageChart(lang.aiBuiltinRequestCount, daily, day => BigInt(day.requestCount), formatCount)}
 ${usageChart(lang.aiBuiltinVerifiedTokens, daily, day => day.totalTokens == null ? null : BigInt(day.totalTokens), formatCount)}
 </div>
-<details class="config-items">
-<summary class="b3-label config-item fn__pointer">${escape(lang.aiBuiltinDailyUsage)}</summary>
-<div class="b3-label config-item">
+<section class="config-items">
+<div class="b3-label config-item config-ai-wallet">
+<h3 class="config-item__main">${escape(lang.aiBuiltinDailyUsage)}</h3>
 <div class="b3-label__text">${escape(name)} · ${escape(period.from)} – ${escape(period.to)}</div>
 <div class="config-ai-wallet__metrics">
 ${metric(lang.aiBuiltinGiftDeducted, moneyHTML(period.giftChargedUnits))}
 ${metric(lang.aiBuiltinCashDeducted, moneyHTML(period.cashChargedUnits))}
 ${metric(lang.aiBuiltinDebt, moneyHTML(period.debtIncurredUnits))}
 </div>
-<div class="config-ai-wallet__table b3-typography"><table>
+<div class="config-ai-wallet__table config-ai-wallet__table--daily b3-typography"><table>
 <thead><tr><th scope="col">${escape(lang.date)}</th><th scope="col">${escape(lang.aiBuiltinCharged)}</th>
 <th scope="col">${escape(lang.aiBuiltinRequestCount)}</th><th scope="col">${escape(lang.aiBuiltinVerifiedTokens)}</th></tr></thead>
 <tbody>${daily.map(day => `<tr><th scope="row">${escape(day.day)}</th><td>${moneyHTML(day.chargedUnits)}</td>
 <td>${escape(count(day.requestCount))}</td><td>${escape(count(day.totalTokens))}</td></tr>`).join("")}</tbody>
 </table></div><div class="b3-label__text">${escape(lang.aiBuiltinUnknownTokens)}</div>
-</div></details>`;
+</div></section>`;
         } catch {
             if (request === generation && body.isConnected) {
                 renderKeyboardError(result, () => void load());
@@ -404,20 +408,22 @@ export const mountBuiltinAIWalletCard = (
         const snapshot = getBuiltinAIAccount();
         const account = snapshot?.account;
         if (!detail?.body.isConnected || account?.accountStatus !== 1) return;
+        const canTest = !snapshot.failed && account.availableUnits != null && BigInt(account.availableUnits) > 0n && getBuiltinAIModels().length > 0;
         const overview = detail.body.querySelector<HTMLElement>("[data-wallet-overview]");
         overview.innerHTML = `
 <div class="b3-label config-item config-ai-wallet__overview">
 <div>
 <div class="config-item__main">${escape(lang.aiBuiltinBalance)}</div>
 <div class="config-ai-wallet__balance">${moneyHTML(snapshot.failed ? null : account.availableUnits)}</div>
-<div class="b3-label__text">${escape(account.debtUnits && BigInt(account.debtUnits) > 0n ? lang.aiBuiltinDebt : lang.aiBuiltinGiftFirst)}</div>
+${account.debtUnits && BigInt(account.debtUnits) > 0n ? `<div class="b3-label__text">${escape(lang.aiBuiltinDebt)}</div>` : ""}
 </div>
 <div class="config-ai-wallet__actions">
 ${snapshot.failed ? control("retry", lang.retry) : ""}
 ${purchaseControl(account)}
-${account.models?.length && getBuiltinAIModels().length ? control("test", lang.testConnection, "text") : ""}
+${canTest ? control("test", lang.testConnection, "text") : ""}
 ${getPendingBuiltinAIRequests().length ? control("pending", lang.aiBuiltinPending) : ""}
 </div></div>`;
+        showPrices(account, detail.body.querySelector<HTMLElement>('[data-wallet-section="prices"]'));
     };
     const observer = new MutationObserver(() => {
         if (!host.isConnected) {
@@ -430,16 +436,13 @@ ${getPendingBuiltinAIRequests().length ? control("pending", lang.aiBuiltinPendin
     const unsubscribe = subscribeBuiltinAIAccount(() => {
         const snapshot = getBuiltinAIAccount();
         if (snapshot?.account?.accountStatus === 1) {
-            if (!host.firstElementChild) host.innerHTML = `<div class="b3-card config-ai-wallet__card" role="button" tabindex="0" data-wallet-provider>
+            if (!host.firstElementChild) host.innerHTML = `<div class="b3-card config-ai-wallet__card fn__pointer" role="button" tabindex="0" data-wallet-provider>
 <div class="b3-card__img"><img src="/stage/icon.png" alt=""></div>
 <div class="fn__flex-1 fn__flex-column">
     <div class="b3-card__info b3-card__info--left fn__flex-1">
         <div class="fn__ellipsis config-name">${escape(lang.aiBuiltinProvider)}</div>
         <div class="b3-card__desc">${escape(lang.aiBuiltinMetered)}</div>
     </div>
-</div>
-<div class="b3-card__actions b3-card__actions--right" aria-hidden="true">
-    <span class="block__icon block__icon--show"><svg><use xlink:href="#iconRight"></use></svg></span>
 </div>
 </div>`;
         } else {
@@ -487,23 +490,14 @@ ${getPendingBuiltinAIRequests().length ? control("pending", lang.aiBuiltinPendin
 <div>
 <h2 class="config-item__main">${escape(lang.aiBuiltinProvider)}</h2>
 <div class="config-items" data-wallet-overview></div>
-</div>${panels.map(([type, label]) => `<details class="config-items" data-wallet-section="${type}">
-<summary class="b3-label config-item fn__pointer">${escape(label)}</summary>
-<div class="b3-label config-item config-ai-wallet"></div></details>`).join("")}</div>`;
-        detail.body.querySelectorAll<HTMLDetailsElement>("[data-wallet-section]").forEach(section => {
-            const content = section.querySelector<HTMLElement>(".config-ai-wallet");
-            section.addEventListener("toggle", () => {
-                const account = getBuiltinAIAccount()?.account;
-                if (!section.open || content.childNodes.length || account?.accountStatus !== 1 || openedSession !== getBuiltinAISession()) return;
-                switch (section.dataset.walletSection) {
-                    case "prices": showPrices(account, content); break;
-                    case "usage": showUsage(account, content); break;
-                    case "bills": showBuiltinAIBills(content); break;
-                }
-            });
-        });
+</div>${panels.map(([type, label]) => `<section>
+<h2 class="config-item__main">${escape(label)}</h2>
+<div class="config-items"><div class="b3-label config-item config-ai-wallet" data-wallet-section="${type}"></div></div>
+</section>`).join("")}</div>`;
         detail.body.addEventListener("click", handleDetailClick);
         renderDetails();
+        showUsage(snapshot.account, detail.body.querySelector<HTMLElement>('[data-wallet-section="usage"]'));
+        showBuiltinAIBills(detail.body.querySelector<HTMLElement>('[data-wallet-section="bills"]'));
     };
     host.addEventListener("click", event => {
         if ((event.target as HTMLElement).closest("[data-wallet-provider]")) showDetails();

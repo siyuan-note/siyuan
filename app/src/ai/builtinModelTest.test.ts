@@ -3,25 +3,42 @@ import {test} from "node:test";
 import {loadModule} from "../testSupport/loadModule";
 
 test("model detection requires approval and queries the same billing receipt after a lost response", async () => {
-    class BuiltinAISendCancelled extends Error {}
+    class BuiltinAIError extends Error {}
     const modelId = "builtin:deepseek/deepseek-flash";
+    const models = [{id: modelId, providerKey: "deepseek", modelKey: "deepseek-flash", label: "siyuan-dsf"}];
     const receipt = {terminal: true, billingState: "SETTLED"};
     const visited: string[] = [];
-    let approved = false;
+    const window = Object.assign(new EventTarget(), {siyuan: {languages: {
+        testConnection: "Test connection", aiBuiltinModelTestScope: "Charges are based on actual usage",
+        aiBuiltinAgreeTest: "Agree and test",
+    }}});
+    let prompt: import("../dialog/confirmDialog").IConfirmDialogOptions;
+    const {BuiltinAISendCancelled, prepareBuiltinAISend} = loadModule<typeof import("./builtinDisclosure")>("src/ai/builtinDisclosure.ts", {
+        window,
+        require: () => ({
+            BuiltinAIError,
+            CLOUD_USER_CHANGED_EVENT: "account-changed",
+            getBuiltinAISession: () => "0:alice:1",
+            getBuiltinAIModels: () => models,
+            genUUID: () => "stable-receipt",
+            escapeHtmlTextAndAttr: (text: string) => text,
+            requestBuiltinAI: async (action: string, input: {scene: string}) => {
+                assert.equal(action, "prepare");
+                assert.equal(input.scene, "modelTest");
+                return {snapshotId: "reviewed-prompt", previewText: "Reply with OK.", expiresAt: Date.now() + 60000};
+            },
+            confirmDialog: (options: typeof prompt) => { prompt = options; },
+        }),
+    });
     const {testBuiltinAIModel} = loadModule<typeof import("./builtinModelTest")>("src/ai/builtinModelTest.ts", {
         AbortController,
-        window: new EventTarget(),
+        window,
         require: () => ({
             BuiltinAISendCancelled,
             CLOUD_USER_CHANGED_EVENT: "account-changed",
             getBuiltinAISession: () => "0:alice:1",
-            getBuiltinAIModels: () => [{id: modelId, modelKey: "deepseek-flash"}],
-            prepareBuiltinAISend: async (scene: string, selected: string) => {
-                assert.equal(scene, "modelTest");
-                assert.equal(selected, modelId);
-                if (!approved) throw new BuiltinAISendCancelled();
-                return {snapshotId: "reviewed-prompt", builtinRequestKey: "stable-receipt"};
-            },
+            getBuiltinAIModels: () => models,
+            prepareBuiltinAISend,
             trackBuiltinAIRequest: async (key: string) => { visited.push("track " + key); },
             fetchWithAppId: async (path: string, init: RequestInit) => {
                 assert.equal(path, "/api/ai/testModel");
@@ -38,9 +55,18 @@ test("model detection requires approval and queries the same billing receipt aft
             },
         }),
     });
-    await assert.rejects(testBuiltinAIModel(modelId), BuiltinAISendCancelled);
+    const cancelled = testBuiltinAIModel(modelId);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(prompt.title, "Test connection");
+    assert.equal(prompt.confirmLabel, "Agree and test");
+    assert.match(prompt.text, /actual usage/);
+    assert.doesNotMatch(prompt.text, /Reply with OK/);
+    prompt.cancel(undefined);
+    await assert.rejects(cancelled, BuiltinAISendCancelled);
     assert.deepEqual(visited, []);
-    approved = true;
-    assert.equal(await testBuiltinAIModel(modelId), receipt);
+    const confirmed = testBuiltinAIModel(modelId);
+    await new Promise(resolve => setImmediate(resolve));
+    prompt.confirm();
+    assert.equal(await confirmed, receipt);
     assert.deepEqual(visited, ["track stable-receipt", "/api/ai/testModel", "lookup stable-receipt"]);
 });

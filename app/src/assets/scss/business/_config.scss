@@ -2060,35 +2060,42 @@
     }
   }
 
-  &__usage-overview {
+  &__usage-overview,
+  &__chart-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
     gap: 8px;
+  }
+
+  &__usage-overview {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   }
 
   &__usage-overview:empty {
     display: none;
   }
 
-  &__chart {
-    display: flex;
-    align-items: end;
-    gap: clamp(1px, .5vw, 4px);
-    height: 96px;
-    margin-top: 10px;
-    border-bottom: 1px solid var(--b3-theme-surface-lighter);
+  &__chart-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   }
 
-  &__bar {
-    flex: 1;
-    height: var(--ai-usage-height);
+  &__chart-panel {
+    position: relative;
     min-width: 0;
-    background-color: var(--b3-theme-primary);
-    border-radius: var(--b3-border-radius-s) var(--b3-border-radius-s) 0 0;
   }
 
-  &__chart-dates {
-    display: flex;
-    justify-content: space-between;
+  &__chart {
+    min-width: 0;
+    height: clamp(144px, 18vw, 176px);
+    margin-top: 8px;
+  }
+
+  &__chart-data {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

@@ -16,6 +16,7 @@ import {isInIOS} from "../../../protyle/util/compatibility";
 import {escapeHtmlTextAndAttr as escape} from "../../../util/escape";
 import {isMobile} from "../../../util/functions";
 import {openBuiltinAIAppStoreRecharge} from "../../../util/iOSPurchase";
+import {mountBuiltinAIUsageCharts} from "./builtinAIUsageCharts";
 
 const money = (units: string | null | undefined, exact = false) => units == null ? "—" : formatBuiltinAIMoney(units, exact);
 const moneyHTML = (units: string | null | undefined) => {
@@ -250,25 +251,6 @@ ${control("recharge", lang.aiBuiltinBillRecharges)}${control("grants", lang.aiBu
     void load();
 };
 
-const usageChart = (label: string, days: AIBuiltinUsage["daily"], value: (day: AIBuiltinUsage["daily"][number]) => bigint | null,
-                    format: (amount: bigint | null) => string) => {
-    const amounts = days.map(value);
-    const max = amounts.reduce((max, amount) => amount != null && amount > max ? amount : max, 0n);
-    return `<section class="config-items b3-label config-item config-item--last-visible">
-<h4 class="config-item__main">${escape(label)}</h4>
-<div class="config-ai-wallet__chart" role="list" aria-label="${escape(label)}">
-${days.map((day, index) => {
-        const amount = amounts[index];
-        const height = max > 0n && amount != null ? Number(amount * 10000n / max) / 100 : 0;
-        const description = escape(`${day.day} · ${format(amount)}`);
-        return `<span class="config-ai-wallet__bar" role="listitem" aria-label="${description}" title="${description}" style="--ai-usage-height: ${height}%"></span>`;
-    }).join("")}
-</div>
-<div class="config-ai-wallet__chart-dates b3-label__text" aria-hidden="true"><span>${escape(days[0]?.day.slice(5) || "")}</span>
-${days.length > 1 ? `<span>${escape(days.at(-1).day.slice(5))}</span>` : ""}</div>
-</section>`;
-};
-
 const showUsage = (account: AIBuiltinAccount, body: HTMLElement) => {
     const lang = window.siyuan.languages;
     const ranges = [
@@ -288,7 +270,10 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
 <label>${escape(lang.endDate)} <input class="b3-text-field" type="date" data-wallet-to></label>
 </div></div>
 <div class="fn__none" data-wallet-usage-status></div>
-<div class="config-ai-wallet" data-wallet-result></div>`;
+<div class="config-ai-wallet fn__none" data-wallet-result>
+    <div class="config-ai-wallet__usage-overview" data-wallet-period></div>
+    <div class="config-ai-wallet" data-wallet-charts></div>
+</div>`;
     const range = body.querySelector<HTMLSelectElement>("[data-wallet-range]");
     const modelFilter = body.querySelector<HTMLSelectElement>("[data-wallet-model]");
     const from = body.querySelector<HTMLInputElement>("[data-wallet-from]");
@@ -296,6 +281,9 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
     const overview = body.querySelector<HTMLElement>("[data-wallet-usage-overview]");
     const status = body.querySelector<HTMLElement>("[data-wallet-usage-status]");
     const result = body.querySelector<HTMLElement>("[data-wallet-result]");
+    const periodOverview = result.querySelector<HTMLElement>("[data-wallet-period]");
+    const charts = mountBuiltinAIUsageCharts(result.querySelector<HTMLElement>("[data-wallet-charts]"));
+    const cards = (metrics: string[]) => metrics.map(html => `<div class="config-items b3-label config-item config-item--last-visible">${html}</div>`).join("");
     let generation = 0;
     let inFlight: {key: string; promise: Promise<AIBuiltinUsage>};
     const load = async () => {
@@ -320,7 +308,7 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
             const clear = () => { if (inFlight === pending) inFlight = undefined; };
             void pending.promise.then(clear, clear);
         }
-        if (!result.childElementCount) {
+        if (result.classList.contains("fn__none")) {
             status.textContent = lang.loading;
             status.classList.remove("fn__none");
         }
@@ -330,24 +318,18 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
             if (request !== generation || !body.isConnected) return;
             const count = (value: number | null) => value == null ? "—" : value.toLocaleString();
             const {period} = usage;
-            const daily = usage.daily || [];
-            const cards = (metrics: string[]) => metrics.map(html => `<div class="config-items b3-label config-item config-item--last-visible">${html}</div>`).join("");
-            const formatCount = (amount: bigint | null) => amount == null ? "—" : amount.toLocaleString();
             overview.innerHTML = cards([
                 metric(lang.aiBuiltinBalance, moneyHTML(usage.availableUnits)),
                 metric(lang.aiBuiltinLifetimeCharged, moneyHTML(usage.lifetimeChargedUnits)),
             ]);
-            result.innerHTML = `<div class="config-ai-wallet__usage-overview">
-${cards([
+            periodOverview.innerHTML = cards([
                 metric(lang.aiBuiltinCharged, moneyHTML(period.chargedUnits)),
                 metric(lang.aiBuiltinRequestCount, escape(count(period.requestCount))),
                 metric(lang.aiBuiltinVerifiedTokens, escape(count(period.totalTokens))),
-            ])}</div>
-${usageChart(lang.aiBuiltinCharged, daily, day => BigInt(day.chargedUnits), amount => money(amount?.toString(), true))}
-<div class="config-ai-wallet__usage-overview">
-${usageChart(lang.aiBuiltinRequestCount, daily, day => BigInt(day.requestCount), formatCount)}
-${usageChart(lang.aiBuiltinVerifiedTokens, daily, day => day.totalTokens == null ? null : BigInt(day.totalTokens), formatCount)}
-</div>`;
+            ]);
+            result.classList.remove("fn__none");
+            await charts.update(usage.daily || []);
+            if (request !== generation || !body.isConnected) return;
             status.classList.add("fn__none");
             status.textContent = "";
         } catch {
@@ -362,6 +344,10 @@ ${usageChart(lang.aiBuiltinVerifiedTokens, daily, day => day.totalTokens == null
     body.addEventListener("change", () => void load());
     body.querySelector<HTMLButtonElement>('[data-wallet="reload"]').onclick = () => void load();
     void load();
+    return () => {
+        generation++;
+        charts.destroy();
+    };
 };
 
 export const mountBuiltinAIWalletCard = (
@@ -371,10 +357,13 @@ export const mountBuiltinAIWalletCard = (
 ) => {
     const lang = window.siyuan.languages;
     let detail: ReturnType<typeof openDetails>;
+    let disposeUsage: () => void;
     let openedSession: ReturnType<typeof getBuiltinAISession>;
     const closeDetails = (restoreFocus = false) => {
         const current = detail;
         detail = undefined;
+        disposeUsage?.();
+        disposeUsage = undefined;
         if (current?.body.isConnected) {
             if (!restoreFocus) current.body.replaceChildren();
             current.close();
@@ -406,6 +395,8 @@ ${canTest ? control("test", lang.testConnection, "text") : ""}
             closeDetails();
             unsubscribe();
             observer.disconnect();
+        } else if (detail && !detail.body.isConnected) {
+            closeDetails();
         }
     });
     observer.observe(document.body, {childList: true, subtree: true});
@@ -475,7 +466,7 @@ ${canTest ? control("test", lang.testConnection, "text") : ""}
 </section>`).join("")}</div>`;
         detail.body.addEventListener("click", handleDetailClick);
         renderDetails();
-        showUsage(snapshot.account, detail.body.querySelector<HTMLElement>('[data-wallet-section="usage"]'));
+        disposeUsage = showUsage(snapshot.account, detail.body.querySelector<HTMLElement>('[data-wallet-section="usage"]'));
         showBuiltinAIBills(detail.body.querySelector<HTMLElement>('[data-wallet-section="bills"]'));
     };
     host.addEventListener("click", event => {

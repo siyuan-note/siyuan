@@ -9,7 +9,7 @@ import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import * as sass from "sass";
 import type {AIBuiltinAccount, AIBuiltinGrantBills, AIBuiltinRecharge, AIBuiltinUsage} from "../../../types/api";
 
-const browserCases = async (sources: Record<string, string>, languages: Record<string, string>) => {
+const browserCases = async (sources: Record<string, string>, languages: Record<string, string>, echartsPath: string) => {
     const check: typeof assert = require("node:assert/strict");
     const compile = (source: string, load: (name: string) => unknown = () => ({})) => {
         const exports = {};
@@ -18,6 +18,16 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
     };
     const money = compile(sources.money);
     const escape = compile(sources.escape);
+    const echarts = require(echartsPath);
+    const charts = compile(sources.charts, (name: string) => {
+        if (name.endsWith("/protyle/util/echarts")) return {loadECharts: async () => {
+            window.echarts = echarts;
+            return true;
+        }};
+        if (name.endsWith("/builtinMoney")) return money;
+        if (name.endsWith("/escape")) return escape;
+        return {};
+    });
     const calls: string[] = [];
     const messages: string[] = [];
     let connected: boolean;
@@ -80,6 +90,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         {...alipayPending, id: "R-0015", orderState: "CREDITED", paidAmount: "3.00", paidCurrency: "CNY"},
     ];
     const wallet = compile(sources.wallet, (name: string) => {
+        if (name === "./builtinAIUsageCharts") return charts;
         if (name.endsWith("/builtinAccount")) return {
             getBuiltinAIAccount: () => account ? {account, session} : undefined,
             getBuiltinAISession: () => session,
@@ -206,11 +217,18 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         check.ok(prices.textContent.includes("Holidays and makeup workdays follow the same day-of-week rule"));
         const usage = details.querySelector('[data-wallet-section="usage"]');
         check.equal(usage.querySelector('[data-wallet="reload"]').classList.contains("b3-button--touch"), theme === "dark");
-        check.equal(usage.querySelectorAll(".config-ai-wallet__chart").length, 3);
+        const chartElements = [...usage.querySelectorAll(".config-ai-wallet__chart")];
+        check.equal(chartElements.length, 3);
+        check.equal(chartElements[2].getBoundingClientRect().top > chartElements[1].getBoundingClientRect().top, theme === "dark");
+        const chartInstances = chartElements.map(element => echarts.getInstanceByDom(element));
+        check.deepEqual(chartInstances.map(instance => instance.getOption().series[0].type), ["bar", "line", "bar"]);
+        check.deepEqual(chartInstances[0].getOption().series[0].data, [0.03, 0, 0]);
+        check.deepEqual(chartInstances[2].getOption().series[0].data, [6000, 3250, null]);
+        check.match(chartInstances[2].getOption().tooltip[0].formatter([{dataIndex: 2}]), /2026-12-03[\s\S]*—/);
         check.equal(usage.querySelector("table"), null);
         const tokens = usage.querySelector(`[role="list"][aria-label="${languages.aiBuiltinVerifiedTokens}"]`);
         check.equal(tokens.querySelectorAll('[role="listitem"]').length, 3);
-        check.equal(tokens.lastElementChild.getAttribute("aria-label"), "2026-12-03 · —");
+        check.equal(tokens.lastElementChild.textContent, "2026-12-03 · —");
         check.ok(usage.textContent.includes("9,250"));
         check.ok(usage.textContent.includes("¥0.03"));
         check.ok(usage.textContent.includes("¥24.01"));
@@ -222,6 +240,12 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         resolveUsage({...response, period: {...period, totalTokens: 9251}});
         await new Promise(resolve => setTimeout(resolve, 0));
         check.ok(usage.textContent.includes("9,251"));
+        check.deepEqual(chartElements.map(element => echarts.getInstanceByDom(element)), chartInstances);
+        const initialChartWidth = chartInstances[0].getWidth();
+        surface.style.width = theme === "light" ? "680px" : "375px";
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        check.notEqual(chartInstances[0].getWidth(), initialChartWidth);
+        check.equal(chartInstances[0].getWidth(), chartElements[0].clientWidth);
         const billsPage = details.querySelector('[data-wallet-section="bills"]');
         check.equal(billsPage.querySelectorAll("tbody tr").length, bills.length);
         checkTableBorders(billsPage);
@@ -245,6 +269,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         checkTableBorders(billsPage);
         check.equal(billsPage.querySelector('[data-wallet="more"]'), null);
         dispatch({...baseline, accountStatus: 2, hasAIHistory: true});
+        check.ok(chartElements.every(element => !echarts.getInstanceByDom(element)));
         check.equal(card.childElementCount, 0);
         check.equal(details.classList.contains("config__view--show"), false);
         check.equal(history.classList.contains("fn__none"), false);
@@ -280,6 +305,7 @@ test("managed AI draws read-only wallet and usage states at desktop and 320px mo
     }).outputText;
     const sources = {
         wallet: compile("src/config/tabs/ai/builtinAIWallet.ts"),
+        charts: compile("src/config/tabs/ai/builtinAIUsageCharts.ts"),
         providers: compile("src/config/tabs/ai/aiProviderUi.ts"),
         money: compile("src/ai/builtinMoney.ts"),
         escape: compile("src/util/escape.ts"),
@@ -289,10 +315,11 @@ test("managed AI draws read-only wallet and usage states at desktop and 320px mo
         midnight: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
     };
     const languages = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
+    const echartsPath = path.resolve("stage/protyle/js/echarts/echarts.min.js");
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-ai-wallet-"));
     try {
         const script = path.join(temporary, "run.cjs");
-        const page = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(languages)})`;
+        const page = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(sources)}, ${JSON.stringify(languages)}, ${JSON.stringify(echartsPath)})`;
         writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");

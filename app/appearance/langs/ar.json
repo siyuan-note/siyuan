@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "مراجعة المجموعة المفضلة",
 	"aiBuiltinAppStorePendingHelp": "إذا لم تظهر نافذة الدفع، أعطِ الدعم رقم الطلب ${id} للتحقق منه، ثم حدّث الحالة",
 	"aiBuiltinPaymentWindowExpired": "انتهت مهلة الدفع، وحالة الدفع بانتظار التحقق",
 	"aiBuiltinAutomaticMemoryScope": "يرسل SiYuan تلقائيًا رسائل المستخدم من المحادثات المحفوظة ومحتوى الذاكرة ذي الصلة إلى DeepSeek لتنظيم الذاكرة وتحديث النظرة العامة. تُحسب تكلفة كل طلب حسب الاستخدام الفعلي.",

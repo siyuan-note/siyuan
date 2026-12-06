@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "선호 덱 복습",
 	"aiBuiltinAppStorePendingHelp": "결제 화면이 열리지 않았다면 지원팀에 주문 번호 ${id}을 알려 확인을 요청한 뒤 상태를 새로 고치세요",
 	"aiBuiltinPaymentWindowExpired": "결제 기한이 지났으며 결제 결과는 확인 대기 중입니다",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan은 메모리를 정리하고 개요를 갱신하기 위해 저장된 대화의 사용자 메시지와 관련 메모리 내용을 DeepSeek에 자동으로 보냅니다. 각 요청은 실제 사용량에 따라 과금됩니다.",

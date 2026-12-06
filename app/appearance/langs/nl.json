@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Voorkeursstapel herhalen",
 	"aiBuiltinAppStorePendingHelp": "Als het betaalvenster niet is geopend, geef dan bestelnummer ${id} door aan de ondersteuning en vernieuw daarna de status",
 	"aiBuiltinPaymentWindowExpired": "De betaaltermijn is verstreken en de betaalstatus moet nog worden geverifieerd",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan stuurt je berichten uit opgeslagen gesprekken en gerelateerde geheugeninhoud automatisch naar DeepSeek om het geheugen te ordenen en het overzicht bij te werken. Elke aanvraag wordt afgerekend op basis van het werkelijke gebruik.",

@@ -2445,12 +2445,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "- "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "间隔重复"
+					"TextMarkTextContent": "复习首选卡包"
 				},
 				{
 					"Type": "NodeText",
@@ -2463,7 +2463,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可恢复未完成的复习。"
+					"Data": " 可恢复未完成的复习。在移动端，点击底栏的闪卡按钮可继续未完成的复习。没有未完成的复习时，按钮优先打开首选卡包，否则复习全库。"
 				},
 				{
 					"Type": "NodeText",

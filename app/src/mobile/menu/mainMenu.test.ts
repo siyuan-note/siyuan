@@ -17,7 +17,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
             getMobileMainMenuHandler: (id: string) => (app: object) => void;
         };
         const flashcards: string[] = [];
-        const sheetItems: {icon: string, click: () => void}[] = [];
+        const sheetItems: {icon: string, label: string, click: () => void}[] = [];
         const sheet = {addItem: (item: typeof sheetItems[number]) => sheetItems.push(item),
             fullscreen: (position: string) => assert.equal(position, "bottom")};
         const actions = {
@@ -70,6 +70,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
         assert.match(html, /data-menu-group="navigation"[\s\S]*?id="menuFlashcards"[\s\S]*?data-menu-group="create"/);
         exports.getMobileMainMenuHandler("menuFlashcards")({});
         assert.equal(sheetItems.length, 8);
+        assert.deepEqual(sheetItems.slice(0, 2).map(item => item.label), ["flashcardReviewPreferredDeck", "flashcardReviewAll"]);
         sheetItems.forEach(item => item.click());
         assert.deepEqual(flashcards.splice(0), ["review", "all", "choose", "manage", "decks", "presets", "statistics", "anki"]);
         assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);

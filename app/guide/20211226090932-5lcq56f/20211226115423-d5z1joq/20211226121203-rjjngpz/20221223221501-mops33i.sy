@@ -2445,12 +2445,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "- "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "間隔重複"
+					"TextMarkTextContent": "複習首選卡包"
 				},
 				{
 					"Type": "NodeText",
@@ -2463,7 +2463,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可恢復未完成的複習。"
+					"Data": " 可恢復未完成的複習。在行動端，點按底欄的閃卡按鈕可繼續未完成的複習。沒有未完成的複習時，按鈕優先開啟首選卡包，否則複習全庫。"
 				},
 				{
 					"Type": "NodeText",

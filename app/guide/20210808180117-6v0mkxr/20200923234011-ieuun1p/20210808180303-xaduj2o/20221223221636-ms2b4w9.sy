@@ -2441,12 +2441,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "- "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Spaced Repetition"
+					"TextMarkTextContent": "Review preferred deck"
 				},
 				{
 					"Type": "NodeText",
@@ -2455,11 +2455,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Continue last review"
+					"TextMarkTextContent": "Resume last review"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to resume an unfinished review."
+					"Data": " to resume an unfinished review. On mobile, tap the flashcard button in the bottom bar to resume an unfinished review. If there is no unfinished review, the button opens the preferred deck or reviews all cards."
 				},
 				{
 					"Type": "NodeText",

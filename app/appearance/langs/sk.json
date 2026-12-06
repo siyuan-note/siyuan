@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Zopakovať preferovaný balíček",
 	"aiBuiltinAppStorePendingHelp": "Ak sa platobné okno neotvorilo, odošlite číslo objednávky ${id} podpore na overenie a potom obnovte stav",
 	"aiBuiltinPaymentWindowExpired": "Lehota na platbu uplynula a stav platby čaká na overenie",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan automaticky odosiela vaše správy z uložených konverzácií a súvisiaci obsah pamäte do služby DeepSeek, aby usporiadal pamäť a aktualizoval prehľad. Každá požiadavka sa účtuje podľa skutočného využitia.",

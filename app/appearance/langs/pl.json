@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Powtórz preferowaną talię",
 	"aiBuiltinAppStorePendingHelp": "Jeśli okno płatności się nie otworzyło, podaj pomocy technicznej numer zamówienia ${id} do sprawdzenia, a następnie odśwież stan",
 	"aiBuiltinPaymentWindowExpired": "Termin płatności minął, a status płatności oczekuje na weryfikację",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan automatycznie wysyła Twoje wiadomości z zapisanych rozmów i powiązaną zawartość pamięci do DeepSeek, aby uporządkować pamięć i zaktualizować podsumowanie. Każde żądanie jest rozliczane według rzeczywistego użycia.",

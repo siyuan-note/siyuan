@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Ripassa il mazzo preferito",
 	"aiBuiltinAppStorePendingHelp": "Se la finestra di pagamento non si è aperta, comunica l’ordine ${id} all’assistenza per la verifica, quindi aggiorna lo stato",
 	"aiBuiltinPaymentWindowExpired": "Il termine di pagamento è scaduto e lo stato del pagamento è in attesa di verifica",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan invia automaticamente a DeepSeek i tuoi messaggi delle conversazioni salvate e i contenuti della memoria pertinenti per organizzare la memoria e aggiornare il riepilogo. Ogni richiesta viene addebitata in base all’utilizzo effettivo.",

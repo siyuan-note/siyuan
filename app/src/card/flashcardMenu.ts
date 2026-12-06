@@ -14,7 +14,7 @@ import {availableFlashcardV2ReviewResume} from "./flashcardV2Resume";
 
 export const flashcardMenuActions: {id: string; label: string; icon: string; run: (app: App) => void;
     keymap?: string; mobileOnly?: boolean; hidden?: () => boolean}[] = [
-    {id: "spaceRepetition", label: "spaceRepetition", icon: "iconPlayOutline", keymap: "riffCard", run: app => openCard(app)},
+    {id: "spaceRepetition", label: "flashcardReviewPreferredDeck", icon: "iconPlayOutline", keymap: "riffCard", run: app => openCard(app)},
     {id: "flashcardReviewAll", label: "flashcardReviewAll", icon: "iconRiffCard", keymap: "flashcardReviewAll",
         run: app => openAllFlashcards(app)},
     {id: "resumeReview", label: "flashcardResumePreviousReview", icon: "iconPlay",

@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Ôn tập bộ thẻ ưu tiên",
 	"aiBuiltinAppStorePendingHelp": "Nếu cửa sổ thanh toán không mở, hãy gửi mã đơn ${id} cho bộ phận hỗ trợ kiểm tra rồi làm mới trạng thái",
 	"aiBuiltinPaymentWindowExpired": "Đã hết thời hạn thanh toán, trạng thái thanh toán đang chờ xác minh",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan tự động gửi tin nhắn của bạn trong các cuộc trò chuyện đã lưu và nội dung bộ nhớ liên quan đến DeepSeek để sắp xếp bộ nhớ và cập nhật tổng quan. Mỗi yêu cầu được tính phí theo mức sử dụng thực tế.",

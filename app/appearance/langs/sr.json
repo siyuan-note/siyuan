@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Ponovi željeni špil",
 	"aiBuiltinAppStorePendingHelp": "Ако се прозор за плаћање није отворио, пошаљите број поруџбине ${id} подршци на проверу, па освежите статус",
 	"aiBuiltinPaymentWindowExpired": "Рок за плаћање је истекао, а статус уплате чека проверу",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan automatski šalje vaše poruke iz sačuvanih razgovora i povezani sadržaj memorije servisu DeepSeek radi sređivanja memorije i ažuriranja pregleda. Svaki zahtev se naplaćuje prema stvarnoj potrošnji.",

@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Tercih edilen desteyi tekrar et",
 	"aiBuiltinAppStorePendingHelp": "Ödeme ekranı açılmadıysa ${id} numaralı siparişi inceleme için desteğe iletin, ardından durumu yenileyin",
 	"aiBuiltinPaymentWindowExpired": "Ödeme süresi doldu, ödeme durumu doğrulama bekliyor",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan, belleği düzenlemek ve özeti güncellemek için kaydedilmiş konuşmalardaki mesajlarınızı ve ilgili bellek içeriğini otomatik olarak DeepSeek’e gönderir. Her istek gerçek kullanıma göre ücretlendirilir.",

@@ -2425,12 +2425,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "- "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "復習"
+					"TextMarkTextContent": "優先デッキを復習"
 				},
 				{
 					"Type": "NodeText",
@@ -2443,7 +2443,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で未完了の復習を再開できます。"
+					"Data": " で未完了の復習を再開できます。モバイルでは、下部バーのフラッシュカードボタンで未完了の復習を再開できます。未完了の復習がなければ、優先デッキを開き、利用できる優先デッキがない場合はすべてのカードを復習します。"
 				},
 				{
 					"Type": "NodeText",

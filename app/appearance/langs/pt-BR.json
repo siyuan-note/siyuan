@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Revisar o baralho preferido",
 	"aiBuiltinAppStorePendingHelp": "Se a tela de pagamento não abriu, envie o pedido ${id} ao suporte para verificação e depois atualize o status",
 	"aiBuiltinPaymentWindowExpired": "O prazo de pagamento expirou e o status do pagamento aguarda verificação",
 	"aiBuiltinAutomaticMemoryScope": "O SiYuan envia automaticamente ao DeepSeek suas mensagens das conversas salvas e o conteúdo relacionado da memória para organizar a memória e atualizar a visão geral. Cada solicitação é cobrada conforme o uso real.",

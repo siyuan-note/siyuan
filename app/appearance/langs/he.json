@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "סקירת החפיסה המועדפת",
 	"aiBuiltinAppStorePendingHelp": "אם חלון התשלום לא נפתח, יש למסור לתמיכה את מספר ההזמנה ${id} לבדיקה ואז לרענן את המצב",
 	"aiBuiltinPaymentWindowExpired": "מועד התשלום חלף ומצב התשלום ממתין לאימות",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan שולח אוטומטית ל־DeepSeek את ההודעות שלך משיחות שנשמרו ואת תוכן הזיכרון הקשור כדי לארגן את הזיכרון ולעדכן את הסקירה. כל בקשה מחויבת לפי השימוש בפועל.",

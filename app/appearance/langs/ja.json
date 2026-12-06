@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "優先デッキを復習",
 	"aiBuiltinAppStorePendingHelp": "支払い画面が開かなかった場合は、注文番号 ${id} をサポートに伝えて確認を依頼し、その後ステータスを更新してください",
 	"aiBuiltinPaymentWindowExpired": "支払期限を過ぎました。支払い結果は確認待ちです",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan は、メモリの整理と概要の更新のため、保存された会話内のユーザーのメッセージと関連するメモリの内容を DeepSeek に自動送信します。リクエストごとに実際の使用量に応じて課金されます。",

@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "複習首選卡包",
 	"aiBuiltinAppStorePendingHelp": "如果付款視窗未開啟，請提供訂單編號 ${id} 給支援人員確認，再重新整理付款狀態",
 	"aiBuiltinPaymentWindowExpired": "付款時間已過，付款結果待確認",
 	"aiBuiltinAutomaticMemoryScope": "思源會將已儲存會話中的使用者訊息和相關記憶內容自動傳送給 DeepSeek，用於整理記憶並更新概覽。每次請求按實際用量計費。",

@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Review preferred deck",
 	"aiBuiltinAppStorePendingHelp": "If the payment sheet did not open, give order ${id} to Support for review, then refresh the status",
 	"aiBuiltinPaymentWindowExpired": "Payment window expired. Payment status is pending verification",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan automatically sends your messages from saved conversations and related memory content to DeepSeek to organize memory and update the overview. Each request is billed for actual usage.",

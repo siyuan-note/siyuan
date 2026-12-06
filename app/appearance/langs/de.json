@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Bevorzugten Stapel wiederholen",
 	"aiBuiltinAppStorePendingHelp": "Falls das Zahlungsfenster nie erschien, gib dem Support die Bestellnummer ${id} und aktualisiere danach den Status",
 	"aiBuiltinPaymentWindowExpired": "Zahlungsfrist abgelaufen, Zahlungsstatus wird noch geprüft",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan sendet die Benutzernachrichten aus gespeicherten Unterhaltungen und relevante Gedächtnisinhalte automatisch an DeepSeek, um das Gedächtnis zu organisieren und die Übersicht zu aktualisieren. Abgerechnet wird die tatsächliche Nutzung pro Anfrage.",

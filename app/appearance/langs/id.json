@@ -1,4 +1,5 @@
 {
+	"flashcardReviewPreferredDeck": "Ulangi dek pilihan",
 	"aiBuiltinAppStorePendingHelp": "Jika jendela pembayaran tidak terbuka, berikan nomor pesanan ${id} kepada dukungan untuk diperiksa, lalu muat ulang status",
 	"aiBuiltinPaymentWindowExpired": "Batas waktu pembayaran telah berakhir dan status pembayaran masih menunggu verifikasi",
 	"aiBuiltinAutomaticMemoryScope": "SiYuan otomatis mengirim pesan Anda dari percakapan tersimpan dan konten memori terkait ke DeepSeek untuk menata memori dan memperbarui ikhtisar. Setiap permintaan ditagih sesuai pemakaian aktual.",

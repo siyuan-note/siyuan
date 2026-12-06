@@ -277,17 +277,17 @@ const usageChart = (label: string, days: AIBuiltinUsage["daily"], value: (day: A
     const max = amounts.reduce((max, amount) => amount != null && amount > max ? amount : max, 0n);
     return `<section class="config-items b3-label config-item config-item--last-visible">
 <h4 class="config-item__main">${escape(label)}</h4>
-<div aria-hidden="true">
-<div class="config-ai-wallet__chart">
+<div class="config-ai-wallet__chart" role="list" aria-label="${escape(label)}">
 ${days.map((day, index) => {
         const amount = amounts[index];
         const height = max > 0n && amount != null ? Number(amount * 10000n / max) / 100 : 0;
-        return `<span class="config-ai-wallet__bar" title="${escape(day.day)} · ${escape(format(amount))}" style="--ai-usage-height: ${height}%"></span>`;
+        const description = escape(`${day.day} · ${format(amount)}`);
+        return `<span class="config-ai-wallet__bar" role="listitem" aria-label="${description}" title="${description}" style="--ai-usage-height: ${height}%"></span>`;
     }).join("")}
 </div>
-<div class="config-ai-wallet__chart-dates b3-label__text"><span>${escape(days[0]?.day.slice(5) || "")}</span>
+<div class="config-ai-wallet__chart-dates b3-label__text" aria-hidden="true"><span>${escape(days[0]?.day.slice(5) || "")}</span>
 ${days.length > 1 ? `<span>${escape(days.at(-1).day.slice(5))}</span>` : ""}</div>
-</div></section>`;
+</section>`;
 };
 
 const showUsage = (account: AIBuiltinAccount, body: HTMLElement) => {
@@ -342,7 +342,6 @@ ${control("reload", lang.refresh, "text")} <span class="b3-label__text">UTC+8</s
             const count = (value: number | null) => value == null ? "—" : value.toLocaleString();
             const {period} = usage;
             const daily = usage.daily || [];
-            const name = model?.name || (models.length === 1 && models[0].name) || lang.aiBuiltinDailyUsage;
             const cards = (metrics: string[]) => metrics.map(html => `<div class="config-items b3-label config-item config-item--last-visible">${html}</div>`).join("");
             const formatCount = (amount: bigint | null) => amount == null ? "—" : amount.toLocaleString();
             overview.innerHTML = cards([
@@ -359,23 +358,7 @@ ${usageChart(lang.aiBuiltinCharged, daily, day => BigInt(day.chargedUnits), amou
 <div class="config-ai-wallet__usage-overview">
 ${usageChart(lang.aiBuiltinRequestCount, daily, day => BigInt(day.requestCount), formatCount)}
 ${usageChart(lang.aiBuiltinVerifiedTokens, daily, day => day.totalTokens == null ? null : BigInt(day.totalTokens), formatCount)}
-</div>
-<section class="config-items">
-<div class="b3-label config-item config-ai-wallet">
-<h3 class="config-item__main">${escape(lang.aiBuiltinDailyUsage)}</h3>
-<div class="b3-label__text">${escape(name)} · ${escape(period.from)} – ${escape(period.to)}</div>
-<div class="config-ai-wallet__metrics">
-${metric(lang.aiBuiltinGiftDeducted, moneyHTML(period.giftChargedUnits))}
-${metric(lang.aiBuiltinCashDeducted, moneyHTML(period.cashChargedUnits))}
-${metric(lang.aiBuiltinDebt, moneyHTML(period.debtIncurredUnits))}
-</div>
-<div class="config-ai-wallet__table config-ai-wallet__table--daily b3-typography"><table>
-<thead><tr><th scope="col">${escape(lang.date)}</th><th scope="col">${escape(lang.aiBuiltinCharged)}</th>
-<th scope="col">${escape(lang.aiBuiltinRequestCount)}</th><th scope="col">${escape(lang.aiBuiltinVerifiedTokens)}</th></tr></thead>
-<tbody>${daily.map(day => `<tr><th scope="row">${escape(day.day)}</th><td>${moneyHTML(day.chargedUnits)}</td>
-<td>${escape(count(day.requestCount))}</td><td>${escape(count(day.totalTokens))}</td></tr>`).join("")}</tbody>
-</table></div><div class="b3-label__text">${escape(lang.aiBuiltinUnknownTokens)}</div>
-</div></section>`;
+</div>`;
         } catch {
             if (request === generation && body.isConnected) {
                 renderKeyboardError(result, () => void load());

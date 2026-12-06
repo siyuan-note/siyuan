@@ -169,9 +169,10 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         const usage = details.querySelector('[data-wallet-section="usage"]');
         check.equal(usage.querySelector('[data-wallet="reload"]').classList.contains("b3-button--touch"), theme === "dark");
         check.equal(usage.querySelectorAll(".config-ai-wallet__chart").length, 3);
-        const table = usage.querySelector("table");
-        check.equal(table.querySelectorAll("tbody tr").length, 3);
-        check.equal(table.querySelector("tbody tr:last-child td:last-child").textContent, "—");
+        check.equal(usage.querySelector("table"), null);
+        const tokens = usage.querySelector(`[role="list"][aria-label="${languages.aiBuiltinVerifiedTokens}"]`);
+        check.equal(tokens.querySelectorAll('[role="listitem"]').length, 3);
+        check.equal(tokens.lastElementChild.getAttribute("aria-label"), "2026-12-03 · —");
         check.ok(usage.textContent.includes("9,250"));
         check.ok(usage.textContent.includes("¥0.03"));
         check.ok(usage.textContent.includes("¥24.01"));

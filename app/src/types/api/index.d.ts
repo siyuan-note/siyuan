@@ -5507,6 +5507,10 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated"];
     };
+    /**
+     * 发布只读会话只返回有权读取的子块。标签、分页和 hasChildren 均按发布权限计算；
+     * 请求不可访问的父块时返回空列表。
+     */
     "/api/block/getBlockBreadcrumbChildren": {
         request: BlockBreadcrumbChildrenRequestInput;
         response: { "code": 0; "data": BlockBreadcrumbChildren | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };

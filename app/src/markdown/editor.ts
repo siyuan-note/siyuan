@@ -427,6 +427,14 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
     listen("keydown", event => {
         if (!inEditor(event)) return;
         const keyboard = event as KeyboardEvent;
+        const primaryOnly = /mac/i.test(element.ownerDocument.defaultView.navigator.platform) ?
+            keyboard.metaKey && !keyboard.ctrlKey : keyboard.ctrlKey && !keyboard.metaKey;
+        if (primaryOnly && !keyboard.altKey && !keyboard.shiftKey && !keyboard.isComposing &&
+            keyboard.key.toLowerCase() === "c" && activeSurface().element.contains(keyboard.target as Node)) {
+            // Vditor 4.0.2-alpha.12 会在复制按键中改写选区 DOM 以记录撤销光标。直接交给浏览器派发 copy 事件。
+            event.stopPropagation();
+            return;
+        }
         if ((keyboard.ctrlKey || keyboard.metaKey) && !keyboard.altKey && !keyboard.shiftKey && keyboard.key.toLowerCase() === "f") return;
         const modeKey = /^Digit[789]$/.test(keyboard.code) ? keyboard.code.slice(-1) : keyboard.key;
         if (keyboard.altKey && (keyboard.ctrlKey || keyboard.metaKey) && /^[789]$/.test(modeKey)) {

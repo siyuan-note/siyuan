@@ -66,6 +66,46 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     resource.innerHTML = policy.sanitize('<link href="https://invalid.example/style.css" rel="stylesheet">');
     check.equal(resource.content.querySelector("link"), null, "the href exception applies only to anchors");
     policy.destroy();
+    for (const mode of ["ir", "wysiwyg"] as const) {
+        const element = document.createElement("div");
+        document.body.append(element);
+        const text = "code text with horizontal overflow ".repeat(40) + "\n\nfirst line\nsecond line\nlast line";
+        const initialValue = "```text\n" + text + "\n```\n\nFollowing paragraph\n";
+        const pending: boolean[] = [];
+        const editor = await api.createMarkdownEditor({element, initialValue, mode, cdn, lutePath, onEdit: () => {},
+            onEditPending: value => pending.push(value)});
+        const surface = element.querySelector<HTMLElement>(`.vditor-${mode} pre[contenteditable="true"]`);
+        const code = surface.querySelector<HTMLElement>('[data-type="code-block"] > pre > code');
+        const selection = getSelection();
+        const snapshot = () => [selection.anchorNode, selection.anchorOffset, selection.focusNode, selection.focusOffset,
+            selection.getRangeAt(0).toString()];
+        const ipc = require("electron").ipcRenderer;
+        const copied: string[] = [];
+        surface.addEventListener("copy", event => copied.push(event.clipboardData.getData("text/plain")));
+        editor.focus();
+        selection.setBaseAndExtent(code.firstChild, 2, code.firstChild, 2);
+        await ipc.invoke("markdown-copy-shortcut", "a");
+        check.equal(selection.getRangeAt(0).toString(), text + "\n", `code block select all in ${mode}`);
+        await new Promise(resolve => setTimeout(resolve, 350));
+        let mutations = 0;
+        const observer = new MutationObserver(records => {mutations += records.length;});
+        observer.observe(code, {childList: true, characterData: true, subtree: true});
+        const pendingCount = pending.length;
+        const before = snapshot();
+        for (let attempt = 0; attempt < 3; attempt++) {
+            await ipc.invoke("markdown-copy-shortcut", "c");
+            await tick();
+            check.deepEqual(snapshot(), before, `copy preserves selection endpoints in ${mode}`);
+            check.equal(copied.length, attempt + 1, `copy event is delivered in ${mode}`);
+            check.equal(copied.at(-1).trimEnd(), text, `full selection is copied in ${mode}`);
+        }
+        check.equal(mutations, 0, `copy does not mutate the selected code DOM in ${mode}`);
+        check.equal(pending.length, pendingCount, `copy does not register a pending edit in ${mode}`);
+        check.deepEqual(editor.flush(), {content: initialValue, edited: false, composing: false});
+        observer.disconnect();
+        editor.destroy();
+        element.remove();
+    }
     for (const mobile of [false, true]) {
         const element = document.createElement("div");
         element.style.height = "360px";
@@ -829,6 +869,13 @@ app.whenReady().then(async () => {
     const imagesOrigin = "http://127.0.0.1:"+server.address().port;
     const win = new BrowserWindow({show:false, width:1000, height:720, webPreferences:{nodeIntegration:true, contextIsolation:false, offscreen:true}});
     ipcMain.handle("markdown-undo-input", (_event, text) => win.webContents.debugger.sendCommand("Input.insertText", {text}));
+    ipcMain.handle("markdown-copy-shortcut", async (_event, key) => {
+        const modifiers = process.platform === "darwin" ? 4 : 2;
+        const event = {key, code: "Key" + key.toUpperCase(), windowsVirtualKeyCode: key.toUpperCase().charCodeAt(0), modifiers};
+        await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {...event, type:"rawKeyDown",
+            commands: key === "c" ? ["Copy"] : []});
+        await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {...event, type:"keyUp"});
+    });
     ipcMain.handle("markdown-reduced-motion", (_event, reduced) => win.webContents.debugger.sendCommand("Emulation.setEmulatedMedia",
         {features:[{name:"prefers-reduced-motion",value:reduced ? "reduce" : "no-preference"}]}));
     const external = [];

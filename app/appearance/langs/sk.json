@@ -4294,6 +4294,7 @@
 		"476": "Uložené v galérii",
 		"477": "Nepodarilo sa uložiť do galérie",
 		"478": "Stav synchronizácie v cloude sa zmenil. Skúste to znova",
-		"479": "Čas čakania na potvrdenie uloženia pred synchronizáciou vypršal. Presuňte okno do popredia a skúste to znova"
+		"479": "Čas čakania na potvrdenie uloženia pred synchronizáciou vypršal. Presuňte okno do popredia a skúste to znova",
+		"480": "Poskytovateľ skrátil súhrn kontextu po dosiahnutí limitu výstupu. Vaša konverzácia zostala zachovaná"
 	}
 }

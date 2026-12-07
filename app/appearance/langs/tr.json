@@ -4294,6 +4294,7 @@
 		"476": "Galeriye kaydedildi",
 		"477": "Galeriye kaydedilemedi",
 		"478": "Bulut eşitleme durumu değişti. Lütfen yeniden deneyin",
-		"479": "Eşitlemeden önce pencerenin kaydetmeyi onaylaması beklenirken süre doldu. Pencereyi öne getirip yeniden deneyin"
+		"479": "Eşitlemeden önce pencerenin kaydetmeyi onaylaması beklenirken süre doldu. Pencereyi öne getirip yeniden deneyin",
+		"480": "Sağlayıcı, çıktı sınırına ulaştığında bağlam özetini kesti. Konuşmanız korundu"
 	}
 }

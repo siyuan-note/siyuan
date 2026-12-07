@@ -4294,6 +4294,7 @@
 		"476": "Salvato nella galleria",
 		"477": "Impossibile salvare nella galleria",
 		"478": "Lo stato della sincronizzazione nel cloud è cambiato. Riprova",
-		"479": "Tempo scaduto in attesa della conferma di salvataggio prima della sincronizzazione. Riporta la finestra in primo piano e riprova"
+		"479": "Tempo scaduto in attesa della conferma di salvataggio prima della sincronizzazione. Riporta la finestra in primo piano e riprova",
+		"480": "Il provider ha troncato il riepilogo del contesto al limite di output. La conversazione è stata conservata"
 	}
 }

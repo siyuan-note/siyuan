@@ -265,7 +265,7 @@ func TestCreateCompactionSummaryDoesNotSendTools(t *testing.T) {
 
 	summary, promptTokens, completionTokens, err := createProtocolCompactionSummary(
 		context.Background(), newTestOpenAIClient(server.URL), util.OpenAIProtocolChatCompletions,
-		"test-model", "history", 512, 0,
+		"test-model", "history", "low", 512, 0,
 		time.Second, time.Second, make(chan AgentEvent, 1))
 	if err != nil {
 		t.Fatal(err)
@@ -282,6 +282,9 @@ func TestCreateCompactionSummaryDoesNotSendTools(t *testing.T) {
 	if numberToInt64(request["max_completion_tokens"]) != 512 {
 		t.Fatalf("compaction output was not bounded: %#v", request)
 	}
+	if request["reasoning_effort"] != "low" {
+		t.Fatalf("compaction did not pass reasoning effort: %#v", request)
+	}
 }
 
 func TestCreateCompactionSummaryPreservesProviderError(t *testing.T) {
@@ -294,7 +297,7 @@ func TestCreateCompactionSummaryPreservesProviderError(t *testing.T) {
 
 	_, _, _, err := createProtocolCompactionSummary(
 		context.Background(), newTestOpenAIClient(server.URL), util.OpenAIProtocolChatCompletions,
-		"test-model", "history", 512, 0,
+		"test-model", "history", "", 512, 0,
 		time.Second, time.Second, make(chan AgentEvent, 1))
 	if err == nil {
 		t.Fatal("summary request unexpectedly succeeded")

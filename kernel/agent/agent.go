@@ -667,6 +667,8 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				return kernelModel.Conf.Language(418)
 			case errors.Is(err, errCompactionLimit):
 				return kernelModel.Conf.Language(419)
+			case errors.Is(err, errCompactionSummaryTruncated):
+				return kernelModel.Conf.Language(480)
 			case errors.Is(err, errCompactionSummaryFailed):
 				requestMessages, _ := projectImageMessages(messages)
 				return fmt.Sprintf(kernelModel.Conf.Language(417), getAgentRequestErrorMessage(err, requestMessages))
@@ -736,11 +738,14 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			estimatedSelectedMessages, _ := projectImageMessages(selectedMessages)
 			baseTokens := estimateProtocolRequestTokens(model, protocol, estimatedSelectedMessages,
 				selectedCheckpointMsgs, nil, requestTools)
-			summaryMaxTokens := min(
-				compactionSummaryMaxTokens, targetBudget-baseTokens-compactionSummaryOverhead)
+			summaryLimit := compactionSummaryMaxTokens
+			if maxCompletionTokens >= compactionSummaryMinTokens {
+				summaryLimit = min(summaryLimit, maxCompletionTokens)
+			}
+			summaryMaxTokens := min(summaryLimit, targetBudget-baseTokens-compactionSummaryOverhead)
 			if summaryMaxTokens < compactionSummaryMinTokens {
 				// 小窗口仍可使用硬预算，但没有继续工作的余量时不在未超限状态下强行压缩。
-				summaryMaxTokens = min(compactionSummaryMaxTokens, inputBudget-baseTokens-compactionSummaryOverhead)
+				summaryMaxTokens = min(summaryLimit, inputBudget-baseTokens-compactionSummaryOverhead)
 			}
 			if summaryMaxTokens < compactionSummaryMinTokens {
 				if !force && estimatedTokens <= inputBudget {
@@ -799,8 +804,12 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				if sourceErr != nil {
 					return false, fmt.Errorf("%w: build summary source: %v", errContextCannotBeCompacted, sourceErr)
 				}
+				summaryEffort := reasoningEffort
+				if (summaryEffort == "" || summaryEffort == "none") && strings.HasPrefix(strings.ToLower(model), "minimax-m") {
+					summaryEffort = "low"
+				}
 				summary, promptTokens, completionTokens, summaryErr := createBatchedCompactionSummary(
-					compactionCtx, client, protocol, model, source, contextLimit, summaryMaxTokens, maxRetries,
+					compactionCtx, client, protocol, model, source, summaryEffort, contextLimit, summaryMaxTokens, maxRetries,
 					requestTimeout, streamIdleTimeout, &compactionRequests, ch)
 				totalPrompt += promptTokens
 				totalCompletion += completionTokens

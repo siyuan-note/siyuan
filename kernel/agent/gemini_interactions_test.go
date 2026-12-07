@@ -104,7 +104,7 @@ func TestGeminiTitleAndCompaction(t *testing.T) {
 		t.Fatalf("title: %q", title)
 	}
 	summary, input, output, err := createProtocolCompactionSummary(context.Background(), client, util.GeminiProtocolInteractions,
-		"test", "history", 1024, 0, time.Second, time.Second, make(chan AgentEvent, 8))
+		"test", "history", "", 1024, 0, time.Second, time.Second, make(chan AgentEvent, 8))
 	if err != nil || summary != "summary" || input != 10 || output != 5 {
 		t.Fatalf("summary: %q %d %d %v", summary, input, output, err)
 	}

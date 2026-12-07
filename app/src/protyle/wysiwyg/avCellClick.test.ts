@@ -30,6 +30,9 @@ const rowSource = ts.createSourceFile("row.ts", readFileSync("src/protyle/render
 const selectionSource = ts.createSourceFile("selection.ts", readFileSync("src/protyle/util/selection.ts", "utf8"), ts.ScriptTarget.Latest, true);
 const keydownSource = ts.createSourceFile("keydown.ts", readFileSync("src/protyle/render/av/keydown.ts", "utf8"), ts.ScriptTarget.Latest, true);
 const avSelectionSource = ts.createSourceFile("selectionState.ts", readFileSync("src/protyle/render/av/selectionState.ts", "utf8"), ts.ScriptTarget.Latest, true);
+const cellSource = ts.createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"), ts.ScriptTarget.Latest, true);
+const cellValueSource = ts.createSourceFile("cellValue.ts", readFileSync("src/protyle/render/av/cellValue.ts", "utf8"), ts.ScriptTarget.Latest, true);
+const richTextValueSource = ts.createSourceFile("richTextValue.ts", readFileSync("src/protyle/render/av/richTextValue.ts", "utf8"), ts.ScriptTarget.Latest, true);
 const closestSource = readFileSync("src/protyle/util/hasClosest.ts", "utf8").replace(/^export /gm, "");
 const declaration = (file: ts.SourceFile, name: string) => {
     const statement = file.statements.find(node => ts.isVariableStatement(node) &&
@@ -53,6 +56,7 @@ const checkClicks = async (code: string, mobile: boolean) => {
     const block = element.querySelector<HTMLElement>(".av");
     const opened: HTMLElement[] = [];
     const navigated: string[] = [];
+    const copied: string[] = [];
     const selected: HTMLElement[] = [];
     const inserted: Array<{row: HTMLElement, above: boolean}> = [];
     let contextRow: HTMLElement;
@@ -159,8 +163,10 @@ const checkClicks = async (code: string, mobile: boolean) => {
         AdaptiveDialog: PreviewDialog,
         AV_CELL_EDITOR_CLOSE_EVENT: "av-close",
         getAVHostIdentity: (host: HTMLElement) => host.dataset.nodeId,
-        getStoredCellValueByElement: () => ({type: "text"}),
-        getAVTextSource: () => ({kind: "rich", content: "full formatted value"}),
+        isAVTextType: (type: string) => type === "text",
+        getCellText: (cell: HTMLElement) => cell.querySelector(".av__celltext").textContent,
+        writeText: (text: string) => copied.push(text),
+        showMessage() {},
         getAVRichTextPreviewHTML: (content: string) => "<strong>" + content + '</strong><a href="https://example.com/full">link</a>',
         renderAVRichTextElements() {},
         avContextmenu: (_protyle: unknown, row: HTMLElement) => {
@@ -330,8 +336,36 @@ const checkClicks = async (code: string, mobile: boolean) => {
         element.setAttribute("contenteditable", "false");
         getSelection().removeAllRanges();
         const previousEdits = opened.length;
+        const plain = "<em>literal text</em>\nSecond line";
+        const plainCell = start.querySelector(".av__celltext");
+        plainCell.textContent = plain;
+        const formattedCell = end.querySelector<HTMLElement>(".av__celltext--rich");
+        formattedCell.dataset.cellValue = encodeURIComponent(JSON.stringify({type: "text", text: {
+            content: "full formatted value", rich: {spec: 1, format: "kramdown", content: "full formatted value"},
+        }}));
         send("click", start);
-        check(!document.querySelector("[data-av-richtext-editor]"), `${view}: plain text does not open a rich text preview`);
+        const plainPreview = document.querySelector<HTMLElement>("[data-av-richtext-editor]");
+        check(plainPreview?.dataset.avBlockId === "database" && plainPreview.querySelector("[data-av-cell-preview]")?.textContent === plain &&
+            !plainPreview.querySelector("em, [contenteditable]") && opened.length === previousEdits,
+        `${view}: a read-only plain text cell preserves text and line breaks without editing or rendering markup`);
+        plainPreview.dispatchEvent(new Event("av-close"));
+        check(!plainPreview.isConnected && !plainPreview.querySelector("[data-av-cell-preview]").textContent,
+            `${view}: invalidation clears the plain text preview`);
+        send("click", row.querySelector('[data-id="empty"] .av__celltext'));
+        send("click", row.querySelector('[data-id="select"] .av__celltext'));
+        plainCell.classList.add("av__celltext--template");
+        send("click", plainCell);
+        plainCell.classList.remove("av__celltext--template");
+        check(!document.querySelector("[data-av-richtext-editor]"),
+            `${view}: empty, non-text, and template-rendered cells do not open a text preview`);
+        const copyButton = document.createElement("button");
+        copyButton.dataset.type = "copy";
+        start.append(copyButton);
+        send("click", copyButton);
+        copyButton.remove();
+        check(copied.at(-1) === plain && !document.querySelector("[data-av-richtext-editor]"),
+            `${view}: the copy button copies the text without opening the preview`);
+        plainCell.textContent = "value";
         send("click", link);
         check(navigated.at(-1) === "https://example.com" && !document.querySelector("[data-av-richtext-editor]"),
             `${view}: a link in a read-only cell still navigates directly`);
@@ -392,8 +426,13 @@ for (const mobile of [false, true]) {
 ${declaration(rowSource, "selectRow")}
 ${declaration(keydownSource, "avKeydown")}
 ${declaration(avSelectionSource, "restoreAVCellSelection")}
+${declaration(cellValueSource, "getStoredCellValueByElement")}
+${declaration(cellSource, "genCellValueByElement")}
+${declaration(richTextValueSource, "AV_RICH_TEXT_SPEC")}
+${declaration(richTextValueSource, "AV_RICH_TEXT_FORMAT")}
+${declaration(richTextValueSource, "getAVTextSource")}
 ${declaration(action, "followAVRichTextLink")}
-${declaration(action, "openReadonlyAVRichText")}
+${declaration(action, "openReadonlyAVText")}
 ${avClick.getText(action).replace(/^export /, "")}
 class Harness {
     down = ${handlers.get("mousedown").getText(source)};

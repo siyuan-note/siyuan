@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261207115404"
+		"updated": "20261207233911"
 	},
 	"Children": [
 		{
@@ -6497,7 +6497,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110155812-vnwu8jk",
-				"updated": "20261207113000"
+				"updated": "20261207233911"
 			},
 			"Children": [
 				{
@@ -6512,12 +6512,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110155812-jqq7g2f",
-				"updated": "20261207113000"
+				"updated": "20261207233911"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Primary keys and text fields can hold formatted content, including paragraphs, headings, lists, quotations, code, formulas, images, and block references. Views, entry details, relations, and rollups display the formatting. Search, filters, sorting, and plain-text copying use the text itself. In a read-only document, click a rich-text cell in a table or list view to read its full contents."
+					"Data": "Primary keys and text fields can hold formatted content, including paragraphs, headings, lists, quotations, code, formulas, images, and block references. Views, entry details, relations, and rollups display the formatting. Search, filters, sorting, and plain-text copying use the text itself. In a read-only document, click a non-empty text cell in a table or list view to read its full contents, whether it contains plain or formatted text."
 				}
 			]
 		},

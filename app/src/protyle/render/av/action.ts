@@ -84,7 +84,7 @@ import {getEditableAVFields, openAVFieldBinding, openAVFieldEditor, updateAVFiel
 import {getAVTemplateInteractiveElement, isAVTemplateLink} from "./attributeValue";
 import {isMobile} from "../../../util/functions";
 import {getAVCurrentViewID} from "./viewVisibility";
-import {cloneAVCellValueSnapshot, getStoredCellValueByElement} from "./cellValue";
+import {cloneAVCellValueSnapshot} from "./cellValue";
 import {getAVBlockIconHTML} from "./blockIcon";
 import {formatAVItemLinks, genAVItemLink} from "./itemLink";
 import {openLink} from "../../../editor/openLink";
@@ -393,30 +393,35 @@ const followAVRichTextLink = (protyle: IProtyle, event: MouseEvent, target: HTML
     return false;
 };
 
-const openReadonlyAVRichText = (protyle: IProtyle, blockElement: HTMLElement, cellElement: HTMLElement) => {
-    const richTextElement = cellElement.querySelector<HTMLElement>(".av__celltext--rich");
-    const value = richTextElement && getStoredCellValueByElement(richTextElement);
-    if (value?.type !== "text") {
+const openReadonlyAVText = (protyle: IProtyle, blockElement: HTMLElement, cellElement: HTMLElement) => {
+    if (cellElement.dataset.dtype !== "text" || cellElement.querySelector(".av__celltext--template")) {
         return false;
     }
-    const source = getAVTextSource(value);
-    if (source.kind !== "rich") {
+    const source = getAVTextSource(genCellValueByElement("text", cellElement));
+    if (!source.content) {
         return false;
     }
+    const previewAttributes = source.kind === "rich" ?
+        ' class="av__celltext--rich" data-protyle-lite-render="safe"' : ' class="av__cell-plain-preview"';
     const dialog = new AdaptiveDialog({
         title: window.siyuan.languages.text,
         width: "640px",
         height: "min(560px, 75dvh)",
-        content: '<div class="b3-dialog__content b3-typography b3-typography--default" tabindex="0">' +
-            '<div class="av__celltext--rich" data-protyle-lite-render="safe"></div></div>',
+        content: `<div class="b3-dialog__content b3-typography b3-typography--default" tabindex="0">
+    <div data-av-cell-preview${previewAttributes}></div>
+</div>`,
         destroyCallback: () => observer.disconnect(),
     });
     dialog.element.dataset.avBlockId = getAVHostIdentity(blockElement);
     dialog.element.dataset.avRichtextEditor = "true";
-    const preview = dialog.element.querySelector<HTMLElement>(".av__celltext--rich");
-    preview.innerHTML = getAVRichTextPreviewHTML(source.content);
-    renderAVRichTextElements(preview);
-    preview.addEventListener("click", event => followAVRichTextLink(protyle, event, event.target as HTMLElement));
+    const preview = dialog.element.querySelector<HTMLElement>("[data-av-cell-preview]");
+    if (source.kind === "rich") {
+        preview.innerHTML = getAVRichTextPreviewHTML(source.content);
+        renderAVRichTextElements(preview);
+        preview.addEventListener("click", event => followAVRichTextLink(protyle, event, event.target as HTMLElement));
+    } else {
+        preview.textContent = source.content;
+    }
     const invalidate = () => {
         preview.replaceChildren();
         dialog.invalidate();
@@ -465,8 +470,8 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
     const viewType = blockElement.getAttribute("data-av-type") as TAVView;
     if (protyle.disabled && cellElement && isTableLikeView(viewType) &&
         !window.siyuan.isPublish && !protyle.options.history?.created && !protyle.options.history?.snapshot &&
-        !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey &&
-        getSelection()?.isCollapsed && openReadonlyAVRichText(protyle, blockElement, cellElement)) {
+        !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.closest("button") &&
+        getSelection()?.isCollapsed && openReadonlyAVText(protyle, blockElement, cellElement)) {
         event.preventDefault();
         event.stopPropagation();
         return true;

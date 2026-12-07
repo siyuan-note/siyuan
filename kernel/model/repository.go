@@ -2601,8 +2601,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 		if 0 < conflictCount && confSyncSnapshot.GenerateConflictDoc {
 			// 云端同步发生冲突时生成副本 https://github.com/siyuan-note/siyuan/issues/5687
 
-			conflictCopyFiles := mergeResult.ConflictCopyFiles()
-			for _, file := range conflictCopyFiles {
+			for _, file := range mergeResult.ConflictCopyFiles() {
 				if !strings.HasSuffix(file.Path, ".sy") {
 					continue
 				}
@@ -2640,18 +2639,29 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 				tree.Path = strings.TrimPrefix(file.Path, "/"+boxID)
 
 				previousPath := tree.Path
+				fromBoxDoc := IsBoxDocPath(boxID, previousPath)
 				if resetErr := resetTree(tree, "Conflicted", true); resetErr != nil {
 					logging.LogErrorf("reset conflicted document [%s] failed: %s", absPath, resetErr)
 					continue
 				}
-				createTreeTx(tree)
+				if fromBoxDoc {
+					removeBoxDocHiddenAttr(tree)
+					tree.Root.RemoveIALAttr(boxDocTitleSourceAttr)
+				}
+				if createErr := createTreeTxSync(tree); createErr != nil {
+					logging.LogErrorf("create conflicted document [%s] failed: %s", absPath, createErr)
+					continue
+				}
+				needReloadFiletree = true
 				box := Conf.Box(boxID)
 				if nil != box {
-					box.addSort(previousPath, tree.ID)
+					if fromBoxDoc {
+						box.setSortByConf(path.Dir(tree.Path), tree.ID)
+					} else {
+						box.addSort(previousPath, tree.ID)
+					}
 				}
 			}
-
-			needReloadFiletree = 0 < len(conflictCopyFiles)
 		}
 
 		if mergeResult.HasHistory() {

@@ -1447,10 +1447,10 @@ func DuplicateDoc(tree *parse.Tree) error {
 	return nil
 }
 
-// Repository recovery rebuilds existing data and must not trigger user automations.
-func createTreeTx(tree *parse.Tree) {
+// 同步冲突副本需先落盘再参与排序，且不触发用户自动化。
+func createTreeTxSync(tree *parse.Tree) error {
 	transaction := &Transaction{DoOperations: []*Operation{{Action: "create", Tree: tree}}}
-	PerformTransactions(&[]*Transaction{transaction})
+	return PerformTxSync(transaction)
 }
 
 var createDocLock = sync.Mutex{}

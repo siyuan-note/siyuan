@@ -190,9 +190,10 @@ const testLayout = (stylesheet: string) => test(`${stylesheet} table/list tree t
     const css = sass.compile(`src/assets/scss/${stylesheet}.scss`, {style: "compressed", silenceDeprecations: ["legacy-js-api"]}).css;
     const html = `<style>:root{--b3-theme-primary:blue;--b3-theme-primary-lightest:#eef;--b3-border-color:#ccc}body{width:390px}.av{width:390px}</style><style>${css}</style><div contenteditable="true" class="protyle-wysiwyg">${getRowsHTML()}</div>`;
     const actionSource = ts.createSourceFile("action.ts", readFileSync("src/protyle/render/av/action.ts", "utf8"), ts.ScriptTarget.ES2022, true);
-    const clickStatement = actionSource.statements.find(node => ts.isVariableStatement(node) &&
-        node.declarationList.declarations.some(declaration => declaration.name.getText(actionSource) === "avClick"));
-    const clickCode = ts.transpileModule(clickStatement.getText(actionSource).replace(/^export /, ""), {
+    const clickStatements = actionSource.statements.filter(node => ts.isVariableStatement(node) &&
+        node.declarationList.declarations.some(declaration =>
+            ["followAVRichTextLink", "openReadonlyAVRichText", "avClick"].includes(declaration.name.getText(actionSource))));
+    const clickCode = ts.transpileModule(clickStatements.map(node => node.getText(actionSource).replace(/^export /, "")).join("\n"), {
         compilerOptions: {target: ts.ScriptTarget.ES2022},
     }).outputText;
     const execute = ts.transpileModule(`const __name = (value) => value; document.write(${JSON.stringify(html)}); try { (${checkLayout.toString()})(${stylesheet === "mobile"}, ${JSON.stringify(clickCode)}) } catch (error) { String(error.stack) }`, {

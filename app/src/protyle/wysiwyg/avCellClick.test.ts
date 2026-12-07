@@ -83,12 +83,28 @@ const checkClicks = (code: string, mobile: boolean) => {
             cell.colIndex >= Math.min(anchor.colIndex, focus.colIndex) && cell.colIndex <= Math.max(anchor.colIndex, focus.colIndex));
         return {anchor, focus, cells};
     };
-    const protyle = {element, contentElement: element, wysiwyg: {element}, toolbar: {isMultiSelectMode: () => false}};
+    const protyle = {element, contentElement: element, wysiwyg: {element}, toolbar: {isMultiSelectMode: () => false},
+        disabled: false, options: {}};
     const menu = document.createElement("div");
     menu.className = "fn__none";
     window.siyuan = {menus: {menu: {element: menu}}, config: {keymap: {editor: {general: {}}}},
         languages: {dragFill: "Drag to fill"}} as any;
     const closestAV = (target: Element) => closest(target, "av");
+    class PreviewDialog {
+        public element = document.createElement("div");
+        private destroyCallback: () => void;
+
+        constructor({content, destroyCallback}: {content: string, destroyCallback: () => void}) {
+            this.destroyCallback = destroyCallback;
+            this.element.innerHTML = content;
+            document.body.appendChild(this.element);
+        }
+
+        public invalidate() {
+            this.destroyCallback();
+            this.element.remove();
+        }
+    }
     const dependencies = {
         Constants: {SIZE_DRAG_THRESHOLD: 5, KEYCODELIST: {32: " "}},
         protyle, isMobile: () => mobile, isOnlyMeta: (event: MouseEvent) => event.ctrlKey || event.metaKey,
@@ -129,6 +145,13 @@ const checkClicks = (code: string, mobile: boolean) => {
         focusByRange: (range: Range) => {getSelection().removeAllRanges(); getSelection().addRange(range);},
         getTypeByCellElement: (cell: HTMLElement) => cell.dataset.dtype,
         popTextCell: (_protyle: unknown, cells: HTMLElement[]) => opened.push(...cells),
+        AdaptiveDialog: PreviewDialog,
+        AV_CELL_EDITOR_CLOSE_EVENT: "av-close",
+        getAVHostIdentity: (host: HTMLElement) => host.dataset.nodeId,
+        getStoredCellValueByElement: () => ({type: "text"}),
+        getAVTextSource: () => ({kind: "rich", content: "full formatted value"}),
+        getAVRichTextPreviewHTML: (content: string) => "<strong>" + content + '</strong><a href="https://example.com/full">link</a>',
+        renderAVRichTextElements() {},
         getAVRichTextSafeURL: (href: string) => href,
         openLink: (_app: unknown, href: string) => navigated.push(href),
     };
@@ -274,6 +297,26 @@ const checkClicks = (code: string, mobile: boolean) => {
             press(" ", {isComposing: true});
             check(opened.length === before, `${view}: modified space and IME composition do not open the cell`);
         }
+        protyle.disabled = true;
+        element.setAttribute("contenteditable", "false");
+        getSelection().removeAllRanges();
+        const previousEdits = opened.length;
+        send("click", start);
+        check(!document.querySelector("[data-av-richtext-editor]"), `${view}: plain text does not open a rich text preview`);
+        send("click", link);
+        check(navigated.at(-1) === "https://example.com" && !document.querySelector("[data-av-richtext-editor]"),
+            `${view}: a link in a read-only cell still navigates directly`);
+        send("click", end.querySelector("strong"));
+        const preview = document.querySelector<HTMLElement>("[data-av-richtext-editor]");
+        check(preview?.dataset.avBlockId === "database" && preview.querySelector("strong")?.textContent === "full formatted value" &&
+            !preview.querySelector("[contenteditable]") && opened.length === previousEdits,
+        `${view}: a read-only rich text cell opens the full formatted value without editing`);
+        send("click", preview.querySelector("a"));
+        check(navigated.at(-1) === "https://example.com/full", `${view}: preview links use database navigation`);
+        preview.dispatchEvent(new Event("av-close"));
+        check(!preview.isConnected && !preview.querySelector("strong"), `${view}: invalidation immediately removes the preview content`);
+        protyle.disabled = false;
+        element.setAttribute("contenteditable", "true");
     }
     return "av-cell-click-ok";
 };
@@ -289,6 +332,8 @@ for (const mobile of [false, true]) {
 ${declaration(rowSource, "selectRow")}
 ${declaration(keydownSource, "avKeydown")}
 ${declaration(avSelectionSource, "restoreAVCellSelection")}
+${declaration(action, "followAVRichTextLink")}
+${declaration(action, "openReadonlyAVRichText")}
 ${avClick.getText(action).replace(/^export /, "")}
 class Harness {
     down = ${handlers.get("mousedown").getText(source)};

@@ -2,6 +2,7 @@
 import {getAllModels, getAllWnds} from "../../layout/getAll";
 /// #endif
 import {addLoading} from "../ui/initUI";
+import {showMessage} from "../../dialog/message";
 import {fetchPost} from "../../util/fetch";
 import {Constants} from "../../constants";
 import {hideAllElements, hideElements} from "../ui/hideElements";
@@ -102,22 +103,47 @@ export const fullscreen = (element: Element, btnElement?: Element) => {
     setFullscreen(element, !element.classList.contains("fullscreen"), btnElement);
 };
 
-export const updateReadonly = (target: Element, protyle: IProtyle) => {
-    if (!window.siyuan.config.readonly && protyle.element.getAttribute("disabled-forever") !== "true") {
-        const isReadonly = target.querySelector("use").getAttribute("xlink:href") !== "#iconUnlock";
-        if (window.siyuan.config.editor.readOnly) {
-            if (isReadonly) {
-                enableProtyle(protyle);
-            } else {
-                disabledProtyle(protyle);
-            }
-        } else {
-            fetchPost("/api/attr/setBlockAttrs", {
-                id: protyle.block.rootID,
-                attrs: {
-                    [Constants.CUSTOM_SY_READONLY]: isReadonly ? "false" : "true"
-                }
-            });
+const pendingReadonly = new WeakSet<IProtyle>();
+
+export const updateReadonly = async (target: Element, protyle: IProtyle) => {
+    const config = window.siyuan.config;
+    if (config.readonly || protyle.element.getAttribute("disabled-forever") === "true" || pendingReadonly.has(protyle)) {
+        return;
+    }
+    const icon = target?.querySelector("use");
+    if (!icon) {
+        return;
+    }
+    const lock = icon.getAttribute("xlink:href") === "#iconUnlock";
+    const id = protyle.block.rootID;
+    const temporary = config.editor.readOnly;
+    if (lock && protyle.title) {
+        pendingReadonly.add(protyle);
+        try {
+            // 标题事务需要在文档仍可编辑时完成，否则只读后的关闭和导航会被未保存的标题阻止。
+            await protyle.title.flushPendingInput();
+        } catch (error) {
+            showMessage(error instanceof Error ? error.message : window.siyuan.languages.settingsPendingSaveError, 6000, "error");
+            return;
+        } finally {
+            pendingReadonly.delete(protyle);
         }
+        if (!protyle.element.isConnected || protyle.block.rootID !== id || protyle.disabled ||
+            window.siyuan.config.readonly || window.siyuan.config.editor.readOnly !== temporary ||
+            protyle.element.getAttribute("disabled-forever") === "true") {
+            return;
+        }
+    }
+    if (temporary) {
+        if (lock) {
+            disabledProtyle(protyle);
+        } else {
+            enableProtyle(protyle);
+        }
+    } else {
+        fetchPost("/api/attr/setBlockAttrs", {
+            id,
+            attrs: {[Constants.CUSTOM_SY_READONLY]: String(lock)}
+        });
     }
 };

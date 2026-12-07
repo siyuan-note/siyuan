@@ -154,9 +154,15 @@
     text-decoration: none;
 
     &:hover,
-    &:focus {
+    &:focus:where(:not(.b3-button--focus-visible)),
+    &.b3-button--focus-visible:focus-visible {
       background-color: var(--b3-theme-primary-lightest);
       box-shadow: inset 0 0 0 1px var(--b3-theme-primary);
+    }
+
+    &.b3-button--focus-visible:focus-visible {
+      outline: 2px solid var(--b3-theme-primary);
+      outline-offset: 2px;
     }
 
     &:active {

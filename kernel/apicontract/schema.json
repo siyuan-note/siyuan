@@ -928,6 +928,9 @@
         "billingState": {
           "type": "string"
         },
+        "cachedTokens": {
+          "type": "integer"
+        },
         "cashChargedUnits": {
           "anyOf": [
             {
@@ -947,6 +950,9 @@
               "type": "null"
             }
           ]
+        },
+        "completionTokens": {
+          "type": "integer"
         },
         "debtIncurredUnits": {
           "anyOf": [
@@ -970,6 +976,9 @@
               "type": "null"
             }
           ]
+        },
+        "promptTokens": {
+          "type": "integer"
         },
         "reason": {
           "type": "string"

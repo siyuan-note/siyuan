@@ -29,6 +29,10 @@ func TestBuiltinAIWireSamples(t *testing.T) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
+	billingWithUsage := strings.TrimSuffix(events["billing"], "}") + `,"promptTokens":1250,"completionTokens":2000,"cachedTokens":0}`
+	if err = bundle.ValidateSSEEvent(http.MethodPost, stream, "billing", []byte(billingWithUsage)); err != nil {
+		t.Fatalf("billing with usage: %v", err)
+	}
 	response := `{"code":-1,"msg":"insufficient funds","data":{"reason":"INSUFFICIENT_FUNDS","availableUnits":"-1000000"}}`
 	if err = bundle.ValidateHTTPResponse(http.MethodPost, stream, http.StatusOK, "application/json", []byte(response)); err != nil {
 		t.Fatal(err)

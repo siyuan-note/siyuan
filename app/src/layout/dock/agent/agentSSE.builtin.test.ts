@@ -2,6 +2,7 @@ import * as assert from "node:assert/strict";
 import {test} from "node:test";
 import {ScriptTarget} from "typescript";
 import {loadModule} from "../../../testSupport/loadModule";
+import type {ISSEResult} from "./agentSSE";
 
 test("compiled Agent stream sends the selected paid model directly and derives a title key only from a settled original request", async () => {
     const paidID = "builtin:deepseek/deepseek-flash";
@@ -9,7 +10,7 @@ test("compiled Agent stream sends the selected paid model directly and derives a
     const calls: {path: string; body: Record<string, unknown>}[] = [];
     const tracked: string[] = [];
     const lookups: string[] = [];
-    const events: string[] = [];
+    const events: ISSEResult[] = [];
     const errors: Error[] = [];
     let deny = false;
     let settled = true;
@@ -28,7 +29,9 @@ test("compiled Agent stream sends the selected paid model directly and derives a
                     'event: builtin_request\ndata: {"requestKey":"round-one"}\n\n' +
                     'event: builtin_request\ndata: {"requestKey":8}\n\n' +
                     'event: builtin_request\ndata: {"requestKey":"round-one"}\n\n' +
-                    'event: content\ndata: {"token":"正文"}\n\nevent: done\ndata: {}\n\n' +
+                    'event: content\ndata: {"token":"正文"}\n\n' +
+                    'event: usage\ndata: {"lastPromptTokens":1250,"cachedTokens":250,"contextLimit":10000,"tokenBreakdown":{"messages":1250}}\n\n' +
+                    "event: done\ndata: {}\n\n" +
                     'event: builtin_request\ndata: {"requestKey":"round-two"}', {
                     headers: {"Content-Type": "text/event-stream"},
                 });
@@ -47,13 +50,17 @@ test("compiled Agent stream sends the selected paid model directly and derives a
             CLOUD_USER_CHANGED_EVENT: "siyuan-cloud-user-changed",
         }),
     }, ScriptTarget.ES2022);
-    const send = (model: string) => api.fetchAgentSSE("原始消息", "zh_CN", [], event => { events.push(event.type); }, error => {
+    const send = (model: string) => api.fetchAgentSSE("原始消息", "zh_CN", [], event => { events.push(event); }, error => {
         errors.push(error);
     }, undefined, "session", model);
 
     assert.equal(await send("custom:deepseek-flash"), undefined);
     assert.deepEqual(calls.map(call => call.path), ["/api/ai/agent/chat"]);
     assert.deepEqual(tracked, []);
+    const customUsage = events.find(event => event.type === "usage");
+    assert.equal(customUsage?.lastPromptTokens, 1250);
+    assert.equal(customUsage?.cachedTokens, 250);
+    assert.equal(customUsage?.contextLimit, 10000);
     calls.length = 0;
     deny = true;
     assert.equal(await send(paidID), undefined);
@@ -72,7 +79,8 @@ test("compiled Agent stream sends the selected paid model directly and derives a
     assert.equal(title && title.builtinRequestKey, "test-key:title");
     assert.equal(title && title.message, "原始消息");
     assert.equal(title && title.session, paidSession);
-    assert.deepEqual(events, ["content", "done"]);
+    assert.deepEqual(events.map(event => event.type), ["content", "usage", "done"]);
+    assert.deepEqual(events.find(event => event.type === "usage"), customUsage);
     assert.deepEqual(tracked, ["test-key", "round-one", "round-two"]);
     assert.deepEqual(lookups, ["test-key", "test-key", "round-one", "round-two"]);
     settled = false;

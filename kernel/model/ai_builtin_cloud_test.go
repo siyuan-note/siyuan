@@ -56,11 +56,45 @@ func TestBuiltinAIStreamKeepsOutputBeforeBilling(t *testing.T) {
 	}
 	terminal, err := completion.Recv()
 	if err != nil || len(terminal.Choices) != 1 || terminal.Choices[0].FinishReason != openai.FinishReasonStop ||
-		terminal.Usage == nil || terminal.Usage.TotalTokens != 3250 {
+		terminal.Usage == nil || terminal.Usage.TotalTokens != 3250 || terminal.Usage.PromptTokens != 0 ||
+		terminal.Usage.CompletionTokens != 0 || terminal.Usage.PromptTokensDetails != nil {
 		t.Fatalf("unexpected terminal: %#v, %v", terminal, err)
 	}
 	if _, err = completion.Recv(); !errors.Is(err, io.EOF) {
 		t.Fatalf("terminal stream read: %v", err)
+	}
+}
+
+func TestBuiltinAISettledToolRoundReportsContextUsage(t *testing.T) {
+	setBuiltinAICloudTestUser(t, "test-user", "test-session")
+	session, err := CurrentBuiltinAICloudSession()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, cached := range []int{0, 250} {
+		t.Run(fmt.Sprint(cached), func(t *testing.T) {
+			const response = "event: accepted\ndata: {\"requestId\":\"r1\",\"requestKey\":\"k1\",\"priceVersion\":\"v1\"}\n\n" +
+				"event: tool_call_delta\ndata: {\"index\":0,\"id\":\"tool-1\",\"name\":\"lookup\",\"arguments\":\"{}\"}\n\n" +
+				"event: output_done\ndata: {\"finishReason\":\"tool_calls\",\"generationState\":\"TOOL_READY\"}\n\n"
+			const billing = `{"requestId":"r1","requestKey":"k1","generationState":"TOOL_READY","billingState":"SETTLED","terminal":true,"totalTokens":3250,"promptTokens":1250,"completionTokens":2000,"cachedTokens":%d}`
+			frames := response + fmt.Sprintf("event: billing\ndata: "+billing+"\n\n", cached)
+			stream := newBuiltinAIStream(io.NopCloser(strings.NewReader(frames)), BuiltinAIRound{Session: session, RequestKey: "k1"}, func() {})
+			defer stream.Close()
+			completion := &builtinAICompletion{BuiltinAIStream: stream}
+			chunk, err := completion.Recv()
+			if err != nil || len(chunk.Choices) != 1 || len(chunk.Choices[0].Delta.ToolCalls) != 1 {
+				t.Fatalf("unexpected tool delta: %#v, %v", chunk, err)
+			}
+			usage := chunk.Usage
+			if usage == nil || usage.TotalTokens != 3250 || usage.PromptTokens != 1250 || usage.CompletionTokens != 2000 ||
+				usage.PromptTokensDetails == nil || usage.PromptTokensDetails.CachedTokens != cached {
+				t.Fatalf("unexpected usage: %+v, expected %d cached tokens", usage, cached)
+			}
+			terminal, err := completion.Recv()
+			if err != nil || len(terminal.Choices) != 1 || terminal.Choices[0].FinishReason != openai.FinishReasonToolCalls || terminal.Usage != nil {
+				t.Fatalf("unexpected terminal: %#v, %v", terminal, err)
+			}
+		})
 	}
 }
 

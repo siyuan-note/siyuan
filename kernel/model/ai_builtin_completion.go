@@ -139,6 +139,15 @@ func (completion *builtinAICompletion) Recv() (openai.ChatCompletionStreamRespon
 			}
 			if billing.TotalTokens != nil {
 				result.Usage = &openai.Usage{TotalTokens: int(*billing.TotalTokens)}
+				if billing.PromptTokens != nil {
+					result.Usage.PromptTokens = *billing.PromptTokens
+				}
+				if billing.CompletionTokens != nil {
+					result.Usage.CompletionTokens = *billing.CompletionTokens
+				}
+				if billing.CachedTokens != nil {
+					result.Usage.PromptTokensDetails = &openai.PromptTokensDetails{CachedTokens: *billing.CachedTokens}
+				}
 			}
 			choice.FinishReason = openai.FinishReason(completion.finish)
 			if completion.finish == "tool_calls" && len(completion.toolDeltas) > 0 {

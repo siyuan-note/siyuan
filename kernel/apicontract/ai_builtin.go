@@ -246,6 +246,10 @@ type AIBuiltinOutputDone struct {
 type AIBuiltinBilling struct {
 	AIBuiltinRequest
 	AvailableUnits string `json:"availableUnits"`
+	// 这些用量来自经过验证的模型响应。旧云端和缺少用量的请求可能省略这些字段。
+	PromptTokens     *int `json:"promptTokens,omitempty"`
+	CompletionTokens *int `json:"completionTokens,omitempty"`
+	CachedTokens     *int `json:"cachedTokens,omitempty"`
 }
 
 type AIBuiltinStreamFailure struct {

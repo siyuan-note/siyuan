@@ -40,7 +40,7 @@ export type AIBuiltinAppStoreRequestInput = { "productId": string; "requestKey":
 
 export type AIBuiltinAutomationRequestInput = { "reasoningEffort"?: string; };
 
-export type AIBuiltinBilling = { "availableUnits": string; "billingState": string; "cashChargedUnits": string | null; "chargedUnits": string | null; "debtIncurredUnits": string | null; "generationState": string; "giftChargedUnits": string | null; "reason"?: string; "requestId": string; "requestKey": string; "retryAfterSeconds"?: number; "settlementReason": string | null; "terminal": boolean; "totalTokens": number | null; };
+export type AIBuiltinBilling = { "availableUnits": string; "billingState": string; "cachedTokens"?: number; "cashChargedUnits": string | null; "chargedUnits": string | null; "completionTokens"?: number; "debtIncurredUnits": string | null; "generationState": string; "giftChargedUnits": string | null; "promptTokens"?: number; "reason"?: string; "requestId": string; "requestKey": string; "retryAfterSeconds"?: number; "settlementReason": string | null; "terminal": boolean; "totalTokens": number | null; };
 
 export type AIBuiltinCapabilities = { "reasoning": boolean; "text": boolean; "tools": boolean; "vision": boolean; };
 

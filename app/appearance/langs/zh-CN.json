@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "此内置标签无法删除",
+	"flashcardDeleteTagChildren": "请先移动或删除子标签",
+	"flashcardDeleteTagDecks": "请先修改以下动态卡包的筛选条件",
+	"flashcardDeleteTagImpact": "删除后将解除 ${cards} 张卡片和 ${sources} 个卡源的标签关联",
 	"aiBuiltinBillRecharges": "充值",
 	"aiBuiltinBillGifts": "赠送",
 	"flashcardReviewPreferredDeck": "复习首选卡包",

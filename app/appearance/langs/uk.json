@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Цей вбудований тег не можна видалити",
+	"flashcardDeleteTagChildren": "Спочатку перемістіть або видаліть дочірні теги",
+	"flashcardDeleteTagDecks": "Спочатку змініть фільтри в цих динамічних колодах",
+	"flashcardDeleteTagImpact": "Видалення тегу прибере його з карток (${cards}) і джерел карток (${sources})",
 	"aiBuiltinBillRecharges": "Поповнення",
 	"aiBuiltinBillGifts": "Подарункові кредити",
 	"flashcardReviewPreferredDeck": "Повторити бажану колоду",

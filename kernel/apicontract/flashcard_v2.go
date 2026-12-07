@@ -721,6 +721,33 @@ type FlashcardV2SaveTagRequest struct {
 	UpdatedAt          int64  `json:"updatedAt" api:"optional,nullable"`
 }
 
+type FlashcardV2PreviewTagDeletionRequest struct {
+	TagID string `json:"tagID"`
+}
+
+type FlashcardV2TagDeletionReviewSet struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+type FlashcardV2TagDeletionPreview struct {
+	// Token 绑定标签和分配关系的当前修订，确认后若修订发生变化则需要重新预览。
+	Token       string                            `json:"token"`
+	CardCount   int                               `json:"cardCount"`
+	SourceCount int                               `json:"sourceCount"`
+	ChildCount  int                               `json:"childCount"`
+	ReviewSets  []FlashcardV2TagDeletionReviewSet `json:"reviewSets"`
+	Protected   bool                              `json:"protected"`
+}
+
+type FlashcardV2DeleteTagRequest struct {
+	TagID       string `json:"tagID"`
+	Token       string `json:"token"`
+	OperationID string `json:"operationID"`
+	// DeletedAt 是删除操作的 Unix 毫秒时间戳，必须大于零。
+	DeletedAt int64 `json:"deletedAt"`
+}
+
 type FlashcardV2SessionCard struct {
 	ID              string                           `json:"id" api:"optional,nullable"`
 	SessionID       string                           `json:"sessionID" api:"optional,nullable"`

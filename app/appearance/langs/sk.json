@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Túto vstavanú značku nemožno odstrániť",
+	"flashcardDeleteTagChildren": "Najprv presuňte alebo odstráňte podradené značky",
+	"flashcardDeleteTagDecks": "Najprv upravte filtre v týchto dynamických balíčkoch",
+	"flashcardDeleteTagImpact": "Odstránením značky ju odpojíte od kariet (${cards}) a zdrojov kariet (${sources})",
 	"aiBuiltinBillRecharges": "Dobitia",
 	"aiBuiltinBillGifts": "Darovaný kredit",
 	"flashcardReviewPreferredDeck": "Zopakovať preferovaný balíček",

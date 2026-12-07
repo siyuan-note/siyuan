@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "無法刪除這個內建標籤",
+	"flashcardDeleteTagChildren": "請先移動或刪除子標籤",
+	"flashcardDeleteTagDecks": "請先修改下列動態卡包的篩選條件",
+	"flashcardDeleteTagImpact": "刪除後將解除 ${cards} 張卡片和 ${sources} 個卡源的標籤關聯",
 	"aiBuiltinBillRecharges": "儲值",
 	"aiBuiltinBillGifts": "贈送",
 	"flashcardReviewPreferredDeck": "複習首選卡包",

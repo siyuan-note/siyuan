@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "이 기본 태그는 삭제할 수 없습니다",
+	"flashcardDeleteTagChildren": "하위 태그를 먼저 이동하거나 삭제하세요",
+	"flashcardDeleteTagDecks": "다음 동적 덱의 필터를 먼저 수정하세요",
+	"flashcardDeleteTagImpact": "이 태그를 삭제하면 카드 ${cards}개와 카드 소스 ${sources}개의 태그 연결이 해제됩니다",
 	"aiBuiltinBillRecharges": "충전",
 	"aiBuiltinBillGifts": "선물 크레딧",
 	"flashcardReviewPreferredDeck": "선호 덱 복습",

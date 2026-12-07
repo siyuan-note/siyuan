@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "לא ניתן למחוק תגית מובנית זו",
+	"flashcardDeleteTagChildren": "יש להעביר או למחוק תחילה את תגיות המשנה",
+	"flashcardDeleteTagDecks": "יש לעדכן תחילה את המסננים בחפיסות הדינמיות האלה",
+	"flashcardDeleteTagImpact": "מחיקת התגית תסיר אותה מ־${cards} כרטיסים ומ־${sources} מקורות של כרטיסים",
 	"aiBuiltinBillRecharges": "טעינות",
 	"aiBuiltinBillGifts": "יתרות מתנה",
 	"flashcardReviewPreferredDeck": "סקירת החפיסה המועדפת",

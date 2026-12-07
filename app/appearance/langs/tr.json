@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Bu yerleşik etiket silinemez",
+	"flashcardDeleteTagChildren": "Önce alt etiketleri taşıyın veya silin",
+	"flashcardDeleteTagDecks": "Önce bu dinamik destelerin filtrelerini güncelleyin",
+	"flashcardDeleteTagImpact": "Bu etiketi silmek, etiketi ${cards} karttan ve ${sources} kart kaynağından kaldırır",
 	"aiBuiltinBillRecharges": "Bakiye yüklemeleri",
 	"aiBuiltinBillGifts": "Hediye kredileri",
 	"flashcardReviewPreferredDeck": "Tercih edilen desteyi tekrar et",

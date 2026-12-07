@@ -160,6 +160,15 @@ func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
 	compareFlashcardResponse[apicontract.FlashcardV2SourceHistoryVersion](t, "/api/flashcard/getSourceHistory", model.FlashcardV2SourceHistoryVersion{})
 }
 
+func TestAPIContractFlashcardTagDeletionResponses(t *testing.T) {
+	compareFlashcardResponse[apicontract.FlashcardV2TagDeletionPreview](t, "/api/flashcard/previewTagDeletion",
+		flashcardv2.TagDeletionPreview{Token: "token", CardCount: 3, SourceCount: 2,
+			ReviewSets: []flashcardv2.TagDeletionReviewSet{{ID: "dynamic", Name: "Dynamic Deck"}}})
+	compareFlashcardResponse[apicontract.FlashcardV2TagDeletionPreview](t, "/api/flashcard/previewTagDeletion",
+		flashcardv2.TagDeletionPreview{Token: "token", ReviewSets: []flashcardv2.TagDeletionReviewSet{}})
+	compareFlashcardResponse[apicontract.Null](t, "/api/flashcard/deleteTag", apicontract.Null{})
+}
+
 func TestAPIContractFlashcardPresetMetadataAndDailyLimit(t *testing.T) {
 	for _, page := range []flashcardv2.EntityPage{
 		{Entities: []flashcardv2.EntityRevision{}},

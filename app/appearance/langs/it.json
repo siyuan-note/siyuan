@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Questa etichetta integrata non può essere eliminata",
+	"flashcardDeleteTagChildren": "Sposta o elimina prima le etichette figlie",
+	"flashcardDeleteTagDecks": "Aggiorna prima i filtri di questi mazzi dinamici",
+	"flashcardDeleteTagImpact": "Eliminando questa etichetta, la rimuovi da ${cards} carte e ${sources} fonti di carte",
 	"aiBuiltinBillRecharges": "Ricariche",
 	"aiBuiltinBillGifts": "Crediti omaggio",
 	"flashcardReviewPreferredDeck": "Ripassa il mazzo preferito",

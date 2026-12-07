@@ -477,6 +477,21 @@ var saveFlashcardTag = contractHandler(apicontract.SaveFlashcardTag, func(c *gin
 	return flashcardPayloadResponse[apicontract.FlashcardV2EntityRevision](result)
 })
 
+var previewFlashcardTagDeletion = contractHandler(apicontract.PreviewFlashcardTagDeletion, func(c *gin.Context, input apicontract.FlashcardV2PreviewTagDeletionRequest) apicontract.Response[apicontract.FlashcardV2TagDeletionPreview] {
+	result, err := model.PreviewFlashcardV2TagDeletion(c.Request.Context(), input.TagID)
+	if err != nil {
+		return apicontract.Failure[apicontract.FlashcardV2TagDeletionPreview](-1, err.Error())
+	}
+	return flashcardPayloadResponse[apicontract.FlashcardV2TagDeletionPreview](result)
+})
+
+var deleteFlashcardTag = contractHandler(apicontract.DeleteFlashcardTag, func(c *gin.Context, input apicontract.FlashcardV2DeleteTagRequest) apicontract.Response[apicontract.Null] {
+	if err := model.DeleteFlashcardV2Tag(c.Request.Context(), flashcardv2.DeleteTagRequest(input)); err != nil {
+		return apicontract.Failure[apicontract.Null](-1, err.Error())
+	}
+	return apicontract.Success(apicontract.Null{})
+})
+
 var getFlashcardStudyPolicy = contractHandler(apicontract.GetFlashcardStudyPolicy, func(c *gin.Context, input apicontract.FlashcardV2GetFlashcardStudyPolicyRequest) apicontract.Response[apicontract.FlashcardV2EntityData] {
 	request, err := convertFlashcardPayload[getFlashcardStudyPolicyRequest](input)
 	if err != nil {

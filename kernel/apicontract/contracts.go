@@ -2295,6 +2295,13 @@ var SaveFlashcardStudyPolicy = define[FlashcardV2SaveStudyPolicyRequest, Flashca
 // SaveFlashcardTag 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var SaveFlashcardTag = define[FlashcardV2SaveTagRequest, FlashcardV2EntityRevision]("saveFlashcardTag", "/api/flashcard/saveTag", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
+// PreviewFlashcardTagDeletion 返回卡片和卡源的直接分配数、子标签数、引用该标签的动态卡包以及内置标签保护状态。
+var PreviewFlashcardTagDeletion = define[FlashcardV2PreviewTagDeletionRequest, FlashcardV2TagDeletionPreview]("previewFlashcardTagDeletion", "/api/flashcard/previewTagDeletion", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
+
+// DeleteFlashcardTag 使用预览令牌原子删除标签和分配关系。内置标签、有子标签、被动态卡包引用或预览过期时拒绝删除。
+// 使用相同操作 ID 和参数可安全重试。
+var DeleteFlashcardTag = define[FlashcardV2DeleteTagRequest, Null]("deleteFlashcardTag", "/api/flashcard/deleteTag", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
+
 // SetFlashcardReviewSetMemberships 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var SetFlashcardReviewSetMemberships = define[FlashcardV2SetReviewSetMembershipsRequest, FlashcardV2SetReviewSetMembershipsResult]("setFlashcardReviewSetMemberships", "/api/flashcard/setReviewSetMemberships", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 

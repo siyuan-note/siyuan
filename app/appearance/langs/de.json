@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Dieses integrierte Schlagwort kann nicht gelöscht werden",
+	"flashcardDeleteTagChildren": "Verschiebe oder lösche zuerst die untergeordneten Schlagwörter",
+	"flashcardDeleteTagDecks": "Passe zuerst die Filter dieser dynamischen Stapel an",
+	"flashcardDeleteTagImpact": "Beim Löschen wird dieses Schlagwort von ${cards} Karten und ${sources} Kartenquellen entfernt",
 	"aiBuiltinBillRecharges": "Aufladungen",
 	"aiBuiltinBillGifts": "Geschenkguthaben",
 	"flashcardReviewPreferredDeck": "Bevorzugten Stapel wiederholen",

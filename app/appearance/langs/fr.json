@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Cette étiquette intégrée ne peut pas être supprimée",
+	"flashcardDeleteTagChildren": "Déplacez ou supprimez d’abord les étiquettes enfants",
+	"flashcardDeleteTagDecks": "Modifiez d’abord les filtres de ces paquets dynamiques",
+	"flashcardDeleteTagImpact": "Supprimer cette étiquette la retire de ${cards} cartes et de ${sources} sources de cartes",
 	"aiBuiltinBillRecharges": "Recharges",
 	"aiBuiltinBillGifts": "Crédits offerts",
 	"flashcardReviewPreferredDeck": "Réviser le paquet préféré",

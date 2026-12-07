@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "この組み込みタグは削除できません",
+	"flashcardDeleteTagChildren": "先に子タグを移動または削除してください",
+	"flashcardDeleteTagDecks": "先に次の動的デッキの絞り込み条件を変更してください",
+	"flashcardDeleteTagImpact": "このタグを削除すると、${cards} 枚のカードと ${sources} 件のカードソースからタグが取り除かれます",
 	"aiBuiltinBillRecharges": "チャージ",
 	"aiBuiltinBillGifts": "付与",
 	"flashcardReviewPreferredDeck": "優先デッキを復習",

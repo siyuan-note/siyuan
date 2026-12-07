@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "لا يمكن حذف هذه العلامة المضمّنة",
+	"flashcardDeleteTagChildren": "انقل العلامات الفرعية أو احذفها أولاً",
+	"flashcardDeleteTagDecks": "عدّل عوامل التصفية في حزم البطاقات الديناميكية التالية أولاً",
+	"flashcardDeleteTagImpact": "سيؤدي حذف هذه العلامة إلى إزالتها من ${cards} بطاقة و${sources} مصدر بطاقات",
 	"aiBuiltinBillRecharges": "شحن الرصيد",
 	"aiBuiltinBillGifts": "رصيد هدية",
 	"flashcardReviewPreferredDeck": "مراجعة المجموعة المفضلة",

@@ -1046,6 +1046,8 @@ func registerFlashcardRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/flashcard/setTagAssignments", contractRouteHandlers(apicontract.SetFlashcardTagAssignments, setFlashcardTagAssignments)...)
 	ginServer.Handle("POST", "/api/flashcard/setReviewSetMemberships", contractRouteHandlers(apicontract.SetFlashcardReviewSetMemberships, setFlashcardReviewSetMemberships)...)
 	ginServer.Handle("POST", "/api/flashcard/saveTag", contractRouteHandlers(apicontract.SaveFlashcardTag, saveFlashcardTag)...)
+	ginServer.Handle("POST", "/api/flashcard/previewTagDeletion", contractRouteHandlers(apicontract.PreviewFlashcardTagDeletion, previewFlashcardTagDeletion)...)
+	ginServer.Handle("POST", "/api/flashcard/deleteTag", contractRouteHandlers(apicontract.DeleteFlashcardTag, deleteFlashcardTag)...)
 	ginServer.Handle("POST", "/api/flashcard/getStudyPolicy", contractRouteHandlers(apicontract.GetFlashcardStudyPolicy, getFlashcardStudyPolicy)...)
 	ginServer.Handle("POST", "/api/flashcard/saveStudyPolicy", contractRouteHandlers(apicontract.SaveFlashcardStudyPolicy, saveFlashcardStudyPolicy)...)
 	ginServer.Handle("POST", "/api/flashcard/finishSession", contractRouteHandlers(apicontract.FinishFlashcardSession, finishFlashcardSession)...)

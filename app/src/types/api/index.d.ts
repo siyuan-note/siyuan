@@ -1556,6 +1556,8 @@ export type FlashcardV2DeleteInvalidSourcesRequestInput = { "changedAt"?: number
 
 export type FlashcardV2DeleteInvalidSourcesResult = { "deleted": Array<string> | null; "skipped": Array<string> | null; };
 
+export type FlashcardV2DeleteTagRequestInput = { "deletedAt": number; "operationID": string; "tagID": string; "token": string; };
+
 export type FlashcardV2EntityConflictGroup = { "detectedAt": number; "entityID": string; "entityType": string; "revisions": Array<FlashcardV2EntityRevision> | null; "selectedRevisionID": string; };
 
 export type FlashcardV2EntityData = { "found": boolean; "revision": FlashcardV2EntityRevision; };
@@ -1627,6 +1629,8 @@ export type FlashcardV2OrderedSourceDetails = { "contentFingerprint": string; "d
 export type FlashcardV2OrderedSourceDetailsRequestInput = { "sourceID": string; };
 
 export type FlashcardV2PreviewFlashcardReviewSetRequestInput = { "options"?: FlashcardV2CardSearchOptionsInput | null; "query"?: FlashcardV2QueryASTInput | null; "reviewSetID"?: string | null; };
+
+export type FlashcardV2PreviewTagDeletionRequestInput = { "tagID": string; };
 
 export type FlashcardV2QueryASTInput = { "root"?: FlashcardV2QueryExpressionInput | null; "version"?: number | null; };
 
@@ -1727,6 +1731,10 @@ export type FlashcardV2StudySession = { "cardIDs"?: Array<string>; "endedAt"?: n
 export type FlashcardV2SummariesData = { "summaries": Record<string, FlashcardV2ReviewSetSummary> | null; };
 
 export type FlashcardV2SummarizeFlashcardReviewSetsRequestInput = { "now"?: number | null; "reviewSetIDs"?: Array<string> | null; };
+
+export type FlashcardV2TagDeletionPreview = { "cardCount": number; "childCount": number; "protected": boolean; "reviewSets": Array<FlashcardV2TagDeletionReviewSet> | null; "sourceCount": number; "token": string; };
+
+export type FlashcardV2TagDeletionReviewSet = { "id": string; "name": string; };
 
 export type FlashcardV2TypedAnswerConfigInput = { "caseSensitive"?: boolean | null; "collapseWhitespace"?: boolean | null; "fuzzyMaxDistance"?: number | null; "fuzzyMaxRatio"?: number | null; "ignoreDiacritics"?: boolean | null; "trimWhitespace"?: boolean | null; };
 
@@ -6962,6 +6970,17 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
+     * 使用预览令牌原子删除标签和分配关系。内置标签、有子标签、被动态卡包引用或预览过期时拒绝删除。
+     * 使用相同操作 ID 和参数可安全重试。
+     */
+    "/api/flashcard/deleteTag": {
+        request: FlashcardV2DeleteTagRequestInput;
+        response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
      * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
      */
     "/api/flashcard/finishSession": {
@@ -7177,6 +7196,16 @@ export interface APIPOSTRoutes {
     "/api/flashcard/previewReviewSet": {
         request: FlashcardV2PreviewFlashcardReviewSetRequestInput;
         response: { "code": 0; "data": FlashcardV2ReviewSetCardPage; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 返回卡片和卡源的直接分配数、子标签数、引用该标签的动态卡包以及内置标签保护状态。
+     */
+    "/api/flashcard/previewTagDeletion": {
+        request: FlashcardV2PreviewTagDeletionRequestInput;
+        response: { "code": 0; "data": FlashcardV2TagDeletionPreview; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "structJSON";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];

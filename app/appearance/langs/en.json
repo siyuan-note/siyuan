@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "This built-in tag cannot be deleted",
+	"flashcardDeleteTagChildren": "Move or delete the child tags first",
+	"flashcardDeleteTagDecks": "Update the filters in these dynamic decks first",
+	"flashcardDeleteTagImpact": "Deleting this tag removes it from ${cards} cards and ${sources} card sources",
 	"aiBuiltinBillRecharges": "Top-ups",
 	"aiBuiltinBillGifts": "Gift credits",
 	"flashcardReviewPreferredDeck": "Review preferred deck",

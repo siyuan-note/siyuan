@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "यह अंतर्निहित टैग हटाया नहीं जा सकता",
+	"flashcardDeleteTagChildren": "पहले उप-टैग स्थानांतरित करें या हटाएँ",
+	"flashcardDeleteTagDecks": "पहले इन डायनैमिक डेक के फ़िल्टर बदलें",
+	"flashcardDeleteTagImpact": "यह टैग हटाने पर इसे ${cards} कार्ड और ${sources} कार्ड स्रोतों से हटा दिया जाएगा",
 	"aiBuiltinBillRecharges": "रिचार्ज",
 	"aiBuiltinBillGifts": "उपहार क्रेडिट",
 	"flashcardReviewPreferredDeck": "पसंदीदा डेक की समीक्षा करें",

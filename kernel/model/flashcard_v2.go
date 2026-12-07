@@ -1135,6 +1135,24 @@ func SaveFlashcardV2Tag(ctx context.Context,
 	return store.SaveTag(ctx, request)
 }
 
+// PreviewFlashcardV2TagDeletion 读取闪卡标签的删除影响。
+func PreviewFlashcardV2TagDeletion(ctx context.Context, tagID string) (flashcardv2.TagDeletionPreview, error) {
+	store, err := requireFlashcardV2Store(ctx, false)
+	if err != nil {
+		return flashcardv2.TagDeletionPreview{}, err
+	}
+	return store.PreviewTagDeletion(ctx, tagID)
+}
+
+// DeleteFlashcardV2Tag 删除已确认的闪卡标签及其分配关系。
+func DeleteFlashcardV2Tag(ctx context.Context, request flashcardv2.DeleteTagRequest) error {
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		return err
+	}
+	return store.DeleteTag(ctx, request)
+}
+
 // GetFlashcardV2StudyPolicy 按文档或笔记本范围返回当前策略。
 func GetFlashcardV2StudyPolicy(ctx context.Context, scopeType,
 	scopeID string) (flashcardv2.EntityRevision, bool, error) {

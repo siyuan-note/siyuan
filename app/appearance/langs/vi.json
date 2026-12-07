@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Không thể xóa thẻ tích hợp này",
+	"flashcardDeleteTagChildren": "Hãy di chuyển hoặc xóa các thẻ con trước",
+	"flashcardDeleteTagDecks": "Hãy cập nhật bộ lọc của các bộ thẻ động sau trước",
+	"flashcardDeleteTagImpact": "Xóa thẻ này sẽ gỡ thẻ khỏi ${cards} thẻ ghi nhớ và ${sources} nguồn thẻ ghi nhớ",
 	"aiBuiltinBillRecharges": "Nạp tiền",
 	"aiBuiltinBillGifts": "Tín dụng tặng",
 	"flashcardReviewPreferredDeck": "Ôn tập bộ thẻ ưu tiên",

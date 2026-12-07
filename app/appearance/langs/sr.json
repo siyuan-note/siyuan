@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Ова уграђена ознака не може да се обрише",
+	"flashcardDeleteTagChildren": "Прво преместите или обришите подређене ознаке",
+	"flashcardDeleteTagDecks": "Прво измените филтере у овим динамичким шпиловима",
+	"flashcardDeleteTagImpact": "Брисање ознаке уклања је са картица (${cards}) и извора картица (${sources})",
 	"aiBuiltinBillRecharges": "Dopune",
 	"aiBuiltinBillGifts": "Poklon-kredit",
 	"flashcardReviewPreferredDeck": "Ponovi željeni špil",

@@ -131,7 +131,7 @@ test("tag creation and child editing serialize assignment saves and unknown clos
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, state);
     const edit = () => handlers.get("[data-tag-list]:click")({target: {closest: (selector: string) =>
-        selector.includes("editTag") ? {} : {dataset: {id: "old"}}}});
+        selector.includes("editTag") ? {dataset: {type: "editTag"}} : {dataset: {id: "old"}}}});
     edit();
     assert.equal(attrs.get("aria-busy"), "true");
     handlers.get("confirm:click")();

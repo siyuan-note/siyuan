@@ -1623,6 +1623,7 @@ ${definitionsOnly ? `<span class="b3-list-item__text">${escapeHtml(path)}</span>
 <input type="checkbox" value="${escapeAttr(id)}" aria-label="${escapeAttr(path)}" aria-checked="${mixed.has(id) ? "mixed" : selected.has(id)}"${selected.has(id) ? " checked" : ""}><span>${escapeHtml(path)}</span>
 </label>`}
 <button type="button" data-type="editTag" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.edit)}"><svg aria-hidden="true"><use xlink:href="#iconEdit"></use></svg></button>
+${definitionsOnly ? `<button type="button" data-type="deleteTag" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.delete)}" aria-description="${escapeAttr(path)}"><svg aria-hidden="true"><use xlink:href="#iconTrashcan"></use></svg></button>` : ""}
 </div>`).join("") || `<div class="b3-list--empty">${escapeHtml(window.siyuan.languages.emptyContent)}</div>`;
 };
 
@@ -1741,8 +1742,63 @@ const renderFlashcardInheritedTags = (tags: IFlashcardTag[], inheritedTagIDs: re
 </button></div>`;
 };
 
+const openFlashcardV2TagDeletion = (tagID: string, path: string, isCurrent: () => boolean,
+    onDeleted: () => void, release: () => void) => {
+    const lang = window.siyuan.languages;
+    let opened = false;
+    void fetchPost("/api/flashcard/previewTagDeletion", {tagID}, ({data}) => {
+        if (!isCurrent()) {
+            return;
+        }
+        const blockers = [
+            data.protected ? `<p>${escapeHtml(lang.flashcardDeleteTagProtected)}</p>` : "",
+            data.childCount ? `<p>${escapeHtml(lang.flashcardDeleteTagChildren)}</p>` : "",
+            data.reviewSets?.length ? `<p>${escapeHtml(lang.flashcardDeleteTagDecks)}</p><ul>${data.reviewSets
+                .map(deck => `<li>${escapeHtml(deck.name)}</li>`).join("")}</ul>` : "",
+        ].join("");
+        if (blockers) {
+            const dialog = new AdaptiveDialog({
+                title: escapeHtml(path),
+                width: "520px",
+                content: `<div class="b3-dialog__content ft__breakword">${blockers}</div>
+<div class="b3-dialog__action"><button type="button" class="b3-button b3-button--text">${escapeHtml(lang.close)}</button></div>`,
+                destroyCallback: release,
+            });
+            dialog.element.querySelector(".b3-dialog__action button").addEventListener("click", () => dialog.destroy());
+        } else {
+            const request = {tagID, token: data.token, operationID: genUUID(), deletedAt: Date.now()};
+            const impact = lang.flashcardDeleteTagImpact.replace("${cards}", String(data.cardCount))
+                .replace("${sources}", String(data.sourceCount));
+            confirmDialog({
+                title: escapeHtml(lang.deleteOpConfirm),
+                text: `<div><b>${escapeHtml(path)}</b></div><div>${escapeHtml(impact)}</div>`,
+                isDelete: true,
+                cancel: release,
+                confirm: async () => {
+                    if (!isCurrent()) {
+                        release();
+                        return true;
+                    }
+                    let removed = false;
+                    await fetchPost("/api/flashcard/deleteTag", request, () => {
+                        removed = true;
+                        release();
+                        onDeleted();
+                    }, undefined, undefined, undefined, 30000);
+                    return removed;
+                },
+            });
+        }
+        opened = true;
+    }).finally(() => {
+        if (!opened) {
+            release();
+        }
+    });
+};
+
 export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions", targetID: string | string[], selectedTagIDs: string[],
-    callback: () => void,
+    callback: (deletedTagIDs?: ReadonlySet<string>) => void,
     initialAssignments?: Readonly<Record<string, readonly string[]>>, inheritedTagIDs?: readonly string[],
     canOpen = () => true) => {
     fetchPost("/api/flashcard/listEntities", {
@@ -1762,6 +1818,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         const selected = new Set(initialSelection.selected);
         const mixed = new Set(initialSelection.mixed);
         const changes = new Map<string, boolean>();
+        const deletedTagIDs = new Set<string>();
         const tagSave = new FlashcardV2TagSave();
         let refreshOnClose = false;
         let closed = false;
@@ -1775,7 +1832,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
                 closed = true;
                 tagSave.close();
                 if (refreshOnClose) {
-                    callback();
+                    callback(deletedTagIDs.size ? deletedTagIDs : undefined);
                 }
             },
             width: isMobile() ? "92vw" : "520px",
@@ -1907,7 +1964,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             if (unavailable()) {
                 return;
             }
-            const target = (event.target as HTMLElement).closest('[data-type="editTag"]');
+            const target = (event.target as HTMLElement).closest<HTMLElement>('[data-type="editTag"], [data-type="deleteTag"]');
             const item = (event.target as HTMLElement).closest<HTMLElement>("[data-id]");
             if (!target || !item) {
                 return;
@@ -1918,6 +1975,22 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             }
             const release = beginAuxiliary();
             if (!release) {
+                return;
+            }
+            if (target.dataset.type === "deleteTag" && definitionsOnly) {
+                const tagID = revisions[index].entityID;
+                const path = flashcardTagPath(revisions[index].payload, new Map(tags.map(tag => [tag.id, tag])));
+                openFlashcardV2TagDeletion(tagID, path,
+                    () => !closed && dialog.element.isConnected && canOpen() && !window.siyuan.config.readonly,
+                    () => {
+                        revisions.splice(index, 1);
+                        tags.splice(index, 1);
+                        deletedTagIDs.add(tagID);
+                        refreshTags();
+                        searchInput.focus();
+                        refreshOnClose = true;
+                        notifyFlashcardV2ReviewChange("flashcard-review-tags-changed");
+                    }, release);
                 return;
             }
             openFlashcardV2TagEditor(revisions[index], tags, (saved) => {
@@ -3790,7 +3863,16 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (type === "tagDefinitions") {
-                    openFlashcardV2Tags("definitions", [], [], reloadPage, undefined, undefined,
+                    openFlashcardV2Tags("definitions", [], [], (deletedTagIDs) => {
+                        const remaining = selection.filter(id => !deletedTagIDs?.has(id));
+                        if (remaining.length === selection.length || listenerOptions.signal.aborted) {
+                            reloadPage();
+                            return;
+                        }
+                        const next: IFlashcardManagementFilters = {...filters, tagID: undefined, tagIDs: remaining, ...owner.scope};
+                        saveFlashcardManagementFilters(owner, next);
+                        openFlashcardV2ReviewSetCards(reviewSetID, name, 0, next, undefined, grouped, owner, false);
+                    }, undefined, undefined,
                         () => target.isConnected && !listenerOptions.signal.aborted && !window.siyuan.config.readonly);
                     return;
                 }

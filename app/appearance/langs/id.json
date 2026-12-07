@@ -1,4 +1,8 @@
 {
+	"flashcardDeleteTagProtected": "Tag bawaan ini tidak dapat dihapus",
+	"flashcardDeleteTagChildren": "Pindahkan atau hapus tag turunan terlebih dahulu",
+	"flashcardDeleteTagDecks": "Perbarui filter di dek dinamis berikut terlebih dahulu",
+	"flashcardDeleteTagImpact": "Menghapus tag ini akan melepaskannya dari ${cards} kartu dan ${sources} sumber kartu",
 	"aiBuiltinBillRecharges": "Isi ulang",
 	"aiBuiltinBillGifts": "Kredit hadiah",
 	"flashcardReviewPreferredDeck": "Ulangi dek pilihan",

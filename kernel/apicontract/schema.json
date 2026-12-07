@@ -34562,6 +34562,30 @@
       ],
       "additionalProperties": false
     },
+    "FlashcardV2DeleteTagRequestInput": {
+      "type": "object",
+      "properties": {
+        "deletedAt": {
+          "type": "integer"
+        },
+        "operationID": {
+          "type": "string"
+        },
+        "tagID": {
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "deletedAt",
+        "operationID",
+        "tagID",
+        "token"
+      ],
+      "additionalProperties": false
+    },
     "FlashcardV2EntityConflictGroup": {
       "type": "object",
       "properties": {
@@ -35885,6 +35909,18 @@
           ]
         }
       },
+      "additionalProperties": false
+    },
+    "FlashcardV2PreviewTagDeletionRequestInput": {
+      "type": "object",
+      "properties": {
+        "tagID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tagID"
+      ],
       "additionalProperties": false
     },
     "FlashcardV2QueryASTInput": {
@@ -38549,6 +38585,64 @@
           ]
         }
       },
+      "additionalProperties": false
+    },
+    "FlashcardV2TagDeletionPreview": {
+      "type": "object",
+      "properties": {
+        "cardCount": {
+          "type": "integer"
+        },
+        "childCount": {
+          "type": "integer"
+        },
+        "protected": {
+          "type": "boolean"
+        },
+        "reviewSets": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FlashcardV2TagDeletionReviewSet"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceCount": {
+          "type": "integer"
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cardCount",
+        "childCount",
+        "protected",
+        "reviewSets",
+        "sourceCount",
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    "FlashcardV2TagDeletionReviewSet": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
       "additionalProperties": false
     },
     "FlashcardV2TypedAnswerConfigInput": {
@@ -173930,6 +174024,86 @@
     },
     {
       "method": "POST",
+      "path": "/api/flashcard/deleteTag",
+      "handler": "deleteFlashcardTag",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "structJSON",
+      "request": {
+        "$ref": "#/$defs/FlashcardV2DeleteTagRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
       "path": "/api/flashcard/finishSession",
       "handler": "finishFlashcardSession",
       "authorization": [
@@ -175555,6 +175729,85 @@
               },
               "data": {
                 "$ref": "#/$defs/FlashcardV2ReviewSetCardPage"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/flashcard/previewTagDeletion",
+      "handler": "previewFlashcardTagDeletion",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "structJSON",
+      "request": {
+        "$ref": "#/$defs/FlashcardV2PreviewTagDeletionRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/FlashcardV2TagDeletionPreview"
               },
               "msg": {
                 "type": "string"

@@ -1359,6 +1359,53 @@ test("overlapping list badges expose one hit target and keep other rows independ
     });
 });
 
+const pendingBadgeCase = async (badgeSource: string) => {
+    document.body.innerHTML = `<div class="protyle"><div class="protyle-wysiwyg">
+<div data-node-id="card" data-flashcard-source="pending"><div contenteditable="true">Before editing</div><div class="protyle-attr"></div></div>
+<div data-node-id="changed" data-flashcard-source="pending"><div class="protyle-attr"></div></div>
+</div></div>`;
+    const requests: string[][] = [];
+    let deliver: (value: {code: number; data: string[]}) => void;
+    const modules = {
+        "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source", CUSTOM_RIFF_DECKS: "custom-riff-decks"}},
+        "../util/pathName": {isEncryptedBox: () => false},
+        "../util/fetch": {fetchSyncPost: (_url: string, data: {blockIDs: string[]}) => {
+            requests.push(data.blockIDs);
+            return new Promise(resolve => { deliver = resolve; });
+        }},
+    };
+    const exports = {};
+    new Function("exports", "require", badgeSource)(exports, (name: keyof typeof modules) => modules[name]);
+    const {renderFlashcardV2Badges} = exports as typeof import("./flashcardV2Badge");
+    const editor = document.querySelector(".protyle-wysiwyg");
+    const editable = editor.querySelector<HTMLElement>("[contenteditable]");
+    renderFlashcardV2Badges(editor);
+    renderFlashcardV2Badges(editor);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    editable.focus();
+    editable.textContent = "Edited before flashcards were ready";
+    editor.querySelector('[data-node-id="changed"]').setAttribute("data-flashcard-source", "false");
+
+    deliver({code: 0, data: ["card", "changed"]});
+    await new Promise(resolve => setTimeout(resolve, 0));
+    return {
+        requests,
+        labels: Array.from(editor.querySelectorAll("[data-flashcard-badge]")).map(badge => badge.getAttribute("aria-label")),
+        text: editable.textContent,
+        keptFocus: document.activeElement === editable,
+        keptNewerMarker: editor.querySelector('[data-node-id="changed"]').getAttribute("data-flashcard-source"),
+    };
+};
+
+test("pending source markers update in place after startup without overwriting newer edits", async () => {
+    const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:{riffCard:'Cards'}};(" +
+        pendingBadgeCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
+    assert.deepEqual(result, {
+        requests: [["card", "changed"]], labels: ["Cards"], text: "Edited before flashcards were ready",
+        keptFocus: true, keptNewerMarker: "false",
+    });
+});
+
 const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
     const render = async (width: number) => {
         const frame = document.createElement("iframe");

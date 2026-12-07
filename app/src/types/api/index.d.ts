@@ -1486,6 +1486,8 @@ export type FlashcardSearchOptionsInput = { "groupBySource"?: boolean | null; "i
 
 export type FlashcardSearchResult = { "card": FlashcardCard; "cardTagIDs": Array<string> | null; "defaultPresetID": string; "effectivePresetID": string; "effectivePriority": string; "effectiveTagIDs": Array<string> | null; "hasUnresolvedConflict"?: boolean; "inheritedPriority": string; "reviewState": FlashcardReviewState; "sourceAvailable": boolean; "sourceBlockID"?: string; "sourceNotebookID"?: string; "sourcePath"?: string; "sourcePriority": string; "sourceRootID"?: string; "sourceStatus": string; "sourceTagIDs": Array<string> | null; "sourceTitle"?: string; "sourceType": string; };
 
+export type FlashcardSourceBlockIDsRequestInput = { "blockIDs": Array<string>; };
+
 export type FlashcardV2ActivateFlashcardMigrationRequestInput = { "migrationID"?: string | null; "recordDigest"?: string | null; };
 
 export type FlashcardV2AdvancedClozeGroupInput = { "blockIDs"?: Array<string> | null; "displayOrder"?: number | null; "id"?: string | null; "occlusionIDs"?: Array<string> | null; };
@@ -7011,7 +7013,8 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 在启动加载结束后返回当前迁移状态；失败返回 code=-1 和空 data。
+     * GetFlashcardMigrationStatus waits for any startup flashcard load before returning the migration state.
      */
     "/api/flashcard/getMigrationStatus": {
         request: EmptyRequestInput;
@@ -7050,6 +7053,18 @@ export interface APIPOSTRoutes {
     "/api/flashcard/getSessionQueue": {
         request: FlashcardV2GetFlashcardSessionQueueRequestInput;
         response: { "code": 0; "data": FlashcardV2QueueData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 等待启动加载后返回输入中拥有有效闪卡的普通块 ID，忽略缺失和加密块。
+     * GetFlashcardSourceBlockIDs waits for startup loading and returns IDs with active flashcards in ordinary notebooks.
+     * Missing blocks and encrypted notebooks are excluded. The operation does not open storage or change cards.
+     */
+    "/api/flashcard/getSourceBlockIDs": {
+        request: FlashcardSourceBlockIDsRequestInput;
+        response: { "code": 0; "data": Array<string> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "structJSON";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];

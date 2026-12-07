@@ -70,7 +70,7 @@ var serveCmd = &cobra.Command{
 		model.CleanupEmptyPluginStorageDirs()
 		model.InitBoxes()
 		stop := flashcard.StartStartupPhase("after_notebooks")
-		model.LoadFlashcards()
+		model.StartFlashcardLoading()
 		stopOCR := flashcard.StartStartupPhase("ocr_text_load")
 		util.LoadAssetsTexts()
 		stopOCR()

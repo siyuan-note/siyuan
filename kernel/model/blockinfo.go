@@ -63,16 +63,18 @@ func GetDocInfoInBox(blockID, boxID string) (ret *BlockInfo, err error) {
 	}
 	ret = getDocInfoByTree(blockID, tree)
 	if !IsEncryptedBox(tree.Box) {
-		if ids := FlashcardSourceBlockIDs(context.Background(), []string{ret.RootID}); ids != nil {
-			setDocFlashcardSourceMarker(ret, len(ids) > 0)
+		if flashcardStartup.Load() != nil {
+			setDocFlashcardSourceMarker(ret, flashcardSourcePending)
+		} else if ids := FlashcardSourceBlockIDs(context.Background(), []string{ret.RootID}); ids != nil {
+			setDocFlashcardSourceMarker(ret, flashcardSourceMarker(len(ids) > 0, true))
 		}
 	}
 	return
 }
 
-func setDocFlashcardSourceMarker(info *BlockInfo, active bool) {
-	if value := flashcardSourceMarker(active, info.IAL[NodeAttrRiffDecks] != ""); value != "" {
-		info.IAL[nodeAttrFlashcardSource] = value
+func setDocFlashcardSourceMarker(info *BlockInfo, marker string) {
+	if marker != "" && (marker != "false" || info.IAL[NodeAttrRiffDecks] != "") {
+		info.IAL[nodeAttrFlashcardSource] = marker
 	}
 }
 

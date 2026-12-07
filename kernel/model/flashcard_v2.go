@@ -32,27 +32,49 @@ var (
 
 const flashcardV2SnapshotBatchDelta = 256
 const nodeAttrFlashcardSource = "data-flashcard-source"
+const flashcardSourcePending = "pending"
 
 func FlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) []string {
+	if flashcardStartup.Load() != nil {
+		return nil
+	}
+	ids, err := flashcardSourceBlockIDs(ctx, blockIDs)
+	if err != nil {
+		logging.LogWarnf("query flashcard source markers failed: %s", err)
+	}
+	return ids
+}
+
+// ResolveFlashcardSourceBlockIDs 等待闪卡加载完成，补齐普通文档中的卡源标记。
+func ResolveFlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return nil, err
+	}
+	ordinaryIDs := make([]string, 0, len(blockIDs))
+	for _, id := range blockIDs {
+		if isSupportedFlashcardBlock(id) {
+			ordinaryIDs = append(ordinaryIDs, id)
+		}
+	}
+	ids, err := flashcardSourceBlockIDs(ctx, ordinaryIDs)
+	if ids == nil && err == nil {
+		ids = []string{}
+	}
+	return ids, err
+}
+
+func flashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
 	flashcardV2StoreMu.Lock()
 	store := flashcardV2Store
 	flashcardV2StoreMu.Unlock()
 	if store == nil {
-		return nil
+		return nil, nil
 	}
 	status, err := store.LegacyMigrationStatus(ctx)
-	if err == nil && status.State != flashcardv2.MigrationStateActive {
-		return nil
+	if err != nil || status.State != flashcardv2.MigrationStateActive {
+		return nil, err
 	}
-	if err == nil {
-		var ids []string
-		ids, err = store.Projection().ActiveSourceBlockIDs(ctx, blockIDs)
-		if err == nil {
-			return ids
-		}
-	}
-	logging.LogWarnf("query flashcard source markers failed: %s", err)
-	return nil
+	return store.Projection().ActiveSourceBlockIDs(ctx, blockIDs)
 }
 
 func flashcardSourceMarker(active, legacy bool) string {
@@ -237,6 +259,9 @@ func closeFlashcardV2Store() {
 
 // GetFlashcardV2MigrationStatus 返回只读迁移状态，不存在 v2 目录时不会创建同步文件。
 func GetFlashcardV2MigrationStatus(ctx context.Context) (flashcardv2.LegacyMigrationStatus, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return flashcardv2.LegacyMigrationStatus{}, err
+	}
 	flashcardV2StoreMu.Lock()
 	store := flashcardV2Store
 	flashcardV2StoreMu.Unlock()
@@ -254,6 +279,9 @@ func GetFlashcardV2MigrationStatus(ctx context.Context) (flashcardv2.LegacyMigra
 
 // PreviewLegacyFlashcardMigration 读取旧存储并生成确定性、无副作用的迁移摘要。
 func PreviewLegacyFlashcardMigration(ctx context.Context) (LegacyFlashcardMigrationPreview, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return LegacyFlashcardMigrationPreview{}, err
+	}
 	deckLock.Lock()
 	defer deckLock.Unlock()
 	waitForSyncingStorages()
@@ -270,6 +298,9 @@ func PreviewLegacyFlashcardMigration(ctx context.Context) (LegacyFlashcardMigrat
 // ActivateLegacyFlashcardMigration 重新生成并核对预览，然后才写入 v2 权威记录和激活事件。
 func ActivateLegacyFlashcardMigration(ctx context.Context, migrationID,
 	recordDigest string) (flashcardv2.LegacyActivationResult, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return flashcardv2.LegacyActivationResult{}, err
+	}
 	deckLock.Lock()
 	defer deckLock.Unlock()
 	waitForSyncingStorages()
@@ -288,12 +319,7 @@ func ActivateLegacyFlashcardMigration(ctx context.Context, migrationID,
 }
 
 // autoMigrateLegacyFlashcards 自动完成首次迁移或衔接同步后出现的旧格式增量。
-func autoMigrateLegacyFlashcards(ctx context.Context, waitForStorageSync bool) (flashcardv2.LegacyMigrationStatus, error) {
-	deckLock.Lock()
-	defer deckLock.Unlock()
-	if waitForStorageSync {
-		waitForSyncingStorages()
-	}
+func autoMigrateLegacyFlashcards(ctx context.Context) (flashcardv2.LegacyMigrationStatus, error) {
 	store, err := openFlashcardV2Store(ctx)
 	if err != nil {
 		return flashcardv2.LegacyMigrationStatus{}, err
@@ -371,6 +397,9 @@ func flashcardV2Weights(weights string) []float64 {
 }
 
 func requireFlashcardV2Store(ctx context.Context, writable bool) (*flashcardv2.Store, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return nil, err
+	}
 	store, err := openFlashcardV2Store(ctx)
 	if err != nil {
 		return nil, err

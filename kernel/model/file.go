@@ -1099,8 +1099,8 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 		if docInfo != nil {
 			rootID = docInfo.RootID
 		}
-		if active, loaded := fillFlashcardSourceMarkers([]*ast.Node{subTree.Root}, rootID); loaded && docInfo != nil {
-			setDocFlashcardSourceMarker(docInfo, active)
+		if marker := fillFlashcardSourceMarkers([]*ast.Node{subTree.Root}, rootID); docInfo != nil {
+			setDocFlashcardSourceMarker(docInfo, marker)
 		}
 	}
 	if publishRefAccess != nil {

@@ -305,7 +305,7 @@ func StartKernel(container, appDir, workspaceBaseDir, timezoneID, localIPs, lang
 		finishMobileStartup(util.Container, model.BootSyncData, func() {
 			model.CleanupEmptyPluginStorageDirs()
 			model.InitBoxes()
-			model.LoadFlashcards()
+			model.StartFlashcardLoading()
 			util.LoadAssetsTexts()
 
 			util.SetBooted()

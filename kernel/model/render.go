@@ -331,7 +331,8 @@ func renderVisibleBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) stri
 	return renderBlockDOMByNodes(cleanRenderNodes(nodes, true), luteEngine)
 }
 
-func fillFlashcardSourceMarkers(nodes []*ast.Node, rootID string) (rootActive, loaded bool) {
+func fillFlashcardSourceMarkers(nodes []*ast.Node, rootID string) string {
+	pending := flashcardStartup.Load() != nil
 	blocks := map[string]*ast.Node{}
 	var blockIDs []string
 	if rootID != "" {
@@ -346,9 +347,15 @@ func fillFlashcardSourceMarkers(nodes []*ast.Node, rootID string) (rootActive, l
 			return ast.WalkContinue
 		})
 	}
+	if pending {
+		for _, block := range blocks {
+			block.SetIALAttr(nodeAttrFlashcardSource, flashcardSourcePending)
+		}
+		return flashcardSourcePending
+	}
 	ids := FlashcardSourceBlockIDs(context.Background(), blockIDs)
 	if ids == nil {
-		return false, false
+		return ""
 	}
 	active := make(map[string]bool, len(ids))
 	for _, id := range ids {
@@ -359,7 +366,7 @@ func fillFlashcardSourceMarkers(nodes []*ast.Node, rootID string) (rootActive, l
 			block.SetIALAttr(nodeAttrFlashcardSource, marker)
 		}
 	}
-	return active[rootID], true
+	return flashcardSourceMarker(active[rootID], true)
 }
 
 func renderBlockDOMByNodes(nodes []*ast.Node, luteEngine *lute.Lute) string {

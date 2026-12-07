@@ -2222,8 +2222,16 @@ var GetFlashcardHistory = define[FlashcardV2GetFlashcardHistoryRequest, Flashcar
 // GetFlashcardEntity 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 var GetFlashcardEntity = define[FlashcardV2GetFlashcardEntityRequest, FlashcardV2EntityData]("getFlashcardEntity", "/api/flashcard/getEntity", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
-// GetFlashcardMigrationStatus 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+// GetFlashcardMigrationStatus 在启动加载结束后返回当前迁移状态；失败返回 code=-1 和空 data。
+// GetFlashcardMigrationStatus waits for any startup flashcard load before returning the migration state.
 var GetFlashcardMigrationStatus = define[EmptyRequest, FlashcardV2LegacyMigrationStatus]("getFlashcardMigrationStatus", "/api/flashcard/getMigrationStatus", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
+
+// GetFlashcardSourceBlockIDs 等待启动加载后返回输入中拥有有效闪卡的普通块 ID，忽略缺失和加密块。
+// GetFlashcardSourceBlockIDs waits for startup loading and returns IDs with active flashcards in ordinary notebooks.
+// Missing blocks and encrypted notebooks are excluded. The operation does not open storage or change cards.
+var GetFlashcardSourceBlockIDs = define[FlashcardSourceBlockIDsRequest, []string](
+	"getFlashcardSourceBlockIDs", "/api/flashcard/getSourceBlockIDs", AuthenticatedAccess|AdminAccess,
+	StructJSONBody, ResponseOptions{}, "POST")
 
 // GetFlashcardRenderModel 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // GetFlashcardRenderModel returns a card's rendering data. Request includeRatingIntervals to include localized

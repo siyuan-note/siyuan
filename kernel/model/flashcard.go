@@ -106,11 +106,19 @@ func validateFlashcardCard(deck *riff.Deck, cardID string) error {
 }
 
 // ValidateFlashcardTransactions 在事务入队前校验所有闪卡操作。
-func ValidateFlashcardTransactions(transactions []*Transaction) error {
-	return ValidateFlashcardBlockIDs(flashcardBlockIDsToValidate(transactions))
+func ValidateFlashcardTransactions(ctx context.Context, transactions []*Transaction) error {
+	blockIDs, hasOperations := flashcardBlockIDsToValidate(transactions)
+	if !hasOperations {
+		return nil
+	}
+	// 入队前等待，避免让闪卡操作堵住普通文档事务。
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return err
+	}
+	return ValidateFlashcardBlockIDs(blockIDs)
 }
 
-func flashcardBlockIDsToValidate(transactions []*Transaction) (ret []string) {
+func flashcardBlockIDsToValidate(transactions []*Transaction) (ret []string, hasOperations bool) {
 	for _, transaction := range transactions {
 		if transaction == nil {
 			continue
@@ -125,6 +133,7 @@ func flashcardBlockIDsToValidate(transactions []*Transaction) (ret []string) {
 		if !hasFlashcardOperation {
 			continue
 		}
+		hasOperations = true
 		insertedBlockIDs := map[string]struct{}{}
 		for _, operation := range transaction.DoOperations {
 			if operation == nil {
@@ -1209,7 +1218,12 @@ func LoadFlashcards() {
 }
 
 func loadFlashcards(waitForStorageSync bool) {
-	status, err := autoMigrateLegacyFlashcards(context.Background(), waitForStorageSync)
+	if waitForStorageSync {
+		waitForSyncingStorages()
+	}
+	deckLock.Lock()
+	defer deckLock.Unlock()
+	status, err := autoMigrateLegacyFlashcards(context.Background())
 	if err == nil && status.State == flashcardv2.MigrationStateActive {
 		Decks = map[string]*riff.Deck{}
 		return

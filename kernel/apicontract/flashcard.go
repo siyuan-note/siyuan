@@ -9,6 +9,11 @@ import (
 	"io"
 )
 
+// FlashcardSourceBlockIDsRequest 查询普通文档中指定块的闪卡标记。
+type FlashcardSourceBlockIDsRequest struct {
+	BlockIDs []string `json:"blockIDs" api:"nonnullable"`
+}
+
 type CreateQuickFlashcardSourcesRequest struct {
 	OperationID     string   `json:"operationID"`
 	BlockIDs        []string `json:"blockIDs"`

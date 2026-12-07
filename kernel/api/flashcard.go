@@ -153,6 +153,14 @@ var getFlashcardMigrationStatus = contractHandler(apicontract.GetFlashcardMigrat
 	return flashcardPayloadResponse[apicontract.FlashcardV2LegacyMigrationStatus](status)
 })
 
+var getFlashcardSourceBlockIDs = contractHandler(apicontract.GetFlashcardSourceBlockIDs, func(c *gin.Context, request apicontract.FlashcardSourceBlockIDsRequest) apicontract.Response[[]string] {
+	ids, err := model.ResolveFlashcardSourceBlockIDs(c.Request.Context(), request.BlockIDs)
+	if err != nil {
+		return apicontract.Failure[[]string](-1, err.Error())
+	}
+	return apicontract.Success(ids)
+})
+
 var previewFlashcardMigration = contractHandler(apicontract.PreviewFlashcardMigration, func(c *gin.Context, input apicontract.EmptyRequest) apicontract.Response[apicontract.FlashcardV2LegacyFlashcardMigrationPreview] {
 	preview, err := model.PreviewLegacyFlashcardMigration(c.Request.Context())
 	if err != nil {

@@ -5,6 +5,7 @@
 package api
 
 import (
+	"bytes"
 	"encoding/json"
 	"math"
 	"net/http"
@@ -108,7 +109,17 @@ func compareFlashcardResponse[Data, Legacy any](t *testing.T, path string, legac
 	if err != nil {
 		t.Fatal(err)
 	}
-	if string(actual) != string(expected) {
+	// JSON 对象的字段顺序不属于契约；保留数字的原始精度和数组顺序。
+	decode := func(payload []byte) any {
+		decoder := json.NewDecoder(bytes.NewReader(payload))
+		decoder.UseNumber()
+		var value any
+		if err := decoder.Decode(&value); err != nil {
+			t.Fatalf("%s response is not JSON: %v", path, err)
+		}
+		return value
+	}
+	if !reflect.DeepEqual(decode(actual), decode(expected)) {
 		t.Fatalf("%s response changed: %s != %s", path, actual, expected)
 	}
 	bundle, err := apicontract.BuildBundle()

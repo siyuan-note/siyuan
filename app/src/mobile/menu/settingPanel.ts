@@ -61,7 +61,7 @@ export const openSettingTab = (app: App, settingTabDef: ISettingTabShell<TSettin
         title: settingTabDef.title,
         icon: "iconLeft",
         hideCloseIcon: true,
-        html: `<div class="config${isMobile() ? " config--mobile" : ""}" data-setting-tab="${settingTabDef.id}"></div>`,
+        html: `<div class="config${isMobile() ? " config--mobile" : ""}" data-setting-tab="${settingTabDef.id}" data-button-focus-visible></div>`,
         bindEvent(modelMainElement: HTMLElement) {
             root = modelMainElement.firstElementChild as HTMLElement;
             if (viewport) {

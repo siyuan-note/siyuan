@@ -53,6 +53,7 @@ const checkClicks = (code: string, mobile: boolean) => {
     const opened: HTMLElement[] = [];
     const navigated: string[] = [];
     const selected: HTMLElement[] = [];
+    const inserted: Array<{row: HTMLElement, above: boolean}> = [];
     let keyboardSelection: {cells: HTMLElement[], focus: {groupID: string, rowID: string, colID: string}};
     let anchorCell: HTMLElement;
     let focusCell: HTMLElement;
@@ -87,7 +88,9 @@ const checkClicks = (code: string, mobile: boolean) => {
         disabled: false, options: {}};
     const menu = document.createElement("div");
     menu.className = "fn__none";
-    window.siyuan = {menus: {menu: {element: menu}}, config: {keymap: {editor: {general: {}}}},
+    window.siyuan = {menus: {menu: {element: menu}}, config: {keymap: {general: {}, editor: {
+        general: {}, table: {insertRowAbove: "insert-above", insertRowBelow: "insert-below"},
+    }}},
         languages: {dragFill: "Drag to fill"}} as any;
     const closestAV = (target: Element) => closest(target, "av");
     class PreviewDialog {
@@ -106,7 +109,7 @@ const checkClicks = (code: string, mobile: boolean) => {
         }
     }
     const dependencies = {
-        Constants: {SIZE_DRAG_THRESHOLD: 5, KEYCODELIST: {32: " "}},
+        Constants: {SIZE_DRAG_THRESHOLD: 5, KEYCODELIST: {32: " ", 45: "Insert"}},
         protyle, isMobile: () => mobile, isOnlyMeta: (event: MouseEvent) => event.ctrlKey || event.metaKey,
         hasClosestByClassName: closest, hasClosestBlock: closestAV, getAVHost: closestAV,
         hasClosestByTag: (target: Element, tag: string) => target?.closest(tag),
@@ -141,7 +144,10 @@ const checkClicks = (code: string, mobile: boolean) => {
             open(keyboardSelection.cells[0]);
             return true;
         },
-        matchHotKey: () => false,
+        matchHotKey: (key: string, event: KeyboardEvent) => event.ctrlKey && event.key === "Insert" &&
+            key === (event.shiftKey ? "insert-above" : "insert-below"),
+        insertSiblingRow: (_protyle: unknown, _block: HTMLElement, row: HTMLElement, above: boolean) =>
+            inserted.push({row, above}),
         focusByRange: (range: Range) => {getSelection().removeAllRanges(); getSelection().addRange(range);},
         getTypeByCellElement: (cell: HTMLElement) => cell.dataset.dtype,
         popTextCell: (_protyle: unknown, cells: HTMLElement[]) => opened.push(...cells),
@@ -317,6 +323,28 @@ const checkClicks = (code: string, mobile: boolean) => {
         check(!preview.isConnected && !preview.querySelector("strong"), `${view}: invalidation immediately removes the preview content`);
         protyle.disabled = false;
         element.setAttribute("contenteditable", "true");
+        clear();
+        getSelection().collapse(start.querySelector("span"), 0);
+        const rowFocus = point(end);
+        keyboardSelection = {cells: [end], focus: rowFocus};
+        const insert = (shiftKey: boolean, repeat = false) => {
+            const event = new KeyboardEvent("keydown", {key: "Insert", keyCode: 45, ctrlKey: true, shiftKey,
+                repeat, bubbles: true, cancelable: true});
+            element.dispatchEvent(event);
+            return event.defaultPrevented;
+        };
+        const before = inserted.length;
+        check(insert(true) && insert(false) && insert(false, true), `${view}: configured insertion shortcuts are consumed`);
+        check(inserted.length === before + 2 && inserted.at(-2).row === row && inserted.at(-2).above &&
+            inserted.at(-1).row === row && !inserted.at(-1).above, `${view}: cell focus determines both insertion anchors`);
+        keyboardSelection = undefined;
+        row.classList.add("av__row--select");
+        check(insert(true) && inserted.at(-1).row === row && inserted.at(-1).above,
+            `${view}: the selected row also anchors the shortcut`);
+        protyle.disabled = true;
+        check(!insert(true) && inserted.length === before + 3, `${view}: read-only shortcuts do not add rows`);
+        protyle.disabled = false;
+        row.classList.remove("av__row--select");
     }
     return "av-cell-click-ok";
 };

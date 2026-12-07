@@ -1,5 +1,5 @@
 import {matchHotKey} from "../../util/hotKey";
-import {deleteRow, insertRows} from "./row";
+import {deleteRow, insertRows, insertSiblingRow} from "./row";
 import {addDragFill, cellScrollIntoView, popTextCell, updateCellsValue} from "./cell";
 import {avContextmenu} from "./action";
 import {hasClosestByClassName} from "../../util/hasClosest";
@@ -20,6 +20,7 @@ import {isMobile} from "../../../util/functions";
 import {getAVVerticalNavigationAction} from "./verticalNavigation";
 import {prepareAVColumnWindow} from "./columnWindow";
 import {openAVRangeInput, selectsNextAVCellOnEnter} from "./continuousInput";
+import {isTableLikeView} from "./viewType";
 
 export const avKeydown = (event: KeyboardEvent, nodeElement: HTMLElement, protyle: IProtyle,
                           leaveVerticalRegion: (direction: "up" | "down") => boolean) => {
@@ -76,6 +77,26 @@ export const avKeydown = (event: KeyboardEvent, nodeElement: HTMLElement, protyl
         return true;
     }
     const cellSelection = getAVCellSelection(nodeElement);
+    const tableKeymap = window.siyuan.config.keymap.editor.table;
+    const insertAbove = matchHotKey(tableKeymap?.insertRowAbove, event);
+    if (!protyle.disabled && (insertAbove || matchHotKey(tableKeymap?.insertRowBelow, event)) &&
+        isTableLikeView(nodeElement.dataset.avType)) {
+        const itemSelection = getAVItemSelection(nodeElement);
+        const focusID = cellSelection?.focus.rowID || itemSelection?.focusID;
+        const groupID = cellSelection?.focus.groupID ?? itemSelection?.focusGroupID ?? "";
+        const row = focusID ? nodeElement.querySelector<HTMLElement>(
+            `.av__body[data-group-id="${groupID}"] .av__row[data-id="${focusID}"]`) :
+            nodeElement.querySelector<HTMLElement>(".av__row--select[data-id], .av__row[data-id]:not(.av__row--header) .av__cell--select")
+                ?.closest<HTMLElement>(".av__row");
+        if (row) {
+            if (!event.repeat) {
+                insertSiblingRow(protyle, nodeElement, row, insertAbove);
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            return true;
+        }
+    }
     const unmodified = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
     const activateCell = event.key === "Enter" || (unmodified && event.key === " ");
     if (activateCell && unmodified && cellSelection?.cells.length > 1 &&

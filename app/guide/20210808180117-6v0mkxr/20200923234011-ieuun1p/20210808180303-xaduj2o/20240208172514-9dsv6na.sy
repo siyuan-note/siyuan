@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261207113000"
+		"updated": "20261207115404"
 	},
 	"Children": [
 		{
@@ -6392,7 +6392,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240818174922-r0eubvc",
-				"updated": "20261204204407"
+				"updated": "20261207115404"
 			},
 			"Children": [
 				{
@@ -6449,6 +6449,38 @@
 				{
 					"Type": "NodeText",
 					"Data": "When editing a single cell in a table or list view, Enter saves a number, URL, email, phone or Select field and selects the same field in the next row of the same group. Press Enter or Space to edit the selected cell. In a Multi-select field, Enter keeps the option picker open for the current cell. The last row does not create another entry. In text and primary-key fields, Enter edits paragraphs and list items, and Shift+Enter inserts a line break. Select multiple cells and press Enter or Space to start entering values within the selection. Entry proceeds from left to right, then to the next selected row, and stops at the end of the selection. A single-column selection proceeds downward. Range entry supports text, number, URL, email, phone, unbound primary keys and Select fields, skipping other fields. For text and primary keys within a range, use Ctrl+Enter (Cmd+Enter on macOS) or the mobile Confirm button to save and continue. On desktop, starting IME composition in a selected text or primary-key cell shows the composing text in an input box. Confirming a candidate opens the cell editor with the confirmed text. A failed save keeps the current input draft open."
+				}
+			]
+		},
+		{
+			"ID": "20261207115404-82e4249",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261207115404-82e4249",
+				"updated": "20261207115404"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", search for “Insert 1 above” and “Insert 1 below” to assign the table shortcuts. In a database table or list view, they insert a row at the same level as the selected row or cell."
 				}
 			]
 		},

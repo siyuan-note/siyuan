@@ -94,9 +94,8 @@ import {hideTooltip} from "../../dialog/tooltip";
 import {appearanceMenu, limitRecentFontStyleRows} from "../toolbar/Font";
 import {setPosition} from "../../util/setPosition";
 import {emitOpenMenu} from "../../plugin/EventBus";
-import {insertAttrViewBlockAnimation} from "../render/av/row";
+import {insertSiblingRow} from "../render/av/row";
 import {getAVSelectedItemPoints} from "../render/av/virtualScroll";
-import {getAVFilteredTipContext, getAVViewID} from "../render/av/filteredTip";
 import {avContextmenu, duplicateCompletely} from "../render/av/action";
 import {genCellValueByElement} from "../render/av/cell";
 import {getPlainText} from "../util/paste";
@@ -505,11 +504,10 @@ export class Gutter {
                 return;
             }
             if (buttonElement.dataset.type === "NodeAttributeViewRowMenu" || buttonElement.dataset.type === "NodeAttributeViewRow") {
-                const rowElement = Array.from(protyle.wysiwyg.element.querySelectorAll(`.av[data-node-id="${buttonElement.dataset.nodeId}"] .av__row[data-id="${buttonElement.dataset.rowId}"]`)).find((item: HTMLElement) => {
-                    if (!isInEmbedBlock(item)) {
-                        return true;
-                    }
-                });
+                const rowElement = Array.from(protyle.wysiwyg.element.querySelectorAll<HTMLElement>(
+                    `.av[data-node-id="${buttonElement.dataset.nodeId}"] .av__row[data-id="${buttonElement.dataset.rowId}"]`
+                )).find(item => !isInEmbedBlock(item) && (item.closest<HTMLElement>(".av__body")?.dataset.groupId || "") ===
+                    (buttonElement.dataset.groupId || ""));
                 if (!rowElement) {
                     hideElements(["gutter"], protyle);
                     return;
@@ -519,45 +517,7 @@ export class Gutter {
                     return;
                 }
                 if (buttonElement.dataset.type === "NodeAttributeViewRow") {
-                    const avID = blockElement.getAttribute("data-av-id");
-                    const srcIDs = [Lute.NewNodeID()];
-                    const previousID = event.altKey ? (rowElement.previousElementSibling.getAttribute("data-id") || "") : buttonElement.dataset.rowId;
-                    const newUpdated = dayjs().format("YYYYMMDDHHmmss");
-                    const groupID = rowElement.parentElement.getAttribute("data-group-id");
-                    transaction(protyle, [{
-                        action: "insertAttrViewBlock",
-                        avID,
-                        previousID,
-                        srcs: [{
-                            itemID: Lute.NewNodeID(),
-                            id: srcIDs[0],
-                            isDetached: true,
-                            content: ""
-                        }],
-                        blockID: id,
-                        groupID,
-                        viewID: getAVViewID(blockElement),
-                        context: getAVFilteredTipContext("target", protyle),
-                    }, {
-                        action: "doUpdateUpdated",
-                        id,
-                        data: newUpdated,
-                    }], [{
-                        action: "removeAttrViewBlock",
-                        srcIDs,
-                        avID,
-                    }, {
-                        action: "doUpdateUpdated",
-                        id,
-                        data: blockElement.getAttribute("updated")
-                    }]);
-                    insertAttrViewBlockAnimation({protyle, blockElement, srcIDs, previousId: previousID, groupID});
-                    if (event.altKey) {
-                        this.element.querySelectorAll("button").forEach(item => {
-                            item.dataset.rowId = srcIDs[0];
-                        });
-                    }
-                    blockElement.setAttribute("updated", newUpdated);
+                    insertSiblingRow(protyle, blockElement, rowElement, event.altKey);
                 } else {
                     if (!protyle.disabled && event.shiftKey) {
                         const primaryCell = rowElement.querySelector<HTMLElement>('[data-dtype="block"]');

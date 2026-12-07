@@ -6368,7 +6368,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deleting a parent promotes its surviving direct children by one level without deleting descendants or bound documents and blocks. Duplicating a parent copies its entire subtree, including collapsed or filtered-out descendants. Copies receive new item identities; a copy of a bound item is unbound and does not duplicate its body. Structural operations support undo and redo."
+					"Data": "Deleting a parent removes all its descendants from the database, including collapsed or filtered-out entries. Bound documents and blocks are kept. To keep a child entry in the database, move it out of the parent before deleting the parent. Duplicating a parent copies its entire subtree, including collapsed or filtered-out descendants. Copies receive new item identities; a copy of a bound item is unbound and does not duplicate its body. Structural operations support undo and redo."
 				}
 			]
 		},

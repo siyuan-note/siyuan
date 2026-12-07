@@ -34,6 +34,7 @@ for (const binding of ["omitted", "bound", "detached"]) {
             }],
             Lute: {NewNodeID: () => "restored-item"},
             dayjs: () => ({format: () => "20260916100000"}),
+            getAVData: (): undefined => undefined,
             transaction: (_protyle: any, doOperations: any[], undoOperations: any[]) => {
                 operations = JSON.parse(JSON.stringify(doOperations));
                 inverse = JSON.parse(JSON.stringify(undoOperations));
@@ -51,6 +52,7 @@ for (const binding of ["omitted", "bound", "detached"]) {
         assert.equal(restore.groupID, "group");
         assert.equal(restore.srcs[0].itemID, "original-item");
         assert.deepEqual(operations[0].srcIDs, ["original-item"]);
+        assert.deepEqual(operations[0].context, {cascadeSubItems: true});
         assert.equal(operations[0].blockID, "database-block");
     });
 }

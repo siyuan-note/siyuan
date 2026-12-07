@@ -111,7 +111,7 @@
     "vditor": "4.0.2-alpha.13",
     "webpack": "^5.113.0",
     "webpack-bundle-analyzer": "^5.4.3",
-    "webpack-cli": "^7.2.3"
+    "webpack-cli": "^7.3.1"
   },
   "dependencies": {
     "@electron/remote": "^2.1.4",

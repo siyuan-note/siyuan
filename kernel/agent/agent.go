@@ -1962,6 +1962,12 @@ func needsLocalSnapshot(toolName, action string) bool {
 	}
 }
 
+const (
+	questionCancelled  = "Question cancelled."
+	questionTimedOut   = "No answer received (timed out)."
+	questionUnanswered = "User provided no answer."
+)
+
 func handleQuestion(ctx context.Context, args map[string]any, roundID string, ch chan<- AgentEvent, timeout time.Duration) string {
 	questionID := ast.NewNodeID()
 	answer, status := waitForQuestion(ctx, args, questionID, roundID, ch, timeout, nil)
@@ -1995,13 +2001,13 @@ func waitForQuestion(ctx context.Context, args map[string]any, questionID, round
 		if acceptedAnswer, accepted := finishQuestionWait(questionID, ch2); accepted {
 			answer = acceptedAnswer
 		} else {
-			return QuestionAnswer{}, "Question cancelled."
+			return QuestionAnswer{}, questionCancelled
 		}
 	case <-optionalAgentDeadline(timeout):
 		if acceptedAnswer, accepted := finishQuestionWait(questionID, ch2); accepted {
 			answer = acceptedAnswer
 		} else {
-			return QuestionAnswer{}, "No answer received (timed out)."
+			return QuestionAnswer{}, questionTimedOut
 		}
 	}
 
@@ -2011,7 +2017,7 @@ func waitForQuestion(ctx context.Context, args map[string]any, questionID, round
 	questionChannelsMu.Unlock()
 
 	if len(answer.Answers) == 0 {
-		return answer, "User provided no answer."
+		return answer, questionUnanswered
 	}
 
 	return answer, ""

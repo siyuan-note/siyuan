@@ -12,6 +12,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"sync"
 	"time"
@@ -87,7 +88,8 @@ func ReadBuiltinAIHistory(id string) (BuiltinAIHistory, error) {
 			result.BlockIDs = append(result.BlockIDs, ctx.VisibleBlockIDs...)
 		}
 		for _, call := range entry.ToolCalls {
-			if call.Result != "" && call.SourceNotebookIDs == nil && hasEncryptedNotebooks && !isLegacySystemTimeResult(call) {
+			if call.Result != "" && call.SourceNotebookIDs == nil && hasEncryptedNotebooks &&
+				!isLegacySystemTimeResult(call) && !isLegacyQuestionResult(call, entry.RoundID, checkpoint.Entries) {
 				return result, errUnverifiedAgentToolHistory
 			}
 			if call.SourceNotebookIDs != nil {
@@ -118,6 +120,50 @@ func isLegacySystemTimeResult(call AgentToolCall) bool {
 	stamp := strings.TrimSuffix(strings.TrimPrefix(call.Result, "[tool_output]\n"), "\n[/tool_output]")
 	value, err := time.Parse(time.RFC3339, stamp)
 	return err == nil && value.Format(time.RFC3339) == stamp && call.Result == wrapToolOutput(stamp)
+}
+
+// 旧版会话可能没有提问工具的来源字段。只接纳内核固定的结束状态，或同轮提问记录中原样提交的回答。
+func isLegacyQuestionResult(call AgentToolCall, roundID string, entries []SessionEntry) bool {
+	if call.Name != "question" || call.State != "finished" || roundID == "" || len(call.Attachments) != 0 ||
+		len(call.Arguments) != 1 {
+		return false
+	}
+	questions, ok := call.Arguments["questions"].([]any)
+	if !ok || len(questions) == 0 {
+		return false
+	}
+	for _, question := range questions {
+		item, _ := question.(map[string]any)
+		if prompt, _ := item["question"].(string); strings.TrimSpace(prompt) == "" {
+			return false
+		}
+	}
+	if call.ArgumentsJSON != "" {
+		args, err := parseToolArgs(call.ArgumentsJSON)
+		if err != nil || !reflect.DeepEqual(args, call.Arguments) {
+			return false
+		}
+	}
+	switch call.Result {
+	case wrapToolOutput(questionCancelled), wrapToolOutput(questionTimedOut), wrapToolOutput(questionUnanswered):
+		return true
+	}
+	args, err := json.Marshal(questions)
+	if err != nil {
+		return false
+	}
+	for _, entry := range entries {
+		if entry.Type != "question" || entry.RoundID != roundID || entry.QuestionID == "" ||
+			entry.Status != "submitted" || len(entry.Answers) == 0 ||
+			call.Result != wrapToolOutput(strings.Join(entry.Answers, ", ")) {
+			continue
+		}
+		rawQuestions, err := json.Marshal(entry.Questions)
+		if err == nil && bytes.Equal(rawQuestions, args) {
+			return true
+		}
+	}
+	return false
 }
 
 // BindImages 记录本次请求的图片指纹，发送时核对图片有没有被替换。

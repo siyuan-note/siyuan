@@ -181,3 +181,26 @@ func TestUpgradeBlockFlashcardModePreservesCardIdentityAndReviewState(t *testing
 		t.Fatalf("block flashcard upgrade was not idempotent: upgraded=%v err=%v", upgraded, err)
 	}
 }
+
+func TestExportableQuickCardsIncludesDecklessAndExcludesDeletedSources(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	now := int64(1786431600000)
+	setupLegacyCompatibilityBuiltins(t, ctx, store, now)
+	ids := []string{"block-export", "block-deleted", "block-outside"}
+	if _, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "archive-test-create", BlockIDs: ids, CreatedAt: now + 1}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.ToggleQuickSources(ctx, QuickSourceRequest{OperationID: "archive-test-delete", BlockIDs: ids[1:2], CreatedAt: now + 2}); err != nil {
+		t.Fatal(err)
+	}
+	oldCards, err := store.Projection().LegacyQuickCards(ctx, "")
+	if err != nil || len(oldCards) != 0 {
+		t.Fatalf("deckless cards should not enter the legacy API: %v, %v", oldCards, err)
+	}
+	cards, err := store.Projection().ExportableQuickCardBlockIDs(ctx, ids[:2])
+	if err != nil || len(cards) != 1 || cards[0] != ids[0] {
+		t.Fatalf("expected one active deckless card for archiving: %v, %v", cards, err)
+	}
+}

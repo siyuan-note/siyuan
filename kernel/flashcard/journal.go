@@ -378,9 +378,11 @@ func (journal *Journal) loadSegments() (err error) {
 		timing = &journalScanTiming{}
 		defer timing.log()
 	}
+	stopScan := StartStartupPhase("journal_segment_scan")
 	writersDir := filepath.Join(journal.root, "writers")
 	writersInfo, err := os.Lstat(writersDir)
 	if os.IsNotExist(err) {
+		stopScan()
 		journal.segmentReads = nil
 		return nil
 	}
@@ -466,6 +468,7 @@ func (journal *Journal) loadSegments() (err error) {
 			}
 		}
 	}
+	stopScan()
 	if len(journal.rawBatches) == previousCount {
 		return nil
 	}
@@ -496,18 +499,25 @@ func (journal *Journal) loadBatch(batch OperationBatch) error {
 }
 
 func (journal *Journal) buildReplayBatches() error {
+	defer StartStartupPhase("journal_build_replay")()
 	batches := slices.Clone(journal.rawBatches)
 	prepared := map[legacyMigrationVariant]legacyMigrationReplay{}
+	stop := StartStartupPhase("journal_replay_legacy_prepare")
 	for index := range batches {
 		variant, replay, err := replayLegacyPreparation(&batches[index])
 		if err != nil {
+			stop()
 			return err
 		}
 		if replay.digest != "" {
 			prepared[variant] = replay
 		}
 	}
-	if err := replayLegacyMigrationCollisions(batches, prepared); err != nil {
+	stop()
+	stop = StartStartupPhase("journal_replay_legacy_collisions")
+	err := replayLegacyMigrationCollisions(batches, prepared)
+	stop()
+	if err != nil {
 		return err
 	}
 	operations := make(map[string]operationEntry, len(batches))
@@ -680,9 +690,21 @@ func validateBatchFields(batch *OperationBatch) (map[string]any, error) {
 	if checksumBytes(changes) != batch.OperationDigest {
 		return nil, errors.New("operation digest does not match changes")
 	}
-	fields := map[string]any{
+	fields := batchChecksumFields(batch, changes)
+	encoded, err := json.Marshal(fields)
+	if err != nil {
+		return nil, err
+	}
+	if err = validateEncodedChecksum(batch.Checksum, encoded); err != nil {
+		return nil, err
+	}
+	return fields, nil
+}
+
+func batchChecksumFields(batch *OperationBatch, changes json.RawMessage) map[string]any {
+	return map[string]any{
 		"batchID":         batch.BatchID,
-		"changes":         json.RawMessage(changes),
+		"changes":         changes,
 		"checksum":        "",
 		"deviceID":        batch.DeviceID,
 		"formatVersion":   batch.FormatVersion,
@@ -692,14 +714,6 @@ func validateBatchFields(batch *OperationBatch) (map[string]any, error) {
 		"sequence":        batch.Sequence,
 		"writerID":        batch.WriterID,
 	}
-	encoded, err := json.Marshal(fields)
-	if err != nil {
-		return nil, err
-	}
-	if err = validateEncodedChecksum(batch.Checksum, encoded); err != nil {
-		return nil, err
-	}
-	return fields, nil
 }
 
 func normalizeChanges(changes []Change) ([]Change, error) {

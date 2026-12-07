@@ -29,6 +29,13 @@ func TestValidateLegacyJournalChecksums(t *testing.T) {
 	if err = sealBatch(&batch); err != nil {
 		t.Fatal(err)
 	}
+	replayed := batch
+	if err = setLegacyReplayChanges(&replayed, batch.Changes); err != nil {
+		t.Fatal(err)
+	}
+	if replayed.OperationDigest != batch.OperationDigest || replayed.Checksum != batch.Checksum {
+		t.Fatal("replay changed the canonical batch checksums")
+	}
 	segment := Segment{
 		FormatVersion: FormatVersion, SegmentID: NewID(), WriterID: testWriterA, StartSequence: 1, EndSequence: 1,
 		Sealed: true, Batches: []OperationBatch{batch},

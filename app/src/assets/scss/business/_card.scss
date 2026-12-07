@@ -2474,9 +2474,24 @@
 
 .card__manage-drawer-header {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.card__manage-drawer-scroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+
+  > [data-card-source-preview-body] {
+    --b3-font-size-editor: var(--b3-font-size);
+
+    font-size: var(--b3-font-size-editor);
+    margin-block-start: 8px;
+    padding-inline: 0;
+  }
 }
 
 .card__manage-drawer-face {
@@ -2514,10 +2529,9 @@
 }
 
 .card__manage-drawer-actions {
-  position: sticky;
+  flex-shrink: 0;
   flex-wrap: nowrap;
   overflow-x: auto;
-  inset-block-end: 0;
   padding-block-start: 8px;
   background: var(--flashcard-management-surface, var(--b3-theme-background));
 }
@@ -2608,12 +2622,12 @@
 }
 
 .card__v2-management-source-preview {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   flex: 0 0 36%;
   min-width: 0;
   gap: 8px;
-  overflow: auto;
+  min-block-size: 0;
   margin-inline-start: 8px;
   padding-inline-start: 10px;
   border-inline-start: 1px solid var(--b3-border-color);

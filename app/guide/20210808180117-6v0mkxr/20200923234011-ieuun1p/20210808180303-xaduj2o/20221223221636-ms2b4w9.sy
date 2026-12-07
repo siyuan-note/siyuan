@@ -2733,7 +2733,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". In the desktop list, right-click a selected card to open the batch menu if several cards are selected. Right-click an unselected card to select it and open its menu. The batch actions skip cards with known conflicts. Check the affected count before resetting or removing cards."
+					"Data": ". In the desktop list, right-click a selected card to open the batch menu if several cards are selected. Right-click an unselected card to select it and open its menu. The batch actions skip cards with known conflicts. Check the affected count before resetting or removing cards. Hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and click another loaded card to select the range between the two cards."
 				}
 			]
 		},
@@ -2865,7 +2874,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to see the session’s cards. If the answer was still hidden, the management view opens with answers hidden."
+					"Data": " to see the session’s cards. If the answer was still hidden, the management view opens with answers hidden. For a card made from a document block, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "E"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to edit the original in place."
 				}
 			]
 		},

@@ -388,7 +388,8 @@ func (store *Store) leechTagChanges(ctx context.Context, operationID, cardID str
 
 func (store *Store) reviewSessionCard(ctx context.Context, request ReviewRequest,
 	state ReviewState) (Change, SessionCard, error) {
-	if err := store.requireActiveSession(ctx, request.SessionID, request.ReviewSetID, request.ReviewMode); err != nil {
+	session, err := store.requireActiveSession(ctx, request.SessionID, request.ReviewSetID, request.ReviewMode)
+	if err != nil {
 		return Change{}, SessionCard{}, err
 	}
 	entityID := DeterministicID("session-card", request.SessionID, request.CardID)
@@ -423,6 +424,13 @@ func (store *Store) reviewSessionCard(ctx context.Context, request ReviewRequest
 	if sessionCard.Status != "queued" && sessionCard.Status != "shown" && !repeating {
 		return Change{}, SessionCard{}, fmt.Errorf("flashcard session card cannot be reviewed from status [%s]",
 			sessionCard.Status)
+	}
+	eligible, err := store.projection.eligibleCardsForSession(ctx, session, []string{request.CardID}, request.ReviewedAt)
+	if err != nil {
+		return Change{}, SessionCard{}, err
+	}
+	if _, available := eligible[request.CardID]; !available {
+		return Change{}, SessionCard{}, errors.New("flashcard is no longer eligible for this study session")
 	}
 	if request.ReviewMode == "normal" && !repeating && sessionCard.StateRevisionID != "" &&
 		sessionCard.StateRevisionID != state.StateRevisionID {

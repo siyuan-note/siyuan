@@ -77,7 +77,7 @@ import {
     type IFlashcardV2PluginRenderResult,
     snapshotFlashcardV2AnswerResult
 } from "./flashcardV2Plugin";
-import type {IFlashcardQueryAST, IFlashcardQueryExpression} from "./flashcardV2Query";
+import type {IFlashcardQueryAST} from "./flashcardV2Query";
 import {openFlashcardV2ReviewConfig} from "./flashcardV2ReviewConfig";
 import {flashcardV2ReinforcementAvailability} from "./flashcardV2ReinforceScope";
 import {
@@ -1543,13 +1543,6 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
     const sessionID = transfer?.sessionID || resume?.sessionID || genUUID();
     const resumeReservation = resume && trackOpenFlashcardV2Review(sessionID);
     const now = Date.now();
-    const reviewQueue = (queue: IFlashcardV2SessionQueueCard[], checkedAt: number) => resume ? queue.map(item => {
-        const suspended = item.reviewState.suspended && !options.includeSuspended;
-        const buried = (item.reviewState.buriedUntil || 0) > checkedAt && !options.includeBuried;
-        if (!suspended && !buried) { return item; }
-        if (item.sessionCard.status === "reviewed") { return {...item, repeatDue: undefined}; }
-        return {...item, sessionCard: {...item.sessionCard, status: "skipped" as const}};
-    }) : queue;
     let sessionStarted = false;
     const onSessionReady = (response?: {data: {session: {reinforcementTotal?: number}, sessionCards: unknown[], presetDailyLimited?: boolean}}) => {
         const total = response?.data?.session?.reinforcementTotal;
@@ -2103,7 +2096,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                         return;
                     }
                     refreshed = true;
-                    refreshFlashcardV2Queue(queue, reviewQueue(response.data.cards as IFlashcardV2SessionQueueCard[], queueNow));
+                    refreshFlashcardV2Queue(queue, response.data.cards as IFlashcardV2SessionQueueCard[]);
                     notifyDailyLimit();
                     requestPending = false;
                     updateUndoButton();
@@ -2189,7 +2182,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     if (sessionFinished || index !== reviewedIndex) {
                         return;
                     }
-                    const refreshed = reviewQueue(response.data.cards as IFlashcardV2SessionQueueCard[], queueNow);
+                    const refreshed = response.data.cards as IFlashcardV2SessionQueueCard[];
                     const current = refreshed.find((item) => item.card.id === before.card.id);
                     if (!current || current.sessionCard.status !== before.sessionCard.status ||
                         current.sessionCard.practiceAttempt !== before.sessionCard.practiceAttempt ||
@@ -2613,6 +2606,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
             };
             const syncAfterManagement = async () => {
                 if (!managementVisited || closeManagementActivity || !canUseReviewActions() || reviewDisposed) { return; }
+                managementVisited = false;
                 requestPending = true;
                 updateUndoButton();
                 const checkedAt = Date.now();
@@ -2624,41 +2618,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                         sessionID, now: checkedAt, ...flashcardV2ReviewDay(checkedAt),
                     }, undefined, true, managementLifecycle.signal);
                     if (response.code !== 0 || reviewDisposed) { return; }
-                    const freshQueue = response.data.cards as IFlashcardV2SessionQueueCard[];
-                    let scoped: Set<string> | undefined;
-                    const reviewSetIDs = options.reviewSetIDs || (reviewSetID ? [reviewSetID] : []);
-                    if (options.query || reviewSetIDs.length || reinforcement && !options.includePaused) {
-                        const children: IFlashcardQueryExpression[] = [{
-                            operator: "predicate", field: "cardID", comparator: "in", value: freshQueue.map(item => item.card.id),
-                        }];
-                        if (options.query) { children.push(options.query.root); }
-                        const query: IFlashcardQueryAST = {version: 1, root: {operator: "and", children}};
-                        const queryOptions = {now: checkedAt, includePaused: options.includePaused,
-                            includeSuspended: true, includeBuried: true};
-                        scoped = new Set();
-                        if (freshQueue.length && reviewSetIDs.length) {
-                            for (const setID of reviewSetIDs) {
-                                const preview = await fetchSyncPost("/api/flashcard/previewReviewSet", {
-                                    reviewSetID: setID, query, options: queryOptions,
-                                }, undefined, true, managementLifecycle.signal);
-                                if (preview.code !== 0 || reviewDisposed) { return; }
-                                preview.data.cardIDs?.forEach(id => scoped.add(id));
-                            }
-                        } else if (freshQueue.length) {
-                            const filtered = await fetchSyncPost("/api/flashcard/queryCards", {query, options: queryOptions},
-                                undefined, true, managementLifecycle.signal);
-                            if (filtered.code !== 0 || reviewDisposed) { return; }
-                            filtered.data.cards.forEach(({card}) => scoped.add(card.id));
-                        }
-                    }
-                    const refreshed = freshQueue.map(item => {
-                        const unavailable = item.card.generationStatus !== "active" || item.card.editLater ||
-                            item.reviewState.suspended && !options.includeSuspended ||
-                            item.reviewState.buriedUntil > checkedAt && !options.includeBuried ||
-                            scoped && !scoped.has(item.card.id);
-                        return unavailable ? {...item, repeatDue: undefined,
-                            sessionCard: {...item.sessionCard, status: "skipped" as const}} : item;
-                    });
+                    const refreshed = response.data.cards as IFlashcardV2SessionQueueCard[];
                     const freshByID = new Map(refreshed.map(item => [item.card.id, item]));
                     const changed = queue.filter(item => {
                         const fresh = freshByID.get(item.card.id);
@@ -2669,7 +2629,6 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     refreshFlashcardV2Queue(queue, refreshed);
                     invalidateUndo(changed);
                     notifyDailyLimit();
-                    managementVisited = false;
                     requestPending = false;
                     if (queue[index]?.sessionCard.status === "skipped" ||
                         current.repeatDue && !queue[index].repeatDue) {
@@ -3397,7 +3356,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
         }, (response) => {
             queueLoaded = true;
             const queue = response.data.cards as IFlashcardV2SessionQueueCard[];
-            renderQueue(resume ? reviewQueue(queue, queueNow) : queue.filter(item => item.card.generationStatus === "active" &&
+            renderQueue(resume ? queue : queue.filter(item => item.card.generationStatus === "active" &&
                 (item.sessionCard.status === "queued" || item.sessionCard.status === "shown")));
         }).then(() => {
             if (!queueLoaded) {

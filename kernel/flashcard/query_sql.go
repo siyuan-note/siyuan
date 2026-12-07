@@ -17,6 +17,11 @@ import (
 
 const maxCardSearchLimit = 1000000
 
+var (
+	errReviewSetNotFound = errors.New("flashcard review set was not found")
+	errReviewSetConflict = errors.New("flashcard review set has an unresolved conflict")
+)
+
 // CardSearchOptions 控制管理查询是否包含不可复习状态。
 type CardSearchOptions struct {
 	// 学习入口排除待编辑卡片；管理查询仍能查看和修复这些卡片。
@@ -33,6 +38,8 @@ type CardSearchOptions struct {
 	SortDescending   bool   `json:"sortDescending,omitempty"`
 	Limit            int    `json:"limit"`
 	Offset           int    `json:"offset"`
+	// 会话刷新只重新校验已进入该会话的卡片。
+	studyCardIDsJSON string
 }
 
 // CardSearchResult 返回卡片、共享复习状态和当前卡源配置。
@@ -258,6 +265,10 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 	}
 	where := []string{"(" + compiled.sql + ")"}
 	args := append([]any(nil), compiled.args...)
+	if options.studyCardIDsJSON != "" {
+		where = append(where, "c.id IN (SELECT value FROM json_each(?))")
+		args = append(args, options.studyCardIDsJSON)
+	}
 	if options.ForStudy {
 		where = append(where, "json_extract(ce.payload, '$.editLater') IS NULL")
 	}
@@ -518,7 +529,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		return ReviewSetCardPage{}, err
 	}
 	if !found || revision.Deleted {
-		return ReviewSetCardPage{}, errors.New("flashcard review set was not found")
+		return ReviewSetCardPage{}, errReviewSetNotFound
 	}
 	if !options.IncludeConflicts {
 		conflicted, conflictErr := projection.entityHasUnresolvedConflict(ctx, EntityReviewSet, reviewSetID)
@@ -526,7 +537,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 			return ReviewSetCardPage{}, conflictErr
 		}
 		if conflicted {
-			return ReviewSetCardPage{}, errors.New("flashcard review set has an unresolved conflict")
+			return ReviewSetCardPage{}, errReviewSetConflict
 		}
 	}
 	var reviewSet ReviewSet
@@ -567,11 +578,16 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 			selected[result.Card.ID] = struct{}{}
 		}
 	}
-	rows, err := projection.db.QueryContext(ctx, `SELECT membership.card_id, membership.mode,
+	membershipSQL := `SELECT membership.card_id, membership.mode,
 		EXISTS(SELECT 1 FROM entity_conflicts conflict WHERE conflict.entity_type = ?
 			AND conflict.entity_id = membership.id AND conflict.resolved = 0)
-		FROM review_set_memberships membership WHERE membership.review_set_id = ?
-		ORDER BY membership.card_id`, EntityReviewSetMembership, reviewSetID)
+		FROM review_set_memberships membership WHERE membership.review_set_id = ?`
+	membershipArgs := []any{EntityReviewSetMembership, reviewSetID}
+	if options.studyCardIDsJSON != "" {
+		membershipSQL += " AND membership.card_id IN (SELECT value FROM json_each(?))"
+		membershipArgs = append(membershipArgs, options.studyCardIDsJSON)
+	}
+	rows, err := projection.db.QueryContext(ctx, membershipSQL+" ORDER BY membership.card_id", membershipArgs...)
 	if err != nil {
 		return ReviewSetCardPage{}, fmt.Errorf("query review set memberships: %w", err)
 	}

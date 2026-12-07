@@ -32,6 +32,7 @@ export class FlashcardV2ManagementView {
     private closed = false;
     private listener: AbortController;
     public readonly selected = new Set<string>();
+    private selectionAnchor?: string;
     private scrollTop = 0;
     private scrollLeft = 0;
     private scrollAnchor: IFlashcardManagementScroll["anchor"];
@@ -89,17 +90,34 @@ export class FlashcardV2ManagementView {
         this.scrollLeft = preserve ? list.scrollLeft : 0;
         if (!preserve) {
             this.selected.clear();
+            this.resetSelectionAnchor();
             this.focusID = "";
         }
     }
 
     public reconcile(ids: string[]) {
         const visible = new Set(ids);
+        if (!visible.has(this.selectionAnchor)) { this.resetSelectionAnchor(); }
         this.selected.forEach(id => {
             if (!visible.has(id)) {
                 this.selected.delete(id);
             }
         });
+    }
+
+    public resetSelectionAnchor() {
+        this.selectionAnchor = undefined;
+    }
+
+    public selectCard(id: string, checked: boolean, order: string[]) {
+        const anchor = this.selected.size ? order.indexOf(this.selectionAnchor) : -1;
+        const end = order.indexOf(id);
+        const ids = anchor >= 0 && end >= 0 ? order.slice(Math.min(anchor, end), Math.max(anchor, end) + 1) : [id];
+        if (anchor < 0 || end < 0) { this.selectionAnchor = id; }
+        for (const cardID of ids) {
+            if (checked) { this.selected.add(cardID); }
+            else { this.selected.delete(cardID); }
+        }
     }
 
     private getFocusKey(element: HTMLElement) {

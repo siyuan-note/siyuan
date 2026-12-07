@@ -31,6 +31,7 @@ import {FlashcardV2DraftPreview} from "./flashcardV2DraftPreview";
 import {flashcardImageBlockWritable, loadFlashcardImageGroupCards, openFlashcardImageReplacement, saveFlashcardImageGroupSuspensions, saveFlashcardImageSource} from "./flashcardV2ImageEdit";
 import {FlashcardV2TagSave} from "./flashcardV2TagSave";
 import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
+import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
 import {notifyFlashcardReviewManagementChange} from "./flashcardV2ManagementWindow";
 import {markFlashcardV2SourceBlock} from "./flashcardV2Badge";
 import {readFlashcardV2RenderModel} from "./flashcardV2Render";
@@ -166,6 +167,7 @@ interface IFlashcardSearchResult {
     reviewState: {
         state: string;
         due: number;
+        lastReview?: number;
         reps: number;
         lapses: number;
         difficulty?: number;
@@ -579,20 +581,19 @@ const managementStateShortcuts = (filters: IFlashcardManagementFilters) => {
         ["editLater", "true", lang.flashcardPendingEdits],
         ["buried", "true", lang.flashcardStateBuried],
         ["suspended", "true", lang.flashcardStateSuspended],
+        ["today", "due", lang.flashcardDueToday],
+        ["today", "reviewed", lang.flashcardStatisticsTodayReviewed],
     ] as const;
     const activeFilters = managementStateFilters.filter(key => !!filters[key]);
     return buttons.map(([key, value, label]) => {
         const active = key ? filters[key] === value : activeFilters.length === 0 && !filters.today;
-        const countKey = "status:" + (key === "reviewState" ? value : key || "all");
+        const countKey = "status:" + (key === "today" || key === "reviewState" ? value : key || "all");
         return `<button type="button" data-type="stateShortcut" data-filter-key="${key}" data-filter-value="${value}"
  class="b3-button b3-button--text" aria-pressed="${active}" title="${escapeAttr(label)}"><span>${escapeHtml(label)}</span><small data-sidebar-count="${countKey}"></small></button>`;
-    }).join("") + ([
-        ["due", lang.flashcardDueToday], ["reviewed", lang.flashcardStatisticsTodayReviewed],
-    ] as const).map(([value, label]) => `<button type="button" data-type="todayShortcut" data-filter-value="${value}"
- class="b3-button b3-button--text" aria-pressed="${filters.today === value}" title="${escapeAttr(label)}"><span>${escapeHtml(label)}</span></button>`).join("");
+    }).join("");
 };
 
-const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = false): IFlashcardQueryAST | undefined => {
+const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = false, now = Date.now()): IFlashcardQueryAST | undefined => {
     const predicates: IFlashcardQueryExpression[] = [];
     if (filters.context) {
         predicates.push(filters.context);
@@ -676,15 +677,12 @@ const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = f
         add("presetID", "equal", filters.presetID);
     }
     if (filters.today) {
-        const start = new Date();
-        start.setHours(0, 0, 0, 0);
-        const end = new Date(start);
-        end.setDate(end.getDate() + 1);
+        const {reviewDayStart, reviewDayEnd} = flashcardV2ReviewDay(now);
         if (filters.today === "reviewed") {
-            add("lastReview", "greaterOrEqual", start.getTime());
-            add("lastReview", "less", end.getTime());
+            add("lastReview", "greaterOrEqual", reviewDayStart);
+            add("lastReview", "less", reviewDayEnd);
         } else {
-            add("due", "less", end.getTime());
+            add("due", "less", reviewDayEnd);
             add("suspended", "equal", false);
             add("buried", "equal", false);
             add("editLater", "equal", false);
@@ -2411,7 +2409,7 @@ export const openFlashcardReviewManagement = (context: IFlashcardReviewManagemen
     openFlashcardV2ReviewSetCards("", window.siyuan.languages.flashcardManageCards, 0, scope, undefined, false, {
         view, scope, mount, reviewContext: context, showAnswer: context.hideAnswers ? false : undefined,
         scopeSwitch: context.queue ? undefined : {label: "flashcardIncludeRelatedCards", expanded: false, narrow, wide},
-    });
+    }, false);
 };
 
 const openFlashcardManagement = (reviewSetID: string, name: string, filterKey: string,
@@ -2509,8 +2507,8 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
     }
     const now = Date.now();
     const lang = window.siyuan.languages;
-    const managementQuery = flashcardManagementQuery(filters);
-    const listQuery = flashcardManagementQuery(filters, true);
+    const managementQuery = flashcardManagementQuery(filters, false, now);
+    const listQuery = flashcardManagementQuery(filters, true, now);
     const sort = grouped ? undefined : owner.sort;
     const policyScope = owner.scopeSwitch?.documentID ? {type: "document" as const, id: owner.scopeSwitch.documentID} :
         filters.rootIDs?.length === 1 ?
@@ -2725,8 +2723,9 @@ ${escapeHtml(lang.more)}</button></li></ul>
 <aside data-card-source-preview class="card__v2-management-source-preview fn__none" aria-label="${escapeAttr(window.siyuan.languages.flashcardSourcePreview)}">
 <div class="card__manage-drawer-header"><span>${window.siyuan.languages.flashcardSourcePreview}</span>
 <button type="button" data-type="closeSourcePreview" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.close)}"><svg aria-hidden="true"><use xlink:href="#iconClose"></use></svg></button></div>
+<div class="card__manage-drawer-scroll">
 <div data-card-source-preview-details class="card__manage-drawer-details"></div>
-<div data-card-source-preview-body class="protyle-wysiwyg" data-readonly="true" contenteditable="false"></div>
+<div data-card-source-preview-body class="protyle-wysiwyg" data-readonly="true" contenteditable="false"></div></div>
 <div class="card__manage-drawer-actions">
 <button type="button" data-type="drawerOriginal" class="b3-button b3-button--outline">${escapeHtml(lang.openBy)}</button>
 <button type="button" data-type="drawerSuspend" class="b3-button b3-button--outline"></button>
@@ -2924,12 +2923,10 @@ ${escapeHtml(lang.more)}</button></li></ul>
             };
             list.querySelectorAll<HTMLElement>("[data-card-front]").forEach(updatePreviewLabel);
             const visibleCards = new Map(cards.map(card => [card.card.id, card]));
-            if (owner.reviewContext) {
-                const current = list.querySelector<HTMLElement>(`.card__v2-managed-card[data-id="${CSS.escape(owner.reviewContext.cardID)}"]`);
-                current?.setAttribute("data-review-current", "");
-                current?.setAttribute("aria-current", "true");
-                if (current && !preserve) { current.scrollIntoView({block: "nearest"}); }
-            }
+            const currentID = owner.reviewContext?.cardID;
+            const current = currentID ? list.querySelector<HTMLElement>(`.card__v2-managed-card[data-id="${CSS.escape(currentID)}"]`) : undefined;
+            current?.setAttribute("data-review-current", "");
+            current?.setAttribute("aria-current", "true");
             const observer = new IntersectionObserver(entries => {
                 const visible = entries.flatMap(entry => {
                     if (!entry.isIntersecting) { return []; }
@@ -3397,11 +3394,6 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         addElementAction("flashcardV2Preset", "preset", "iconSettings");
                         addAction("flashcardV2Priority", lang.flashcardPriority, "priority", "iconUp");
                         addElementAction("flashcardV2Tags", "tags", "iconTag");
-                        menu.addItem({label: lang.flashcardFlag, icon: "iconFlag",
-                            submenu: flashcardV2FlagMenuItems(card.card.flag, flagDefinitions, flag => {
-                                fetchPost("/api/flashcard/manageCards", {operationID: genUUID(), cardIDs: [card.card.id],
-                                    action: "setFlag", flag, changedAt: Date.now()}, reloadPage);
-                            })});
                         const suspended = card.reviewState.suspended;
                         addAction("flashcardV2Suspend", suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend,
                             "suspend", suspended ? "iconPlay" : "iconPause", suspended ? undefined : lang.flashcardReviewSuspendTip);
@@ -3520,6 +3512,15 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             dialog.element.addEventListener("click", (event) => {
                 const target = (event.target as HTMLElement).closest("[data-type]") as HTMLElement;
                 const item = (event.target as HTMLElement).closest(".b3-list-item") as HTMLElement;
+                const checkbox = target?.dataset.type === "selectCard" ? target as HTMLInputElement : undefined;
+                if (item?.matches(".card__v2-managed-card") && list.contains(item) &&
+                    (checkbox || event.shiftKey && (!item.contains(target) || target.dataset.type === "preview"))) {
+                    const range = event.shiftKey
+                        ? [...list.querySelectorAll<HTMLElement>(".card__v2-managed-card")].map(row => row.dataset.id) : [];
+                    owner.view.selectCard(item.dataset.id, checkbox?.checked ?? true, range);
+                    refreshSelection();
+                    return;
+                }
                 if (!target) {
                     if (item?.dataset.id && list.contains(item)) {
                         item.querySelector<HTMLButtonElement>("[data-type=preview]")?.click();
@@ -3656,7 +3657,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     }
                     return;
                 }
-                if (type === "stateShortcut") {
+                if (type === "stateShortcut" && target.dataset.filterKey !== "today") {
                     const nextFilters = {...filters};
                     if (!target.dataset.filterKey) { delete nextFilters.today; }
                     for (const key of managementStateFilters) {
@@ -3670,7 +3671,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     changeFilters(nextFilters);
                     return;
                 }
-                if (type === "todayShortcut") {
+                if (type === "stateShortcut" && target.dataset.filterKey === "today") {
                     const value = target.dataset.filterValue === "due" ? "due" : "reviewed";
                     const nextFilters: IFlashcardManagementFilters = {...filters, today: filters.today === value ? undefined : value};
                     if (value === "due" && nextFilters.today) {
@@ -3802,6 +3803,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (type === "selectPage") {
+                    owner.view.resetSelectionAnchor();
                     const checked = (target as HTMLInputElement).checked;
                     if (!checked && owner.crossPageCards) {
                         owner.crossPageCards = undefined;
@@ -3867,15 +3869,6 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 if (type === "more") {
                     openCardMenu(target, item);
-                    return;
-                }
-                if (type === "selectCard") {
-                    if ((target as HTMLInputElement).checked) {
-                        selectedCardIDs.add(item.dataset.id);
-                    } else {
-                        selectedCardIDs.delete(item.dataset.id);
-                    }
-                    refreshSelection();
                     return;
                 }
                 if (type === "sourceHistory") {
@@ -4132,6 +4125,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             listenerOptions.signal.addEventListener("abort", () => pageObserver.disconnect(), {once: true});
             refreshSelection();
             owner.view.restore(dialog.element);
+            if (current && !preserve) {
+                const header = list.querySelector<HTMLElement>(".card__v2-managed-header");
+                owner.view.restoreScroll(list, {top: 0, left: list.scrollLeft, anchor: {cardID: currentID, top: header?.offsetHeight ?? 0}});
+            }
     };
 
     void (async () => {
@@ -4156,12 +4153,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
         if (!isCurrent()) { return; }
         const currentID = owner.reviewContext?.cardID;
         if (currentID && offset === 0 && !preserve && !seen.has(currentID) && nextOffset !== undefined) {
-            const conditions: IFlashcardQueryExpression[] = [
-                {operator: "predicate", field: "cardID", comparator: "equal", value: currentID},
-            ];
-            if (listQuery) { conditions.push(listQuery.root); }
+            const card: IFlashcardQueryExpression = {operator: "predicate", field: "cardID", comparator: "equal", value: currentID};
             const response = await fetchSyncPost("/api/flashcard/queryCards", {
-                query: {version: 1, root: {operator: "and", children: conditions}}, options: {...options, limit: 1},
+                query: {version: 1, root: listQuery ? {operator: "and", children: [card, listQuery.root]} : card},
+                options: {...options, limit: 1},
             });
             if (!isCurrent()) { return; }
             if (response.code === 0 && response.data.cards.length) {

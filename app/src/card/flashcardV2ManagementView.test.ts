@@ -221,6 +221,55 @@ test("changing filters clears selection and returns to the top", () => {
     assert.equal(ui.focused(), "list");
 });
 
+test("opening review queue management loads the current card ahead of the first page", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const open = source.slice(source.indexOf("export const openFlashcardReviewManagement ="),
+        source.indexOf("const openFlashcardManagement =")).replace(/^export /, "");
+    const start = source.lastIndexOf("void (async () => {", source.indexOf("const pagesToRestore ="));
+    const page = source.slice(start, source.indexOf("\n};", start)).replace("void (async", "return (async");
+    const compileSnippet = (code: string) => transpileModule(code, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    let input: {offset: number; filters: {context: unknown}; owner: unknown; preserve: boolean} | undefined;
+    const openManagement = new Function("FlashcardV2ManagementView", "window", "openFlashcardV2ReviewSetCards",
+        compileSnippet(open) + "return openFlashcardReviewManagement;")(
+        FlashcardV2ManagementView, {siyuan: {languages: {flashcardManageCards: "Manage"}}},
+        (_id: string, _name: string, offset: number, filters: {context: unknown}, _options: unknown, _grouped: boolean,
+            owner: unknown, preserve: boolean) => { input = {offset, filters, owner, preserve}; });
+    const load = new Function("offset", "owner", "preserve", "isCurrent", "options", "listQuery", "queryPage",
+        "fetchSyncPost", "renderCards", compileSnippet(page));
+    openManagement({cardID: "current", sourceID: "source", queue: true, queueCardIDs: ["first", "current"]});
+    assert.ok(input);
+    assert.equal(input.preserve, false);
+    const first = {card: {id: "first"}};
+    const current = {card: {id: "current"}};
+    let rendered: unknown[];
+    await load(input.offset, input.owner, input.preserve, () => true, {}, {root: input.filters.context},
+        async () => ({cards: [first], nextOffset: 1, total: 2}),
+        async (endpoint: string, request: {query: {root: {children: {value: unknown}[]}}}) => {
+            assert.equal(endpoint, "/api/flashcard/queryCards");
+            assert.equal(request.query.root.children[0].value, "current");
+            assert.deepEqual(request.query.root.children[1], input.filters.context);
+            return {code: 0, data: {cards: [current]}};
+        },
+        (cards: unknown[], nextOffset: number, total: number) => { rendered = [cards, nextOffset, total]; });
+    assert.deepEqual(rendered, [[current, first], 1, 2]);
+});
+
+test("shift selection follows the loaded order in both directions and stops at a changed filter", () => {
+    const view = new FlashcardV2ManagementView();
+    const order = ["a", "c", "b", "d", "e"];
+    view.selectCard("a", true, []);
+    view.selectCard("d", true, []);
+    view.selectCard("c", true, order);
+    assert.deepEqual([...view.selected].sort(), ["a", "b", "c", "d"]);
+    view.selectCard("b", false, order);
+    assert.deepEqual([...view.selected].sort(), ["a", "c"]);
+    view.capture(surface().element, false);
+    view.selectCard("e", true, order);
+    assert.deepEqual([...view.selected], ["e"]);
+});
+
 test("refresh does not steal focus from another dialog", () => {
     const view = new FlashcardV2ManagementView();
     const ui = surface(false);
@@ -442,20 +491,23 @@ test("status and flag filters keep their counts visible across sidebar layouts",
         ["全部", "", "", "false"], ["新卡", "reviewState", "new", "false"], ["旧卡", "reviewState", "review", "true"],
         ["学习", "reviewState", "learning", "false"], ["重学", "reviewState", "relearning", "false"], ["疑难", "leech", "true", "false"],
         ["待编辑", "editLater", "true", "false"], ["已搁置", "buried", "true", "false"], ["已暂停", "suspended", "true", "true"],
+        [languages.flashcardDueToday, "today", "due", "false"],
+        [languages.flashcardStatisticsTodayReviewed, "today", "reviewed", "false"],
     ]);
 });
 
 test("sidebar counts accumulate across pages and match independent status and effective tag filters", () => {
     const counts = new Map<string, number>();
     const thresholds = new Map([["suspend-only", 1], ["disabled", 0]]);
-    countFlashcardManagementPage(counts, [{card: {flag: 3, editLater: {}},
-        reviewState: {state: "review", suspended: true, buriedUntil: 23, lapses: 1},
-        effectivePresetID: "suspend-only", effectiveTagIDs: ["tag-a", "tag-a"]}], 20, thresholds);
-    countFlashcardManagementPage(counts, [{card: {flag: 0},
-        reviewState: {state: "new", suspended: false, buriedUntil: 20, lapses: 20},
-        effectivePresetID: "disabled", effectiveTagIDs: ["tag-a", "tag-b", "leech"]}], 20, thresholds);
+    const now = new Date(2026, 11, 7, 12).getTime();
+    countFlashcardManagementPage(counts, [{card: {flag: 3, generationStatus: "active", editLater: {}},
+        reviewState: {state: "review", suspended: true, buriedUntil: now + 3, lapses: 1, due: now, lastReview: now - 10},
+        effectivePriority: "learning", effectivePresetID: "suspend-only", effectiveTagIDs: ["tag-a", "tag-a"]}], now, thresholds);
+    countFlashcardManagementPage(counts, [{card: {flag: 0, generationStatus: "active"},
+        reviewState: {state: "new", suspended: false, buriedUntil: now, lapses: 20, due: now},
+        effectivePriority: "unset", effectivePresetID: "disabled", effectiveTagIDs: ["tag-a", "tag-b", "leech"]}], now, thresholds);
     assert.equal(counts.get("status:all"), 2);
-    for (const state of ["review", "new", "suspended", "buried", "editLater", "leech"]) {
+    for (const state of ["review", "new", "suspended", "buried", "editLater", "leech", "due", "reviewed"]) {
         assert.equal(counts.get("status:" + state), 1);
     }
     assert.equal(counts.get("flag:0"), 1);
@@ -822,8 +874,19 @@ test("management gallery reserves its footer and the table keeps status badges i
         list.style.overflow = "auto";
         row.setAttribute("data-selected", "");
         const actions = row.querySelector<HTMLElement>(".card__manage-row-actions");
-        const drawerActions = dialog.appendChild(document.createElement("div"));
-        drawerActions.className = "card__manage-drawer-actions";
+        const drawer = dialog.appendChild(document.createElement("aside"));
+        drawer.className = "card__v2-management-source-preview";
+        drawer.style.height = "180px";
+        drawer.style.width = "300px";
+        drawer.style.setProperty("--b3-font-size", "14px");
+        drawer.style.setProperty("--b3-font-size-editor", "36px");
+        drawer.innerHTML = '<header class="card__manage-drawer-header">Source preview</header>' +
+            '<div class="card__manage-drawer-scroll"><div class="card__manage-drawer-details">' +
+            ("<p>Prompt, answer and history</p>".repeat(12)) + "</div><div data-card-source-preview-body>" +
+            ("<p>Original content</p>".repeat(12)) + '</div></div><div class="card__manage-drawer-actions">' +
+            ["Open", "Suspend", "Set due time", "More"].map(label => '<button class="b3-button">' + label + "</button>").join("") +
+            "</div>";
+        const drawerActions = drawer.querySelector<HTMLElement>(".card__manage-drawer-actions");
         for (const [surface, editor, expected] of [["#f6f6f6", "#fff", "rgb(246, 246, 246)"],
             ["#2c2c2c", "#1e1e1e", "rgb(44, 44, 44)"]]) {
             dialog.style.setProperty("--b3-theme-surface", surface);
@@ -832,10 +895,25 @@ test("management gallery reserves its footer and the table keeps status badges i
                 throw new Error("Pinned actions use a different surface than the dialog");
             }
             const footer = getComputedStyle(drawerActions);
-            if (footer.backgroundColor !== expected || footer.position !== "sticky") {
+            if (footer.backgroundColor !== expected || footer.flexShrink !== "0") {
                 throw new Error("Source preview actions should stay pinned and match the dialog surface");
             }
         }
+        const scroll = drawer.querySelector<HTMLElement>(".card__manage-drawer-scroll");
+        const original = scroll.querySelector<HTMLElement>("[data-card-source-preview-body]");
+        for (const css of [desktopCSS, data.mobileCSS]) {
+            style.textContent = css;
+            if (scroll.clientHeight >= scroll.scrollHeight || getComputedStyle(original).fontSize !== "14px") {
+                throw new Error("The long details must scroll and use the compact preview font");
+            }
+            scroll.scrollTop = scroll.scrollHeight;
+            const footer = drawerActions.getBoundingClientRect();
+            if (footer.top < scroll.getBoundingClientRect().bottom || footer.bottom > drawer.getBoundingClientRect().bottom + 1 ||
+                [...drawerActions.children].some(button => button.getBoundingClientRect().bottom > footer.bottom + 1)) {
+                throw new Error("Details must keep the full action row visible after scrolling");
+            }
+        }
+        style.textContent = desktopCSS;
         const controls = actions.querySelectorAll("button");
         if (controls.length !== 3 || list.scrollWidth <= list.clientWidth) {
             throw new Error("Expected three visible controls on a horizontally scrollable table");

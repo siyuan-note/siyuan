@@ -155,6 +155,12 @@ test("single-click editing only accepts one original block or one cloze paragrap
     assert.equal(target({sourceType: "cloze"}), undefined);
     sourceBlock.dataset.nodeId = "different";
     assert.equal(target({sourceType: "block"}), undefined);
+    const titleReference = new ElementFixture();
+    titleReference.dataset.flashcardReference = "original";
+    titleReference.children.set(":scope > [data-document-title]", new ElementFixture());
+    front.children.set("document-title-reference", titleReference);
+    assert.equal(target({sourceType: "block"}), titleReference);
+    assert.equal(target({sourceType: "cloze"}), undefined);
 });
 
 test("inline editing remains unavailable while a later ordered answer is concealed", () => {

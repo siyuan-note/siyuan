@@ -108,3 +108,135 @@ func TestMixedReviewSetsPreservePresetsAndDeduplicate(t *testing.T) {
 		t.Fatal("empty explicit selection became global review")
 	}
 }
+
+func TestSessionQueueRechecksDeckAndTagScope(t *testing.T) {
+	for _, mode := range []string{"normal", "reinforcement"} {
+		t.Run(mode, func(t *testing.T) {
+			ctx := context.Background()
+			store := newGenerationTestStore(t, ctx)
+			defer store.Close()
+			now := int64(1786431600000)
+			preset := testSchedulerPreset("scope-preset", false, false)
+			ids := setupDailyLimitCards(t, ctx, store, now-1000, preset, 4)
+			set := ReviewSet{ID: "set", Name: "Deck", NewLimit: 10, ReviewLimit: 10, DefaultReviewMode: mode}
+			if _, err := store.MutateEntities(ctx, "create-set", []EntityMutation{{EntityType: EntityReviewSet,
+				EntityID: set.ID, UpdatedAt: now, Payload: mustRawJSON(t, set)}}); err != nil {
+				t.Fatal(err)
+			}
+			setMembers := func(operationID string, cardIDs []string, membership MembershipMode, at int64) {
+				t.Helper()
+				if _, err := store.SetReviewSetMemberships(ctx, SetReviewSetMembershipsRequest{OperationID: operationID,
+					ReviewSetID: set.ID, CardIDs: cardIDs, Mode: membership, ChangedAt: at}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			setTags := func(operationID string, cardIDs, tags []string, at int64) {
+				t.Helper()
+				if _, err := store.SetTagAssignments(ctx, SetTagAssignmentsRequest{OperationID: operationID,
+					TargetType: "card", TargetIDs: cardIDs, TagIDs: tags, ChangedAt: at}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			setMembers("add", ids[:3], MembershipInclude, now)
+			tag := Tag{ID: "review-tag", Name: "Tag", NormalizedName: "tag"}
+			applyTagEntitiesForTest(t, ctx, store, "create-tag", now, tag)
+			setTags("tag-cards", ids, []string{tag.ID}, now)
+			query := predicateQuery("tagID", QueryEqual, mustRawJSON(t, tag.ID))
+			result, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session",
+				CardIDs: ids, ReviewSetIDs: []string{set.ID}, Query: &query, Now: now + 1, ReviewMode: mode,
+				NewLimit: 10, ReviewLimit: 10})
+			if err != nil {
+				t.Fatal(err)
+			}
+			assertOrderedSessionCards(t, result.SessionCards, ids[:3])
+			setMembers("remove", ids[:1], MembershipExclude, now+2)
+			setTags("untag", ids[1:2], []string{}, now+2)
+			setMembers("new-member", ids[3:], MembershipInclude, now+2)
+			assertQueue := func(at int64, lastStatus string) {
+				t.Helper()
+				queue, queueErr := store.Projection().SessionQueueAt(ctx, result.Session.ID, StudyDayOptions{Now: at})
+				if queueErr != nil || len(queue) != 3 {
+					t.Fatalf("queue: %+v, %v", queue, queueErr)
+				}
+				for i, item := range queue {
+					if item.Card.ID != ids[i] {
+						t.Fatalf("card at %d: %s, want %s", i, item.Card.ID, ids[i])
+					}
+					if i < 2 && (item.SessionCard.Status != "skipped" || item.SessionCard.SkipReason != "no-longer-eligible") {
+						t.Fatalf("out-of-scope card was not skipped: %+v", item.SessionCard)
+					}
+				}
+				if queue[2].SessionCard.Status != lastStatus {
+					t.Fatalf("in-scope card status: %s, want %s", queue[2].SessionCard.Status, lastStatus)
+				}
+			}
+			assertQueue(now+3, "queued")
+			rate := func(cardID string) error {
+				_, reviewErr := store.ReviewCard(ctx, ReviewRequest{OperationID: "rate-" + cardID, CardID: cardID,
+					SessionID: result.Session.ID, ReviewMode: mode, Rating: ReviewEasy, ReviewedAt: now + 4})
+				return reviewErr
+			}
+			if err = rate(ids[0]); err == nil {
+				t.Fatal("card removed from the session deck was graded")
+			}
+			if err = rate(ids[1]); err == nil {
+				t.Fatal("card with a removed tag was graded")
+			}
+			if err = rate(ids[2]); err != nil {
+				t.Fatal(err)
+			}
+			if err = store.RebuildProjection(ctx); err != nil {
+				t.Fatal(err)
+			}
+			assertQueue(now+5, "reviewed")
+		})
+	}
+}
+
+func TestReinforcementQueueRechecksAvailabilityWithSavedOptions(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	now := int64(1786431600000)
+	preset := testSchedulerPreset("availability", false, false)
+	ids := setupDailyLimitCards(t, ctx, store, now-1000, preset, 5)
+	setReviewStateForTest(t, ctx, store, "future", ids[4], now-100, now+100000, 4)
+	for _, id := range []string{"default", "include"} {
+		include := id == "include"
+		result, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: id, SessionID: id, CardIDs: ids,
+			Now: now, ReviewMode: "reinforcement", ReinforcementLimit: len(ids),
+			IncludePaused: include, IncludeSuspended: include, IncludeBuried: include})
+		if err != nil {
+			t.Fatal(err)
+		}
+		assertOrderedSessionCards(t, result.SessionCards, ids)
+	}
+	for _, request := range []CardManagementRequest{
+		{OperationID: "pause", CardIDs: ids[:1], Action: CardActionSetPriority, Priority: "paused", ChangedAt: now + 1},
+		{OperationID: "suspend", CardIDs: ids[1:2], Action: CardActionSuspend, ChangedAt: now + 1},
+		{OperationID: "bury", CardIDs: ids[2:3], Action: CardActionBury, BuriedUntil: now + 10000, Reason: "manual", ChangedAt: now + 1},
+	} {
+		if _, err := store.ManageCards(ctx, request); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := store.ManageSourceLifecycle(ctx, SourceLifecycleRequest{OperationID: "delete-source",
+		SourceID: "source-availability-3", Action: SourceActionDelete, ChangedAt: now + 1}); err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{"default", "include"} {
+		queue, err := store.Projection().SessionQueueAt(ctx, id, StudyDayOptions{Now: now + 2})
+		if err != nil || len(queue) != len(ids) {
+			t.Fatalf("%s queue: %+v, %v", id, queue, err)
+		}
+		for i, item := range queue {
+			skipped := i == 3 || id == "default" && i < 3
+			if (item.SessionCard.Status == "skipped") != skipped {
+				t.Fatalf("%s queue card %d: %s", id, i, item.SessionCard.Status)
+			}
+		}
+		if queue[3].Card.GenerationStatus != GenerationDeleted {
+			t.Fatalf("deleted source card status: %s", queue[3].Card.GenerationStatus)
+		}
+	}
+}

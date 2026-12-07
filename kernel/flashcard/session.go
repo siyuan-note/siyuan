@@ -749,12 +749,13 @@ func studyQueueResultFromBatch(batch OperationBatch, request StudyQueueRequest) 
 // SessionQueue 返回会话被冻结的稳定顺序和卡片当前状态。
 func (projection *Projection) SessionQueue(ctx context.Context, sessionID string) ([]SessionQueueCard, error) {
 	rows, err := projection.db.QueryContext(ctx, `SELECT sce.payload, ce.payload, rse.payload,
-		COALESCE(availability.available, 1)
+		COALESCE(availability.available, 1), COALESCE(source.status, '')
 		FROM session_cards sc
 		JOIN entities sce ON sce.entity_type = ? AND sce.entity_id = sc.id AND sce.deleted = 0
 		JOIN entities ce ON ce.entity_type = ? AND ce.entity_id = sc.card_id AND ce.deleted = 0
 		JOIN entities rse ON rse.entity_type = ? AND rse.entity_id = sc.card_id AND rse.deleted = 0
 		JOIN cards card ON card.id = sc.card_id
+		LEFT JOIN card_sources source ON source.id = card.source_id
 		LEFT JOIN source_availability availability ON availability.source_id = card.source_id
 		WHERE sc.session_id = ? ORDER BY sc.sort, sc.id`, EntitySessionCard, EntityCard, EntityReviewState, sessionID)
 	if err != nil {
@@ -765,8 +766,9 @@ func (projection *Projection) SessionQueue(ctx context.Context, sessionID string
 	for rows.Next() {
 		var sessionPayload, cardPayload, statePayload []byte
 		var sourceAvailable bool
+		var sourceStatus string
 		var result SessionQueueCard
-		if err = rows.Scan(&sessionPayload, &cardPayload, &statePayload, &sourceAvailable); err != nil {
+		if err = rows.Scan(&sessionPayload, &cardPayload, &statePayload, &sourceAvailable, &sourceStatus); err != nil {
 			return nil, fmt.Errorf("scan flashcard study session queue: %w", err)
 		}
 		if err = decodeStrictJSON(sessionPayload, &result.SessionCard); err != nil {
@@ -779,7 +781,9 @@ func (projection *Projection) SessionQueue(ctx context.Context, sessionID string
 			result.SessionCard.Status = "skipped"
 			result.SessionCard.SkipReason = "edit-later"
 		}
-		if !sourceAvailable && result.Card.GenerationStatus == GenerationActive {
+		if sourceStatus == "deleted" {
+			result.Card.GenerationStatus = GenerationDeleted
+		} else if !sourceAvailable && result.Card.GenerationStatus == GenerationActive {
 			result.Card.GenerationStatus = GenerationOrphaned
 		}
 		if err = decodeStrictJSON(statePayload, &result.ReviewState); err != nil {
@@ -810,7 +814,7 @@ func (store *Store) UpdateSessionCard(ctx context.Context, request SessionCardUp
 	} else if found {
 		return sessionCardFromBatch(existing, request)
 	}
-	if err := store.requireActiveSession(ctx, request.SessionID, "", ""); err != nil {
+	if _, err := store.requireActiveSession(ctx, request.SessionID, "", ""); err != nil {
 		return SessionCard{}, err
 	}
 	entityID := DeterministicID("session-card", request.SessionID, request.CardID)
@@ -991,23 +995,23 @@ func (projection *Projection) sessionCardRevisions(ctx context.Context,
 	return ret, nil
 }
 
-func (store *Store) requireActiveSession(ctx context.Context, sessionID, reviewSetID, reviewMode string) error {
+func (store *Store) requireActiveSession(ctx context.Context, sessionID, reviewSetID, reviewMode string) (StudySession, error) {
+	var session StudySession
 	revision, found, err := store.projection.CurrentEntity(ctx, EntityStudySession, sessionID)
 	if err != nil {
-		return err
+		return session, err
 	}
 	if !found || revision.Deleted {
-		return ErrEntityNotFound
+		return session, ErrEntityNotFound
 	}
-	var session StudySession
 	if err = decodeStrictJSON(revision.Payload, &session); err != nil {
-		return err
+		return session, err
 	}
 	if session.Status != "active" {
-		return errors.New("flashcard study session is not active")
+		return session, errors.New("flashcard study session is not active")
 	}
 	if reviewMode != "" && (session.ReviewMode != reviewMode || session.ReviewSetID != reviewSetID) {
-		return errors.New("flashcard review scope does not match the study session")
+		return session, errors.New("flashcard review scope does not match the study session")
 	}
-	return nil
+	return session, nil
 }

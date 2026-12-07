@@ -12,14 +12,51 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
+	"github.com/siyuan-note/siyuan/kernel/task"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestNotebookDocumentEmptyTitleReload(t *testing.T) {
+	if !documentTitleFeatureTestProcess(t) {
+		return
+	}
+	boxID := prepareDocumentTitleFeatureBox(t)
+	notebook := treenode.NewTree(boxID, boxDocPath(boxID), "/", "")
+	documentID := ast.NewNodeID()
+	document := treenode.NewTree(boxID, "/"+documentID+".sy", "/", "")
+	paragraph := parse.Parse("", []byte("![](assets/p.png)"), util.NewLute().ParseOptions).Root.FirstChild
+	if err := treenode.SetDocumentTitleParagraph(notebook.Root, paragraph); err != nil {
+		t.Fatal(err)
+	}
+
+	expected := map[string]string{boxID: Conf.Language(16), documentID: ""}
+	client := reloadTestSocket(t)("filetree")
+	refreshDocInfo0(notebook, 0)
+	refreshDocInfo0(document, 0)
+	time.Sleep(500 * time.Millisecond)
+	task.ExecAsyncTaskJob()
+	for range 2 {
+		var result struct {
+			Cmd  string
+			Data struct{ RootID, Name string }
+		}
+		if err := client.ReadJSON(&result); err != nil {
+			t.Fatal(err)
+		}
+		name, ok := expected[result.Data.RootID]
+		if result.Cmd != "reloadDocInfo" || !ok || result.Data.Name != name {
+			t.Fatalf("unexpected document refresh: %+v", result)
+		}
+		delete(expected, result.Data.RootID)
+	}
+}
 
 func TestNotebookDocumentRichTitle(t *testing.T) {
 	if !documentTitleTestProcess(t) {

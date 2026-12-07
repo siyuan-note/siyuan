@@ -404,10 +404,7 @@ func syncBoxDocTitleName0(tree *parse.Tree, box *Box) error {
 			return err
 		}
 	}
-	name := treenode.ReadDocumentTitle(tree.Root).Text
-	if name == "" {
-		name = Conf.Language(16)
-	}
+	name := boxDocTitleName(treenode.ReadDocumentTitle(tree.Root).Text)
 	if boxConf.Name != name {
 		boxConf.Name = name
 		if err = box.SaveConf(boxConf); err != nil {
@@ -416,6 +413,13 @@ func syncBoxDocTitleName0(tree *parse.Tree, box *Box) error {
 	}
 	box.Name = name
 	return nil
+}
+
+func boxDocTitleName(title string) string {
+	if title == "" {
+		return Conf.Language(16)
+	}
+	return title
 }
 
 func setBoxDocIcon(boxID, icon string) error {

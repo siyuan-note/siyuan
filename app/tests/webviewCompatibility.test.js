@@ -91,7 +91,7 @@ async function runElectron() {
             worker.terminate(); URL.revokeObjectURL(workerUrl);
             check(workerResult.url === "/worker" && workerResult.value === 7, "worker compatibility failed");
             const pdfModule = await import(location.origin + "/js/pdf/pdf.min.mjs");
-            const pdfWorkerCode = 'delete URL.parse; delete Promise.withResolvers; await import(' + JSON.stringify(location.origin + "/js/pdf/pdf.worker.compat.mjs?v=6.4.299-siyuan.4") + ');';
+            const pdfWorkerCode = 'delete URL.parse; delete Promise.withResolvers; await import(' + JSON.stringify(location.origin + "/js/pdf/pdf.worker.compat.mjs?v=6.4.299-siyuan.5") + ');';
             const pdfWorkerUrl = URL.createObjectURL(new Blob([pdfWorkerCode], {type: "text/javascript"}));
             const pdfWorker = new Worker(pdfWorkerUrl, {type: "module"});
             const workerMessages = [];
@@ -105,20 +105,34 @@ async function runElectron() {
             pdfWorker.addEventListener("message", event => workerMessages.push(event.data.action));
             pdfWorker.addEventListener("error", event => workerMessages.push(event.message || "worker error"));
             pdfModule.GlobalWorkerOptions.workerPort = pdfWorker;
-            let pdfSource = "%PDF-1.7\\n";
+            const fontName = "/#B7#C2#CB#CE_GB2312";
+            const font = "<< /Type /Font /Subtype /TrueType /BaseFont " + fontName +
+                " /Encoding /WinAnsiEncoding /FirstChar 65 /LastChar 66 /Widths [500 600]";
+            const textStream = "BT /F1 20 Tf 10 50 Td <41D6D042> Tj /F2 20 Tf 0 25 Td <41D6D042> Tj ET";
             const objects = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 200] /Resources << >> >>"];
+                "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 200] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>",
+                "<< /Length " + textStream.length + " >>\\nstream\\n" + textStream + "\\nendstream",
+                font + " /FontDescriptor << /Type /FontDescriptor /FontName " + fontName + " /Flags 32 /FontBBox [0 -200 1000 800] >> >>",
+                font + " >>"];
+            let pdfSource = "%PDF-1.7\\n";
             const offsets = [0];
             objects.forEach((object, index) => { offsets.push(pdfSource.length); pdfSource += (index + 1) + " 0 obj\\n" + object + "\\nendobj\\n"; });
             const xref = pdfSource.length;
-            pdfSource += "xref\\n0 4\\n0000000000 65535 f \\n" + offsets.slice(1).map(offset => String(offset).padStart(10, "0") + " 00000 n \\n").join("");
-            pdfSource += "trailer\\n<< /Size 4 /Root 1 0 R >>\\nstartxref\\n" + xref + "\\n%%EOF";
-            const pdfTask = pdfModule.getDocument({data: new TextEncoder().encode(pdfSource)});
+            pdfSource += "xref\\n0 " + offsets.length + "\\n0000000000 65535 f \\n" + offsets.slice(1).map(offset =>
+                String(offset).padStart(10, "0") + " 00000 n \\n").join("");
+            pdfSource += "trailer\\n<< /Size " + offsets.length + " /Root 1 0 R >>\\nstartxref\\n" + xref + "\\n%%EOF";
+            const pdfTask = pdfModule.getDocument({data: new TextEncoder().encode(pdfSource), cMapUrl: location.origin + "/js/pdf/cmaps/"});
             try {
                 const pdf = await Promise.race([pdfTask.promise, new Promise((_, reject) => setTimeout(() =>
                     reject(new Error("PDF compatibility worker timed out: " + JSON.stringify(workerMessages))), 8000))]);
                 const page = await pdf.getPage(1);
                 check(pdf.numPages === 1 && page.getViewport({scale: 1}).width === 100, "PDF did not open with its compatibility worker");
+                const {fnArray, argsArray} = await page.getOperatorList();
+                const textRuns = argsArray.filter((_, index) => fnArray[index] === pdfModule.OPS.showText)
+                    .map(([glyphs]) => glyphs.map(({unicode, width}) => [unicode, width]));
+                const mixedText = [["A", 500], ["\u4e2d", 1000], ["B", 600]];
+                check(JSON.stringify(textRuns) === JSON.stringify([mixedText, mixedText]),
+                    "GBK fallback discarded simple font widths or failed to decode Chinese: " + JSON.stringify(textRuns));
                 const nativeSupports = CSS.supports;
                 try {
                     for (const rounded of [true, false]) {

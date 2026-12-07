@@ -59,7 +59,15 @@ const runCases = async (sources, css, luteScript) => {
             return false;
         },
     };
+    const builtinAccount = {
+        getBuiltinAIAccount: () => undefined,
+        getBuiltinAISession: () => undefined,
+        subscribeBuiltinAIAccount: () => () => {},
+    };
     const load = name => {
+        if (name === "ai/builtinAccount") {
+            return builtinAccount;
+        }
         if (!sources[name]) {
             return stub;
         }

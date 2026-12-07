@@ -7,7 +7,7 @@
   "main": "./electron-dist/main.js",
   "packageManager": "pnpm@12.6.0",
   "engines": {
-    "node": "24.x"
+    "node": "^24.15.0"
   },
   "scripts": {
     "lint": "pnpm run typecheck && eslint . --fix --cache && pnpm run css:check && pnpm run menu:check && node scripts/startup-languages.mjs --check",

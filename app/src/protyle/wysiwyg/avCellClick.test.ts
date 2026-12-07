@@ -30,6 +30,7 @@ const rowSource = ts.createSourceFile("row.ts", readFileSync("src/protyle/render
 const selectionSource = ts.createSourceFile("selection.ts", readFileSync("src/protyle/util/selection.ts", "utf8"), ts.ScriptTarget.Latest, true);
 const keydownSource = ts.createSourceFile("keydown.ts", readFileSync("src/protyle/render/av/keydown.ts", "utf8"), ts.ScriptTarget.Latest, true);
 const avSelectionSource = ts.createSourceFile("selectionState.ts", readFileSync("src/protyle/render/av/selectionState.ts", "utf8"), ts.ScriptTarget.Latest, true);
+const closestSource = readFileSync("src/protyle/util/hasClosest.ts", "utf8").replace(/^export /gm, "");
 const declaration = (file: ts.SourceFile, name: string) => {
     const statement = file.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(item => item.name.getText(file) === name));
@@ -37,7 +38,7 @@ const declaration = (file: ts.SourceFile, name: string) => {
     return statement.getText(file).replace(/^export /, "");
 };
 
-const checkClicks = (code: string, mobile: boolean) => {
+const checkClicks = async (code: string, mobile: boolean) => {
     const check = (condition: unknown, message: string) => { if (!condition) throw new Error(message); };
     document.body.innerHTML = `<div class="protyle-wysiwyg" contenteditable="true" style="height:600px"><div class="av" data-type="NodeAttributeView" data-av-type="table" data-node-id="database">
 <div class="av__scroll"><div class="av__body" data-group-id=""><div class="av__row av__row--header"><div class="av__firstcol"><svg><use xlink:href="#iconUncheck"></use></svg></div></div>
@@ -45,7 +46,7 @@ const checkClicks = (code: string, mobile: boolean) => {
 <div class="av__cell" data-id="empty" data-col-id="empty" data-dtype="text"><span class="av__celltext"></span></div>
 <div class="av__cell" data-id="filled" data-col-id="filled" data-dtype="text"><span class="av__celltext">value</span></div>
 <div class="av__cell" data-id="select" data-col-id="select" data-dtype="select"><span class="av__celltext"></span></div>
-<div class="av__cell" data-id="rich" data-col-id="rich" data-dtype="text"><div class="av__celltext av__celltext--rich"><p><strong>formatted</strong><a href="https://example.com">link</a></p></div></div>
+<div class="av__cell" data-id="rich" data-col-id="rich" data-dtype="text"><div class="av__celltext av__celltext--rich b3-typography"><p><strong>formatted</strong><a href="https://example.com"><em>link</em></a></p></div></div>
 </div><div class="av__row av__row--footer"><div class="av__firstcol" aria-hidden="true"><svg></svg></div></div></div></div>
 <div class="av__cursor" contenteditable="true">&#8203;</div></div><div class="p"><span>ordinary text</span></div></div>`;
     const element = document.querySelector<HTMLElement>(".protyle-wysiwyg");
@@ -54,6 +55,8 @@ const checkClicks = (code: string, mobile: boolean) => {
     const navigated: string[] = [];
     const selected: HTMLElement[] = [];
     const inserted: Array<{row: HTMLElement, above: boolean}> = [];
+    let contextRow: HTMLElement;
+    let contextEmbed: HTMLElement;
     let keyboardSelection: {cells: HTMLElement[], focus: {groupID: string, rowID: string, colID: string}};
     let anchorCell: HTMLElement;
     let focusCell: HTMLElement;
@@ -85,10 +88,11 @@ const checkClicks = (code: string, mobile: boolean) => {
         return {anchor, focus, cells};
     };
     const protyle = {element, contentElement: element, wysiwyg: {element}, toolbar: {isMultiSelectMode: () => false},
+        gutter: {renderMenu: (_protyle: unknown, embed: HTMLElement) => {contextEmbed = embed;}},
         disabled: false, options: {}};
     const menu = document.createElement("div");
     menu.className = "fn__none";
-    window.siyuan = {menus: {menu: {element: menu}}, config: {keymap: {general: {}, editor: {
+    window.siyuan = {menus: {menu: {element: menu, popup() {}, fullscreen() {}}}, config: {keymap: {general: {}, editor: {
         general: {}, table: {insertRowAbove: "insert-above", insertRowBelow: "insert-below"},
     }}},
         languages: {dragFill: "Drag to fill"}} as any;
@@ -111,6 +115,7 @@ const checkClicks = (code: string, mobile: boolean) => {
     const dependencies = {
         Constants: {SIZE_DRAG_THRESHOLD: 5, KEYCODELIST: {32: " ", 45: "Insert"}},
         protyle, isMobile: () => mobile, isOnlyMeta: (event: MouseEvent) => event.ctrlKey || event.metaKey,
+        isIOSDevice: () => false, focusSideBlock() {},
         hasClosestByClassName: closest, hasClosestBlock: closestAV, getAVHost: closestAV,
         hasClosestByTag: (target: Element, tag: string) => target?.closest(tag),
         hasClosestByAttribute: (target: Element, name: string, value: string) => target.closest(`[${name}="${value}"]`),
@@ -158,6 +163,11 @@ const checkClicks = (code: string, mobile: boolean) => {
         getAVTextSource: () => ({kind: "rich", content: "full formatted value"}),
         getAVRichTextPreviewHTML: (content: string) => "<strong>" + content + '</strong><a href="https://example.com/full">link</a>',
         renderAVRichTextElements() {},
+        avContextmenu: (_protyle: unknown, row: HTMLElement) => {
+            contextRow = row;
+            menu.dataset.active = row.dataset.id;
+            return true;
+        },
         getAVRichTextSafeURL: (href: string) => href,
         openLink: (_app: unknown, href: string) => navigated.push(href),
     };
@@ -171,6 +181,14 @@ const checkClicks = (code: string, mobile: boolean) => {
     listen("mousedown", event => harness.down(event));
     listen("click", event => { lastClickResult = harness.click(event); });
     element.addEventListener("keydown", event => harness.key(event));
+    let contextResult: Promise<unknown>;
+    element.addEventListener("contextmenu", event => { contextResult = harness.contextmenu(event); });
+    const rightClick = async (target: Element) => {
+        const event = new MouseEvent("contextmenu", {bubbles: true, cancelable: true, clientX: 120, clientY: 30, button: 2});
+        target.dispatchEvent(event);
+        await contextResult;
+        return event.defaultPrevented;
+    };
     const send = (type: string, target: Element, clientX = 100, clientY = 20) => {
         target.dispatchEvent(new MouseEvent(type, {bubbles: true, cancelable: true, clientX, clientY, button: 0}));
         if (failure) throw failure;
@@ -270,6 +288,11 @@ const checkClicks = (code: string, mobile: boolean) => {
         send("mouseup", link);
         send("click", link);
         check(navigated.at(-1) === "https://example.com" && opened.length === previous + 1, `${view}: links navigate without editing`);
+        check(await rightClick(start.querySelector("span")) && contextRow === row, `${view}: plain cells open their row menu`);
+        check(await rightClick(link) && contextRow === row, `${view}: right-clicking a link opens its row menu`);
+        menu.dataset.active = "previous-column-menu";
+        check(await rightClick(link.querySelector("em")) && contextRow === row && menu.dataset.active === row.dataset.id,
+            `${view}: right-clicking formatted link text replaces the previous menu with the row menu`);
         if (!mobile) {
             const range = document.createRange();
             range.selectNodeContents(ordinaryText);
@@ -346,11 +369,20 @@ const checkClicks = (code: string, mobile: boolean) => {
         protyle.disabled = false;
         row.classList.remove("av__row--select");
     }
+    const embed = document.createElement("div");
+    embed.dataset.type = "NodeBlockQueryEmbed";
+    embed.dataset.nodeId = "embed";
+    block.before(embed);
+    embed.append(block);
+    contextRow = undefined;
+    await rightClick(block.querySelector(".av__celltext--rich a"));
+    check(contextEmbed === embed && !contextRow,
+        "an embedded database keeps the enclosing block menu");
     return "av-cell-click-ok";
 };
 
 for (const mobile of [false, true]) {
-    test(`database cell selection skips calculation placeholders${mobile ? "" : " and routes Enter and Space to editing"} (${mobile ? "mobile" : "desktop"})`, {
+    test(`database cell selection, shortcuts and context menus (${mobile ? "mobile" : "desktop"})`, {
         skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
         timeout: 30000,
     }, async () => {
@@ -366,12 +398,18 @@ ${avClick.getText(action).replace(/^export /, "")}
 class Harness {
     down = ${handlers.get("mousedown").getText(source)};
     click(event) { ${preventClick.getText(source)} return avClick(protyle, event); }
+    contextmenu = (() => {
+        ${closestSource}
+        return ${handlers.get("contextmenu").getText(source)};
+    })();
     selectRows = selectRow;
     restore = restoreAVCellSelection;
     key(event) { return avKeydown(event, hasClosestBlock(getSelection().anchorNode), protyle, () => false); }
 }
-return new Harness();`, {MOBILE: mobile}, false, true), {compilerOptions: {target: ts.ScriptTarget.ES2022}}).outputText;
-        const execute = ts.transpileModule(`const __name = (value) => value; try { (${checkClicks.toString()})(${JSON.stringify(code)}, ${mobile}); } catch (error) { String(error.stack); }`, {
+return new Harness();`, {MOBILE: mobile, BROWSER: mobile}, false, true), {compilerOptions: {target: ts.ScriptTarget.ES2022}}).outputText;
+        const execute = ts.transpileModule(`(async () => { const __name = (value) => value; try {
+            return await (${checkClicks.toString()})(${JSON.stringify(code)}, ${mobile});
+        } catch (error) { return String(error.stack); } })();`, {
             compilerOptions: {target: ts.ScriptTarget.ES2022},
         }).outputText;
         writeFileSync(script, `const {app,BrowserWindow}=require("electron");app.setPath("userData",${JSON.stringify(path.join(directory, "profile"))});

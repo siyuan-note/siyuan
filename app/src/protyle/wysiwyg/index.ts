@@ -3840,7 +3840,10 @@ export class WYSIWYG {
                 window.siyuan.menus.menu.popup({x, y});
                 return;
             }
-            const embedElement = isInEmbedBlock(target);
+            // 数据库富文本预览会截断块祖先查询，从预览外侧定位所属的数据库和嵌入块。
+            const richTextElement = hasClosestByClassName(target, "av__celltext--rich");
+            const blockTarget = richTextElement ? richTextElement.parentElement : target;
+            const embedElement = isInEmbedBlock(blockTarget);
             if (embedElement) {
                 if (!protyle.gutter) {
                     event.preventDefault();
@@ -3859,7 +3862,7 @@ export class WYSIWYG {
                 return false;
             }
 
-            const nodeElement = hasClosestBlock(target);
+            const nodeElement = hasClosestBlock(blockTarget);
             if (!nodeElement) {
                 return false;
             }

@@ -322,8 +322,8 @@ const flashcardTagFilterFields = (tags: IFlashcardTag[], filters: Pick<IFlashcar
     const selected = new Set(filters.tagIDs || (filters.tagID ? [filters.tagID] : []));
     return `<details class="card__v2-details card__v2-disclosure card__v2-form-field--wide" data-tag-filter-fields><summary>${flashcardV2DisclosureIcon}<span data-tag-filter-summary></span></summary>
 <div class="card__v2-filter-tags">${tags.map(tag => `<label class="card__v2-checkbox"><input type="checkbox" data-tag-filter="${escapeAttr(tag.id)}"${selected.has(tag.id) ? " checked" : ""}><span>${escapeHtml(flashcardTagPath(tag, tagMap))}</span></label>`).join("") || escapeHtml(lang.emptyContent)}</div>
-<label class="b3-label"><div class="b3-label__text">${lang.tag}</div><select data-type="tagMatch" class="b3-select fn__block"><option value="any">${lang.filterMatchAny}</option><option value="all"${filters.tagMatch === "all" ? " selected" : ""}>${lang.filterMatchAll}</option></select></label>
-<label class="b3-label"><div class="b3-label__text">${lang.flashcardTagScope}</div><select data-type="tagScope" class="b3-select fn__block"><option value="">${lang.flashcardTagOnly}</option><option value="descendantOf"${filters.tagScope === "descendantOf" ? " selected" : ""}>${lang.flashcardTagWithChildren}</option></select></label></details>`;
+<label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.tag}</div><select data-type="tagMatch" class="b3-select fn__block"><option value="any">${lang.filterMatchAny}</option><option value="all"${filters.tagMatch === "all" ? " selected" : ""}>${lang.filterMatchAll}</option></select></label>
+<label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.flashcardTagScope}</div><select data-type="tagScope" class="b3-select fn__block"><option value="">${lang.flashcardTagOnly}</option><option value="descendantOf"${filters.tagScope === "descendantOf" ? " selected" : ""}>${lang.flashcardTagWithChildren}</option></select></label></details>`;
 };
 
 const bindFlashcardTagFilter = (element: HTMLElement) => {
@@ -1837,7 +1837,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
             },
             width: isMobile() ? "92vw" : "520px",
             height: "70vh",
-            content: `<div class="b3-dialog__content card__v2-panel">
+            content: `<div class="b3-dialog__content card__v2-panel card__v2-panel--with-actions">
 ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashcardInheritedTags(tags, inheritedTagIDs)}</div>`}
 <input data-tag-search type="search" class="b3-text-field fn__block" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}">
 ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selected-tags">${renderFlashcardSelectedTags(tags, selected)}</div>`}
@@ -2363,6 +2363,7 @@ ${summary.map(field => `<div class="fn__flex"><span class="ft__secondary">${esca
 
 interface IFlashcardManagementDialog {
     filterKey?: string;
+    allCardsTitle?: string;
     scope?: IFlashcardManagementFilters;
     scopeSwitch?: IFlashcardManagementScopeSwitch;
     reviewContext?: IFlashcardReviewManagementContext;
@@ -2419,6 +2420,7 @@ interface IFlashcardManagementMount {
     element: HTMLElement;
     signal: AbortSignal;
     close: () => void;
+    setTitle?: (title: string) => void;
 }
 
 export interface IFlashcardReviewManagementContext {
@@ -2541,6 +2543,7 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
     filters: IFlashcardManagementFilters = {}, managementOptions?: IFlashcardManagementOptions,
     grouped = window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.groupBySource === true,
     owner: IFlashcardManagementDialog = {view: new FlashcardV2ManagementView()}, preserve = true) => {
+    owner.allCardsTitle ??= reviewSetID ? window.siyuan.languages.flashcardManageCards : name;
     const isCurrent = owner.view.request(() =>
         openFlashcardV2ReviewSetCards(reviewSetID, name, offset, filters, undefined, grouped, owner, preserve));
     if (!managementOptions) {
@@ -2777,7 +2780,7 @@ ${escapeHtml(String(label))}<svg aria-label="${escapeAttr(lang.remove)}"><use xl
 ${filters.buried === "true" ? `<div class="b3-label__text">${window.siyuan.languages.flashcardBuriedCardsTip}</div>` : ""}
 <div class="card__manage-workspace">
 <aside class="card__manage-sidebar">
-${section("decks", lang.flashcardReviewSet, `<div class="card__manage-decks" data-management-decks role="group" aria-label="${escapeAttr(lang.flashcardReviewSet)}"></div>`)}
+${section("decks", lang.flashcardReviewSet, `<div class="card__manage-decks" data-management-decks role="group" aria-label="${escapeAttr(lang.flashcardReviewSet)}"></div>`, {type: "deckSettings", label: lang.flashcardManageDecks})}
 ${section("status", lang.cardStatus, `<div class="card__manage-statuses">${managementStateShortcuts(filters)}</div>`)}
 ${section("flags", lang.flashcardFlag, `<div class="card__manage-flags">${Array.from({length: 8}, (_, flag) => {
         const label = flashcardV2FlagLabel(flag, flagDefinitions);
@@ -2823,6 +2826,11 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 }
             }
             const dialog = owner.dialog;
+            if (owner.mount) {
+                owner.mount.setTitle?.(name);
+            } else {
+                dialog.element.querySelector(".b3-dialog__header").textContent = name;
+            }
             const listenerOptions = owner.view.bind();
             const list = dialog.element.querySelector<HTMLElement>(".card__v2-management-list");
             let openingPendingSource = false;
@@ -2964,12 +2972,13 @@ ${escapeHtml(lang.more)}</button></li></ul>
                     renderDecks(decks);
                 }
             });
-            const changeFilters = (next: IFlashcardManagementFilters, deckID = reviewSetID) => {
+            const changeFilters = (next: IFlashcardManagementFilters, deckID = reviewSetID, title = name) => {
                 const scoped = {...next, ...owner.scope};
                 saveFlashcardManagementFilters(owner, scoped);
-                openFlashcardV2ReviewSetCards(deckID, name, 0, scoped, managementOptions, grouped, owner, false);
+                openFlashcardV2ReviewSetCards(deckID, title, 0, scoped, managementOptions, grouped, owner, false);
             };
             let searchTimer: ReturnType<typeof setTimeout>;
+            let deckSettingsPending = false;
             const stopSearchTimer = () => clearTimeout(searchTimer);
             const searchCards = () => {
                 stopSearchTimer();
@@ -3694,7 +3703,24 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         const cleared = [...managementStateFilters, "flag", "tagID", "tagIDs", "tagMatch", "tagScope"] as const;
                         cleared.forEach(key => delete next[key]);
                     }
-                    changeFilters(next, target.dataset.deckId);
+                    changeFilters(next, target.dataset.deckId, target.dataset.deckId ? target.title : owner.allCardsTitle);
+                    return;
+                }
+                if (type === "deckSettings") {
+                    if (deckSettingsPending || window.siyuan.config.readonly) { return; }
+                    deckSettingsPending = true;
+                    stopSearchTimer();
+                    const canOpen = () => !listenerOptions.signal.aborted && target.isConnected && !window.siyuan.config.readonly;
+                    void showFlashcardV2ReviewSets(window.siyuan.ws.app, {
+                        canOpen,
+                        onClose: (revisions, selectedID) => {
+                            if (!canOpen()) { return; }
+                            const selected = revisions.find(revision => revision.entityID === (selectedID ?? reviewSetID));
+                            const title = selected ? getFlashcardDeckDisplayName(selected.payload) : owner.allCardsTitle;
+                            openFlashcardV2ReviewSetCards(selected?.entityID ?? "", title, 0,
+                                {...filters, content: search.value.trim() || undefined}, undefined, grouped, owner, false);
+                        },
+                    }).finally(() => { deckSettingsPending = false; });
                     return;
                 }
                 if (type === "managementSort") {
@@ -4653,25 +4679,34 @@ ${flashcardV2StudyOrderHTML()}
     }, {isCurrent: () => flashcardReviewPickerPending, cancelled: releasePicker, failed: releasePicker});
 };
 
-export const openFlashcardV2ReviewSets = (app: App) => {
-    ensureFlashcardV2(() => {
+const showFlashcardV2ReviewSets = (app: App, owner?: {
+    canOpen: () => boolean;
+    onClose: (revisions: IFlashcardEntityRevision<IReviewSet>[], selectedID?: string) => void;
+}) =>
         fetchPost("/api/flashcard/listEntities", {
             entityType: "reviewSet",
             options: {limit: 1000, offset: 0},
         }, (response) => {
-            const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
+            if (owner && !owner.canOpen()) { return; }
+            const revisions: IFlashcardEntityRevision<IReviewSet>[] =
+                response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
             const summaries: Record<string, IFlashcardReviewSetSummary> = {};
+            let changed = false;
+            let selectedID: string;
             const dialog = new Dialog({
                 title: window.siyuan.languages.flashcardManageDecks,
+                destroyCallback: () => {
+                    if (changed || selectedID) { owner?.onClose(revisions, selectedID); }
+                },
                 width: isMobile() ? "92vw" : "640px",
                 height: "70vh",
-                content: `<div class="b3-dialog__content card__v2-panel">
+                content: `<div class="b3-dialog__content card__v2-panel${owner ? " card__v2-panel--with-actions" : ""}">
 <div class="card__v2-panel-toolbar">
     <input class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.flashcardReviewSet}">
     <button data-type="create" class="b3-button b3-button--text"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button>
 </div>
 <ul class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${revisions.map((revision) => renderReviewSet(revision)).join("")}</ul>
-</div>`,
+</div>${owner ? `<div class="b3-dialog__action"><button type="button" data-type="closeDeckSettings" class="b3-button b3-button--cancel">${escapeHtml(window.siyuan.languages.close)}</button></div>` : ""}`,
             });
             const refreshReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>) => {
                 const item = [...dialog.element.querySelectorAll<HTMLElement>(".b3-list-item")]
@@ -4698,10 +4733,15 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                 const actionTarget = target.closest("[data-type]");
                 while (target && target !== dialog.element) {
                     const type = target.getAttribute("data-type");
+                    if (type === "closeDeckSettings") {
+                        dialog.destroy();
+                        return;
+                    }
                     if (type === "create") {
                         const input = dialog.element.querySelector("input") as HTMLInputElement;
                         const initialName = input.value.trim();
                         openFlashcardV2ReviewSetEditor(undefined, (saved) => {
+                            changed = true;
                             revisions.unshift(saved);
                             dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
                                 renderReviewSet(saved));
@@ -4715,6 +4755,7 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                         const index = revisions.findIndex((entry) => entry.entityID === item.dataset.id);
                         if (index >= 0) {
                             openFlashcardV2ReviewSetEditor(revisions[index], (saved) => {
+                                changed = true;
                                 revisions[index] = saved;
                                 item.outerHTML = renderReviewSet(saved, summaries[saved.entityID]);
                                 refreshReviewSetSummary(saved);
@@ -4750,6 +4791,9 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                                     deletedAt: Date.now(),
                                 }, () => {
                                     item.remove();
+                                    const index = revisions.findIndex(revision => revision.entityID === item.dataset.id);
+                                    if (index >= 0) { revisions.splice(index, 1); }
+                                    changed = true;
                                     removed = true;
                                 });
                                 return removed;
@@ -4759,6 +4803,11 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                         return;
                     }
                     if (item && (type === "cards" || (!type && !actionTarget))) {
+                        if (owner) {
+                            selectedID = item.dataset.id;
+                            dialog.destroy();
+                            return;
+                        }
                         openFlashcardManagement(item.dataset.id, item.querySelector(".b3-list-item__text").textContent, `pack:${item.dataset.id}`);
                         return;
                     }
@@ -4770,7 +4819,9 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                 revisions.forEach(refreshReviewSet);
             });
         });
-    });
+
+export const openFlashcardV2ReviewSets = (app: App) => {
+    ensureFlashcardV2(() => { void showFlashcardV2ReviewSets(app); });
 };
 
 export const openFlashcardV2BasicSource = (blockIDs: string[]) => {

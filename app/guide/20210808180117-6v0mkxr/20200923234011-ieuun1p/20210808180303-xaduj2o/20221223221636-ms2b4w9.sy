@@ -2504,6 +2504,83 @@
 			]
 		},
 		{
+			"ID": "20261208100000-c5d2b35",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208100000-c5d2b35",
+				"updated": "20261208100000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open the main menu and select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flashcard"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or search for the command in the Command Palette. Assign a shortcut under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Keymap"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "General"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage flashcards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The shortcut is unassigned by default. In card management, use the settings button beside "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Deck"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to open the deck manager."
+				}
+			]
+		},
+		{
 			"ID": "20261205120156-67tmk5m",
 			"Type": "NodeParagraph",
 			"Properties": {

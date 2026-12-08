@@ -169,6 +169,17 @@ func TestAPIContractFlashcardTagDeletionResponses(t *testing.T) {
 	compareFlashcardResponse[apicontract.Null](t, "/api/flashcard/deleteTag", apicontract.Null{})
 }
 
+func TestAPIContractFlashcardSessionQueueUndoAvailability(t *testing.T) {
+	card := flashcardv2.Card{ID: "card", GenerationStatus: flashcardv2.GenerationActive}
+	queue := struct {
+		Cards []flashcardv2.SessionQueueCard `json:"cards"`
+	}{Cards: []flashcardv2.SessionQueueCard{
+		{SessionCard: flashcardv2.SessionCard{Status: "reviewed"}, Card: card, UndoBlocked: true},
+		{SessionCard: flashcardv2.SessionCard{Status: "reviewed"}, Card: card},
+	}}
+	compareFlashcardResponse[apicontract.FlashcardV2QueueData](t, "/api/flashcard/getSessionQueue", queue)
+}
+
 func TestAPIContractFlashcardPresetMetadataAndDailyLimit(t *testing.T) {
 	for _, page := range []flashcardv2.EntityPage{
 		{Entities: []flashcardv2.EntityRevision{}},

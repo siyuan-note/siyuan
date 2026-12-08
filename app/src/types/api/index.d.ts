@@ -1678,7 +1678,7 @@ export type FlashcardV2SessionCardUpdateRequestInput = { "cardID"?: string | nul
 
 export type FlashcardV2SessionChoiceOption = { "entityID": string; "entityType": string; "id": string; };
 
-export type FlashcardV2SessionQueueCard = { "card": FlashcardV2Card; "repeatDue"?: number; "reviewState": FlashcardV2ReviewState; "sessionCard": FlashcardV2SessionCard; };
+export type FlashcardV2SessionQueueCard = { "card": FlashcardV2Card; "repeatDue"?: number; "reviewState": FlashcardV2ReviewState; "sessionCard": FlashcardV2SessionCard; "undoBlocked"?: boolean; };
 
 export type FlashcardV2SetReviewSetMembershipsRequestInput = { "cardIDs"?: Array<string> | null; "changedAt"?: number | null; "mode"?: string | null; "operationID"?: string | null; "reviewSetID"?: string | null; };
 

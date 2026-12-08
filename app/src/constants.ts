@@ -559,6 +559,7 @@ export abstract class Constants {
             agentSend: {default: "⌘↩", custom: "⌘↩"},
             ...createDockKeymapDefaults("darwin"),
             flashcardReviewAll: {default: "", custom: ""},
+            flashcardManageCards: {default: "", custom: ""},
             config: {default: "⌥P", custom: "⌥P"},
             dataHistory: {default: "⌥H", custom: "⌥H"},
             toggleWin: {default: "⌥M", custom: "⌥M"},

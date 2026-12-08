@@ -74,6 +74,35 @@ const harness = (id: string, buried = false) => {
         }))}})};
 };
 
+test("returning from management restores undo and discards history for excluded cards", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const undo = source.slice(source.indexOf("const updateUndoButton ="), source.indexOf("const canUseReviewActions ="));
+    const sync = source.slice(source.indexOf("const syncAfterManagement ="), source.indexOf("const openManagement ="));
+    const script = transpileModule(undo + sync + "syncAfterManagement();", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const excluded of [false, true]) {
+        const reviewed = {card: {id: "graded"}, sessionCard: {status: "reviewed"}, reviewState: {stateRevisionID: "graded-rev"}};
+        const current = {card: {id: "next"}, sessionCard: {status: "queued"}, reviewState: {stateRevisionID: "next-rev"}};
+        const undoButton = {disabled: true};
+        const reviewHistory: {cardID: string, affectedSiblingIDs: string[]}[] = [{cardID: "graded", affectedSiblingIDs: []}];
+        await runInNewContext(script, {
+            queue: [reviewed, current], index: 1, undoButton, reviewHistory, requestPending: false,
+            managementVisited: true, closeManagementActivity: undefined, retryManagedSkip: undefined,
+            reviewDisposed: false, sessionFinished: false, reveals: 0, transferredAnswer: undefined,
+            canUseReviewActions: () => true, window: {siyuan: {config: {readonly: false}}},
+            answerInputs: (): never[] => [], sessionID: "study", managementLifecycle: new AbortController(),
+            flashcardV2ReviewDay: () => ({}), fetchSyncPost: async () => ({
+                code: 0, data: {cards: [{...reviewed, undoBlocked: excluded}, current]},
+            }),
+            refreshFlashcardV2Queue: (): void => {}, notifyDailyLimit: (): void => {}, renderCurrent: (): void => {},
+            console, AbortController,
+        });
+        assert.equal(undoButton.disabled, excluded);
+        assert.equal(reviewHistory.length, excluded ? 0 : 1);
+    }
+});
+
 test("review bury and unbury share the clock icon and keep their respective actions", () => {
     for (const buried of [false, true]) {
         const h = harness("flashcardV2Bury", buried);

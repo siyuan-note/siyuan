@@ -182,6 +182,19 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 	if err != nil {
 		return nil, err
 	}
+	var undoCandidates []string
+	for _, item := range queue {
+		if _, available := eligible[item.Card.ID]; item.SessionCard.Status == "reviewed" && !available {
+			undoCandidates = append(undoCandidates, item.Card.ID)
+		}
+	}
+	excluded, err := projection.excludedSessionCards(ctx, session, undoCandidates)
+	if err != nil {
+		return nil, err
+	}
+	for i := range queue {
+		_, queue[i].UndoBlocked = excluded[queue[i].Card.ID]
+	}
 	if session.ReviewMode == "reinforcement" {
 		for index := range queue {
 			item := &queue[index]
@@ -234,8 +247,13 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 			continue
 		}
 		current, available := eligible[item.Card.ID]
-		if !available || current.ReviewState.Due > now ||
-			(item.SessionCard.StateRevisionID != "" && item.SessionCard.StateRevisionID != current.ReviewState.StateRevisionID) {
+		if available && current.ReviewState.Due <= now {
+			available, err = projection.sessionScheduleMatches(ctx, item.SessionCard, current.ReviewState.StateRevisionID)
+			if err != nil {
+				return nil, err
+			}
+		}
+		if !available || current.ReviewState.Due > now {
 			item.SessionCard.Status = "skipped"
 			item.SessionCard.SkipReason = "no-longer-eligible"
 			continue

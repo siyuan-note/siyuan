@@ -432,9 +432,17 @@ func (store *Store) reviewSessionCard(ctx context.Context, request ReviewRequest
 	if _, available := eligible[request.CardID]; !available {
 		return Change{}, SessionCard{}, errors.New("flashcard is no longer eligible for this study session")
 	}
-	if request.ReviewMode == "normal" && !repeating && sessionCard.StateRevisionID != "" &&
-		sessionCard.StateRevisionID != state.StateRevisionID {
-		return Change{}, SessionCard{}, errors.New("flashcard schedule changed after the study session started")
+	if request.ReviewMode == "normal" && !repeating {
+		scheduleMatches := sessionCard.StateRevisionID == "" || sessionCard.StateRevisionID == state.StateRevisionID
+		if !scheduleMatches && request.StateRevisionID != "" {
+			scheduleMatches, err = store.projection.sessionScheduleMatches(ctx, sessionCard, state.StateRevisionID)
+			if err != nil {
+				return Change{}, SessionCard{}, err
+			}
+		}
+		if !scheduleMatches {
+			return Change{}, SessionCard{}, errors.New("flashcard schedule changed after the study session started")
+		}
 	}
 	sessionCard.Status = "reviewed"
 	if request.ReviewMode == "reinforcement" {

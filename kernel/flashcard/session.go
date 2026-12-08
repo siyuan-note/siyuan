@@ -54,6 +54,7 @@ type SessionQueueCard struct {
 	Card        Card        `json:"card"`
 	ReviewState ReviewState `json:"reviewState"`
 	RepeatDue   int64       `json:"repeatDue,omitempty"`
+	UndoBlocked bool        `json:"undoBlocked,omitempty"`
 }
 
 // SessionCardUpdateRequest 描述跳过、展示或恢复一张会话卡片。

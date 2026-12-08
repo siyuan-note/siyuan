@@ -128,7 +128,9 @@ export const MOBILE_MAIN_MENU_GROUPS: IMobileMainMenuGroup[] = [{
                 toggleMenu({
                     toggle: false,
                     build: menu => flashcardMenuActions.filter(action => !action.hidden?.()).forEach(action => menu.addItem({
-                        icon: action.icon, label: window.siyuan.languages[action.label], click: () => action.run(app),
+                        icon: action.icon, label: window.siyuan.languages[action.label],
+                        accelerator: action.keymap ? window.siyuan.config.keymap.general[action.keymap]?.custom : undefined,
+                        click: () => action.run(app),
                     })),
                     show: menu => menu.fullscreen("bottom"),
                 });

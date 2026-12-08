@@ -74,6 +74,12 @@ func (store *Store) UndoReview(ctx context.Context, request ReviewUndoRequest) (
 	if _, found = undone[request.ReviewEventID]; found {
 		return ReviewUndoResult{}, errors.New("flashcard review event was already undone")
 	}
+	if targetPayload.SessionID != "" {
+		err = store.checkReviewUndoSessionScope(ctx, targetPayload, request.UndoneAt)
+		if err != nil {
+			return ReviewUndoResult{}, err
+		}
+	}
 	targetRevisions, err := store.projection.entityRevisionsForBatch(ctx, batchID)
 	if err != nil {
 		return ReviewUndoResult{}, err
@@ -177,6 +183,27 @@ func (store *Store) UndoReview(ctx context.Context, request ReviewUndoRequest) (
 	result.Batch = batch
 	result.Event = undoEvent
 	return result, nil
+}
+
+func (store *Store) checkReviewUndoSessionScope(ctx context.Context, review ReviewEventPayload, now int64) error {
+	revision, found, err := store.projection.CurrentEntity(ctx, EntityStudySession, review.SessionID)
+	if err != nil || !found || revision.Deleted {
+		return err
+	}
+	var session StudySession
+	if err = decodeStrictJSON(revision.Payload, &session); err != nil || session.Status != "active" {
+		return err
+	}
+	cardIDs := []string{review.CardID}
+	excluded, err := store.projection.excludedSessionCards(ctx, session, cardIDs)
+	if err != nil || len(excluded) == 0 {
+		return err
+	}
+	eligible, err := store.projection.eligibleCardsForSession(ctx, session, cardIDs, now)
+	if _, available := eligible[review.CardID]; err == nil && !available {
+		return errors.New("flashcard was removed from this study session's decks")
+	}
+	return err
 }
 
 func (store *Store) restoreReviewRevision(ctx context.Context, request ReviewUndoRequest, target EntityRevision,

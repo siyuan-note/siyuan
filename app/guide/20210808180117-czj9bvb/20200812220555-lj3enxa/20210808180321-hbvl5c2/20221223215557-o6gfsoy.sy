@@ -2508,6 +2508,83 @@
 			]
 		},
 		{
+			"ID": "20261208100000-ebcf172",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208100000-ebcf172",
+				"updated": "20261208100000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从主菜单选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，也可以在命令面板搜索此命令。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快捷键"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可为此命令绑定快捷键，默认未绑定。在管理闪卡中，点击侧栏 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "卡包"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 标题右侧的设置按钮即可管理卡包。"
+				}
+			]
+		},
+		{
 			"ID": "20261205120156-0z7f2ed",
 			"Type": "NodeParagraph",
 			"Properties": {

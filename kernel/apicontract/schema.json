@@ -37097,6 +37097,9 @@
         },
         "sessionCard": {
           "$ref": "#/$defs/FlashcardV2SessionCard"
+        },
+        "undoBlocked": {
+          "type": "boolean"
         }
       },
       "required": [

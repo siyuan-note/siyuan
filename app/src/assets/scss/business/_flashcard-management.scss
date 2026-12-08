@@ -716,7 +716,7 @@
 
   .card__manage-sidebar {
     --card-compact-sidebar: 1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) repeat(2, minmax(0, 1.1fr));
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.35fr) repeat(2, minmax(0, 1.1fr));
     gap: 4px;
     max-block-size: 32dvh;
 

@@ -2508,6 +2508,83 @@
 			]
 		},
 		{
+			"ID": "20261208100000-30de2b2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208100000-30de2b2",
+				"updated": "20261208100000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從主選單選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "閃卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理閃卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，也可以在命令面板搜尋此命令。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快速鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理閃卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可為此命令綁定快速鍵，預設未綁定。在管理閃卡中，點按側欄 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "卡包"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 標題右側的設定按鈕即可管理卡包。"
+				}
+			]
+		},
+		{
 			"ID": "20261205120156-vua4cia",
 			"Type": "NodeParagraph",
 			"Properties": {

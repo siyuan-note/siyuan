@@ -1143,6 +1143,10 @@
     height: 100%;
     min-height: 0;
 
+    &--with-actions {
+      height: auto;
+    }
+
     &-toolbar {
       display: flex;
       align-items: center;

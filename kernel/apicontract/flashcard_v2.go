@@ -783,6 +783,8 @@ type FlashcardV2SessionQueueCard struct {
 	Card        FlashcardV2Card        `json:"card" api:"optional,nullable"`
 	ReviewState FlashcardV2ReviewState `json:"reviewState" api:"optional,nullable"`
 	RepeatDue   int64                  `json:"repeatDue,omitempty" api:"optional,nullable"`
+	// UndoBlocked 表示已评分卡片在本轮被明确移出卡包，保留已完成状态及评分。
+	UndoBlocked bool `json:"undoBlocked,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2SetReviewSetMembershipsRequest struct {

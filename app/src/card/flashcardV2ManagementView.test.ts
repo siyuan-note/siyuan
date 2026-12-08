@@ -412,7 +412,7 @@ test("management exposes desktop actions and puts flag and tag settings beside t
             assert.equal(visible.includes("saveReviewSet"), !reviewSetID);
             assert.equal(visible.includes("scopePolicy"), !!policyScope);
             assert.ok(!visible.includes("batchMenu"));
-            assert.doesNotMatch(html, /flagDefinitions|tagDefinitions/);
+            assert.doesNotMatch(html, /deckSettings|flagDefinitions|tagDefinitions/);
             assert.doesNotMatch(html, /data-type="batchApply"/);
             assert.doesNotMatch(html, /managementTab/);
         }
@@ -421,6 +421,7 @@ test("management exposes desktop actions and puts flag and tag settings beside t
     const aside = source.indexOf('<aside class="card__manage-sidebar">');
     const sidebar = source.slice(aside, source.indexOf("</aside>", aside));
     assert.deepEqual([...sidebar.matchAll(/\$\{section\("([^"]+)"/g)].map(match => match[1]), ["decks", "status", "flags", "tags"]);
+    assert.match(sidebar, /section\("decks"[^\n]*type: "deckSettings"/);
     assert.match(sidebar, /section\("flags"[\s\S]*?type: "flagDefinitions"/);
     assert.match(sidebar, /section\("tags"[^\n]*type: "tagDefinitions"/);
 });

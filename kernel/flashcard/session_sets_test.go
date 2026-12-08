@@ -193,6 +193,58 @@ func TestSessionQueueRechecksDeckAndTagScope(t *testing.T) {
 	}
 }
 
+func TestReviewUndoDoesNotRestoreExcludedSessionCard(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	now := int64(1786431600000)
+	preset := testSchedulerPreset("undo-excluded-preset", false, false)
+	ids := setupDailyLimitCards(t, ctx, store, now-1000, preset, 2)
+	set := ReviewSet{ID: "undo-excluded-set", Name: "Deck", NewLimit: 10, ReviewLimit: 10, DefaultReviewMode: "normal"}
+	if _, err := store.MutateEntities(ctx, "create-set", []EntityMutation{{EntityType: EntityReviewSet,
+		EntityID: set.ID, UpdatedAt: now, Payload: mustRawJSON(t, set)}}); err != nil {
+		t.Fatal(err)
+	}
+	membership := SetReviewSetMembershipsRequest{OperationID: "add-cards", ReviewSetID: set.ID,
+		CardIDs: ids, Mode: MembershipInclude, ChangedAt: now}
+	if _, err := store.SetReviewSetMemberships(ctx, membership); err != nil {
+		t.Fatal(err)
+	}
+	start, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session",
+		ReviewSetID: set.ID, Now: now + 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids = []string{start.SessionCards[0].CardID, start.SessionCards[1].CardID}
+	reviewed, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review-first", CardID: ids[0], SessionID: start.Session.ID,
+		ReviewSetID: set.ID, Rating: ReviewEasy, ReviewedAt: now + 2, ReviewMode: "normal"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	membership.OperationID, membership.CardIDs, membership.Mode, membership.ChangedAt = "exclude-card", ids[:1], MembershipExclude, now+3
+	if _, err = store.SetReviewSetMemberships(ctx, membership); err != nil {
+		t.Fatal(err)
+	}
+	second, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review-second", CardID: ids[1], SessionID: start.Session.ID,
+		ReviewSetID: set.ID, Rating: ReviewEasy, ReviewedAt: now + 4, ReviewMode: "normal"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.UndoReview(ctx, ReviewUndoRequest{OperationID: "undo-second", ReviewEventID: second.Event.EventID,
+		CardID: ids[1], UndoneAt: now + 5}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.UndoReview(ctx, ReviewUndoRequest{OperationID: "undo-first", ReviewEventID: reviewed.Event.EventID,
+		CardID: ids[0], UndoneAt: now + 6}); err == nil {
+		t.Fatal("excluded card was restored by undo")
+	}
+	queue, err := store.Projection().SessionQueueAt(ctx, start.Session.ID, StudyDayOptions{Now: now + 6})
+	if err != nil || len(queue) != 2 || queue[0].Card.ID != ids[0] || queue[0].SessionCard.Status != "reviewed" ||
+		!queue[0].UndoBlocked || queue[1].SessionCard.Status != "queued" || queue[1].UndoBlocked {
+		t.Fatalf("unexpected queue after undo: %+v, %v", queue, err)
+	}
+}
+
 func TestReinforcementQueueRechecksAvailabilityWithSavedOptions(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

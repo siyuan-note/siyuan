@@ -1576,6 +1576,8 @@ declare namespace Config {
         graphView?: IKey;
         globalGraph?: IKey;
         riffCard?: IKey;
+        /** 打开管理闪卡，默认未绑定。 */
+        flashcardManageCards?: IKey;
         config?: IKey;
         dataHistory?: IKey;
         toggleWin?: IKey;

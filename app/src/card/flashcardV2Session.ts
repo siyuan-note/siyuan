@@ -151,6 +151,7 @@ const showFlashcardV2ImageExplanation = (blockID: string, target: HTMLElement,
 
 interface IFlashcardV2SessionQueueCard {
     repeatDue?: number;
+    undoBlocked?: boolean;
     sessionCard: {
         cardID: string;
         practiceAttempt?: number;
@@ -1901,6 +1902,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 }
                 updateUndoButton();
             };
+            invalidateUndo(queue.filter(item => item.undoBlocked).map(item => item.card.id));
             const canUseReviewActions = () => !inlineEditing() && !closeManagementActivity && !managementOpening &&
                 canUseFlashcardV2ReviewActions({
                 renderPending,
@@ -2622,14 +2624,14 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     const freshByID = new Map(refreshed.map(item => [item.card.id, item]));
                     const changed = queue.filter(item => {
                         const fresh = freshByID.get(item.card.id);
-                        return !fresh || item.reviewState.stateRevisionID !== fresh.reviewState.stateRevisionID ||
+                        return !fresh || fresh.undoBlocked || item.reviewState.stateRevisionID !== fresh.reviewState.stateRevisionID ||
                             item.card.generationStatus !== fresh.card.generationStatus || item.card.updatedAt !== fresh.card.updatedAt ||
                             item.sessionCard.status !== fresh.sessionCard.status;
                     }).map(item => item.card.id);
                     refreshFlashcardV2Queue(queue, refreshed);
-                    invalidateUndo(changed);
                     notifyDailyLimit();
                     requestPending = false;
+                    invalidateUndo(changed);
                     if (queue[index]?.sessionCard.status === "skipped" ||
                         current.repeatDue && !queue[index].repeatDue) {
                         nextCard();
@@ -2684,7 +2686,8 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                     closeManagementActivity = () => management.destroy();
                     if (mobile) { surface.classList.add("fn__none"); }
                     openFlashcardReviewManagement(context, {element: management.element.querySelector("[data-review-management]"),
-                        signal: controller.signal, close: closeManagementActivity});
+                        signal: controller.signal, close: closeManagementActivity,
+                        setTitle: title => { management.element.querySelector(".b3-dialog__header").textContent = title; }});
                 } catch (error) {
                     if (!reviewDisposed) {
                         console.error(error);

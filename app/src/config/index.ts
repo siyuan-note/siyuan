@@ -65,7 +65,7 @@ export const openSettingDialog = (app: App, initialTab: TSettingTab = "editor") 
             ${tabListItems.join("")}
         </ul>
     </div>
-    <div class="config__tab-wrap" data-button-focus-visible>
+    <div class="config__tab-wrap">
         ${tabPanels.join("")}
     </div>
 </div>`,

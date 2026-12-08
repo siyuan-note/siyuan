@@ -77,7 +77,9 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                 }).join("") +
                 '<button id="disabledOutline" class="b3-button b3-button--outline" disabled>Disabled</button>';
             document.body.insertAdjacentHTML("beforeend",
-                '<button id="otherOutline" class="b3-button b3-button--outline">Outside settings</button>');
+                '<button id="otherOutline" class="b3-button b3-button--outline">Outside settings</button>' +
+                '<div class="av__new"><button id="newRow" class="b3-button">New row</button></div>' +
+                '<button id="loadMore" class="b3-button av__button">Load more</button>');
             return "";
         }, browserSources({
             about: "src/config/tabs/aboutTab.ts",
@@ -101,7 +103,7 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                         outline: string; disabled: boolean; x: number; y: number;
                     }[]>;
                 const initial = await read();
-                if (initial.length !== 13) throw Error("Expected About, appearance and unscoped actions");
+                if (initial.length !== 15) throw Error("Expected settings and database actions");
                 for (const [index, action] of initial.entries()) {
                     const point = {x: action.x, y: action.y};
                     await contents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseMoved", ...point});
@@ -113,19 +115,13 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                         if (focused.focused) throw Error("Disabled settings button received focus");
                         continue;
                     }
-                    if (action.id === "otherOutline") {
-                        if (!focused.focused || focused.background === action.background) {
-                            throw Error("Unscoped button lost its existing pointer-focus style");
-                        }
-                        continue;
-                    }
                     if (!focused.focused || focused.visible || focused.background !== action.background || focused.shadow !== action.shadow) {
                         throw Error(action.id + " keeps pointer-focus highlighting after the pointer leaves: " +
                             JSON.stringify({initial: action, afterClick: focused}));
                     }
                 }
                 const tab = {key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers: 8};
-                for (const action of initial.slice(0, -2).reverse()) {
+                for (const action of initial.slice(0, -1).filter(button => !button.disabled).reverse()) {
                     await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", ...tab});
                     await contents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", ...tab});
                     const keyboard = (await read()).find(button => button.focused);

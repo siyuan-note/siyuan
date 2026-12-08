@@ -796,7 +796,7 @@
       transition: var(--b3-background-transition);
 
       &:hover,
-      &:focus {
+      &:focus-visible {
         background-color: var(--b3-theme-primary);
         background-color: color-mix(in srgb, var(--b3-theme-primary) 88%, black);
         box-shadow: none;
@@ -2492,7 +2492,7 @@
     font-size: 75%;
 
     &:hover,
-    &:focus {
+    &:focus-visible {
       background-color: var(--b3-list-hover);
       box-shadow: none;
     }

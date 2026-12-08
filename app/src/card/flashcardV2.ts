@@ -2765,7 +2765,7 @@ ${(["table", "gallery"] as const).map(layout => `<button data-type="managementLa
 ${escapeHtml(sort ? lang[flashcardManagementSortOptions.find(option => option.key === sort.sortBy).label] : lang.sort)}
 <svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg></button>
 </div>
-<button data-type="managementAnswers" type="button" class="b3-button${owner.showAnswer ? "" : " b3-button--outline"} b3-button--focus-visible" aria-pressed="${owner.showAnswer}"
+<button data-type="managementAnswers" type="button" class="b3-button${owner.showAnswer ? "" : " b3-button--outline"}" aria-pressed="${owner.showAnswer}"
  title="${escapeAttr(lang.flashcardManagementShowAnswerTip)}">${escapeHtml(lang.flashcardManagementShowAnswer)}</button>
 <button data-type="managementRefresh" type="button" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(lang.refresh)}">
 <svg aria-hidden="true"><use xlink:href="#iconRefresh"></use></svg></button>

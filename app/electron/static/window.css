@@ -73,9 +73,15 @@ h2 {
     flex-shrink: 0;
 }
 
-.b3-button:hover, .b3-button:focus {
+.b3-button:hover,
+.b3-button:focus-visible {
     text-decoration: none;
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 /.15);
+}
+
+.b3-button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
 }
 
 .b3-button:active {
@@ -232,7 +238,8 @@ kbd {
         background-color: #3573f0;
     }
 
-    .b3-button:hover, .b3-button:focus {
+    .b3-button:hover,
+    .b3-button:focus-visible {
         box-shadow: 0 1px 2px 0 rgb(0 0 0 / .3), 0 1px 3px 1px rgb(255 255 255 /.15);
     }
 

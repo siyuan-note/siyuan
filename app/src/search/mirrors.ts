@@ -11,12 +11,12 @@ export const renderSearchMirrors = (item: Pick<IBlock, "type">, mirrors?: Search
     }
     const links = mirrors.map(mirror => {
         const title = escapeHtmlTextAndAttr(getNotebookName(mirror.box) + mirror.hPath);
-        return `<button type="button" class="b3-button b3-button--text b3-button--focus-visible search__mirror-link" data-type="search-mirror" data-mirror-id="${escapeHtmlTextAndAttr(mirror.id)}" data-root-id="${escapeHtmlTextAndAttr(mirror.rootID)}" data-notebook-id="${escapeHtmlTextAndAttr(mirror.box)}">
+        return `<button type="button" class="b3-button b3-button--text search__mirror-link" data-type="search-mirror" data-mirror-id="${escapeHtmlTextAndAttr(mirror.id)}" data-root-id="${escapeHtmlTextAndAttr(mirror.rootID)}" data-notebook-id="${escapeHtmlTextAndAttr(mirror.box)}">
     <span class="fn__ellipsis">${title}</span>
 </button>`;
     }).join("");
     return {
-        toggle: `<button type="button" class="b3-button b3-button--text b3-button--focus-visible${compact ? " b3-button--small" : ""} search__mirror-toggle" data-type="search-mirrors" aria-expanded="false">
+        toggle: `<button type="button" class="b3-button b3-button--text${compact ? " b3-button--small" : ""} search__mirror-toggle" data-type="search-mirrors" aria-expanded="false">
     <svg class="b3-list-item__arrow" aria-hidden="true"><use xlink:href="#iconRight"></use></svg>
     <span class="fn__ellipsis">${window.siyuan.languages.searchOtherMirrors.replace("${x}", String(mirrors.length))}</span>
 </button>`,

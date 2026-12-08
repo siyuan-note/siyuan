@@ -1008,7 +1008,7 @@ ${mobile ? `<div data-flashcard-info class="card__v2-session-info" hidden>
 </div>
 </div>
 <div data-flashcard-inline-actions class="fn__flex card__action card__v2-session-actions fn__none">
-    <button data-type="resume-review" class="b3-button b3-button--outline b3-button--focus-visible" ${flashcardV2SaveShortcut()}>${window.siyuan.languages.continueReview1}</button>
+    <button data-type="resume-review" class="b3-button b3-button--outline" ${flashcardV2SaveShortcut()}>${window.siyuan.languages.continueReview1}</button>
 </div>
 <div data-flashcard-skip-recovery class="fn__flex card__action card__v2-session-actions fn__none" role="status">
     <span class="ft__error">${window.siyuan.languages.flashcardSkipIncomplete}</span>

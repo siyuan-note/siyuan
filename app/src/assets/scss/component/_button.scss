@@ -1,11 +1,3 @@
-@mixin button-hover-focus {
-  &:hover,
-  &:focus-visible,
-  &:focus:not(:where([data-button-focus-visible] *)) {
-    @content;
-  }
-}
-
 .b3-button {
   cursor: pointer;
   color: var(--b3-theme-on-primary, ButtonText);
@@ -34,9 +26,7 @@
   }
 
   &:hover,
-  &:focus:not(.b3-button--focus-visible):not(:where([data-button-focus-visible] *)),
-  &.b3-button--focus-visible:focus-visible,
-  :where([data-button-focus-visible]) &:focus-visible,
+  &:focus-visible,
   &--progress {
     text-decoration: none;
     box-shadow: var(--b3-button-shadow);
@@ -46,8 +36,8 @@
     box-shadow: var(--b3-button-active-shadow)
   }
 
-  :where([data-button-focus-visible]) &:focus-visible {
-    outline: 2px solid var(--b3-theme-primary);
+  &:focus-visible {
+    outline: 2px solid var(--b3-theme-primary, Highlight);
     outline-offset: 2px;
   }
 
@@ -112,9 +102,7 @@
     background-color: transparent;
 
     &:hover,
-    &:focus:not(.b3-button--focus-visible):not(:where([data-button-focus-visible] *)),
-    :where([data-button-focus-visible]) &:focus-visible,
-    &.b3-button--focus-visible:focus-visible {
+    &:focus-visible {
       background-color: var(--b3-theme-primary-lightest);
       box-shadow: none;
     }
@@ -129,7 +117,8 @@
     color: var(--b3-theme-on-primary, ButtonText);
     background-color: var(--b3-theme-primary, ButtonFace);
 
-    @include button-hover-focus {
+    &:hover,
+    &:focus-visible {
       background-color: var(--b3-theme-primary, ButtonFace);
       box-shadow: var(--b3-button-shadow);
     }
@@ -145,7 +134,8 @@
     color: var(--b3-theme-on-surface);
     background-color: transparent;
 
-    @include button-hover-focus {
+    &:hover,
+    &:focus-visible {
       background-color: var(--b3-list-hover);
       box-shadow: none;
     }
@@ -167,16 +157,9 @@
     text-decoration: none;
 
     &:hover,
-    &:focus:where(:not(.b3-button--focus-visible)):not(:where([data-button-focus-visible] *)),
-    :where([data-button-focus-visible]) &:focus-visible,
-    &.b3-button--focus-visible:focus-visible {
+    &:focus-visible {
       background-color: var(--b3-theme-primary-lightest);
       box-shadow: inset 0 0 0 1px var(--b3-theme-primary);
-    }
-
-    &.b3-button--focus-visible:focus-visible {
-      outline: 2px solid var(--b3-theme-primary);
-      outline-offset: 2px;
     }
 
     &:active {
@@ -190,7 +173,8 @@
     box-shadow: inset 0 0 0 .6px var(--b3-theme-error);
     background-color: transparent;
 
-    @include button-hover-focus {
+    &:hover,
+    &:focus-visible {
       background-color: var(--b3-card-error-background);
       box-shadow: inset 0 0 0 1px var(--b3-theme-error);
     }
@@ -243,7 +227,8 @@
     background-color: #fafbfc;
     color: var(--b3-theme-primary);
 
-    @include button-hover-focus {
+    &:hover,
+    &:focus-visible {
       background-color: #f3f4f6;
     }
   }

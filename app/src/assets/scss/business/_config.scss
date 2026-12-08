@@ -1987,6 +1987,25 @@
     margin-bottom: 16px;
   }
 
+  &__provider-icon {
+    position: relative;
+    align-self: center;
+  }
+
+  &__provider-icon > &__provider-badge {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+    border: 1px solid var(--b3-border-color);
+    border-radius: 50%;
+    background-color: var(--b3-theme-background);
+    object-fit: contain;
+  }
+
   &__sections {
     display: grid;
     gap: 12px;

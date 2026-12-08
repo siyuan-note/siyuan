@@ -164,7 +164,13 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
             defaultReasoningEffort: "high", reasoningEfforts: ["high"],
         }]});
         const provider = card.querySelector<HTMLElement>("[data-wallet-provider]");
-        check.equal(provider.querySelector("img").getAttribute("src"), "/stage/icon.png");
+        const [siyuanIcon, deepseekBadge] = provider.querySelectorAll<HTMLImageElement>(".b3-card__img > img");
+        check.equal(siyuanIcon.getAttribute("src"), "/stage/icon.png");
+        check.equal(deepseekBadge.getAttribute("src"), "/stage/images/ai-providers/deepseek-whale.svg");
+        const base = siyuanIcon.getBoundingClientRect();
+        const badge = deepseekBadge.getBoundingClientRect();
+        check.ok(badge.left > base.left && badge.top > base.top && badge.right <= base.right && badge.bottom <= base.bottom);
+        check.ok(badge.width < base.width && badge.height < base.height);
         check.equal(provider.querySelector(".config-name").textContent, languages.aiBuiltinProvider);
         const description = provider.querySelector(".b3-card__desc");
         check.equal(description.firstChild.textContent, languages.aiBuiltinMetered);

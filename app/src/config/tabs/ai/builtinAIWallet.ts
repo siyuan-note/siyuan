@@ -405,7 +405,10 @@ ${canTest ? control("test", lang.testConnection, "text") : ""}
         const snapshot = getBuiltinAIAccount();
         if (snapshot?.account?.accountStatus === 1) {
             if (!host.firstElementChild) host.innerHTML = `<div class="b3-card config-ai-wallet__card fn__pointer" role="button" tabindex="0" data-wallet-provider>
-<div class="b3-card__img"><img src="/stage/icon.png" alt=""></div>
+<div class="b3-card__img config-ai-wallet__provider-icon" aria-hidden="true">
+    <img src="/stage/icon.png" alt="">
+    <img class="config-ai-wallet__provider-badge" src="/stage/images/ai-providers/deepseek-whale.svg" alt="">
+</div>
 <div class="fn__flex-1 fn__flex-column">
     <div class="b3-card__info b3-card__info--left fn__flex-1">
         <div class="fn__ellipsis config-name">${escape(lang.aiBuiltinProvider)}</div>

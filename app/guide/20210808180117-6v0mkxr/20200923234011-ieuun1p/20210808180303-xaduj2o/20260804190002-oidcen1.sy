@@ -899,7 +899,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Desktop: authentication runs in the system browser while SiYuan waits for the result"
+									"Data": "Desktop: Sign in using the system browser, then click Open SiYuan to return to the window that started the sign-in"
 								}
 							]
 						}

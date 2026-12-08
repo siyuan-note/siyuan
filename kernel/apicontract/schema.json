@@ -67143,6 +67143,32 @@
       ],
       "additionalProperties": false
     },
+    "SystemOIDCDesktopPollRequestInput": {
+      "type": "object",
+      "properties": {
+        "handoffToken": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pollToken": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "SystemOIDCMobileData": {
       "anyOf": [
         {
@@ -201962,7 +201988,7 @@
       ],
       "body": "structJSON",
       "request": {
-        "$ref": "#/$defs/SystemOIDCPollRequestInput"
+        "$ref": "#/$defs/SystemOIDCDesktopPollRequestInput"
       },
       "response": {
         "anyOf": [

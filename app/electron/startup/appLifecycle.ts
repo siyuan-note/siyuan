@@ -2,7 +2,7 @@ import * as electron from "electron";
 import {isSystemShuttingDown, state, writeLog} from "../shared/runtime";
 import * as timing from "../shared/timing";
 import {APP_PAGE} from "../shared/pagePaths";
-import {isDeepLink} from "../shared/builtinArgs";
+import {isDeepLink, isDesktopOIDCHandoff} from "../shared/builtinArgs";
 import {relaunchConnection} from "../window/appExit";
 import {showWindow} from "../window/windowVisibility";
 import {getWindowPathname} from "../window/windowNavigation";
@@ -12,6 +12,7 @@ import {handleWebContentsCreated} from "../window/webviewDevTools";
 import {createRenderProcessGoneHandler} from "../window/rendererCrash";
 import {beginForcedSystemShutdown, beginGracefulSystemShutdown} from "./systemShutdown";
 import {queueSecondInstance} from "./secondInstance";
+import {dispatchDesktopOIDCHandoff} from "./oidcHandoff";
 import type {NotebookSystemLock} from "../kernel/notebookSystemLock";
 import {syncAfterResume} from "../window/syncAfterResume";
 import {getRemoteSession} from "../remote/connectionManager";
@@ -86,6 +87,10 @@ const handleOpenFile = (event: ElectronEvent, filePath: string): void => {
 const handleOpenURL = async (url: string): Promise<void> => {
     if (state.exit.updateInstall) {
         writeLog("ignored URL while installing update");
+        return;
+    }
+    if (isDesktopOIDCHandoff(url)) {
+        dispatchDesktopOIDCHandoff(url, state.workspaces);
         return;
     }
     if (!isDeepLink(url)) {

@@ -2401,10 +2401,11 @@ func corsMiddleware() gin.HandlerFunc {
 	allowCalDavMethods := strings.Join(CalDavMethods, ", ")
 	allowCardDavMethods := strings.Join(CardDavMethods, ", ")
 	wallpaperPath := apicontract.SystemGetLockScreenWallpaper.Definition().Path
+	oidcCallbackPath := apicontract.SystemOIDCCallback.Definition().Path
 
 	return func(c *gin.Context) {
-		// 登录页同源加载壁纸，读图请求和预检均不授予跨源访问权限。
-		if c.Request.URL.Path == wallpaperPath {
+		// 壁纸由登录页同源加载，OIDC 回调由浏览器直接导航，两者都不授予跨源读取权限。
+		if c.Request.URL.Path == wallpaperPath || c.Request.URL.Path == oidcCallbackPath {
 			if c.Request.Method == http.MethodOptions {
 				c.AbortWithStatus(http.StatusNoContent)
 				return

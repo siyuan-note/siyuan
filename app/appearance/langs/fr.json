@@ -4299,6 +4299,7 @@
 		"477": "Impossible d’enregistrer dans la galerie",
 		"478": "L’état de la synchronisation dans le cloud a changé. Veuillez réessayer",
 		"479": "Le délai de confirmation de l’enregistrement avant la synchronisation a expiré. Ramenez la fenêtre au premier plan et réessayez",
-		"480": "Le fournisseur a tronqué le résumé du contexte à sa limite de sortie. Votre conversation a été conservée"
+		"480": "Le fournisseur a tronqué le résumé du contexte à sa limite de sortie. Votre conversation a été conservée",
+		"481": "Ouvrir SiYuan"
 	}
 }

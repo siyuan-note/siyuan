@@ -4299,6 +4299,7 @@
 		"477": "Could not save to gallery",
 		"478": "The cloud sync state has changed. Please try again",
 		"479": "Timed out waiting for a window to save before sync. Bring the window to the foreground and retry",
-		"480": "The provider truncated the context summary at its output limit. Your conversation has been preserved"
+		"480": "The provider truncated the context summary at its output limit. Your conversation has been preserved",
+		"481": "Open SiYuan"
 	}
 }

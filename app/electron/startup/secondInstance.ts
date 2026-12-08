@@ -2,13 +2,14 @@
 // 运行期状态直接读 `runtime.state`，只有启动内核与创建主窗口由入口传入。
 import {errorMessage} from "../shared/errors";
 import {getArgFrom} from "../shared/argv";
-import {findDeepLink} from "../shared/builtinArgs";
+import {findDeepLink, isDesktopOIDCHandoff} from "../shared/builtinArgs";
 import {showWindow} from "../window/windowVisibility";
 import {isWindowInitialized} from "../window/windowRegistry";
 import {normalizeRemoteKernelOrigin, shouldForwardRemoteDeepLink} from "../remote/remoteKernel";
 import {state, writeLog} from "../shared/runtime";
 import {routeMarkdownLaunch} from "./markdownEditors";
 import {resumeWorkspaceStartup} from "./startupBranches";
+import {dispatchDesktopOIDCHandoff} from "./oidcHandoff";
 import type {Event as ElectronEvent} from "electron";
 import type {InitKernel, InitMainWindow, Workspace} from "../shared/types";
 import {Channel} from "../shared/channels";
@@ -118,6 +119,13 @@ const openLocalTarget = (argv: string[], {initKernel, initMainWindow}: SecondIns
 
 // 安装更新中、远端参数无效时直接忽略，避免打断正在进行的安装流程。
 const handleSecondInstance = (argv: string[], handlers: SecondInstanceHandlers, workingDirectory?: string): void => {
+    const handoff = argv.find(isDesktopOIDCHandoff);
+    if (handoff) {
+        if (!state.exit.updateInstall) {
+            dispatchDesktopOIDCHandoff(handoff, state.workspaces);
+        }
+        return;
+    }
     writeLog("second-instance [" + argv + "]");
     if (state.exit.updateInstall) {
         writeLog("ignored second instance while installing update");

@@ -881,29 +881,31 @@
     }
     window.handleOIDCAuthError = showOIDCError
 
-    let oidcPollTimer
-    const pollOIDC = (pollToken) => {
-        clearInterval(oidcPollTimer)
-        oidcPollTimer = setInterval(() => {
-            fetch('/api/system/oidc/poll', {
-                method: 'POST',
-                body: JSON.stringify({pollToken}),
-            }).then((response) => response.json()).then((response) => {
-                if (response.code !== 0) {
-                    clearInterval(oidcPollTimer)
-                    showOIDCError(response.msg)
-                    return
-                }
-                if (response.data.status === 'completed') {
-                    clearInterval(oidcPollTimer)
-                    window.location.href = response.data.to || toPath
-                }
-            }).catch(() => {
-                clearInterval(oidcPollTimer)
-                showOIDCError('{{.l13}}')
-            })
-        }, 1000)
+    let desktopOIDC
+    let desktopElectron
+    try {
+        desktopElectron = require('electron')
+    } catch (e) {
+        // 浏览器使用当前页面完成回调
     }
+    desktopElectron?.ipcRenderer?.on('siyuan-open-url', (_event, link) => {
+        const match = /^siyuan:\/\/oidc-login\/[1-9][0-9]{0,4}\/([A-Za-z0-9_-]{43})\/([A-Za-z0-9_-]{43})$/.exec(link)
+        if (!match || !desktopOIDC || match[1] !== desktopOIDC.state) {
+            return
+        }
+        const {pollToken} = desktopOIDC
+        desktopOIDC = undefined
+        fetch('/api/system/oidc/poll', {
+            method: 'POST',
+            body: JSON.stringify({pollToken, handoffToken: match[2]}),
+        }).then((response) => response.json()).then((response) => {
+            if (response.code !== 0 || response.data.status !== 'completed') {
+                showOIDCError(response.msg)
+                return
+            }
+            window.location.href = response.data.to || toPath
+        }).catch(() => showOIDCError('{{.l13}}'))
+    })
 
     const handleOIDCCallback = (callbackURL, retryCount = 0) => {
         fetch('/api/system/oidc/mobileCallback', {
@@ -930,22 +932,15 @@
         let flow = 'web'
         if (window.JSAndroid || window.JSHarmony || window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.openAuthURL) {
             flow = 'mobile'
-        } else {
-            try {
-                if (require('electron')) {
-                    flow = 'desktop'
-                }
-            } catch (e) {
-                // 浏览器使用当前页面完成回调
-            }
+        } else if (desktopElectron?.ipcRenderer && desktopElectron.shell) {
+            flow = 'desktop'
         }
         const button = document.getElementById('oidcLogin')
         button.disabled = true
         fetch('/api/system/oidc/start', {
             method: 'POST',
             body: JSON.stringify({flow, to: toPath, rememberMe: document.getElementById('rememberMe').checked}),
-        }).then((response) => response.json()).then((response) => {
-            button.disabled = false
+        }).then((response) => response.json()).then(async (response) => {
             if (response.code !== 0) {
                 showOIDCError(response.msg)
                 return
@@ -961,14 +956,21 @@
                 return
             }
             if (flow === 'desktop') {
-                require('electron').shell.openExternal(response.data.authURL)
-                pollOIDC(response.data.pollToken)
+                const state = new URL(response.data.authURL).searchParams.get('state')
+                if (!state || !response.data.pollToken) {
+                    showOIDCError('{{.l13}}')
+                    return
+                }
+                desktopOIDC = {state, pollToken: response.data.pollToken}
+                await desktopElectron.shell.openExternal(response.data.authURL)
                 return
             }
             window.location.href = response.data.authURL
         }).catch(() => {
-            button.disabled = false
+            desktopOIDC = undefined
             showOIDCError('{{.l13}}')
+        }).finally(() => {
+            button.disabled = false
         })
     }
 

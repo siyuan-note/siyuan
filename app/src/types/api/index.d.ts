@@ -3006,6 +3006,8 @@ export type SystemOIDCClaimRuleInput = { "claim"?: string | null; "operator"?: s
 
 export type SystemOIDCCompletedData = { "status": "completed"; "to": string; };
 
+export type SystemOIDCDesktopPollRequestInput = { "handoffToken"?: string | null; "pollToken"?: string | null; };
+
 export type SystemOIDCMobileData = (SystemOIDCMobileValidationData & { "to"?: never; }) | (SystemOIDCMobileRedirectData & { "validation"?: never; });
 
 export type SystemOIDCMobileRedirectData = { "to": string; };
@@ -10087,8 +10089,11 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["public"];
     };
+    /**
+     * 桌面端使用发起登录时的会话和轮询令牌查询状态，完成登录时还需提交系统浏览器交回的一次性凭据。
+     */
     "/api/system/oidc/poll": {
-        request: SystemOIDCPollRequestInput;
+        request: SystemOIDCDesktopPollRequestInput;
         response: { "code": 0; "data": SystemOIDCPollData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "structJSON";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */

@@ -197,6 +197,78 @@ func TestOIDCTransactionUsesSeparateBoundPollToken(t *testing.T) {
 	}
 }
 
+func TestOIDCDesktopHandoff(t *testing.T) {
+	setupOIDCTest(t)
+	transaction, err := newOIDCTransaction(&oidcStartInput{Flow: oidcFlowDesktop}, "desktop-binding", "127.0.0.1",
+		"https://127.0.0.1:6806/api/system/oidc/callback")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = storeOIDCTransaction(transaction); err != nil {
+		t.Fatal(err)
+	}
+	handoff, err := secureRandomToken(32)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if consumeOIDCDesktopHandoff(transaction.PollToken, transaction.Binding, handoff) {
+		t.Fatal("an incomplete login accepted a handoff")
+	}
+	completeOIDCTransactionWithHandoff(transaction.State, true, "", handoff)
+
+	recorder := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(recorder)
+	page := writeOIDCDesktopCallbackPage(c, transaction, handoff)
+	content := page.Binary()
+	if content == nil || !strings.Contains(string(content.Bytes), "siyuan://oidc-login/6806/"+transaction.State+"/"+handoff) ||
+		strings.Contains(string(content.Bytes), `http-equiv="refresh"`) || recorder.Header().Get("Cache-Control") != "no-store" {
+		t.Fatal("first callback did not offer a private handoff link")
+	}
+	repeated := respondRepeatedOIDCCallback(c, transaction)
+	if strings.Contains(string(repeated.Binary().Bytes), handoff) {
+		t.Fatal("repeated callback returned a handoff credential")
+	}
+	if consumeOIDCDesktopHandoff(transaction.PollToken, transaction.Binding, "") ||
+		consumeOIDCDesktopHandoff(transaction.PollToken, "other-binding", handoff) ||
+		consumeOIDCDesktopHandoff(transaction.State, transaction.Binding, handoff) {
+		t.Fatal("the desktop handoff was not bound to both session and poll token")
+	}
+	engine := gin.New()
+	engine.Use(ginSessions.Sessions("siyuan", cookie.NewStore([]byte("oidc-handoff-test-key"))))
+	engine.GET("/session", func(c *gin.Context) {
+		session := util.GetSession(c)
+		util.GetWorkspaceSession(session).OIDCBinding = transaction.Binding
+		if err := session.Save(c); err != nil {
+			t.Fatal(err)
+		}
+		c.Status(http.StatusNoContent)
+	})
+	engine.POST("/complete", func(c *gin.Context) {
+		response := OIDCPoll(c, apicontract.SystemOIDCDesktopPollRequest{
+			SystemOIDCPollRequest: apicontract.SystemOIDCPollRequest{PollToken: transaction.PollToken},
+			HandoffToken:          handoff,
+		})
+		if response.Code() != 0 {
+			t.Fatalf("could not complete desktop sign-in: %s", response.Message())
+		}
+		c.Status(http.StatusNoContent)
+	})
+	start := httptest.NewRecorder()
+	engine.ServeHTTP(start, httptest.NewRequest(http.MethodGet, "/session", nil))
+	request := httptest.NewRequest(http.MethodPost, "/complete", nil)
+	for _, sessionCookie := range start.Result().Cookies() {
+		request.AddCookie(sessionCookie)
+	}
+	completion := httptest.NewRecorder()
+	engine.ServeHTTP(completion, request)
+	if completion.Code != http.StatusNoContent || len(completion.Result().Cookies()) == 0 {
+		t.Fatal("desktop sign-in did not issue a session cookie")
+	}
+	if consumeOIDCDesktopHandoff(transaction.PollToken, transaction.Binding, handoff) {
+		t.Fatal("the desktop handoff was accepted more than once")
+	}
+}
+
 func TestOIDCTransactionCanOnlyBeClaimedOnceConcurrently(t *testing.T) {
 	setupOIDCTest(t)
 	transaction := &oidcTransaction{State: "concurrent", Binding: "binding", ConfigVersion: oidcConfigurationVersion(Conf.GetOIDC()),

@@ -32,11 +32,19 @@ func TestCORSMiddlewareAllowsAppIDHeader(t *testing.T) {
 }
 
 func TestCORSMiddlewareDoesNotAllowCrossOriginWallpaper(t *testing.T) {
+	testCORSMiddlewarePrivateRoute(t, apicontract.SystemGetLockScreenWallpaper.Definition().Path)
+}
+
+func TestCORSMiddlewareDoesNotAllowCrossOriginOIDCCallback(t *testing.T) {
+	testCORSMiddlewarePrivateRoute(t, apicontract.SystemOIDCCallback.Definition().Path)
+}
+
+func testCORSMiddlewarePrivateRoute(t *testing.T, path string) {
+	t.Helper()
 	gin.SetMode(gin.TestMode)
 	engine := gin.New()
 	engine.Use(corsMiddleware())
-	wallpaperPath := apicontract.SystemGetLockScreenWallpaper.Definition().Path
-	engine.GET(wallpaperPath, func(c *gin.Context) { c.Status(http.StatusOK) })
+	engine.GET(path, func(c *gin.Context) { c.Status(http.StatusOK) })
 
 	for _, test := range []struct {
 		method string
@@ -46,7 +54,7 @@ func TestCORSMiddlewareDoesNotAllowCrossOriginWallpaper(t *testing.T) {
 		{http.MethodOptions, http.StatusNoContent},
 	} {
 		t.Run(test.method, func(t *testing.T) {
-			request := httptest.NewRequest(test.method, wallpaperPath+"?v=1", nil)
+			request := httptest.NewRequest(test.method, path+"?v=1", nil)
 			request.Header.Set("Origin", "https://other.example")
 			if test.method == http.MethodOptions {
 				request.Header.Set("Access-Control-Request-Method", http.MethodGet)
@@ -58,7 +66,7 @@ func TestCORSMiddlewareDoesNotAllowCrossOriginWallpaper(t *testing.T) {
 			}
 			for header := range response.Header() {
 				if strings.HasPrefix(header, "Access-Control-") {
-					t.Errorf("wallpaper response advertised CORS: %s", header)
+					t.Errorf("private response advertised CORS: %s", header)
 				}
 			}
 		})

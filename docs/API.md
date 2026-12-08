@@ -1238,6 +1238,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 ### Update a block
 
 * `/api/block/updateBlock`
+* Updating a content block sets its `updated` timestamp and those of its ancestors, including the document, to the current time. For the target block, this replaces any `updated` value supplied in the content.
 * Parameters
 
   ```json
@@ -1282,6 +1283,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 ### Delete a block
 
 * `/api/block/deleteBlock`
+* Deleting a content block sets the `updated` timestamps of its surviving ancestors, including the document, to the current time.
 * Parameters
 
   ```json

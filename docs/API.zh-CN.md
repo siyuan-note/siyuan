@@ -1236,6 +1236,7 @@ if (response.code === 0 && response.data) {
 ### 更新块
 
 * `/api/block/updateBlock`
+* 更新内容块时，将该块及其祖先块（包括所属文档）的 `updated` 设为当前时间。目标块在传入内容中携带的 `updated` 会被覆盖。
 * 参数
 
   ```json
@@ -1280,6 +1281,7 @@ if (response.code === 0 && response.data) {
 ### 删除块
 
 * `/api/block/deleteBlock`
+* 删除内容块时，将其仍存在的祖先块（包括所属文档）的 `updated` 设为当前时间。
 * 参数
 
   ```json

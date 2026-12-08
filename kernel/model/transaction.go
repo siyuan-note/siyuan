@@ -1552,6 +1552,10 @@ func (tx *Transaction) doDelete0(operation *Operation, tree *parse.Tree) (delete
 
 	parent := node.Parent
 	tx.markListItemFoldCandidate(parent, tree)
+	updated := util.CurrentTimeSecondsStr()
+	for _, ancestor := range treenode.ParentNodesWithHeadings(node) {
+		ancestor.SetIALAttr("updated", updated)
+	}
 	if nil != node.Next && ast.NodeKramdownBlockIAL == node.Next.Type && bytes.Contains(node.Next.Tokens, []byte(node.ID)) {
 		// 列表块撤销状态异常 https://github.com/siyuan-note/siyuan/issues/3985
 		node.Next.Unlink()

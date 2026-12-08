@@ -46,13 +46,14 @@ const sources = () => {
         .replace(/^import .*;\r?\n/gm, "").replaceAll("export const ", "const ");
     const nativeMenu = ts.createSourceFile("nativeTextMenu.ts", readFileSync(path.join(__dirname,
         "../src/protyle/wysiwyg/nativeTextMenu.ts"), "utf8"), ts.ScriptTarget.Latest, true);
-    const usesNativeTextMenu = nativeMenu.statements.find(node => ts.isVariableStatement(node) &&
-        node.declarationList.declarations.some(item => item.name.getText(nativeMenu) === "usesNativeTextMenu"));
-    assert.ok(usesNativeTextMenu);
+    const nativeMenuGuards = nativeMenu.statements.filter(node => ts.isVariableStatement(node) &&
+        node.declarationList.declarations.some(item =>
+            ["usesNativeTextMenu", "shouldUseNativeTextMenu"].includes(item.name.getText(nativeMenu))));
+    assert.equal(nativeMenuGuards.length, 2);
     return [false, true].map(mobile => ts.transpileModule(preprocess(
         `const bind = function(protyle) {let beforeContextmenuRange; ${bindings.join(";\n")};};\n` +
         range.getText(selection).replace("export ", "") + "\n" + wordSelection + "\n" + touchSelection + "\n" +
-        usesNativeTextMenu.getText(nativeMenu).replace("export ", ""), mobile), {
+        nativeMenuGuards.map(node => node.getText(nativeMenu).replace("export ", "")).join("\n"), mobile), {
         compilerOptions: {target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS},
     }).outputText);
 };
@@ -69,7 +70,7 @@ const cases = async compiled => {
         const selection = getSelection();
         const menus = [];
         const callbacks = {};
-        let iosDevice = false;
+        let platform = "body--windows";
         const protyle = {element: root, wysiwyg: {element: root}, toolbar: {
             isMultiSelectMode: () => false, element: document.createElement("div"), subElement: document.createElement("div"),
         }, gutter: {renderMenu: () => menus.push({blockMenu: true})}};
@@ -77,7 +78,7 @@ const cases = async compiled => {
         const closest = node => (node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement).closest("[data-node-id]");
         const dependencies = {
             isMobile: () => mobile,
-            isIOSDevice: () => iosDevice,
+            resolvePlatformClass: () => platform,
             getBlockSelectionModeElement: () => undefined,
             isInEmbedBlock: () => undefined,
             hasClosestBlock: closest,
@@ -165,17 +166,48 @@ const cases = async compiled => {
         check.equal(menus[0].copy(), "为什么");
         check.equal(selection.toString(), "为什么");
         delete dependencies.window.JSAndroid;
-        if (mobile) {
-            iosDevice = true;
+        for (platform of ["body--ios", "body--android", "body--harmony"]) {
             const selectedText = selection.toString();
             menus.length = 0;
             prevented = false;
+            protyle.toolbar.subElement.classList.remove("fn__none");
             await callbacks.contextmenu({shiftKey: false, target: blocks[1].firstElementChild, detail: {},
                 clientX: 20, clientY: 20, stopPropagation() {}, preventDefault() { prevented = true; }});
-            check.equal(prevented, false, "iOS keeps the native text menu");
-            check.equal(menus.length, 0, "iOS does not overlay the application text menu");
+            check.equal(prevented, !mobile, platform);
+            check.equal(menus.length, mobile ? 0 : 1, platform);
             check.equal(selection.toString(), selectedText);
-            check.equal(protyle.toolbar.subElement.classList.contains("fn__none"), true);
+            check.equal(protyle.toolbar.subElement.classList.contains("fn__none"), mobile);
+        }
+        if (mobile) {
+            dependencies.window.JSHarmony = {setNativeTextSelectionMenuDisabled() {}};
+            menus.length = 0;
+            await callbacks.contextmenu({shiftKey: false, target: blocks[1].firstElementChild, detail: {},
+                clientX: 20, clientY: 20, stopPropagation() {}, preventDefault() {}});
+            check.equal(menus.length, 1, "Harmony clients managing their native menu show the SiYuan menu");
+            platform = "body--android";
+            menus.length = 0;
+            await callbacks.contextmenu({shiftKey: false, target: root, detail: {target: blocks[1].firstElementChild},
+                clientX: 20, clientY: 20, stopPropagation() {}, preventDefault() {}});
+            check.equal(menus.length, 1, "an explicit keyboard menu still opens");
+            menus.length = 0;
+            const mouseMenu = new PointerEvent("contextmenu", {pointerType: "mouse", cancelable: true, clientX: 20, clientY: 20});
+            Object.defineProperty(mouseMenu, "target", {value: blocks[1].firstElementChild});
+            await callbacks.contextmenu(mouseMenu);
+            check.equal(mouseMenu.defaultPrevented, true);
+            check.equal(menus.length, 1, "a physical mouse still opens the editor menu");
+
+            const prepared = [];
+            dependencies.window.JSAndroid = {
+                getWordSelection: () => "[7,10]",
+                prepareWordSelection: (...args) => { prepared.push(args); return true; },
+            };
+            selection.setBaseAndExtent(texts[1], 8, texts[1], 9);
+            menus.length = 0;
+            await callbacks.contextmenu({isTrusted: true, shiftKey: false, target: blocks[1].firstElementChild, detail: {},
+                clientX: 20, clientY: 20, stopPropagation() {}, preventDefault() { check.fail("Prevented native menu"); }});
+            check.deepEqual(prepared, [["为什么", -1, 1]]);
+            check.equal(selection.toString(), "什");
+            check.equal(menus.length, 0);
         }
         window.removeEventListener("error", recordEventError);
     }

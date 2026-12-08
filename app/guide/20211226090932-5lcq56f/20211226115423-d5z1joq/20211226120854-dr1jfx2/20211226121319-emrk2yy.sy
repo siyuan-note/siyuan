@@ -95,6 +95,20 @@
 			]
 		},
 		{
+			"ID": "20261208111929-vy8kdq3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208111929-vy8kdq3",
+				"updated": "20261208111929"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在行動端介面，長按文字後可拖曳選取控點調整範圍，再使用鍵盤上方的工具列設定粗體、斜體等格式。"
+				}
+			]
+		},
+		{
 			"ID": "20211226122008-1e014nh",
 			"Type": "NodeList",
 			"ListData": {},

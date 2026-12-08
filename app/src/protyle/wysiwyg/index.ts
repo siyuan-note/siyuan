@@ -19,7 +19,7 @@ import {isTabTextBoundary} from "./tabsBoundary";
 import {captureCompositionText} from "./compositionCaret";
 import {isCommittedTextInput, prepareInlineMathComposition} from "./compositionInput";
 import {bindIOSTouchCaret} from "./touchCaret";
-import {usesNativeTextMenu} from "./nativeTextMenu";
+import {shouldUseNativeTextMenu} from "./nativeTextMenu";
 import {bindListMarkerCaret} from "./listMarkerCaret";
 import {clearTouchBlockSelection} from "./touchBlockSelection";
 import {getSuperBlockColumnResize} from "../../block/superBlockResize";
@@ -3808,18 +3808,17 @@ export class WYSIWYG {
             }
             const selectElements = protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select");
             /// #if MOBILE
-            if (isIOSDevice() && selectElements.length === 0 && !isInEmbedBlock(target) &&
-                usesNativeTextMenu(target, this.element)) {
+            if (!event.detail.target && (!(event instanceof PointerEvent) || event.pointerType !== "mouse") &&
+                selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
                 // 不在系统选词菜单上叠加正文浮层，保留原生选区和选择手柄。
                 protyle.toolbar.subElement.classList.add("fn__none");
-                return;
-            }
-            if (event.isTrusted && !protyle.disabled && window.JSAndroid?.prepareWordSelection &&
-                selectElements.length === 0 && target.closest('[contenteditable="true"]') && !isInEmbedBlock(target)) {
-                const blockElement = hasClosestBlock(target);
-                if (blockElement && expandAndroidWordSelection(blockElement, true)) {
-                    return;
+                if (event.isTrusted && !protyle.disabled && window.JSAndroid?.prepareWordSelection) {
+                    const blockElement = hasClosestBlock(target);
+                    if (blockElement) {
+                        expandAndroidWordSelection(blockElement, true);
+                    }
                 }
+                return;
             }
             /// #endif
             /// #if BROWSER
@@ -4861,7 +4860,7 @@ export class WYSIWYG {
             }
             const target = event.target as HTMLElement;
             /// #if MOBILE
-            if (isIOSDevice() && usesNativeTextMenu(target, this.element)) {
+            if (shouldUseNativeTextMenu(target, this.element)) {
                 // 双击选词与长按共用系统文字菜单，避免正文浮层覆盖后续触摸位置。
                 protyle.toolbar.subElement.classList.add("fn__none");
                 return;

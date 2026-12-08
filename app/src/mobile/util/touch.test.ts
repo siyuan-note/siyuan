@@ -74,10 +74,10 @@ const fixture = (text = "\u200b\n", collapsed = false, inside = true) => {
         "../../protyle/util/hasClosest": {hasClosestBlock: () => blockTouch ? element : null,
             hasClosestByAttribute: (target: typeof element, name: string) =>
                 name === "data-prevent-swipe" && target.dataset.preventSwipe === "true" ? target : null,
-            hasClosestByClassName: (): null => null},
+            hasClosestByClassName: (): null => null, isInEmbedBlock: () => false},
         "../../protyle/util/compatibility": {isIPhone: () => false, isIOSDevice: () => nativeMenu,
             isInAndroid: () => false, isInHarmony: () => false},
-        "../../protyle/wysiwyg/nativeTextMenu": {usesNativeTextMenu: () => nativeMenu},
+        "../../protyle/wysiwyg/nativeTextMenu": {usesNativeTextMenu: () => nativeMenu, shouldUseNativeTextMenu: () => nativeMenu},
         "../../protyle/util/selection": {getRangeByPoint: () => range},
         "./blockSelection": {getMobileBlockSelectionElement: (value: unknown) => value},
         "./touchGesture": touchGesture,

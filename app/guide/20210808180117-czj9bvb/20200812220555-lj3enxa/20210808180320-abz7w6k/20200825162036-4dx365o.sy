@@ -95,6 +95,20 @@
 			]
 		},
 		{
+			"ID": "20261208111929-av4fds2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208111929-av4fds2",
+				"updated": "20261208111929"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在移动端界面，长按文字后可以拖动选区手柄调整范围，再用键盘上方的工具栏设置加粗、斜体等格式。"
+				}
+			]
+		},
+		{
 			"ID": "20210104091228-ttcj9nm",
 			"Type": "NodeList",
 			"ListData": {},

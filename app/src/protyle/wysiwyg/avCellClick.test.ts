@@ -119,7 +119,7 @@ const checkClicks = async (code: string, mobile: boolean) => {
     const dependencies = {
         Constants: {SIZE_DRAG_THRESHOLD: 5, KEYCODELIST: {32: " ", 45: "Insert"}},
         protyle, isMobile: () => mobile, isOnlyMeta: (event: MouseEvent) => event.ctrlKey || event.metaKey,
-        isIOSDevice: () => false, focusSideBlock() {},
+        shouldUseNativeTextMenu: () => false, focusSideBlock() {},
         hasClosestByClassName: closest, hasClosestBlock: closestAV, getAVHost: closestAV,
         hasClosestByTag: (target: Element, tag: string) => target?.closest(tag),
         hasClosestByAttribute: (target: Element, name: string, value: string) => target.closest(`[${name}="${value}"]`),

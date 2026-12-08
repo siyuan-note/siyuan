@@ -108,7 +108,7 @@
     "stylelint": "^18.2.0",
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vditor": "4.0.2-alpha.13",
+    "vditor": "4.0.2-alpha.14",
     "webpack": "^5.113.0",
     "webpack-bundle-analyzer": "^5.4.3",
     "webpack-cli": "^7.3.1"

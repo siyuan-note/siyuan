@@ -58,6 +58,15 @@ const runElectron = async options => {
                 setTimeout(check, 25);
             }; check();
         })`);
+        await window.webContents.executeJavaScript(`new Promise((resolve, reject) => {
+            const deadline = Date.now() + 10000;
+            const check = () => {
+                const previews = document.querySelectorAll("#markdownEditor .markdown-diagram");
+                if (previews.length === 2) return resolve();
+                if (Date.now() > deadline) return reject(new Error("Native offline diagram previews: " + previews.length));
+                setTimeout(check, 25);
+            }; check();
+        })`);
         assert.equal(window.getTitle(), "A.md", "page initialization keeps the native filename title");
         const pageTitleChanged = once(window, "page-title-updated", {signal: AbortSignal.timeout(5000)});
         await window.webContents.executeJavaScript("document.title = 'SiYuan'; void 0;");
@@ -345,7 +354,8 @@ test("the production sandboxed page highlights code and preserves save, switch a
         fs.mkdirSync(documents);
         const document = path.join(documents, "A.md");
         const secondDocument = path.join(documents, "B.md");
-        const initialContent = "# Original document\n\n```js\ndocument.body.insertAdjacentHTML('afterbegin', ``);\n```\n";
+        const initialContent = "# Original document\n\n```js\ndocument.body.insertAdjacentHTML('afterbegin', ``);\n```\n" +
+            "\n```mermaid\nflowchart TD\nA --> B\n```\n\n```graphviz\ndigraph { A -> B }\n```\n";
         fs.writeFileSync(document, initialContent);
         fs.writeFileSync(secondDocument, "# Second document\n");
         const script = path.join(temporary, "run.cjs");

@@ -396,7 +396,8 @@ test("DevTools shortcuts toggle only the receiving window and ignore repeats and
 });
 
 test("static protocol confines local resources and network access permits only HTTP image GET requests", async t => {
-    const {directory, manager} = await fixture(t);
+    const {directory, build, manager} = await fixture(t);
+    await fs.writeFile(path.join(build, "graphviz-worker.js"), "// Graphviz worker");
     const window = await manager.open();
     const origin = new URL(window.url);
     const base = `${origin.protocol}//${origin.host}`;
@@ -405,6 +406,11 @@ test("static protocol confines local resources and network access permits only H
     assert.match(await response.text(), /Markdown/);
     assert.match(response.headers.get("content-security-policy"), /frame-src 'none'/);
     assert.equal(response.headers.get("content-security-policy").includes("unsafe-eval"), false);
+    assert.ok(response.headers.get("content-security-policy").includes("worker-src " + base + "/graphviz-worker.js"));
+    const worker = await window.request({url: base + "/graphviz-worker.js", method: "GET"});
+    assert.equal(worker.status, 200);
+    assert.equal(worker.headers.get("content-security-policy"),
+        "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'");
     assert.match(response.headers.get("content-security-policy"), /img-src [^;]*http: https:/);
     await fs.writeFile(path.join(directory, "private.txt"), "secret");
     for (const url of [base + "/..%2f..%2fprivate.txt", window.url.replace(origin.hostname, "foreign"),

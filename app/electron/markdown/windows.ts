@@ -67,6 +67,8 @@ type MarkdownWindowRecord = {
 const scheme = "siyuan-markdown";
 const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http: https:; " +
     "font-src 'self' data:; connect-src 'self'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+const graphvizWorkerPath = "/graphviz-worker.js";
+const graphvizWorkerCSP = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'";
 const staticTypes: Record<string, string> = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
     ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".gif": "image/gif", ".jpg": "image/jpeg",
     ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf", ".map": "application/json"};
@@ -283,9 +285,11 @@ const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, root
                 const theme = record.appearance.theme;
                 const dark = theme === "dark" || theme === "system" && nativeTheme?.shouldUseDarkColors;
                 const html = await fs.readFile(canonical, "utf8");
+                const pageCSP = csp + `; worker-src ${scheme}://${url.host}${graphvizWorkerPath}`;
                 return new Response(dark ? html.replace("./appearance/themes/daylight/theme.css", "./appearance/themes/midnight/theme.css") : html,
-                    {headers: {...headers, "Content-Type": "text/html"}});
+                    {headers: {...headers, "Content-Security-Policy": pageCSP, "Content-Type": "text/html"}});
             }
+            if (url.pathname === graphvizWorkerPath) headers["Content-Security-Policy"] = graphvizWorkerCSP;
             return new Response(await fs.readFile(canonical), {headers: {...headers, "Content-Type": staticTypes[path.extname(canonical)] || "application/octet-stream"}});
         } catch {
             return new Response(null, {status: 404});

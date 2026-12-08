@@ -2242,6 +2242,8 @@ The field types (`keyType`) are:
 
 * `/api/av/renderAttributeView`
 
+Temporary filters are decoded within the request nesting and size limits. Requests that exceed the limits are rejected before rendering.
+
 For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access. A target item the reader cannot access returns `itemNotFound`.
 
 Ordinary HTTP template parsing or evaluation errors are returned in the affected field while the database remains available; cancellation, notebook locking, and execution limits still terminate rendering.

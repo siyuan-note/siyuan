@@ -166,7 +166,7 @@ const browserCases = async (sources: Record<string, string>, languages: Record<s
         const provider = card.querySelector<HTMLElement>("[data-wallet-provider]");
         const [siyuanIcon, deepseekBadge] = provider.querySelectorAll<HTMLImageElement>(".b3-card__img > img");
         check.equal(siyuanIcon.getAttribute("src"), "/stage/icon.png");
-        check.equal(deepseekBadge.getAttribute("src"), "/stage/images/ai-providers/deepseek-whale.svg");
+        check.equal(deepseekBadge.getAttribute("src"), "/stage/images/ai-providers/deepseek.svg");
         const base = siyuanIcon.getBoundingClientRect();
         const badge = deepseekBadge.getBoundingClientRect();
         check.ok(badge.left > base.left && badge.top > base.top && badge.right <= base.right && badge.bottom <= base.bottom);

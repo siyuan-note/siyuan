@@ -1217,7 +1217,7 @@ body.mobile-topbar--merged {
       }
 
       &__content {
-        margin: 1px max(12px, env(safe-area-inset-right)) 1px max(12px, env(safe-area-inset-left));
+        margin: 12px max(12px, env(safe-area-inset-right)) 1px max(12px, env(safe-area-inset-left));
 
         .b3-card {
           min-width: 0;

@@ -1,5 +1,5 @@
 import {Dialog} from "./index";
-import {AdaptiveDialog, MobileSheetOptions} from "./adaptiveDialog";
+import {AdaptiveDialog, MobileSheetOptions, resolveMobileSheetOptions} from "./adaptiveDialog";
 import {isMobile} from "../util/functions";
 import {escapeHtml} from "../util/escape";
 
@@ -97,15 +97,15 @@ const createDesktopInputDialog = <T extends Dialog>(options: IBaseInputDialogOpt
     confirmElement.addEventListener("click", () => {
         // 提交时将焦点交回输入框，校验未通过时可直接继续输入。
         inputElement.focus();
-        const result = options.onConfirm(inputElement.value, dialog);
         if (!awaitConfirm) {
+            options.onConfirm(inputElement.value, dialog);
             return;
         }
-        void Promise.resolve(result).then(success => {
-            if (success === true) {
+        void (async () => {
+            if (await options.onConfirm(inputElement.value, dialog) === true) {
                 dialog.destroy();
             }
-        }).catch(error => console.error(error));
+        })().catch(error => console.error(error));
     });
     dialog.element.querySelectorAll<HTMLButtonElement>("[data-input-action]").forEach(button => {
         button.addEventListener("click", () => {
@@ -124,9 +124,6 @@ const createDesktopInputDialog = <T extends Dialog>(options: IBaseInputDialogOpt
     }
     return dialog;
 };
-
-export const openPluginInputDialog = (options: IBaseInputDialogOptions<Dialog, void>): Dialog =>
-    createDesktopInputDialog(options, Dialog);
 
 // 移动端底部 sheet：触控按钮与分组布局与 confirmDialog 一致。
 const createSheetInputDialog = (options: IInputDialogOptions): Dialog => {
@@ -207,3 +204,18 @@ const createSheetInputDialog = (options: IInputDialogOptions): Dialog => {
 // 内部统一入口：移动端使用底部 sheet，桌面端保留提交生命周期。
 export const openInputDialog = (options: IInputDialogOptions): Dialog =>
     isMobile() ? createSheetInputDialog(options) : createDesktopInputDialog(options, AdaptiveDialog, options.awaitConfirm);
+
+type PluginInputDialogOptions =
+    (IBaseInputDialogOptions<Dialog, void> & (
+        {mobileSheet?: boolean | MobileSheetOptions, awaitConfirm?: false} |
+        {mobileSheet?: false, awaitConfirm?: boolean}
+    )) |
+    (IBaseInputDialogOptions<Dialog> & {mobileSheet: boolean | MobileSheetOptions, awaitConfirm: boolean});
+
+export const openPluginInputDialog = (options: PluginInputDialogOptions): Dialog => {
+    const mobileSheet = resolveMobileSheetOptions(options.mobileSheet);
+    if (mobileSheet && isMobile()) {
+        return createSheetInputDialog({...options, mobileSheet});
+    }
+    return createDesktopInputDialog(options, Dialog, !!mobileSheet && options.awaitConfirm);
+};

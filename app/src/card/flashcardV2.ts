@@ -1839,7 +1839,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
             height: "70vh",
             content: `<div class="b3-dialog__content card__v2-panel card__v2-panel--with-actions">
 ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashcardInheritedTags(tags, inheritedTagIDs)}</div>`}
-<input data-tag-search type="search" class="b3-text-field fn__block" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}">
+<input data-tag-search type="search" class="b3-text-field" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}">
 ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selected-tags">${renderFlashcardSelectedTags(tags, selected)}</div>`}
 <div data-tag-list class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly)}</div>
 <details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.newTag}</span></summary>

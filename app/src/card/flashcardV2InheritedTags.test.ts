@@ -2,7 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
+import {compile, Logger} from "sass";
 import {ScriptTarget, transpileModule} from "typescript";
+import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
 const script = source.slice(source.indexOf("const flashcardTagPath ="), source.indexOf("const renderFlashcardTagChoices =")) +
     source.slice(source.indexOf("const renderFlashcardInheritedTags ="), source.indexOf("const openFlashcardV2Tags ="));
@@ -41,4 +43,46 @@ test("only single-card editor receives source tags while assignments remain dire
     const save = source.slice(source.indexOf("const openFlashcardV2Tags ="), source.indexOf("const openFlashcardV2FlagDefinitions ="));
     assert.match(save, /initialAssignments\[id\] \|\| \[\] : selectedTagIDs/);
     assert.doesNotMatch(save, /effectiveTagIDs/);
+});
+
+test("current card tag search fits the dialog without a horizontal scrollbar", {skip: !canRunBrowser, timeout: 45000}, async () => {
+    const editor = source.slice(source.indexOf("const openFlashcardV2Tags ="));
+    const start = editor.indexOf("content: `") + "content: ".length;
+    const template = editor.slice(start, editor.indexOf("`,\n        });", start) + 1);
+    const languages = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
+    const tags = [{id: "tag-a", name: "First"}, {id: "tag-b", name: "Second"}];
+    const html = runInNewContext(template, {
+        ...context, window: {siyuan: {languages}}, lang: languages, definitionsOnly: false,
+        tags, inheritedTagIDs: ["tag-a"], selected: new Set(), mixed: new Set(), flashcardV2DisclosureIcon: "",
+        renderFlashcardInheritedTags: context.render, renderFlashcardSelectedTags: () => "",
+        renderFlashcardTagChoices: () => tags.map(tag => '<label class="b3-list-item"><input type="checkbox">' + tag.name + "</label>").join(""),
+        flashcardTagParentOptions: () => "",
+    });
+    const compileStyles = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (fixture, desktopCSS) => {
+        const style = document.head.appendChild(document.createElement("style"));
+        document.body.innerHTML = '<div class="b3-dialog b3-dialog--open"><div class="b3-dialog__container" style="height: 70vh">' +
+            '<div class="b3-dialog__header">Current card tags</div><div class="b3-dialog__body">' + fixture.html + "</div></div></div>";
+        const dialog = document.querySelector<HTMLElement>(".b3-dialog__container");
+        const body = dialog.querySelector<HTMLElement>(".b3-dialog__body");
+        const content = dialog.querySelector<HTMLElement>(".b3-dialog__content");
+        const search = dialog.querySelector<HTMLInputElement>("[data-tag-search]");
+        const list = dialog.querySelector<HTMLElement>("[data-tag-list]");
+        for (const [width, css, theme] of [[520, desktopCSS, "light"], [320, fixture.mobileCSS, "dark"]] as const) {
+            document.documentElement.dataset.themeMode = theme;
+            style.textContent = css + fixture[theme];
+            dialog.style.width = width + "px";
+            const field = search.getBoundingClientRect();
+            const tags = list.getBoundingClientRect();
+            if (field.width === 0 || Math.abs(field.right - tags.right) > 1 || Math.abs(field.left - tags.left) > 1 ||
+                body.scrollWidth > body.clientWidth || content.scrollWidth > content.clientWidth) {
+                throw new Error("Tag search overflows at " + width + "px: " + JSON.stringify({
+                    search: field.width, list: tags.width, scroll: content.scrollWidth, client: content.clientWidth,
+                }));
+            }
+        }
+        return "fits";
+    }, {html, mobileCSS: compileStyles("mobile"), light: readFileSync("appearance/themes/daylight/theme.css", "utf8"),
+        dark: readFileSync("appearance/themes/midnight/theme.css", "utf8")}, compileStyles("base"), {width: 650, height: 800});
+    assert.equal(result.trim(), "fits");
 });

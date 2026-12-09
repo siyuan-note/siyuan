@@ -75,7 +75,7 @@ type FlashcardSearchOptions struct {
 	SortDescending bool `json:"sortDescending,omitempty" api:"optional,nullable"`
 	// OrderedCardIDs 与筛选取交集，未分组且未指定 sortBy 时按给定顺序分页。
 	// 省略或传 null 匹配全部，空数组匹配零张，重复 ID 取第一次出现的位置，最多一百万项。
-	OrderedCardIDs []string `json:"orderedCardIDs" api:"optional,nullable"`
+	OrderedCardIDs []string `json:"orderedCardIDs,omitempty" api:"optional,nullable"`
 	Limit          int      `json:"limit" api:"optional,nullable"`
 	Offset         int      `json:"offset" api:"optional,nullable"`
 }

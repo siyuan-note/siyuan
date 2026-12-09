@@ -563,6 +563,8 @@ func settingFileTreePayload(value *conf.FileTree) *apicontract.SettingFileTree {
 	result.ParentDocTitleClickMode = value.ParentDocTitleClickMode
 	boxDocEnabled := value.BoxDocEnabled
 	result.BoxDocEnabled = &boxDocEnabled
+	showLockedNotebooks := value.ShowLockedNotebooks
+	result.ShowLockedNotebooks = &showLockedNotebooks
 	useSVGDefaultIcon := value.UseSVGDefaultIcon
 	result.UseSVGDefaultIcon = &useSVGDefaultIcon
 	result.RefCreateSaveBox = value.RefCreateSaveBox

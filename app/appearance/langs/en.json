@@ -1,4 +1,6 @@
 {
+	"showLockedNotebooks": "Show locked notebooks in the document tree",
+	"showLockedNotebooksDesc": "Keep the encrypted notebook name and lock icon in place in the document tree. Click the notebook and enter the master password to unlock it",
 	"tableHeightResizeTip": "Adjust visible table height",
 	"flashcardDueTime": "Due time",
 	"flashcardQueueOrder": "Review queue order",

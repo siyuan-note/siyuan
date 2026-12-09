@@ -278,7 +278,7 @@ export class DocTreeController {
             return root;
         }
         for (const parent of [...roots, ...this.model.expanded.values()]) {
-            if (parent.notebookId !== notebookId || (rootKey && !parent.occurrenceKey.startsWith(rootKey + "/") &&
+            if (parent.unavailable || parent.notebookId !== notebookId || (rootKey && !parent.occurrenceKey.startsWith(rootKey + "/") &&
                 parent.occurrenceKey !== rootKey)) {
                 continue;
             }
@@ -815,7 +815,7 @@ export class DocTreeController {
 
     public async itemAtDirectoryIndex(parentKey: string, index: number) {
         const parent = this.getItem(parentKey);
-        if (!parent || index < 0) {
+        if (!parent || parent.unavailable || index < 0) {
             return;
         }
         const directory = this.model.directory(parent);
@@ -850,7 +850,7 @@ export class DocTreeController {
             Math.max(0, Math.min(this.model.rowCount - 1, index + delta));
         const item = await this.itemAt(index);
         if (item && interaction === this.interaction) {
-            await this.select(item.occurrenceKey, {range: extend});
+            await this.focusItem(item, extend);
         }
     }
 
@@ -858,8 +858,18 @@ export class DocTreeController {
         const interaction = ++this.interaction;
         const item = await this.itemAt(boundary === "first" ? 0 : this.model.rowCount - 1);
         if (item && interaction === this.interaction) {
-            await this.select(item.occurrenceKey, {range: extend});
+            await this.focusItem(item, extend);
         }
+    }
+
+    private async focusItem(item: IDocTreeItem, extend: boolean) {
+        if (item.kind === "notebook" && item.unavailable) {
+            this.clearSelection();
+            this.setFocused(item.occurrenceKey);
+            await this.ensureRendered(item.occurrenceKey);
+            return;
+        }
+        await this.select(item.occurrenceKey, {range: extend});
     }
 
     public async focusParent() {
@@ -1508,7 +1518,7 @@ export class DocTreeController {
         setDocTreeAttribute(row, "aria-selected", String(this.selected.has(item.occurrenceKey)));
         row.classList.toggle("b3-list-item--focus", this.selected.has(item.occurrenceKey));
         setDocTreeAttribute(row, "tabindex", item.occurrenceKey === this.focused ? "0" : "-1");
-        if (item.subFileCount > 0 || item.kind === "notebook") {
+        if (!item.unavailable && (item.subFileCount > 0 || item.kind === "notebook")) {
             setDocTreeAttribute(row, "aria-expanded", String(this.isExpanded(item.occurrenceKey)));
         } else {
             setDocTreeAttribute(row, "aria-expanded");

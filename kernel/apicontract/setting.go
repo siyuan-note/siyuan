@@ -456,6 +456,9 @@ type SettingFileTree struct {
 	Sort                     int   `json:"sort" api:"optional,nullable"`
 	RecentDocsMaxListCount   int   `json:"recentDocsMaxListCount" api:"optional,nullable"`
 	NoSplitScreenWhenOpenTab bool  `json:"noSplitScreenWhenOpenTab" api:"optional,nullable"`
+
+	// ShowLockedNotebooks 控制锁定的加密笔记本是否在文档树保留解锁入口，默认关闭。省略保留当前值，null 恢复默认值。
+	ShowLockedNotebooks *bool `json:"showLockedNotebooks" api:"optional,nullable"`
 }
 
 type SettingSearch struct {

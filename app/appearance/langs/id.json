@@ -1,4 +1,6 @@
 {
+	"showLockedNotebooks": "Tampilkan buku catatan terkunci di pohon dokumen",
+	"showLockedNotebooksDesc": "Nama buku catatan terenkripsi dan ikon gembok tetap di posisi semula dalam pohon dokumen. Klik buku catatan dan masukkan kata sandi utama untuk membukanya",
 	"tableHeightResizeTip": "Sesuaikan tinggi tabel yang terlihat",
 	"flashcardDueTime": "Waktu jatuh tempo",
 	"flashcardQueueOrder": "Urutan antrean ulasan",

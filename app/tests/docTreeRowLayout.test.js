@@ -14,16 +14,32 @@ const stylesheets = ["../src/assets/scss/base.scss", "../src/assets/scss/mobile.
 const browserCases = (source, css, mobile) => {
     const check = require("node:assert/strict");
     document.head.innerHTML = "<style>" + css + "</style>";
-    window.siyuan = {config: {fileTree: {docIconClickMode: 1}}, languages: {_kernel: {275: "Upgrade SiYuan"}}, notebooks: []};
+    window.siyuan = {config: {fileTree: {docIconClickMode: 1}}, languages: {
+        _kernel: {275: "Upgrade SiYuan"}, unlockEncryptedNotebook: "Unlock ${x}",
+    }, notebooks: []};
     const exports = {};
     new Function("exports", "require", source)(exports, () => ({
         escapeHtml: value => value, escapeHtmlTextAndAttr: value => value, escapeTooltipTextAttr: value => value,
-        getDocDisplayName: value => value, genFileTreeDocAriaLabel: () => "", getFileTreeIconHTML: () => "A",
+        getDocDisplayName: value => value, genFileTreeDocAriaLabel: () => "",
+        getFileTreeIconHTML: (_icon, fallback) => fallback === "lock" ? "lock" : "A",
         getFileTreeDefaultIconAttr: () => "", getPublishAccessOptionByLevel: () => ({iconHTML: "A"}),
         getTreeItemTailHTML: (count, actions) => count + actions,
     }));
     const step = mobile ? 22 : 16;
     const size = mobile ? 32 : 22;
+    const locked = document.createElement("ul");
+    locked.innerHTML = exports.renderDocTreeRowHTML({
+        id: "private", notebookId: "private", occurrenceKey: "notebook:private", depth: 0,
+        kind: "notebook", name: "Private", subFileCount: 0, unavailable: true,
+        notebook: {id: "private", closed: true, encrypted: true, icon: "custom"},
+    }, {mobile});
+    const entry = locked.firstElementChild;
+    check.equal(entry.getAttribute("aria-label"), "Unlock Private");
+    check.equal(entry.querySelector(".b3-list-item__icon").textContent, "lock");
+    check.equal(entry.querySelector(".b3-list-item__text").textContent, "Private");
+    check.ok(entry.querySelector(".b3-list-item__toggle").classList.contains("fn__hidden"));
+    check.equal(entry.draggable, false);
+    check.equal(entry.querySelector(".b3-list-item__action"), null);
     for (const pinned of [false, true]) {
         const container = document.createElement("ul");
         container.innerHTML = exports.renderDocTreeRowHTML({

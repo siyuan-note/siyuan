@@ -1,4 +1,6 @@
 {
+	"showLockedNotebooks": "Mostrar cadernos bloqueados na árvore de documentos",
+	"showLockedNotebooksDesc": "O nome do caderno criptografado e o ícone de cadeado permanecem na posição original na árvore de documentos. Clique no caderno e digite a senha mestra para desbloqueá-lo",
 	"tableHeightResizeTip": "Ajustar a altura visível da tabela",
 	"flashcardDueTime": "Horário de vencimento",
 	"flashcardQueueOrder": "Ordem da fila de revisão",

@@ -1,4 +1,6 @@
 {
+	"showLockedNotebooks": "Gesperrte Notizbücher im Dokumentbaum anzeigen",
+	"showLockedNotebooksDesc": "Name und Schlosssymbol verschlüsselter Notizbücher bleiben im Dokumentbaum an ihrer Position. Zum Entsperren klicken und das Hauptpasswort eingeben",
 	"tableHeightResizeTip": "Sichtbare Tabellenhöhe anpassen",
 	"flashcardDueTime": "Fälligkeitszeit",
 	"flashcardQueueOrder": "Reihenfolge der Wiederholungswarteschlange",

@@ -453,6 +453,38 @@ for (const mobile of [false, true]) {
 }
 
 for (const mobile of [false, true]) {
+    test(`locked notebook visibility refreshes the document tree and access settings (mobile=${mobile})`, async () => {
+        const {parse} = require("ifdef-loader/preprocessor");
+        const compiled = transpileModule(parse(readFileSync("src/config/setting/sync.ts", "utf8"),
+            {MOBILE: mobile, BROWSER: mobile}, false, true), {
+            compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+        }).outputText;
+        const config = {fileTree: {showLockedNotebooks: false}};
+        const applied: boolean[] = [];
+        const remounted: string[] = [];
+        const file = {init: (restore: boolean) => {
+            assert.equal(restore, false);
+            applied.push(config.fileTree.showLockedNotebooks);
+        }};
+        let showLockedNotebooks = false;
+        const exports = {} as typeof import("./sync");
+        runInNewContext(compiled, {exports, console, window: {siyuan: {config, layout: {}, mobile: {docks: {file}}}},
+            require: () => ({
+                fetchSyncPost: async () => ({code: 0, data: {conf: {fileTree: {showLockedNotebooks}}}}),
+                systemConfig: (value: unknown) => value,
+                syncSettingTasks() {},
+                getDockByType: () => ({data: {file}}),
+                getSettingTabDefs: () => [{id: "file"}, {id: "access"}],
+                remountOpenSettingTab: async (tab: string) => { remounted.push(tab); },
+            })});
+        for (const show of [true, true, false]) {
+            showLockedNotebooks = show;
+            await exports.refreshSettingConfig("fileTree");
+        }
+        assert.deepEqual(applied, [true, false]);
+        assert.equal(remounted.filter(tab => tab === "access").length, 2);
+    });
+
     test(`system notifications synchronize access fields and preserve masked values (mobile=${mobile})`, async () => {
         const {parse} = require("ifdef-loader/preprocessor");
         const compiled = transpileModule(parse(readFileSync("src/config/setting/sync.ts", "utf8"),

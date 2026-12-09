@@ -489,7 +489,34 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在文档面板中点击已关闭的加密笔记本，输入主密码即可解锁并打开。每个加密笔记本分别解锁"
+									"Data": "在文档面板中点击已关闭的加密笔记本，输入主密码即可解锁并打开。每个加密笔记本分别解锁。默认从「已关闭的笔记本」打开，也可在 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "设置"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "鉴权"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "加密笔记本"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中开启「锁定后仍在文档树显示」，直接从原位置解锁"
 								}
 							]
 						}

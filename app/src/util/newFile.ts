@@ -195,7 +195,7 @@ function getNewFilePath(): Pick<NewDocRequest, "notebookId" | "currentPath" | "h
         const fileModel = getDockByType("file")?.data.file;
         if (fileModel instanceof Files) {
             const current = fileModel.docTree.getFocusedItem();
-            if (current) {
+            if (current && !current.unavailable) {
                 notebookId = current.notebookId;
                 currentPath = current.path;
                 hasFocusTarget = true;

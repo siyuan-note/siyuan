@@ -1,4 +1,6 @@
 {
+	"showLockedNotebooks": "锁定后仍在文档树显示",
+	"showLockedNotebooksDesc": "在文档树原位置显示加密笔记本名称和锁图标，点击后输入主密码解锁",
 	"tableHeightResizeTip": "调整表格可视高度",
 	"flashcardDueTime": "到期时间",
 	"flashcardQueueOrder": "本轮队列顺序",

@@ -1,4 +1,6 @@
 {
+	"showLockedNotebooks": "הצגת מחברות נעולות בעץ המסמכים",
+	"showLockedNotebooksDesc": "שם המחברת המוצפנת וסמל המנעול נשארים במקומם בעץ המסמכים. לחצו על המחברת והזינו את הסיסמה הראשית כדי לבטל את הנעילה",
 	"tableHeightResizeTip": "התאמת הגובה הגלוי של הטבלה",
 	"flashcardDueTime": "מועד היעד",
 	"flashcardQueueOrder": "סדר תור החזרה",

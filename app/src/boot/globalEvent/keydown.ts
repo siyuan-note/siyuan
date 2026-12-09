@@ -25,7 +25,7 @@ import {toggleEditMode} from "../../protyle/util/toggleEditMode";
 import {rename} from "../../editor/rename";
 import {Files} from "../../layout/dock/Files";
 import {getActiveDocTreeController} from "../../layout/dock/docTree/DocTreeController";
-import {newDailyNote} from "../../util/mount";
+import {newDailyNote, openEncryptedNotebook} from "../../util/mount";
 import {hideElements} from "../../protyle/ui/hideElements";
 import {fetchPost} from "../../util/fetch";
 import {goBack, goForward} from "../../util/backForward";
@@ -703,6 +703,20 @@ const fileTreeKeydown = (app: App, event: KeyboardEvent) => {
     }
 
     if (selectedItems.length === 0) {
+        const focused = controller.getFocusedItem();
+        if (focused?.unavailable && focused.kind === "notebook" && isNotCtrl(event)) {
+            if (event.key === "Enter" || event.key === " ") {
+                if (!window.siyuan.config.readonly && !event.repeat) openEncryptedNotebook(app, focused.notebookId, focused.name);
+            } else if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+                void controller.focusRelative(event.key === "ArrowUp" ? -1 : 1);
+            } else if (event.key === "Home" || event.key === "End") {
+                void controller.focusBoundary(event.key === "Home" ? "first" : "last");
+            } else {
+                return false;
+            }
+            event.preventDefault();
+            return true;
+        }
         if (event.key.startsWith("Arrow") && isNotCtrl(event)) {
             void controller.focusBoundary("first");
             event.preventDefault();

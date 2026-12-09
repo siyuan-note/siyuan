@@ -55126,6 +55126,16 @@
             }
           ]
         },
+        "showLockedNotebooks": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "sort": {
           "anyOf": [
             {
@@ -60923,6 +60933,16 @@
         "shorthandSavePath": {
           "type": "string"
         },
+        "showLockedNotebooks": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "sort": {
           "type": "integer"
         },
@@ -60977,6 +60997,7 @@
         "restoreDocPosition",
         "shorthandSaveBox",
         "shorthandSavePath",
+        "showLockedNotebooks",
         "sort",
         "tabStartupMode",
         "useSVGDefaultIcon",
@@ -61241,6 +61262,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "showLockedNotebooks": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"

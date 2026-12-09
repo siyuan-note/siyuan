@@ -26,6 +26,7 @@ import {
     updatePublishConfig
 } from "./accessRuntime";
 import {sendAppSetting} from "./appRuntime";
+import {fileConfigApi} from "./fileRuntime";
 import zxcvbn = require("zxcvbn");
 import {canOpenExternalURL, getHostCapabilities} from "../../util/hostCapabilities";
 import {openNotebookArchiveDialog, openNotebookArchiveImportDialog} from "../notebookArchive";
@@ -839,6 +840,11 @@ const registerEncryptedNotebookGroup = (tab: SettingTabBuilder) => {
             },
         });
     }
+    group.switch("fileTree.showLockedNotebooks", {
+        title: window.siyuan.languages.showLockedNotebooks,
+        desc: window.siyuan.languages.showLockedNotebooksDesc,
+        save: (value) => fileConfigApi.patch("showLockedNotebooks", value),
+    });
 };
 
 const isEncryptedNotebookDisableBlockedBySync = () => {

@@ -1038,6 +1038,8 @@ declare namespace Config {
          * Whether to enable top-level notebook documents
          */
         boxDocEnabled: boolean;
+        /** 锁定后在文档树保留加密笔记本的解锁入口，默认关闭。 */
+        showLockedNotebooks: boolean;
         /**
          * Whether to use SVG icons as the default icons for notebooks and documents
          */

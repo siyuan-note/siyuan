@@ -484,6 +484,8 @@ github.com/siyuan-note/dejavu v0.0.0-20261208060355-3bd4834adb8e h1:JBCK8/LTXjyx
 github.com/siyuan-note/dejavu v0.0.0-20261208060355-3bd4834adb8e/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
 github.com/siyuan-note/dejavu v0.0.0-20261208151351-c56b9bb7fe17 h1:gh3jCwaJu6g+RIxUMrgO2uez+Ekd5lojV0wgqD7c8Wo=
 github.com/siyuan-note/dejavu v0.0.0-20261208151351-c56b9bb7fe17/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
+github.com/siyuan-note/dejavu v0.0.0-20261209100637-f0b50a13a8e7 h1:d5FJKtZJEcokMziYvZjcPOLOAoNUkY2gso+WdBNLY3U=
+github.com/siyuan-note/dejavu v0.0.0-20261209100637-f0b50a13a8e7/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
 github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044 h1:b1/Q4DSREDvGh1/NbzR9873EKrjakdoUtsNlghWxUOI=
 github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044/go.mod h1:t6jXpJdrXzRsdQF+XGaw35f16JVZcDyIkk5/6//ywnY=
 github.com/siyuan-note/eventbus v0.0.0-20260530125927-d77c74260dce h1:356bfC3pucxXuYpZIwaQ3viVCbq5RbRuvBhb4xtoBR0=

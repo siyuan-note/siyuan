@@ -214,50 +214,51 @@ func SetCloudBlockReminder(id, data string, timed int64) (err error) {
 	return
 }
 
-var uploadToken = ""
-var uploadTokenTime int64
-
-func LoadUploadToken() (err error) {
-	now := time.Now().Unix()
-	if 3600 >= now-uploadTokenTime {
-		return
-	}
-
+func requestUploadToken(server, userID string) (string, error) {
+	cloudAccountMu.Lock()
 	user := Conf.GetUser()
-	if user == nil {
-		return errors.New(Conf.Language(31))
+	if user == nil || user.UserId != userID || util.GetCloudServer() != server {
+		cloudAccountMu.Unlock()
+		return "", errors.New(Conf.Language(31))
 	}
 	invalidUser := cloudAccountAuthFailureHandler(user.UserToken)
-	requestResult := gulu.Ret.NewResult()
+	cloudAccountMu.Unlock()
+
+	var result struct {
+		Code int    `json:"code"`
+		Msg  string `json:"msg"`
+		Data struct {
+			UploadToken string `json:"uploadToken"`
+		} `json:"data"`
+	}
 	request := httpclient.NewCloudRequest30s()
 	resp, err := request.
-		SetSuccessResult(requestResult).
+		SetSuccessResult(&result).
 		SetCookies(&http.Cookie{Name: "symphony", Value: user.UserToken}).
-		Post(util.GetCloudServer() + "/apis/siyuan/upload/token")
+		Post(server + "/apis/siyuan/upload/token")
 	if err != nil {
 		logging.LogErrorf("get upload token failed: %s", err)
-		return ErrFailedToConnectCloudServer
+		return "", ErrFailedToConnectCloudServer
 	}
 
 	if http.StatusUnauthorized == resp.StatusCode {
+		logging.LogWarnf("get upload token failed: HTTP %d", resp.StatusCode)
 		invalidUser()
-		err = errors.New(Conf.Language(31))
-		return
+		return "", errors.New(Conf.Language(31))
 	}
 	if http.StatusOK != resp.StatusCode {
-		err = ErrFailedToConnectCloudServer
-		return
+		logging.LogWarnf("get upload token failed: HTTP %d", resp.StatusCode)
+		return "", ErrFailedToConnectCloudServer
 	}
 
-	if 0 != requestResult.Code {
-		logging.LogErrorf("get upload token failed: %s", requestResult.Msg)
-		return
+	if 0 != result.Code && "" != result.Msg {
+		return "", fmt.Errorf(Conf.Language(94), result.Msg)
 	}
-
-	resultData := requestResult.Data.(map[string]any)
-	uploadToken = resultData["uploadToken"].(string)
-	uploadTokenTime = now
-	return
+	if 0 != result.Code || "" == result.Data.UploadToken {
+		logging.LogWarnf("get upload token failed: invalid response")
+		return "", ErrFailedToConnectCloudServer
+	}
+	return result.Data.UploadToken, nil
 }
 
 var (

@@ -1,4 +1,5 @@
 {
+	"filterMatchNone": "Aucune correspondance",
 	"showLockedNotebooks": "Afficher les carnets verrouillés dans l’arborescence des documents",
 	"showLockedNotebooksDesc": "Le nom du carnet chiffré et l’icône de cadenas restent à leur place dans l’arborescence. Cliquez sur le carnet et saisissez le mot de passe principal pour le déverrouiller",
 	"tableHeightResizeTip": "Ajuster la hauteur visible du tableau",

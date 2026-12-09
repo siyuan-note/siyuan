@@ -1,4 +1,5 @@
 {
+	"filterMatchNone": "Geen van deze matchen",
 	"showLockedNotebooks": "Vergrendelde notitieboeken in de documentboom tonen",
 	"showLockedNotebooksDesc": "De naam van het versleutelde notitieboek en het slotpictogram blijven op hun plek in de documentboom. Klik op het notitieboek en voer het hoofdwachtwoord in om het te ontgrendelen",
 	"tableHeightResizeTip": "Zichtbare tabelhoogte aanpassen",

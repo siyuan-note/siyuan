@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261207170327"
+		"updated": "20261209170516"
 	},
 	"Children": [
 		{
@@ -1920,7 +1920,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261207170327"
+				"updated": "20261209170516"
 			},
 			"Children": [
 				{
@@ -2380,7 +2380,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-7btd5hr",
-				"updated": "20261207170327"
+				"updated": "20261209170516"
 			},
 			"Children": [
 				{
@@ -2726,12 +2726,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-vyhj3h5",
-				"updated": "20261202204834"
+				"updated": "20261209170516"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The management view remembers its filters for each entry point. When no deck is selected, use Save on the toolbar to name the current filters and reuse them as a deck. Tags can match any or all selected values. To remove a card source, click the flashcard badge beside its source block and choose “Remove card source.” Before confirming, check the affected cards and their review counts in the confirmation. For a block or inline cloze flashcard based on a single marked paragraph or heading, choose “Change review mode” from the block’s flashcard badge or the source row’s More menu. You can reveal all marks together or review each one separately. The confirmation shows how many cards will be kept or restored, created, and retired. Source tags and presets stay in place. New questions start as new cards. Switching back restores the schedule and history of matching cards. To view the current mode for an existing block flashcard, choose “Advanced” from the card creation menu or the source block’s flashcard badge, or edit its source in the management view. For marked paragraphs and headings, you can also change how marks are reviewed there."
+					"Data": "The management view remembers its filters for each entry point. When no deck is selected, use Save on the toolbar to name the current filters and reuse them as a deck. In card management and dynamic decks, tags can match any, all, or none of the selected tags. Match none keeps cards that have none of the selected tags, including untagged cards. To remove a card source, click the flashcard badge beside its source block and choose “Remove card source.” Before confirming, check the affected cards and their review counts in the confirmation. For a block or inline cloze flashcard based on a single marked paragraph or heading, choose “Change review mode” from the block’s flashcard badge or the source row’s More menu. You can reveal all marks together or review each one separately. The confirmation shows how many cards will be kept or restored, created, and retired. Source tags and presets stay in place. New questions start as new cards. Switching back restores the schedule and history of matching cards. To view the current mode for an existing block flashcard, choose “Advanced” from the card creation menu or the source block’s flashcard badge, or edit its source in the management view. For marked paragraphs and headings, you can also change how marks are reviewed there."
 				}
 			]
 		},

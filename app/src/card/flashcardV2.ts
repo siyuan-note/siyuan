@@ -280,7 +280,7 @@ export interface IFlashcardManagementFilters {
     templateID?: string;
     tagID?: string;
     tagIDs?: string[];
-    tagMatch?: "any" | "all";
+    tagMatch?: "any" | "all" | "none";
     tagScope?: string;
     flag?: string;
     generationStatus?: string;
@@ -309,11 +309,12 @@ export interface IFlashcardManagementFilters {
 type TFlashcardManagementStringFilter = Exclude<keyof IFlashcardManagementFilters,
     "blockIDs" | "rootIDs" | "documentTree" | "context" | "tagIDs" | "tagMatch" | "today">;
 
-const flashcardTagFilter = (ids: string[], scope: string, match: "any" | "all"): IFlashcardQueryExpression => {
+const flashcardTagFilter = (ids: string[], scope: string, match: IFlashcardManagementFilters["tagMatch"]): IFlashcardQueryExpression => {
     const children = ids.map((id): IFlashcardQueryExpression => ({
         operator: "predicate", field: "tagID", comparator: scope === "descendantOf" ? "descendantOf" : "equal", value: id,
     }));
-    return children.length === 1 ? children[0] : {operator: match === "all" ? "and" : "or", children};
+    const group: IFlashcardQueryExpression = children.length === 1 ? children[0] : {operator: match === "all" ? "and" : "or", children};
+    return match === "none" ? {operator: "not", children: [group]} : group;
 };
 
 const flashcardTagFilterFields = (tags: IFlashcardTag[], filters: Pick<IFlashcardManagementFilters, "tagIDs" | "tagID" | "tagMatch" | "tagScope">) => {
@@ -322,7 +323,10 @@ const flashcardTagFilterFields = (tags: IFlashcardTag[], filters: Pick<IFlashcar
     const selected = new Set(filters.tagIDs || (filters.tagID ? [filters.tagID] : []));
     return `<details class="card__v2-details card__v2-disclosure card__v2-form-field--wide" data-tag-filter-fields><summary>${flashcardV2DisclosureIcon}<span data-tag-filter-summary></span></summary>
 <div class="card__v2-filter-tags">${tags.map(tag => `<label class="card__v2-checkbox"><input type="checkbox" data-tag-filter="${escapeAttr(tag.id)}"${selected.has(tag.id) ? " checked" : ""}><span>${escapeHtml(flashcardTagPath(tag, tagMap))}</span></label>`).join("") || escapeHtml(lang.emptyContent)}</div>
-<label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.tag}</div><select data-type="tagMatch" class="b3-select fn__block"><option value="any">${lang.filterMatchAny}</option><option value="all"${filters.tagMatch === "all" ? " selected" : ""}>${lang.filterMatchAll}</option></select></label>
+<label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.tag}</div><select data-type="tagMatch" class="b3-select fn__block">
+<option value="any">${lang.filterMatchAny}</option>
+<option value="all"${filters.tagMatch === "all" ? " selected" : ""}>${lang.filterMatchAll}</option>
+<option value="none"${filters.tagMatch === "none" ? " selected" : ""}>${lang.filterMatchNone}</option></select></label>
 <label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.flashcardTagScope}</div><select data-type="tagScope" class="b3-select fn__block"><option value="">${lang.flashcardTagOnly}</option><option value="descendantOf"${filters.tagScope === "descendantOf" ? " selected" : ""}>${lang.flashcardTagWithChildren}</option></select></label></details>`;
 };
 
@@ -342,7 +346,8 @@ const bindFlashcardTagFilter = (element: HTMLElement) => {
     return {
         root,
         values: (): Pick<IFlashcardManagementFilters, "tagIDs" | "tagScope" | "tagMatch"> => ({
-            tagIDs: selected(), tagScope: scope.value, tagMatch: match.value === "all" ? "all" : "any",
+            tagIDs: selected(), tagScope: scope.value,
+            tagMatch: match.value === "all" || match.value === "none" ? match.value : "any",
         }),
     };
 };
@@ -494,17 +499,22 @@ const isEditableReviewSetPredicate = (expression: IFlashcardQueryExpression): ex
         editableReviewSetPredicates[expression.field] === expression.comparator;
 
 const editableTagPredicates = (expression: IFlashcardQueryExpression) => {
-    const children = expression.operator === "and" || expression.operator === "or" ? expression.children || [] : [expression];
-    return children.filter(item => item.operator === "predicate" && item.field === "tagID" &&
+    let group = expression;
+    if (expression.operator === "not") {
+        const [child] = expression.children || [];
+        if (expression.children?.length !== 1 || (child.operator !== "or" && child.operator !== "predicate")) {
+            return [];
+        }
+        group = child;
+    }
+    const children = group.operator === "and" || group.operator === "or" ? group.children || [] : [group];
+    const tags = children.filter(item => item.operator === "predicate" && item.field === "tagID" &&
         typeof item.value === "string" && item.value !== FLASHCARD_LEECH_TAG_ID &&
         ["equal", "descendantOf"].includes(item.comparator));
+    return tags.length === children.length && tags.every(tag => tag.comparator === tags[0].comparator) ? tags : [];
 };
 
-const isEditableTagGroup = (expression: IFlashcardQueryExpression) => {
-    const tags = editableTagPredicates(expression);
-    return tags.length > 0 && tags.length === (expression.children?.length || 1) &&
-        tags.every(tag => tag.comparator === tags[0].comparator);
-};
+const isEditableTagGroup = (expression: IFlashcardQueryExpression) => editableTagPredicates(expression).length > 0;
 
 const editableReviewSetExpressions = (query?: IFlashcardQueryAST) =>
     !query || query.version !== 1 || query.root.operator === "matchAll" ? [] :
@@ -533,7 +543,7 @@ const reviewSetTagValues = (query?: IFlashcardQueryAST): Pick<IFlashcardManageme
     const group = editableReviewSetTagGroup(editableReviewSetExpressions(query));
     if (!group) { return {}; }
     const tags = editableTagPredicates(group);
-    return {tagIDs: tags.map(tag => String(tag.value)), tagMatch: group.operator === "or" ? "any" : "all",
+    return {tagIDs: tags.map(tag => String(tag.value)), tagMatch: group.operator === "not" ? "none" : group.operator === "or" ? "any" : "all",
         tagScope: tags[0].comparator === "descendantOf" ? "descendantOf" : ""};
 };
 
@@ -645,10 +655,9 @@ const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = f
     if (filters.templateID) {
         add("templateID", "equal", filters.templateID);
     }
-    if (filters.tagIDs?.length) {
-        predicates.push(flashcardTagFilter(filters.tagIDs, filters.tagScope, filters.tagMatch));
-    } else if (filters.tagID) {
-        add("tagID", filters.tagScope === "descendantOf" ? "descendantOf" : "equal", filters.tagID);
+    const tagIDs = filters.tagIDs?.length ? filters.tagIDs : (filters.tagID ? [filters.tagID] : []);
+    if (tagIDs.length) {
+        predicates.push(flashcardTagFilter(tagIDs, filters.tagScope, filters.tagMatch));
     }
     if (filters.flag !== undefined && filters.flag !== "") {
         add("flag", "equal", Number(filters.flag));
@@ -2685,6 +2694,7 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             const openPendingSource = owner.pendingEdits && !isMobile();
             const flagDefinitions = managementOptions.flagDefinitions.map((revision) => revision.payload);
             const selection = filters.tagIDs || (filters.tagID ? [filters.tagID] : []);
+            const selectedTagNames = selection.map(id => managementOptions.tags.find(tag => tag.id === id)?.name || id).join(" · ");
             const sourceTypeLabels = flashcardV2SourceTypeLabels();
             const generationLabels: Record<string, string> = {all: lang.all, active: lang.enable,
                 disabledByTemplate: lang.flashcardDisabledCards, orphaned: lang.flashcardOrphanedCards,
@@ -2692,7 +2702,8 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             const filterChips = [
                 ["content", filters.content],
                 ["flag", filters.flag && flashcardV2FlagLabel(Number(filters.flag), flagDefinitions)],
-                ["tagID,tagIDs,tagMatch,tagScope", selection.map(id => managementOptions.tags.find(tag => tag.id === id)?.name || id).join(" · ")],
+                ["tagID,tagIDs,tagMatch,tagScope", selectedTagNames && filters.tagMatch === "none" ?
+                    `${lang.filterMatchNone} · ${selectedTagNames}` : selectedTagNames],
                 ["reviewState", filters.reviewState && managementReviewStateLabel(filters.reviewState)],
                 ["suspended", filters.suspended && (filters.suspended === "true" ? lang.flashcardSuspendedCards : lang.flashcardUnsuspendedCards)],
                 ["buried", filters.buried && (filters.buried === "true" ? lang.flashcardBuriedCards : lang.flashcardUnburiedCards)],

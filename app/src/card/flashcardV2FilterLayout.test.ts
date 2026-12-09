@@ -34,9 +34,13 @@ test("filter grid declares its own spacing and wide field spans either column co
     assert.match(filter, /height: "70vh"/);
 });
 
-test("the bottom tag checkbox receives pointer hits in the deck editor", {skip: !canRunBrowser, timeout: 45000}, async () => {
-    const renderer = source.slice(source.indexOf("const flashcardTagFilterFields ="), source.indexOf("const bindFlashcardTagFilter ="));
-    const render = transpileModule(renderer + "\nflashcardTagFilterFields(tags, {});", {
+test("the deck tag controls restore the match mode and remain interactive", {skip: !canRunBrowser, timeout: 45000}, async () => {
+    const bindStart = source.indexOf("const bindFlashcardTagFilter =");
+    const renderer = source.slice(source.indexOf("const flashcardTagFilterFields ="), bindStart);
+    const render = transpileModule(renderer + '\nflashcardTagFilterFields(tags, {tagMatch: "none"});', {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    const binding = transpileModule(source.slice(bindStart, source.indexOf("\n};", bindStart) + 3), {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     const languages = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
@@ -49,7 +53,11 @@ test("the bottom tag checkbox receives pointer hits in the deck editor", {skip: 
         document.head.appendChild(document.createElement("style")).textContent = styles;
         document.body.innerHTML = '<div class="b3-dialog__content card__v2-form"><div class="card__v2-filter-fields">' +
             fixture.html + "</div></div>";
-        document.querySelector("details").open = true;
+        const [root] = document.querySelectorAll("details");
+        root.open = true;
+        const bind = new Function("window", fixture.binding + "\nreturn bindFlashcardTagFilter;");
+        const filter = bind({siyuan: {languages: {tag: "Tags"}}})(document.body);
+        if (filter.values().tagMatch !== "none") { throw new Error("Saved match mode was not restored"); }
         const checkboxes = document.querySelectorAll<HTMLInputElement>("[data-tag-filter]");
         for (const checkbox of checkboxes) {
             const rect = checkbox.getBoundingClientRect();
@@ -57,7 +65,11 @@ test("the bottom tag checkbox receives pointer hits in the deck editor", {skip: 
             if (hit !== checkbox) { throw new Error("Tag checkbox is covered: " + hit?.outerHTML); }
             checkbox.click();
         }
-        return String([...checkboxes].every(checkbox => checkbox.checked));
-    }, {html}, css, {width: 520, height: 650});
-    assert.equal(result.trim(), "true");
+        const match = root.querySelector<HTMLSelectElement>('[data-type="tagMatch"]');
+        match.value = "all";
+        if (filter.values().tagMatch !== "all") { throw new Error("Match all was not applied"); }
+        match.value = "none";
+        return JSON.stringify(filter.values());
+    }, {html, binding}, css, {width: 520, height: 650, show: false});
+    assert.deepEqual(JSON.parse(result), {tagIDs: ["a", "b"], tagScope: "", tagMatch: "none"});
 });

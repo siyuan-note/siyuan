@@ -7,6 +7,7 @@ package flashcard
 import (
 	"context"
 	"encoding/json"
+	"slices"
 	"sort"
 	"testing"
 )
@@ -50,6 +51,62 @@ func TestPrimaryBlockQueryFiltersBeforePagination(t *testing.T) {
 			assertSearchCardIDs(t, rows, []string{tc.first})
 		})
 	}
+}
+
+func TestTagExclusionInCardSearchAndDynamicReviewSet(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+
+	const queryJSON = `{"version":1,"root":{"operator":"not","children":[{"operator":"or","children":[
+		{"operator":"predicate","field":"tagID","comparator":"descendantOf","value":"tag-root"},
+		{"operator":"predicate","field":"tagID","comparator":"descendantOf","value":"tag-other"}
+	]}]}}`
+	query, err := ParseQueryAST([]byte(queryJSON))
+	if err != nil {
+		t.Fatal(err)
+	}
+	other := Tag{ID: "tag-other", Name: "Other", NormalizedName: "other"}
+	deck := ReviewSet{ID: "deck-no-selected-tags", Name: "Regular", DefaultReviewMode: "normal", QueryAST: json.RawMessage(queryJSON)}
+	if _, err = store.MutateEntities(ctx, "create-exclusion-deck", []EntityMutation{
+		{EntityType: EntityTag, EntityID: other.ID, Payload: mustRawJSON(t, other), UpdatedAt: now + 1},
+		{EntityType: EntityReviewSet, EntityID: deck.ID, Payload: mustRawJSON(t, deck), UpdatedAt: now + 1},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	assertMatches := func(want ...string) {
+		t.Helper()
+		options := CardSearchOptions{Now: now, IncludeBuried: true, IncludeSuspended: true}
+		rows, searchErr := store.Projection().SearchCards(ctx, &query, options)
+		if searchErr != nil {
+			t.Fatal(searchErr)
+		}
+		ids := make([]string, 0, len(rows))
+		for _, row := range rows {
+			ids = append(ids, row.Card.ID)
+		}
+		if !slices.Equal(ids, want) {
+			t.Fatalf("search returned %v, want %v", ids, want)
+		}
+		ids, deckErr := store.Projection().ReviewSetCardIDs(ctx, deck.ID, options)
+		if deckErr != nil || !slices.Equal(ids, want) {
+			t.Fatalf("deck returned %v, want %v, err=%v", ids, want, deckErr)
+		}
+	}
+	assertMatches("card-query-2")
+	request := SetTagAssignmentsRequest{OperationID: "assign-excluded-tag", TargetType: "card",
+		TargetIDs: []string{"card-query-2"}, TagIDs: []string{other.ID}, ChangedAt: now + 2}
+	if _, err = store.SetTagAssignments(ctx, request); err != nil {
+		t.Fatal(err)
+	}
+	assertMatches()
+	request.OperationID, request.TagIDs, request.ChangedAt = "remove-excluded-tag", nil, now+3
+	if _, err = store.SetTagAssignments(ctx, request); err != nil {
+		t.Fatal(err)
+	}
+	assertMatches("card-query-2")
 }
 
 func TestCardSearchUsesTypedPredicatesAndAvailabilityFilters(t *testing.T) {

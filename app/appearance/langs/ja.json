@@ -1,4 +1,5 @@
 {
+	"filterMatchNone": "いずれにも一致しない",
 	"showLockedNotebooks": "ロックされたノートブックをドキュメントツリーに表示",
 	"showLockedNotebooksDesc": "暗号化ノートブックの名前と鍵アイコンをドキュメントツリーの元の位置に表示します。クリックしてマスターパスワードを入力するとロックを解除できます",
 	"tableHeightResizeTip": "テーブルの表示領域の高さを調整",

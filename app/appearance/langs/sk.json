@@ -1,4 +1,5 @@
 {
+	"filterMatchNone": "Nezodpovedá žiadne",
 	"showLockedNotebooks": "Zobrazovať zamknuté zápisníky v strome dokumentov",
 	"showLockedNotebooksDesc": "Názov šifrovaného zápisníka a ikona zámku zostanú na svojom mieste v strome dokumentov. Kliknite na zápisník a zadajte hlavné heslo na odomknutie",
 	"tableHeightResizeTip": "Upraviť výšku viditeľnej časti tabuľky",

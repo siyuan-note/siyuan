@@ -1,4 +1,5 @@
 {
+	"filterMatchNone": "어느 것도 일치하지 않음",
 	"showLockedNotebooks": "잠긴 노트북을 문서 트리에 표시",
 	"showLockedNotebooksDesc": "암호화된 노트북 이름과 잠금 아이콘을 문서 트리의 원래 위치에 표시합니다. 노트북을 클릭하고 마스터 비밀번호를 입력하여 잠금을 해제합니다",
 	"tableHeightResizeTip": "표의 표시 영역 높이 조절",

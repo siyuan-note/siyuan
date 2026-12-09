@@ -1,4 +1,5 @@
 {
+	"filterMatchNone": "Nie pasuje żaden",
 	"showLockedNotebooks": "Pokazuj zablokowane notatniki w drzewie dokumentów",
 	"showLockedNotebooksDesc": "Nazwa zaszyfrowanego notatnika i ikona kłódki pozostają na swoim miejscu w drzewie dokumentów. Kliknij notatnik i wpisz hasło główne, aby go odblokować",
 	"tableHeightResizeTip": "Dostosuj wysokość widocznej części tabeli",

@@ -1,4 +1,5 @@
 {
+	"filterMatchNone": "No coincide con ninguno",
 	"showLockedNotebooks": "Mostrar cuadernos bloqueados en el árbol de documentos",
 	"showLockedNotebooksDesc": "Mantiene el nombre del cuaderno cifrado y el icono de candado en su lugar en el árbol de documentos. Haz clic en el cuaderno e introduce la contraseña maestra para desbloquearlo",
 	"tableHeightResizeTip": "Ajustar la altura visible de la tabla",

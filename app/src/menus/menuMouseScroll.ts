@@ -1,6 +1,7 @@
 interface IMouseScrollAnchor {
     items: HTMLElement;
     y: number;
+    lastX: number;
     lastY: number;
     scrollTop: number;
     currentScrollTop: number;
@@ -44,18 +45,23 @@ export const bindMenuMouseScroll = (menu: HTMLElement, enabled: () => boolean, r
             reset();
             return;
         }
-        if (!anchor || anchor.items !== items || anchor.top !== rect.top || anchor.height !== rect.height ||
-            anchor.scrollHeight !== items.scrollHeight || Math.abs(anchor.currentScrollTop - items.scrollTop) > 1) {
-            // 进入菜单或其他操作改变滚动位置后建立基准，首次移动不跳转。
+        const samePosition = anchor && anchor.items === items && anchor.top === rect.top && anchor.height === rect.height &&
+            anchor.scrollHeight === items.scrollHeight && Math.abs(anchor.currentScrollTop - items.scrollTop) <= 1;
+        const dx = samePosition ? Math.abs(event.clientX - anchor.lastX) : 0;
+        const dy = samePosition ? Math.abs(event.clientY - anchor.lastY) : 0;
+        // 累计小幅移动再判断方向，避免斜向进入子菜单时的纵向抖动带动列表。
+        if (samePosition && Math.max(dx, dy) < 4) return;
+        if (!samePosition || dx >= dy) {
+            // 进入列表、横向移动或滚动位置被其他操作改变时，按当前位置重新建立基准。
             // 位于首尾时将基准放在对应边缘，避免从另一端进入后朝菜单内部移动没有可滚动内容。
             const inset = Math.min(24, rect.height / 4);
             const y = items.scrollTop <= 1 ? rect.top + inset :
                 maxScroll - items.scrollTop <= 1 ? rect.bottom - inset : event.clientY;
-            anchor = {items, y, lastY: event.clientY, scrollTop: items.scrollTop,
+            anchor = {items, y, lastX: event.clientX, lastY: event.clientY, scrollTop: items.scrollTop,
                 currentScrollTop: items.scrollTop, top: rect.top, height: rect.height, scrollHeight: items.scrollHeight};
             return;
         }
-        if (event.clientY === anchor.lastY) return;
+        anchor.lastX = event.clientX;
         anchor.lastY = event.clientY;
         // 两端留出菜单项的点击空间；整个可见区域按移动距离映射到剩余内容。
         const inset = Math.min(24, rect.height / 4);

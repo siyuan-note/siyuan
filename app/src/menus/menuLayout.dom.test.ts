@@ -540,6 +540,15 @@ const browserCases = async (sources: Record<string, string>, css: string,
     await nativePointer("mouseDown", nativeX, nativeY);
     await nativePointer("mouseUp", nativeX, nativeY);
     check.equal(clicked, Number(nativeHit.textContent.trim().replace("Mouse item ", "")), "Native click selects the visible item");
+    const beforeSideways = followingItems.scrollTop;
+    for (let step = 1; step <= 8; step++) {
+        await nativePointer("mouseMove", nativeX + step * 3, nativeY + step);
+        await settle();
+    }
+    check.equal(followingItems.scrollTop, beforeSideways, "Moving sideways across an overflowing menu keeps its items stationary");
+    await nativePointer("mouseMove", nativeX + 24, nativeY + 30);
+    await settle();
+    check.ok(followingItems.scrollTop > beforeSideways, "Deliberate vertical movement resumes scrolling after moving sideways");
     dispose(following);
 
     const abovePointer = createMenu();
@@ -575,13 +584,25 @@ const browserCases = async (sources: Record<string, string>, css: string,
     mouseSubmenus.popup({x: 40, y: 40});
     await settle();
     const mouseParent = mouseSubmenus.element.lastElementChild.firstElementChild;
-    mouseParent.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+    const parentRect = mouseParent.getBoundingClientRect();
+    const parentX = parentRect.left + parentRect.width / 2;
+    const parentY = parentRect.top + parentRect.height / 2;
+    await nativePointer("mouseMove", parentX, parentY);
+    await settle();
     const mouseSubmenu = mouseParent.querySelector<HTMLElement>(".b3-menu__submenu");
     const mouseChildren = mouseSubmenu.lastElementChild as HTMLElement;
+    const mouseRootItems = mouseSubmenus.element.lastElementChild as HTMLElement;
+    const childX = mouseChildren.getBoundingClientRect().left + 16;
+    for (let step = 1; step <= 5; step++) {
+        await nativePointer("mouseMove", parentX + (childX - parentX) * step / 5, parentY + step);
+        await settle();
+    }
+    check.equal(mouseRootItems.scrollTop, 0, "Moving toward a hover submenu keeps its parent stationary");
+    check.ok(mouseChildren.contains(document.elementFromPoint(Math.round(childX), Math.round(parentY + 5))),
+        "The pointer can enter the open submenu");
     pointer(mouseChildren, .3);
     pointer(mouseChildren, .65);
     check.ok(mouseChildren.scrollTop > 0, "Submenus support movement across their own visible area");
-    const mouseRootItems = mouseSubmenus.element.lastElementChild as HTMLElement;
     check.equal(mouseRootItems.scrollTop, 0, "Moving within a submenu leaves its parent stationary");
     pointer(mouseRootItems, .3);
     pointer(mouseRootItems, .65);
@@ -859,7 +880,11 @@ const browserCases = async (sources: Record<string, string>, css: string,
     const {AgentSessionPanel} = load("layout/dock/agent/AgentSessionPanel");
     const trigger = document.createElement("button");
     document.body.append(trigger);
-    const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {onRename: async () => {}});
+    const deletedSessions: string[] = [];
+    const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {
+        onRename: async () => {},
+        onDelete: async (id: string) => { deletedSessions.push(id); },
+    });
     await sessions.render();
     const sessionRoot = document.querySelector<HTMLElement>(".agent-session-popup");
     sessionRoot.style.cssText = "position:fixed;left:40px;top:60px;width:300px";
@@ -886,13 +911,42 @@ const browserCases = async (sources: Record<string, string>, css: string,
     check.equal(sessionItems.scrollTop, renameScroll, "Renaming a session keeps the whole result list stationary");
     rename.blur();
     await settle();
-    const more = sessionItems.querySelector<HTMLElement>(".agent-session-more");
-    more.click();
+    const sessionRect = sessionItems.getBoundingClientRect();
+    const sessionX = sessionRect.left + sessionRect.width / 2;
+    const sessionY = sessionRect.top + sessionRect.height / 3;
+    await nativePointer("mouseMove", sessionX, sessionY);
+    await settle();
+    const more = document.elementFromPoint(sessionX, sessionY).closest(".b3-list-item")?.querySelector<HTMLElement>(".agent-session-more");
+    check.ok(more, "The session action is on a visible row");
+    const moreRect = more.getBoundingClientRect();
+    const moreX = moreRect.left + moreRect.width / 2;
+    const moreY = moreRect.top + moreRect.height / 2;
+    await nativePointer("mouseMove", moreX, moreY);
+    await nativePointer("mouseDown", moreX, moreY);
+    await nativePointer("mouseUp", moreX, moreY);
+    await settle();
     const sessionSubmenu = more.querySelector<HTMLElement>(".b3-menu__items");
     const beforeSubmenu = sessionItems.scrollTop;
+    await nativePointer("mouseMove", moreX - 1, moreY + 1);
+    await settle();
+    await nativePointer("mouseMove", moreX - 3, moreY + 9);
+    await settle();
+    check.equal(sessionItems.scrollTop, beforeSubmenu, "The session list stays stationary while approaching an open action submenu");
     pointer(sessionSubmenu, .3);
     pointer(sessionSubmenu, .7);
     check.equal(sessionItems.scrollTop, beforeSubmenu, "Session action submenus do not scroll their parent list");
+    const deleteRect = sessionSubmenu.querySelector('[data-action="delete"]').getBoundingClientRect();
+    const deleteX = deleteRect.left + deleteRect.width / 2;
+    const deleteY = deleteRect.top + deleteRect.height / 2;
+    await nativePointer("mouseMove", deleteX, deleteY);
+    await nativePointer("mouseDown", deleteX, deleteY);
+    await nativePointer("mouseUp", deleteX, deleteY);
+    await settle();
+    check.deepEqual(deletedSessions, [more.dataset.id], "Clicking the submenu acts on the original session");
+    const afterSubmenu = sessionItems.scrollTop;
+    pointer(sessionItems, .3);
+    pointer(sessionItems, .7);
+    check.notEqual(sessionItems.scrollTop, afterSubmenu, "The result list scrolls again when the action submenu closes");
     sessions.destroy();
     trigger.remove();
 

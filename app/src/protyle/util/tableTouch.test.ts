@@ -20,7 +20,6 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         ".block__icons svg,.protyle-table-control svg{width:16px;height:16px}.fn__none{display:none}" +
         ".protyle-table-control__handle,.protyle-table-control__add,.protyle-table-control__touch-button{" +
         "position:fixed;width:28px;height:28px;transform:translate(-50%,-50%)}" +
-        ".protyle-table-control__add{box-sizing:border-box;padding:0}" +
         ".protyle-table-control__width-guide,.protyle-table-control__selection{position:fixed}";
     document.head.append(fixtureStyle);
     const transactions: {before: string, after: string}[] = [];
@@ -919,7 +918,12 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
     for (const action of ["add-row", "add-column", "add-both"]) {
         const f = fixture();
         f.table.style.marginBottom = "0";
-        f.core.startTouchSelection(f.cell(1, 1));
+        const focus = f.cell(1, 1);
+        const range = document.createRange();
+        range.selectNodeContents(focus);
+        range.collapse(true);
+        focusByRange(range);
+        document.dispatchEvent(new Event("selectionchange"));
         f.render();
         let handles = ["add-row", "add-column", "add-both"].map(type => f.touch(`[data-action='${type}']`));
         const active = f.touch(`[data-action='${action}']`);
@@ -933,29 +937,26 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         await frames(3);
         const checkPositions = () => {
             const table = f.table.getBoundingClientRect();
-            const scroller = f.table.parentElement;
-            const viewport = scroller.getBoundingClientRect();
-            const content = f.root.getBoundingClientRect();
-            const right = Math.min(table.right, viewport.left + scroller.clientLeft + scroller.clientWidth, content.right);
-            const bottom = Math.min(table.bottom, viewport.top + scroller.clientTop + scroller.clientHeight, content.bottom);
             const row = f.touch("[data-action='add-row']").getBoundingClientRect();
             const column = f.touch("[data-action='add-column']").getBoundingClientRect();
             const both = f.touch("[data-action='add-both']").getBoundingClientRect();
             if (action !== "add-column") {
-                check.ok(Math.abs(row.bottom - bottom) <= 1, `${action}: row + follows the bottom edge during drag`);
-                check.ok(row.width <= table.width + 1);
+                check.equal(row.top + row.height / 2, Math.round(table.bottom + 14), `${action}: row + follows the bottom edge during drag`);
+                check.equal(row.width, table.width);
             } else {
                 check.equal(f.touch("[data-action='add-row']").classList.contains("fn__none"), true);
             }
             if (action !== "add-row") {
-                check.ok(Math.abs(column.right - right) <= 1, `${action}: column + follows the visible right edge during drag`);
-                check.ok(column.height <= table.height + 1);
+                check.equal(column.left + column.width / 2, Math.round(Math.min(table.right + 14,
+                    f.root.getBoundingClientRect().right - 12)), `${action}: column + follows the visible right edge during drag`);
+                check.equal(column.height, table.height);
             } else {
                 check.equal(f.touch("[data-action='add-column']").classList.contains("fn__none"), true);
             }
             if (action === "add-both") {
-                check.ok(Math.abs(both.right - right) <= 1);
-                check.ok(Math.abs(both.bottom - bottom) <= 1);
+                check.equal(both.left + both.width / 2, Math.round(Math.min(table.right + 14,
+                    f.root.getBoundingClientRect().right - 12)));
+                check.equal(both.top + both.height / 2, Math.round(table.bottom + 14));
             } else {
                 check.equal(f.touch("[data-action='add-both']").classList.contains("fn__none"), true);
             }
@@ -971,11 +972,9 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         await frames(3);
         check.equal(f.table.innerHTML, before, "canceling a size drag restores the original table");
         check.equal(transactions.length, count);
-        f.core.startTouchSelection(f.cell(1, 1));
-        f.render();
         const restored = f.touch("[data-action='add-both']").getBoundingClientRect();
-        check.ok(Math.abs(restored.right - f.table.getBoundingClientRect().right) <= 1);
-        check.ok(Math.abs(restored.bottom - f.table.getBoundingClientRect().bottom) <= 1);
+        check.equal(restored.left + restored.width / 2, f.table.getBoundingClientRect().right + 14);
+        check.equal(restored.top + restored.height / 2, f.table.getBoundingClientRect().bottom + 14);
         if (action === "add-both") {
             handles = ["add-row", "add-column", "add-both"].map(type => f.touch(`[data-action='${type}']`));
             const button = f.touch("[data-action='add-both']");
@@ -1249,10 +1248,11 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
             return query(selector);
         }) as typeof f.editor.querySelectorAll;
         const rect = f.table.getBoundingClientRect();
+        const wrapper = f.table.parentElement.getBoundingClientRect();
         for (const [x, y, type] of [
             [rect.right + 5, rect.top + 20, "add-column"],
-            [rect.left + 20, rect.bottom + 5, "add-row"],
-            [rect.right + 5, rect.bottom + 5, "add-both"],
+            [rect.left + 20, wrapper.bottom + 5, "add-row"],
+            [rect.right + 5, wrapper.bottom + 5, "add-both"],
         ] as const) {
             Reflect.set(f.core, "hoverCell", undefined);
             check.equal(f.invoke("getEdgeHover", x, y)?.type, type,
@@ -1318,14 +1318,12 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         check.equal(column.classList.contains("fn__none"), mode === "row");
         if (mode !== "column") {
             const rect = row.getBoundingClientRect();
-            check.ok(Math.abs(rect.bottom - f.table.getBoundingClientRect().bottom) <= 1);
+            check.equal(rect.top + rect.height / 2, Math.round(f.table.getBoundingClientRect().bottom + 10));
         }
         if (mode !== "row") {
             const rect = column.getBoundingClientRect();
-            const scroller = f.table.parentElement;
-            const visibleRight = Math.min(f.table.getBoundingClientRect().right,
-                scroller.getBoundingClientRect().left + scroller.clientLeft + scroller.clientWidth);
-            check.ok(Math.abs(rect.right - visibleRight) <= 1);
+            check.equal(rect.left + rect.width / 2, Math.round(Math.min(f.table.getBoundingClientRect().right + 10,
+                f.root.getBoundingClientRect().right - 8)));
         }
         pointer(document, "pointercancel", 360, 316, 10);
         await frames(3);
@@ -1725,11 +1723,7 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         node.setAttribute(heightAttribute, "120px");
         f.render();
         if (touch) {
-            const range = document.createRange();
-            range.selectNodeContents(f.cell(1, 0));
-            range.collapse(true);
-            focusByRange(range);
-            document.dispatchEvent(new Event("selectionchange"));
+            f.core.startTouchSelection(f.cell(1, 0));
         } else {
             const cell = f.cell(1, 0);
             const rect = cell.getBoundingClientRect();
@@ -1914,7 +1908,7 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
 
             const table = f.table.getBoundingClientRect();
             const x = table.left + 24;
-            const y = table.bottom + 4;
+            const y = f.table.parentElement.getBoundingClientRect().bottom + 5;
             const lastCell = f.cell(f.table.rows.length - 1, f.table.rows[0].cells.length - 1);
             if (mobile) {
                 const range = document.createRange();
@@ -1925,15 +1919,21 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
             } else {
                 lastCell.dispatchEvent(new PointerEvent("pointermove", {bubbles: true,
                     clientX: table.right - 8, clientY: table.bottom - 8}));
+                f.render();
+                check.equal(f.touch(".protyle-table-control__add:not(.fn__none)"), null,
+                    styleName + " hovering a cell does not show the add bars");
+                f.editor.dispatchEvent(new PointerEvent("pointermove", {bubbles: true,
+                    clientX: table.right + 5, clientY: table.top + 24}));
             }
             f.render();
-            check.equal(f.touch(".protyle-table-control__add:not(.fn__none)"), null,
-                styleName + " ordinary cell editing leaves the edge free");
-            const cellHit = document.elementFromPoint(table.right - 8, table.bottom - 8);
-            check.equal(cellHit?.closest("td, th"), lastCell, styleName + " the last cell remains clickable");
-            if (mobile) {
-                f.core.startTouchSelection(f.cell(1, 0));
-            } else {
+            const columnButton = f.touch(mobile ? "[data-action='add-column']" : "[data-type='add-column']");
+            check.ok(columnButton && !columnButton.classList.contains("fn__none"), styleName + " the column button is available");
+            const columnButtonRect = columnButton.getBoundingClientRect();
+            check.ok(columnButtonRect.left >= table.right, styleName + " the column button floats to the right of the table");
+            check.equal(columnButtonRect.width, mobile ? 24 : 16, styleName + " the column button has its original hit area");
+            check.equal(document.elementFromPoint(table.right - 8, table.bottom - 8)?.closest("td, th"), lastCell,
+                styleName + " the last cell remains clickable");
+            if (!mobile) {
                 paragraph.dispatchEvent(new PointerEvent("pointermove", {bubbles: true, clientX: x, clientY: y}));
             }
             f.render();
@@ -1943,9 +1943,8 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
             const rowButtonRect = rowButton.getBoundingClientRect();
             check.ok(Math.abs(rowButtonRect.left - table.left) <= 1, styleName + " the button starts at the left edge");
             check.ok(Math.abs(rowButtonRect.right - table.right) <= 1, styleName + " the button reaches the right edge");
-            check.ok(rowButtonRect.bottom <= paragraphTop + 1, styleName + " the control stops before the paragraph");
-            check.ok(paragraph.contains(document.elementFromPoint(x, paragraphTop + 4)),
-                styleName + " the following paragraph remains clickable");
+            check.ok(rowButtonRect.top >= table.bottom, styleName + " the row button floats below the table");
+            check.equal(rowButtonRect.height, mobile ? 24 : 16, styleName + " the row button has its original hit area");
             const hit = document.elementFromPoint(x, rowButtonRect.top + rowButtonRect.height / 2);
             check.equal(hit?.closest(".protyle-table-control__add"), rowButton, styleName + " the whole row button is clickable");
             const before = f.table.rows.length;
@@ -2087,13 +2086,9 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
                     const toolbar = f.touch(".protyle-table-control__toolbar:not(.fn__none)");
                     const toolbarBottom = toolbar ? toolbar.getBoundingClientRect().bottom + 8 : contentRect.top;
                     const visibleTop = Math.max(viewport.top, tableRect.top, contentRect.top, toolbarBottom);
-                    const visibleBottom = Math.min(viewport.top + scroller.clientTop + scroller.clientHeight, tableRect.bottom,
-                        contentRect.bottom);
-                    const visibleRight = Math.min(viewport.left + scroller.clientLeft + scroller.clientWidth, tableRect.right,
-                        contentRect.right);
+                    const visibleBottom = Math.min(viewport.bottom, tableRect.bottom, contentRect.bottom);
                     check.ok(Math.abs(addRect.top - visibleTop) <= 1, context + " the control starts at the visible top");
                     check.ok(Math.abs(addRect.bottom - visibleBottom) <= 1, context + " the control reaches the visible bottom");
-                    check.ok(Math.abs(addRect.right - visibleRight) <= 1, context + " the entire control stays inside the visible table");
                     check.ok(f.table.getBoundingClientRect().right > viewport.right,
                         context + " the fixture overflows horizontally");
                     scroller.scrollLeft = 90;
@@ -2116,7 +2111,9 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
                         context + " the last column is flush with the scroll viewport");
                     const endAdd = show();
                     const endRect = endAdd.getBoundingClientRect();
-                    check.ok(Math.abs(endRect.right - f.table.getBoundingClientRect().right) <= 1,
+                    const endCenter = Math.min(f.table.getBoundingClientRect().right + 2 + endRect.width / 2,
+                        f.root.getBoundingClientRect().right - endRect.width / 2);
+                    check.ok(Math.abs(endRect.left + endRect.width / 2 - endCenter) <= 1,
                         context + " controls follow the real edge at the end");
                     if (width === 360 && fontSize === 28 && !pinned) {
                         scroller.scrollLeft = 0;

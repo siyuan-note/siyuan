@@ -2,8 +2,9 @@ import type {ITableGrid} from "./table";
 import {TABLE_VIRTUAL_ROWS} from "./tableVirtualizationDOM";
 import {renderMultiSelectToolbar, updateMultiSelectToolbar} from "../../mobile/util/multiSelectToolbar";
 import {
-    getTableAddControlBounds,
-    getTableAddControlLayout,
+    getTableAddColumnEdge,
+    getTableResizeControlCenter,
+    TABLE_ADD_CONTROL_GAP,
     TABLE_TOUCH_ADD_CONTROL_THICKNESS,
 } from "./tableResize";
 import {Constants} from "../../constants";
@@ -250,15 +251,26 @@ export class TableTouchControl {
         }
         this.renderColumnBoundary(state);
         this.renderRowBoundary(state);
-        // 触屏在选中单元格后显示内侧新增条，普通输入时将表格边缘留给编辑。
-        if (selection) {
-            const bounds = getTableAddControlBounds(table, viewport);
-            const {row, column, both} = getTableAddControlLayout(bounds, TABLE_TOUCH_ADD_CONTROL_THICKNESS);
-            this.addResize(cell, "add-column", column);
-            if (table.getBoundingClientRect().bottom <= bounds.bottom + 1) {
-                this.addResize(cell, "add-row", row);
-                this.addResize(cell, "add-both", both);
-            }
+        const tableRect = table.getBoundingClientRect();
+        const contentRect = this.content().getBoundingClientRect();
+        const size = TABLE_TOUCH_ADD_CONTROL_THICKNESS;
+        const addColumnEdge = getTableAddColumnEdge(tableRect.right, viewport.right,
+            Math.min(contentRect.right, window.innerWidth), size);
+        const columnCenter = addColumnEdge + TABLE_ADD_CONTROL_GAP + size / 2;
+        const rowCenter = getTableResizeControlCenter(tableRect.bottom, contentRect.top,
+            Math.min(contentRect.bottom, window.innerHeight), size, TABLE_ADD_CONTROL_GAP);
+        const rowControlVisible = tableRect.bottom <= viewport.bottom + 1;
+        const columnControlVisible = addColumnEdge >= viewport.left;
+        if (rowControlVisible) {
+            this.addResize(cell, "add-row", viewport.left + (viewport.right - viewport.left) / 2,
+                rowCenter, viewport.right - viewport.left, size);
+        }
+        if (columnControlVisible) {
+            this.addResize(cell, "add-column", columnCenter,
+                (viewport.top + viewport.bottom) / 2, size, viewport.bottom - viewport.top);
+        }
+        if (rowControlVisible && columnControlVisible) {
+            this.addResize(cell, "add-both", columnCenter, rowCenter, size, size);
         }
         this.renderEndpoints(state);
     }
@@ -510,12 +522,10 @@ export class TableTouchControl {
     }
 
     private addResize(cell: HTMLTableCellElement, type: "add-row" | "add-column" | "add-both",
-                      {x, y, width, height}: ReturnType<typeof getTableAddControlLayout>["row"]) {
-        if (width <= 0 || height <= 0) {
-            return;
-        }
+                      x: number, y: number, width: number, height: number) {
         const button = this.button(type === "add-column" ? window.siyuan.languages.tableAddColumnTip :
-            window.siyuan.languages.tableAddRowTip, type === "add-both" ? "iconMove" : "iconAdd", x, y, false);
+            window.siyuan.languages.tableAddRowTip, type === "add-both" ? "iconMove" : "iconAdd", x, y,
+            type !== "add-column");
         button.dataset.action = type;
         button.className = `protyle-table-control__add protyle-table-control__add--${type.substring(4)} protyle-table-control__touch-add`;
         button.style.width = `${width}px`;

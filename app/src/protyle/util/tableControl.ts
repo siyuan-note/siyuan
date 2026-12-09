@@ -953,6 +953,11 @@ export class TableControl {
             }
             if (event.button === 0 && !(event.ctrlKey && isMac()) &&
                 !(event.target as Element).closest(".protyle-table-control")) {
+                if (this.hoverType && this.hoverType !== "cell") {
+                    this.hoverCell = undefined;
+                    this.hoverType = undefined;
+                    this.scheduleRender();
+                }
                 this.clear();
             }
         }, {capture: true, signal});
@@ -1199,14 +1204,24 @@ export class TableControl {
         const eventCell = getCell(event.target);
         // 内嵌编辑器只处理自身表格，避免将外层单元格识别为自己的内容。
         const targetCell = eventCell && this.wysiwygElement.contains(eventCell) ? eventCell : undefined;
+        const targetTable = targetCell?.closest("table") as HTMLTableElement;
+        const targetViewportRect = targetTable ? this.getTableGridViewportRect(targetTable) : undefined;
+        const fromAddControl = fromControl && [this.addRowButton, this.addColumnButton, this.addBothButton]
+            .some(button => button.contains(event.target as Node));
+        const edgeHover = !targetCell || (targetViewportRect &&
+            (event.clientX <= targetViewportRect.left + TABLE_EDGE_CONTROL_TRIGGER_SIZE ||
+                event.clientX >= targetViewportRect.right - TABLE_ADD_EDGE_TRIGGER_SIZE ||
+                event.clientY >= targetViewportRect.bottom - TABLE_ADD_EDGE_TRIGGER_SIZE)) ?
+            this.getEdgeHover(event.clientX, event.clientY, fromAddControl) : undefined;
         let boundary: ITableDimensionBoundary;
         const resizeHandle = (event.target as Element).closest(".table__resize");
         const resizeTable = resizeHandle?.closest('[data-type="NodeTable"]')?.querySelector("table");
-        if (resizeTable && this.wysiwygElement.contains(resizeTable) && !isTableFitWidth(resizeTable.closest(".table")) && !event.shiftKey) {
+        if (!edgeHover && resizeTable && this.wysiwygElement.contains(resizeTable) &&
+            !isTableFitWidth(resizeTable.closest(".table")) && !event.shiftKey) {
             boundary = {table: resizeTable, column: Number(resizeHandle.getAttribute("data-col-index"))};
-        } else if (fromControl && this.rowResizeHandle.contains(event.target as Node) && this.rowBoundary) {
+        } else if (!edgeHover && fromControl && this.rowResizeHandle.contains(event.target as Node) && this.rowBoundary) {
             boundary = {table: this.rowBoundary.cell.closest("table"), row: this.rowBoundary.row};
-        } else if (targetCell && getTableNode(targetCell) && !this.protyle.disabled) {
+        } else if (!edgeHover && targetCell && getTableNode(targetCell) && !this.protyle.disabled) {
             const table = targetCell.closest("table");
             const rect = targetCell.getBoundingClientRect();
             const info = this.gridCache.get(table).cells.get(targetCell);
@@ -1224,21 +1239,14 @@ export class TableControl {
         }
         this.hoverDimensionBoundary(boundary);
         this.dimensionPointer = boundary ? {x: event.clientX, y: event.clientY} : undefined;
-        if (!this.rowResizeCleanup && !fromControl) {
-            const row = targetCell && !this.protyle.disabled && getTableNode(targetCell) ?
+        if (!this.rowResizeCleanup && (!fromControl || edgeHover)) {
+            const row = !edgeHover && targetCell && !this.protyle.disabled && getTableNode(targetCell) ?
                 getTableRowBoundary(targetCell, event.clientX, event.clientY, 4) : undefined;
             if (row !== this.rowBoundary?.row || targetCell !== this.rowBoundary?.cell && row) {
                 this.rowBoundary = row ? {cell: targetCell, row} : undefined;
                 this.scheduleRender();
             }
         }
-        const targetTable = targetCell?.closest("table") as HTMLTableElement;
-        const targetViewportRect = targetTable ? this.getTableGridViewportRect(targetTable) : undefined;
-        const edgeHover = !targetCell || (targetViewportRect &&
-            (event.clientX <= targetViewportRect.left + TABLE_EDGE_CONTROL_TRIGGER_SIZE ||
-                event.clientX >= targetViewportRect.right - TABLE_ADD_EDGE_TRIGGER_SIZE ||
-                event.clientY >= targetViewportRect.bottom - TABLE_ADD_EDGE_TRIGGER_SIZE)) ?
-            this.getEdgeHover(event.clientX, event.clientY, fromControl) : undefined;
         const cell = edgeHover?.cell || targetCell;
         const node = getTableNode(cell);
         if (cell && node && !this.protyle.disabled) {
@@ -1910,19 +1918,22 @@ export class TableControl {
                                      mode: TableAddControlType, active = false) {
         const thickness = TABLE_ADD_CONTROL_THICKNESS;
         const half = thickness / 2;
-        const place = (button: HTMLButtonElement, x: number, y: number, width: number, height: number) => {
+        const place = (button: HTMLButtonElement, x: number, y: number, width: number, height: number,
+                       overlapsTable = false) => {
             button.classList.remove("fn__none");
             button.classList.toggle("protyle-table-control__add--active", active);
+            button.classList.toggle("protyle-table-control__add--overlap", !active && overlapsTable);
             button.style.width = `${width}px`;
             button.style.height = `${height}px`;
             this.setPosition(button, x, y);
         };
         if (row && (mode === "add-row" || mode === "add-both")) {
-            place(this.addRowButton, tableBounds.left + tableBounds.width / 2, row.start + half, tableBounds.width, thickness);
+            place(this.addRowButton, tableBounds.left + tableBounds.width / 2, row.start + half,
+                tableBounds.width, thickness, row.start < tableBounds.bottom);
         }
         if (column && (mode === "add-column" || mode === "add-both")) {
             place(this.addColumnButton, column.start + half, tableBounds.top + tableBounds.height / 2,
-                thickness, tableBounds.height);
+                thickness, tableBounds.height, column.start < tableBounds.right);
         }
         if (row && column && mode === "add-both") {
             place(this.addBothButton, column.start + half, row.start + half, thickness, thickness);
@@ -2062,10 +2073,10 @@ export class TableControl {
         this.pinnedTableResizeTargets = resizeTargets;
     }
 
-    private renderRowBoundary() {
+    private renderRowBoundary(visible: boolean) {
         const boundary = this.rowBoundary;
         this.rowResizeHandle.classList.add("fn__none");
-        if (this.touch || this.protyle.disabled || !boundary?.row.isConnected || this.dragState || this.resizeState) {
+        if (!visible || this.touch || this.protyle.disabled || !boundary?.row.isConnected || this.dragState || this.resizeState) {
             return;
         }
         const table = boundary.cell.closest("table");
@@ -2099,19 +2110,22 @@ export class TableControl {
         this.tableHeightResizeHandle.classList.add("fn__none");
         this.tableHeightResizeTable = undefined;
         this.renderPinnedTableFrames();
-        if (this.dimensionDragging || this.dimensionHoverTimer === undefined) {
+        const hoverCell = this.hoverCell?.isConnected ? this.hoverCell : undefined;
+        const addingAtEdge = !this.touch && !!hoverCell && !!this.hoverType && this.hoverType !== "cell";
+        if (this.dimensionDragging || (!addingAtEdge && this.dimensionHoverTimer === undefined)) {
             this.renderDimensionGuide();
+        } else if (addingAtEdge) {
+            this.dimensionGuide.classList.add("fn__none");
         }
         if (this.dimensionDragging) {
             return;
         }
-        this.renderRowBoundary();
+        this.renderRowBoundary(!addingAtEdge);
         this.touch?.render();
         if (this.resizeState?.dragging && this.resizeState.table.isConnected) {
             this.renderResize();
             return;
         }
-        const hoverCell = this.hoverCell?.isConnected ? this.hoverCell : undefined;
         const caretCell = this.caretCell?.isConnected ? this.caretCell : undefined;
         const selectionCell = this.selection?.mode !== "cell" && this.selection?.activeCell?.isConnected ?
             this.selection.activeCell : undefined;
@@ -2119,7 +2133,7 @@ export class TableControl {
         const node = getTableNode(cell);
         const table = cell?.closest("table") as HTMLTableElement;
         const visible = !!cell && !!node && !!table && !this.protyle.disabled;
-        this.renderTableHeightResizeHandle(table, visible);
+        this.renderTableHeightResizeHandle(table, visible && !addingAtEdge);
         [this.rowHandle, this.columnHandle, this.cellHandle, this.addRowButton, this.addColumnButton,
             this.addBothButton].forEach(item => {
             item.classList.add("fn__none");
@@ -2170,7 +2184,8 @@ export class TableControl {
                     this.hoverType);
             }
         }
-        if (!this.touch && !this.dragState && !this.selection && caretCell && getTableNode(caretCell) && !this.protyle.disabled) {
+        if (!addingAtEdge && !this.touch && !this.dragState && !this.selection &&
+            caretCell && getTableNode(caretCell) && !this.protyle.disabled) {
             const table = caretCell.closest("table") as HTMLTableElement;
             const viewportRect = table ? this.getTableGridViewportRect(table) : undefined;
             if (viewportRect) {

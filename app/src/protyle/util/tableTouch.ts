@@ -5,7 +5,6 @@ import {
     getTableAddColumnEdge,
     getTableResizeControlCenter,
     TABLE_ADD_CONTROL_GAP,
-    TABLE_ADD_CONTROL_LENGTH,
     TABLE_TOUCH_ADD_CONTROL_THICKNESS,
 } from "./tableResize";
 import {Constants} from "../../constants";
@@ -268,7 +267,7 @@ export class TableTouchControl {
         }
         if (columnControlVisible) {
             this.addResize(cell, "add-column", columnCenter,
-                viewport.top + (viewport.bottom - viewport.top) / 2, size, TABLE_ADD_CONTROL_LENGTH);
+                (viewport.top + viewport.bottom) / 2, size, viewport.bottom - viewport.top);
         }
         if (rowControlVisible && columnControlVisible) {
             this.addResize(cell, "add-both", columnCenter, rowCenter, size, size);
@@ -525,7 +524,8 @@ export class TableTouchControl {
     private addResize(cell: HTMLTableCellElement, type: "add-row" | "add-column" | "add-both",
                       x: number, y: number, width: number, height: number) {
         const button = this.button(type === "add-column" ? window.siyuan.languages.tableAddColumnTip :
-            window.siyuan.languages.tableAddRowTip, type === "add-both" ? "iconMove" : "iconAdd", x, y);
+            window.siyuan.languages.tableAddRowTip, type === "add-both" ? "iconMove" : "iconAdd", x, y,
+            type !== "add-column");
         button.dataset.action = type;
         button.className = `protyle-table-control__add protyle-table-control__add--${type.substring(4)} protyle-table-control__touch-add`;
         button.style.width = `${width}px`;

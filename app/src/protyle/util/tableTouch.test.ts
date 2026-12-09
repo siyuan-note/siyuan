@@ -1878,6 +1878,18 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
     for (const [styleName, style] of Object.entries(layoutStyles)) {
         layoutStyle.textContent = style;
         mobile = styleName.startsWith("mobile/");
+        if (mobile) {
+            const f = fixture();
+            f.root.style.top = `${window.innerHeight - 96}px`;
+            f.core.startTouchSelection(f.cell(0, 0));
+            f.render();
+            const tableRect = f.table.getBoundingClientRect();
+            const addRect = f.touch("[data-action='add-column']").getBoundingClientRect();
+            check.ok(tableRect.bottom > window.innerHeight, styleName + " the bottom of the table is offscreen");
+            check.ok(Math.abs(addRect.top - tableRect.top) <= 1, styleName + " the column control starts at the visible table");
+            check.ok(Math.abs(addRect.bottom - window.innerHeight) <= 1, styleName + " the column control ends at the screen edge");
+            f.dispose();
+        }
         {
             const f = fixture();
             f.editor.contentEditable = "true";
@@ -2043,7 +2055,14 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
                         context + " the entire add control fits in the editor");
                     check.ok(Math.abs(viewport.right - (f.editor.getBoundingClientRect().right - 20)) < 1,
                         context + " editable tables use the entire block width");
-                    check.ok(addRect.height <= 32, context + " only a compact target adds a column");
+                    const tableRect = f.table.getBoundingClientRect();
+                    const contentRect = f.root.getBoundingClientRect();
+                    const toolbar = f.touch(".protyle-table-control__toolbar:not(.fn__none)");
+                    const toolbarBottom = toolbar ? toolbar.getBoundingClientRect().bottom + 8 : contentRect.top;
+                    const visibleTop = Math.max(viewport.top, tableRect.top, contentRect.top, toolbarBottom);
+                    const visibleBottom = Math.min(viewport.bottom, tableRect.bottom, contentRect.bottom);
+                    check.ok(Math.abs(addRect.top - visibleTop) <= 1, context + " the control starts at the visible top");
+                    check.ok(Math.abs(addRect.bottom - visibleBottom) <= 1, context + " the control reaches the visible bottom");
                     check.ok(f.table.getBoundingClientRect().right > viewport.right,
                         context + " the fixture overflows horizontally");
                     scroller.scrollLeft = 90;
@@ -2051,6 +2070,8 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
                     const scrolledAdd = f.touch(mobile ? "[data-action='add-column']" : "[data-type='add-column']");
                     check.equal(scrolledAdd.getBoundingClientRect().left, addRect.left,
                         context + " the floating control stays docked during scrolling");
+                    check.equal(scrolledAdd.getBoundingClientRect().height, addRect.height,
+                        context + " scrolling retains the full-height control");
                     const count = transactions.length;
                     const firstRow = f.table.rows[0].textContent;
                     scrolledAdd.click();

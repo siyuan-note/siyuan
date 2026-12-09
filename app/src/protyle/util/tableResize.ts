@@ -1,6 +1,5 @@
 export const TABLE_ADD_CONTROL_THICKNESS = 16;
 export const TABLE_TOUCH_ADD_CONTROL_THICKNESS = 24;
-export const TABLE_ADD_CONTROL_LENGTH = 32;
 export const TABLE_ADD_CONTROL_GAP = 2;
 
 export const isTableCellContentEmpty = (text: string, hasNonTextContent: boolean) => {

@@ -34,7 +34,6 @@ import {
     getTableResizeCount,
     isTableCellContentEmpty,
     TABLE_ADD_CONTROL_GAP,
-    TABLE_ADD_CONTROL_LENGTH,
     TABLE_ADD_CONTROL_THICKNESS,
     TABLE_TOUCH_ADD_CONTROL_THICKNESS,
 } from "./tableResize";
@@ -2133,7 +2132,7 @@ export class TableControl {
                 addColumnEdge >= viewportRect.left) {
                 this.addColumnButton.classList.remove("fn__none");
                 this.addColumnButton.style.width = `${TABLE_ADD_CONTROL_THICKNESS}px`;
-                this.addColumnButton.style.height = `${Math.min(TABLE_ADD_CONTROL_LENGTH, tableViewportRect.height)}px`;
+                this.addColumnButton.style.height = `${tableViewportRect.height}px`;
                 this.setPosition(this.addColumnButton,
                     addColumnEdge + TABLE_ADD_CONTROL_GAP + TABLE_ADD_CONTROL_THICKNESS / 2,
                     tableViewportRect.top + tableViewportRect.height / 2);

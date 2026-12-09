@@ -84,6 +84,9 @@ type documentSourceJournal struct {
 	Files     []*documentSourceFile `json:"files"`
 	Move      *documentSourceMove   `json:"move,omitempty"`
 	Recovered []string              `json:"recovered,omitempty"`
+
+	// 由 documentSourceJournalLock 保护，清理后的迟到保存不再写回记录。
+	closed bool
 }
 
 // 协调恢复记录扫描和替换，避免 Windows 读取句柄阻止重命名或删除。
@@ -147,15 +150,20 @@ func (j *documentSourceJournal) valid() bool {
 }
 
 func (j *documentSourceJournal) save() error {
-	if util.QueueDir == "" || !j.valid() {
+	documentSourceJournalLock.RLock()
+	persisted := *j
+	documentSourceJournalLock.RUnlock()
+	if persisted.closed {
+		return nil
+	}
+	if util.QueueDir == "" || !persisted.valid() {
 		return errors.New("invalid document source recovery record")
 	}
-	persisted := *j
-	if j.Forward {
-		// One atomic document replacement needs only authenticated index recovery on
-		// restart. Promote to before-images before any multi-source or database write.
-		persisted.Files = make([]*documentSourceFile, 0, len(j.Files))
-		for _, file := range j.Files {
+	if persisted.Forward {
+		// 单文档原子写入只需记录用于恢复索引的文档标识。
+		files := persisted.Files
+		persisted.Files = make([]*documentSourceFile, 0, len(files))
+		for _, file := range files {
 			identity := *file
 			identity.Before, identity.After = nil, nil
 			persisted.Files = append(persisted.Files, &identity)
@@ -191,16 +199,24 @@ func (j *documentSourceJournal) save() error {
 	if err != nil {
 		return err
 	}
+	return j.replace(file.Name())
+}
+
+func (j *documentSourceJournal) replace(name string) error {
 	documentSourceJournalLock.Lock()
 	defer documentSourceJournalLock.Unlock()
+	if j.closed {
+		return nil
+	}
 	return retryDocumentSourceJournalRename(func() error {
-		return os.Rename(file.Name(), j.filename())
+		return os.Rename(name, j.filename())
 	})
 }
 
 func (j *documentSourceJournal) remove() error {
 	documentSourceJournalLock.Lock()
 	defer documentSourceJournalLock.Unlock()
+	j.closed = true
 	return os.Remove(j.filename())
 }
 

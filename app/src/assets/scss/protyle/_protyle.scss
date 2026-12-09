@@ -1545,6 +1545,7 @@ table + .protyle-action__table {
     }
 
     &--cell {
+      z-index: 3;
       width: 16px;
       height: 24px;
 

@@ -1952,6 +1952,55 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
             check.equal(f.table.rows.length, before + 1, styleName + " the floating button adds one row");
             f.dispose();
         }
+        if (!mobile) {
+            for (const selected of [false, true]) {
+                const f = fixture();
+                const lastCell = f.cell(1, 2);
+                if (selected) {
+                    f.core.selectCellRange(f.cell(1, 1), lastCell);
+                } else {
+                    const range = document.createRange();
+                    range.selectNodeContents(lastCell);
+                    range.collapse(true);
+                    focusByRange(range);
+                    document.dispatchEvent(new Event("selectionchange"));
+                }
+                f.render();
+                const cellMenu = f.touch("button[data-type='cell']");
+                const addColumn = f.touch("button[data-type='add-column']");
+                const rect = cellMenu.getBoundingClientRect();
+                const y = rect.top + rect.height / 2;
+                const moveAt = (x: number, y: number) => {
+                    document.elementFromPoint(x, y)?.dispatchEvent(new PointerEvent("pointermove",
+                        {bubbles: true, pointerType: "mouse", clientX: x, clientY: y}));
+                    f.render();
+                };
+                check.ok(rect.width > 0, styleName + " the last cell has a more button");
+                const columnX = f.table.getBoundingClientRect().right + 12;
+                const columnY = f.cell(0, 2).getBoundingClientRect().top + 12;
+                if (selected) {
+                    moveAt(columnX, columnY);
+                    check.equal(addColumn.classList.contains("fn__none"), false);
+                    check.ok(addColumn.getBoundingClientRect().left < rect.right, "the controls overlap");
+                }
+                for (const x of [rect.right - 1, rect.left + 1]) {
+                    check.equal(document.elementFromPoint(x, y)?.closest("button"), cellMenu);
+                    moveAt(x, y);
+                    check.equal(document.elementFromPoint(x, y)?.closest("button"), cellMenu,
+                        styleName + " both sides of the more button retain their hit area");
+                    check.equal(addColumn.classList.contains("fn__none"), true);
+                }
+                (document.elementFromPoint(rect.right - 1, y)?.closest("button") as HTMLButtonElement).click();
+                check.equal(menuElement.dataset.name, "table-cell");
+                check.equal(f.table.rows[0].cells.length, 3, "the more button does not add a column");
+                menu.remove();
+                moveAt(columnX, columnY);
+                check.equal(document.elementFromPoint(columnX, columnY)?.closest("button"), addColumn);
+                addColumn.click();
+                check.equal(f.table.rows[0].cells.length, 4, "the column button still adds a column");
+                f.dispose();
+            }
+        }
         {
             const f = fixture();
             const attribute = "custom-sy-table-fit-width";

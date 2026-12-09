@@ -1198,13 +1198,6 @@ body[data-format-painter] .protyle-wysiwyg[data-readonly="false"] {
 
 // 导出 html 不需要编辑样式
 .protyle-wysiwyg[data-readonly="false"] {
-  @media (hover: hover) and (pointer: fine) {
-    [data-type="NodeTable"]:not([fold="1"]):not(.mindmap-view__preview-block):not(.mindmap-view__preview-block *) {
-      // 为表格外侧的添加行控件和间隙预留空间，避免挡住下一个块的正文。
-      padding-block-end: 18px;
-    }
-  }
-
   caption {
     cursor: pointer;
   }

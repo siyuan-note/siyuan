@@ -2,6 +2,15 @@ export const TABLE_ADD_CONTROL_THICKNESS = 16;
 export const TABLE_TOUCH_ADD_CONTROL_THICKNESS = 24;
 export const TABLE_ADD_CONTROL_GAP = 2;
 
+export const getTableAddControlAxis = (edge: number, start: number, limit: number) => {
+    const thickness = TABLE_ADD_CONTROL_THICKNESS;
+    const end = Math.min(Math.round(edge + TABLE_ADD_CONTROL_GAP) + thickness, Math.floor(limit));
+    if (end - thickness < Math.ceil(start)) {
+        return;
+    }
+    return {start: end - thickness, end};
+};
+
 export const isTableCellContentEmpty = (text: string, hasNonTextContent: boolean) => {
     return !hasNonTextContent && text.replace(/[\u200B-\u200D\uFEFF]/g, "").trim() === "";
 };

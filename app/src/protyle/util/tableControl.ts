@@ -29,6 +29,7 @@ import {
 } from "./table";
 import {
     constrainTableResizeCount,
+    getTableAddControlAxis,
     getTableAddColumnEdge,
     getTableResizeControlCenter,
     getTableResizeCount,
@@ -332,6 +333,7 @@ export const getTableCellVerticalAlignmentMenus = (
 
 const TABLE_HANDLE_THICKNESS = 16;
 const TABLE_EDGE_CONTROL_TRIGGER_SIZE = 8;
+const TABLE_ADD_EDGE_TRIGGER_SIZE = 2;
 const TABLE_HEIGHT_CONTROL_INSET = 10;
 const TABLE_RESIZE_DRAG_THRESHOLD = 4;
 const TABLE_NON_TEXT_CONTENT_SELECTOR = "img, audio, video, iframe, canvas, svg, math, input, textarea, select, button, object, embed";
@@ -1234,8 +1236,9 @@ export class TableControl {
         const targetViewportRect = targetTable ? this.getTableGridViewportRect(targetTable) : undefined;
         const edgeHover = !targetCell || (targetViewportRect &&
             (event.clientX <= targetViewportRect.left + TABLE_EDGE_CONTROL_TRIGGER_SIZE ||
-                event.clientX >= targetViewportRect.right - TABLE_ADD_CONTROL_GAP - TABLE_ADD_CONTROL_THICKNESS)) ?
-            this.getEdgeHover(event.clientX, event.clientY) : undefined;
+                event.clientX >= targetViewportRect.right - TABLE_ADD_EDGE_TRIGGER_SIZE ||
+                event.clientY >= targetViewportRect.bottom - TABLE_ADD_EDGE_TRIGGER_SIZE)) ?
+            this.getEdgeHover(event.clientX, event.clientY, fromControl) : undefined;
         const cell = edgeHover?.cell || targetCell;
         const node = getTableNode(cell);
         if (cell && node && !this.protyle.disabled) {
@@ -1732,6 +1735,46 @@ export class TableControl {
         return getTableAddColumnEdge(tableRight, visibleRight, contentRight, controlSize);
     }
 
+    private getDesktopAddControls(table: HTMLTableElement, gridRect: ITableControlRect, viewport: ITableControlRect,
+                                  content: ITableControlRect) {
+        const tableBounds = this.getTableViewportRect(table);
+        const rowEdge = this.getTableAddRowEdge(table);
+        const columnEdge = this.getTableAddColumnControlEdge(table, gridRect.right, viewport.right, Infinity);
+        let rowLimit = content.bottom;
+        let columnLimit = content.right;
+        // 下方和右侧的相邻块限制浮动条的命中范围，编辑器不为浮动条保留布局空间。
+        for (let block = table.closest<HTMLElement>('[data-type="NodeTable"]');
+             block && block !== this.wysiwygElement; block = block.parentElement) {
+            for (let next = block.nextElementSibling; next; next = next.nextElementSibling) {
+                if (!next.hasAttribute("data-node-id")) {
+                    continue;
+                }
+                const rect = next.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0) {
+                    continue;
+                }
+                if (rect.bottom > rowEdge && rect.top >= tableBounds.top &&
+                    rect.left < tableBounds.right && rect.right > tableBounds.left) {
+                    rowLimit = Math.min(rowLimit, rect.top);
+                }
+                if (rect.right > columnEdge && rect.left >= tableBounds.left &&
+                    rect.top < tableBounds.bottom && rect.bottom > tableBounds.top) {
+                    columnLimit = Math.min(columnLimit, rect.left);
+                }
+                break;
+            }
+        }
+        return {
+            tableBounds,
+            rowEdge,
+            columnEdge,
+            row: viewport.width > 0 && rowEdge >= content.top && rowEdge <= content.bottom + 1 ?
+                getTableAddControlAxis(rowEdge, tableBounds.top, rowLimit) : undefined,
+            column: viewport.height > 0 && columnEdge >= viewport.left ?
+                getTableAddControlAxis(columnEdge, tableBounds.left, columnLimit) : undefined,
+        };
+    }
+
     private getTableGridViewportRect(table: HTMLTableElement, gridRect = getTableGridRect(table)) {
         return intersectRects(this.getTableViewportRect(table), gridRect);
     }
@@ -1770,7 +1813,7 @@ export class TableControl {
         };
     }
 
-    private getEdgeHover(clientX: number, clientY: number) {
+    private getEdgeHover(clientX: number, clientY: number, fromControl: boolean) {
         const candidates: ITableEdgeHover[] = [];
         const tables = new Set<HTMLTableElement>();
         const addTables = (element: Element) => {
@@ -1794,50 +1837,26 @@ export class TableControl {
             }
             const gridRect = getTableGridRect(table);
             const viewportRect = this.getTableGridViewportRect(table, gridRect);
-            const addColumnEdge = this.getTableAddColumnControlEdge(table, gridRect.right, viewportRect.right, contentRect.right);
-            const addRowEdge = this.getTableAddRowEdge(table);
-            const columnControlVisible = viewportRect.width > 0 && viewportRect.height > 0 &&
-                addColumnEdge >= viewportRect.left;
-            if (columnControlVisible && addColumnEdge >= viewportRect.left &&
-                addRowEdge >= contentRect.top && addRowEdge <= contentRect.bottom + 1 &&
-                clientX >= addColumnEdge &&
-                clientX <= addColumnEdge + TABLE_ADD_CONTROL_GAP + TABLE_ADD_CONTROL_THICKNESS &&
-                clientY >= addRowEdge &&
-                clientY <= addRowEdge + TABLE_ADD_CONTROL_GAP + TABLE_ADD_CONTROL_THICKNESS) {
-                const cell = this.gridCache.get(table).grid.cellInfos[0]?.cell;
-                if (cell) {
-                    candidates.push({
-                        cell,
-                        type: "add-both",
-                        distance: -1,
-                    });
-                }
+            const {row, column, rowEdge, columnEdge, tableBounds} =
+                this.getDesktopAddControls(table, gridRect, viewportRect, contentRect);
+            const hit = (coordinate: number, edge: number, axis: typeof row) => axis && coordinate < axis.end &&
+                (fromControl ? coordinate >= Math.min(edge, axis.start) :
+                    coordinate >= Math.min(edge, axis.end) - TABLE_ADD_EDGE_TRIGGER_SIZE);
+            const nearRow = hit(clientY, rowEdge, row);
+            const nearColumn = hit(clientX, columnEdge, column);
+            if (!nearRow && !nearColumn) {
+                return;
             }
-            if (columnControlVisible &&
-                clientX >= addColumnEdge &&
-                clientX <= addColumnEdge + TABLE_ADD_CONTROL_GAP + TABLE_ADD_CONTROL_THICKNESS &&
-                clientY >= viewportRect.top && clientY <= viewportRect.bottom) {
-                const cell = this.gridCache.get(table).grid.cellInfos[0]?.cell;
-                if (cell) {
-                    candidates.push({
-                        cell,
-                        type: "add-column",
-                        distance: clientX - addColumnEdge,
-                    });
-                }
+            const cell = this.gridCache.get(table).grid.cellInfos[0]?.cell;
+            if (!cell) {
+                return;
             }
-            if (addRowEdge >= contentRect.top && addRowEdge <= contentRect.bottom + 1 &&
-                clientY >= addRowEdge &&
-                clientY <= addRowEdge + TABLE_ADD_CONTROL_GAP + TABLE_ADD_CONTROL_THICKNESS &&
-                clientX >= viewportRect.left && clientX <= viewportRect.right) {
-                const cell = this.gridCache.get(table).grid.cellInfos[0]?.cell;
-                if (cell) {
-                    candidates.push({
-                        cell,
-                        type: "add-row",
-                        distance: clientY - addRowEdge,
-                    });
-                }
+            if (nearRow && nearColumn) {
+                candidates.push({cell, type: "add-both", distance: -1});
+            } else if (nearColumn && clientY >= tableBounds.top && clientY <= tableBounds.bottom) {
+                candidates.push({cell, type: "add-column", distance: Math.abs(clientX - columnEdge)});
+            } else if (nearRow && clientX >= tableBounds.left && clientX <= tableBounds.right) {
+                candidates.push({cell, type: "add-row", distance: Math.abs(clientY - rowEdge)});
             }
         });
         candidates.sort((a, b) => a.distance - b.distance);
@@ -1887,6 +1906,29 @@ export class TableControl {
         this.cellHandle.style.top = `${Math.round(visibleRect.top + visibleRect.height / 2)}px`;
     }
 
+    private renderDesktopAddControls({row, column, tableBounds}: ReturnType<TableControl["getDesktopAddControls"]>,
+                                     mode: TableAddControlType, active = false) {
+        const thickness = TABLE_ADD_CONTROL_THICKNESS;
+        const half = thickness / 2;
+        const place = (button: HTMLButtonElement, x: number, y: number, width: number, height: number) => {
+            button.classList.remove("fn__none");
+            button.classList.toggle("protyle-table-control__add--active", active);
+            button.style.width = `${width}px`;
+            button.style.height = `${height}px`;
+            this.setPosition(button, x, y);
+        };
+        if (row && (mode === "add-row" || mode === "add-both")) {
+            place(this.addRowButton, tableBounds.left + tableBounds.width / 2, row.start + half, tableBounds.width, thickness);
+        }
+        if (column && (mode === "add-column" || mode === "add-both")) {
+            place(this.addColumnButton, column.start + half, tableBounds.top + tableBounds.height / 2,
+                thickness, tableBounds.height);
+        }
+        if (row && column && mode === "add-both") {
+            place(this.addBothButton, column.start + half, row.start + half, thickness, thickness);
+        }
+    }
+
     private renderResize() {
         const state = this.resizeState;
         if (!state) {
@@ -1902,10 +1944,24 @@ export class TableControl {
         this.selectionElements.forEach(item => item.classList.add("fn__none"));
         const gridRect = getTableGridRect(state.table);
         const viewportRect = this.getTableGridViewportRect(state.table, gridRect);
+        const contentRect = (this.protyle.contentElement || this.protyle.element).getBoundingClientRect();
+        if (this.touch) {
+            this.renderTouchResize(state, gridRect, viewportRect, contentRect, [addRowButton, addColumnButton, addBothButton]);
+        } else {
+            const mode = state.mode === "row" ? "add-row" : state.mode === "column" ? "add-column" : "add-both";
+            this.renderDesktopAddControls(this.getDesktopAddControls(state.table, gridRect, viewportRect, contentRect), mode, true);
+        }
+        this.resizeLabel.textContent = `${state.targetRows} × ${state.targetColumns}`;
+        this.resizeLabel.style.left = `${Math.round(state.pointerX + 12)}px`;
+        this.resizeLabel.style.top = `${Math.round(state.pointerY + 12)}px`;
+        this.resizeLabel.classList.remove("fn__none");
+    }
+
+    private renderTouchResize(state: IResizeState, gridRect: ITableControlRect, viewportRect: ITableControlRect,
+                              contentRect: ITableControlRect, [addRowButton, addColumnButton, addBothButton]: HTMLButtonElement[]) {
         const tableViewportRect = this.getTableViewportRect(state.table);
         const addRowEdge = this.getTableAddRowEdge(state.table);
-        const contentRect = (this.protyle.contentElement || this.protyle.element).getBoundingClientRect();
-        const controlSize = this.touch ? TABLE_TOUCH_ADD_CONTROL_THICKNESS : TABLE_ADD_CONTROL_THICKNESS;
+        const controlSize = TABLE_TOUCH_ADD_CONTROL_THICKNESS;
         const addColumnEdge = this.getTableAddColumnControlEdge(state.table, gridRect.right, viewportRect.right,
             Math.min(contentRect.right, window.innerWidth), controlSize);
         const rowControlCenter = getTableResizeControlCenter(addRowEdge, contentRect.top, contentRect.bottom,
@@ -1937,10 +1993,6 @@ export class TableControl {
                 addColumnEdge + TABLE_ADD_CONTROL_GAP + controlSize / 2,
                 rowControlCenter);
         }
-        this.resizeLabel.textContent = `${state.targetRows} × ${state.targetColumns}`;
-        this.resizeLabel.style.left = `${Math.round(state.pointerX + 12)}px`;
-        this.resizeLabel.style.top = `${Math.round(state.pointerY + 12)}px`;
-        this.resizeLabel.classList.remove("fn__none");
     }
 
     private clearPinnedTableFrame(action: HTMLElement) {
@@ -2079,14 +2131,6 @@ export class TableControl {
         if (visible && !this.touch) {
             const gridRect = getTableGridRect(table);
             const viewportRect = this.getTableGridViewportRect(table, gridRect);
-            const tableViewportRect = this.getTableViewportRect(table);
-            const addRowEdge = this.getTableAddRowEdge(table);
-            const contentRect = (this.protyle.contentElement || this.protyle.element).getBoundingClientRect();
-            const addColumnEdge = this.getTableAddColumnControlEdge(table, gridRect.right, viewportRect.right, contentRect.right);
-            const rowControlCenter = getTableResizeControlCenter(addRowEdge, contentRect.top, contentRect.bottom,
-                TABLE_ADD_CONTROL_THICKNESS, TABLE_ADD_CONTROL_GAP);
-            const columnControlVisible = viewportRect.width > 0 && viewportRect.height > 0 &&
-                addColumnEdge >= viewportRect.left;
             const cached = this.gridCache.get(table);
             const grid = this.selection?.table === table && this.selectionGrid ? this.selectionGrid : cached.grid;
             const cellInfo = grid === cached.grid ? cached.cells.get(cell) : grid.cellInfos.find(item => item.cell === cell);
@@ -2120,32 +2164,10 @@ export class TableControl {
                 this.setPosition(this.columnHandle, visibleColumnRect.left + visibleColumnRect.width / 2,
                     viewportRect.top);
             }
-            if ((this.hoverType === "add-row" || this.hoverType === "add-both") && viewportRect.width > 0 &&
-                addRowEdge >= contentRect.top && addRowEdge <= contentRect.bottom + 1) {
-                this.addRowButton.classList.remove("fn__none");
-                this.addRowButton.style.width = `${tableViewportRect.width}px`;
-                this.addRowButton.style.height = `${TABLE_ADD_CONTROL_THICKNESS}px`;
-                this.setPosition(this.addRowButton, tableViewportRect.left + tableViewportRect.width / 2,
-                    rowControlCenter);
-            }
-            if ((this.hoverType === "add-column" || this.hoverType === "add-both") && viewportRect.height > 0 &&
-                columnControlVisible &&
-                addColumnEdge >= viewportRect.left) {
-                this.addColumnButton.classList.remove("fn__none");
-                this.addColumnButton.style.width = `${TABLE_ADD_CONTROL_THICKNESS}px`;
-                this.addColumnButton.style.height = `${tableViewportRect.height}px`;
-                this.setPosition(this.addColumnButton,
-                    addColumnEdge + TABLE_ADD_CONTROL_GAP + TABLE_ADD_CONTROL_THICKNESS / 2,
-                    tableViewportRect.top + tableViewportRect.height / 2);
-            }
-            if (this.hoverType === "add-both" && columnControlVisible &&
-                addRowEdge >= contentRect.top && addRowEdge <= contentRect.bottom + 1) {
-                this.addBothButton.classList.remove("fn__none");
-                this.addBothButton.style.width = `${TABLE_ADD_CONTROL_THICKNESS}px`;
-                this.addBothButton.style.height = `${TABLE_ADD_CONTROL_THICKNESS}px`;
-                this.setPosition(this.addBothButton,
-                    addColumnEdge + TABLE_ADD_CONTROL_GAP + TABLE_ADD_CONTROL_THICKNESS / 2,
-                    rowControlCenter);
+            if (this.hoverType === "add-row" || this.hoverType === "add-column" || this.hoverType === "add-both") {
+                const contentRect = (this.protyle.contentElement || this.protyle.element).getBoundingClientRect();
+                this.renderDesktopAddControls(this.getDesktopAddControls(table, gridRect, viewportRect, contentRect),
+                    this.hoverType);
             }
         }
         if (!this.touch && !this.dragState && !this.selection && caretCell && getTableNode(caretCell) && !this.protyle.disabled) {

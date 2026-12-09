@@ -941,22 +941,22 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
             const column = f.touch("[data-action='add-column']").getBoundingClientRect();
             const both = f.touch("[data-action='add-both']").getBoundingClientRect();
             if (action !== "add-column") {
-                check.equal(row.top + row.height / 2, Math.round(table.bottom + 18), `${action}: row + follows the bottom edge during drag`);
+                check.equal(row.top + row.height / 2, Math.round(table.bottom + 14), `${action}: row + follows the bottom edge during drag`);
                 check.equal(row.width, table.width);
             } else {
                 check.equal(f.touch("[data-action='add-row']").classList.contains("fn__none"), true);
             }
             if (action !== "add-row") {
-                check.equal(column.left + column.width / 2, Math.round(Math.min(table.right + 18,
-                    f.root.getBoundingClientRect().right - 8)), `${action}: column + follows the visible right edge during drag`);
+                check.equal(column.left + column.width / 2, Math.round(Math.min(table.right + 14,
+                    f.root.getBoundingClientRect().right - 12)), `${action}: column + follows the visible right edge during drag`);
                 check.equal(column.height, table.height);
             } else {
                 check.equal(f.touch("[data-action='add-column']").classList.contains("fn__none"), true);
             }
             if (action === "add-both") {
-                check.equal(both.left + both.width / 2, Math.round(Math.min(table.right + 18,
-                    f.root.getBoundingClientRect().right - 8)));
-                check.equal(both.top + both.height / 2, Math.round(table.bottom + 18));
+                check.equal(both.left + both.width / 2, Math.round(Math.min(table.right + 14,
+                    f.root.getBoundingClientRect().right - 12)));
+                check.equal(both.top + both.height / 2, Math.round(table.bottom + 14));
             } else {
                 check.equal(f.touch("[data-action='add-both']").classList.contains("fn__none"), true);
             }
@@ -973,8 +973,8 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         check.equal(f.table.innerHTML, before, "canceling a size drag restores the original table");
         check.equal(transactions.length, count);
         const restored = f.touch("[data-action='add-both']").getBoundingClientRect();
-        check.equal(restored.left + restored.width / 2, f.table.getBoundingClientRect().right + 18);
-        check.equal(restored.top + restored.height / 2, f.table.getBoundingClientRect().bottom + 18);
+        check.equal(restored.left + restored.width / 2, f.table.getBoundingClientRect().right + 14);
+        check.equal(restored.top + restored.height / 2, f.table.getBoundingClientRect().bottom + 14);
         if (action === "add-both") {
             handles = ["add-row", "add-column", "add-both"].map(type => f.touch(`[data-action='${type}']`));
             const button = f.touch("[data-action='add-both']");
@@ -1318,11 +1318,11 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         check.equal(column.classList.contains("fn__none"), mode === "row");
         if (mode !== "column") {
             const rect = row.getBoundingClientRect();
-            check.equal(rect.top + rect.height / 2, Math.round(f.table.getBoundingClientRect().bottom + 18));
+            check.equal(rect.top + rect.height / 2, Math.round(f.table.getBoundingClientRect().bottom + 10));
         }
         if (mode !== "row") {
             const rect = column.getBoundingClientRect();
-            check.equal(rect.left + rect.width / 2, Math.round(Math.min(f.table.getBoundingClientRect().right + 18,
+            check.equal(rect.left + rect.width / 2, Math.round(Math.min(f.table.getBoundingClientRect().right + 10,
                 f.root.getBoundingClientRect().right - 8)));
         }
         pointer(document, "pointercancel", 360, 316, 10);
@@ -1880,7 +1880,43 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
         mobile = styleName.startsWith("mobile/");
         {
             const f = fixture();
+            f.editor.contentEditable = "true";
+            f.editor.dataset.readonly = "true";
+            f.table.style.margin = "0";
+            const paragraph = document.createElement("div");
+            paragraph.textContent = "Text after the table";
+            f.editor.append(paragraph);
+            const paragraphTop = paragraph.getBoundingClientRect().top;
+            const tableWidth = f.table.parentElement.scrollWidth;
+            f.editor.dataset.readonly = "false";
+            check.equal(paragraph.getBoundingClientRect().top, paragraphTop, styleName + " editing adds no blank row");
+            check.equal(f.table.parentElement.scrollWidth, tableWidth, styleName + " editing adds no blank column");
+
+            const table = f.table.getBoundingClientRect();
+            const x = table.left + 24;
+            const y = f.table.parentElement.getBoundingClientRect().bottom + 5;
+            if (mobile) {
+                f.core.startTouchSelection(f.cell(1, 0));
+            } else {
+                paragraph.dispatchEvent(new PointerEvent("pointermove", {bubbles: true, clientX: x, clientY: y}));
+            }
+            f.render();
+            check.equal(paragraph.getBoundingClientRect().top, paragraphTop, styleName + " floating controls do not move the text");
+            const rowButton = f.touch(mobile ? "[data-action='add-row']" : "[data-type='add-row']");
+            check.ok(rowButton && !rowButton.classList.contains("fn__none"), styleName + " the row button is available");
+            check.ok(rowButton.getBoundingClientRect().width <= 32, styleName + " the row button is compact");
+            const outsideButton = document.elementFromPoint(x, y);
+            check.equal(outsideButton?.closest(".protyle-table-control__add"), null, styleName + " the rest of the edge is not clickable");
+            const before = f.table.rows.length;
+            rowButton.click();
+            check.equal(f.table.rows.length, before + 1, styleName + " the floating button adds one row");
+            f.dispose();
+        }
+        {
+            const f = fixture();
             const attribute = "custom-sy-table-fit-width";
+            f.editor.contentEditable = "true";
+            f.editor.dataset.readonly = "false";
             f.table.style.margin = "0";
             const node = f.table.closest(".table");
             const scroller = f.table.parentElement;
@@ -2003,9 +2039,9 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
                     const addRect = add.getBoundingClientRect();
                     check.ok(addRect.right <= f.root.getBoundingClientRect().right + 1,
                         context + " the entire add control fits in the editor");
-                    const gutter = pinned ? 26 : 0;
-                    check.ok(Math.abs(viewport.right - (f.editor.getBoundingClientRect().right - 20 - gutter)) < 1,
-                        context + " wide capped tables leave the column controls outside the scroller");
+                    check.ok(Math.abs(viewport.right - (f.editor.getBoundingClientRect().right - 20)) < 1,
+                        context + " editable tables use the entire block width");
+                    check.ok(addRect.height <= 32, context + " only a compact target adds a column");
                     check.ok(f.table.getBoundingClientRect().right > viewport.right,
                         context + " the fixture overflows horizontally");
                     scroller.scrollLeft = 90;
@@ -2021,12 +2057,14 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
                     check.equal(transactions.length, count + 1, context + " adding creates one undo transaction");
                     check.equal(scroller.scrollLeft, scroller.scrollWidth - scroller.clientWidth,
                         context + " the appended column is scrolled into view");
-                    const innerGutter = pinned ? scroller.offsetWidth - scroller.clientWidth : 26;
-                    check.ok(Math.abs(scroller.getBoundingClientRect().right - f.table.getBoundingClientRect().right - innerGutter) <= 1,
-                        context + " wide tables keep space for column controls at the scroll end");
+                    const scrollbar = scroller.offsetWidth - scroller.clientWidth;
+                    check.ok(Math.abs(scroller.getBoundingClientRect().right - f.table.getBoundingClientRect().right - scrollbar) <= 1,
+                        context + " the last column is flush with the scroll viewport");
                     const endAdd = show();
                     const endRect = endAdd.getBoundingClientRect();
-                    check.ok(Math.abs(endRect.left + endRect.width / 2 - f.table.getBoundingClientRect().right - 18) <= 1,
+                    const endCenter = Math.min(f.table.getBoundingClientRect().right + 2 + endRect.width / 2,
+                        f.root.getBoundingClientRect().right - endRect.width / 2);
+                    check.ok(Math.abs(endRect.left + endRect.width / 2 - endCenter) <= 1,
                         context + " controls follow the real edge at the end");
                     if (width === 360 && fontSize === 28 && !pinned) {
                         scroller.scrollLeft = 0;

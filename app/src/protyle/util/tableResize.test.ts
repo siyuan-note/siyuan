@@ -70,8 +70,9 @@ describe("getTableAddColumnEdge", () => {
         assert.equal(getTableAddColumnEdge(600, 350, 400), 350);
     });
 
-    it("reserves room for the complete button when the editor clips the table", () => {
-        assert.equal(getTableAddColumnEdge(600, 400, 400), 374);
-        assert.equal(getTableAddColumnEdge(395, 395, 400), 374);
+    it("keeps the whole button inside the editor when it clips the table", () => {
+        assert.equal(getTableAddColumnEdge(600, 400, 400), 382);
+        assert.equal(getTableAddColumnEdge(395, 395, 400), 382);
+        assert.equal(getTableAddColumnEdge(395, 395, 400, 24), 374);
     });
 });

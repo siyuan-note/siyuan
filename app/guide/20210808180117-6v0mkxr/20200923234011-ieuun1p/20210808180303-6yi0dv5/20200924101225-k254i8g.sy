@@ -2098,7 +2098,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the plus controls at the table edges to add rows or columns. Drag edge controls to add several or remove trailing empty rows and columns; nonempty content and merged cells are preserved. For a wide table, find the add-column control at the visible right edge; hover there on desktop or tap a cell on mobile. New columns still go at the end of the entire table."
+					"Data": "Click the floating plus below the table to add a row, or the one at the right edge to add a column. Drag edge controls to add several or remove trailing empty rows and columns; nonempty content and merged cells are preserved. For a wide table, find the add-column control at the visible right edge; hover there on desktop or tap a cell on mobile. New columns still go at the end of the entire table."
 				}
 			]
 		},

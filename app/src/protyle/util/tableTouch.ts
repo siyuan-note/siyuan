@@ -1,7 +1,13 @@
 import type {ITableGrid} from "./table";
 import {TABLE_VIRTUAL_ROWS} from "./tableVirtualizationDOM";
 import {renderMultiSelectToolbar, updateMultiSelectToolbar} from "../../mobile/util/multiSelectToolbar";
-import {getTableAddColumnEdge, TABLE_ADD_CONTROL_GAP, TABLE_ADD_CONTROL_THICKNESS} from "./tableResize";
+import {
+    getTableAddColumnEdge,
+    getTableResizeControlCenter,
+    TABLE_ADD_CONTROL_GAP,
+    TABLE_ADD_CONTROL_LENGTH,
+    TABLE_TOUCH_ADD_CONTROL_THICKNESS,
+} from "./tableResize";
 import {Constants} from "../../constants";
 import {getTableRowBoundary} from "./tableRowHeight";
 
@@ -247,20 +253,25 @@ export class TableTouchControl {
         this.renderColumnBoundary(state);
         this.renderRowBoundary(state);
         const tableRect = table.getBoundingClientRect();
-        const addOffset = TABLE_ADD_CONTROL_GAP + TABLE_ADD_CONTROL_THICKNESS / 2;
+        const contentRect = this.content().getBoundingClientRect();
+        const size = TABLE_TOUCH_ADD_CONTROL_THICKNESS;
         const addColumnEdge = getTableAddColumnEdge(tableRect.right, viewport.right,
-            Math.min(this.content().getBoundingClientRect().right, window.innerWidth));
-        if (tableRect.bottom <= viewport.bottom + 1) {
+            Math.min(contentRect.right, window.innerWidth), size);
+        const columnCenter = addColumnEdge + TABLE_ADD_CONTROL_GAP + size / 2;
+        const rowCenter = getTableResizeControlCenter(tableRect.bottom, contentRect.top,
+            Math.min(contentRect.bottom, window.innerHeight), size, TABLE_ADD_CONTROL_GAP);
+        const rowControlVisible = tableRect.bottom <= viewport.bottom + 1;
+        const columnControlVisible = addColumnEdge >= viewport.left;
+        if (rowControlVisible) {
             this.addResize(cell, "add-row", viewport.left + (viewport.right - viewport.left) / 2,
-                tableRect.bottom + addOffset, viewport.right - viewport.left, TABLE_ADD_CONTROL_THICKNESS);
+                rowCenter, TABLE_ADD_CONTROL_LENGTH, size);
         }
-        if (addColumnEdge >= viewport.left) {
-            this.addResize(cell, "add-column", addColumnEdge + addOffset,
-                viewport.top + (viewport.bottom - viewport.top) / 2, TABLE_ADD_CONTROL_THICKNESS, viewport.bottom - viewport.top);
+        if (columnControlVisible) {
+            this.addResize(cell, "add-column", columnCenter,
+                viewport.top + (viewport.bottom - viewport.top) / 2, size, TABLE_ADD_CONTROL_LENGTH);
         }
-        if (tableRect.bottom <= viewport.bottom + 1 && addColumnEdge >= viewport.left) {
-            this.addResize(cell, "add-both", addColumnEdge + addOffset, tableRect.bottom + addOffset,
-                TABLE_ADD_CONTROL_THICKNESS, TABLE_ADD_CONTROL_THICKNESS);
+        if (rowControlVisible && columnControlVisible) {
+            this.addResize(cell, "add-both", columnCenter, rowCenter, size, size);
         }
         this.renderEndpoints(state);
     }

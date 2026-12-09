@@ -345,11 +345,11 @@ test("special block previews cannot acquire document writes or lose unsupported 
         extract("../av/host.ts", ["relationHosts", "getAVRelationHost"]) +
         extract("../av/render.ts", ["avRender", "getAVElements"]) +
         extract("../../util/tableVirtualizationDOM.ts", ["TABLE_VIRTUAL_ID", "TABLE_VIRTUAL_ROWS"]) +
-        extract("../../util/tableResize.ts", ["TABLE_ADD_CONTROL_GAP", "TABLE_ADD_CONTROL_THICKNESS"]) +
+        extract("../../util/tableResize.ts", ["TABLE_ADD_CONTROL_THICKNESS", "getTableAddControlBounds"]) +
         compile(`const Constants = {CUSTOM_SY_TABLE_HEIGHT: ${tableHeightAttribute.initializer.getText(constantsSource)}};`) +
         extract("../../util/tableHeight.ts", ["TABLE_MIN_HEIGHT", "heightAttribute", "heightProperty",
             "normalizeTableHeight", "getStoredTableHeight", "getCSSHeight", "applyTableHeight"]) +
-        extract("../../util/tableControl.ts", ["scrollableTableSelector", "getCell", "getTableNode"]) +
+        extract("../../util/tableControl.ts", ["scrollableTableSelector", "TABLE_EDGE_CONTROL_TRIGGER_SIZE", "getCell", "getTableNode"]) +
         compile(`class TablePreviewControl {${methods.map(method => method.getText(tableSource)).join("\n")}}`) +
         compile(readFileSync(path.join(__dirname, "appearance.ts"), "utf8")
             .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, "")) +

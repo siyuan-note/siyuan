@@ -1,4 +1,5 @@
 {
+	"tableHeightResizeTip": "テーブルの表示領域の高さを調整",
 	"flashcardDueTime": "期限",
 	"flashcardQueueOrder": "今回の復習キュー順",
 	"flashcardDeleteTagProtected": "この組み込みタグは削除できません",

@@ -1,4 +1,5 @@
 {
+	"tableHeightResizeTip": "Adjust visible table height",
 	"flashcardDueTime": "Due time",
 	"flashcardQueueOrder": "Review queue order",
 	"flashcardDeleteTagProtected": "This built-in tag cannot be deleted",

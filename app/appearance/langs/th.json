@@ -1,4 +1,5 @@
 {
+	"tableHeightResizeTip": "ปรับความสูงของพื้นที่แสดงตาราง",
 	"flashcardDueTime": "เวลาครบกำหนด",
 	"flashcardQueueOrder": "ลำดับคิวการทบทวนรอบนี้",
 	"flashcardDeleteTagProtected": "ไม่สามารถลบแท็กที่มีมาในตัวนี้ได้",

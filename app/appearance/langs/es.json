@@ -1,4 +1,5 @@
 {
+	"tableHeightResizeTip": "Ajustar la altura visible de la tabla",
 	"flashcardDueTime": "Fecha de vencimiento",
 	"flashcardQueueOrder": "Orden de la cola de repaso",
 	"flashcardDeleteTagProtected": "No se puede eliminar esta etiqueta integrada",

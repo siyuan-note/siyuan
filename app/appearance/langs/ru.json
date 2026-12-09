@@ -1,4 +1,5 @@
 {
+	"tableHeightResizeTip": "Изменить высоту видимой области таблицы",
 	"flashcardDueTime": "Время следующего повторения",
 	"flashcardQueueOrder": "Порядок текущей очереди повторения",
 	"flashcardDeleteTagProtected": "Этот встроенный тег нельзя удалить",

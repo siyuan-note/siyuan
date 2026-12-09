@@ -1574,6 +1574,7 @@ table + .protyle-action__table {
     svg {
       width: 14px;
       height: 14px;
+      flex-shrink: 0;
     }
 
     &:hover {

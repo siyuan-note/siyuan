@@ -2,9 +2,8 @@ import * as assert from "node:assert/strict";
 import {describe, it} from "node:test";
 import {
     constrainTableResizeCount,
-    getTableResizeControlCenter,
+    getTableAddControlLayout,
     getTableResizeCount,
-    getTableAddColumnEdge,
     isTableCellContentEmpty,
 } from "./tableResize";
 
@@ -49,30 +48,17 @@ describe("constrainTableResizeCount", () => {
     });
 });
 
-describe("getTableResizeControlCenter", () => {
-    it("keeps the control after a visible table edge", () => {
-        assert.equal(getTableResizeControlCenter(240, 0, 400, 16), 248);
-        assert.equal(getTableResizeControlCenter(240, 0, 400, 16, 10), 258);
+describe("getTableAddControlLayout", () => {
+    it("keeps full-length controls inside the visible table", () => {
+        assert.deepEqual(getTableAddControlLayout({left: 20, right: 340, top: 40, bottom: 200}, 16), {
+            row: {x: 180, y: 192, width: 320, height: 16},
+            column: {x: 332, y: 120, width: 16, height: 160},
+            both: {x: 332, y: 192, width: 16, height: 16},
+        });
     });
 
-    it("keeps the whole control inside the editor viewport", () => {
-        assert.equal(getTableResizeControlCenter(395, 0, 400, 16), 392);
-        assert.equal(getTableResizeControlCenter(450, 0, 400, 16), 392);
-    });
-});
-
-describe("getTableAddColumnEdge", () => {
-    it("follows the real edge when the table fits", () => {
-        assert.equal(getTableAddColumnEdge(240, 240, 400), 240);
-    });
-
-    it("docks at the visible right edge of an overflowing table", () => {
-        assert.equal(getTableAddColumnEdge(600, 350, 400), 350);
-    });
-
-    it("keeps the whole button inside the editor when it clips the table", () => {
-        assert.equal(getTableAddColumnEdge(600, 400, 400), 382);
-        assert.equal(getTableAddColumnEdge(395, 395, 400), 382);
-        assert.equal(getTableAddColumnEdge(395, 395, 400, 24), 374);
+    it("shrinks controls to fit a thin visible table fragment", () => {
+        assert.deepEqual(getTableAddControlLayout({left: 20, right: 30, top: 40, bottom: 48}, 24).both,
+            {x: 25, y: 44, width: 10, height: 8});
     });
 });

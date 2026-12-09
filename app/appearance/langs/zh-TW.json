@@ -1,4 +1,5 @@
 {
+	"tableHeightResizeTip": "調整表格的可視高度",
 	"flashcardDueTime": "到期時間",
 	"flashcardQueueOrder": "本輪佇列順序",
 	"flashcardDeleteTagProtected": "無法刪除這個內建標籤",

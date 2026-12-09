@@ -2123,7 +2123,7 @@ export class TableControl {
             if ((this.hoverType === "add-row" || this.hoverType === "add-both") && viewportRect.width > 0 &&
                 addRowEdge >= contentRect.top && addRowEdge <= contentRect.bottom + 1) {
                 this.addRowButton.classList.remove("fn__none");
-                this.addRowButton.style.width = `${Math.min(TABLE_ADD_CONTROL_LENGTH, tableViewportRect.width)}px`;
+                this.addRowButton.style.width = `${tableViewportRect.width}px`;
                 this.addRowButton.style.height = `${TABLE_ADD_CONTROL_THICKNESS}px`;
                 this.setPosition(this.addRowButton, tableViewportRect.left + tableViewportRect.width / 2,
                     rowControlCenter);

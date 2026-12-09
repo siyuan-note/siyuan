@@ -264,7 +264,7 @@ export class TableTouchControl {
         const columnControlVisible = addColumnEdge >= viewport.left;
         if (rowControlVisible) {
             this.addResize(cell, "add-row", viewport.left + (viewport.right - viewport.left) / 2,
-                rowCenter, TABLE_ADD_CONTROL_LENGTH, size);
+                rowCenter, viewport.right - viewport.left, size);
         }
         if (columnControlVisible) {
             this.addResize(cell, "add-column", columnCenter,

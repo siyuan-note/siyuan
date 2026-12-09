@@ -1904,9 +1904,11 @@ const browserCases = async (sources: Record<string, string>, css: string, typogr
             check.equal(paragraph.getBoundingClientRect().top, paragraphTop, styleName + " floating controls do not move the text");
             const rowButton = f.touch(mobile ? "[data-action='add-row']" : "[data-type='add-row']");
             check.ok(rowButton && !rowButton.classList.contains("fn__none"), styleName + " the row button is available");
-            check.ok(rowButton.getBoundingClientRect().width <= 32, styleName + " the row button is compact");
-            const outsideButton = document.elementFromPoint(x, y);
-            check.equal(outsideButton?.closest(".protyle-table-control__add"), null, styleName + " the rest of the edge is not clickable");
+            const rowButtonRect = rowButton.getBoundingClientRect();
+            check.ok(Math.abs(rowButtonRect.left - table.left) <= 1, styleName + " the button starts at the left edge");
+            check.ok(Math.abs(rowButtonRect.right - table.right) <= 1, styleName + " the button reaches the right edge");
+            const hit = document.elementFromPoint(x, rowButtonRect.top + rowButtonRect.height / 2);
+            check.equal(hit?.closest(".protyle-table-control__add"), rowButton, styleName + " the whole row button is clickable");
             const before = f.table.rows.length;
             rowButton.click();
             check.equal(f.table.rows.length, before + 1, styleName + " the floating button adds one row");

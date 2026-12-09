@@ -14,8 +14,6 @@ import {isInMobileApp, isPhablet} from "../../../protyle/util/compatibility";
 import {bindMenuMouseScroll} from "../../../menus/menuMouseScroll";
 import {showMessage} from "../../../dialog/message";
 
-const OPEN_SESSION_ACTION_SELECTOR = ".agent-session-more.b3-menu__item--show";
-
 export class AgentSessionPanel {
     private popup: HTMLElement | null = null;
     private isRendering = false;
@@ -120,10 +118,8 @@ export class AgentSessionPanel {
 
             const itemsContainer = this.popup.querySelector(".b3-list") as HTMLElement;
             if (!this.mobile) {
-                // 点击展开操作菜单后，父列表保持静止，让鼠标能移到操作项。
                 bindMenuMouseScroll(this.popup, () => !isInMobileApp() &&
-                    window.siyuan.config.appearance?.menuMouseScroll === true &&
-                    !itemsContainer.querySelector(OPEN_SESSION_ACTION_SELECTOR), itemsContainer);
+                    window.siyuan.config.appearance?.menuMouseScroll === true, itemsContainer);
             }
             this.renderItems(itemsContainer, result.sessions, false);
             const searchInput = this.popup.querySelector(".agent-session-popup__search") as HTMLInputElement;
@@ -523,7 +519,7 @@ export class AgentSessionPanel {
     }
 
     private closeAllSubmenus(except?: HTMLElement) {
-        this.popup?.querySelectorAll(OPEN_SESSION_ACTION_SELECTOR).forEach((el) => {
+        this.popup?.querySelectorAll(".agent-session-more.b3-menu__item--show").forEach((el) => {
             if (el !== except) {
                 el.classList.remove("b3-menu__item--show");
             }

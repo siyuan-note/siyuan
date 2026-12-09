@@ -610,6 +610,53 @@ const browserCases = async (sources: Record<string, string>, css: string,
     check.equal(mouseParent.classList.contains("b3-menu__item--show"), false, "Scrolling the parent closes its detached submenu");
     dispose(mouseSubmenus);
 
+    const clickMenu = createMenu();
+    addItems(clickMenu, 5);
+    clickMenu.addItem({
+        type: "readonly",
+        label: "Click to open",
+        click: opener => {
+            let submenu = opener.querySelector<HTMLElement>(":scope > .b3-menu__submenu");
+            if (!submenu) {
+                submenu = document.createElement("div");
+                submenu.className = "b3-menu__submenu";
+                submenu.innerHTML = '<div class="b3-menu__items"></div>';
+                for (let i = 0; i < 80; i++) {
+                    submenu.firstElementChild.append(new MenuItem({label: `Action ${i}`}, clickMenu).element);
+                }
+                opener.append(submenu);
+            }
+            if (opener.classList.toggle("b3-menu__item--show")) clickMenu.showSubMenu(submenu);
+            return true;
+        },
+    });
+    addItems(clickMenu, 60);
+    clickMenu.popup({x: 40, y: 40});
+    await settle();
+    const clickItems = clickMenu.element.lastElementChild as HTMLElement;
+    const clickOpener = clickItems.children[5] as HTMLElement;
+    const clickRect = clickOpener.getBoundingClientRect();
+    const clickX = clickRect.left + clickRect.width / 2;
+    const clickY = clickRect.top + clickRect.height / 2;
+    await nativePointer("mouseMove", clickX, clickY - 4);
+    await nativePointer("mouseDown", clickX, clickY - 4);
+    await nativePointer("mouseUp", clickX, clickY - 4);
+    await settle();
+    await nativePointer("mouseMove", clickX, clickY - 3);
+    await settle();
+    await nativePointer("mouseMove", clickX, clickY + 5);
+    await settle();
+    check.equal(clickItems.scrollTop, 0, "A submenu opened by clicking pauses its overflowing parent");
+    const clickChildren = clickOpener.querySelector<HTMLElement>(".b3-menu__items");
+    pointer(clickChildren, .3);
+    pointer(clickChildren, .65);
+    check.ok(clickChildren.scrollTop > 0, "The clicked submenu can still scroll independently");
+    clickOpener.click();
+    pointer(clickItems, .3);
+    pointer(clickItems, .65);
+    check.ok(clickItems.scrollTop > 0, "The parent scrolls again when the clicked submenu closes");
+    dispose(clickMenu);
+
     const lazyMouse = createMenu();
     for (let i = 0; i < 60; i++) {
         lazyMouse.addItem({label: `Lazy ${i}`, loadSubmenu: async () => [{label: `Loaded ${i}`}]});

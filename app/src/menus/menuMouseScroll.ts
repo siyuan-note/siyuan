@@ -12,8 +12,19 @@ interface IMouseScrollAnchor {
 
 export const bindMenuMouseScroll = (menu: HTMLElement, enabled: () => boolean, rootItems?: HTMLElement) => {
     let anchor: IMouseScrollAnchor;
+    let panelClicks = new WeakMap<Element, {target: Element; openBeforeClick: Element}>();
     const reset = () => { anchor = undefined; };
+    const panelSelector = ".b3-menu__submenu, .b3-menu";
+    const openTriggerSelector = ".b3-menu__item--show";
     const interactive = "input, textarea, select, [contenteditable=\"true\"], [draggable=\"true\"]";
+    // 捕获点击，后续移动时读取点击处理结果，兼容阻止冒泡的菜单项和即时创建的子菜单。
+    menu.addEventListener("click", (event: MouseEvent) => {
+        const target = event.target as Element;
+        const panel = target.closest(panelSelector);
+        if (menu.contains(panel)) {
+            panelClicks.set(panel, {target, openBeforeClick: target.closest(openTriggerSelector)});
+        }
+    }, true);
     menu.addEventListener("pointermove", (event: PointerEvent) => {
         if (!enabled() || event.pointerType !== "mouse" || event.buttons !== 0 || !menu.isConnected ||
             menu.classList.contains("fn__none") || menu.classList.contains("b3-menu--fullscreen")) {
@@ -21,7 +32,7 @@ export const bindMenuMouseScroll = (menu: HTMLElement, enabled: () => boolean, r
             return;
         }
         const target = event.target as Element;
-        const panel = target.closest(".b3-menu__submenu, .b3-menu");
+        const panel = target.closest(panelSelector);
         // 根据命中位置选择当前列表，避免切换列表时选到隐藏的同级容器。
         const items = panel === menu && rootItems ? rootItems : target.closest<HTMLElement>(".b3-menu__items");
         if (!items || items.parentElement !== panel || !menu.contains(items) || !items.contains(target) ||
@@ -44,6 +55,20 @@ export const bindMenuMouseScroll = (menu: HTMLElement, enabled: () => boolean, r
             !["auto", "scroll", "overlay"].includes(getComputedStyle(items).overflowY)) {
             reset();
             return;
+        }
+        const click = panelClicks.get(panel);
+        if (click) {
+            // 点击打开子菜单后暂停其父列表。悬停打开的子菜单和子菜单自身仍可随鼠标滚动。
+            const trigger = click.target.closest(openTriggerSelector);
+            if (trigger && trigger !== click.openBeforeClick && trigger.closest(panelSelector) === panel &&
+                trigger.querySelector(":scope > .b3-menu__submenu")) {
+                if (items.contains(trigger)) {
+                    reset();
+                    return;
+                }
+            } else {
+                panelClicks.delete(panel);
+            }
         }
         const samePosition = anchor && anchor.items === items && anchor.top === rect.top && anchor.height === rect.height &&
             anchor.scrollHeight === items.scrollHeight && Math.abs(anchor.currentScrollTop - items.scrollTop) <= 1;
@@ -72,7 +97,7 @@ export const bindMenuMouseScroll = (menu: HTMLElement, enabled: () => boolean, r
         items.scrollTop = anchor.scrollTop + (distance > 0 ? maxScroll - anchor.scrollTop : -anchor.scrollTop) * progress;
         anchor.currentScrollTop = items.scrollTop;
         if (items.scrollTop === previousScrollTop) return;
-        items.querySelectorAll(".b3-menu__item--show").forEach(item => item.classList.remove("b3-menu__item--show"));
+        items.querySelectorAll(openTriggerSelector).forEach(item => item.classList.remove("b3-menu__item--show"));
         // 滚动后按实际命中项更新高亮和子菜单，保持点击目标与视觉反馈一致。
         const hovered = document.elementFromPoint(event.clientX, event.clientY);
         if (hovered && items.contains(hovered)) {
@@ -83,5 +108,8 @@ export const bindMenuMouseScroll = (menu: HTMLElement, enabled: () => boolean, r
     menu.addEventListener("pointerdown", reset, true);
     menu.addEventListener("wheel", reset, {passive: true, capture: true});
     menu.addEventListener("keydown", reset, true);
-    return reset;
+    return () => {
+        reset();
+        panelClicks = new WeakMap();
+    };
 };

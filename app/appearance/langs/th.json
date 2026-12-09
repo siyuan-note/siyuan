@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "เวลาครบกำหนด",
+	"flashcardQueueOrder": "ลำดับคิวการทบทวนรอบนี้",
 	"flashcardDeleteTagProtected": "ไม่สามารถลบแท็กที่มีมาในตัวนี้ได้",
 	"flashcardDeleteTagChildren": "ย้ายหรือลบแท็กย่อยก่อน",
 	"flashcardDeleteTagDecks": "แก้ไขตัวกรองของสำรับแบบไดนามิกเหล่านี้ก่อน",

@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Fälligkeitszeit",
+	"flashcardQueueOrder": "Reihenfolge der Wiederholungswarteschlange",
 	"flashcardDeleteTagProtected": "Dieses integrierte Schlagwort kann nicht gelöscht werden",
 	"flashcardDeleteTagChildren": "Verschiebe oder lösche zuerst die untergeordneten Schlagwörter",
 	"flashcardDeleteTagDecks": "Passe zuerst die Filter dieser dynamischen Stapel an",

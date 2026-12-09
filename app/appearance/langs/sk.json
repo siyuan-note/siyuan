@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Čas splatnosti",
+	"flashcardQueueOrder": "Poradie aktuálneho frontu opakovania",
 	"flashcardDeleteTagProtected": "Túto vstavanú značku nemožno odstrániť",
 	"flashcardDeleteTagChildren": "Najprv presuňte alebo odstráňte podradené značky",
 	"flashcardDeleteTagDecks": "Najprv upravte filtre v týchto dynamických balíčkoch",

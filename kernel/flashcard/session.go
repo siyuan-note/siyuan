@@ -258,7 +258,7 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 		seed = request.SessionID
 	}
 	if request.CardIDs == nil {
-		sortStudyQueue(results, reviewSetOrder, seed)
+		sortStudyQueue(results, reviewSetOrder, seed, mode == "normal")
 	} else {
 		positions := make(map[string]int, len(request.CardIDs))
 		for index, cardID := range request.CardIDs {
@@ -596,7 +596,18 @@ func effectiveQueuePriority(result CardSearchResult) int {
 	}
 }
 
-func sortStudyQueue(results []CardSearchResult, order ReviewSetOrder, seed string) {
+func studyQueueStateRank(state string) int {
+	switch state {
+	case "learning", "relearning":
+		return 0
+	case "new":
+		return 2
+	default:
+		return 1
+	}
+}
+
+func sortStudyQueue(results []CardSearchResult, order ReviewSetOrder, seed string, spacedReview bool) {
 	sort.Slice(results, func(i, j int) bool {
 		left := results[i]
 		right := results[j]
@@ -621,8 +632,18 @@ func sortStudyQueue(results []CardSearchResult, order ReviewSetOrder, seed strin
 			if leftPriority != rightPriority {
 				return leftPriority < rightPriority
 			}
+			if spacedReview {
+				leftState := studyQueueStateRank(left.ReviewState.State)
+				rightState := studyQueueStateRank(right.ReviewState.State)
+				if leftState != rightState {
+					return leftState < rightState
+				}
+			}
 			if left.ReviewState.Due != right.ReviewState.Due {
 				return left.ReviewState.Due < right.ReviewState.Due
+			}
+			if spacedReview && left.Card.CreatedAt != right.Card.CreatedAt {
+				return left.Card.CreatedAt < right.Card.CreatedAt
 			}
 		}
 		return left.Card.ID < right.Card.ID
@@ -632,7 +653,7 @@ func sortStudyQueue(results []CardSearchResult, order ReviewSetOrder, seed strin
 // sortReinforcementQueue 保留临时排序中并列卡片原有的顺序。
 func sortReinforcementQueue(results []CardSearchResult, order, seed string) {
 	if order == "random" {
-		sortStudyQueue(results, ReviewSetOrder{Mode: ReviewSetOrderRandom}, seed)
+		sortStudyQueue(results, ReviewSetOrder{Mode: ReviewSetOrderRandom}, seed, false)
 		return
 	}
 	sort.SliceStable(results, func(i, j int) bool {

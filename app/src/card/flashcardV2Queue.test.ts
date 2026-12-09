@@ -2,7 +2,7 @@ import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
 import {
     deferFlashcardV2QueueCard, flashcardV2QueueBreakdown, refreshFlashcardV2Queue,
-    selectFlashcardV2LearnAhead, selectFlashcardV2Queue, selectFlashcardV2Reinforcement,
+    selectFlashcardV2LearnAhead, selectFlashcardV2Queue, selectFlashcardV2Reinforcement, snapshotFlashcardV2Queue,
 } from "./flashcardV2Queue";
 
 const card = (id: string, status = "queued", repeatDue = 0, generationStatus = "active", state = "new") => ({
@@ -10,6 +10,21 @@ const card = (id: string, status = "queued", repeatDue = 0, generationStatus = "
 });
 
 describe("flashcardV2Queue", () => {
+    it("freezes management order with due repeats, deferred cards and finished cards", () => {
+        const queue = [card("done", "reviewed"), card("new"), card("due-later", "reviewed", 98),
+            card("current", "shown"), card("skipped", "skipped"), card("waiting", "reviewed", 105),
+            card("due-first", "reviewed", 95), card("deferred-new"), card("deferred-due", "reviewed", 90),
+            {...card("edit-later"), card: {id: "edit-later", generationStatus: "active", editLater: {note: "", updatedAt: 1}}}];
+        const deferred = ["deferred-due", "waiting", "deferred-new"];
+        const original = JSON.stringify(queue);
+        const snapshot = snapshotFlashcardV2Queue(queue, "current", 100, deferred);
+        assert.deepEqual(snapshot, ["current", "due-first", "due-later", "new",
+            "deferred-due", "deferred-new", "waiting", "done", "skipped", "edit-later"]);
+        assert.notDeepEqual(snapshot, snapshotFlashcardV2Queue(queue, "current", 110, deferred));
+        assert.equal(snapshot.indexOf("waiting"), 6);
+        assert.equal(JSON.stringify(queue), original);
+    });
+
     it("defers cards in order without changing progress, indices or refreshed states", () => {
         const queue = [card("first", "shown"), card("second"), card("third")];
         const deferred: string[] = [];

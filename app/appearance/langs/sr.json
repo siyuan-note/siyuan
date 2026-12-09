@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Време доспећа",
+	"flashcardQueueOrder": "Редослед текућег реда за понављање",
 	"flashcardDeleteTagProtected": "Ова уграђена ознака не може да се обрише",
 	"flashcardDeleteTagChildren": "Прво преместите или обришите подређене ознаке",
 	"flashcardDeleteTagDecks": "Прво измените филтере у овим динамичким шпиловима",

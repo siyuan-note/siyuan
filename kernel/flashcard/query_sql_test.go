@@ -194,6 +194,55 @@ func TestCardSearchSortsAcrossPagesAndReviewSetMembership(t *testing.T) {
 	}
 }
 
+func TestCardSearchPagesInSnapshotOrderAfterFiltering(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	now := int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	projection := store.Projection()
+	query := &QueryAST{Version: QueryVersion, Root: QueryExpression{Operator: QueryPredicate, Field: "cardID",
+		Comparator: QueryIn, Value: json.RawMessage(`["card-query-1","card-query-3","card-query-4"]`)}}
+	options := CardSearchOptions{Now: now, IncludeInactive: true, IncludeSuspended: true, IncludeBuried: true,
+		OrderedCardIDs: []string{"card-query-2", "card-query-4", "missing", "card-query-3", "card-query-4"},
+		Limit:          1, ReturnCards: true}
+	for offset, want := range []string{"card-query-4", "card-query-3"} {
+		options.Offset = offset
+		cards, err := projection.SearchCards(ctx, query, options)
+		if err != nil {
+			t.Fatal(err)
+		}
+		assertSearchCardIDs(t, cards, []string{want})
+		pack, err := projection.ReviewSetCardPageWithQuery(ctx, "review-set-query", query, options)
+		if err != nil || pack.Total != 2 || len(pack.CardIDs) != 1 || pack.CardIDs[0] != want {
+			t.Fatalf("unexpected review set page at %d: %+v (%v)", offset, pack, err)
+		}
+	}
+	if total, _, err := projection.CountMatchingCards(ctx, query, options); err != nil || total != 2 {
+		t.Fatalf("unexpected snapshot total: %d (%v)", total, err)
+	}
+	options.Offset = 0
+	options.SortBy = "priority"
+	cards, err := projection.SearchCards(ctx, query, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, cards, []string{"card-query-3"})
+	options.SortBy = ""
+	options.GroupBySource = true
+	options.Limit = 10
+	cards, err = projection.SearchCards(ctx, query, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, cards, []string{"card-query-3", "card-query-4"})
+	options.OrderedCardIDs = []string{}
+	pack, err := projection.ReviewSetCardPageWithQuery(ctx, "review-set-query", query, options)
+	if err != nil || pack.Total != 0 || len(pack.CardIDs) != 0 {
+		t.Fatalf("empty snapshot matched cards: %+v (%v)", pack, err)
+	}
+}
+
 func TestCardSearchSortsByCreationTime(t *testing.T) {
 	ctx := t.Context()
 	store := newGenerationTestStore(t, ctx)

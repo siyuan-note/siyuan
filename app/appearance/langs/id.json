@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Waktu jatuh tempo",
+	"flashcardQueueOrder": "Urutan antrean ulasan",
 	"flashcardDeleteTagProtected": "Tag bawaan ini tidak dapat dihapus",
 	"flashcardDeleteTagChildren": "Pindahkan atau hapus tag turunan terlebih dahulu",
 	"flashcardDeleteTagDecks": "Perbarui filter di dek dinamis berikut terlebih dahulu",

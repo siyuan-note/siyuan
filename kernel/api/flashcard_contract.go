@@ -66,7 +66,7 @@ var queryFlashcards = contractHandler(apicontract.QueryFlashcards, func(c *gin.C
 		IncludeBuried: options.IncludeBuried, IncludePaused: options.IncludePaused,
 		IncludeConflicts: options.IncludeConflicts, GroupBySource: options.GroupBySource,
 		ReturnCards: options.ReturnCards, SortBy: options.SortBy, SortDescending: options.SortDescending,
-		Limit: options.Limit, Offset: options.Offset,
+		OrderedCardIDs: options.OrderedCardIDs, Limit: options.Limit, Offset: options.Offset,
 	}
 	ctx := c.Request.Context()
 	results, err := model.QueryFlashcardV2Cards(ctx, query, search)

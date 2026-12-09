@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "नियत समय",
+	"flashcardQueueOrder": "पुनरावृत्ति कतार का क्रम",
 	"flashcardDeleteTagProtected": "यह अंतर्निहित टैग हटाया नहीं जा सकता",
 	"flashcardDeleteTagChildren": "पहले उप-टैग स्थानांतरित करें या हटाएँ",
 	"flashcardDeleteTagDecks": "पहले इन डायनैमिक डेक के फ़िल्टर बदलें",

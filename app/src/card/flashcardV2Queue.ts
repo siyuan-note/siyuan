@@ -11,6 +11,38 @@ const isQueueCardReady = (item: IQueueCard, now: number) => item.card.generation
     !item.card.editLater && (item.sessionCard.status === "queued" || item.sessionCard.status === "shown" ||
         item.sessionCard.status === "reviewed" && !!item.repeatDue && item.repeatDue <= now);
 
+// 打开管理页时固定本轮顺序，重学到点后也不改变后续分页的偏移。
+export const snapshotFlashcardV2Queue = (queue: readonly IQueueCard[], currentID: string, now: number,
+                                        deferred: readonly string[]) => {
+    const deferredIDs = new Set(deferred);
+    const readyDeferred = new Set<string>();
+    const pending: string[] = [];
+    const repeats: IQueueCard[] = [];
+    const finished: string[] = [];
+    for (const item of queue) {
+        const id = item.card.id;
+        if (id === currentID) { continue; }
+        if (isQueueCardReady(item, now)) {
+            if (deferredIDs.has(id)) {
+                readyDeferred.add(id);
+            } else if (item.sessionCard.status === "reviewed") {
+                repeats.push(item);
+            } else {
+                pending.push(id);
+            }
+        } else if (item.card.generationStatus === "active" && !item.card.editLater &&
+            item.sessionCard.status === "reviewed" && item.repeatDue > now) {
+            repeats.push(item);
+        } else {
+            finished.push(id);
+        }
+    }
+    repeats.sort((left, right) => left.repeatDue - right.repeatDue);
+    return [currentID, ...repeats.filter(item => item.repeatDue <= now).map(item => item.card.id),
+        ...pending, ...deferred.filter(id => readyDeferred.has(id)),
+        ...repeats.filter(item => item.repeatDue > now).map(item => item.card.id), ...finished];
+};
+
 // 保留队列索引供撤销使用，稍后再学只记录本轮的出场顺序。
 export const deferFlashcardV2QueueCard = (queue: IQueueCard[], index: number, now: number, deferred: string[]) => {
     if (!queue[index] || !isQueueCardReady(queue[index], now) ||

@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Fecha de vencimiento",
+	"flashcardQueueOrder": "Orden de la cola de repaso",
 	"flashcardDeleteTagProtected": "No se puede eliminar esta etiqueta integrada",
 	"flashcardDeleteTagChildren": "Mueve o elimina primero las etiquetas secundarias",
 	"flashcardDeleteTagDecks": "Actualiza primero los filtros de estos mazos dinámicos",

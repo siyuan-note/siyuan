@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "وقت الاستحقاق",
+	"flashcardQueueOrder": "ترتيب قائمة انتظار المراجعة",
 	"flashcardDeleteTagProtected": "لا يمكن حذف هذه العلامة المضمّنة",
 	"flashcardDeleteTagChildren": "انقل العلامات الفرعية أو احذفها أولاً",
 	"flashcardDeleteTagDecks": "عدّل عوامل التصفية في حزم البطاقات الديناميكية التالية أولاً",

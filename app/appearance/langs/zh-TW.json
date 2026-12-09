@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "到期時間",
+	"flashcardQueueOrder": "本輪佇列順序",
 	"flashcardDeleteTagProtected": "無法刪除這個內建標籤",
 	"flashcardDeleteTagChildren": "請先移動或刪除子標籤",
 	"flashcardDeleteTagDecks": "請先修改下列動態卡包的篩選條件",

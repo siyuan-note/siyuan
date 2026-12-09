@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Due time",
+	"flashcardQueueOrder": "Review queue order",
 	"flashcardDeleteTagProtected": "This built-in tag cannot be deleted",
 	"flashcardDeleteTagChildren": "Move or delete the child tags first",
 	"flashcardDeleteTagDecks": "Update the filters in these dynamic decks first",

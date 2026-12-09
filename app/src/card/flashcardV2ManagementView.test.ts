@@ -120,12 +120,14 @@ test("management starts ungrouped and saves explicit grouping choices without ch
     const body = source.indexOf("    const isCurrent = owner.view.request", start);
     const toggle = source.indexOf('if (type === "group")', body);
     const nextHandler = source.indexOf('if (type === "selectPage")', toggle);
+    const save = source.indexOf("const saveLayout =", body);
     const script = transpileModule(`${source.slice(start, body)}
             return grouped;
         };
-        const toggleGrouping = (target: HTMLInputElement) => {
+        ${source.slice(save, source.indexOf("const changeSort =", save))}
+        const toggleGrouping = (target: HTMLInputElement, reviewContext?: object) => {
             const type = "group";
-            const owner = {view: new FlashcardV2ManagementView()};
+            const owner = {view: new FlashcardV2ManagementView(), reviewContext};
             const reviewSetID = "", name = "Manage", filters = {}, managementOptions = undefined;
             ${source.slice(toggle, nextHandler)}
         };
@@ -147,6 +149,8 @@ test("management starts ungrouped and saves explicit grouping choices without ch
     toggleGrouping({checked: true});
     assert.equal(open("", "Manage"), true);
     toggleGrouping({checked: false});
+    assert.equal(open("", "Manage"), false);
+    toggleGrouping({checked: true}, {queueOrder: true});
     assert.equal(open("", "Manage"), false);
     assert.deepEqual(writes, [true, false]);
 });
@@ -236,7 +240,7 @@ test("opening review queue management loads the current card ahead of the first 
         FlashcardV2ManagementView, {siyuan: {languages: {flashcardManageCards: "Manage"}}},
         (_id: string, _name: string, offset: number, filters: {context: unknown}, _options: unknown, _grouped: boolean,
             owner: unknown, preserve: boolean) => { input = {offset, filters, owner, preserve}; });
-    const load = new Function("offset", "owner", "preserve", "isCurrent", "options", "listQuery", "queryPage",
+    const load = new Function("offset", "owner", "preserve", "isCurrent", "options", "listQuery", "orderedCardIDs", "queryPage",
         "fetchSyncPost", "renderCards", compileSnippet(page));
     openManagement({cardID: "current", sourceID: "source", queue: true, queueCardIDs: ["first", "current"]});
     assert.ok(input);
@@ -244,7 +248,7 @@ test("opening review queue management loads the current card ahead of the first 
     const first = {card: {id: "first"}};
     const current = {card: {id: "current"}};
     let rendered: unknown[];
-    await load(input.offset, input.owner, input.preserve, () => true, {}, {root: input.filters.context},
+    await load(input.offset, input.owner, input.preserve, () => true, {}, {root: input.filters.context}, undefined,
         async () => ({cards: [first], nextOffset: 1, total: 2}),
         async (endpoint: string, request: {query: {root: {children: {value: unknown}[]}}}) => {
             assert.equal(endpoint, "/api/flashcard/queryCards");
@@ -254,6 +258,13 @@ test("opening review queue management loads the current card ahead of the first 
         },
         (cards: unknown[], nextOffset: number, total: number) => { rendered = [cards, nextOffset, total]; });
     assert.deepEqual(rendered, [[current, first], 1, 2]);
+    const orderedCards = ["current", "first", "second"];
+    openManagement({cardID: "current", sourceID: "source", queue: true, queueOrder: true, queueCardIDs: orderedCards});
+    await load(input.offset, input.owner, input.preserve, () => true, {}, undefined, orderedCards,
+        async () => ({cards: [first], nextOffset: 1, total: 2}),
+        () => assert.fail("a card filtered out of the queue should not be fetched again"),
+        (cards: unknown[], nextOffset: number, total: number) => { rendered = [cards, nextOffset, total]; });
+    assert.deepEqual(rendered, [[first], 1, 2]);
 });
 
 test("shift selection follows the loaded order in both directions and stops at a changed filter", () => {
@@ -683,7 +694,7 @@ test("grouped and ungrouped management use the same columns with sorting in the 
     }
     assert.doesNotMatch(renderHeader(true, undefined, columns), /data-type="sortColumn"/);
     const sortableHeader = renderHeader(false, sort, columns);
-    assert.match(sortableHeader, /data-sort-key="due"[^>]*aria-pressed="true"[^>]*><span>Due<\/span><svg aria-hidden="true"/);
+    assert.match(sortableHeader, /data-sort-key="due"[^>]*aria-pressed="true"[^>]*><span>Due time<\/span><svg aria-hidden="true"/);
     assert.doesNotMatch(sortableHeader, /b3-button--wrap/);
 });
 

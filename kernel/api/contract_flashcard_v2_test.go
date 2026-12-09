@@ -46,6 +46,21 @@ func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 	if err != nil || request.Options.SortBy != "interval" || !request.Options.SortDescending {
 		t.Fatalf("card search lost its sort options: %+v (%v)", request, err)
 	}
+	for _, ids := range []string{`null`, `[]`, `["second","first"]`} {
+		request, err := apicontract.QueryFlashcards.Decode(strings.NewReader(`{"options":{"orderedCardIDs":` + ids + `}}`))
+		var want []string
+		if decodeErr := json.Unmarshal([]byte(ids), &want); decodeErr != nil {
+			t.Fatal(decodeErr)
+		}
+		if err != nil || !reflect.DeepEqual(request.Options.OrderedCardIDs, want) {
+			t.Fatalf("query changed the ordered card IDs: %+v (%v)", request, err)
+		}
+	}
+	compareFlashcardRequest[apicontract.FlashcardV2PreviewFlashcardReviewSetRequest, apicontract.FlashcardV2ReviewSetCardPage, previewFlashcardReviewSetRequest](t,
+		apicontract.PreviewFlashcardReviewSet, []string{
+			`{"options":{"orderedCardIDs":null}}`, `{"options":{"orderedCardIDs":[]}}`,
+			`{"options":{"orderedCardIDs":["second","first"]}}`,
+		})
 	compareFlashcardRequest[apicontract.FlashcardV2BasicSourceRequest, apicontract.FlashcardV2BasicSourceResult, flashcardv2.BasicSourceRequest](t,
 		apicontract.CreateBasicFlashcardSource, []string{`{"OperationID":"op","BlockIDs":["block"],"createdAt":1,"bidirectional":null}`, `{"createdAt":1.5}`})
 	compareFlashcardRequest[apicontract.FlashcardV2AdvancedSourceRequest, apicontract.FlashcardV2AdvancedSourceResult, flashcardv2.AdvancedSourceRequest](t,

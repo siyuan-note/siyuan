@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "期限",
+	"flashcardQueueOrder": "今回の復習キュー順",
 	"flashcardDeleteTagProtected": "この組み込みタグは削除できません",
 	"flashcardDeleteTagChildren": "先に子タグを移動または削除してください",
 	"flashcardDeleteTagDecks": "先に次の動的デッキの絞り込み条件を変更してください",

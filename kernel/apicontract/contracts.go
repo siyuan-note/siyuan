@@ -92,6 +92,7 @@ var SetFlashcardEditLater = define[SetFlashcardEditLaterRequest, FlashcardEditLa
 
 // QueryFlashcards 可按到期、复习次数、间隔、难度、稳定度、创建时间或有效优先级排序，同值按卡片 ID 排序。
 // 按卡源分组时不使用按列排序。includeTotal 为 true 时返回分页前匹配的卡片总数。
+// orderedCardIDs 限制查询范围，未指定列排序或分组时按该列表的相对顺序分页。
 // primaryBlockID 匹配主来源块；blockID 匹配任一引用块。includeConflicts 为 true 时，每张卡片返回 hasUnresolvedConflict。
 var QueryFlashcards = define[QueryFlashcardsRequest, QueryFlashcardsData](
 	"queryFlashcards", "/api/flashcard/queryCards", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
@@ -2283,6 +2284,7 @@ var PreviewFlashcardMigration = define[EmptyRequest, FlashcardV2LegacyFlashcardM
 
 // PreviewFlashcardReviewSet 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // 合并动态成员、纳入和排除后，按 queryCards 的同一规则排序再分页。
+// orderedCardIDs 与卡包成员和查询条件取交集，再按相同规则排序和分页。
 var PreviewFlashcardReviewSet = define[FlashcardV2PreviewFlashcardReviewSetRequest, FlashcardV2ReviewSetCardPage]("previewFlashcardReviewSet", "/api/flashcard/previewReviewSet", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // ReconcileFlashcardSource 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
@@ -2319,6 +2321,7 @@ var SetFlashcardReviewSetMemberships = define[FlashcardV2SetReviewSetMemberships
 var SetFlashcardTagAssignments = define[FlashcardV2SetTagAssignmentsRequest, FlashcardV2SetTagAssignmentsResult]("setFlashcardTagAssignments", "/api/flashcard/setTagAssignments", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 
 // StartFlashcardSession 创建闪卡会话；失败返回 code=-1 和空 data。
+// 新建间隔复习使用默认排序且未提供 cardIDs 时，同优先级先选学习中和重学中卡片，再选到期旧卡和新卡。
 // 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
 // 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
 var StartFlashcardSession = define[FlashcardV2StudyQueueRequest, FlashcardV2StudyQueueResult]("startFlashcardSession", "/api/flashcard/startSession", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")

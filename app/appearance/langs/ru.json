@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Время следующего повторения",
+	"flashcardQueueOrder": "Порядок текущей очереди повторения",
 	"flashcardDeleteTagProtected": "Этот встроенный тег нельзя удалить",
 	"flashcardDeleteTagChildren": "Сначала переместите или удалите дочерние теги",
 	"flashcardDeleteTagDecks": "Сначала измените фильтры в этих динамических колодах",

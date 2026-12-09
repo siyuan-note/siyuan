@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Vervaltijd",
+	"flashcardQueueOrder": "Volgorde van de herhaalwachtrij",
 	"flashcardDeleteTagProtected": "Deze ingebouwde tag kan niet worden verwijderd",
 	"flashcardDeleteTagChildren": "Verplaats of verwijder eerst de onderliggende tags",
 	"flashcardDeleteTagDecks": "Pas eerst de filters van deze dynamische kaartstapels aan",

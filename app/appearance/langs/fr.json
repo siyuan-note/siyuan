@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Date d’échéance",
+	"flashcardQueueOrder": "Ordre de la file de révision",
 	"flashcardDeleteTagProtected": "Cette étiquette intégrée ne peut pas être supprimée",
 	"flashcardDeleteTagChildren": "Déplacez ou supprimez d’abord les étiquettes enfants",
 	"flashcardDeleteTagDecks": "Modifiez d’abord les filtres de ces paquets dynamiques",

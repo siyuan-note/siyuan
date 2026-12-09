@@ -93,7 +93,7 @@ import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
 import {moveFlashcardReviewToTab, moveFlashcardReviewToWindow, openFlashcardReviewTab} from "./openFlashcardReviewTab";
 import {
     canLearnFlashcardV2Ahead, deferFlashcardV2QueueCard, flashcardV2QueueBreakdown, refreshFlashcardV2Queue,
-    selectFlashcardV2LearnAhead, selectFlashcardV2Queue, selectFlashcardV2Reinforcement,
+    selectFlashcardV2LearnAhead, selectFlashcardV2Queue, selectFlashcardV2Reinforcement, snapshotFlashcardV2Queue,
 } from "./flashcardV2Queue";
 import {openFlashcardV2Due} from "./flashcardV2Due";
 import {openFlashcardV2EditLater, type IFlashcardV2EditLater} from "./flashcardV2EditLater";
@@ -2653,8 +2653,11 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                 if (!canUseReviewActions() || sourcePanel || outlineSourceOpen) { return; }
                 managementOpening = true;
                 const current = queue[index];
+                const queueOrder = showQueue && !reinforcement;
                 const context = {sessionID, cardID: current.card.id, sourceID: current.card.sourceID,
-                    blockID: sourceBlockID, queueCardIDs: queue.map(item => item.card.id), queue: showQueue,
+                    blockID: sourceBlockID, queue: showQueue, queueOrder,
+                    queueCardIDs: queueOrder ? snapshotFlashcardV2Queue(queue, current.card.id, Date.now(), deferredCardIDs) :
+                        queue.map(item => item.card.id),
                     hideAnswers: dialog.element.querySelector('[data-flashcard-action="ratings"]').classList.contains("fn__none")};
                 try {
                     const {openFlashcardReviewManagement, openFlashcardReviewManagementTab} = await import("./flashcardV2");

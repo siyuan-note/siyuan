@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Scadenza",
+	"flashcardQueueOrder": "Ordine della coda di ripasso",
 	"flashcardDeleteTagProtected": "Questa etichetta integrata non può essere eliminata",
 	"flashcardDeleteTagChildren": "Sposta o elimina prima le etichette figlie",
 	"flashcardDeleteTagDecks": "Aggiorna prima i filtri di questi mazzi dinamici",

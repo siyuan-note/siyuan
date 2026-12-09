@@ -5,7 +5,7 @@ export const flashcardManagementColumns = [
     {key: "flag", label: "flashcardFlag", width: 42, min: 38},
     {key: "front", label: "flashcardManagementQA", width: 220, min: 220, flexible: true},
     {key: "status", label: "cardStatus", width: 110, min: 62},
-    {key: "due", label: "flashcardDueCard", width: 86, min: 60, sortable: true},
+    {key: "due", label: "flashcardDueTime", width: 86, min: 60, sortable: true},
     {key: "kind", label: "type", width: 100, min: 60},
     {key: "priority", label: "flashcardPriority", width: 90, min: 64, sortable: true},
     {key: "reps", label: "flashcardReviews", width: 98, min: 94, sortable: true},

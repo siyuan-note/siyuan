@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "מועד היעד",
+	"flashcardQueueOrder": "סדר תור החזרה",
 	"flashcardDeleteTagProtected": "לא ניתן למחוק תגית מובנית זו",
 	"flashcardDeleteTagChildren": "יש להעביר או למחוק תחילה את תגיות המשנה",
 	"flashcardDeleteTagDecks": "יש לעדכן תחילה את המסננים בחפיסות הדינמיות האלה",

@@ -2951,7 +2951,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to see the session’s cards. If the answer was still hidden, the management view opens with answers hidden. For a card made from a document block, press "
+					"Data": " to see the session’s cards. For spaced review, the list captures the queue order when the management view opens. Choose the review queue order again and turn off grouping to restore that order. With the default order in a new spaced review, cards of the same priority appear with learning and relearning cards first, then due review cards and new cards. If the answer was still hidden, the management view opens with answers hidden. For a card made from a document block, press "
 				},
 				{
 					"Type": "NodeTextMark",

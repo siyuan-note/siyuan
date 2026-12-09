@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Thời điểm đến hạn",
+	"flashcardQueueOrder": "Thứ tự hàng đợi ôn tập hiện tại",
 	"flashcardDeleteTagProtected": "Không thể xóa thẻ tích hợp này",
 	"flashcardDeleteTagChildren": "Hãy di chuyển hoặc xóa các thẻ con trước",
 	"flashcardDeleteTagDecks": "Hãy cập nhật bộ lọc của các bộ thẻ động sau trước",

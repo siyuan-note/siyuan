@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Tekrarın vadesi",
+	"flashcardQueueOrder": "Geçerli tekrar kuyruğunun sırası",
 	"flashcardDeleteTagProtected": "Bu yerleşik etiket silinemez",
 	"flashcardDeleteTagChildren": "Önce alt etiketleri taşıyın veya silin",
 	"flashcardDeleteTagDecks": "Önce bu dinamik destelerin filtrelerini güncelleyin",

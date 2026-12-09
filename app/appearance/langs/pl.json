@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "Termin powtórki",
+	"flashcardQueueOrder": "Kolejność bieżącej kolejki powtórek",
 	"flashcardDeleteTagProtected": "Nie można usunąć tego wbudowanego tagu",
 	"flashcardDeleteTagChildren": "Najpierw przenieś lub usuń tagi podrzędne",
 	"flashcardDeleteTagDecks": "Najpierw zmień filtry w tych dynamicznych taliach",

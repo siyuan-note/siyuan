@@ -1,4 +1,6 @@
 {
+	"flashcardDueTime": "만기 시간",
+	"flashcardQueueOrder": "이번 복습 대기열 순서",
 	"flashcardDeleteTagProtected": "이 기본 태그는 삭제할 수 없습니다",
 	"flashcardDeleteTagChildren": "하위 태그를 먼저 이동하거나 삭제하세요",
 	"flashcardDeleteTagDecks": "다음 동적 덱의 필터를 먼저 수정하세요",

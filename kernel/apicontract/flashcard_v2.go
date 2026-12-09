@@ -244,8 +244,11 @@ type FlashcardV2CardSearchOptions struct {
 	SortBy string `json:"sortBy,omitempty" api:"optional,nullable,enum=due|reps|interval|difficulty|stability|createdAt|priority"`
 	// SortDescending 为 true 时按降序排列，默认升序。
 	SortDescending bool `json:"sortDescending,omitempty" api:"optional,nullable"`
-	Limit          int  `json:"limit" api:"optional,nullable"`
-	Offset         int  `json:"offset" api:"optional,nullable"`
+	// OrderedCardIDs 与卡包成员及筛选取交集，未分组且未指定 sortBy 时按给定顺序分页。
+	// 省略或传 null 匹配全部，空数组匹配零张，重复 ID 取第一次出现的位置，最多一百万项。
+	OrderedCardIDs []string `json:"orderedCardIDs" api:"optional,nullable"`
+	Limit          int      `json:"limit" api:"optional,nullable"`
+	Offset         int      `json:"offset" api:"optional,nullable"`
 }
 
 type FlashcardV2CardSearchResult struct {

@@ -760,7 +760,7 @@ ${flashcardTagFilterFields(tags, tagFilters)}
 </div>
 </div>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionMode}</div><select data-type="reviewMode" class="b3-select fn__block"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.sort}</div><select data-type="order" class="b3-select fn__block"><option value="priorityDue">${window.siyuan.languages.sortDefault}</option><option value="due">${window.siyuan.languages.setDueTime}</option><option value="added">${window.siyuan.languages.createdAt}</option><option value="random">${window.siyuan.languages.random}</option></select></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.sort}</div><select data-type="order" class="b3-select fn__block"><option value="priorityDue">${window.siyuan.languages.sortDefault}</option><option value="due">${window.siyuan.languages.flashcardDueTime}</option><option value="added">${window.siyuan.languages.createdTime}</option><option value="random">${window.siyuan.languages.random}</option></select></label>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"></label>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"></label>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
@@ -2430,6 +2430,7 @@ export interface IFlashcardReviewManagementContext {
     blockID?: string;
     queueCardIDs: string[];
     queue: boolean;
+    queueOrder?: boolean;
     hideAnswers: boolean;
 }
 
@@ -2584,7 +2585,8 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
     const now = Date.now();
     const lang = window.siyuan.languages;
     const managementQuery = flashcardManagementQuery(filters, false, now);
-    const listQuery = flashcardManagementQuery(filters, true, now);
+    const orderedCardIDs = owner.reviewContext?.queueOrder ? owner.reviewContext.queueCardIDs : undefined;
+    const listQuery = flashcardManagementQuery(orderedCardIDs ? {...filters, context: undefined} : filters, true, now);
     const sort = grouped ? undefined : owner.sort;
     const policyScope = owner.scopeSwitch?.documentID ? {type: "document" as const, id: owner.scopeSwitch.documentID} :
         filters.rootIDs?.length === 1 ?
@@ -2592,7 +2594,7 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             {type: "notebook" as const, id: filters.notebookID} : undefined;
 
     const options = {now, includeInactive: true, includeSuspended: true, includeBuried: true,
-        includePaused: true, includeConflicts: true};
+        includePaused: true, includeConflicts: true, orderedCardIDs};
     const queryPage = async (pageOffset: number, signal?: AbortSignal, allCards = false) => {
         const pageGrouped = grouped && !allCards;
         const pageSize = allCards ? flashcardV2ManagementBatchSize : flashcardV2ManagementPageSize;
@@ -2762,7 +2764,8 @@ ${(["table", "gallery"] as const).map(layout => `<button data-type="managementLa
 <svg aria-hidden="true"><use xlink:href="#icon${layout === "table" ? "Table" : "Gallery"}"></use></svg></button>`).join("")}</div>
 <div class="card__manage-sort">
 <button data-type="managementSort" data-menu="true" type="button" class="b3-button b3-button--outline" aria-haspopup="menu" aria-label="${escapeAttr(lang.sort)}"${grouped ? " disabled" : ""}>
-${escapeHtml(sort ? lang[flashcardManagementSortOptions.find(option => option.key === sort.sortBy).label] : lang.sort)}
+${escapeHtml(sort ? lang[flashcardManagementSortOptions.find(option => option.key === sort.sortBy).label] :
+    orderedCardIDs && !grouped ? lang.flashcardQueueOrder : lang.sort)}
 <svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg></button>
 </div>
 <button data-type="managementAnswers" type="button" class="b3-button${owner.showAnswer ? "" : " b3-button--outline"}" aria-pressed="${owner.showAnswer}"
@@ -2931,7 +2934,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
             };
             const changeSort = (nextSort?: IFlashcardManagementSort) => {
                 owner.sort = nextSort;
-                saveLayout({managementSort: nextSort});
+                if (!owner.reviewContext) { saveLayout({managementSort: nextSort}); }
                 openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, grouped, owner, false);
             };
             bindFlashcardManagementColumns(list, columns,
@@ -3726,7 +3729,8 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 if (type === "managementSort") {
                     toggleMenu({target, build: (_menu, session) => {
                         const menu = new Menu();
-                        menu.addItem({label: lang.sortDefault, type: "submenu", checked: !sort, click: () => changeSort()});
+                        menu.addItem({label: orderedCardIDs ? lang.flashcardQueueOrder : lang.sortDefault,
+                            type: "submenu", checked: !sort, click: () => changeSort()});
                         flashcardManagementSortOptions.forEach(({key, label}) => {
                             const sortDescending = sort?.sortBy === key ? sort.sortDescending : key === "createdAt" || key === "priority";
                             menu.addItem({label: lang[label], type: "submenu", checked: sort?.sortBy === key,
@@ -3904,9 +3908,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 if (type === "group") {
                     const nextGrouped = (target as HTMLInputElement).checked;
-                    const layout = {...window.siyuan.storage[Constants.LOCAL_FLASHCARD], groupBySource: nextGrouped};
-                    window.siyuan.storage[Constants.LOCAL_FLASHCARD] = layout;
-                    void setStorageVal(Constants.LOCAL_FLASHCARD, layout);
+                    if (!owner.reviewContext) { saveLayout({groupBySource: nextGrouped}); }
                     openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, nextGrouped, owner, false);
                     return;
                 }
@@ -4260,7 +4262,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
         }
         if (!isCurrent()) { return; }
         const currentID = owner.reviewContext?.cardID;
-        if (currentID && offset === 0 && !preserve && !seen.has(currentID) && nextOffset !== undefined) {
+        if (!orderedCardIDs && currentID && offset === 0 && !preserve && !seen.has(currentID) && nextOffset !== undefined) {
             const card: IFlashcardQueryExpression = {operator: "predicate", field: "cardID", comparator: "equal", value: currentID};
             const response = await fetchSyncPost("/api/flashcard/queryCards", {
                 query: {version: 1, root: listQuery ? {operator: "and", children: [card, listQuery.root]} : card},

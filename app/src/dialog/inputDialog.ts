@@ -40,10 +40,35 @@ interface IBaseInputDialogOptions<T extends Dialog, ConfirmResult = InputDialogC
 export interface IInputDialogOptions extends IBaseInputDialogOptions<AdaptiveDialog> {
     mobileSheet?: MobileSheetOptions,
     awaitConfirm?: boolean,
+    showConfirmSpinner?: boolean,
 }
 
+const confirmInput = async (button: HTMLButtonElement, task: () => InputDialogConfirmResult, showSpinner?: boolean) => {
+    if (!showSpinner) {
+        return await task() === true;
+    }
+    const disabled = button.disabled;
+    const spinner = document.createElement("span");
+    spinner.className = "b3-loading b3-loading--small";
+    spinner.setAttribute("aria-hidden", "true");
+    const space = document.createElement("span");
+    space.className = "fn__space--small";
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    button.prepend(spinner, space);
+    try {
+        return await task() === true;
+    } finally {
+        spinner.remove();
+        space.remove();
+        button.removeAttribute("aria-busy");
+        button.disabled = disabled;
+    }
+};
+
 const createDesktopInputDialog = <T extends Dialog>(options: IBaseInputDialogOptions<T>,
-    DialogConstructor: new(options: ConstructorParameters<typeof Dialog>[0]) => T, awaitConfirm = false): T => {
+    DialogConstructor: new(options: ConstructorParameters<typeof Dialog>[0]) => T,
+    {awaitConfirm, showConfirmSpinner}: Pick<IInputDialogOptions, "awaitConfirm" | "showConfirmSpinner"> = {}): T => {
     const inputHTML = options.multiline ?
         `<textarea spellcheck="false" class="b3-text-field fn__block" style="resize:${options.resize || "none"};${options.resize === "vertical" ? "min-height:28px;max-height:min(480px, 50vh)" : ""}" data-dialog-input></textarea>` :
         '<input spellcheck="false" class="b3-text-field fn__block" value="" data-dialog-input>';
@@ -95,6 +120,7 @@ const createDesktopInputDialog = <T extends Dialog>(options: IBaseInputDialogOpt
         dialog.destroy();
     });
     confirmElement.addEventListener("click", () => {
+        if (confirmElement.disabled) return;
         // 提交时将焦点交回输入框，校验未通过时可直接继续输入。
         inputElement.focus();
         if (!awaitConfirm) {
@@ -102,7 +128,7 @@ const createDesktopInputDialog = <T extends Dialog>(options: IBaseInputDialogOpt
             return;
         }
         void (async () => {
-            if (await options.onConfirm(inputElement.value, dialog) === true) {
+            if (await confirmInput(confirmElement, () => options.onConfirm(inputElement.value, dialog), showConfirmSpinner)) {
                 dialog.destroy();
             }
         })().catch(error => console.error(error));
@@ -179,9 +205,11 @@ const createSheetInputDialog = (options: IInputDialogOptions): Dialog => {
         void dialog.requestClose("cancel");
     });
     confirmElement.addEventListener("click", () => {
+        if (confirmElement.disabled) return;
         // 提交时将焦点交回输入框，校验未通过时可直接继续输入。
         if (options.awaitConfirm) {
-            void dialog.runPending(async () => await options.onConfirm(inputElement.value, dialog) === true);
+            void dialog.runPending(() => confirmInput(confirmElement, () => options.onConfirm(inputElement.value, dialog),
+                options.showConfirmSpinner));
         } else {
             options.onConfirm(inputElement.value, dialog);
         }
@@ -203,7 +231,7 @@ const createSheetInputDialog = (options: IInputDialogOptions): Dialog => {
 
 // 内部统一入口：移动端使用底部 sheet，桌面端保留提交生命周期。
 export const openInputDialog = (options: IInputDialogOptions): Dialog =>
-    isMobile() ? createSheetInputDialog(options) : createDesktopInputDialog(options, AdaptiveDialog, options.awaitConfirm);
+    isMobile() ? createSheetInputDialog(options) : createDesktopInputDialog(options, AdaptiveDialog, options);
 
 type PluginInputDialogOptions =
     (IBaseInputDialogOptions<Dialog, void> & (
@@ -217,5 +245,5 @@ export const openPluginInputDialog = (options: PluginInputDialogOptions): Dialog
     if (mobileSheet && isMobile()) {
         return createSheetInputDialog({...options, mobileSheet});
     }
-    return createDesktopInputDialog(options, Dialog, !!mobileSheet && options.awaitConfirm);
+    return createDesktopInputDialog(options, Dialog, {awaitConfirm: !!mobileSheet && options.awaitConfirm});
 };

@@ -56,6 +56,7 @@ const openSyncSetting = (app?: App) => {
 export const addCloudName = (cloudListElement: Element, cb?: (ready: boolean) => void) => {
     const dialog = openInputDialog({
         awaitConfirm: true,
+        showConfirmSpinner: true,
         title: window.siyuan.languages.cloudSyncDir,
         value: "main",
         description: window.siyuan.languages.reposTip,

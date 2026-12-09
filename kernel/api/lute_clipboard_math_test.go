@@ -291,8 +291,11 @@ func TestClipboardMathMarkdownBlockDOM(t *testing.T) {
 		t.Fatalf("display math was not generated: %s", display)
 	}
 	mixed := luteEngine.Md2BlockDOM("123\n\n$$\\frac{S}{N}$$\n\n456", false)
+	// 数字可能出现在生成的块 ID 或时间戳中，只比较正文中的位置。
+	textBefore := strings.Index(mixed, ">123</div>")
 	formulaIndex := strings.Index(mixed, `data-type="NodeMathBlock"`)
-	if textBefore, textAfter := strings.Index(mixed, "123"), strings.Index(mixed, "456"); textBefore < 0 || formulaIndex < textBefore || textAfter < formulaIndex {
+	textAfter := strings.Index(mixed, ">456</div>")
+	if textBefore < 0 || formulaIndex <= textBefore || textAfter <= formulaIndex {
 		t.Fatalf("mixed content order was not preserved: %s", mixed)
 	}
 	adjacent := luteEngine.Md2BlockDOM("Foo $x$111", false)

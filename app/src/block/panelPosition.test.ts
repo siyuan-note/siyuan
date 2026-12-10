@@ -142,6 +142,7 @@ for (const scale of [1, 1.25, 1.5, 2]) {
         writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");
+app.on("window-all-closed", () => {});
 app.commandLine.appendSwitch("force-device-scale-factor", ${JSON.stringify(String(scale))});
 app.whenReady().then(async () => {
     for (const width of [1200, 400]) {

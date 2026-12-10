@@ -85,11 +85,14 @@ const exerciseScrollbar = async (sourceCode: string) => {
     paragraph.focus();
     document.getSelection().collapse(paragraph.firstChild, 1);
     const bounds = track.getBoundingClientRect();
-    await ipcRenderer.invoke("drag-thumb", bounds.left + 12, bounds.bottom - 5, bounds.width * .56);
+    const thumbOffset = bounds.width * track.clientWidth / track.scrollWidth / 2;
+    const x = bounds.left + thumbOffset;
+    const y = bounds.top + bounds.height / 2;
+    await ipcRenderer.invoke("drag-thumb", x, y, bounds.width * .56);
     await settle();
     check.ok(first.source.scrollLeft > (first.source.scrollWidth - first.source.clientWidth) / 2,
         "native thumb drag scrolls the table: " + JSON.stringify({source: first.source.scrollLeft, proxy: track.scrollLeft,
-            hit: document.elementFromPoint(bounds.left + 12, bounds.bottom - 5)?.className,
+            hit: document.elementFromPoint(x, y)?.className,
             rect: bounds.toJSON(), clientHeight: track.clientHeight}));
     check.equal(track.scrollLeft, first.source.scrollLeft);
     check.equal(other.source.scrollLeft, 0);
@@ -175,13 +178,13 @@ app.whenReady().then(async () => {
         await win.loadURL("about:blank");
         await win.webContents.insertCSS(${JSON.stringify(css)});
         win.webContents.debugger.attach("1.3");
-        ipcMain.handle("drag-thumb", async (_event, x, y, distance) => {
-            const send = (type, at, buttons) => win.webContents.debugger.sendCommand("Input.dispatchMouseEvent",
-                {type, x:at, y, button:buttons || type === "mouseReleased" ? "left" : "none", buttons, clickCount:1});
-            await send("mouseMoved", x, 0);
-            await send("mousePressed", x, 1);
-            for (let step = 1; step <= 4; step++) await send("mouseMoved", x + distance * step / 4, 1);
-            await send("mouseReleased", x + distance, 0);
+        ipcMain.handle("drag-thumb", (_event, x, y, distance) => {
+            const send = (type, at, modifiers = []) => win.webContents.sendInputEvent(
+                {type, x:Math.round(at), y:Math.round(y), button:"left", modifiers, clickCount:1});
+            send("mouseMove", x);
+            send("mouseDown", x);
+            for (let step = 1; step <= 4; step++) send("mouseMove", x + distance * step / 4, ["leftButtonDown"]);
+            send("mouseUp", x + distance);
         });
         ipcMain.handle("press-key", async (_event, key, code, windowsVirtualKeyCode, text) => {
             for (const type of ["keyDown", "keyUp"]) {

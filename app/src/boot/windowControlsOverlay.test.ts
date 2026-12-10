@@ -35,6 +35,7 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
     const tooltip = {} as typeof import("../dialog/tooltip");
     const color = {} as typeof import("../util/color");
     const tabUtil = {} as typeof import("../layout/tabUtil");
+    const androidTabletTabStrip = {} as typeof import("../layout/androidTabletTabStrip");
     let tabRows: {element: HTMLElement; headersElement: HTMLElement}[] = [];
     const dependencies = {Constants: {SIYUAN_CMD: "siyuan-cmd", LOCAL_ZOOM: "zoom", TIMEOUT_TRANSITION: 0},
         resizeTopBar: () => { resizeCalls++; }, setToolbarLeftMac() {},
@@ -48,6 +49,7 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
         }}};
         if (id === "./windowControlsOverlay") return overlay;
         if (id === "../util/color") return color;
+        if (id === "./androidTabletTabStrip") return androidTabletTabStrip;
         return dependencies;
     });
     load(sources[3], color);
@@ -56,6 +58,7 @@ const browserCases = async (sources: string[], css: string, nativeEnabled = true
     load(sources[2], tooltip);
     const panelFullscreen = {} as typeof import("../protyle/breadcrumb/action");
     load(sources[4], panelFullscreen);
+    load(sources[6], androidTabletTabStrip);
     load(sources[5], tabUtil);
     const container = document.getElementById("windowControls");
     const waitForPaint = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
@@ -344,7 +347,7 @@ test("window captions, fused tab drag regions and tooltips keep their own hit ar
     skip: process.platform !== "win32", timeout: 150000,
 }, async () => {
     const sources = ["src/boot/windowControlsOverlay.ts", "src/boot/windowControls.ts", "src/dialog/tooltip.ts",
-        "src/util/color.ts", "src/protyle/breadcrumb/action.ts", "src/layout/tabUtil.ts"].map(file =>
+        "src/util/color.ts", "src/protyle/breadcrumb/action.ts", "src/layout/tabUtil.ts", "src/layout/androidTabletTabStrip.ts"].map(file =>
         transpileModule(readFileSync(file, "utf8"), {compilerOptions: {
             module: ModuleKind.CommonJS, target: ScriptTarget.ES2021,
         }}).outputText);

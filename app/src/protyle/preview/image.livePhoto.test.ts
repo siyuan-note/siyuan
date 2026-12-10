@@ -335,10 +335,10 @@ test("image gallery handles source scopes, copy feedback, Live Photos, and mobil
                         viewSize:{width:800,height:600},deviceScaleFactor:1,scale:1});
                 }
                 const result=await window.webContents.executeJavaScript(${JSON.stringify(browserCase)},true);
+                window.webContents.debugger.attach("1.3");
                 for (const width of [320,360]) {
-                    const size={width,height:640};
-                    window.webContents.enableDeviceEmulation({screenPosition:"mobile",screenSize:size,
-                        viewSize:size,deviceScaleFactor:1,scale:1});
+                    await window.webContents.debugger.sendCommand("Emulation.setDeviceMetricsOverride",
+                        {width,height:640,deviceScaleFactor:1,mobile:true});
                     await window.webContents.executeJavaScript("window.checkMobileImagePreview("+width+")",true);
                 }
                 process.stdout.write(JSON.stringify(result)+"\\n");

@@ -90,7 +90,7 @@
     "eslint": "^10.16.0",
     "file-loader": "^6.2.0",
     "filesize": "^11.0.35",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "html-loader": "^5.1.0",
     "html-webpack-plugin": "^5.6.8",
     "iconv-lite": "^0.7.3",

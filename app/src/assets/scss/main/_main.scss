@@ -118,6 +118,68 @@ body.body--harmony {
   padding-top: 0;
 }
 
+:root[data-android-tablet-insets] {
+  #toolbar {
+    padding-left: max(var(--b3-toolbar-left-mac), var(--android-tablet-top-left, 0px));
+    padding-right: max(5px, var(--android-tablet-top-right, 0px));
+  }
+
+  #status {
+    padding-left: max(7px, var(--android-tablet-bottom-left, 0px));
+    padding-right: max(7px, var(--android-tablet-bottom-right, 0px));
+  }
+}
+
+:root[data-android-tablet-cutout] {
+  --android-tablet-top-offset: 0px;
+  --android-tablet-top-clearance: var(--android-tablet-cutout-height);
+
+  &[data-android-tablet-toolbar-fallback],
+  &[data-android-tablet-tabs-fallback] {
+    --android-tablet-top-offset: var(--android-tablet-cutout-height);
+    --android-tablet-top-clearance: 0px;
+  }
+
+  body {
+    padding-top: var(--android-tablet-top-offset);
+  }
+
+  #toolbar {
+    height: max(var(--b3-ui-toolbar-height, 32px), var(--android-tablet-top-clearance));
+    flex-shrink: 0;
+  }
+
+  .body--toolbar-hide {
+    --android-tablet-row-height: max(var(--b3-ui-panel-height, 42px), var(--android-tablet-top-clearance));
+
+    #toolbar {
+      top: var(--android-tablet-top-offset);
+      height: var(--android-tablet-row-height);
+    }
+
+    [data-android-tablet-top-row] {
+      min-height: var(--android-tablet-row-height);
+    }
+
+    #dockLeft,
+    #dockRight,
+    .layout__dockl:not(.layout--float),
+    .layout__dockr:not(.layout--float) {
+      margin-top: var(--android-tablet-row-height);
+    }
+
+    #dockLeft:not(.dock--float),
+    #dockRight:not(.dock--float) {
+      height: calc(100% - var(--android-tablet-row-height));
+    }
+  }
+
+  .fullscreen {
+    top: var(--android-tablet-cutout-height);
+    max-height: calc(100vh - var(--android-tablet-cutout-height));
+  }
+}
+
 :root[data-harmony-window-controls] .body--harmony {
   --b3-window-controls-height: var(--harmony-window-controls-bottom);
 

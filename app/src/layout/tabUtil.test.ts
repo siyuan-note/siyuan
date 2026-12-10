@@ -37,6 +37,7 @@ const loadTabUtil = (headerTop: number, frontend = "desktop-window", platform = 
                 return enabled;
             },
         },
+        hasAttribute: () => false,
         getBoundingClientRect: (): DOMRect => ({top: headerTop, left: 0, right: 900, width: 900}) as DOMRect,
         style: {paddingLeft: "", paddingRight: "", visibility: ""},
         lastElementChild: {style: {marginRight: ""},

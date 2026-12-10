@@ -1,4 +1,5 @@
 import {adjustLayout, exportLayout, JSONToLayout, resetLayout, resizeTopBar} from "../layout/util";
+import {initAndroidTabletInsets} from "../layout/androidTabletInsets";
 import {resizeTabs, setTabPosition} from "../layout/tabUtil";
 /// #if BROWSER
 import {initHarmonyWindowControls} from "./harmonyWindowControls";
@@ -104,6 +105,12 @@ export const onGetConfig = async (isStart: boolean, app: App) => {
     });
     initBar(app);
     initStatus();
+    /// #if BROWSER
+    initAndroidTabletInsets(() => {
+        resizeTopBar();
+        setTabPosition(true);
+    });
+    /// #endif
     const windowReady = initWindow(app);
     initWindowOpenOverride(app);
     /// #if !BROWSER

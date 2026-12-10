@@ -83,7 +83,7 @@
     "cross-env": "^10.1.0",
     "css-loader": "^7.1.5",
     "dayjs": "^1.11.23",
-    "electron": "44.11.5",
+    "electron": "45.6.1",
     "electron-builder": "26.18.0",
     "encoding": "^0.1.14",
     "esbuild-loader": "^4.5.0",

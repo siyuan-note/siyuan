@@ -293,6 +293,20 @@
 			]
 		},
 		{
+			"ID": "20261210151500-mde1k8p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210151500-mde1k8p",
+				"updated": "20261210151500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通过 export 工具的 md 操作导出 Markdown 时，可设置 refMode 为 3，仅保留块引用的锚文本。embedMode 可设为 1，将嵌入块导出为引述块。将 yfm 设为 false 可省略 YAML 前置元数据。省略这些参数时，默认使用文档内锚点和跨文档脚注、保留嵌入块的原始内容，并添加 YAML 前置元数据。"
+				}
+			]
+		},
+		{
 			"ID": "20261206093000-az5n3p0",
 			"Type": "NodeParagraph",
 			"Properties": {

@@ -289,6 +289,20 @@
 			]
 		},
 		{
+			"ID": "20261210151500-mde4k8p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210151500-mde4k8p",
+				"updated": "20261210151500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "export ツールの md アクションで Markdown をエクスポートするとき、refMode を 3 にするとブロック参照のアンカーテキストだけを残せます。embedMode を 1 にすると埋め込みブロックを引用ブロックとして出力し、yfm を false にすると YAML フロントマターを省略できます。既定では、文書内の参照にはアンカーリンク、他の文書への参照には脚注を使い、埋め込みブロックは元の内容で出力して YAML フロントマターを付けます。"
+				}
+			]
+		},
+		{
 			"ID": "20261206093000-az5n3p3",
 			"Type": "NodeParagraph",
 			"Properties": {

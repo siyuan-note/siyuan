@@ -293,6 +293,20 @@
 			]
 		},
 		{
+			"ID": "20261210151500-mde3k8p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210151500-mde3k8p",
+				"updated": "20261210151500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When exporting Markdown with the export tool’s md action, set refMode to 3 to keep only the anchor text of block references. Set embedMode to 1 to render embedded blocks as blockquotes, and set yfm to false to omit YAML front matter. The defaults are in-document anchor links and footnotes for references to other documents, original embedded content, and YAML front matter."
+				}
+			]
+		},
+		{
 			"ID": "20261206093000-az5n3p2",
 			"Type": "NodeParagraph",
 			"Properties": {

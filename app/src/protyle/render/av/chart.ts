@@ -59,12 +59,15 @@ export const databaseChartOption = (type: IAVChartSettings["type"], points: IAVT
             }
             slices.push({name: lang.configGroupOthers, value: aggregate === "average" ? total / samples : total});
         }
-        return {...base, tooltip: {...base.tooltip, formatter: "{b}: {d}%"}, legend: {show: false}, series: [{type, radius: "65%", label: {formatter: "{b}: {d}%"}, labelLayout: {hideOverlap: true}, data: slices}],
-            media: [{query: {maxWidth: 480}, option: {
-                legend: {show: true, type: "scroll", bottom: 4, left: "center", width: "90%"},
-                series: [{center: ["50%", "45%"], radius: "66%", percentPrecision: 1, minShowLabelAngle: 20,
-                    label: {position: "inside", formatter: "{d}%"}, labelLine: {show: false}}],
-            }}]};
+        const compact = slices.length > 12;
+        const legend = {show: true, type: "scroll", bottom: 4, left: "center", width: "90%"};
+        const compactSeries = {center: ["50%", "45%"], radius: "66%", percentPrecision: 1, minShowLabelAngle: 20,
+            label: {position: "inside", formatter: "{d}%"}, labelLine: {show: false}};
+        const series = {type, labelLayout: {hideOverlap: true}, data: slices};
+        return {...base, tooltip: {...base.tooltip, formatter: "{b}: {d}%"},
+            legend: compact ? legend : {show: false},
+            series: [compact ? {...series, ...compactSeries} : {...series, radius: "65%", label: {formatter: "{b}: {d}%"}}],
+            media: compact ? [] : [{query: {maxWidth: 480}, option: {legend, series: [compactSeries]}}]};
     }
     const zoom = points.length > 40;
     return {...base, grid: {left: 12, right: 16, top: 24, bottom: zoom ? 50 : 16, containLabel: true},

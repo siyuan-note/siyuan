@@ -116,7 +116,9 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
         check(!window.echarts.getInstanceById(chartID), "detached canvas disposed");
     }
     view.chartPoints = Array.from({length: 5000}, (_, i) => ({name: String(i), value: i + 1}));
-    const pie = api.databaseChartOption("pie", view.chartPoints).series[0].data as Array<{name: string; value: number}>;
+    const manyGroups = api.databaseChartOption("pie", view.chartPoints);
+    check("legend" in manyGroups && manyGroups.legend.show && !manyGroups.media.length, "many groups use a scrolling legend at desktop widths");
+    const pie = manyGroups.series[0].data as Array<{name: string; value: number}>;
     check(pie.length === 24 && Math.abs(pie.reduce((sum, item) => sum + item.value, 0) - 2500.5) < 1e-8, "pie preserves proportions of all groups");
     const top = Array.from({length: 23}, (_, i) => ({name: String(i), value: 10, samples: 1}));
     const means = api.databaseChartOption("pie", [...top, {name: "A", value: 8, samples: 3}, {name: "B", value: 0, samples: 1}], "average");

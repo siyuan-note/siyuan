@@ -3904,9 +3904,13 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (type === "tagDefinitions") {
+                    const managementOpen = () => dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true";
                     openFlashcardV2Tags("definitions", [], [], (deletedTagIDs) => {
+                        if (!managementOpen()) {
+                            return;
+                        }
                         const remaining = selection.filter(id => !deletedTagIDs?.has(id));
-                        if (remaining.length === selection.length || listenerOptions.signal.aborted) {
+                        if (remaining.length === selection.length) {
                             reloadPage();
                             return;
                         }
@@ -3914,7 +3918,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         saveFlashcardManagementFilters(owner, next);
                         openFlashcardV2ReviewSetCards(reviewSetID, name, 0, next, undefined, grouped, owner, false);
                     }, undefined, undefined,
-                        () => target.isConnected && !listenerOptions.signal.aborted && !window.siyuan.config.readonly);
+                        () => managementOpen() && !window.siyuan.config.readonly);
                     return;
                 }
                 if (type === "group") {

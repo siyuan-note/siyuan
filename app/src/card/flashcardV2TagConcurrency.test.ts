@@ -71,6 +71,47 @@ test("review opens the shared tag editor for the current card, including an empt
     assert.equal(canOpen(), false);
 });
 
+test("tag definitions stay usable when deleting a tag refreshes the management view", () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const start = source.indexOf('if (type === "tagDefinitions")');
+    const end = source.indexOf('if (type === "group")', start);
+    const script = source.slice(start, end);
+    const config = {readonly: false};
+    const element = {isConnected: true, dataset: {dialogClosing: "false"}};
+    const target = {isConnected: true};
+    const listener = new AbortController();
+    let canOpen: () => boolean;
+    let onClose: (deletedTagIDs: Set<string>) => void;
+    let nextFilters: {tagIDs: string[]};
+    runInNewContext(transpileModule(`(() => {${script}})();`, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {
+        type: "tagDefinitions", target, listenerOptions: {signal: listener.signal},
+        window: {siyuan: {config}}, dialog: {element},
+        selection: ["first", "second", "third"], filters: {},
+        owner: {}, reviewSetID: "", name: "", grouped: false,
+        openFlashcardV2Tags: (_type: string, _ids: string[], _tags: string[], close: typeof onClose,
+            _assignments: undefined, _inherited: undefined, canOpenDialog: typeof canOpen) => {
+            onClose = close;
+            canOpen = canOpenDialog;
+        },
+        saveFlashcardManagementFilters: (_owner: object, filters: typeof nextFilters) => { nextFilters = filters; },
+        openFlashcardV2ReviewSetCards() {},
+        reloadPage() {},
+    });
+    assert.equal(canOpen(), true);
+    target.isConnected = false;
+    listener.abort();
+    assert.equal(canOpen(), true);
+    onClose(new Set(["first", "second"]));
+    assert.deepEqual(Array.from(nextFilters.tagIDs), ["third"]);
+    config.readonly = true;
+    assert.equal(canOpen(), false);
+    config.readonly = false;
+    element.dataset.dialogClosing = "true";
+    assert.equal(canOpen(), false);
+});
+
 test("tag creation and child editing serialize assignment saves and unknown close refreshes", async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const script = source.slice(source.indexOf("const openFlashcardV2Tags ="), source.indexOf("const openFlashcardV2FlagDefinitions ="));

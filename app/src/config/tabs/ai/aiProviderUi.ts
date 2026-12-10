@@ -87,7 +87,7 @@ const getCategoryTitle = (category: IProviderPreset["category"]) => {
 const getProviderAvatarHTML = (provider: Config.IProvider, preset = findPreset(provider)) => {
     const title = getProviderTitle(provider);
     if (preset?.id === "custom") {
-        return '<span><svg class="b3-card__icon"><use xlink:href="#iconBrain"></use></svg></span>';
+        return '<span><svg class="b3-card__icon"><use xlink:href="#iconAtom"></use></svg></span>';
     }
     if (preset?.icon) {
         return `<img src="${preset.icon}" alt="${escapeHTML(title)}">`;
@@ -188,7 +188,7 @@ const renderProviderCards = (root: HTMLElement) => {
         return;
     }
     const providerCards = window.siyuan.config.ai.providers.map((provider) => `<div class="b3-card" data-provider-id="${escapeHTML(provider.id)}" data-action="openProvider">
-    <div class="b3-card__img">${getProviderAvatarHTML(provider)}</div>
+    <div class="b3-card__img b3-card__img--logo">${getProviderAvatarHTML(provider)}</div>
     <div class="fn__flex-1 fn__flex-column">
         <div class="b3-card__info b3-card__info--left fn__flex-1">
             <div class="fn__ellipsis config-name">${escapeHTML(getProviderTitle(provider))}</div>
@@ -245,7 +245,7 @@ const openProviderCatalog = (root: HTMLElement) => {
                 ? escapeHTML(preset.authType === "chatgpt" ? window.siyuan.languages.chatGPTAccount : preset.baseURL)
                 : window.siyuan.languages.apiBaseURLTip;
             return `<div class="b3-card" data-preset-id="${preset.id}">
-    <div class="b3-card__img">${getProviderAvatarHTML(provider, preset)}</div>
+    <div class="b3-card__img b3-card__img--logo">${getProviderAvatarHTML(provider, preset)}</div>
     <div class="fn__flex-1 fn__flex-column">
         <div class="b3-card__info b3-card__info--left fn__flex-1">
             <div class="config-name">${escapeHTML(getPresetTitle(preset))}</div>

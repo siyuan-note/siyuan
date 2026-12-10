@@ -50,6 +50,17 @@
       height: 36px;
       width: 36px;
     }
+
+    &--logo {
+      img {
+        object-fit: contain;
+      }
+
+      .b3-card__icon {
+        height: 100%;
+        width: 100%;
+      }
+    }
   }
 
   &__info {

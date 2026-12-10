@@ -171,7 +171,7 @@ importers:
     dependencies:
       '@electron/remote':
         specifier: ^2.1.4
-        version: 2.1.4(electron@44.11.5(supports-color@8.1.1))
+        version: 2.1.4(electron@45.7.0(supports-color@8.1.1))
       unzipper:
         specifier: 0.12.5
         version: 0.12.5
@@ -216,8 +216,8 @@ importers:
         specifier: ^1.11.23
         version: 1.11.23
       electron:
-        specifier: 44.11.5
-        version: 44.11.5(supports-color@8.1.1)
+        specifier: 45.7.0
+        version: 45.7.0(supports-color@8.1.1)
       electron-builder:
         specifier: 26.18.0
         version: 26.18.0(electron-builder-squirrel-windows@26.18.0)(supports-color@8.1.1)
@@ -1653,8 +1653,8 @@ packages:
     resolution: {integrity: sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==}
     engines: {node: '>=8.0.0'}
 
-  electron@44.11.5:
-    resolution: {integrity: sha512-FgtBBAgWRyT/k2LbXDvlnHQRtc35sfp4UaWjYvktsh2HWWYSnfA/DnYGEOxQUZXpcp4EELj37x5zSSrh585nwg==}
+  electron@45.7.0:
+    resolution: {integrity: sha512-NLIUxheb2Q0rw7f046PrNmL/ZcS16PVq3baFNS2qBkfnvB6W2KQc6vYxaUlbmWHHlQI7zagLGajCxzaXRwCxxw==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -3179,9 +3179,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@electron/remote@2.1.4(electron@44.11.5(supports-color@8.1.1))':
+  '@electron/remote@2.1.4(electron@45.7.0(supports-color@8.1.1))':
     dependencies:
-      electron: 44.11.5(supports-color@8.1.1)
+      electron: 45.7.0(supports-color@8.1.1)
 
   '@electron/universal@2.0.3(supports-color@8.1.1)':
     dependencies:
@@ -4369,7 +4369,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron@44.11.5(supports-color@8.1.1):
+  electron@45.7.0(supports-color@8.1.1):
     dependencies:
       '@electron-internal/extract-zip': 1.0.3
       '@electron/get': 4.0.3(supports-color@8.1.1)

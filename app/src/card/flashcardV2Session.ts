@@ -966,23 +966,25 @@ const flashcardSessionTitle = (name: string) => `<span class="fn__flex">
 </span>`;
 
 const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, embedded = false) => {
-    const mobileActionClasses = mobile ? " block__icon--touch block__icon--large" : "";
+    const actionClasses = "block__icon block__icon--show ariaLabel";
+    const toolbarClasses = mobile ? "toolbar__button ariaLabel" : actionClasses;
+    const queueClasses = mobile ? actionClasses + " block__icon--touch block__icon--large" : actionClasses;
     const lang = window.siyuan.languages;
-    const iconButton = (type: string, label: string, icon: string, attrs = "", hidden = false) =>
-        `<button data-type="${type}" class="block__icon block__icon--show ariaLabel${mobileActionClasses}${hidden ? " fn__none" : ""}" aria-label="${escapeAriaLabel(label)}" ${attrs}><svg aria-hidden="true"><use xlink:href="#${icon}"></use></svg></button>`;
+    const iconButton = (type: string, label: string, icon: string, attrs = "", classes = toolbarClasses) =>
+        `<button data-type="${type}" class="${classes}" aria-label="${escapeAriaLabel(label)}" ${attrs}><svg aria-hidden="true"><use xlink:href="#${icon}"></use></svg></button>`;
     const marks = iconButton("flag", lang.flashcardFlag, "iconFlag", 'aria-haspopup="menu" disabled') +
         iconButton("card-tags", lang.flashcardCurrentCardTags, "iconTag", "disabled") +
         iconButton("edit-later", lang.flashcardEditLater, "iconClock", 'aria-keyshortcuts="T" data-tooltip-shortcut="T" disabled');
     const actions = iconButton("edit-source", lang.edit, "iconEdit", 'aria-keyshortcuts="E" data-tooltip-shortcut="E" disabled') +
         iconButton("read-aloud", lang.flashcardReadAloud, "iconPlay", 'aria-keyshortcuts="R" data-tooltip-shortcut="R"',
-            typeof window.speechSynthesis === "undefined") +
+            typeof window.speechSynthesis === "undefined" ? toolbarClasses + " fn__none" : toolbarClasses) +
         iconButton("more", lang.more, "iconMore", 'aria-haspopup="menu"') +
         (mobile || embedded ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"') +
             iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
     const undo = `<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAriaLabel(lang.undo)}" aria-keyshortcuts="P Q" data-tooltip-shortcut="P / Q" disabled><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>`;
     return `<div class="b3-dialog__content fn__flex-column card__v2-session">
-<div class="card__v2-session-header">
-${mobile ? iconButton("review-info", lang.flashcardSessionProgress, "iconMenu", 'aria-expanded="false"') : `<div class="fn__flex card__v2-session-heading">
+<div class="card__v2-session-header${mobile ? " toolbar toolbar--border" : ""}">
+${mobile ? `<span class="toolbar__title toolbar__title--readonly">${flashcardSessionTitle(lang.riffCard)}</span>` : `<div class="fn__flex card__v2-session-heading">
     <span data-flashcard-title class="card__v2-session-title">${flashcardSessionTitle(name)}</span>
     ${flashcardV2ReviewCounterHTML(false)}
 </div>`}
@@ -991,8 +993,12 @@ ${mobile ? iconButton("review-info", lang.flashcardSessionProgress, "iconMenu", 
     ${actions}
 </div>
 </div>
-${mobile ? `<div data-flashcard-info class="card__v2-session-info" hidden>
+${mobile ? `<div class="protyle-breadcrumb card__v2-session-meta">
+    <button type="button" class="protyle-breadcrumb__icon" data-type="review-info" aria-expanded="false">${escapeHtml(lang.breadcrumb)}</button>
+    <span class="protyle-breadcrumb__space"></span>
     ${flashcardV2ReviewCounterHTML(true)}
+</div>
+<div data-flashcard-info class="card__v2-session-info" hidden>
     <div class="card__v2-session-breadcrumb card__v2-session-path"><div data-flashcard-path class="protyle-breadcrumb__bar"></div></div>
 </div>` : `<div class="protyle-breadcrumb card__v2-session-breadcrumb">
     <div data-flashcard-path class="protyle-breadcrumb__bar protyle-breadcrumb__bar--nowrap"></div>
@@ -1017,7 +1023,7 @@ ${mobile ? `<div data-flashcard-info class="card__v2-session-info" hidden>
 <div class="card__v2-session-footer">
 ${mobile ? "" : undo}
 <div data-flashcard-action="reveal" class="fn__flex card__action card__v2-session-actions">
-    <button data-type="show" aria-keyshortcuts="Space Enter" data-tooltip-shortcut="Space / Enter" class="b3-button ${mobile ? "b3-button--outline" : "b3-button--text"}" disabled>${mobile ? "" : '<div class="card__icon">👀</div>'}${lang.cardShowAnswer}</button>
+    <button data-type="show" aria-keyshortcuts="Space Enter" data-tooltip-shortcut="Space / Enter" class="b3-button b3-button--text" disabled><div class="card__icon" aria-hidden="true">👀</div>${lang.cardShowAnswer}</button>
 
 </div>
 <div data-flashcard-action="ratings" class="fn__flex card__action card__v2-session-actions fn__none">
@@ -1034,8 +1040,8 @@ ${mobile ? "" : undo}
     <button data-type="finish" class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
 </div>
 ${mobile ? undo : ""}
-${iconButton("study-later", lang.flashcardStudyLaterTip, "iconRight", 'data-review-queue-action aria-keyshortcuts="Z" data-tooltip-shortcut="Z" disabled')}
-${iconButton("schedule", lang.flashcardReviewSchedule, "iconCalendar", 'data-review-queue-action aria-haspopup="menu" disabled')}
+${iconButton("study-later", lang.flashcardStudyLaterTip, "iconRight", 'data-review-queue-action aria-keyshortcuts="Z" data-tooltip-shortcut="Z" disabled', queueClasses)}
+${iconButton("schedule", lang.flashcardReviewSchedule, "iconCalendar", 'data-review-queue-action aria-haspopup="menu" disabled', queueClasses)}
 </div>
 </div>`;
 };

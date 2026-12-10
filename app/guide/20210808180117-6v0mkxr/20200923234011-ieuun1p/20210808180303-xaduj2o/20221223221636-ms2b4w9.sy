@@ -1512,7 +1512,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, tap the top-left button to expand or collapse the review counts and breadcrumb. Reveal the answer to see the rating buttons for the current review mode. Queue actions are on the row below. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
+					"Data": "On mobile, review counts appear on the right below the toolbar. Tap Breadcrumb on the left to show or hide the source path. Reveal the answer to see the rating buttons for the current review mode. Queue actions are on the row below. On mobile, switching cards, changing pages or the review scope, submitting a rating, and setting due dates, resetting or removing cards wait for the current edits to be saved. If saving fails, the current card and draft remain available. Retry the action after the connection recovers."
 				}
 			]
 		},

@@ -13,7 +13,8 @@ body {
   --b3-snackbar-right: 30px;
   --b3-snackbar-top: max(22px, calc(var(--b3-window-controls-height, 0px) + 16px));
   --mobile-top-safe-area: env(safe-area-inset-top);
-  --mobile-topbar-height: 48px;
+  --mobile-toolbar-control-size: 48px;
+  --mobile-topbar-height: var(--mobile-toolbar-control-size);
   --mobile-breadcrumb-height: 42px;
   --mobile-bottom-bar-height: 48px;
   --mobile-bottom-bar-gap: 8px;
@@ -333,8 +334,8 @@ body.mobile-keyboard--open {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: var(--mobile-toolbar-control-size);
+    height: var(--mobile-toolbar-control-size);
     padding: 0;
     flex-shrink: 0;
     border: 0;

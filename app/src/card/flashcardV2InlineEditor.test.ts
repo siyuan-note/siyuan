@@ -66,12 +66,14 @@ const createFixture = () => {
     const actions = new ElementFixture();
     const cover = new ElementFixture();
     const header = new ElementFixture();
+    const meta = new ElementFixture();
     const info = new ElementFixture();
     const resumeButton = new ElementFixture();
     surface.children.set("[data-flashcard-inline-editor]", host);
     surface.children.set("[data-flashcard-inline-actions]", actions);
     surface.children.set("[data-flashcard-face]", cover);
     surface.children.set(".card__v2-session-header", header);
+    surface.children.set(".card__v2-session-meta", meta);
     surface.children.set("[data-flashcard-info]", info);
     actions.children.set('[data-type="resume-review"]', resumeButton);
     const container = new ElementFixture();
@@ -114,7 +116,7 @@ const createFixture = () => {
         window: {getSelection: () => ({isCollapsed: !selected}),
             siyuan: {languages: {uploading: "uploading", settingsPendingSaveError: "failed"}}},
     });
-    return {calls, moduleExports, mount, cover, header, info, resumeButton, host, ready: () => ready(),
+    return {calls, moduleExports, mount, cover, header, meta, info, resumeButton, host, ready: () => ready(),
         setFlush: (next: typeof flush) => { flush = next; },
         setSelected: (value: boolean) => { selected = value; },
         setUploaded: (value: boolean) => { uploaded = value; },
@@ -235,6 +237,7 @@ test("desktop and mobile keep the edit open until saving succeeds and only resum
         assert.equal(f.host.attrs.get("aria-busy"), "false");
         assert.equal(f.cover.classes.has("fn__none"), true);
         assert.equal(f.header.inert, true);
+        assert.equal(f.meta.inert, true);
         assert.equal(f.info.inert, true);
         f.setOpenChild(true);
         assert.equal(await active.close(true), false);
@@ -261,6 +264,7 @@ test("desktop and mobile keep the edit open until saving succeeds and only resum
         assert.equal(f.getActive(), undefined);
         assert.equal(f.cover.classes.has("fn__none"), false);
         assert.equal(f.header.inert, false);
+        assert.equal(f.meta.inert, false);
         assert.equal(f.info.inert, false);
         assert.equal(f.calls.filter(call => call === "resume").length, 1);
         assert.deepEqual(f.calls.slice(-3), ["unregister", "destroy", "resume"]);

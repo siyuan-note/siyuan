@@ -52,7 +52,13 @@
 
 .mobile-bottom-sheet-dialog {
   &[data-flashcard-v2-review] .mobile-bottom-sheet > .b3-menu__title--root {
+    // 保留标题图标上方的拖动区域，不占用顶栏的高度。
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 4px;
+    inline-size: 24px;
     height: 8px;
+    z-index: 1;
 
     &::before {
       content: none;
@@ -60,17 +66,20 @@
   }
 
   .card__v2-session-header {
+    box-sizing: border-box;
+    block-size: var(--mobile-toolbar-control-size);
     flex-wrap: nowrap;
     gap: 0;
     padding-inline: 4px;
-    overflow-x: auto;
+    overflow: auto hidden;
+    box-shadow: none;
 
     > .card__v2-session-toolbar {
       flex: none;
       flex-wrap: nowrap;
       gap: 0;
       margin-inline-start: 0;
-      padding-block: 4px;
+      padding-block: 0;
     }
 
     > .card__v2-session-marks {
@@ -80,8 +89,23 @@
     }
   }
 
+  @container flashcard-review (max-width: 380px) {
+    .card__v2-session-header .toolbar__button {
+      inline-size: 44px;
+    }
+  }
+
+  .card__v2-session-meta {
+    align-items: center;
+
+    > .protyle-breadcrumb__icon,
+    > .card__v2-queue-counter {
+      min-block-size: 44px;
+    }
+  }
+
   .card__v2-session-info {
-    flex: none;
+    min-block-size: 0;
     max-block-size: 30dvh;
     padding-inline: 8px;
     overflow: auto;
@@ -98,6 +122,10 @@
 
   .card__v2-session-content {
     padding-block-start: clamp(16px, 6vh, 4em);
+  }
+
+  .card__v2-session-body {
+    min-block-size: 40px;
   }
 
   .card__v2-session-footer {
@@ -146,6 +174,10 @@
       justify-content: center;
     }
   }
+}
+
+.card__v2-session-header .toolbar__button:focus-visible {
+  outline-offset: -2px;
 }
 
 .mobile-keyboard--open .mobile-bottom-sheet-dialog .card__v2-session-footer > .card__v2-session-actions {
@@ -462,7 +494,7 @@
       padding-right: var(--card-inline-padding-right);
     }
 
-    &--complete [data-type="review-info"],
+    &--complete &-meta,
     &--complete [data-flashcard-info],
     &--complete [data-flashcard-counter],
     &--complete [data-review-queue-action] {

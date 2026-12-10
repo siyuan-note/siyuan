@@ -42,10 +42,12 @@ type SettingAI struct {
 // modelId 与 reasoningEffort 初始为空，未知模型仅支持默认推理设置；具体能力由内核返回。
 // 省略字段保留当前值，null 恢复该字段默认值；配置变化使旧维护任务在提交前失效。
 // enabled 同时控制后续成功提交会话中的用户原话采集，不采集助手输出。
+// builtinDefault 仅保存显式选用的内置模型及账号绑定；后台处理使用另外授权。
 type SettingMemory struct {
-	Enabled         bool   `json:"enabled" api:"optional,nullable"`
-	ModelID         string `json:"modelId" api:"optional,nullable"`
-	ReasoningEffort string `json:"reasoningEffort" api:"optional,nullable"`
+	Enabled         bool                     `json:"enabled" api:"optional,nullable"`
+	ModelID         string                   `json:"modelId" api:"optional,nullable"`
+	ReasoningEffort string                   `json:"reasoningEffort" api:"optional,nullable"`
+	BuiltinDefault  *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
 }
 
 // SettingAIWeb 初始搜索为 exa，抓取为 direct；可分别选择 deepseek，共用独立 API 密钥。
@@ -132,6 +134,7 @@ type SettingAgent struct {
 	// 默认关闭，保存在 conf.json；升级不读取前端旧键，重置普通设置时随 AI 配置保留。
 	StreamingMarkdown   bool                     `json:"streamingMarkdown" api:"optional,nullable"`
 	ModelID             string                   `json:"modelId" api:"optional,nullable"`
+	BuiltinDefault      *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
 	SessionTimeout      int                      `json:"sessionTimeout" api:"optional,nullable"`
 	StreamIdleTimeout   int                      `json:"streamIdleTimeout" api:"optional,nullable"`
 	ConfirmTimeout      int                      `json:"confirmTimeout" api:"optional,nullable"`
@@ -161,11 +164,23 @@ type SettingAgentSkills struct {
 }
 
 type SettingEditing struct {
-	ReasoningEffort     string  `json:"reasoningEffort" api:"optional,nullable"`
-	ModelID             string  `json:"modelId" api:"optional,nullable"`
-	MaxHistoryMessages  int     `json:"maxHistoryMessages" api:"optional,nullable"`
-	Temperature         float64 `json:"temperature" api:"optional,nullable"`
-	MaxCompletionTokens int     `json:"maxCompletionTokens" api:"optional,nullable"`
+	ReasoningEffort     string                   `json:"reasoningEffort" api:"optional,nullable"`
+	ModelID             string                   `json:"modelId" api:"optional,nullable"`
+	BuiltinDefault      *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
+	MaxHistoryMessages  int                      `json:"maxHistoryMessages" api:"optional,nullable"`
+	Temperature         float64                  `json:"temperature" api:"optional,nullable"`
+	MaxCompletionTokens int                      `json:"maxCompletionTokens" api:"optional,nullable"`
+}
+
+// SettingBuiltinAIDefault 绑定按量付费模型默认选择到本工作空间与账号，初始未设置。每次发送仍须授权。
+// 省略保留已有选择，null 清除。与当前账号、账户状态版本、地区或设备不匹配时不使用。
+type SettingBuiltinAIDefault struct {
+	ModelID       string `json:"modelId"`
+	UserID        string `json:"userId"`
+	CloudRegion   int    `json:"cloudRegion"`
+	WorkspaceDir  string `json:"workspaceDir"`
+	DeviceID      string `json:"deviceId"`
+	StatusVersion uint64 `json:"statusVersion"`
 }
 
 type SettingImageGeneration struct {
@@ -441,6 +456,9 @@ type SettingFileTree struct {
 	Sort                     int   `json:"sort" api:"optional,nullable"`
 	RecentDocsMaxListCount   int   `json:"recentDocsMaxListCount" api:"optional,nullable"`
 	NoSplitScreenWhenOpenTab bool  `json:"noSplitScreenWhenOpenTab" api:"optional,nullable"`
+
+	// ShowLockedNotebooks 控制锁定的加密笔记本是否在文档树保留解锁入口，默认关闭。省略保留当前值，null 恢复默认值。
+	ShowLockedNotebooks *bool `json:"showLockedNotebooks" api:"optional,nullable"`
 }
 
 type SettingSearch struct {

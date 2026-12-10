@@ -6,6 +6,8 @@ package flashcard
 
 import (
 	"context"
+	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"maps"
@@ -260,21 +262,34 @@ func (projection *Projection) ReplaceBlockMetadataAndSourceAvailability(ctx cont
 		return fmt.Errorf("begin flashcard location cache transaction: %w", err)
 	}
 	defer func() { _ = tx.Rollback() }()
-	if _, err = tx.ExecContext(ctx, "DELETE FROM block_metadata"); err != nil {
-		return fmt.Errorf("clear flashcard block metadata: %w", err)
-	}
-	if _, err = tx.ExecContext(ctx, "DELETE FROM block_search_content"); err != nil {
-		return fmt.Errorf("clear flashcard block search content: %w", err)
-	}
-	if flashcardFTSAvailable {
-		if _, err = tx.ExecContext(ctx, "DELETE FROM block_search_fts"); err != nil {
-			return fmt.Errorf("clear flashcard block search index: %w", err)
+	changedMetadata, changedAvailability := metadata, availability
+	clear := projection.blockMetadataSnapshot == nil
+	var removedBlocks, removedSources []string
+	if snapshot := projection.blockMetadataSnapshot; snapshot != nil {
+		changedMetadata, removedBlocks = diffFlashcardBlockMetadata(snapshot.metadata, metadata)
+		changedAvailability = make(map[string]bool)
+		for sourceID, available := range availability {
+			if previous, found := snapshot.availability[sourceID]; !found || available != previous {
+				changedAvailability[sourceID] = available
+			}
+		}
+		for sourceID := range snapshot.availability {
+			if _, found := availability[sourceID]; !found {
+				removedSources = append(removedSources, sourceID)
+			}
 		}
 	}
-	if _, err = tx.ExecContext(ctx, "DELETE FROM source_availability"); err != nil {
-		return fmt.Errorf("clear flashcard source availability: %w", err)
+	blockTables := []string{"block_metadata", "block_search_content"}
+	if flashcardFTSAvailable {
+		blockTables = append(blockTables, "block_search_fts")
 	}
-	for _, value := range metadata {
+	if err = deleteFlashcardMetadataRows(ctx, tx, blockTables, "block_id", removedBlocks, clear); err != nil {
+		return err
+	}
+	if err = deleteFlashcardMetadataRows(ctx, tx, []string{"source_availability"}, "source_id", removedSources, clear); err != nil {
+		return err
+	}
+	for _, value := range changedMetadata {
 		if _, err = tx.ExecContext(ctx, `INSERT INTO block_metadata
 			(block_id, notebook_id, root_id, path, h_path) VALUES (?, ?, ?, ?, ?)`, value.BlockID,
 			value.NotebookID, value.RootID, value.Path, value.HPath); err != nil {
@@ -291,8 +306,9 @@ func (projection *Projection) ReplaceBlockMetadataAndSourceAvailability(ctx cont
 			}
 		}
 	}
-	for sourceID, available := range availability {
-		if _, err = tx.ExecContext(ctx, `INSERT INTO source_availability(source_id, available) VALUES (?, ?)`,
+	for sourceID, available := range changedAvailability {
+		if _, err = tx.ExecContext(ctx, `INSERT INTO source_availability(source_id, available) VALUES (?, ?)
+			ON CONFLICT(source_id) DO UPDATE SET available = excluded.available`,
 			sourceID, available); err != nil {
 			return fmt.Errorf("insert flashcard source availability [%s]: %w", sourceID, err)
 		}
@@ -302,6 +318,48 @@ func (projection *Projection) ReplaceBlockMetadataAndSourceAvailability(ctx cont
 	}
 	projection.blockMetadataSnapshot = &blockMetadataSnapshot{
 		metadata: slices.Clone(metadata), availability: maps.Clone(availability),
+	}
+	return nil
+}
+
+func diffFlashcardBlockMetadata(previous, next []BlockMetadata) (changed []BlockMetadata, removed []string) {
+	byID := make(map[string]BlockMetadata, len(previous))
+	for _, block := range previous {
+		byID[block.BlockID] = block
+	}
+	for _, block := range next {
+		before, found := byID[block.BlockID]
+		delete(byID, block.BlockID)
+		if !found || before != block {
+			changed = append(changed, block)
+			if found {
+				removed = append(removed, block.BlockID)
+			}
+		}
+	}
+	return changed, slices.AppendSeq(removed, maps.Keys(byID))
+}
+
+// 批量删除变更块的旧记录，全文索引只需扫描一次。
+func deleteFlashcardMetadataRows(ctx context.Context, tx *sql.Tx, tables []string, idColumn string,
+	ids []string, clear bool) error {
+	if !clear && len(ids) == 0 {
+		return nil
+	}
+	var where string
+	var args []any
+	if !clear {
+		payload, err := json.Marshal(ids)
+		if err != nil {
+			return err
+		}
+		where = " WHERE " + idColumn + " IN (SELECT value FROM json_each(?))"
+		args = append(args, string(payload))
+	}
+	for _, table := range tables {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table+where, args...); err != nil {
+			return fmt.Errorf("delete flashcard metadata rows from %s: %w", table, err)
+		}
 	}
 	return nil
 }

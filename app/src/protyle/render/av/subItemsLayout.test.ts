@@ -136,16 +136,17 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
         if (mobile && type === "table") {
             const rootCell = root.querySelector<HTMLElement>('.av__cell[data-dtype="block"]');
             const visibleActions = (element: HTMLElement) => Array.from(element.querySelectorAll<HTMLElement>(".av__row-action"))
-                .filter(button => button.getClientRects().length > 0);
+                .filter(button => button.getClientRects().length > 0)
+                .map(button => button.dataset.type);
+            const directActions = ["av-row-open", "av-row-update"];
             rootCell.style.width = "180px";
             cell.style.width = "180px";
-            check.equal(visibleActions(rootCell).length, 2);
-            check.equal(visibleActions(cell).length, 1);
-            check.equal(visibleActions(cell)[0].dataset.type, "av-row-more");
+            check.deepEqual(visibleActions(rootCell), directActions, "wide root title");
+            check.deepEqual(visibleActions(cell), ["av-row-more"], "indented title with limited space");
             cell.style.width = "25px";
-            check.equal(visibleActions(cell).length, 0);
+            check.deepEqual(visibleActions(cell), [], "title too narrow for any action");
             cell.style.width = "340px";
-            check.equal(visibleActions(cell).length, 2);
+            check.deepEqual(visibleActions(cell), directActions, "wide indented title");
         }
     }
     for (const block of document.querySelectorAll<HTMLElement>("[data-first-type]")) {
@@ -187,11 +188,12 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
 const testLayout = (stylesheet: string) => test(`${stylesheet} table/list tree titles align leaf markers and retain controls, indentation, drop feedback and footer counts`, {timeout: 30000}, async () => {
     const directory = mkdtempSync(path.join(tmpdir(), "siyuan-sub-items-layout-"));
     const css = sass.compile(`src/assets/scss/${stylesheet}.scss`, {style: "compressed", silenceDeprecations: ["legacy-js-api"]}).css;
-    const html = `<style>:root{--b3-theme-primary:blue;--b3-theme-primary-lightest:#eef;--b3-border-color:#ccc}body{width:390px}.av{width:390px}</style><style>${css}</style><div class="protyle-wysiwyg">${getRowsHTML()}</div>`;
+    const html = `<style>:root{--b3-theme-primary:blue;--b3-theme-primary-lightest:#eef;--b3-border-color:#ccc}body{width:390px}.av{width:390px}</style><style>${css}</style><div contenteditable="true" class="protyle-wysiwyg">${getRowsHTML()}</div>`;
     const actionSource = ts.createSourceFile("action.ts", readFileSync("src/protyle/render/av/action.ts", "utf8"), ts.ScriptTarget.ES2022, true);
-    const clickStatement = actionSource.statements.find(node => ts.isVariableStatement(node) &&
-        node.declarationList.declarations.some(declaration => declaration.name.getText(actionSource) === "avClick"));
-    const clickCode = ts.transpileModule(clickStatement.getText(actionSource).replace(/^export /, ""), {
+    const clickStatements = actionSource.statements.filter(node => ts.isVariableStatement(node) &&
+        node.declarationList.declarations.some(declaration =>
+            ["followAVRichTextLink", "openReadonlyAVRichText", "avClick"].includes(declaration.name.getText(actionSource))));
+    const clickCode = ts.transpileModule(clickStatements.map(node => node.getText(actionSource).replace(/^export /, "")).join("\n"), {
         compilerOptions: {target: ts.ScriptTarget.ES2022},
     }).outputText;
     const execute = ts.transpileModule(`const __name = (value) => value; document.write(${JSON.stringify(html)}); try { (${checkLayout.toString()})(${stylesheet === "mobile"}, ${JSON.stringify(clickCode)}) } catch (error) { String(error.stack) }`, {

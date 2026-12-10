@@ -40,12 +40,9 @@ func TestDocumentSourceJournalConcurrentScanAndWrites(t *testing.T) {
 	oldQueue := util.QueueDir
 	util.QueueDir = t.TempDir()
 	t.Cleanup(func() { util.QueueDir = oldQueue })
-	j := &documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "pending", Files: []*documentSourceFile{
+	template := documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "pending", Files: []*documentSourceFile{
 		{Box: ast.NewNodeID(), Path: "/" + ast.NewNodeID() + ".sy", Before: []byte("before"), After: []byte("after")},
 	}}
-	if err := j.save(); err != nil {
-		t.Fatal(err)
-	}
 	done := make(chan struct{})
 	result := make(chan error, 1)
 	go func() {
@@ -64,11 +61,12 @@ func TestDocumentSourceJournalConcurrentScanAndWrites(t *testing.T) {
 	}()
 	var writeErr error
 	for i := 0; i < 100 && writeErr == nil; i++ {
+		j := template
 		if writeErr = j.save(); writeErr == nil {
-			writeErr = j.remove()
+			writeErr = j.save()
 		}
 		if writeErr == nil {
-			writeErr = j.save()
+			writeErr = j.remove()
 		}
 	}
 	close(done)
@@ -77,6 +75,39 @@ func TestDocumentSourceJournalConcurrentScanAndWrites(t *testing.T) {
 	}
 	if writeErr != nil {
 		t.Fatal(writeErr)
+	}
+}
+
+func TestDocumentSourceJournalCannotBeRecreatedAfterRemoval(t *testing.T) {
+	oldQueue := util.QueueDir
+	util.QueueDir = t.TempDir()
+	t.Cleanup(func() { util.QueueDir = oldQueue })
+	j := &documentSourceJournal{Version: 1, ID: ast.NewNodeID(), State: "committed", Files: []*documentSourceFile{
+		{Box: ast.NewNodeID(), Path: "/" + ast.NewNodeID() + ".sy", Before: []byte("before"), After: []byte("after")},
+	}}
+	if err := j.save(); err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(j.filename())
+	if err != nil {
+		t.Fatal(err)
+	}
+	pendingReplacement := filepath.Join(documentSourceJournalBase(), ".source-prepared")
+	if err = os.WriteFile(pendingReplacement, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err = j.remove(); err != nil {
+		t.Fatal(err)
+	}
+	// 清理时已有一次保存完成临时文件写入，另一次保存在清理后启动。
+	if err = j.replace(pendingReplacement); err != nil {
+		t.Fatal(err)
+	}
+	if err = j.save(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = os.Stat(j.filename()); !os.IsNotExist(err) {
+		t.Fatalf("late save recreated the journal: %v", err)
 	}
 }
 

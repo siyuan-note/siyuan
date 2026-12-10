@@ -423,6 +423,8 @@ def check_frontend_entries(paths, mobile):
         errors.append("残留的 Markdown 图片表情资源：stage/build/markdown/vditor/dist/images/emoji/")
     for asset in ("vditor/LICENSE", "vditor/dist/js/i18n/en_US.js",
                   "vditor/dist/js/icons/ant.js", "vditor/dist/js/katex/katex.min.js",
+                  "graphviz-worker.js", "vditor/diagrams/viz.js", "vditor/diagrams/mermaid.min.js",
+                  "vditor/diagrams/LICENSE.viz", "vditor/diagrams/LICENSE.graphviz", "vditor/diagrams/LICENSE.expat",
                   "vditor/dist/js/katex/katex.min.css", "vditor/dist/js/katex/mhchem.min.js",
                   "vditor/dist/js/highlight.js/highlight.min.js", "appearance/themes/daylight/theme.css",
                   "appearance/themes/midnight/theme.css", "appearance/icons/litheness/icon.js",

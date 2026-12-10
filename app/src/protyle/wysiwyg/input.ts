@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 import {transaction, turnsIntoOneTransaction, turnsOneInto, updateTransaction, wrapBlockInBlockquote} from "./transaction";
 import {mathRender} from "../render/mathRender";
 import {highlightRender} from "../render/highlightRender";
+import {renderTableCellRichElements} from "../render/tableCellRich";
 import {restoreInlineElementBoundaryHTML} from "../util/inlineElementBoundary";
 import {suspendLongTextRuns} from "../util/longTextWrap";
 import {getTableCellRichContext} from "../util/tableCellRichContext";
@@ -587,6 +588,9 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
                         });
                     }
                 });
+                if (realType === "NodeTable") {
+                    renderTableCellRichElements(realElement);
+                }
                 mathRender(realElement);
                 if (index === tempElement.content.childElementCount - 1) {
                     // https://github.com/siyuan-note/siyuan/issues/11156

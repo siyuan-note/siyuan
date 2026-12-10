@@ -50,6 +50,7 @@ type ElectronStub = {
     clipboard: Record<string, unknown>;
     nativeTheme: Record<string, unknown>;
     protocol: Record<string, unknown>;
+    webContents: Record<string, unknown>;
 };
 
 const defaults = (): ElectronStub => ({
@@ -69,6 +70,7 @@ const defaults = (): ElectronStub => ({
     clipboard: {},
     nativeTheme: {},
     protocol: {registerSchemesAsPrivileged: () => missing("protocol.registerSchemesAsPrivileged")},
+    webContents: {},
 });
 
 /** 被测代码看到的成员值。测试改这里即可影响已经加载的模块。 */

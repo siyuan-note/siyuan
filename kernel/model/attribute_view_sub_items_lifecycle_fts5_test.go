@@ -14,6 +14,77 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/av"
 )
 
+func TestSubItemsInsertSiblingTransaction(t *testing.T) {
+	fixture, source, _, _ := setupSubItemsTest(t, false)
+	view := source.Views[0]
+	ids := slices.Clone(view.ItemIDs)
+	if err := source.SetSubItemsParents(map[string]string{ids[2]: ids[0], ids[3]: ids[1]}); err != nil {
+		t.Fatal(err)
+	}
+	key := &av.Key{ID: ast.NewNodeID(), Type: av.KeyTypeSelect, Options: []*av.SelectOption{{Name: "A"}}}
+	addAttributeViewKey(source, view, key, "")
+	values, _ := source.GetKeyValues(key.ID)
+	for _, id := range ids {
+		values.Values = append(values.Values, &av.Value{ID: ast.NewNodeID(), KeyID: key.ID, BlockID: id,
+			Type: key.Type, MSelect: []*av.ValueSelect{{Content: "A"}}})
+	}
+	view.Group = &av.ViewGroup{Field: key.ID, Method: av.GroupMethodValue}
+	regenAttrViewGroups(source)
+	group := view.GetGroupByGroupValue("A")
+	group.SubItemsItemIDs = []string{ids[0], ids[2], ids[1], ids[3]}
+	if err := av.SaveAttributeView(source); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, above := range []bool{true, false} {
+		id := ast.NewNodeID()
+		insert := &Operation{Action: "insertAttrViewBlock", AvID: source.ID, BlockID: fixture.sourceID,
+			ViewID: view.ID, GroupID: group.ID, ParentID: ids[0], PreviousID: ids[2],
+			Srcs: []map[string]any{{"itemID": id, "id": ast.NewNodeID(), "isDetached": true, "content": ""}}}
+		order := &Operation{Action: "reparentAttrViewItems", AvID: source.ID, BlockID: fixture.sourceID,
+			ViewID: view.ID, GroupID: group.ID, ParentID: ids[0], SrcIDs: []string{id}}
+		expected := []string{ids[2], id, ids[1]}
+		if above {
+			insert.PreviousID = ""
+			order.NextID = ids[2]
+			expected = []string{id, ids[2], ids[1]}
+		} else {
+			order.PreviousID = ids[2]
+		}
+		tx := &Transaction{fromAPI: true, DoOperations: []*Operation{insert, order}, UndoOperations: []*Operation{{
+			Action: "removeAttrViewBlock", AvID: source.ID, SrcIDs: []string{id},
+		}}}
+		if err := PerformTxSync(tx); err != nil {
+			t.Fatal(err)
+		}
+		assertOrder := func(want []string) {
+			t.Helper()
+			current := readAttributeViewItemsTest(t, source.ID)
+			index, err := current.BuildSubItemsIndex()
+			if err != nil {
+				t.Fatal(err)
+			}
+			siblings := slices.DeleteFunc(slices.Clone(current.GetView(view.ID).GetGroupByID(group.ID).SubItemsItemIDs),
+				func(item string) bool { return index.Parents[item] != ids[0] })
+			if !slices.Equal(siblings, want) {
+				t.Fatalf("grouped sibling order: got %v, want %v", siblings, want)
+			}
+		}
+		assertOrder(expected)
+		if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.UndoOperations)}); err != nil {
+			t.Fatal(err)
+		}
+		assertOrder([]string{ids[2], ids[1]})
+		if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.DoOperations)}); err != nil {
+			t.Fatal(err)
+		}
+		assertOrder(expected)
+		if err := PerformTxSync(&Transaction{isReplay: true, DoOperations: cloneOperations(tx.UndoOperations)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 func TestSubItemsTemplateAdoptionReplayAndConflict(t *testing.T) {
 	fixture, source, _, _ := setupSubItemsTest(t, false)
 	ids := slices.Clone(source.Views[0].ItemIDs)

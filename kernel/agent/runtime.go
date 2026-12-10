@@ -542,6 +542,9 @@ func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeT
 				if call.ProviderData != nil {
 					persistedCall["providerData"] = call.ProviderData
 				}
+				if call.SourceNotebookIDs != nil {
+					persistedCall["sourceNotebookIds"] = call.SourceNotebookIDs
+				}
 				calls = append(calls, persistedCall)
 			}
 			entry["toolCalls"] = calls

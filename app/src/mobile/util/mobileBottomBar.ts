@@ -4,6 +4,8 @@ import {isDisabledFeature, setStorageVal} from "../../protyle/util/compatibility
 import {escapeAttr, escapeHtml} from "../../util/escape";
 import {newFile} from "../../util/newFile";
 import {openCard} from "../../card/openCard";
+import {resumePreviousFlashcardReview} from "../../card/flashcardV2";
+import {availableFlashcardV2ReviewResume} from "../../card/flashcardV2Resume";
 import {commandPanel} from "../../boot/globalEvent/command/panel";
 import {popSearch} from "../menu/search";
 import {getRecentDocs} from "../menu/getRecentDocs";
@@ -276,7 +278,11 @@ export const initMobileBottomBar = (app: App) => {
             return;
         }
         activeBlur();
-        openCard(app);
+        if (availableFlashcardV2ReviewResume()) {
+            resumePreviousFlashcardReview(app);
+        } else {
+            openCard(app);
+        }
         closePanel();
     });
     bindBottomBarAction("mobileBottomBarDailyNote", () => {

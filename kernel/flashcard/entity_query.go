@@ -22,8 +22,10 @@ type EntityListOptions struct {
 
 // EntityPage 返回当前实体修订和未分页总数。
 type EntityPage struct {
-	Entities []EntityRevision `json:"entities"`
-	Total    int              `json:"total"`
+	Entities             []EntityRevision `json:"entities"`
+	Total                int              `json:"total"`
+	DefaultPresetID      string           `json:"defaultPresetID,omitempty"`
+	DefaultPresetWeights []float64        `json:"defaultPresetWeights,omitempty"`
 }
 
 // IsSupportedEntityType 报告实体类型是否属于当前格式版本。

@@ -29,7 +29,7 @@ const browserCases = async (source: string, pasteSource: string) => {
         typeof import("./hasClosest") & typeof import("./tableCellRichContext") & typeof import("./tableCellRich") &
         typeof import("./tableVirtualizationDOM") & typeof import("./mathPaste") & {
             processTable: (range: Range, html: string, protyle: IProtyle, block: HTMLElement, target: unknown,
-                           aiSource?: "agent" | "editor") => boolean,
+                           options?: Parameters<typeof import("./insertHTML").insertHTML>[8]) => boolean,
             getTablePasteTarget: (range: Range) => unknown,
         };
     Object.assign(window, {siyuan: {languages: {table: "Table", cellPasteUnsupported: "Unsupported: ${x}"},
@@ -88,16 +88,17 @@ const browserCases = async (source: string, pasteSource: string) => {
         "../../dialog/message": {showMessage: () => { rejected++; }},
         "../../util/escape": {escapeHtml: (text: string) => text},
         "dayjs": dependencies.dayjs,
-        "./insertHTML": {insertHTML: (html: string, owner: IProtyle) => {
+        "./insertHTML": {insertHTML: (...args: Parameters<typeof import("./insertHTML").insertHTML>) => {
+            const [html, owner] = args;
             const range = owner.toolbar.range;
             const block = api.hasClosestBlock(range.startContainer) as HTMLElement;
-            check.equal(api.processTable(range, html, owner, block, api.getTablePasteTarget(range)), true);
+            check.equal(api.processTable(range, html, owner, block, api.getTablePasteTarget(range), args[8]), true);
         }},
     };
     const exports = {};
     new Function("exports", "require", pasteSource)(exports, (id: string) => mocks[id] || {});
     const pasteAPI = exports as typeof import("./paste");
-    for (const mode of ["internal", "single", "native", "html", "markdown", "merged", "rich",
+    for (const mode of ["internal", "single", "native", "html", "markdown", "merged", "rich", "overflow",
         "composing", "disabled", "removed", "mixed", "ordinary"]) {
         const ownerElement = document.createElement("div");
         const editor = document.createElement("div");
@@ -108,7 +109,11 @@ const browserCases = async (source: string, pasteSource: string) => {
         document.body.append(ownerElement);
         const table = editor.firstElementChild as HTMLElement;
         const grid = table.querySelector("table");
-        const cell = grid.rows[1].cells[0];
+        const cell = mode === "overflow" ? grid.rows[2].cells[1] : grid.rows[1].cells[0];
+        if (mode === "overflow") {
+            cell.style.textAlign = "right";
+        }
+        const cellHTML = cell.innerHTML;
         const original = table.outerHTML;
         const host = document.createElement("div");
         host.className = "table__cell-editor";
@@ -122,7 +127,7 @@ const browserCases = async (source: string, pasteSource: string) => {
         api.setTableCellRichContext(cellEditor, {owner, cell, finish: () => {
             finishes++;
             if (mode !== "composing") {
-                cell.innerHTML = "old";
+                cell.innerHTML = cellHTML;
             }
             if (mode === "removed") {
                 ownerElement.remove();
@@ -136,6 +141,9 @@ const browserCases = async (source: string, pasteSource: string) => {
         source.innerHTML = api.getTableClipboardBlockDOM(mode === "single" ? "<table><tr><td>a</td></tr></table>" : mode === "merged" ?
             '<table><tbody><tr><td colspan="2">a</td><td class="fn__none"></td></tr><tr><td>b</td><td>c</td></tr></tbody></table>' :
             '<table><tbody><tr><td><span data-type="strong">a</span></td><td>b</td></tr><tr><td>c</td><td>d</td></tr></tbody></table>');
+        if (mode === "overflow") {
+            source.querySelector("tbody").insertAdjacentHTML("beforeend", "<tr><td>e</td><td>f</td></tr>");
+        }
         if (mode === "rich") {
             api.setTableCellRich(source.querySelector("td"), "first\n\n- second");
         }
@@ -154,7 +162,7 @@ const browserCases = async (source: string, pasteSource: string) => {
         } else {
             const payload = {target: host.querySelector<HTMLElement>("[contenteditable]"),
                 textPlain: "| a | b |\n| --- | --- |\n| c | d |", ...clipboard};
-            if (mode === "native") {
+            if (mode === "native" || mode === "overflow") {
                 const data = new DataTransfer();
                 data.setData("text/siyuan", clipboard.siyuanHTML);
                 data.setData("text/plain", payload.textPlain);
@@ -184,16 +192,30 @@ const browserCases = async (source: string, pasteSource: string) => {
                 check.equal(finishes, 1, mode);
                 check.equal(transactions.length, 1, mode);
                 check.equal(grid.querySelector("table"), null, "pasting never nests a table");
-                check.equal(grid.rows[1].cells[2].textContent, "tail");
-                check.equal(grid.rows[2].cells[2].textContent, "stay");
-                if (mode === "rich") {
-                    check.equal(cell.getAttribute("data-sy-table-cell-rich"),
-                        source.querySelector("td").getAttribute("data-sy-table-cell-rich"));
+                if (mode === "overflow") {
+                    const rows = Array.from(grid.tBodies[0].rows);
+                    check.deepEqual(rows.map(row => Array.from(row.cells, cell => cell.textContent)), [
+                        ["old", "keep", "tail"],
+                        ["last", "a", "b"],
+                        ["", "c", "d"],
+                        ["", "e", "f"],
+                    ]);
+                    check.equal(grid.tHead.rows.length, 1);
+                    check.equal(rows[2].cells[1].style.textAlign, "right");
+                    check.equal(rows[3].cells[1].style.textAlign, "right");
                 } else {
-                    check.equal(cell.textContent, "a");
+                    check.equal(grid.rows.length, 3, mode);
+                    check.equal(grid.rows[1].cells[2].textContent, "tail");
+                    check.equal(grid.rows[2].cells[2].textContent, "stay");
+                    if (mode === "rich") {
+                        check.equal(cell.getAttribute("data-sy-table-cell-rich"),
+                            source.querySelector("td").getAttribute("data-sy-table-cell-rich"));
+                    } else {
+                        check.equal(cell.textContent, "a");
+                    }
+                    check.equal(grid.rows[2].cells[0].textContent, mode === "single" ? "last" : mode === "merged" ? "b" : "c");
+                    check.equal(grid.rows[2].cells[1].textContent, mode === "single" ? "end" : mode === "merged" ? "c" : "d");
                 }
-                check.equal(grid.rows[2].cells[0].textContent, mode === "single" ? "last" : mode === "merged" ? "b" : "c");
-                check.equal(grid.rows[2].cells[1].textContent, mode === "single" ? "end" : mode === "merged" ? "c" : "d");
                 check.equal(transactions[0].before, original, "undo starts from the committed outer table");
                 check.doesNotMatch(transactions[0].after, /table__cell-editor/);
             }
@@ -209,11 +231,26 @@ const browserCases = async (source: string, pasteSource: string) => {
     transactions.length = 0;
     const original = block.outerHTML;
     check.equal(api.processTable(range, lute.Md2BlockDOM("| generated |\n| --- |\n| additional |"),
-        {lute} as IProtyle, block, api.getTablePasteTarget(range), "editor"), true);
+        {lute} as IProtyle, block, api.getTablePasteTarget(range), {aiSource: "editor"}), true);
     check.equal(transactions.length, 1);
     check.equal(transactions[0].before, original);
+    check.equal(block.querySelector("table").rows.length, 2);
     check.match(transactions[0].after, /custom-sy-ai-source="editor"/);
     check.match(transactions[0].after, /generated/);
+
+    table.innerHTML = lute.Md2BlockDOM("| H1 | H2 |\n| --- | --- |\n| merged | last |");
+    const mergedBlock = table.firstElementChild as HTMLElement;
+    const mergedTable = mergedBlock.querySelector("table");
+    mergedTable.rows[1].cells[0].rowSpan = 2;
+    range.selectNodeContents(mergedTable.rows[1].cells[1]);
+    range.collapse(true);
+    check.equal(api.processTable(range, "<table><tr><td>a</td></tr><tr><td>b</td></tr></table>",
+        {lute} as IProtyle, mergedBlock, api.getTablePasteTarget(range), {extendTableRows: true}), true);
+    check.equal(mergedTable.rows[1].cells[0].rowSpan, 2);
+    check.equal(mergedTable.rows[1].cells[1].textContent, "a");
+    check.equal(mergedTable.rows[2].cells.length, 2);
+    check.ok(mergedTable.rows[2].cells[0].classList.contains("fn__none"));
+    check.equal(mergedTable.rows[2].cells[1].textContent, "b");
     return "table-cell-paste-ok";
 };
 

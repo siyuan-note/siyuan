@@ -1236,6 +1236,7 @@ if (response.code === 0 && response.data) {
 ### 更新块
 
 * `/api/block/updateBlock`
+* 更新内容块时，将该块及其祖先块（包括所属文档）的 `updated` 设为当前时间。目标块在传入内容中携带的 `updated` 会被覆盖。
 * 参数
 
   ```json
@@ -1280,6 +1281,7 @@ if (response.code === 0 && response.data) {
 ### 删除块
 
 * `/api/block/deleteBlock`
+* 删除内容块时，将其仍存在的祖先块（包括所属文档）的 `updated` 设为当前时间。
 * 参数
 
   ```json
@@ -1511,6 +1513,7 @@ if (response.code === 0 && response.data) {
 
     * `id`：块 ID
     * `attrs`：块属性，自定义属性必须以 `custom-` 作为前缀
+    * 为纯文本标题写入非空的 `title` 时，会清除无标题标记；若目标是笔记本文档，还会同步笔记本名称
 * 返回值
 
   ```json
@@ -2235,7 +2238,9 @@ if (response.code === 0 && response.data) {
 
 * `/api/av/renderAttributeView`
 
-发布读者未指定 `blockID` 时，数据库须至少有一个可发现且读者有权访问的数据库块。统计仅使用该读者有权访问的行和关联值。
+临时筛选受请求的嵌套深度和大小限制。超过限制的请求会在渲染前被拒绝。
+
+发布读者未指定 `blockID` 时，数据库须至少有一个可发现且读者有权访问的数据库块。统计仅使用该读者有权访问的行和关联值。读者无权访问目标条目时，定位状态返回 `itemNotFound`。
 
 普通 HTTP 模板解析或求值错误在对应字段中返回，数据库仍可显示；取消、笔记本锁定和执行超限仍终止渲染。
 

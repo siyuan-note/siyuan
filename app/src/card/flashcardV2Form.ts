@@ -62,8 +62,9 @@ export const reportFlashcardV2Field = (element: HTMLInputElement | HTMLTextAreaE
     return false;
 };
 
-export const validateFlashcardV2Fields = (element: HTMLElement) => {
+export const validateFlashcardV2Fields = (element: HTMLElement, skip?: (field: HTMLInputElement) => boolean) => {
     for (const field of element.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")) {
+        if (skip && field instanceof HTMLInputElement && skip(field)) { continue; }
         if (!field.disabled && !field.closest(".fn__none") &&
             (!field.checkValidity() || field.required && !field.value.trim())) {
             return reportFlashcardV2Field(field);

@@ -77,6 +77,11 @@
   height: clamp(220px, 40vh, 400px);
 }
 
+.av__cell-plain-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .av__lunar-editor {
   width: 340px;
   max-width: 100%;
@@ -343,7 +348,7 @@
   .av__select-option {
     margin: 2px 0;
     width: 100%;
-    padding: 0;
+    padding: 0 8px;
     border: 0;
     border-radius: var(--b3-border-radius);
     background-color: transparent;
@@ -868,7 +873,7 @@
       transition: var(--b3-background-transition);
 
       &:hover,
-      &:focus {
+      &:focus-visible {
         background-color: var(--b3-theme-primary);
         background-color: color-mix(in srgb, var(--b3-theme-primary) 88%, black);
         box-shadow: none;
@@ -1822,11 +1827,6 @@
       white-space: nowrap;
     }
 
-    &[data-dtype="block"] > .av__cell-action[data-type="copy"],
-    &[data-dtype="block"] > .av__cellcontent > .av__cell-action[data-type="copy"] {
-      display: none;
-    }
-
     &.dragover__left::after,
     &.dragover__right::after {
       top: 0;
@@ -2569,7 +2569,7 @@
     font-size: 75%;
 
     &:hover,
-    &:focus {
+    &:focus-visible {
       background-color: var(--b3-list-hover);
       box-shadow: none;
     }

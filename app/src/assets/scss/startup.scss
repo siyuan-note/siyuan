@@ -106,7 +106,7 @@
       box-shadow: inset 0 0 0 .6px var(--b3-theme-primary, currentColor);
 
       &:hover,
-      &:focus {
+      &:focus-visible {
         background-color: var(--b3-theme-primary-lightest, transparent);
         box-shadow: inset 0 0 0 1px var(--b3-theme-primary, currentColor);
       }

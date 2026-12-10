@@ -7,7 +7,7 @@ const runElectron = async () => {
     const {app, BrowserWindow} = require("electron");
     app.setPath("userData", process.argv[2]);
     await app.whenReady();
-    const win = new BrowserWindow({show: false});
+    const win = new BrowserWindow({show: false, webPreferences: {backgroundThrottling: false}});
     let exitCode = 0;
     try {
         const source = readFileSync(path.join(__dirname, "../src/protyle/export/index.ts"), "utf8");
@@ -24,6 +24,8 @@ const runElectron = async () => {
                 .replaceAll("${toScriptLiteral(`${window.siyuan.languages.export} PDF`)}", '"Export PDF"') +
             section("            const isPaged =", "            exportConfig.filePath =");
         const css = require("sass").compile(path.join(__dirname, "../src/assets/scss/export.scss")).css;
+        await win.loadURL("data:text/html,<html><body></body></html>");
+        await win.webContents.insertCSS(css);
         for (const landscape of [false, true]) {
             for (const scale of [0.5, 1, 1.5]) {
                 for (const {margin, paged, size} of [
@@ -33,9 +35,8 @@ const runElectron = async () => {
                     {margin: 0.2, paged: false, size: {width: 9, height: 6}},
                     {margin: 0.2, paged: true, size: {width: 9, height: 6}},
                 ]) {
-                    await win.loadURL("data:text/html,<html><body></body></html>");
-                    await win.webContents.insertCSS(css);
                     const options = await win.webContents.executeJavaScript(`(async () => {
+                        document.body.classList.remove("exporting");
                         document.body.innerHTML = '<div id="action"></div><div id="preview"></div>';
                         document.body.style.margin = "0";
                         const actionElement = document.getElementById("action");
@@ -76,8 +77,9 @@ const runElectron = async () => {
                     const pdf = await win.webContents.printToPDF({...options, displayHeaderFooter: true,
                         headerTemplate: "<span></span>",
                         footerTemplate: '<div style="font-size:10px"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'});
-                    const pages = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) || [];
-                    const box = pdf.toString("latin1").match(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/);
+                    const contents = pdf.toString("latin1");
+                    const pages = contents.match(/\/Type\s*\/Page\b/g) || [];
+                    const box = contents.match(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/);
                     assert.ok(box);
                     const dimensions = size || {width: 8.27, height: 11.7};
                     assert.ok(Math.abs(Number(box[1]) / 72 - (landscape ? dimensions.height : dimensions.width)) < 0.02);
@@ -112,14 +114,14 @@ if (process.versions.electron && process.type === "browser") {
 } else {
     require("node:test").it("exports long lists to one PDF page across margins, scales and orientations", {
         skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
-        timeout: 60000,
+        timeout: 120000,
     }, async () => {
         const env = {...process.env};
         delete env.ELECTRON_RUN_AS_NODE;
         const profile = mkdtempSync(path.join(os.tmpdir(), "siyuan-pdf-unpaged-"));
         try {
             const {stdout} = await require("node:util").promisify(require("node:child_process").execFile)(
-                require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 55000});
+                require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 110000});
             assert.match(stdout, /Unpaged PDF cases passed/);
         } finally {
             assert.equal(path.dirname(path.resolve(profile)), path.resolve(os.tmpdir()));

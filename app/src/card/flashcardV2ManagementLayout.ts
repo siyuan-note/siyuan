@@ -1,11 +1,13 @@
 import {escapeAttr, escapeHtml} from "../util/escape";
+import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
 
 export const flashcardManagementColumns = [
     {key: "flag", label: "flashcardFlag", width: 42, min: 38},
     {key: "front", label: "flashcardManagementQA", width: 220, min: 220, flexible: true},
     {key: "status", label: "cardStatus", width: 110, min: 62},
-    {key: "due", label: "flashcardDueCard", width: 86, min: 60, sortable: true},
+    {key: "due", label: "flashcardDueTime", width: 86, min: 60, sortable: true},
     {key: "kind", label: "type", width: 100, min: 60},
+    {key: "priority", label: "flashcardPriority", width: 90, min: 64, sortable: true},
     {key: "reps", label: "flashcardReviews", width: 98, min: 94, sortable: true},
     {key: "interval", label: "flashcardInterval", width: 58, min: 48, sortable: true},
     {key: "difficulty", label: "flashcardDifficulty", width: 65, min: 50, sortable: true},
@@ -15,9 +17,29 @@ export const flashcardManagementColumns = [
 
 type TColumn = typeof flashcardManagementColumns[number];
 type TColumnKey = TColumn["key"];
-export type TFlashcardManagementSort = Extract<TColumn, {sortable: true}>["key"];
 export const flashcardManagementSortColumns = flashcardManagementColumns
     .filter((column): column is Extract<TColumn, {sortable: true}> => "sortable" in column);
+
+export const flashcardManagementSortOptions = [
+    ...flashcardManagementSortColumns,
+    {key: "createdAt", label: "createdTime"},
+] as const;
+
+type TFlashcardManagementSort = typeof flashcardManagementSortOptions[number]["key"];
+
+export interface IFlashcardManagementSort {
+    sortBy: TFlashcardManagementSort;
+    sortDescending: boolean;
+}
+
+export const normalizeFlashcardManagementSort = (value: unknown): IFlashcardManagementSort | undefined => {
+    if (!value || typeof value !== "object" || !("sortBy" in value) ||
+        !("sortDescending" in value) || typeof value.sortDescending !== "boolean") {
+        return undefined;
+    }
+    const option = flashcardManagementSortOptions.find(({key}) => key === value.sortBy);
+    return option ? {sortBy: option.key, sortDescending: value.sortDescending} : undefined;
+};
 
 export interface IFlashcardManagementColumnLayout {
     key: TColumnKey;
@@ -170,19 +192,28 @@ export const renderFlashcardManagementTagTree = (tags: {id: string; name: string
 };
 
 export const countFlashcardManagementPage = (counts: Map<string, number>, cards: ReadonlyArray<{
-    card: {flag: number; editLater?: unknown};
-    reviewState: {state: string; suspended: boolean; lapses: number; buriedUntil?: number};
+    card: {flag: number; generationStatus: string; editLater?: unknown};
+    reviewState: {state: string; suspended: boolean; lapses: number; due: number; lastReview?: number; buriedUntil?: number};
     effectiveTagIDs: string[];
     effectivePresetID: string;
+    effectivePriority: string;
 }>, now: number, leechThresholds: ReadonlyMap<string, number>) => {
     const increment = (key: string) => counts.set(key, (counts.get(key) ?? 0) + 1);
-    for (const {card, reviewState, effectiveTagIDs, effectivePresetID} of cards) {
+    const {reviewDayStart, reviewDayEnd} = flashcardV2ReviewDay(now);
+    for (const {card, reviewState, effectiveTagIDs, effectivePresetID, effectivePriority} of cards) {
         increment("status:all");
         increment("status:" + reviewState.state);
         increment("flag:" + (card.flag || 0));
         if (card.editLater) { increment("status:editLater"); }
         if (reviewState.suspended) { increment("status:suspended"); }
         if (reviewState.buriedUntil > now) { increment("status:buried"); }
+        if (card.generationStatus === "active" && !card.editLater && !reviewState.suspended &&
+            !(reviewState.buriedUntil > now) && effectivePriority !== "paused" && reviewState.due < reviewDayEnd) {
+            increment("status:due");
+        }
+        if (reviewState.lastReview >= reviewDayStart && reviewState.lastReview < reviewDayEnd) {
+            increment("status:reviewed");
+        }
         const leechThreshold = leechThresholds.get(effectivePresetID) ?? 8;
         if (leechThreshold > 0 && reviewState.lapses >= leechThreshold) { increment("status:leech"); }
         for (const tag of new Set(effectiveTagIDs)) {

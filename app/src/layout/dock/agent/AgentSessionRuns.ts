@@ -68,9 +68,9 @@ export class AgentSessionRuns<TInteraction = unknown, TEvent = unknown, TViewSta
         }
     }
 
-    abort(sessionID: string): AgentSessionRun<TInteraction, TEvent, TViewState> | undefined {
+    abort(sessionID: string, reason?: Error): AgentSessionRun<TInteraction, TEvent, TViewState> | undefined {
         const run = this.runs.get(sessionID);
-        run?.controller.abort();
+        run?.controller.abort(reason);
         return run;
     }
 

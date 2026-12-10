@@ -23,7 +23,7 @@ export const templateHTTPPermissionLabel = (allowed?: boolean) => allowed === un
 
 export const createTemplateHTTPPermissionIndicator = (allowed?: boolean) => {
     const indicator = document.createElement("span");
-    indicator.className = `b3-tooltips b3-tooltips__w fn__flex-center${allowed === true ? " ft__primary" : ""}`;
+    indicator.className = `b3-tooltips b3-tooltips__w fn__flex${allowed === true ? " ft__primary" : ""}`;
     indicator.setAttribute("role", "img");
     indicator.setAttribute("aria-label", templateHTTPPermissionLabel(allowed));
     indicator.innerHTML = '<svg class="svg" aria-hidden="true"><use xlink:href="#iconGlobe"></use></svg>';

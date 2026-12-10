@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/siyuan-note/logging"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	kernelsql "github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
@@ -31,27 +32,49 @@ var (
 
 const flashcardV2SnapshotBatchDelta = 256
 const nodeAttrFlashcardSource = "data-flashcard-source"
+const flashcardSourcePending = "pending"
 
 func FlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) []string {
+	if flashcardStartup.Load() != nil {
+		return nil
+	}
+	ids, err := flashcardSourceBlockIDs(ctx, blockIDs)
+	if err != nil {
+		logging.LogWarnf("query flashcard source markers failed: %s", err)
+	}
+	return ids
+}
+
+// ResolveFlashcardSourceBlockIDs 等待闪卡加载完成，补齐普通文档中的卡源标记。
+func ResolveFlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return nil, err
+	}
+	ordinaryIDs := make([]string, 0, len(blockIDs))
+	for _, id := range blockIDs {
+		if isSupportedFlashcardBlock(id) {
+			ordinaryIDs = append(ordinaryIDs, id)
+		}
+	}
+	ids, err := flashcardSourceBlockIDs(ctx, ordinaryIDs)
+	if ids == nil && err == nil {
+		ids = []string{}
+	}
+	return ids, err
+}
+
+func flashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
 	flashcardV2StoreMu.Lock()
 	store := flashcardV2Store
 	flashcardV2StoreMu.Unlock()
 	if store == nil {
-		return nil
+		return nil, nil
 	}
 	status, err := store.LegacyMigrationStatus(ctx)
-	if err == nil && status.State != flashcardv2.MigrationStateActive {
-		return nil
+	if err != nil || status.State != flashcardv2.MigrationStateActive {
+		return nil, err
 	}
-	if err == nil {
-		var ids []string
-		ids, err = store.Projection().ActiveSourceBlockIDs(ctx, blockIDs)
-		if err == nil {
-			return ids
-		}
-	}
-	logging.LogWarnf("query flashcard source markers failed: %s", err)
-	return nil
+	return store.Projection().ActiveSourceBlockIDs(ctx, blockIDs)
 }
 
 func flashcardSourceMarker(active, legacy bool) string {
@@ -151,6 +174,7 @@ func forgetFlashcardV2Store(store *flashcardv2.Store) {
 
 func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Store,
 	reconcile bool) error {
+	defer flashcardv2.StartStartupPhase("source_metadata_refresh")()
 	blockIDs, dependencies, err := store.Projection().BlockMetadataInputs(ctx)
 	if err != nil {
 		return err
@@ -235,6 +259,9 @@ func closeFlashcardV2Store() {
 
 // GetFlashcardV2MigrationStatus 返回只读迁移状态，不存在 v2 目录时不会创建同步文件。
 func GetFlashcardV2MigrationStatus(ctx context.Context) (flashcardv2.LegacyMigrationStatus, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return flashcardv2.LegacyMigrationStatus{}, err
+	}
 	flashcardV2StoreMu.Lock()
 	store := flashcardV2Store
 	flashcardV2StoreMu.Unlock()
@@ -252,6 +279,9 @@ func GetFlashcardV2MigrationStatus(ctx context.Context) (flashcardv2.LegacyMigra
 
 // PreviewLegacyFlashcardMigration 读取旧存储并生成确定性、无副作用的迁移摘要。
 func PreviewLegacyFlashcardMigration(ctx context.Context) (LegacyFlashcardMigrationPreview, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return LegacyFlashcardMigrationPreview{}, err
+	}
 	deckLock.Lock()
 	defer deckLock.Unlock()
 	waitForSyncingStorages()
@@ -268,6 +298,9 @@ func PreviewLegacyFlashcardMigration(ctx context.Context) (LegacyFlashcardMigrat
 // ActivateLegacyFlashcardMigration 重新生成并核对预览，然后才写入 v2 权威记录和激活事件。
 func ActivateLegacyFlashcardMigration(ctx context.Context, migrationID,
 	recordDigest string) (flashcardv2.LegacyActivationResult, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return flashcardv2.LegacyActivationResult{}, err
+	}
 	deckLock.Lock()
 	defer deckLock.Unlock()
 	waitForSyncingStorages()
@@ -286,12 +319,7 @@ func ActivateLegacyFlashcardMigration(ctx context.Context, migrationID,
 }
 
 // autoMigrateLegacyFlashcards 自动完成首次迁移或衔接同步后出现的旧格式增量。
-func autoMigrateLegacyFlashcards(ctx context.Context, waitForStorageSync bool) (flashcardv2.LegacyMigrationStatus, error) {
-	deckLock.Lock()
-	defer deckLock.Unlock()
-	if waitForStorageSync {
-		waitForSyncingStorages()
-	}
+func autoMigrateLegacyFlashcards(ctx context.Context) (flashcardv2.LegacyMigrationStatus, error) {
 	store, err := openFlashcardV2Store(ctx)
 	if err != nil {
 		return flashcardv2.LegacyMigrationStatus{}, err
@@ -369,6 +397,9 @@ func flashcardV2Weights(weights string) []float64 {
 }
 
 func requireFlashcardV2Store(ctx context.Context, writable bool) (*flashcardv2.Store, error) {
+	if err := waitForFlashcardStartup(ctx); err != nil {
+		return nil, err
+	}
 	store, err := openFlashcardV2Store(ctx)
 	if err != nil {
 		return nil, err
@@ -585,7 +616,12 @@ func ListFlashcardV2Entities(ctx context.Context, entityType flashcardv2.EntityT
 	if err != nil {
 		return flashcardv2.EntityPage{}, err
 	}
-	return store.Projection().ListEntities(ctx, entityType, options)
+	page, err := store.Projection().ListEntities(ctx, entityType, options)
+	if err == nil && entityType == flashcardv2.EntitySchedulerPreset {
+		page.DefaultPresetID = flashcardv2.LegacyPresetID()
+		page.DefaultPresetWeights = flashcardV2Weights(conf.DefaultFSRSWeights())
+	}
+	return page, err
 }
 
 // QueryFlashcardV2Cards 使用同一结构化 AST 查询管理范围。
@@ -606,6 +642,22 @@ func QueryFlashcardV2Cards(ctx context.Context, query *flashcardv2.QueryAST,
 		return nil, err
 	}
 	return decorateFlashcardV2SearchResults(ctx, store, results)
+}
+
+func CountFlashcardV2Cards(ctx context.Context, query *flashcardv2.QueryAST, options flashcardv2.CardSearchOptions) (int, error) {
+	store, err := requireFlashcardV2Store(ctx, false)
+	if err != nil {
+		return 0, err
+	}
+	total, sources, err := store.Projection().CountMatchingCards(ctx, query, options)
+	if err != nil {
+		return 0, err
+	}
+	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, sources)
+	if err != nil {
+		return 0, err
+	}
+	return total, ValidateFlashcardBlockIDs(blockIDs)
 }
 
 func decorateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,
@@ -1110,6 +1162,24 @@ func SaveFlashcardV2Tag(ctx context.Context,
 		return flashcardv2.EntityRevision{}, err
 	}
 	return store.SaveTag(ctx, request)
+}
+
+// PreviewFlashcardV2TagDeletion 读取闪卡标签的删除影响。
+func PreviewFlashcardV2TagDeletion(ctx context.Context, tagID string) (flashcardv2.TagDeletionPreview, error) {
+	store, err := requireFlashcardV2Store(ctx, false)
+	if err != nil {
+		return flashcardv2.TagDeletionPreview{}, err
+	}
+	return store.PreviewTagDeletion(ctx, tagID)
+}
+
+// DeleteFlashcardV2Tag 删除已确认的闪卡标签及其分配关系。
+func DeleteFlashcardV2Tag(ctx context.Context, request flashcardv2.DeleteTagRequest) error {
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		return err
+	}
+	return store.DeleteTag(ctx, request)
 }
 
 // GetFlashcardV2StudyPolicy 按文档或笔记本范围返回当前策略。

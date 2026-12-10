@@ -1,4 +1,4 @@
-import type {IDocTreeItem} from "./types";
+import type {IDocTreeItem, IDocTreeRoot} from "./types";
 
 const rows = new WeakMap<Element, IDocTreeItem>();
 
@@ -8,6 +8,23 @@ export const notebookTreeItem = (notebook: INotebook): IDocTreeItem => ({
     parentID: "", childrenSortMode: null, effectiveSortMode: notebook.sortMode,
     depth: 0, index: 0, setSize: -1,
 });
+
+export const partitionNotebookTree = (notebooks: readonly INotebook[], showLockedNotebooks: boolean) => {
+    const roots: IDocTreeRoot[] = [];
+    const closed: INotebook[] = [];
+    for (const notebook of notebooks) {
+        if (notebook.closed && !(showLockedNotebooks && notebook.encrypted)) {
+            closed.push(notebook);
+            continue;
+        }
+        roots.push({
+            id: notebook.id, notebookId: notebook.id, kind: "notebook", path: "/", name: notebook.name,
+            subFileCount: notebook.closed ? 0 : notebook.subFileCount || 0, notebook,
+            effectiveSortMode: notebook.sortMode, unavailable: notebook.closed,
+        });
+    }
+    return {roots, closed};
+};
 
 export const setDocTreeRowItem = (row: Element, item: IDocTreeItem) => rows.set(row, item);
 

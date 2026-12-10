@@ -5,6 +5,7 @@
 package model
 
 import (
+	"context"
 	"slices"
 	"testing"
 
@@ -61,11 +62,11 @@ func TestFlashcardBlockIDsToValidateAllowsEarlierInsert(t *testing.T) {
 		},
 	}
 
-	if got := flashcardBlockIDsToValidate(transactions); !slices.Equal(got, []string{existingID}) {
+	if got, _ := flashcardBlockIDsToValidate(transactions); !slices.Equal(got, []string{existingID}) {
 		t.Fatalf("only blocks not inserted earlier should be prevalidated, got %v", got)
 	}
 	transactions[0].DoOperations[1].BlockIDs = []string{insertedID}
-	if err := ValidateFlashcardTransactions(transactions); err != nil {
+	if err := ValidateFlashcardTransactions(context.Background(), transactions); err != nil {
 		t.Fatalf("a flashcard block inserted earlier in the transaction should pass prevalidation: %s", err)
 	}
 }
@@ -84,10 +85,10 @@ func TestFlashcardBlockIDsToValidateReadsIDFromInsertData(t *testing.T) {
 		},
 	}
 
-	if got := flashcardBlockIDsToValidate(transactions); len(got) != 0 {
+	if got, _ := flashcardBlockIDsToValidate(transactions); len(got) != 0 {
 		t.Fatalf("a block ID from insert data should not be prevalidated, got %v", got)
 	}
-	if err := ValidateFlashcardTransactions(transactions); err != nil {
+	if err := ValidateFlashcardTransactions(context.Background(), transactions); err != nil {
 		t.Fatalf("a flashcard block declared in earlier insert data should pass prevalidation: %s", err)
 	}
 }
@@ -103,7 +104,7 @@ func TestFlashcardBlockIDsToValidatePreservesOperationOrder(t *testing.T) {
 		},
 	}
 
-	if got := flashcardBlockIDsToValidate(transactions); !slices.Equal(got, []string{insertedID}) {
+	if got, _ := flashcardBlockIDsToValidate(transactions); !slices.Equal(got, []string{insertedID}) {
 		t.Fatalf("blocks inserted later should still be prevalidated, got %v", got)
 	}
 }
@@ -116,7 +117,7 @@ func TestFlashcardBlockIDsToValidateScopesInsertsToTransaction(t *testing.T) {
 		{DoOperations: []*Operation{nil, {Action: "addFlashcards", BlockIDs: []string{insertedID}}}},
 	}
 
-	if got := flashcardBlockIDsToValidate(transactions); !slices.Equal(got, []string{insertedID}) {
+	if got, _ := flashcardBlockIDsToValidate(transactions); !slices.Equal(got, []string{insertedID}) {
 		t.Fatalf("an insert from another transaction should not bypass validation, got %v", got)
 	}
 }

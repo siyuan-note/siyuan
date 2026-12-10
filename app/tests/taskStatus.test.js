@@ -312,7 +312,9 @@ const cases = async source => {
         for (const target of taskItem.querySelectorAll(".protyle-action, svg, use")) {
             blockMenuTarget = undefined;
             const html = taskItem.outerHTML;
-            await contextMenu({target, detail: {}, clientX: 1, clientY: 1, preventDefault() {}, stopPropagation() {}});
+            const event = new PointerEvent("contextmenu", {pointerType: "mouse", button: 2, clientX: 1, clientY: 1, cancelable: true});
+            Object.defineProperty(event, "target", {value: target});
+            await contextMenu(event);
             check.equal(blockMenuTarget, taskItem);
             check.equal(taskItem.outerHTML, html);
         }

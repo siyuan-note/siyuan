@@ -773,7 +773,7 @@
 
 .table[custom-sy-table-fit-width="true"] > div:first-child > table {
   &:not([data-sy-table-virtual-id]) {
-    width: calc(100% - var(--b3-table-end-margin, var(--b3-table-add-column-space, 0px)));
+    width: 100%;
 
     // 适应模式只覆盖布局，内联列宽仍作为关闭模式后的手动列宽保存。
     > colgroup > col {

@@ -59,6 +59,28 @@ func TestAcquireEncryptedBoxOperationsReportsClosedScope(t *testing.T) {
 	}
 }
 
+func TestCheckEncryptedBoxSendScope(t *testing.T) {
+	boxID := "20260821143000-abcdefg"
+	cleanup := prepareEncryptedBoxLifecycleTest(t, boxID)
+	defer cleanup()
+	setEncryptedBoxState(boxID, EncryptedBoxStateUnlocked)
+	ctx, closeScope := WithEncryptedBoxOperationScope(context.Background())
+	defer closeScope()
+	if _, err := AcquireEncryptedBoxOperations(ctx, []string{boxID}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := CheckEncryptedBoxSendScope(ctx, nil); !errors.Is(err, errEncryptedBoxOutsideSendScope) {
+		t.Fatalf("unapproved notebook returned %v", err)
+	}
+	if boxes, err := CheckEncryptedBoxSendScope(ctx, []string{boxID}); err != nil || len(boxes) != 1 || boxes[0] != boxID {
+		t.Fatalf("approved notebook returned %v, %v", boxes, err)
+	}
+	setEncryptedBoxState(boxID, EncryptedBoxStateLocking)
+	if _, err := CheckEncryptedBoxSendScope(ctx, []string{boxID}); !errors.Is(err, ErrEncryptedBoxNotUnlocked) {
+		t.Fatalf("notebook locking after authorization returned %v", err)
+	}
+}
+
 func TestEncryptedBoxLifecycleWaitsForActiveOperations(t *testing.T) {
 	boxID := "20260731160000-abcdefg"
 	cleanup := prepareEncryptedBoxLifecycleTest(t, boxID)

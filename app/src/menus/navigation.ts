@@ -612,7 +612,7 @@ const initNotebookMenu = (app: App, selection: IDocTreeMenuContext, item: IDocTr
             }, {
                 id: "flashcardSessionMode",
                 iconHTML: "",
-                label: window.siyuan.languages.flashcardSessionMode,
+                label: window.siyuan.languages.flashcardCustomReview,
                 click: () => {
                     openFlashcardV2NotebookReviewOptions(app, notebookId, name);
                     /// #if MOBILE

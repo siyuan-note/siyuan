@@ -5,6 +5,7 @@
 package api
 
 import (
+	"bytes"
 	"encoding/json"
 	"math"
 	"net/http"
@@ -45,6 +46,21 @@ func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 	if err != nil || request.Options.SortBy != "interval" || !request.Options.SortDescending {
 		t.Fatalf("card search lost its sort options: %+v (%v)", request, err)
 	}
+	for _, ids := range []string{`null`, `[]`, `["second","first"]`} {
+		request, err := apicontract.QueryFlashcards.Decode(strings.NewReader(`{"options":{"orderedCardIDs":` + ids + `}}`))
+		var want []string
+		if decodeErr := json.Unmarshal([]byte(ids), &want); decodeErr != nil {
+			t.Fatal(decodeErr)
+		}
+		if err != nil || !reflect.DeepEqual(request.Options.OrderedCardIDs, want) {
+			t.Fatalf("query changed the ordered card IDs: %+v (%v)", request, err)
+		}
+	}
+	compareFlashcardRequest[apicontract.FlashcardV2PreviewFlashcardReviewSetRequest, apicontract.FlashcardV2ReviewSetCardPage, previewFlashcardReviewSetRequest](t,
+		apicontract.PreviewFlashcardReviewSet, []string{
+			`{"options":{"orderedCardIDs":null}}`, `{"options":{"orderedCardIDs":[]}}`,
+			`{"options":{"orderedCardIDs":["second","first"]}}`,
+		})
 	compareFlashcardRequest[apicontract.FlashcardV2BasicSourceRequest, apicontract.FlashcardV2BasicSourceResult, flashcardv2.BasicSourceRequest](t,
 		apicontract.CreateBasicFlashcardSource, []string{`{"OperationID":"op","BlockIDs":["block"],"createdAt":1,"bidirectional":null}`, `{"createdAt":1.5}`})
 	compareFlashcardRequest[apicontract.FlashcardV2AdvancedSourceRequest, apicontract.FlashcardV2AdvancedSourceResult, flashcardv2.AdvancedSourceRequest](t,
@@ -72,6 +88,32 @@ func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 	}
 }
 
+func TestAPIContractFlashcardQueryTotal(t *testing.T) {
+	request, err := apicontract.QueryFlashcards.Decode(strings.NewReader(
+		`{"options":{"groupBySource":true,"includeTotal":true}}`))
+	if err != nil || !request.Options.GroupBySource || !request.Options.IncludeTotal {
+		t.Fatalf("query total option was lost: %+v (%v)", request, err)
+	}
+	total := 0
+	engine := gin.New()
+	engine.POST("/api/flashcard/queryCards", contractHandler(apicontract.QueryFlashcards,
+		func(_ *gin.Context, request apicontract.QueryFlashcardsRequest) apicontract.Response[apicontract.QueryFlashcardsData] {
+			data := apicontract.QueryFlashcardsData{Cards: []apicontract.FlashcardSearchResult{}}
+			if request.Options.IncludeTotal {
+				data.Total = &total
+			}
+			return apicontract.Success(data)
+		}))
+	for _, input := range []string{`{}`, `{"options":{"includeTotal":true}}`} {
+		response := httptest.NewRecorder()
+		engine.ServeHTTP(response, httptest.NewRequest("POST", "/api/flashcard/queryCards", strings.NewReader(input)))
+		requireAPIContract(t, "POST", "/api/flashcard/queryCards", response)
+		if strings.Contains(response.Body.String(), `"total":0`) != (input != "{}") {
+			t.Fatalf("unexpected response for %s: %s", input, response.Body.String())
+		}
+	}
+}
+
 func compareFlashcardResponse[Data, Legacy any](t *testing.T, path string, legacy Legacy) {
 	t.Helper()
 	actual, err := json.Marshal(flashcardPayloadResponse[Data](legacy))
@@ -82,7 +124,17 @@ func compareFlashcardResponse[Data, Legacy any](t *testing.T, path string, legac
 	if err != nil {
 		t.Fatal(err)
 	}
-	if string(actual) != string(expected) {
+	// JSON 对象的字段顺序不属于契约；保留数字的原始精度和数组顺序。
+	decode := func(payload []byte) any {
+		decoder := json.NewDecoder(bytes.NewReader(payload))
+		decoder.UseNumber()
+		var value any
+		if err := decoder.Decode(&value); err != nil {
+			t.Fatalf("%s response is not JSON: %v", path, err)
+		}
+		return value
+	}
+	if !reflect.DeepEqual(decode(actual), decode(expected)) {
 		t.Fatalf("%s response changed: %s != %s", path, actual, expected)
 	}
 	bundle, err := apicontract.BuildBundle()
@@ -121,6 +173,39 @@ func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
 		}
 	}
 	compareFlashcardResponse[apicontract.FlashcardV2SourceHistoryVersion](t, "/api/flashcard/getSourceHistory", model.FlashcardV2SourceHistoryVersion{})
+}
+
+func TestAPIContractFlashcardTagDeletionResponses(t *testing.T) {
+	compareFlashcardResponse[apicontract.FlashcardV2TagDeletionPreview](t, "/api/flashcard/previewTagDeletion",
+		flashcardv2.TagDeletionPreview{Token: "token", CardCount: 3, SourceCount: 2,
+			ReviewSets: []flashcardv2.TagDeletionReviewSet{{ID: "dynamic", Name: "Dynamic Deck"}}})
+	compareFlashcardResponse[apicontract.FlashcardV2TagDeletionPreview](t, "/api/flashcard/previewTagDeletion",
+		flashcardv2.TagDeletionPreview{Token: "token", ReviewSets: []flashcardv2.TagDeletionReviewSet{}})
+	compareFlashcardResponse[apicontract.Null](t, "/api/flashcard/deleteTag", apicontract.Null{})
+}
+
+func TestAPIContractFlashcardSessionQueueUndoAvailability(t *testing.T) {
+	card := flashcardv2.Card{ID: "card", GenerationStatus: flashcardv2.GenerationActive}
+	queue := struct {
+		Cards []flashcardv2.SessionQueueCard `json:"cards"`
+	}{Cards: []flashcardv2.SessionQueueCard{
+		{SessionCard: flashcardv2.SessionCard{Status: "reviewed"}, Card: card, UndoBlocked: true},
+		{SessionCard: flashcardv2.SessionCard{Status: "reviewed"}, Card: card},
+	}}
+	compareFlashcardResponse[apicontract.FlashcardV2QueueData](t, "/api/flashcard/getSessionQueue", queue)
+}
+
+func TestAPIContractFlashcardPresetMetadataAndDailyLimit(t *testing.T) {
+	for _, page := range []flashcardv2.EntityPage{
+		{Entities: []flashcardv2.EntityRevision{}},
+		{Entities: []flashcardv2.EntityRevision{}, DefaultPresetID: flashcardv2.LegacyPresetID(), DefaultPresetWeights: make([]float64, 19)},
+	} {
+		compareFlashcardResponse[apicontract.FlashcardV2EntityPage](t, "/api/flashcard/listEntities", page)
+	}
+	for _, limited := range []bool{false, true} {
+		compareFlashcardResponse[apicontract.FlashcardV2StudyQueueResult](t, "/api/flashcard/startSession",
+			flashcardv2.StudyQueueResult{SessionCards: []flashcardv2.SessionCard{}, PresetDailyLimited: limited})
+	}
 }
 
 func TestAPIContractFlashcardMigratedMalformedRequestsAndUploadLimit(t *testing.T) {

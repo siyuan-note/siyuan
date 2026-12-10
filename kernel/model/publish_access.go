@@ -648,7 +648,7 @@ func newPublishAccessItemFilter(c *gin.Context, publishAccess PublishAccess) *at
 				return accessable
 			}
 
-			accessable := checkAttributeViewItemIDAccessableByPublishAccess(c, publishAccess, attrView, itemID)
+			accessable := CheckAttributeViewItemIDAccessableByPublishAccess(c, publishAccess, attrView, itemID)
 			itemAccess[itemID] = accessable
 			return accessable
 		},
@@ -1287,7 +1287,7 @@ func (filter *attributeViewPublishAccessFilter) isItemAccessable(attrView *av.At
 	if accessable, ok := access[itemID]; ok {
 		return accessable
 	}
-	accessable := checkAttributeViewItemIDAccessableByPublishAccess(filter.c, filter.publishAccess, attrView, itemID)
+	accessable := CheckAttributeViewItemIDAccessableByPublishAccess(filter.c, filter.publishAccess, attrView, itemID)
 	access[itemID] = accessable
 	return accessable
 }
@@ -1337,7 +1337,8 @@ func checkAttributeViewItemAccessableByPublishAccess(c *gin.Context, publishAcce
 	return CheckBlockIdAccessableByPublishAccess(c, publishAccess, blockValue.Block.ID)
 }
 
-func checkAttributeViewItemIDAccessableByPublishAccess(
+// CheckAttributeViewItemIDAccessableByPublishAccess 检查条目是否存在且发布读者有权读取。
+func CheckAttributeViewItemIDAccessableByPublishAccess(
 	c *gin.Context,
 	publishAccess PublishAccess,
 	attrView *av.AttributeView,

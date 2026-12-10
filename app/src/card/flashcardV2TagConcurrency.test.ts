@@ -45,7 +45,7 @@ test("source tag editing loads the selected source's direct tags and ignores a c
 test("review opens the shared tag editor for the current card, including an empty tag selection", async () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("const queryCurrentCardTags =");
-    const end = source.indexOf("const openCurrentManagementMenu =", start);
+    const end = source.indexOf("const setCurrentDue =", start);
     const script = source.slice(start, end).replace('import("./flashcardV2")', "loadTagEditor()");
     const card = {id: "card-a", sourceID: "source-a"};
     const element = {isConnected: true, dataset: {}};
@@ -78,7 +78,7 @@ test("tag creation and child editing serialize assignment saves and unknown clos
     const nodes = new Map<string, any>();
     const node = (key: string): any => {
         if (!nodes.has(key)) {
-            nodes.set(key, {value: key === "input.b3-text-field" ? "new" : "", disabled: false, innerHTML: "",
+            nodes.set(key, {value: key === "[data-tag-name]" ? "new" : "", disabled: false, innerHTML: "",
                 addEventListener: (type: string, handler: (event?: unknown) => void) => handlers.set(`${key}:${type}`, handler),
                 focus() {}});
         }
@@ -97,7 +97,7 @@ test("tag creation and child editing serialize assignment saves and unknown clos
     const element = {isConnected: true,
         getAttribute: (key: string) => attrs.get(key), setAttribute: (key: string, value: string) => attrs.set(key, value),
         removeAttribute: (key: string) => attrs.delete(key),
-        querySelector: node,
+        querySelector: (selector: string) => selector === "[data-inherited-tags]" ? null : node(selector),
         querySelectorAll: (selector: string) => selector.includes(".b3-dialog__action") ? buttons :
             selector === "input, select, button" ? [...nodes.values()] : []};
     const state = {
@@ -112,7 +112,8 @@ test("tag creation and child editing serialize assignment saves and unknown clos
         },
         openFlashcardV2TagEditor: (_revision: unknown, _tags: unknown, _saved: unknown, close: () => void) => {childClose = close;},
         FlashcardV2TagSave: class {close() {} async run(groups: any[], save: any) {return save(groups[0], {operationID: "save", changedAt: 1});}},
-        buildFlashcardV2TagAssignmentGroups: (_ids: unknown, _initial: unknown, changes: unknown) => {plans++; return [{changes}];},
+        buildFlashcardV2TagAssignmentGroups: (ids: string[]) => {plans++; return [{targetIDs: ids, tagIDs: ["old"]}];},
+        flashcardV2ManagementBatchSize: 200,
         submitFlashcardV2Form: async (_element: unknown, save: () => Promise<boolean>) => {
             attrs.set("aria-busy", "true");
             try {await save();} finally {attrs.delete("aria-busy");}
@@ -120,7 +121,8 @@ test("tag creation and child editing serialize assignment saves and unknown clos
         createFlashcardV2Operation: () => () => ({operationID: "same", changedAt: 1}),
         readFlashcardV2Revision: (value: unknown) => value, isFlashcardTag() {},
         getFlashcardV2TagSelection: () => ({selected: [] as string[], mixed: [] as string[]}),
-        flashcardTagParentOptions: () => "", renderFlashcardTagChoices: () => "", isMobile: () => false,
+        flashcardTagParentOptions: () => "", renderFlashcardTagChoices: () => "", renderFlashcardSelectedTags: () => "",
+        escapeAttr: (value: string) => value, isMobile: () => false,
         flashcardV2DisclosureIcon: "",
         window: {siyuan: {languages: {}}}, showMessage() {},
         callback: () => {refreshes++;},
@@ -129,7 +131,7 @@ test("tag creation and child editing serialize assignment saves and unknown clos
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, state);
     const edit = () => handlers.get("[data-tag-list]:click")({target: {closest: (selector: string) =>
-        selector.includes("editTag") ? {} : {dataset: {id: "old"}}}});
+        selector.includes("editTag") ? {dataset: {type: "editTag"}} : {dataset: {id: "old"}}}});
     edit();
     assert.equal(attrs.get("aria-busy"), "true");
     handlers.get("confirm:click")();

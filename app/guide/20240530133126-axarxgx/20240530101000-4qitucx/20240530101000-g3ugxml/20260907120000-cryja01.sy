@@ -425,7 +425,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ノートブック名とマスターパスワードを入力します。作成が完了すると、ノートブックが開きます"
+									"Data": "ノートブック名とマスターパスワードを入力します。マスターパスワードが未入力の場合、「確認」ボタンは無効になります。作成が完了すると、ノートブックが開きます"
 								}
 							]
 						}
@@ -493,7 +493,34 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ドキュメントパネルで閉じている暗号化ノートブックをクリックし、マスターパスワードを入力してロックを解除します。各暗号化ノートブックは個別にロック解除します"
+									"Data": "ドキュメントパネルで閉じている暗号化ノートブックをクリックし、マスターパスワードを入力してロックを解除します。各暗号化ノートブックは個別にロック解除します。ロックされたノートブックは既定で「閉じたノートブック」に表示されます。元の位置でロックを解除するには、"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "認証"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "暗号化ノートブック"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で「ロックされたノートブックをドキュメントツリーに表示」を有効にします"
 								}
 							]
 						}

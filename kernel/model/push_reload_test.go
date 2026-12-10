@@ -18,36 +18,13 @@ import (
 )
 
 func TestNotebookIconChangedReachesFileTreeAndDetachedEditor(t *testing.T) {
-	hub := melody.New()
-	connected := make(chan struct{}, 3)
-	hub.HandleConnect(func(session *melody.Session) {
-		util.AddPushChan(session)
-		connected <- struct{}{}
-	})
-	hub.HandleDisconnect(util.RemovePushChan)
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_ = hub.HandleRequest(w, r)
-	}))
-	defer server.Close()
-	defer hub.Close()
+	connect := reloadTestSocket(t)
 	var clients []*websocket.Conn
 	for _, typ := range []string{"filetree", "protyle", "main"} {
-		url := "ws" + strings.TrimPrefix(server.URL, "http") + "?app=notebook-icon-" + typ + "&id=" + typ + "&type=" + typ
-		client, _, err := websocket.DefaultDialer.Dial(url, nil)
-		if err != nil {
-			t.Fatal(err)
-		}
-		defer client.Close()
-		clients = append(clients, client)
-		select {
-		case <-connected:
-		case <-time.After(3 * time.Second):
-			t.Fatal("websocket did not connect")
-		}
+		clients = append(clients, connect(typ))
 	}
 	pushNotebookIconChanged("notebook", "1f4d2")
 	for _, client := range clients {
-		_ = client.SetReadDeadline(time.Now().Add(3 * time.Second))
 		var result struct {
 			Cmd  string
 			Data map[string]string
@@ -58,6 +35,38 @@ func TestNotebookIconChangedReachesFileTreeAndDetachedEditor(t *testing.T) {
 		if result.Cmd != "notebookIconChanged" || result.Data["boxID"] != "notebook" || result.Data["icon"] != "1f4d2" {
 			t.Fatalf("unexpected icon event: %+v", result)
 		}
+	}
+}
+
+func reloadTestSocket(t *testing.T) func(string) *websocket.Conn {
+	t.Helper()
+	hub := melody.New()
+	connected := make(chan struct{}, 3)
+	hub.HandleConnect(func(session *melody.Session) {
+		util.AddPushChan(session)
+		connected <- struct{}{}
+	})
+	hub.HandleDisconnect(util.RemovePushChan)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = hub.HandleRequest(w, r)
+	}))
+	t.Cleanup(server.Close)
+	t.Cleanup(func() { _ = hub.Close() })
+	return func(typ string) *websocket.Conn {
+		t.Helper()
+		url := "ws" + strings.TrimPrefix(server.URL, "http") + "?app=reload-test-" + typ + "&id=" + typ + "&type=" + typ
+		client, _, err := websocket.DefaultDialer.Dial(url, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = client.Close() })
+		select {
+		case <-connected:
+		case <-time.After(3 * time.Second):
+			t.Fatal("websocket did not connect")
+		}
+		_ = client.SetReadDeadline(time.Now().Add(3 * time.Second))
+		return client
 	}
 }
 

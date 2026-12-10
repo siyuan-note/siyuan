@@ -68,7 +68,8 @@ import {isNotEditBlock} from "../protyle/wysiwyg/getBlock";
 import {updateCardHV} from "../card/util";
 import {mobileKeydown} from "./util/keydown";
 import {correctHotkey} from "../boot/globalEvent/commonHotkey";
-import {processIOSPurchaseResponse} from "../util/iOSPurchase";
+import {bindBuiltinAIAppStoreRecovery, processIOSPurchaseResponse} from "../util/iOSPurchase";
+import {restorePendingBuiltinAIRequests} from "../ai/builtinPending";
 import {nbsp2space} from "../protyle/util/normalizeText";
 import {armKeyboardLock, callMobileAppShowKeyboard, canInput, setWebViewFocusable} from "./util/mobileAppUtil";
 import {hideAllElements} from "../protyle/ui/hideElements";
@@ -228,6 +229,7 @@ class App {
             await ensureLute({reloadOnFailure: false});
             addScript(`${Constants.PROTYLE_CDN}/js/protyle-html.js?v=${Constants.SIYUAN_VERSION}`, "protyleWcHtmlScript");
             window.siyuan.config = systemConfig(confResponse.data.conf);
+            bindBuiltinAIAppStoreRecovery();
             window.siyuan.isPublish = confResponse.data.isPublish;
             applyPlatformClasses();
             correctHotkey(siyuanApp);
@@ -263,6 +265,7 @@ class App {
                     }
                     fetchPost("/api/setting/getCloudUser", {cached: true}, guardStartup<IWebSocketData>(async userResponse => {
                         window.siyuan.user = userResponse.data && "userId" in userResponse.data ? userResponse.data : null;
+                        restorePendingBuiltinAIRequests();
                         await ensureOnboarding();
                         fetchPost("/api/system/getEmojiConf", {}, guardStartup<IWebSocketData>(async emojiResponse => {
                             window.siyuan.emojis = emojiResponse.data as IEmoji[];

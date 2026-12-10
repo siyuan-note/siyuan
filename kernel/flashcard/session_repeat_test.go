@@ -222,3 +222,107 @@ func TestSessionRepeatExcludesChangedSkippedAndFinishedCards(t *testing.T) {
 		})
 	}
 }
+
+func TestStudySessionExplicitEarlyLearning(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786449600000)
+	const dayStart, dayEnd = now - 43200000, now + 43200000
+	preset := testSchedulerPreset("early-learning", false, false)
+	preset.NewLimit = 1
+	setupDailyLimitCards(t, ctx, store, now-1000, preset, 1)
+	start, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "early-start", SessionID: "early",
+		Now: now, NewLimit: 1, ReviewLimit: 1, ReviewMode: "normal", ReviewDayStart: dayStart, ReviewDayEnd: dayEnd})
+	if err != nil || len(start.SessionCards) != 1 {
+		t.Fatalf("start: %+v %v", start, err)
+	}
+	item := start.SessionCards[0]
+	request := ReviewRequest{OperationID: "early-first", CardID: item.CardID, Rating: ReviewAgain,
+		ReviewedAt: now + 1000, SessionID: start.Session.ID, ReviewMode: "normal",
+		StateRevisionID: item.StateRevisionID, ReviewDayStart: dayStart, ReviewDayEnd: dayEnd}
+	request.LearnAhead = true
+	if _, err = store.ReviewCard(ctx, request); err == nil {
+		t.Fatal("early learning accepted a first review")
+	}
+	request.LearnAhead = false
+	first, err := store.ReviewCard(ctx, request)
+	if err != nil || first.AfterState == nil {
+		t.Fatalf("first review: %+v %v", first, err)
+	}
+	request.OperationID, request.ReviewedAt = "early-again", first.AfterState.Due-1000
+	request.StateRevisionID = first.AfterState.StateRevisionID
+	if _, err = store.ReviewCard(ctx, request); err == nil {
+		t.Fatal("accepted an early repeat without opt-in")
+	}
+	request.LearnAhead = true
+	early, err := store.ReviewCard(ctx, request)
+	if err != nil || early.AfterState == nil || early.AfterState.LastReview != request.ReviewedAt ||
+		early.AfterState.Reps != first.AfterState.Reps+1 {
+		t.Fatalf("early learning did not use the actual review time: %+v %v", early, err)
+	}
+	if retry, err := store.ReviewCard(ctx, request); err != nil || retry.Event.EventID != early.Event.EventID {
+		t.Fatalf("early review retry: %+v %v", retry, err)
+	}
+	budget, err := store.Projection().dailyPresetBudget(ctx, dayStart, dayEnd)
+	if err != nil || budget.usage[preset.ID].newCards != 1 || budget.usage[preset.ID].reviewCards != 0 {
+		t.Fatalf("early learning changed daily usage: %+v %v", budget, err)
+	}
+	undo, err := store.UndoReview(ctx, ReviewUndoRequest{OperationID: "early-undo", CardID: item.CardID,
+		ReviewEventID: early.Event.EventID, UndoneAt: request.ReviewedAt + 1})
+	if err != nil || undo.RestoredState == nil || undo.RestoredState.Due != first.AfterState.Due {
+		t.Fatalf("early learning undo: %+v %v", undo, err)
+	}
+	queue, err := store.Projection().SessionQueueAt(ctx, start.Session.ID, StudyDayOptions{Now: request.ReviewedAt + 1,
+		ReviewDayStart: dayStart, ReviewDayEnd: dayEnd})
+	if err != nil || len(queue) != 1 || queue[0].RepeatDue != first.AfterState.Due {
+		t.Fatalf("undo did not restore the learning queue: %+v %v", queue, err)
+	}
+}
+
+func TestReinforcementAgainSurvivesRebuildAndConsecutiveUndo(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786449600000)
+	setupDailyLimitCards(t, ctx, store, now-1000, testSchedulerPreset("practice", false, false), 1)
+	start, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "practice-start", SessionID: "practice",
+		Now: now, ReviewMode: "reinforcement", ReinforcementLimit: 1})
+	if err != nil || len(start.SessionCards) != 1 {
+		t.Fatalf("start: %+v %v", start, err)
+	}
+	item := start.SessionCards[0]
+	request := ReviewRequest{OperationID: "practice-again", CardID: item.CardID, Rating: ReviewAgain,
+		ReviewedAt: now + 1000, SessionID: start.Session.ID, ReviewMode: "reinforcement",
+		StateRevisionID: item.StateRevisionID, RequeueAgain: true}
+	again, err := store.ReviewCard(ctx, request)
+	if err != nil || again.AfterState != nil || again.SessionCard == nil ||
+		again.SessionCard.Status != "queued" || again.SessionCard.PracticeAttempt != 1 {
+		t.Fatalf("again: %+v %v", again, err)
+	}
+	if retry, err := store.ReviewCard(ctx, request); err != nil || retry.Event.EventID != again.Event.EventID {
+		t.Fatalf("retry of rejected answer: %+v %v", retry, err)
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	queue, err := store.Projection().SessionQueueAt(ctx, start.Session.ID, StudyDayOptions{Now: now + 1001})
+	if err != nil || len(queue) != 1 || queue[0].RepeatDue != 0 ||
+		queue[0].ReviewState.StateRevisionID != item.StateRevisionID || queue[0].SessionCard.PracticeAttempt != 1 {
+		t.Fatalf("practice queue after rebuild: %+v %v", queue, err)
+	}
+	request.OperationID, request.Rating, request.ReviewedAt, request.RequeueAgain = "practice-good", ReviewGood, now+2000, false
+	good, err := store.ReviewCard(ctx, request)
+	if err != nil || good.AfterState != nil || good.SessionCard == nil ||
+		good.SessionCard.Status != "reviewed" || good.SessionCard.PracticeAttempt != 2 {
+		t.Fatalf("good: %+v %v", good, err)
+	}
+	for i, rating := range []ReviewResult{good, again} {
+		undo, err := store.UndoReview(ctx, ReviewUndoRequest{OperationID: "undo-" + rating.Batch.OperationID,
+			CardID: item.CardID, ReviewEventID: rating.Event.EventID, UndoneAt: now + 3000 + int64(i)})
+		if err != nil || undo.SessionCard == nil || undo.SessionCard.Status != "queued" ||
+			undo.SessionCard.PracticeAttempt != 1-i {
+			t.Fatalf("undo %d: %+v %v", i, undo, err)
+		}
+	}
+}

@@ -1577,9 +1577,14 @@ func uploadAssets2CloudWithApp(assetPaths []string, bizType string, ignorePushMs
 		msgId = util.PushMsgWithApp(app, fmt.Sprintf(Conf.Language(27), len(uploadAbsAssets)), 3000)
 		defer util.PushClearMsgWithApp(app, msgId)
 	}
-	if loadErr := LoadUploadToken(); nil != loadErr {
-		util.PushMsgWithApp(app, loadErr.Error(), 5000)
-		return
+	server := util.GetCloudServer()
+	user := Conf.GetUser()
+	if user == nil {
+		return 0, errors.New(Conf.Language(31))
+	}
+	uploadToken, err := requestUploadToken(server, user.UserId)
+	if err != nil {
+		return 0, err
 	}
 
 	limitSize := uint64(3 * 1024 * 1024) // 3MB
@@ -1626,29 +1631,21 @@ func uploadAssets2CloudWithApp(assetPaths []string, bizType string, ignorePushMs
 			util.PushUpdateMsgWithApp(app, msgId, msg, 3000)
 		}
 
-		requestResult := gulu.Ret.NewResult()
-		request := httpclient.NewCloudFileRequest2m()
-		resp, reqErr := request.
-			SetSuccessResult(requestResult).
-			SetFile("file[]", absAsset).
-			SetCookies(&http.Cookie{Name: "symphony", Value: uploadToken}).
-			SetHeader("meta-type", metaType).
-			SetHeader("biz-type", bizType).
-			Post(util.GetCloudServer() + "/apis/siyuan/upload?ver=" + util.Ver)
-		if nil != reqErr {
-			logging.LogErrorf("upload assets failed: %s", reqErr)
-			return count, ErrFailedToConnectCloudServer
+		refresh, uploadErr := uploadCloudAsset(server, uploadToken, absAsset, metaType, bizType)
+		if refresh {
+			// 上传接口在写入文件前检查令牌，鉴权失败时只刷新并重试当前文件。
+			uploadToken, err = requestUploadToken(server, user.UserId)
+			if err != nil {
+				return count, err
+			}
+			refresh, uploadErr = uploadCloudAsset(server, uploadToken, absAsset, metaType, bizType)
+			if refresh {
+				logging.LogWarnf("upload asset failed: HTTP %d after renewing upload token", http.StatusUnauthorized)
+				return count, fmt.Errorf(Conf.Language(94), fmt.Sprintf("HTTP %d", http.StatusUnauthorized))
+			}
 		}
-
-		if 401 == resp.StatusCode {
-			err = errors.New(Conf.Language(31))
-			return
-		}
-
-		if 0 != requestResult.Code {
-			logging.LogErrorf("upload assets failed: %s", requestResult.Msg)
-			err = fmt.Errorf(Conf.Language(94), requestResult.Msg)
-			return
+		if uploadErr != nil {
+			return count, uploadErr
 		}
 
 		absAsset = filepath.ToSlash(absAsset)
@@ -1662,6 +1659,33 @@ func uploadAssets2CloudWithApp(assetPaths []string, bizType string, ignorePushMs
 		logging.LogInfof("uploaded [%d] assets", len(completedUploadAssets))
 	}
 	return
+}
+
+func uploadCloudAsset(server, token, assetPath, metaType, bizType string) (unauthorized bool, err error) {
+	requestResult := gulu.Ret.NewResult()
+	resp, reqErr := httpclient.NewCloudFileRequest2m().
+		SetSuccessResult(requestResult).
+		SetFile("file[]", assetPath).
+		SetCookies(&http.Cookie{Name: "symphony", Value: token}).
+		SetHeader("meta-type", metaType).
+		SetHeader("biz-type", bizType).
+		Post(server + "/apis/siyuan/upload?ver=" + util.Ver)
+	if reqErr != nil {
+		logging.LogErrorf("upload assets failed: %s", reqErr)
+		return false, ErrFailedToConnectCloudServer
+	}
+	if http.StatusUnauthorized == resp.StatusCode {
+		return true, nil
+	}
+	if !resp.IsSuccessState() {
+		logging.LogWarnf("upload assets failed: HTTP %d", resp.StatusCode)
+		return false, ErrFailedToConnectCloudServer
+	}
+	if 0 != requestResult.Code {
+		logging.LogErrorf("upload assets failed: %s", requestResult.Msg)
+		return false, fmt.Errorf(Conf.Language(94), requestResult.Msg)
+	}
+	return false, nil
 }
 
 func RemoveUnusedAssets() (ret []string, err error) {

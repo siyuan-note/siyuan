@@ -14,7 +14,8 @@ import {
     isFlashcardV2ImageRegion,
     type IFlashcardV2ImageRegion,
 } from "./flashcardV2ImageRegion";
-import {bindFlashcardV2ReviewOptions, flashcardV2ReviewOptionsHTML} from "./flashcardV2ReviewOptions";
+import {openFlashcardV2ReviewConfig} from "./flashcardV2ReviewConfig";
+import {bindFlashcardV2ReviewOptions, flashcardV2ReviewOptionsHTML, flashcardV2StudyOrderHTML} from "./flashcardV2ReviewOptions";
 import {bindFlashcardV2Pinch} from "./flashcardV2ImageViewport";
 import {openFlashcardImageExplanationSearch, readFlashcardImageExplanationSummary} from "./flashcardV2ImageControls";
 import {showFlashcardImageOutline} from "./flashcardV2ImageOutline";
@@ -30,18 +31,20 @@ import {FlashcardV2DraftPreview} from "./flashcardV2DraftPreview";
 import {flashcardImageBlockWritable, loadFlashcardImageGroupCards, openFlashcardImageReplacement, saveFlashcardImageGroupSuspensions, saveFlashcardImageSource} from "./flashcardV2ImageEdit";
 import {FlashcardV2TagSave} from "./flashcardV2TagSave";
 import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
+import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
+import {notifyFlashcardReviewManagementChange} from "./flashcardV2ManagementWindow";
 import {markFlashcardV2SourceBlock} from "./flashcardV2Badge";
 import {readFlashcardV2RenderModel} from "./flashcardV2Render";
-import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
+import {captureFlashcardManagementScroll, FlashcardV2ManagementView, type IFlashcardManagementScroll} from "./flashcardV2ManagementView";
 import {
     bindFlashcardManagementColumns, countFlashcardManagementPage, flashcardManagementColumns, flashcardManagementSortColumns,
-    normalizeFlashcardManagementColumns, renderFlashcardManagementTagTree,
-    type IFlashcardManagementColumnLayout, type TFlashcardManagementSort,
+    flashcardManagementSortOptions, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort,
+    renderFlashcardManagementTagTree, type IFlashcardManagementColumnLayout, type IFlashcardManagementSort,
 } from "./flashcardV2ManagementLayout";
 import {flashcardV2ConflictSummary, FlashcardV2ConflictProgress} from "./flashcardV2ConflictSummary";
 import {confirmDialog} from "../dialog/confirmDialog";
 import {hideMessage, showMessage} from "../dialog/message";
-import {hideTooltip} from "../dialog/tooltip";
+import {hideTooltip, showTooltip} from "../dialog/tooltip";
 import {Menu} from "../plugin/Menu";
 import {toggleMenu} from "../menus/menuToggle";
 import type {FlashcardMarkReviewResult, QueryFlashcardsData} from "../types/api";
@@ -160,9 +163,11 @@ interface IFlashcardSearchResult {
     sourcePath?: string;
     sourceBlockID?: string;
     sourceTitle?: string;
+    hasUnresolvedConflict?: boolean;
     reviewState: {
         state: string;
         due: number;
+        lastReview?: number;
         reps: number;
         lapses: number;
         difficulty?: number;
@@ -265,6 +270,7 @@ const isFlashcardStudyPolicy = (value: unknown): value is IFlashcardStudyPolicy 
 
 export interface IFlashcardManagementFilters {
     documentTree?: IFlashcardQueryExpression;
+    context?: IFlashcardQueryExpression;
     blockIDs?: string[];
     rootIDs?: string[];
     content?: string;
@@ -274,7 +280,7 @@ export interface IFlashcardManagementFilters {
     templateID?: string;
     tagID?: string;
     tagIDs?: string[];
-    tagMatch?: "any" | "all";
+    tagMatch?: "any" | "all" | "none";
     tagScope?: string;
     flag?: string;
     generationStatus?: string;
@@ -287,6 +293,7 @@ export interface IFlashcardManagementFilters {
     presetID?: string;
     dueFrom?: string;
     dueTo?: string;
+    today?: "due" | "reviewed";
     repsFrom?: string;
     repsTo?: string;
     lapsesFrom?: string;
@@ -300,13 +307,14 @@ export interface IFlashcardManagementFilters {
 }
 
 type TFlashcardManagementStringFilter = Exclude<keyof IFlashcardManagementFilters,
-    "blockIDs" | "rootIDs" | "documentTree" | "tagIDs" | "tagMatch">;
+    "blockIDs" | "rootIDs" | "documentTree" | "context" | "tagIDs" | "tagMatch" | "today">;
 
-const flashcardTagFilter = (ids: string[], scope: string, match: "any" | "all"): IFlashcardQueryExpression => {
+const flashcardTagFilter = (ids: string[], scope: string, match: IFlashcardManagementFilters["tagMatch"]): IFlashcardQueryExpression => {
     const children = ids.map((id): IFlashcardQueryExpression => ({
         operator: "predicate", field: "tagID", comparator: scope === "descendantOf" ? "descendantOf" : "equal", value: id,
     }));
-    return children.length === 1 ? children[0] : {operator: match === "all" ? "and" : "or", children};
+    const group: IFlashcardQueryExpression = children.length === 1 ? children[0] : {operator: match === "all" ? "and" : "or", children};
+    return match === "none" ? {operator: "not", children: [group]} : group;
 };
 
 const flashcardTagFilterFields = (tags: IFlashcardTag[], filters: Pick<IFlashcardManagementFilters, "tagIDs" | "tagID" | "tagMatch" | "tagScope">) => {
@@ -315,8 +323,11 @@ const flashcardTagFilterFields = (tags: IFlashcardTag[], filters: Pick<IFlashcar
     const selected = new Set(filters.tagIDs || (filters.tagID ? [filters.tagID] : []));
     return `<details class="card__v2-details card__v2-disclosure card__v2-form-field--wide" data-tag-filter-fields><summary>${flashcardV2DisclosureIcon}<span data-tag-filter-summary></span></summary>
 <div class="card__v2-filter-tags">${tags.map(tag => `<label class="card__v2-checkbox"><input type="checkbox" data-tag-filter="${escapeAttr(tag.id)}"${selected.has(tag.id) ? " checked" : ""}><span>${escapeHtml(flashcardTagPath(tag, tagMap))}</span></label>`).join("") || escapeHtml(lang.emptyContent)}</div>
-<label class="b3-label"><div class="b3-label__text">${lang.tag}</div><select data-type="tagMatch" class="b3-select fn__block"><option value="any">${lang.filterMatchAny}</option><option value="all"${filters.tagMatch === "all" ? " selected" : ""}>${lang.filterMatchAll}</option></select></label>
-<label class="b3-label"><div class="b3-label__text">${lang.flashcardTagScope}</div><select data-type="tagScope" class="b3-select fn__block"><option value="">${lang.flashcardTagOnly}</option><option value="descendantOf"${filters.tagScope === "descendantOf" ? " selected" : ""}>${lang.flashcardTagWithChildren}</option></select></label></details>`;
+<label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.tag}</div><select data-type="tagMatch" class="b3-select fn__block">
+<option value="any">${lang.filterMatchAny}</option>
+<option value="all"${filters.tagMatch === "all" ? " selected" : ""}>${lang.filterMatchAll}</option>
+<option value="none"${filters.tagMatch === "none" ? " selected" : ""}>${lang.filterMatchNone}</option></select></label>
+<label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.flashcardTagScope}</div><select data-type="tagScope" class="b3-select fn__block"><option value="">${lang.flashcardTagOnly}</option><option value="descendantOf"${filters.tagScope === "descendantOf" ? " selected" : ""}>${lang.flashcardTagWithChildren}</option></select></label></details>`;
 };
 
 const bindFlashcardTagFilter = (element: HTMLElement) => {
@@ -335,7 +346,8 @@ const bindFlashcardTagFilter = (element: HTMLElement) => {
     return {
         root,
         values: (): Pick<IFlashcardManagementFilters, "tagIDs" | "tagScope" | "tagMatch"> => ({
-            tagIDs: selected(), tagScope: scope.value, tagMatch: match.value === "all" ? "all" : "any",
+            tagIDs: selected(), tagScope: scope.value,
+            tagMatch: match.value === "all" || match.value === "none" ? match.value : "any",
         }),
     };
 };
@@ -487,17 +499,22 @@ const isEditableReviewSetPredicate = (expression: IFlashcardQueryExpression): ex
         editableReviewSetPredicates[expression.field] === expression.comparator;
 
 const editableTagPredicates = (expression: IFlashcardQueryExpression) => {
-    const children = expression.operator === "and" || expression.operator === "or" ? expression.children || [] : [expression];
-    return children.filter(item => item.operator === "predicate" && item.field === "tagID" &&
+    let group = expression;
+    if (expression.operator === "not") {
+        const [child] = expression.children || [];
+        if (expression.children?.length !== 1 || (child.operator !== "or" && child.operator !== "predicate")) {
+            return [];
+        }
+        group = child;
+    }
+    const children = group.operator === "and" || group.operator === "or" ? group.children || [] : [group];
+    const tags = children.filter(item => item.operator === "predicate" && item.field === "tagID" &&
         typeof item.value === "string" && item.value !== FLASHCARD_LEECH_TAG_ID &&
         ["equal", "descendantOf"].includes(item.comparator));
+    return tags.length === children.length && tags.every(tag => tag.comparator === tags[0].comparator) ? tags : [];
 };
 
-const isEditableTagGroup = (expression: IFlashcardQueryExpression) => {
-    const tags = editableTagPredicates(expression);
-    return tags.length > 0 && tags.length === (expression.children?.length || 1) &&
-        tags.every(tag => tag.comparator === tags[0].comparator);
-};
+const isEditableTagGroup = (expression: IFlashcardQueryExpression) => editableTagPredicates(expression).length > 0;
 
 const editableReviewSetExpressions = (query?: IFlashcardQueryAST) =>
     !query || query.version !== 1 || query.root.operator === "matchAll" ? [] :
@@ -526,7 +543,7 @@ const reviewSetTagValues = (query?: IFlashcardQueryAST): Pick<IFlashcardManageme
     const group = editableReviewSetTagGroup(editableReviewSetExpressions(query));
     if (!group) { return {}; }
     const tags = editableTagPredicates(group);
-    return {tagIDs: tags.map(tag => String(tag.value)), tagMatch: group.operator === "or" ? "any" : "all",
+    return {tagIDs: tags.map(tag => String(tag.value)), tagMatch: group.operator === "not" ? "none" : group.operator === "or" ? "any" : "all",
         tagScope: tags[0].comparator === "descendantOf" ? "descendantOf" : ""};
 };
 
@@ -574,18 +591,23 @@ const managementStateShortcuts = (filters: IFlashcardManagementFilters) => {
         ["editLater", "true", lang.flashcardPendingEdits],
         ["buried", "true", lang.flashcardStateBuried],
         ["suspended", "true", lang.flashcardStateSuspended],
+        ["today", "due", lang.flashcardDueToday],
+        ["today", "reviewed", lang.flashcardStatisticsTodayReviewed],
     ] as const;
     const activeFilters = managementStateFilters.filter(key => !!filters[key]);
     return buttons.map(([key, value, label]) => {
-        const active = key ? filters[key] === value : activeFilters.length === 0;
-        const countKey = "status:" + (key === "reviewState" ? value : key || "all");
+        const active = key ? filters[key] === value : activeFilters.length === 0 && !filters.today;
+        const countKey = "status:" + (key === "today" || key === "reviewState" ? value : key || "all");
         return `<button type="button" data-type="stateShortcut" data-filter-key="${key}" data-filter-value="${value}"
  class="b3-button b3-button--text" aria-pressed="${active}" title="${escapeAttr(label)}"><span>${escapeHtml(label)}</span><small data-sidebar-count="${countKey}"></small></button>`;
     }).join("");
 };
 
-const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = false): IFlashcardQueryAST | undefined => {
+const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = false, now = Date.now()): IFlashcardQueryAST | undefined => {
     const predicates: IFlashcardQueryExpression[] = [];
+    if (filters.context) {
+        predicates.push(filters.context);
+    }
     if (filters.documentTree) {
         predicates.push(filters.documentTree);
     }
@@ -633,10 +655,9 @@ const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = f
     if (filters.templateID) {
         add("templateID", "equal", filters.templateID);
     }
-    if (filters.tagIDs?.length) {
-        predicates.push(flashcardTagFilter(filters.tagIDs, filters.tagScope, filters.tagMatch));
-    } else if (filters.tagID) {
-        add("tagID", filters.tagScope === "descendantOf" ? "descendantOf" : "equal", filters.tagID);
+    const tagIDs = filters.tagIDs?.length ? filters.tagIDs : (filters.tagID ? [filters.tagID] : []);
+    if (tagIDs.length) {
+        predicates.push(flashcardTagFilter(tagIDs, filters.tagScope, filters.tagMatch));
     }
     if (filters.flag !== undefined && filters.flag !== "") {
         add("flag", "equal", Number(filters.flag));
@@ -663,6 +684,20 @@ const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = f
     }
     if (filters.presetID) {
         add("presetID", "equal", filters.presetID);
+    }
+    if (filters.today) {
+        const {reviewDayStart, reviewDayEnd} = flashcardV2ReviewDay(now);
+        if (filters.today === "reviewed") {
+            add("lastReview", "greaterOrEqual", reviewDayStart);
+            add("lastReview", "less", reviewDayEnd);
+        } else {
+            add("due", "less", reviewDayEnd);
+            add("suspended", "equal", false);
+            add("buried", "equal", false);
+            add("editLater", "equal", false);
+            add("priority", "notEqual", "paused");
+            add("generationStatus", "equal", "active");
+        }
     }
     const dueFrom = filters.dueFrom ? new Date(filters.dueFrom).getTime() : Number.NaN;
     if (Number.isFinite(dueFrom)) {
@@ -696,7 +731,7 @@ const flashcardManagementQuery = (filters: IFlashcardManagementFilters, list = f
 
 const flashcardManagementFilterCount = (filters: IFlashcardManagementFilters) =>
     Object.entries(filters).filter(([key, value]) =>
-        !["blockIDs", "rootIDs", "documentTree", "tagScope", "tagMatch"].includes(key) &&
+        !["blockIDs", "rootIDs", "documentTree", "context", "tagScope", "tagMatch"].includes(key) &&
         (Array.isArray(value) ? value.length > 0 : value !== undefined && value !== "")).length;
 
 const openFlashcardV2ReviewSetEditor = (revision: IFlashcardEntityRevision<IReviewSet> | undefined,
@@ -733,10 +768,10 @@ ${flashcardTagFilterFields(tags, tagFilters)}
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardPriority}</div><select data-filter="priority" class="b3-select fn__block"><option value="">${window.siyuan.languages.all}</option>${priorityOptions}</select></label>
 </div>
 </div>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.reviewMode}</div><select data-type="reviewMode" class="b3-select fn__block"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.sort}</div><select data-type="order" class="b3-select fn__block"><option value="priorityDue">${window.siyuan.languages.sortDefault}</option><option value="due">${window.siyuan.languages.setDueTime}</option><option value="added">${window.siyuan.languages.createdAt}</option><option value="random">${window.siyuan.languages.random}</option></select></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardNewCardLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardReviewCardLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionMode}</div><select data-type="reviewMode" class="b3-select fn__block"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.sort}</div><select data-type="order" class="b3-select fn__block"><option value="priorityDue">${window.siyuan.languages.sortDefault}</option><option value="due">${window.siyuan.languages.flashcardDueTime}</option><option value="added">${window.siyuan.languages.createdTime}</option><option value="random">${window.siyuan.languages.random}</option></select></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"></label>
+<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"></label>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
         });
         const filterElements = [...dialog.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-filter]")];
@@ -813,19 +848,20 @@ ${flashcardTagFilterFields(tags, tagFilters)}
     });
 };
 
-const renderFlashcardV2Preset = (revision: IFlashcardEntityRevision<IFlashcardPreset>) => {
+const renderFlashcardV2Preset = (revision: IFlashcardEntityRevision<IFlashcardPreset>, defaultPresetID?: string) => {
+    const isDefault = revision.entityID === defaultPresetID;
     const retention = `${Number((revision.payload.requestRetention * 100).toFixed(10))}%`;
     return `<li class="b3-list-item b3-list-item--narrow card__v2-preset${isMobile() ? "" : " b3-list-item--hide-action"}" data-id="${escapeAttr(revision.entityID)}" data-revision="${escapeAttr(revision.revisionID)}">
 <svg class="b3-list-item__graphic b3-list-item__graphic--first-line"><use xlink:href="#iconSettings"></use></svg>
-<div class="card__v2-preset-content"><div>${escapeHtml(revision.payload.name)}</div>
+<div class="card__v2-preset-content"><div>${escapeHtml(revision.payload.name)}${isDefault ? ` <span class="b3-list-item__meta">${escapeHtml(window.siyuan.languages.default)}</span>` : ""}</div>
 <dl class="card__v2-preset-summary">
-<div><dt>${escapeHtml(window.siyuan.languages.flashcardNewCardLimit)}</dt><dd>${revision.payload.newLimit}</dd></div>
-<div><dt>${escapeHtml(window.siyuan.languages.flashcardReviewCardLimit)}</dt><dd>${revision.payload.reviewLimit}</dd></div>
+<div><dt>${escapeHtml(window.siyuan.languages.flashcardDailyNewLimit)}</dt><dd>${revision.payload.newLimit}</dd></div>
+<div><dt>${escapeHtml(window.siyuan.languages.flashcardDailyReviewLimit)}</dt><dd>${revision.payload.reviewLimit}</dd></div>
 <div><dt>${escapeHtml(window.siyuan.languages.flashcardTargetRetention)}</dt><dd>${retention}</dd></div>
 </dl></div>
 <span data-type="copy" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.copy}"><svg><use xlink:href="#iconCopy"></use></svg></span>
 <span data-type="edit" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></span>
-<span data-type="delete" class="b3-list-item__action b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>
+${isDefault ? "" : `<span data-type="delete" class="b3-list-item__action b3-list-item__action--warning b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.delete}"><svg><use xlink:href="#iconTrashcan"></use></svg></span>`}
 </li>`;
 };
 
@@ -839,25 +875,37 @@ const parseFlashcardV2PresetWeights = (value: string) => {
 };
 
 const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashcardPreset> | undefined,
-    callback: (saved: IFlashcardEntityRevision<IFlashcardPreset>) => void, initial?: IFlashcardPreset) => {
+    onSaved: (saved: IFlashcardEntityRevision<IFlashcardPreset>) => void, defaultWeights: number[], initial?: Partial<IFlashcardPreset>) => {
     const current = revision?.payload || initial;
-    const defaultWeights = window.siyuan.config.flashcard.weights.split(",").map((part) => Number(part.trim()));
+    const retention = current?.requestRetention ?? 0.9;
+    const interval = current?.maximumInterval ?? 36500;
+    const lang = window.siyuan.languages;
     const dialog = new Dialog({
         title: window.siyuan.languages.flashcardPreset,
         width: isMobile() ? "92vw" : "560px",
         height: "82vh",
         content: `<div class="b3-dialog__content card__v2-form">
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.name}</div><input data-type="name" required class="b3-text-field fn__block" value="${escapeAttr(current?.name || "")}"></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardTargetRetention}</div><input data-type="retention" class="b3-text-field fn__block" required type="number" min="0" max="1" step="any" value="${current?.requestRetention ?? window.siyuan.config.flashcard.requestRetention}"><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardFSRSParamRequestRetentionTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardNewCardLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardNewCardLimitTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardReviewCardLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardReviewCardLimitTip}</div></label>
-<details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.configGroupAdvanced}</span></summary><div class="card__v2-form-section">
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardFSRSParamMaximumInterval}</div><input data-type="maximumInterval" class="b3-text-field fn__block" required type="number" min="1" step="1" value="${current?.maximumInterval ?? window.siyuan.config.flashcard.maximumInterval}"><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardFSRSParamMaximumIntervalTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardFSRSParamWeights}</div><textarea data-type="weights" class="b3-text-field fn__block">${escapeHtml((current?.weights || defaultWeights).join(","))}</textarea><div class="b3-label__text ft__on-surface">${window.siyuan.languages.flashcardFSRSParamWeightsTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardLeeches}</div><input data-type="leechThreshold" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.leechThreshold ?? 8}"></label>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.manage}</div><select data-type="leechAction" class="b3-select fn__block"><option value="tag">${window.siyuan.languages.tag}</option><option value="suspend">${window.siyuan.languages.flashcardSuspendCard}</option><option value="tagAndSuspend">${window.siyuan.languages.tag} ${window.siyuan.languages.flashcardSuspendCard}</option></select></label>
-<label class="b3-label fn__flex-center"><input data-type="buryNew" class="b3-switch fn__flex-center" type="checkbox"${current?.buryNewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${window.siyuan.languages.flashcardBury} - ${window.siyuan.languages.flashcardNewCard}</label>
-<label class="b3-label fn__flex-center"><input data-type="buryReview" class="b3-switch fn__flex-center" type="checkbox"${current?.buryReviewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${window.siyuan.languages.flashcardBury} - ${window.siyuan.languages.flashcardReviewCard}</label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardTargetRetention}</div><input data-type="retention" class="b3-text-field fn__block" required type="number" min="0.01" max="0.99" step="0.01" value="${revision ? retention : Math.min(0.99, Math.max(0.01, Math.round(retention * 100) / 100))}"><div class="b3-label__text ft__on-surface">${lang.flashcardFSRSParamRequestRetentionTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.newLimit ?? 20}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.reviewLimit ?? 200}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
+<details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${lang.configGroupAdvanced}</span></summary><div class="card__v2-form-section">
+<div class="card__v2-form-section">
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardPresetMaximumInterval}</div><input data-type="maximumInterval" class="b3-text-field fn__block" required type="number" min="1" max="36500" step="1" value="${revision ? interval : Math.min(36500, interval)}"><div class="b3-label__text ft__on-surface">${lang.flashcardFSRSParamMaximumIntervalTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardPresetWeights}</div><textarea data-type="weights" class="b3-text-field fn__block">${escapeHtml((current?.weights || defaultWeights).join(","))}</textarea><div class="b3-label__text ft__on-surface">${lang.flashcardPresetWeightsTip}</div></label>
+<div class="fn__flex"><button data-type="reset-weights" type="button" class="b3-button b3-button--outline">${lang.flashcardResetPresetWeights}</button></div>
+</div>
+<div class="fn__hr"></div>
+<div class="card__v2-form-section">
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardLeechThreshold}</div><input data-type="leechThreshold" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.leechThreshold ?? 8}"><div class="b3-label__text ft__on-surface">${lang.flashcardLeechThresholdTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardLeechAction}</div><select data-type="leechAction" class="b3-select fn__block"><option value="tag">${lang.flashcardLeechMark}</option><option value="suspend">${lang.flashcardLeechAutoSuspend}</option><option value="tagAndSuspend">${lang.flashcardLeechMarkAndSuspend}</option></select></label>
+</div>
+<div class="fn__hr"></div>
+<div class="card__v2-form-section">
+<div class="ft__on-surface">${lang.flashcardBurySiblingsTip}</div>
+<label class="b3-label fn__flex-center"><input data-type="buryNew" class="b3-switch fn__flex-center" type="checkbox"${current?.buryNewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${lang.flashcardBuryNewSiblings}</label>
+<label class="b3-label fn__flex-center"><input data-type="buryReview" class="b3-switch fn__flex-center" type="checkbox"${current?.buryReviewSiblings === false ? "" : " checked"}><span class="fn__space"></span>${lang.flashcardBuryReviewSiblings}</label>
+</div>
 </div></details>
 </div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
     });
@@ -866,9 +914,17 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
     const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
     const leechAction = dialog.element.querySelector('[data-type="leechAction"]') as HTMLSelectElement;
     leechAction.value = current?.leechAction || "tag";
+    const weightsField = dialog.element.querySelector<HTMLTextAreaElement>('[data-type="weights"]');
+    dialog.element.querySelector('[data-type="reset-weights"]').addEventListener("click", () => {
+        weightsField.value = defaultWeights.join(",");
+        weightsField.focus();
+    });
     buttons[0].addEventListener("click", () => dialog.destroy());
     buttons[1].addEventListener("click", () => {
-        if (!validateFlashcardV2Fields(dialog.element)) {
+        const unchanged = (field: HTMLInputElement) => Boolean(revision) &&
+            (field.dataset.type === "retention" && field.valueAsNumber === retention ||
+                field.dataset.type === "maximumInterval" && field.valueAsNumber === interval);
+        if (!validateFlashcardV2Fields(dialog.element, unchanged)) {
             return;
         }
         const name = (dialog.element.querySelector('[data-type="name"]') as HTMLInputElement).value.trim();
@@ -877,13 +933,11 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
         const newLimit = Number((dialog.element.querySelector('[data-type="newLimit"]') as HTMLInputElement).value);
         const reviewLimit = Number((dialog.element.querySelector('[data-type="reviewLimit"]') as HTMLInputElement).value);
         const leechThreshold = Number((dialog.element.querySelector('[data-type="leechThreshold"]') as HTMLInputElement).value);
-        const weights = parseFlashcardV2PresetWeights((dialog.element.querySelector('[data-type="weights"]') as HTMLTextAreaElement).value);
-        if (requestRetention <= 0) {
-            reportFlashcardV2Field(dialog.element.querySelector<HTMLInputElement>('[data-type="retention"]'));
-            return;
-        }
+        const weights = parseFlashcardV2PresetWeights(weightsField.value);
         if (!weights) {
-            reportFlashcardV2Field(dialog.element.querySelector<HTMLTextAreaElement>('[data-type="weights"]'));
+            weightsField.closest("details").open = true;
+            weightsField.focus();
+            showMessage(lang.flashcardPresetWeightsTip);
             return;
         }
         const payload: IFlashcardPreset = {
@@ -915,7 +969,7 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
                 }],
             }, (response) => {
                 saved = true;
-                callback(readFlashcardV2Revision(response.data.revisions[0], isFlashcardPreset));
+                onSaved(readFlashcardV2Revision(response.data.revisions[0], isFlashcardPreset));
                 dialog.destroy();
             });
             return saved;
@@ -924,31 +978,47 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
     (dialog.element.querySelector('[data-type="name"]') as HTMLInputElement).focus();
 };
 
-export const openFlashcardV2Presets = () => {
+let openingFlashcardV2Presets = false;
+
+export const openFlashcardV2Presets = (source?: HTMLElement) => {
+    if (openingFlashcardV2Presets || window.siyuan.config.readonly) { return; }
+    const isCurrent = () => !window.siyuan.config.readonly && (!source ||
+        source.isConnected && source.closest<HTMLElement>("[data-dialog-closing]")?.dataset.dialogClosing !== "true");
+    const release = () => { openingFlashcardV2Presets = false; };
+    openingFlashcardV2Presets = true;
     ensureFlashcardV2(() => {
+        let opened = false;
         fetchPost("/api/flashcard/listEntities", {
             entityType: "schedulerPreset",
             options: {limit: 1000, offset: 0},
         }, (response) => {
+            if (!isCurrent()) { return; }
+            const {defaultPresetID, defaultPresetWeights = []} = response.data;
             const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardPreset));
+            const renderPreset = (entry: IFlashcardEntityRevision<IFlashcardPreset>) => renderFlashcardV2Preset(entry, defaultPresetID);
             const dialog = new Dialog({
+                destroyCallback: release,
                 title: window.siyuan.languages.flashcardPreset,
                 width: isMobile() ? "92vw" : "640px",
                 height: "70vh",
                 content: `<div class="b3-dialog__content card__v2-panel">
 <div class="card__v2-panel-toolbar"><span class="fn__flex-1"></span><button data-type="create" class="b3-button b3-button--text"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button></div>
-<ul class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${revisions.map(renderFlashcardV2Preset).join("")}</ul></div>`,
+<ul class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${revisions.map(renderPreset).join("")}</ul></div>`,
             });
+            opened = true;
             dialog.element.addEventListener("click", (event) => {
                 const target = (event.target as HTMLElement).closest("[data-type]") as HTMLElement;
-                if (!target) {
+                if (!target || window.siyuan.config.readonly) {
                     return;
                 }
                 if (target.dataset.type === "create") {
                     openFlashcardV2PresetEditor(undefined, (saved) => {
                         revisions.unshift(saved);
                         dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
-                            renderFlashcardV2Preset(saved));
+                            renderPreset(saved));
+                    }, defaultPresetWeights, {
+                        ...(revisions.find((entry) => entry.entityID === defaultPresetID) || revisions[0])?.payload,
+                        name: "",
                     });
                     return;
                 }
@@ -960,19 +1030,19 @@ export const openFlashcardV2Presets = () => {
                 if (target.dataset.type === "edit") {
                     openFlashcardV2PresetEditor(revisions[index], (saved) => {
                         revisions[index] = saved;
-                        item.outerHTML = renderFlashcardV2Preset(saved);
-                    });
+                        item.outerHTML = renderPreset(saved);
+                    }, defaultPresetWeights);
                     return;
                 }
                 if (target.dataset.type === "copy") {
                     openFlashcardV2PresetEditor(undefined, (saved) => {
                         revisions.unshift(saved);
                         dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
-                            renderFlashcardV2Preset(saved));
-                    }, {...revisions[index].payload, name: ""});
+                            renderPreset(saved));
+                    }, defaultPresetWeights, {...revisions[index].payload, name: ""});
                     return;
                 }
-                if (target.dataset.type === "delete") {
+                if (target.dataset.type === "delete" && revisions[index].entityID !== defaultPresetID) {
                     confirmDialog({
                         title: window.siyuan.languages.deleteOpConfirm,
                         text: window.siyuan.languages.confirmDelete,
@@ -995,34 +1065,17 @@ export const openFlashcardV2Presets = () => {
                     });
                 }
             });
-        });
-    });
+        }).finally(() => { if (!opened) { release(); } });
+    }, {isCurrent, cancelled: release, failed: release});
 };
 
 const openFlashcardV2ReviewSetSession = (app: App, reviewSetID: string, name: string,
-    defaultMode: "normal" | "reinforcement", query?: IFlashcardQueryAST) => {
-    const dialog = new Dialog({
-        title: name,
-        width: isMobile() ? "92vw" : "480px",
-        content: `<div class="b3-dialog__content card__v2-form">
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionMode}</div>
-<select data-type="reviewMode" class="b3-select fn__block"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
-<div data-type="modeTip" class="ft__on-surface"></div>
-${flashcardV2ReviewOptionsHTML()}</div>
-<div class="b3-dialog__action">
-    <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
-    <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
-</div>`,
-    });
-    const mode = dialog.element.querySelector('[data-type="reviewMode"]') as HTMLSelectElement;
-    mode.value = defaultMode || "normal";
-    const getReviewOptions = bindFlashcardV2ReviewOptions(dialog.element, mode);
-    const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
-    buttons[0].addEventListener("click", () => dialog.destroy());
-    buttons[1].addEventListener("click", () => {
-        openFlashcardV2ReviewSession(app, reviewSetID, name, {...getReviewOptions(), query});
-        dialog.destroy();
-    });
+    defaultMode: "normal" | "reinforcement", query?: IFlashcardQueryAST,
+    scope?: {name: string; label: string; query: IFlashcardQueryAST},
+    custom = Boolean(scope)) => {
+    openFlashcardV2ReviewConfig(custom ? window.siyuan.languages.flashcardCustomReview : name, defaultMode, options =>
+        openFlashcardV2ReviewSession(app, reviewSetID, (options.query && scope?.name) || name,
+            {...options, query: options.query ?? query}), scope);
 };
 
 const flashcardV2SourceTypeLabels = () => {
@@ -1113,7 +1166,7 @@ export const confirmFlashcardSourceRemoval = async (sourceID: string, refresh: (
 
 const renderManagedCard = (result: IFlashcardSearchResult, reviewSetID = "",
     selectedCardIDs: ReadonlySet<string> = new Set(), flagDefinitions: IFlashcardFlagDefinition[] = [],
-    grouped = false, position = 0, tagNames: ReadonlyMap<string, string> = new Map()) => {
+    grouped = false, position = 0, tagNames: ReadonlyMap<string, string> = new Map(), openPendingSource = false) => {
     const type = flashcardV2SourceTypeLabels()[result.sourceType] || result.sourceType;
     const variant = result.card.variantKey === "forward" ? window.siyuan.languages.flashcardDirectionForward :
         result.card.variantKey === "reverse" ? window.siyuan.languages.flashcardDirectionReverse : "";
@@ -1141,6 +1194,8 @@ const renderManagedCard = (result: IFlashcardSearchResult, reviewSetID = "",
         statuses.push(generationLabels[result.card.generationStatus]);
     }
     const tags = (result.cardTagIDs || []).map(id => tagNames.get(id)).filter(Boolean);
+    const openSourceButton = openPendingSource && result.sourceBlockID ?
+        `<button type="button" data-type="openPendingSource" class="b3-button b3-button--outline b3-button--wrap"><svg aria-hidden="true"><use xlink:href="#iconOpen"></use></svg>${escapeHtml(window.siyuan.languages.flashcardOpenSourceInEditor)}</button>` : "";
     return `<li class="b3-list-item b3-list-item--narrow b3-list-item--hide-action card__v2-managed-card${result.card.editLater ? " card__v2-managed-card--edit-later" : ""}" data-id="${escapeAttr(result.card.id)}" data-flag="${result.card.flag}"${selectedCardIDs.has(result.card.id) ? " data-selected" : ""}>
 <span class="card__v2-managed-leading">
 <input data-type="selectCard" aria-label="${escapeAttr(grouped ? groupedTitle : title)}" type="checkbox"${selectedCardIDs.has(result.card.id) ? " checked" : ""}>
@@ -1152,9 +1207,9 @@ const renderManagedCard = (result: IFlashcardSearchResult, reviewSetID = "",
 <span data-card-back class="card__v2-managed-summary"></span>
 </span>
 ${result.card.editLater?.note ? `<span class="card__v2-edit-later-note ft__on-surface">${escapeHtml(result.card.editLater.note)}</span>` : ""}
-${result.card.editLater ? `<span class="card__v2-edit-later-tools">${result.sourceBlockID ? `<button data-type="editCard" class="b3-button b3-button--outline"><svg><use xlink:href="#iconEdit"></use></svg>${window.siyuan.languages.edit}</button>` : ""}<button data-type="editLater" class="b3-button b3-button--text">${window.siyuan.languages.flashcardEditLaterComplete}</button></span>` : ""}
+${result.card.editLater ? `<span class="card__v2-edit-later-tools">${result.sourceBlockID ? `<button data-type="editCard" class="b3-button b3-button--outline b3-button--wrap"><svg><use xlink:href="#iconEdit"></use></svg>${window.siyuan.languages.edit}</button>` : ""}${openSourceButton}<button data-type="editLater" class="b3-button b3-button--text b3-button--wrap">${window.siyuan.languages.flashcardEditLaterComplete}</button></span>` : ""}
 </span>
-<span class="card__v2-managed-details"><span data-card-kind data-management-cell="kind">${escapeHtml(grouped ? groupedTitle : kindLabel)}</span><span class="card__manage-row-status" data-management-cell="status" data-review-state="${escapeAttr(result.reviewState.state)}">${statuses.map(status => `<span class="card__v2-managed-badge">${escapeHtml(status)}</span>`).join("")}</span><span class="card__manage-compact-detail">${window.siyuan.languages.flashcardReviews} ${result.reviewState.reps}</span>${result.effectivePriority === "unset" ? "" : `<span class="card__manage-compact-detail">${escapeHtml(priorityLabel(result.effectivePriority))}</span>`}</span>
+<span class="card__v2-managed-details"><span data-card-kind data-management-cell="kind">${escapeHtml(grouped ? groupedTitle : kindLabel)}</span><span class="card__manage-row-status" data-management-cell="status" data-review-state="${escapeAttr(result.reviewState.state)}">${statuses.map(status => `<span class="card__v2-managed-badge">${escapeHtml(status)}</span>`).join("")}</span><span class="card__manage-compact-detail">${window.siyuan.languages.flashcardReviews} ${result.reviewState.reps}</span><span data-management-cell="priority">${result.effectivePriority === "unset" ? "—" : escapeHtml(priorityLabel(result.effectivePriority))}</span></span>
 ${managedCardMetrics(result.reviewState)}
 <span class="card__manage-row-tags" data-management-cell="tags" title="${escapeAttr(tags.join(" · "))}">${tags.length ? tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("") : "—"}</span>
 ${result.sourceType === "qa" ? `<span data-type="direction" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardDirectionSettings}"><svg><use xlink:href="#iconBoth"></use></svg></span>` : ""}
@@ -1178,9 +1233,10 @@ ${reviewSetID ? `<span data-type="exclude" class="fn__none b3-list-item__action 
 
 const renderManagedCards = (cards: IFlashcardSearchResult[], grouped: boolean, reviewSetID = "",
     selectedCardIDs: ReadonlySet<string> = new Set(), flagDefinitions: IFlashcardFlagDefinition[] = [],
-    tagNames: ReadonlyMap<string, string> = new Map()) => {
+    tagNames: ReadonlyMap<string, string> = new Map(), openPendingSource = false) => {
     if (!grouped) {
-        return cards.map((card) => renderManagedCard(card, reviewSetID, selectedCardIDs, flagDefinitions, false, 0, tagNames)).join("");
+        return cards.map((card) => renderManagedCard(card, reviewSetID, selectedCardIDs, flagDefinitions,
+            false, 0, tagNames, openPendingSource)).join("");
     }
     const sources = new Map<string, IFlashcardSearchResult[]>();
     cards.forEach((card) => {
@@ -1204,26 +1260,29 @@ ${editable && !deleted ? `<span data-type="editSource" class="b3-list-item__acti
 <span data-type="notebookPolicy" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardNotebookSettings}"><svg><use xlink:href="#iconFilesRoot"></use></svg></span>
 <span data-type="sourceLifecycle" class="fn__none b3-list-item__action${deleted ? "" : " b3-list-item__action--warning"} b3-tooltips b3-tooltips__w" aria-label="${deleted ? window.siyuan.languages.flashcardRestoreSource : window.siyuan.languages.flashcardRemoveSource}"><svg><use xlink:href="#icon${deleted ? "Undo" : "Trashcan"}"></use></svg></span>
 <button data-type="sourceMore" data-menu="true" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.more}"><svg><use xlink:href="#iconMore"></use></svg></button>
-</li>${sourceCards.map((card, index) => renderManagedCard(card, reviewSetID, selectedCardIDs, flagDefinitions, true, index, tagNames)).join("")}`;
+</li>${sourceCards.map((card, index) => renderManagedCard(card, reviewSetID, selectedCardIDs, flagDefinitions,
+            true, index, tagNames, openPendingSource)).join("")}`;
     }).join("");
 };
 
-const setFlashcardV2ReviewSetMembership = async (reviewSetID: string, cardIDs: string | string[],
-    mode: "include" | "exclude" | "automatic", callback: () => void,
+const setFlashcardV2ReviewSetMembership = async (reviewSetID: string, cardIDs: string[],
+    mode: "include" | "exclude" | "automatic",
     operation: {operationID: string, changedAt: number}) => {
     let saved = false;
     await fetchPost("/api/flashcard/setReviewSetMemberships", {
         ...operation,
         reviewSetID,
-        cardIDs: typeof cardIDs === "string" ? [cardIDs] : cardIDs,
+        cardIDs,
         mode,
-    }, () => { saved = true; callback(); });
+    }, () => { saved = true; });
     return saved;
 };
 
 const createFlashcardV2MembershipSubmission = () => {
     let operationFor = createFlashcardV2Operation();
     let pending = false;
+    let previous: string;
+    let completed = 0;
     return {
         get pending() { return pending; },
         submit: async (reviewSetID: string, cardIDs: string | string[],
@@ -1231,12 +1290,24 @@ const createFlashcardV2MembershipSubmission = () => {
             if (pending) { return false; }
             pending = true;
             const ids = [...new Set(typeof cardIDs === "string" ? [cardIDs] : cardIDs)].sort();
-            const operation = operationFor({reviewSetID, cardIDs: ids, mode});
+            const signature = JSON.stringify({reviewSetID, ids, mode});
+            if (signature !== previous) {
+                completed = 0;
+                previous = signature;
+            }
             try {
-                return await setFlashcardV2ReviewSetMembership(reviewSetID, ids, mode, () => {
+                while (completed < ids.length) {
+                    const batch = ids.slice(completed, completed + flashcardV2ManagementBatchSize);
+                    const operation = operationFor({reviewSetID, cardIDs: batch, mode});
+                    if (!await setFlashcardV2ReviewSetMembership(reviewSetID, batch, mode, operation)) {
+                        return false;
+                    }
+                    completed += batch.length;
                     operationFor = createFlashcardV2Operation();
-                    callback();
-                }, operation);
+                }
+                completed = 0;
+                callback();
+                return true;
             } finally {
                 pending = false;
             }
@@ -1549,14 +1620,31 @@ const flashcardTagPath = (tag: IFlashcardTag, tags: Map<string, IFlashcardTag>) 
     return names.join(" / ");
 };
 
-const renderFlashcardTagChoices = (tags: IFlashcardTag[], selected: Set<string>, mixed: Set<string> = new Set(), definitionsOnly = false) => {
+const renderFlashcardTagChoices = (tags: IFlashcardTag[], selected: Set<string>, mixed: Set<string> = new Set(),
+                                   definitionsOnly = false, search = "") => {
     const byID = new Map(tags.map((tag) => [tag.id, tag]));
-    return [...tags].sort((left, right) => flashcardTagPath(left, byID).localeCompare(flashcardTagPath(right, byID)))
-        .map((tag) => `<div class="b3-list-item b3-list-item--narrow card__v2-tag-choice" data-id="${escapeAttr(tag.id)}"${mixed.has(tag.id) ? " data-mixed=\"true\"" : ""}>
-<span class="b3-list-item__text">${escapeHtml(flashcardTagPath(tag, byID))}</span>
-${definitionsOnly ? "" : `<input class="b3-switch" type="checkbox" value="${escapeAttr(tag.id)}" aria-label="${escapeAttr(flashcardTagPath(tag, byID))}" aria-checked="${mixed.has(tag.id) ? "mixed" : selected.has(tag.id)}"${selected.has(tag.id) ? " checked" : ""}>`}
+    const query = search.trim().toLowerCase();
+    return tags.map((tag) => ({id: tag.id, path: flashcardTagPath(tag, byID)}))
+        .filter(({path}) => path.toLowerCase().includes(query))
+        .sort((left, right) => left.path.localeCompare(right.path))
+        .map(({id, path}) => `<div class="b3-list-item b3-list-item--narrow" data-id="${escapeAttr(id)}">
+${definitionsOnly ? `<span class="b3-list-item__text">${escapeHtml(path)}</span>` : `<label class="card__v2-checkbox b3-list-item__text">
+<input type="checkbox" value="${escapeAttr(id)}" aria-label="${escapeAttr(path)}" aria-checked="${mixed.has(id) ? "mixed" : selected.has(id)}"${selected.has(id) ? " checked" : ""}><span>${escapeHtml(path)}</span>
+</label>`}
 <button type="button" data-type="editTag" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.edit)}"><svg aria-hidden="true"><use xlink:href="#iconEdit"></use></svg></button>
-</div>`).join("");
+${definitionsOnly ? `<button type="button" data-type="deleteTag" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.delete)}" aria-description="${escapeAttr(path)}"><svg aria-hidden="true"><use xlink:href="#iconTrashcan"></use></svg></button>` : ""}
+</div>`).join("") || `<div class="b3-list--empty">${escapeHtml(window.siyuan.languages.emptyContent)}</div>`;
+};
+
+const renderFlashcardSelectedTags = (tags: IFlashcardTag[], selected: Set<string>) => {
+    const byID = new Map(tags.map((tag) => [tag.id, tag]));
+    return tags.filter((tag) => selected.has(tag.id))
+        .map((tag) => ({id: tag.id, path: flashcardTagPath(tag, byID)}))
+        .sort((left, right) => left.path.localeCompare(right.path))
+        .map(({id, path}) => `<span class="b3-chip b3-chip--middle">
+<span>${escapeHtml(path)}</span>
+<button type="button" class="block__icon block__icon--show" data-remove-tag="${escapeAttr(id)}" aria-label="${escapeAttr(window.siyuan.languages.remove)}" aria-description="${escapeAttr(path)}"><svg aria-hidden="true"><use xlink:href="#iconClose"></use></svg></button>
+</span>`).join("");
 };
 
 const flashcardTagDescendants = (tagID: string, tags: IFlashcardTag[]) => {
@@ -1653,12 +1741,73 @@ const renderFlashcardInheritedTags = (tags: IFlashcardTag[], inheritedTagIDs: re
         const tag = byID.get(id);
         return tag ? flashcardTagPath(tag, byID) : id;
     });
-    return `<div class="b3-label__text">${escapeHtml(window.siyuan.languages.flashcardDirectTagsTip)}</div>
-<div class="ft__breakword">${escapeHtml(window.siyuan.languages.flashcardInheritedTags)}: ${names.length ? names.map(escapeHtml).join("; ") : escapeHtml(window.siyuan.languages.empty)}</div>`;
+    const lang = window.siyuan.languages;
+    return `<div class="fn__flex">
+<span class="ft__breakword fn__flex-center">${escapeHtml(lang.flashcardInheritedTags)}: ${names.length ? names.map(escapeHtml).join("; ") : escapeHtml(lang.empty)}</span>
+<span class="fn__space--small"></span>
+<button type="button" data-inherited-tags-info class="block__icon block__icon--show block__icon--touch fn__flex-center ariaLabel" data-position="south"
+    data-tooltip-encoding="none" aria-label="${escapeAttr(lang.flashcardDirectTagsTip)}"${isMobile() ? ' aria-haspopup="dialog"' : ""}>
+    <svg aria-hidden="true"><use xlink:href="#iconInfo"></use></svg>
+</button></div>`;
+};
+
+const openFlashcardV2TagDeletion = (tagID: string, path: string, isCurrent: () => boolean,
+    onDeleted: () => void, release: () => void) => {
+    const lang = window.siyuan.languages;
+    let opened = false;
+    void fetchPost("/api/flashcard/previewTagDeletion", {tagID}, ({data}) => {
+        if (!isCurrent()) {
+            return;
+        }
+        const blockers = [
+            data.protected ? `<p>${escapeHtml(lang.flashcardDeleteTagProtected)}</p>` : "",
+            data.childCount ? `<p>${escapeHtml(lang.flashcardDeleteTagChildren)}</p>` : "",
+            data.reviewSets?.length ? `<p>${escapeHtml(lang.flashcardDeleteTagDecks)}</p><ul>${data.reviewSets
+                .map(deck => `<li>${escapeHtml(deck.name)}</li>`).join("")}</ul>` : "",
+        ].join("");
+        if (blockers) {
+            const dialog = new AdaptiveDialog({
+                title: escapeHtml(path),
+                width: "520px",
+                content: `<div class="b3-dialog__content ft__breakword">${blockers}</div>
+<div class="b3-dialog__action"><button type="button" class="b3-button b3-button--text">${escapeHtml(lang.close)}</button></div>`,
+                destroyCallback: release,
+            });
+            dialog.element.querySelector(".b3-dialog__action button").addEventListener("click", () => dialog.destroy());
+        } else {
+            const request = {tagID, token: data.token, operationID: genUUID(), deletedAt: Date.now()};
+            const impact = lang.flashcardDeleteTagImpact.replace("${cards}", String(data.cardCount))
+                .replace("${sources}", String(data.sourceCount));
+            confirmDialog({
+                title: escapeHtml(lang.deleteOpConfirm),
+                text: `<div><b>${escapeHtml(path)}</b></div><div>${escapeHtml(impact)}</div>`,
+                isDelete: true,
+                cancel: release,
+                confirm: async () => {
+                    if (!isCurrent()) {
+                        release();
+                        return true;
+                    }
+                    let removed = false;
+                    await fetchPost("/api/flashcard/deleteTag", request, () => {
+                        removed = true;
+                        release();
+                        onDeleted();
+                    }, undefined, undefined, undefined, 30000);
+                    return removed;
+                },
+            });
+        }
+        opened = true;
+    }).finally(() => {
+        if (!opened) {
+            release();
+        }
+    });
 };
 
 export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions", targetID: string | string[], selectedTagIDs: string[],
-    callback: () => void,
+    callback: (deletedTagIDs?: ReadonlySet<string>) => void,
     initialAssignments?: Readonly<Record<string, readonly string[]>>, inheritedTagIDs?: readonly string[],
     canOpen = () => true) => {
     fetchPost("/api/flashcard/listEntities", {
@@ -1678,10 +1827,12 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         const selected = new Set(initialSelection.selected);
         const mixed = new Set(initialSelection.mixed);
         const changes = new Map<string, boolean>();
+        const deletedTagIDs = new Set<string>();
         const tagSave = new FlashcardV2TagSave();
         let refreshOnClose = false;
         let closed = false;
         let createOperationFor = createFlashcardV2Operation();
+        const lang = window.siyuan.languages;
         const dialog = new Dialog({
             title: definitionsOnly ? window.siyuan.languages.flashcardTagSettings :
                 targetType === "source" ? window.siyuan.languages.flashcardSourceTags : window.siyuan.languages.flashcardCurrentCardTags,
@@ -1690,16 +1841,18 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
                 closed = true;
                 tagSave.close();
                 if (refreshOnClose) {
-                    callback();
+                    callback(deletedTagIDs.size ? deletedTagIDs : undefined);
                 }
             },
             width: isMobile() ? "92vw" : "520px",
             height: "70vh",
-            content: `<div class="b3-dialog__content card__v2-panel">
+            content: `<div class="b3-dialog__content card__v2-panel card__v2-panel--with-actions">
 ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashcardInheritedTags(tags, inheritedTagIDs)}</div>`}
+<input data-tag-search type="search" class="b3-text-field" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}">
+${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selected-tags">${renderFlashcardSelectedTags(tags, selected)}</div>`}
 <div data-tag-list class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly)}</div>
 <details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${window.siyuan.languages.newTag}</span></summary>
-<div class="card__v2-panel-toolbar"><input class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.newTag}">
+<div class="card__v2-panel-toolbar"><input data-tag-name class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.newTag}">
 <button data-type="createTag" class="b3-button b3-button--outline"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button></div>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardParentTag}</div><select data-type="createTagParent" class="b3-select fn__block">${flashcardTagParentOptions(tags)}</select></label>
 </details></div>
@@ -1710,6 +1863,10 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
         });
         const unavailable = () => closed || !dialog.element.isConnected ||
             dialog.element.getAttribute("aria-busy") === "true";
+        const searchInput = dialog.element.querySelector<HTMLInputElement>("[data-tag-search]");
+        const tagList = dialog.element.querySelector<HTMLElement>("[data-tag-list]");
+        const selectedTags = dialog.element.querySelector<HTMLElement>("[data-selected-tags]");
+        const inheritedTags = dialog.element.querySelector<HTMLElement>("[data-inherited-tags]");
         const beginAuxiliary = () => {
             if (unavailable()) {
                 return;
@@ -1732,23 +1889,74 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
                     input.setAttribute("aria-checked", isMixed ? "mixed" : input.checked.toString());
                 });
         };
+        const refreshChoices = () => {
+            tagList.innerHTML = renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly, searchInput.value);
+            applyMixedState();
+        };
+        const refreshSelectedTags = () => {
+            if (selectedTags) {
+                selectedTags.innerHTML = renderFlashcardSelectedTags(tags, selected);
+            }
+        };
+        const setTagSelection = (id: string, checked: boolean) => {
+            if (checked) {
+                selected.add(id);
+            } else {
+                selected.delete(id);
+            }
+            mixed.delete(id);
+            changes.set(id, checked);
+        };
         const refreshTags = () => {
             if (closed || !dialog.element.isConnected) {
                 return;
             }
-            dialog.element.querySelector("[data-tag-list]").innerHTML =
-                renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly);
-            if (inheritedTagIDs !== undefined) {
-                dialog.element.querySelector("[data-inherited-tags]").innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs);
+            refreshChoices();
+            refreshSelectedTags();
+            if (inheritedTags) {
+                inheritedTags.innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs);
             }
             const parent = dialog.element.querySelector('[data-type="createTagParent"]') as HTMLSelectElement;
             const parentID = parent.value;
             parent.innerHTML = flashcardTagParentOptions(tags);
             parent.value = tags.some((tag) => tag.id === parentID) ? parentID : "";
-            applyMixedState();
         };
         applyMixedState();
-        dialog.element.querySelector("[data-tag-list]").addEventListener("change", (event) => {
+        inheritedTags?.addEventListener("click", (event) => {
+            const button = (event.target as Element).closest<HTMLButtonElement>("[data-inherited-tags-info]");
+            if (!button || unavailable()) {
+                return;
+            }
+            if (!isMobile()) {
+                showTooltip(escapeHtml(lang.flashcardDirectTagsTip), button);
+                return;
+            }
+            const tip = new AdaptiveDialog({
+                title: escapeHtml(lang.flashcardInheritedTags),
+                content: `<div class="b3-dialog__content">${escapeHtml(lang.flashcardDirectTagsTip)}</div>
+<div class="b3-dialog__action"><button type="button" class="b3-button b3-button--text">${escapeHtml(lang.close)}</button></div>`,
+            });
+            tip.element.querySelector("button.b3-button--text").addEventListener("click", () => tip.destroy());
+        });
+        searchInput.addEventListener("input", () => {
+            if (!unavailable()) {
+                refreshChoices();
+            }
+        });
+        selectedTags?.addEventListener("click", (event) => {
+            const button = (event.target as Element).closest<HTMLButtonElement>("[data-remove-tag]");
+            if (!button || unavailable()) {
+                return;
+            }
+            const buttons = Array.from(selectedTags.querySelectorAll("[data-remove-tag]"));
+            const index = buttons.indexOf(button);
+            setTagSelection(button.dataset.removeTag, false);
+            refreshChoices();
+            refreshSelectedTags();
+            const remaining = selectedTags.querySelectorAll<HTMLButtonElement>("[data-remove-tag]");
+            (remaining[index] ?? remaining[index - 1] ?? searchInput).focus();
+        });
+        tagList.addEventListener("change", (event) => {
             if (unavailable()) {
                 return;
             }
@@ -1756,22 +1964,16 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
             if (input.type !== "checkbox") {
                 return;
             }
-            if (input.checked) {
-                selected.add(input.value);
-            } else {
-                selected.delete(input.value);
-            }
-            mixed.delete(input.value);
-            changes.set(input.value, input.checked);
+            setTagSelection(input.value, input.checked);
             input.indeterminate = false;
             input.setAttribute("aria-checked", input.checked.toString());
-            input.closest("[data-mixed]")?.removeAttribute("data-mixed");
+            refreshSelectedTags();
         });
-        dialog.element.querySelector("[data-tag-list]").addEventListener("click", (event) => {
+        tagList.addEventListener("click", (event) => {
             if (unavailable()) {
                 return;
             }
-            const target = (event.target as HTMLElement).closest('[data-type="editTag"]');
+            const target = (event.target as HTMLElement).closest<HTMLElement>('[data-type="editTag"], [data-type="deleteTag"]');
             const item = (event.target as HTMLElement).closest<HTMLElement>("[data-id]");
             if (!target || !item) {
                 return;
@@ -1782,6 +1984,22 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
             }
             const release = beginAuxiliary();
             if (!release) {
+                return;
+            }
+            if (target.dataset.type === "deleteTag" && definitionsOnly) {
+                const tagID = revisions[index].entityID;
+                const path = flashcardTagPath(revisions[index].payload, new Map(tags.map(tag => [tag.id, tag])));
+                openFlashcardV2TagDeletion(tagID, path,
+                    () => !closed && dialog.element.isConnected && canOpen() && !window.siyuan.config.readonly,
+                    () => {
+                        revisions.splice(index, 1);
+                        tags.splice(index, 1);
+                        deletedTagIDs.add(tagID);
+                        refreshTags();
+                        searchInput.focus();
+                        refreshOnClose = true;
+                        notifyFlashcardV2ReviewChange("flashcard-review-tags-changed");
+                    }, release);
                 return;
             }
             openFlashcardV2TagEditor(revisions[index], tags, (saved) => {
@@ -1797,7 +2015,7 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
             if (unavailable()) {
                 return;
             }
-            const input = dialog.element.querySelector("input.b3-text-field") as HTMLInputElement;
+            const input = dialog.element.querySelector<HTMLInputElement>("[data-tag-name]");
             const name = input.value.trim();
             if (!name) {
                 input.focus();
@@ -1828,9 +2046,7 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
                 revisions.push(revision);
                 tags.push(revision.payload);
                 if (!definitionsOnly) {
-                    selected.add(tagID);
-                    mixed.delete(tagID);
-                    changes.set(tagID, true);
+                    setTagSelection(tagID, true);
                 }
                 input.value = "";
             }, undefined, undefined, undefined, 30000).finally(() => {
@@ -1854,7 +2070,11 @@ ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashca
                 dialog.destroy();
                 return;
             }
-            const groups = buildFlashcardV2TagAssignmentGroups(targetIDs, assignments, Object.fromEntries(changes));
+            const groups = buildFlashcardV2TagAssignmentGroups(targetIDs, assignments, Object.fromEntries(changes)).flatMap(group =>
+                Array.from({length: Math.ceil(group.targetIDs.length / flashcardV2ManagementBatchSize)}, (_, index) => ({
+                    targetIDs: group.targetIDs.slice(index * flashcardV2ManagementBatchSize, (index + 1) * flashcardV2ManagementBatchSize),
+                    tagIDs: group.tagIDs,
+                })));
             void submitFlashcardV2Form(dialog.element, async () => {
                 const saved = await tagSave.run(groups, async (group, operation) => {
                     let completed = false;
@@ -2061,7 +2281,7 @@ ${flashcardTagFilterFields(options.tags, filters)}
             }
         }
         const next: IFlashcardManagementFilters = {blockIDs: filters.blockIDs, rootIDs: filters.rootIDs,
-            documentTree: filters.documentTree, leech: filters.leech, ...tagFilter.values()};
+            documentTree: filters.documentTree, leech: filters.leech, today: filters.today, ...tagFilter.values()};
         if (flag !== "") { next.flag = flag; }
         elements.forEach((element) => {
             const value = element.value.trim();
@@ -2075,6 +2295,7 @@ ${flashcardTagFilterFields(options.tags, filters)}
 };
 
 const flashcardV2ManagementPageSize = 60;
+const flashcardV2ManagementBatchSize = 200;
 
 const openFlashcardV2Conflicts = (callback: () => void) => {
     fetchPost("/api/flashcard/listConflicts", {limit: 1000}, (response) => {
@@ -2151,9 +2372,12 @@ ${summary.map(field => `<div class="fn__flex"><span class="ft__secondary">${esca
 
 interface IFlashcardManagementDialog {
     filterKey?: string;
+    allCardsTitle?: string;
     scope?: IFlashcardManagementFilters;
+    scopeSwitch?: IFlashcardManagementScopeSwitch;
+    reviewContext?: IFlashcardReviewManagementContext;
     view: FlashcardV2ManagementView;
-    sort?: {sortBy: TFlashcardManagementSort, sortDescending: boolean};
+    sort?: IFlashcardManagementSort;
     dialog?: Pick<Dialog, "element" | "destroy">;
     mount?: IFlashcardManagementMount;
     decks?: ReturnType<typeof loadFlashcardDeckOptions>;
@@ -2166,36 +2390,136 @@ interface IFlashcardManagementDialog {
     membershipSubmission?: ReturnType<typeof createFlashcardV2MembershipSubmission>;
     batchPending?: symbol;
     batchOperation?: ReturnType<typeof createFlashcardV2Operation>;
+    crossPageCards?: Map<string, IFlashcardSearchResult>;
     refreshBatch?: () => void;
+    pendingEdits?: boolean;
+    pendingSourceScroll?: IFlashcardManagementScroll;
 }
+
+interface IFlashcardManagementScopeSwitch {
+    label: string;
+    expanded: boolean;
+    narrow: IFlashcardQueryExpression;
+    wide: IFlashcardQueryExpression;
+    documentID?: string;
+}
+
+interface IFlashcardPendingEditsState {
+    filters: IFlashcardManagementFilters;
+    grouped: boolean;
+    sort: IFlashcardManagementDialog["sort"];
+    loadedPages: number;
+    scroll: IFlashcardManagementScroll;
+}
+
+let pendingEditsReturn: IFlashcardPendingEditsState & {reviewSetID: string};
 
 export interface IFlashcardManagementTabData {
     reviewSetID: string;
     name: string;
-    filterKey: string;
-    scope: IFlashcardManagementFilters;
+    filterKey?: string;
+    scope?: IFlashcardManagementFilters;
+    scopeSwitch?: IFlashcardManagementScopeSwitch;
+    reviewSessionID?: string;
     layout?: "table" | "gallery";
+    pendingEdits?: true | IFlashcardPendingEditsState;
 }
 
 interface IFlashcardManagementMount {
     element: HTMLElement;
     signal: AbortSignal;
     close: () => void;
+    setTitle?: (title: string) => void;
 }
 
-const openFlashcardManagement = (reviewSetID: string, name: string, filterKey: string,
-    scope: IFlashcardManagementFilters = {}, mount?: IFlashcardManagementMount, layout?: "table" | "gallery") => {
-    if (mount?.signal.aborted) { return; }
-    const filters = window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.managementFilters?.[filterKey];
+export interface IFlashcardReviewManagementContext {
+    sessionID: string;
+    cardID: string;
+    sourceID: string;
+    blockID?: string;
+    queueCardIDs: string[];
+    queue: boolean;
+    queueOrder?: boolean;
+    hideAnswers: boolean;
+}
+
+const reviewManagementTabs = new Map<string, (context: IFlashcardReviewManagementContext) => void>();
+const reviewManagementContexts = new Map<string, IFlashcardReviewManagementContext>();
+
+export const bindFlashcardReviewManagementTab = (sessionID: string, mount: IFlashcardManagementMount) => {
+    let controller: AbortController;
+    const update = (context: IFlashcardReviewManagementContext) => {
+        controller?.abort();
+        controller = new AbortController();
+        openFlashcardReviewManagement(context, {...mount, signal: controller.signal});
+    };
+    reviewManagementTabs.set(sessionID, update);
+    mount.signal.addEventListener("abort", () => {
+        controller?.abort();
+        reviewManagementTabs.delete(sessionID);
+        reviewManagementContexts.delete(sessionID);
+    }, {once: true});
+    const initial = reviewManagementContexts.get(sessionID);
+    if (initial) { update(initial); }
+    else { mount.close(); }
+};
+
+export const openFlashcardReviewManagementTab = async (context: IFlashcardReviewManagementContext) => {
+    /// #if !MOBILE
+    const {openFile} = await import("../editor/util");
+    reviewManagementContexts.set(context.sessionID, context);
+    const update = reviewManagementTabs.get(context.sessionID);
+    const tab = await openFile({app: window.siyuan.ws.app, removeCurrentTab: false, custom: {
+        id: "siyuan-card-management", icon: "iconRiffCard", title: window.siyuan.languages.flashcardManageCards,
+        data: {reviewSessionID: context.sessionID},
+    }});
+    if (tab) { update?.(context); }
+    return !!tab;
+    /// #endif
+    return false;
+};
+
+export const openFlashcardReviewManagement = (context: IFlashcardReviewManagementContext,
+    mount?: IFlashcardManagementMount) => {
+    const narrow: IFlashcardQueryExpression = {operator: "predicate", field: "cardID", comparator: "equal", value: context.cardID};
+    const source: IFlashcardQueryExpression = {operator: "predicate", field: "sourceID", comparator: "equal", value: context.sourceID};
+    const wide: IFlashcardQueryExpression = context.blockID ? {operator: "or", children: [
+        source, {operator: "predicate", field: "primaryBlockID", comparator: "equal", value: context.blockID},
+    ]} : source;
+    const scope: IFlashcardManagementFilters = {context: context.queue ? {
+        operator: "predicate", field: "cardID", comparator: "in", value: context.queueCardIDs,
+    } : narrow};
     const view = new FlashcardV2ManagementView();
     mount?.signal.addEventListener("abort", () => view.close(), {once: true});
-    openFlashcardV2ReviewSetCards(reviewSetID, name, 0, {...filters, ...scope}, undefined, undefined,
-        {view, filterKey, scope, mount, layout: layout ?? (window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.managementLayout === "gallery" ?
-            "gallery" : "table")});
+    openFlashcardV2ReviewSetCards("", window.siyuan.languages.flashcardManageCards, 0, scope, undefined, false, {
+        view, scope, mount, reviewContext: context, showAnswer: context.hideAnswers ? false : undefined,
+        scopeSwitch: context.queue ? undefined : {label: "flashcardIncludeRelatedCards", expanded: false, narrow, wide},
+    }, false);
+};
+
+const openFlashcardManagement = (reviewSetID: string, name: string, filterKey: string,
+    scope: IFlashcardManagementFilters = {}, mount?: IFlashcardManagementMount, layout?: "table" | "gallery",
+    scopeSwitch?: IFlashcardManagementScopeSwitch) => {
+    if (mount?.signal.aborted) { return; }
+    const settings = window.siyuan.storage[Constants.LOCAL_FLASHCARD];
+    const filters = settings?.managementFilters?.[filterKey];
+    const view = new FlashcardV2ManagementView();
+    mount?.signal.addEventListener("abort", () => view.close(), {once: true});
+    openFlashcardV2ReviewSetCards(reviewSetID, name, 0, {...filters, ...scope}, undefined, undefined, {
+        view, filterKey, scope, scopeSwitch, mount, layout: layout ?? (settings?.managementLayout === "gallery" ? "gallery" : "table"),
+        sort: normalizeFlashcardManagementSort(settings?.managementSort),
+    });
 };
 
 export const mountFlashcardManagement = (data: IFlashcardManagementTabData, mount: IFlashcardManagementMount) => {
-    ensureFlashcardV2(() => openFlashcardManagement(data.reviewSetID, data.name, data.filterKey, data.scope, mount, data.layout));
+    ensureFlashcardV2(() => {
+        if (data.pendingEdits) {
+            openFlashcardPendingEditsView(data.reviewSetID, data.name, mount,
+                data.pendingEdits === true ? undefined : data.pendingEdits, data.layout);
+        } else {
+            openFlashcardManagement(data.reviewSetID, data.name, data.filterKey, data.scope, mount, data.layout, data.scopeSwitch);
+        }
+    });
 };
 
 const openFlashcardManagementTab = async (data: IFlashcardManagementTabData) => {
@@ -2229,6 +2553,7 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
     filters: IFlashcardManagementFilters = {}, managementOptions?: IFlashcardManagementOptions,
     grouped = window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.groupBySource === true,
     owner: IFlashcardManagementDialog = {view: new FlashcardV2ManagementView()}, preserve = true) => {
+    owner.allCardsTitle ??= reviewSetID ? window.siyuan.languages.flashcardManageCards : name;
     const isCurrent = owner.view.request(() =>
         openFlashcardV2ReviewSetCards(reviewSetID, name, offset, filters, undefined, grouped, owner, preserve));
     if (!managementOptions) {
@@ -2268,33 +2593,48 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
     }
     const now = Date.now();
     const lang = window.siyuan.languages;
-    const managementQuery = flashcardManagementQuery(filters);
-    const listQuery = flashcardManagementQuery(filters, true);
+    const managementQuery = flashcardManagementQuery(filters, false, now);
+    const orderedCardIDs = owner.reviewContext?.queueOrder ? owner.reviewContext.queueCardIDs : undefined;
+    const listQuery = flashcardManagementQuery(orderedCardIDs ? {...filters, context: undefined} : filters, true, now);
     const sort = grouped ? undefined : owner.sort;
-    const filterCount = flashcardManagementFilterCount(Object.fromEntries(Object.entries(filters)
-        .filter(([key]) => !(key in (owner.scope || {})))));
-    const policyScope = filters.rootIDs?.length === 1 ?
+    const policyScope = owner.scopeSwitch?.documentID ? {type: "document" as const, id: owner.scopeSwitch.documentID} :
+        filters.rootIDs?.length === 1 ?
         {type: "document" as const, id: filters.rootIDs[0]} : filters.notebookID ?
             {type: "notebook" as const, id: filters.notebookID} : undefined;
 
-    const queryPage = async (pageOffset: number, signal?: AbortSignal) => {
-        const options = {now, includeInactive: true, includeSuspended: true, includeBuried: true,
-            includePaused: true, includeConflicts: true};
-        const pageOptions = {...options, groupBySource: grouped, ...sort,
-            limit: flashcardV2ManagementPageSize + 1, offset: pageOffset};
+    const options = {now, includeInactive: true, includeSuspended: true, includeBuried: true,
+        includePaused: true, includeConflicts: true, orderedCardIDs};
+    const queryPage = async (pageOffset: number, signal?: AbortSignal, allCards = false) => {
+        const pageGrouped = grouped && !allCards;
+        const pageSize = allCards ? flashcardV2ManagementBatchSize : flashcardV2ManagementPageSize;
+        const pageOptions = {...options, groupBySource: pageGrouped, ...(allCards ? {} : sort),
+            limit: pageSize + 1, offset: pageOffset};
         let total: number;
+        let sourceTotal: number;
         let cards: IFlashcardSearchResult[];
         if (reviewSetID === "") {
-            const response = await fetchSyncPost("/api/flashcard/queryCards", {query: listQuery, options: pageOptions},
+            const response = await fetchSyncPost("/api/flashcard/queryCards", {query: listQuery,
+                options: {...pageOptions, includeTotal: pageOffset === 0}},
                 undefined, true, signal);
             if (response.code !== 0) { return; }
             cards = response.data.cards as IFlashcardSearchResult[];
+            total = response.data.total;
         } else {
             const response = await fetchSyncPost("/api/flashcard/previewReviewSet", {
                 reviewSetID, query: listQuery, options: {...pageOptions, returnCards: true},
             }, undefined, true, signal);
             if (response.code !== 0) { return; }
-            total = response.data.total;
+            if (pageGrouped) {
+                sourceTotal = response.data.total;
+                if (pageOffset === 0) {
+                    const count = await fetchSyncPost("/api/flashcard/previewReviewSet", {
+                        reviewSetID, query: listQuery, options: {...options, limit: 1},
+                    }, undefined, true, signal);
+                    if (count.code === 0) { total = count.data.total; }
+                }
+            } else {
+                total = response.data.total;
+            }
             const resolved = response.data.cards as IFlashcardSearchResult[] | undefined;
             const missingSources = resolved?.filter(card => !card.sourceBlockID);
             const detailIDs = missingSources ? [...new Map(missingSources.map(card =>
@@ -2326,18 +2666,20 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             }
         }
 
-        const sourceIDs = grouped ? [...new Set(cards.map(card => card.card.sourceID))] : [];
-        const available = grouped ? sourceIDs.length : cards.length;
-        const count = Math.min(available, flashcardV2ManagementPageSize);
+        const sourceIDs = pageGrouped ? [...new Set(cards.map(card => card.card.sourceID))] : [];
+        const available = pageGrouped ? sourceIDs.length : cards.length;
+        const count = Math.min(available, pageSize);
         if (available > count) {
-            if (grouped) {
+            if (pageGrouped) {
                 const visibleSources = new Set(sourceIDs.slice(0, count));
                 cards = cards.filter(card => visibleSources.has(card.card.sourceID));
             } else {
                 cards = cards.slice(0, count);
             }
         }
-        return {cards, total: grouped ? undefined : total, nextOffset: count && (total === undefined ? available > count : pageOffset + count < total) ?
+        const pageTotal = pageGrouped ? sourceTotal : total;
+        return {cards, total,
+            nextOffset: count && (reviewSetID && pageTotal !== undefined ? pageOffset + count < pageTotal : available > count) ?
             pageOffset + count : undefined};
     };
 
@@ -2346,20 +2688,50 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             if (owner.dialog) {
                 owner.view.capture(owner.dialog.element, preserve);
             }
-            owner.view.reconcile(cards.map(card => card.card.id));
+            if (!preserve) { owner.crossPageCards = undefined; }
+            owner.view.reconcile([...cards.map(card => card.card.id), ...owner.crossPageCards?.keys() || []]);
             const selectedCardIDs = owner.view.selected;
+            const openPendingSource = owner.pendingEdits && !isMobile();
             const flagDefinitions = managementOptions.flagDefinitions.map((revision) => revision.payload);
             const selection = filters.tagIDs || (filters.tagID ? [filters.tagID] : []);
+            const selectedTagNames = selection.map(id => managementOptions.tags.find(tag => tag.id === id)?.name || id).join(" · ");
+            const sourceTypeLabels = flashcardV2SourceTypeLabels();
+            const generationLabels: Record<string, string> = {all: lang.all, active: lang.enable,
+                disabledByTemplate: lang.flashcardDisabledCards, orphaned: lang.flashcardOrphanedCards,
+                deleted: lang.flashcardDeletedCards};
             const filterChips = [
                 ["content", filters.content],
                 ["flag", filters.flag && flashcardV2FlagLabel(Number(filters.flag), flagDefinitions)],
-                ["tag", selection.map(id => managementOptions.tags.find(tag => tag.id === id)?.name).filter(Boolean).join(" · ")],
-                ["reviewState", filters.reviewState && reviewStateLabel(filters.reviewState)],
-                ["suspended", filters.suspended === "true" && lang.flashcardSuspendedCards],
-                ["buried", filters.buried === "true" && lang.flashcardBuriedCards],
+                ["tagID,tagIDs,tagMatch,tagScope", selectedTagNames && filters.tagMatch === "none" ?
+                    `${lang.filterMatchNone} · ${selectedTagNames}` : selectedTagNames],
+                ["reviewState", filters.reviewState && managementReviewStateLabel(filters.reviewState)],
+                ["suspended", filters.suspended && (filters.suspended === "true" ? lang.flashcardSuspendedCards : lang.flashcardUnsuspendedCards)],
+                ["buried", filters.buried && (filters.buried === "true" ? lang.flashcardBuriedCards : lang.flashcardUnburiedCards)],
                 ["leech", filters.leech === "true" && lang.flashcardLeeches],
-                ["editLater", filters.editLater === "true" && lang.flashcardPendingEdits],
-            ].filter(([key, label]) => label && !(String(key) in (owner.scope || {})));
+                ["editLater", filters.editLater && (filters.editLater === "true" ? lang.flashcardPendingEdits :
+                    `${lang.flashcardPendingEdits} · ${lang.disable}`)],
+                ["notebookID", filters.notebookID && (window.siyuan.notebooks.find(book => book.id === filters.notebookID)?.name || filters.notebookID)],
+                ["path", filters.path],
+                ["sourceType", filters.sourceType && (sourceTypeLabels[filters.sourceType] || filters.sourceType)],
+                ["templateID", filters.templateID && (managementOptions.templates.find(item => item.id === filters.templateID)?.name || filters.templateID)],
+                ["presetID", filters.presetID && (managementOptions.presets.find(item => item.id === filters.presetID)?.name || filters.presetID)],
+                ["priority", filters.priority && priorityLabel(filters.priority)],
+                ["generationStatus", filters.generationStatus && `${lang.flashcardGenerationStatus} · ${generationLabels[filters.generationStatus] || filters.generationStatus}`],
+                ["today", filters.today && (filters.today === "due" ? lang.flashcardDueToday : lang.flashcardStatisticsTodayReviewed)],
+            ].filter(([key, label]) => label && !key.split(",").some(field => field in (owner.scope || {})));
+            for (const [field, label] of [
+                ["due", lang.flashcardDueCard], ["reps", lang.flashcardReviews], ["lapses", lang.flashcardLapses],
+                ["stability", lang.flashcardStability], ["difficulty", lang.flashcardDifficulty],
+                ["retrievability", lang.flashcardRetrievability],
+            ] as const) {
+                const from = filters[`${field}From`];
+                const to = filters[`${field}To`];
+                if (!from && !to) { continue; }
+                const format = (value: string) => field === "due" ? new Date(value).toLocaleString() : value;
+                filterChips.push([`${field}From,${field}To`, `${label} ${from && to ?
+                    format(from) + " – " + format(to) : from ? "≥ " + format(from) : "≤ " + format(to)}`]);
+            }
+            const filterCount = filterChips.length;
             const storedLayout = window.siyuan.storage[Constants.LOCAL_FLASHCARD];
             const columns = normalizeFlashcardManagementColumns(storedLayout?.managementColumns);
             const tagNames = new Map(managementOptions.tags.map(tag => [tag.id, tag.name]));
@@ -2390,7 +2762,9 @@ ${policyScope ? `<button data-type="scopePolicy" data-compact-tool class="b3-but
 ${escapeHtml(lang.more)}<svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg></button>
 </div>
 <div class="card__manage-toolbar-secondary">
+${owner.scopeSwitch ? `<label class="card__v2-checkbox"><input type="checkbox" data-type="managementScope"${owner.scopeSwitch.expanded ? " checked" : ""}><span>${escapeHtml(lang[owner.scopeSwitch.label])}</span></label>` : ""}
 <button data-type="batchMenu" class="b3-button b3-button--outline fn__none" aria-haspopup="menu" disabled>${escapeHtml(lang.manage)}</button>
+<button type="button" data-type="selectMatching" class="b3-button b3-button--text fn__none">${escapeHtml(lang.flashcardSelectMatching)}</button>
 <label class="card__manage-search${filters.content ? " card__manage-search--active" : ""}">
 <svg aria-hidden="true"><use xlink:href="#iconSearch"></use></svg>
 <input data-type="managementSearch" class="b3-text-field" type="search" value="${escapeAttr(filters.content || "")}"
@@ -2401,10 +2775,11 @@ ${(["table", "gallery"] as const).map(layout => `<button data-type="managementLa
 <svg aria-hidden="true"><use xlink:href="#icon${layout === "table" ? "Table" : "Gallery"}"></use></svg></button>`).join("")}</div>
 <div class="card__manage-sort">
 <button data-type="managementSort" data-menu="true" type="button" class="b3-button b3-button--outline" aria-haspopup="menu" aria-label="${escapeAttr(lang.sort)}"${grouped ? " disabled" : ""}>
-${escapeHtml(sort ? lang[flashcardManagementSortColumns.find(column => column.key === sort.sortBy).label] : lang.sort)}
+${escapeHtml(sort ? lang[flashcardManagementSortOptions.find(option => option.key === sort.sortBy).label] :
+    orderedCardIDs && !grouped ? lang.flashcardQueueOrder : lang.sort)}
 <svg aria-hidden="true"><use xlink:href="#iconDown"></use></svg></button>
 </div>
-<button data-type="managementAnswers" type="button" class="b3-button${owner.showAnswer ? "" : " b3-button--outline"} b3-button--focus-visible" aria-pressed="${owner.showAnswer}"
+<button data-type="managementAnswers" type="button" class="b3-button${owner.showAnswer ? "" : " b3-button--outline"}" aria-pressed="${owner.showAnswer}"
  title="${escapeAttr(lang.flashcardManagementShowAnswerTip)}">${escapeHtml(lang.flashcardManagementShowAnswer)}</button>
 <button data-type="managementRefresh" type="button" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(lang.refresh)}">
 <svg aria-hidden="true"><use xlink:href="#iconRefresh"></use></svg></button>
@@ -2419,7 +2794,7 @@ ${escapeHtml(String(label))}<svg aria-label="${escapeAttr(lang.remove)}"><use xl
 ${filters.buried === "true" ? `<div class="b3-label__text">${window.siyuan.languages.flashcardBuriedCardsTip}</div>` : ""}
 <div class="card__manage-workspace">
 <aside class="card__manage-sidebar">
-${section("decks", lang.flashcardReviewSet, `<div class="card__manage-decks" data-management-decks role="group" aria-label="${escapeAttr(lang.flashcardReviewSet)}"></div>`)}
+${section("decks", lang.flashcardReviewSet, `<div class="card__manage-decks" data-management-decks role="group" aria-label="${escapeAttr(lang.flashcardReviewSet)}"></div>`, {type: "deckSettings", label: lang.flashcardManageDecks})}
 ${section("status", lang.cardStatus, `<div class="card__manage-statuses">${managementStateShortcuts(filters)}</div>`)}
 ${section("flags", lang.flashcardFlag, `<div class="card__manage-flags">${Array.from({length: 8}, (_, flag) => {
         const label = flashcardV2FlagLabel(flag, flagDefinitions);
@@ -2431,19 +2806,21 @@ ${section("tags", lang.tag, managementOptions.tags.length ? renderFlashcardManag
 <div class="card__v2-management-content">
 <div class="card__manage-results">
 <ul class="b3-list b3-list--background fn__flex-1 card__v2-management-list${cards.length ? " b3-list--with-header" : ""}" tabindex="-1">
-${cards.length ? `<li class="card__manage-select-compact"><label class="card__v2-checkbox"><input data-type="selectPage" type="checkbox"><span>${escapeHtml(lang.selectAll)}</span></label></li>` : ""}${cards.length === 0 ? `<li class="b3-list-item card__empty">${filters.editLater === "true" ? window.siyuan.languages.flashcardEditLaterEmpty : window.siyuan.languages.emptyContent}${filterCount ? `<button type="button" data-type="managementClearFilters" class="b3-button b3-button--text">${escapeHtml(lang.removeFilters)}</button>` : ""}</li>` : managedCardHeader(grouped, sort, columns) + renderManagedCards(cards, grouped, reviewSetID, selectedCardIDs, flagDefinitions, tagNames)}
+${cards.length ? `<li class="card__manage-select-compact"><label class="card__v2-checkbox"><input data-type="selectPage" type="checkbox"><span>${escapeHtml(lang.selectAll)}</span></label></li>` : ""}${cards.length === 0 ? `<li class="b3-list-item card__empty">${filters.editLater === "true" ? window.siyuan.languages.flashcardEditLaterEmpty : window.siyuan.languages.emptyContent}${filterCount ? `<button type="button" data-type="managementClearFilters" class="b3-button b3-button--text">${escapeHtml(lang.removeFilters)}</button>` : ""}</li>` : managedCardHeader(grouped, sort, columns) + renderManagedCards(cards, grouped, reviewSetID, selectedCardIDs, flagDefinitions, tagNames, openPendingSource)}
 <li class="card__manage-page-end"${nextOffset === undefined ? " hidden" : ""}><button type="button" data-type="managementLoadMore" class="b3-button b3-button--text">
 ${escapeHtml(lang.more)}</button></li></ul>
 <span class="ft__on-surface card__manage-count" data-management-count>${escapeHtml(shown())}</span></div>
 <aside data-card-source-preview class="card__v2-management-source-preview fn__none" aria-label="${escapeAttr(window.siyuan.languages.flashcardSourcePreview)}">
 <div class="card__manage-drawer-header"><span>${window.siyuan.languages.flashcardSourcePreview}</span>
 <button type="button" data-type="closeSourcePreview" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.close)}"><svg aria-hidden="true"><use xlink:href="#iconClose"></use></svg></button></div>
+<div class="card__manage-drawer-scroll">
 <div data-card-source-preview-details class="card__manage-drawer-details"></div>
-<div data-card-source-preview-body class="protyle-wysiwyg" data-readonly="true" contenteditable="false"></div>
+<div data-card-source-preview-body class="protyle-wysiwyg" data-readonly="true" contenteditable="false"></div></div>
 <div class="card__manage-drawer-actions">
 <button type="button" data-type="drawerOriginal" class="b3-button b3-button--outline">${escapeHtml(lang.openBy)}</button>
 <button type="button" data-type="drawerSuspend" class="b3-button b3-button--outline"></button>
 <button type="button" data-type="drawerDue" class="b3-button b3-button--outline">${escapeHtml(lang.setDueTime)}</button>
+<button type="button" data-type="drawerMore" class="b3-button b3-button--outline ariaLabel" aria-label="${escapeAttr(lang.more)}" aria-haspopup="menu"><svg aria-hidden="true"><use xlink:href="#iconMore"></use></svg></button>
 </div></aside></div></div></div>`;
             if (owner.dialog) {
                 owner.dialog.element.querySelector(".card__v2-management").outerHTML = content;
@@ -2451,11 +2828,11 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 owner.mount.element.innerHTML = content;
                 owner.dialog = {element: owner.mount.element, destroy: owner.mount.close};
             } else {
-                owner.dialog = new AdaptiveDialog({title: escapeHtml(name), width: "min(1180px, 96vw)", height: "min(880px, 90vh)",
+                owner.dialog = new AdaptiveDialog({title: escapeHtml(name), width: "min(1320px, 96vw)", height: "min(960px, 94vh)",
                     containerClassName: "card__dashboard-dialog", mobileSheet: {initiallyExpanded: true},
                     content, beforeClose: () => { owner.view.close(); return true; },
                     destroyCallback: () => owner.view.close()});
-                if (owner.filterKey && !isMobile()) {
+                if ((owner.filterKey || owner.pendingEdits) && !isMobile()) {
                     const header = owner.dialog.element.querySelector(".b3-dialog__header");
                     header.classList.add("card__manage-dialog-title");
                     header.insertAdjacentHTML("afterend", `<button type="button" data-type="managementTab" class="block__icon block__icon--show ariaLabel card__manage-open-tab" aria-label="${escapeAttr(lang.openInNewTab)}">
@@ -2463,8 +2840,54 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 }
             }
             const dialog = owner.dialog;
+            if (owner.mount) {
+                owner.mount.setTitle?.(name);
+            } else {
+                dialog.element.querySelector(".b3-dialog__header").textContent = name;
+            }
             const listenerOptions = owner.view.bind();
             const list = dialog.element.querySelector<HTMLElement>(".card__v2-management-list");
+            let openingPendingSource = false;
+            const capturePendingEdits = (cardID?: string): IFlashcardPendingEditsState => ({
+                filters, grouped, sort, loadedPages: owner.loadedPages, scroll: captureFlashcardManagementScroll(list, cardID),
+            });
+            const openPendingSourceInEditor = async (card: IFlashcardSearchResult | undefined) => {
+                if (!owner.pendingEdits || !card?.card.editLater || !card.sourceBlockID ||
+                    openingPendingSource || !isCurrent()) { return; }
+                openingPendingSource = true;
+                const resume = owner.mount ? undefined : capturePendingEdits(card.card.id);
+                if (owner.mount) {
+                    owner.pendingSourceScroll = captureFlashcardManagementScroll(list);
+                }
+                const app = window.siyuan.ws.app;
+                const action: TProtyleAction[] = [Constants.CB_GET_FOCUS, Constants.CB_GET_CONTEXT];
+                try {
+                    let opened: boolean;
+                    /// #if MOBILE
+                    const {openMobileFileById} = await import("../mobile/editor");
+                    opened = await openMobileFileById(app, card.sourceBlockID, action);
+                    /// #else
+                    const {openFileById} = await import("../editor/util");
+                    opened = Boolean(await openFileById({app, id: card.sourceBlockID, action,
+                        removeCurrentTab: false, forceCurrentWindow: true}));
+                    /// #endif
+                    if (!isCurrent() || dialog.element.dataset.dialogClosing === "true") { return; }
+                    if (!opened) {
+                        owner.pendingSourceScroll = undefined;
+                        showMessage(lang.flashcardLoadFailed);
+                    } else if (!owner.mount) {
+                        pendingEditsReturn = {reviewSetID, ...resume};
+                        owner.view.close();
+                        dialog.destroy();
+                    }
+                } catch (error) {
+                    owner.pendingSourceScroll = undefined;
+                    console.error("Opening the flashcard source failed", error);
+                    if (isCurrent()) { showMessage(lang.flashcardLoadFailed); }
+                } finally {
+                    openingPendingSource = false;
+                }
+            };
             const management = dialog.element.querySelector<HTMLElement>(".card__v2-management");
             const sidebarCounts = new Map<string, number>();
             const leechThresholds = new Map(managementOptions.presets.map(preset => [preset.id, preset.leechThreshold]));
@@ -2500,7 +2923,16 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 else if (!owner.collapsedSections.delete(key)) { owner.collapsedSections.add(key); }
                 updateSections();
             }, listenerOptions));
-            const sidebarObserver = new ResizeObserver(updateSections);
+            let listWasHidden = !list.clientHeight;
+            const sidebarObserver = new ResizeObserver(() => {
+                updateSections();
+                const hidden = !list.clientHeight;
+                if (listWasHidden && !hidden && owner.pendingSourceScroll) {
+                    owner.view.restoreScroll(list, owner.pendingSourceScroll);
+                    owner.pendingSourceScroll = undefined;
+                }
+                listWasHidden = hidden;
+            });
             sidebarObserver.observe(management);
             updateSections();
             listenerOptions.signal.addEventListener("abort", () => sidebarObserver.disconnect(), {once: true});
@@ -2510,6 +2942,11 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 const layout = {...window.siyuan.storage[Constants.LOCAL_FLASHCARD], ...settings};
                 window.siyuan.storage[Constants.LOCAL_FLASHCARD] = layout;
                 void setStorageVal(Constants.LOCAL_FLASHCARD, layout);
+            };
+            const changeSort = (nextSort?: IFlashcardManagementSort) => {
+                owner.sort = nextSort;
+                if (!owner.reviewContext) { saveLayout({managementSort: nextSort}); }
+                openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, grouped, owner, false);
             };
             bindFlashcardManagementColumns(list, columns,
                 () => saveLayout({managementColumns: columns.map(column => ({...column}))}), listenerOptions.signal);
@@ -2549,12 +2986,13 @@ ${escapeHtml(lang.more)}</button></li></ul>
                     renderDecks(decks);
                 }
             });
-            const changeFilters = (next: IFlashcardManagementFilters, deckID = reviewSetID) => {
+            const changeFilters = (next: IFlashcardManagementFilters, deckID = reviewSetID, title = name) => {
                 const scoped = {...next, ...owner.scope};
                 saveFlashcardManagementFilters(owner, scoped);
-                openFlashcardV2ReviewSetCards(deckID, name, 0, scoped, managementOptions, grouped, owner, false);
+                openFlashcardV2ReviewSetCards(deckID, title, 0, scoped, managementOptions, grouped, owner, false);
             };
             let searchTimer: ReturnType<typeof setTimeout>;
+            let deckSettingsPending = false;
             const stopSearchTimer = () => clearTimeout(searchTimer);
             const searchCards = () => {
                 stopSearchTimer();
@@ -2581,6 +3019,10 @@ ${escapeHtml(lang.more)}</button></li></ul>
             };
             list.querySelectorAll<HTMLElement>("[data-card-front]").forEach(updatePreviewLabel);
             const visibleCards = new Map(cards.map(card => [card.card.id, card]));
+            const currentID = owner.reviewContext?.cardID;
+            const current = currentID ? list.querySelector<HTMLElement>(`.card__v2-managed-card[data-id="${CSS.escape(currentID)}"]`) : undefined;
+            current?.setAttribute("data-review-current", "");
+            current?.setAttribute("aria-current", "true");
             const observer = new IntersectionObserver(entries => {
                 const visible = entries.flatMap(entry => {
                     if (!entry.isIntersecting) { return []; }
@@ -2631,19 +3073,28 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 drawerCard = card;
                 sourcePreview.classList.remove("fn__none");
                 management.dataset.details = "true";
-                sourcePreviewBody.textContent = window.siyuan.languages.loading;
+                sourcePreviewBody.textContent = owner.showAnswer ? lang.loading : "";
                 const state = card.reviewState;
                 const suspend = sourcePreview.querySelector<HTMLButtonElement>("[data-type=drawerSuspend]");
-                suspend.textContent = state.suspended ? lang.flashcardResumeReview : lang.flashcardSuspendUntilResumed;
+                suspend.textContent = state.suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend;
+                suspend.title = state.suspended ? "" : lang.flashcardReviewSuspendTip;
+                const presetName = managementOptions.presets.find(preset => preset.id === card.effectivePresetID)?.name || lang.default;
+                const preset = card.card.presetOverrideID ? lang.flashcardCardPresetOverride.replace("${name}", presetName) :
+                    lang.flashcardInheritedPreset.replace("${name}", presetName);
+                const sourceTags = (card.sourceTagIDs || []).map(id => tagNames.get(id) || id).join(" · ");
+                const directTags = (card.cardTagIDs || []).map(id => tagNames.get(id) || id).join(" · ");
                 sourceDetails.innerHTML = `<div class="card__manage-drawer-face"><strong>${escapeHtml(lang.flashcardManagementPrompt)}</strong>
-<p data-drawer-front>${escapeHtml(card.sourceTitle || "")}</p><strong>${escapeHtml(lang.flashcardManagementAnswer)}</strong>
-<p data-drawer-back>—</p><strong>${escapeHtml(lang.flashcardManagementParentBlock)}</strong><p data-drawer-parent>—</p></div>
+<p data-drawer-front>${escapeHtml(card.sourceTitle || "")}</p>${owner.showAnswer ? `<strong>${escapeHtml(lang.flashcardManagementAnswer)}</strong>
+<p data-drawer-back>—</p><strong>${escapeHtml(lang.flashcardManagementParentBlock)}</strong><p data-drawer-parent>—</p>` : ""}</div>
 <dl class="card__manage-drawer-metrics">${([
                     [lang.cardStatus, reviewStateLabel(state.state)],
                     [lang.flashcardDueCard, state.due > 0 ? new Date(state.due).toLocaleString() : "—"],
                     [lang.flashcardInterval, state.scheduledDays], [lang.flashcardReviews, state.reps],
                     [lang.flashcardDifficulty, state.difficulty], [lang.flashcardStability, state.stability],
                     [lang.flashcardLapses, state.lapses],
+                    [lang.flashcardPreset, preset],
+                    [lang.flashcardCurrentCardTags, directTags || "—"],
+                    [lang.flashcardInheritedTags, sourceTags || "—"],
                     [lang.flashcardReviewSet, deck.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.title || lang.all],
                 ] as [string, string | number][]).map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(
                     typeof value === "number" ? value.toLocaleString(undefined, {maximumFractionDigits: 2}) : value)}</dd></div>`).join("")}</dl>
@@ -2651,9 +3102,9 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
 <div data-drawer-history></div>`;
                 void loadFlashcardManagementText([card], listenerOptions.signal, (_, result) => {
                     if (request !== sourcePreviewRequest || listenerOptions.signal.aborted) { return; }
-                    if (result.parent) { sourceDetails.querySelector("[data-drawer-parent]").textContent = result.parent; }
+                    if (owner.showAnswer && result.parent) { sourceDetails.querySelector("[data-drawer-parent]").textContent = result.parent; }
                     if (result.front) { sourceDetails.querySelector("[data-drawer-front]").textContent = result.front; }
-                    if (result.back) { sourceDetails.querySelector("[data-drawer-back]").textContent = result.back; }
+                    if (owner.showAnswer && result.back) { sourceDetails.querySelector("[data-drawer-back]").textContent = result.back; }
                 }, true);
                 void fetchPost("/api/flashcard/getCardHistory", {cardID: card.card.id, limit: 6, offset: 0}, response => {
                     if (request !== sourcePreviewRequest || listenerOptions.signal.aborted) { return; }
@@ -2668,6 +3119,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         return `<li><span>${escapeHtml(label)}</span><time>${escapeHtml(new Date(event.occurredAt).toLocaleString())}</time></li>`;
                     }).join("")}</ul>`;
                 }, undefined, undefined, listenerOptions.signal);
+                if (!owner.showAnswer) { return; }
                 void fetchPost("/api/block/getBlockDOM", {id: card.sourceBlockID}, (response) => {
                     if (request !== sourcePreviewRequest || listenerOptions.signal.aborted) { return; }
                     sourcePreviewBody.innerHTML = window.DOMPurify.sanitize(response.data.dom || "", {
@@ -2712,8 +3164,14 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             const refreshSelection = () => {
                 const pageSelection = management.querySelectorAll<HTMLInputElement>('[data-type="selectPage"]');
                 const batchMenu = dialog.element.querySelector('[data-type="batchMenu"]') as HTMLButtonElement;
-                const selectedOnPage = selectedCardIDs.size;
+                const selectedOnPage = cards.filter(card => selectedCardIDs.has(card.card.id)).length;
+                const batchCount = selectedCardIDs.size;
                 const pending = isBatchPending();
+                const selectMatching = management.querySelector<HTMLButtonElement>('[data-type="selectMatching"]');
+                selectMatching.classList.toggle("fn__none", !owner.crossPageCards &&
+                    (nextOffset === undefined || selectedOnPage === 0 || selectedOnPage !== cards.length));
+                selectMatching.disabled = pending;
+                selectMatching.textContent = owner.crossPageCards ? lang.clear : lang.flashcardSelectMatching;
                 pageSelection.forEach(checkbox => {
                     checkbox.checked = cards.length > 0 && selectedOnPage === cards.length;
                     checkbox.indeterminate = selectedOnPage > 0 && selectedOnPage < cards.length;
@@ -2723,9 +3181,9 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     row.toggleAttribute("data-selected", selected);
                     row.querySelector<HTMLInputElement>('[data-type="selectCard"]').checked = selected;
                 });
-                batchMenu.textContent = `${lang.manage} (${selectedOnPage})`;
-                batchMenu.classList.toggle("fn__none", selectedOnPage === 0 && !pending);
-                batchMenu.disabled = pending || selectedOnPage === 0;
+                batchMenu.textContent = `${lang.manage} (${batchCount})`;
+                batchMenu.classList.toggle("fn__none", batchCount === 0 && !pending);
+                batchMenu.disabled = pending || batchCount === 0;
                 batchMenu.setAttribute("aria-busy", String(pending));
             };
             owner.refreshBatch = () => {
@@ -2735,18 +3193,72 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
             };
             const reloadPage = () => {
+                if (owner.reviewContext) {
+                    notifyFlashcardReviewManagementChange(owner.reviewContext.sessionID);
+                }
                 if (!dialog.element.isConnected) {
                     return;
                 }
                 owner.view.refresh();
             };
+            const selectMatching = async () => {
+                if (isBatchPending()) { return; }
+                if (owner.crossPageCards) {
+                    owner.crossPageCards = undefined;
+                    selectedCardIDs.clear();
+                    refreshSelection();
+                    return;
+                }
+                const token = Symbol();
+                owner.batchPending = token;
+                refreshSelection();
+                const matching = new Map<string, IFlashcardSearchResult>();
+                let expected: number;
+                try {
+                    for (let offset = 0; offset !== undefined;) {
+                        const page = await queryPage(offset, listenerOptions.signal, true);
+                        if (listenerOptions.signal.aborted || !isCurrent()) { return; }
+                        if (!page) { throw new Error(lang.flashcardLoadFailed); }
+                        expected ??= page.total;
+                        page.cards.forEach(card => matching.set(card.card.id, card));
+                        offset = page.nextOffset;
+                    }
+                    if (expected !== undefined && matching.size !== expected) {
+                        throw new Error(lang.flashcardLoadFailed);
+                    }
+                    owner.crossPageCards = matching;
+                    selectedCardIDs.clear();
+                    matching.forEach((card, id) => selectedCardIDs.add(id));
+                } catch (error) {
+                    if (!listenerOptions.signal.aborted) {
+                        console.error(error);
+                        showMessage(lang.flashcardLoadFailed);
+                    }
+                } finally {
+                    if (owner.batchPending === token) { owner.batchPending = undefined; }
+                    owner.refreshBatch?.();
+                }
+            };
+            const selectedManagementCards = () => [...selectedCardIDs].flatMap(id => {
+                const card = visibleCards.get(id) || owner.crossPageCards?.get(id);
+                return card ? [card] : [];
+            });
             const applyBatchAction = (batchAction: string, target: HTMLButtonElement) => {
                 if (isBatchPending() || listenerOptions.signal.aborted ||
                     !dialog.element.isConnected || dialog.element.dataset.dialogClosing === "true") { return; }
                 const [action, value] = batchAction.split(":");
-                const selectedCards = cards.filter((card) => selectedCardIDs.has(card.card.id));
+                const matching = selectedManagementCards();
+                const selectedCards = matching.filter(card => !card.hasUnresolvedConflict);
                 const selected = selectedCards.map((card) => card.card.id);
+                if (matching.length > selected.length) {
+                    showMessage(`${lang.selected} ${selected.length} · ${lang.flashcardSessionSkipped} ${matching.length - selected.length}
+                        <br>${escapeHtml(lang.flashcardConflictTip)}`);
+                }
                 if (selected.length === 0) {
+                    return;
+                }
+                if ((action === "reset" || action === "remove") && selected.length > 1000) {
+                    showMessage(`${lang.selected} ${selected.length.toLocaleString()} · ${lang.max} ${(1000).toLocaleString()}`);
                     return;
                 }
                 if (action === "tags") {
@@ -2757,7 +3269,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (action === "setDue") {
-                    openFlashcardV2Due(selected, Date.now(), reloadPage);
+                    openFlashcardV2Due(selected, Date.now(), reloadPage, flashcardV2ManagementBatchSize);
                     return;
                 }
                 if (action === "membership") {
@@ -2798,31 +3310,39 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         release();
                         return;
                     }
-                    const payload = {cardIDs: selected, action, ...request};
-                    owner.batchOperation ||= createFlashcardV2Operation();
-                    const operation = owner.batchOperation(payload);
                     let saved = false;
+                    let completed = 0;
                     let failureMessage = window.siyuan.languages.flashcardSaveFailed;
                     try {
-                        const response = await withFetchTimeout(signal => fetchSyncPost(
-                            "/api/flashcard/manageCards", {...payload, ...operation}, undefined, false, signal),
-                        undefined, 30000);
-                        saved = response.code === 0;
-                        if (saved) {
-                            owner.batchOperation = undefined;
-                            if (dialog.element.isConnected &&
-                                dialog.element.dataset.dialogClosing !== "true") {
-                                reloadPage();
+                        for (let start = 0; start < selected.length; start += flashcardV2ManagementBatchSize) {
+                            const cardIDs = selected.slice(start, start + flashcardV2ManagementBatchSize);
+                            const payload = {cardIDs, action, ...request};
+                            owner.batchOperation ||= createFlashcardV2Operation();
+                            const operation = owner.batchOperation(payload);
+                            const response = await withFetchTimeout(signal => fetchSyncPost(
+                                "/api/flashcard/manageCards", {...payload, ...operation}, undefined, false, signal),
+                            undefined, 30000);
+                            if (response.code !== 0) {
+                                failureMessage = response.msg || failureMessage;
+                                break;
                             }
-                        } else if (response.msg) {
-                            failureMessage = response.msg;
+                            completed += cardIDs.length;
+                            owner.batchOperation = undefined;
                         }
+                        saved = completed === selected.length;
                     } catch (error) {
                         console.error(error);
                     } finally {
+                        if (completed && (!saved || owner.crossPageCards)) {
+                            selected.slice(0, completed).forEach(id => selectedCardIDs.delete(id));
+                        }
+                        if (completed && dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true") {
+                            reloadPage();
+                        }
                         release();
                         if (!saved && dialog.element.isConnected &&
                             dialog.element.dataset.dialogClosing !== "true") {
+                            if (completed) { failureMessage = `${completed}/${selected.length} · ${failureMessage}`; }
                             showMessage(escapeHtml(failureMessage), 6000, "error");
                         }
                     }
@@ -2849,35 +3369,38 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             };
             const openBatchMenu = (target: HTMLButtonElement, position?: {x: number, y: number}) => {
                 const lang = window.siyuan.languages;
-                const option = (value: string, label: string): IMenu => ({
-                    label, click: () => applyBatchAction(value, target),
+                const option = (value: string, label: string, icon?: string, description?: string): IMenu => ({
+                    label, icon, click: () => applyBatchAction(value, target),
+                    bind: description ? (element) => { element.title = description; } : undefined,
                 });
                 toggleMenu({target, toggle: position ? false : undefined, build: (_menu, session) => {
                     const menu = new Menu();
                     menu.element.classList.add("b3-menu--compact-icons");
-                    menu.addItem(option("tags", lang.tag));
-                    menu.addItem(option("editLater", lang.flashcardEditLater));
-                    menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet));
-                    menu.addItem({label: lang.flashcardReviewState, submenu: [
-                        option("suspend", lang.flashcardSuspendUntilResumed), option("resume", lang.flashcardResumeReview),
-                        option("bury", lang.flashcardBury), option("unbury", lang.flashcardUnbury),
+                    menu.addItem(option("tags", lang.tag, "iconTag"));
+                    menu.addItem(option("editLater", lang.flashcardEditLater, "iconClock"));
+                    menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet, reviewSetID ? "iconClose" : "iconDatabase"));
+                    menu.addItem({label: lang.flashcardReviewState, icon: "iconPause", submenu: [
+                        option("suspend", lang.flashcardReviewSuspend, "iconPause", lang.flashcardSuspendUntilResumed),
+                        option("resume", lang.flashcardResumeReview, "iconPlay"),
+                        option("bury", lang.flashcardBury, "iconClock"), option("unbury", lang.flashcardUnbury, "iconClock"),
                     ]});
-                    menu.addItem({label: lang.setDueTime, submenu: [
-                        option("setDue", lang.setDueTime), option("reset", lang.reset),
+                    menu.addItem({label: lang.setDueTime, icon: "iconCalendar", submenu: [
+                        option("setDue", lang.setDueTime, "iconCalendar"), option("reset", lang.reset, "iconUndo"),
                     ]});
-                    menu.addItem({label: lang.flashcardFlag, submenu: Array.from({length: 8}, (_, flag) =>
-                        option("setFlag:" + flag, flashcardV2FlagLabel(flag, flagDefinitions)))});
-                    menu.addItem({label: lang.flashcardPreset, submenu: [option("setPreset:", lang.default),
+                    menu.addItem({label: lang.flashcardFlag, icon: "iconFlag", submenu:
+                        flashcardV2FlagMenuItems(-1, flagDefinitions, flag => applyBatchAction("setFlag:" + flag, target))});
+                    menu.addItem({label: lang.flashcardPreset, icon: "iconSettings", submenu: [option("setPreset:", lang.default),
                         ...managementOptions.presets.map(preset => option("setPreset:" + preset.id, preset.name))]});
-                    menu.addItem({label: lang.flashcardPriority, submenu: ["", "exam", "learning", "retaining", "paused"]
+                    menu.addItem({label: lang.flashcardPriority, icon: "iconUp", submenu: ["", "exam", "learning", "retaining", "paused"]
                         .map(priority => option("setPriority:" + priority, priority ? priorityLabel(priority) : lang.default))});
                     if (!window.siyuan.config.readonly) {
-                        menu.addItem({...option("remove", lang.removeCard), icon: "iconTrashcan"});
+                        menu.addItem(option("remove", lang.removeCard, "iconTrashcan"));
                     }
                     menu.addSeparator();
-                    menu.addItem({label: lang.cancel, click: () => {
+                    menu.addItem({label: lang.cancel, icon: "iconClose", click: () => {
                         if (listenerOptions.signal.aborted || isBatchPending()) { return; }
                         selectedCardIDs.clear();
+                        owner.crossPageCards = undefined;
                         refreshSelection();
                     }});
                     if (isMobile()) {
@@ -2888,7 +3411,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     }
                 }});
             };
-            const openCardMenu = (target: HTMLElement, item: HTMLElement, position?: {x: number; y: number}) => {
+            const openCardMenu = (target: HTMLElement, item: HTMLElement, position?: {x: number; y: number}, fromDrawer = false) => {
                 const card = visibleCards.get(item.dataset.id);
                 if (!card) { return; }
                 toggleMenu({
@@ -2916,7 +3439,13 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                             }
                         };
                         if (card.sourceBlockID) {
-                            menu.addItem({label: lang.flashcardSourcePreview, icon: "iconFile", click: () => showSourcePreview(card)});
+                            if (owner.pendingEdits && card.card.editLater && isMobile()) {
+                                menu.addItem({id: "flashcardV2OpenSourceInEditor", icon: "iconOpen",
+                                    label: lang.flashcardOpenSourceInEditor, click: () => void openPendingSourceInEditor(card)});
+                            }
+                            if (!fromDrawer) {
+                                menu.addItem({label: lang.flashcardSourcePreview, icon: "iconFile", click: () => showSourcePreview(card)});
+                            }
                         }
                         addAction("flashcardV2Preview", lang.flashcardPreview, "previewFull", "iconPreview");
                         menu.addItem({
@@ -2943,7 +3472,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         }
                         menu.addItem({
                             id: "flashcardV2EditLater",
-                            icon: "iconEdit",
+                            icon: "iconClock",
                             label: window.siyuan.languages.flashcardEditLater,
                             click: () => {
                                 void openFlashcardV2EditLater(card.card.id, reloadPage, () => dialog.element.isConnected);
@@ -3020,6 +3549,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 if (!selectedCardIDs.has(row.dataset.id)) {
                     selectedCardIDs.clear();
+                    owner.crossPageCards = undefined;
                     selectedCardIDs.add(row.dataset.id);
                     refreshSelection();
                 }
@@ -3043,6 +3573,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         list.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"] [data-type=preview]`)?.focus();
                     } else {
                         selectedCardIDs.clear();
+                        owner.crossPageCards = undefined;
                         refreshSelection();
                     }
                 }
@@ -3077,6 +3608,15 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             dialog.element.addEventListener("click", (event) => {
                 const target = (event.target as HTMLElement).closest("[data-type]") as HTMLElement;
                 const item = (event.target as HTMLElement).closest(".b3-list-item") as HTMLElement;
+                const checkbox = target?.dataset.type === "selectCard" ? target as HTMLInputElement : undefined;
+                if (item?.matches(".card__v2-managed-card") && list.contains(item) &&
+                    (checkbox || event.shiftKey && (!item.contains(target) || target.dataset.type === "preview"))) {
+                    const range = event.shiftKey
+                        ? [...list.querySelectorAll<HTMLElement>(".card__v2-managed-card")].map(row => row.dataset.id) : [];
+                    owner.view.selectCard(item.dataset.id, checkbox?.checked ?? true, range);
+                    refreshSelection();
+                    return;
+                }
                 if (!target) {
                     if (item?.dataset.id && list.contains(item)) {
                         item.querySelector<HTMLButtonElement>("[data-type=preview]")?.click();
@@ -3089,7 +3629,16 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 const type = target.dataset.type;
                 if (type === "managementTab") {
-                    void openFlashcardManagementTab({reviewSetID, name, filterKey: owner.filterKey, scope: owner.scope, layout: owner.layout})
+                    const data: IFlashcardManagementTabData = {reviewSetID, name, layout: owner.layout};
+                    if (owner.pendingEdits) {
+                        data.name = lang.flashcardPendingEdits;
+                        data.pendingEdits = capturePendingEdits();
+                    } else {
+                        data.filterKey = owner.filterKey;
+                        data.scope = owner.scope;
+                        data.scopeSwitch = owner.scopeSwitch;
+                    }
+                    void openFlashcardManagementTab(data)
                         .then(tab => {
                             if (tab && dialog.element.isConnected && !listenerOptions.signal.aborted) { dialog.destroy(); }
                         }).catch(error => console.error(error));
@@ -3108,7 +3657,8 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     management.dataset.answerVisible = String(owner.showAnswer);
                     target.setAttribute("aria-pressed", String(owner.showAnswer));
                     target.classList.toggle("b3-button--outline", !owner.showAnswer);
-                    saveLayout({managementShowAnswer: owner.showAnswer});
+                    if (!owner.reviewContext) { saveLayout({managementShowAnswer: owner.showAnswer}); }
+                    if (drawerCard) { showSourcePreview(drawerCard); }
                     return;
                 }
                 if (type === "managementResume") {
@@ -3149,17 +3699,16 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (type === "managementRemoveFilter") {
-                    const key = target.dataset.filterKey;
                     const next = {...filters};
-                    if (key === "tag") {
-                        delete next.tagID;
-                        delete next.tagIDs;
-                        delete next.tagMatch;
-                        delete next.tagScope;
-                    } else {
-                        delete next[key as keyof IFlashcardManagementFilters];
-                    }
+                    target.dataset.filterKey.split(",").forEach((key: keyof IFlashcardManagementFilters) => delete next[key]);
                     changeFilters(next);
+                    return;
+                }
+                if (type === "managementScope" && owner.scopeSwitch) {
+                    const expanded = (target as HTMLInputElement).checked;
+                    owner.scopeSwitch = {...owner.scopeSwitch, expanded};
+                    owner.scope = {...owner.scope, context: expanded ? owner.scopeSwitch.wide : owner.scopeSwitch.narrow};
+                    changeFilters(filters);
                     return;
                 }
                 if (type === "managementDeck") {
@@ -3168,24 +3717,42 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         const cleared = [...managementStateFilters, "flag", "tagID", "tagIDs", "tagMatch", "tagScope"] as const;
                         cleared.forEach(key => delete next[key]);
                     }
-                    changeFilters(next, target.dataset.deckId);
+                    changeFilters(next, target.dataset.deckId, target.dataset.deckId ? target.title : owner.allCardsTitle);
+                    return;
+                }
+                if (type === "deckSettings") {
+                    if (deckSettingsPending || window.siyuan.config.readonly) { return; }
+                    deckSettingsPending = true;
+                    stopSearchTimer();
+                    const canOpen = () => !listenerOptions.signal.aborted && target.isConnected && !window.siyuan.config.readonly;
+                    void showFlashcardV2ReviewSets(window.siyuan.ws.app, {
+                        canOpen,
+                        onClose: (revisions, selectedID) => {
+                            if (!canOpen()) { return; }
+                            const selected = revisions.find(revision => revision.entityID === (selectedID ?? reviewSetID));
+                            const title = selected ? getFlashcardDeckDisplayName(selected.payload) : owner.allCardsTitle;
+                            openFlashcardV2ReviewSetCards(selected?.entityID ?? "", title, 0,
+                                {...filters, content: search.value.trim() || undefined}, undefined, grouped, owner, false);
+                        },
+                    }).finally(() => { deckSettingsPending = false; });
                     return;
                 }
                 if (type === "managementSort") {
                     toggleMenu({target, build: (_menu, session) => {
                         const menu = new Menu();
-                        const activate = (key?: TFlashcardManagementSort, descending = false) => {
-                            owner.sort = key ? {sortBy: key, sortDescending: descending} : undefined;
-                            openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, grouped, owner, false);
-                        };
-                        menu.addItem({label: lang.sortDefault, type: "submenu", checked: !sort, click: () => activate()});
-                        flashcardManagementSortColumns.forEach(({key, label}) =>
-                            menu.addItem({label: lang[label], type: "submenu", checked: sort?.sortBy === key, click: () => activate(key, sort?.sortDescending)}));
+                        menu.addItem({label: orderedCardIDs ? lang.flashcardQueueOrder : lang.sortDefault,
+                            type: "submenu", checked: !sort, click: () => changeSort()});
+                        flashcardManagementSortOptions.forEach(({key, label}) => {
+                            const sortDescending = sort?.sortBy === key ? sort.sortDescending : key === "createdAt" || key === "priority";
+                            menu.addItem({label: lang[label], type: "submenu", checked: sort?.sortBy === key,
+                                click: () => changeSort({sortBy: key, sortDescending})});
+                        });
                         if (sort) {
                             menu.addSeparator();
                             for (const descending of [false, true]) {
                                 menu.addItem({label: descending ? lang.desc : lang.asc, type: "submenu",
-                                    checked: sort.sortDescending === descending, click: () => activate(sort.sortBy, descending)});
+                                    checked: sort.sortDescending === descending,
+                                    click: () => changeSort({sortBy: sort.sortBy, sortDescending: descending})});
                             }
                         }
                         if (isMobile()) {
@@ -3200,13 +3767,13 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 if (type === "sortColumn") {
                     const sortBy = flashcardManagementSortColumns.find(column => column.key === target.dataset.sortKey)?.key;
                     if (sortBy) {
-                        owner.sort = {sortBy, sortDescending: sort?.sortBy === sortBy && !sort.sortDescending};
-                        openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, grouped, owner, false);
+                        changeSort({sortBy, sortDescending: sort?.sortBy === sortBy ? !sort.sortDescending : sortBy === "priority"});
                     }
                     return;
                 }
-                if (type === "stateShortcut") {
+                if (type === "stateShortcut" && target.dataset.filterKey !== "today") {
                     const nextFilters = {...filters};
+                    if (!target.dataset.filterKey) { delete nextFilters.today; }
                     for (const key of managementStateFilters) {
                         if (!target.dataset.filterKey) {
                             delete nextFilters[key];
@@ -3218,8 +3785,23 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     changeFilters(nextFilters);
                     return;
                 }
+                if (type === "stateShortcut" && target.dataset.filterKey === "today") {
+                    const value = target.dataset.filterValue === "due" ? "due" : "reviewed";
+                    const nextFilters: IFlashcardManagementFilters = {...filters, today: filters.today === value ? undefined : value};
+                    if (value === "due" && nextFilters.today) {
+                        for (const key of ["suspended", "buried", "editLater", "generationStatus", "priority"] as const) {
+                            delete nextFilters[key];
+                        }
+                    }
+                    changeFilters(nextFilters);
+                    return;
+                }
                 if (type === "editLater" && item) {
                     void openFlashcardV2EditLater(item.dataset.id, reloadPage, () => dialog.element.isConnected);
+                    return;
+                }
+                if (type === "openPendingSource" && item) {
+                    void openPendingSourceInEditor(visibleCards.get(item.dataset.id));
                     return;
                 }
                 if (type === "editCard" && item) {
@@ -3238,13 +3820,25 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     list.querySelector<HTMLElement>(`[data-id="${CSS.escape(drawerCard.card.id)}"] [data-type="${action}"]`)?.click();
                     return;
                 }
+                if (drawerCard && type === "drawerMore") {
+                    const row = list.querySelector<HTMLElement>(`[data-id="${CSS.escape(drawerCard.card.id)}"]`);
+                    if (row) { openCardMenu(target, row, undefined, true); }
+                    return;
+                }
                 if (drawerCard && type === "drawerOriginal") {
                     const id = drawerCard.sourceBlockID;
+                    const app = window.siyuan.ws.app;
+                    const action: TProtyleAction[] = [Constants.CB_GET_FOCUS, Constants.CB_GET_CONTEXT];
                     /// #if MOBILE
                     void import("../mobile/editor").then(({openMobileFileById}) =>
-                        openMobileFileById(window.siyuan.ws.app, id, [Constants.CB_GET_FOCUS, Constants.CB_GET_SCROLL]));
+                        openMobileFileById(app, id, action)).then(opened => {
+                        if (opened && dialog.element.isConnected) { dialog.destroy(); }
+                    });
                     /// #else
-                    void import("../editor/util").then(({openFileById}) => openFileById({app: window.siyuan.ws.app, id}));
+                    void import("../editor/util").then(({openFileById}) =>
+                        openFileById({app, id, action, scrollPosition: "center", removeCurrentTab: false})).then(opened => {
+                        if (opened && !owner.mount && dialog.element.isConnected) { dialog.destroy(); }
+                    });
                     /// #endif
                     return;
                 }
@@ -3259,13 +3853,18 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (type === "study") {
-                    openFlashcardV2SubsetSession(window.siyuan.ws.app, name, reviewSetID, managementQuery,
-                        cards.filter((card) => selectedCardIDs.has(card.card.id)), () => {
+                    const study = () => openFlashcardV2SubsetSession(window.siyuan.ws.app, name, reviewSetID, managementQuery,
+                        selectedManagementCards(), () => {
                             if (owner.mount || owner.dialog !== dialog || !dialog.element.isConnected ||
                                 dialog.element.dataset.dialogClosing === "true") { return; }
                             owner.view.close();
                             dialog.destroy();
                         });
+                    if (owner.reviewContext) {
+                        confirmDialog({title: lang.flashcardStudy, text: escapeHtml(lang.flashcardReviewAnotherSession), confirm: study});
+                    } else {
+                        study();
+                    }
                     return;
                 }
                 if (type === "managementLoadMore") {
@@ -3305,20 +3904,32 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     return;
                 }
                 if (type === "tagDefinitions") {
-                    openFlashcardV2Tags("definitions", [], [], reloadPage, undefined, undefined,
+                    openFlashcardV2Tags("definitions", [], [], (deletedTagIDs) => {
+                        const remaining = selection.filter(id => !deletedTagIDs?.has(id));
+                        if (remaining.length === selection.length || listenerOptions.signal.aborted) {
+                            reloadPage();
+                            return;
+                        }
+                        const next: IFlashcardManagementFilters = {...filters, tagID: undefined, tagIDs: remaining, ...owner.scope};
+                        saveFlashcardManagementFilters(owner, next);
+                        openFlashcardV2ReviewSetCards(reviewSetID, name, 0, next, undefined, grouped, owner, false);
+                    }, undefined, undefined,
                         () => target.isConnected && !listenerOptions.signal.aborted && !window.siyuan.config.readonly);
                     return;
                 }
                 if (type === "group") {
                     const nextGrouped = (target as HTMLInputElement).checked;
-                    const layout = {...window.siyuan.storage[Constants.LOCAL_FLASHCARD], groupBySource: nextGrouped};
-                    window.siyuan.storage[Constants.LOCAL_FLASHCARD] = layout;
-                    void setStorageVal(Constants.LOCAL_FLASHCARD, layout);
+                    if (!owner.reviewContext) { saveLayout({groupBySource: nextGrouped}); }
                     openFlashcardV2ReviewSetCards(reviewSetID, name, 0, filters, managementOptions, nextGrouped, owner, false);
                     return;
                 }
                 if (type === "selectPage") {
+                    owner.view.resetSelectionAnchor();
                     const checked = (target as HTMLInputElement).checked;
+                    if (!checked && owner.crossPageCards) {
+                        owner.crossPageCards = undefined;
+                        selectedCardIDs.clear();
+                    }
                     cards.forEach((card) => {
                         if (checked) {
                             selectedCardIDs.add(card.card.id);
@@ -3327,6 +3938,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         }
                     });
                     refreshSelection();
+                    return;
+                }
+                if (type === "selectMatching") {
+                    void selectMatching();
                     return;
                 }
                 if (type === "batchMenu") {
@@ -3375,15 +3990,6 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 }
                 if (type === "more") {
                     openCardMenu(target, item);
-                    return;
-                }
-                if (type === "selectCard") {
-                    if ((target as HTMLInputElement).checked) {
-                        selectedCardIDs.add(item.dataset.id);
-                    } else {
-                        selectedCardIDs.delete(item.dataset.id);
-                    }
-                    refreshSelection();
                     return;
                 }
                 if (type === "sourceHistory") {
@@ -3601,13 +4207,14 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     }
                     nextOffset = page.nextOffset;
                     updateSidebarCounts(added);
-                    total = page.total;
+                    total = page.total ?? total;
                     management.querySelector("[data-management-count]").textContent = shown();
                     owner.loadedPages++;
                     pageEnd.hidden = nextOffset === undefined;
                     if (added.length) {
                         const fragment = document.createElement("template");
-                        fragment.innerHTML = renderManagedCards(added, grouped, reviewSetID, selectedCardIDs, flagDefinitions, tagNames);
+                        fragment.innerHTML = renderManagedCards(added, grouped, reviewSetID, selectedCardIDs,
+                            flagDefinitions, tagNames, openPendingSource);
                         const rows = [...fragment.content.querySelectorAll<HTMLElement>(".card__v2-managed-card")];
                         pageEnd.before(fragment.content);
                         rows.forEach(row => {
@@ -3639,6 +4246,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             listenerOptions.signal.addEventListener("abort", () => pageObserver.disconnect(), {once: true});
             refreshSelection();
             owner.view.restore(dialog.element);
+            if (current && !preserve) {
+                const header = list.querySelector<HTMLElement>(".card__v2-managed-header");
+                owner.view.restoreScroll(list, {top: 0, left: list.scrollLeft, anchor: {cardID: currentID, top: header?.offsetHeight ?? 0}});
+            }
     };
 
     void (async () => {
@@ -3657,10 +4268,22 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 cards.push(card);
             }
             nextOffset = page.nextOffset;
-            total = page.total;
+            total = page.total ?? total;
             pages++;
         }
         if (!isCurrent()) { return; }
+        const currentID = owner.reviewContext?.cardID;
+        if (!orderedCardIDs && currentID && offset === 0 && !preserve && !seen.has(currentID) && nextOffset !== undefined) {
+            const card: IFlashcardQueryExpression = {operator: "predicate", field: "cardID", comparator: "equal", value: currentID};
+            const response = await fetchSyncPost("/api/flashcard/queryCards", {
+                query: {version: 1, root: listQuery ? {operator: "and", children: [card, listQuery.root]} : card},
+                options: {...options, limit: 1},
+            });
+            if (!isCurrent()) { return; }
+            if (response.code === 0 && response.data.cards.length) {
+                cards.unshift(response.data.cards[0] as IFlashcardSearchResult);
+            }
+        }
         owner.loadedPages = pages;
         renderCards(cards, nextOffset, total);
     })().catch(error => {
@@ -3675,9 +4298,23 @@ export const openFlashcardV2Management = () => {
     ensureFlashcardV2(() => openFlashcardManagement("", window.siyuan.languages.flashcardManageCards, "global"));
 };
 
-export const openFlashcardV2PendingEdits = () => {
-    ensureFlashcardV2(() => openFlashcardV2ReviewSetCards("", window.siyuan.languages.flashcardManageCards,
-        0, {editLater: "true"}, undefined, false));
+const openFlashcardPendingEditsView = (reviewSetID: string, name: string, mount?: IFlashcardManagementMount,
+    resume?: IFlashcardPendingEditsState, layout?: "table" | "gallery") => {
+    if (mount?.signal.aborted) { return; }
+    const view = new FlashcardV2ManagementView(resume?.scroll);
+    const sort = resume ? resume.sort : normalizeFlashcardManagementSort(window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.managementSort);
+    mount?.signal.addEventListener("abort", () => view.close(), {once: true});
+    openFlashcardV2ReviewSetCards(reviewSetID, name, 0, resume?.filters ?? {editLater: "true"}, undefined, resume?.grouped ?? false,
+        {view, mount, pendingEdits: true, sort, loadedPages: resume?.loadedPages, layout});
+};
+
+export const openFlashcardV2PendingEdits = (mount?: IFlashcardManagementMount) => {
+    ensureFlashcardV2(() => {
+        if (mount?.signal.aborted) { return; }
+        const resume = pendingEditsReturn;
+        pendingEditsReturn = undefined;
+        openFlashcardPendingEditsView(resume?.reviewSetID ?? "", window.siyuan.languages.flashcardManageCards, mount, resume);
+    });
 };
 
 export const countFlashcardV2PendingEdits = async (isCurrent: () => boolean) => {
@@ -3700,6 +4337,7 @@ export const openFlashcardV2ManagementByNotebook = (notebookID: string) => {
 
 export const openFlashcardV2ManagementByBlocks = (blockIDs: string[], name: string) => {
     const uniqueBlockIDs = [...new Set(blockIDs.filter(Boolean))];
+    if (!uniqueBlockIDs.length) { return; }
     ensureFlashcardV2(() => openFlashcardManagement("", name, `blocks:${[...uniqueBlockIDs].sort().join(",")}`, {blockIDs: uniqueBlockIDs}));
 };
 
@@ -3710,13 +4348,19 @@ export const openFlashcardV2BlockScope = (app: App, id: string, type: string, mo
             return;
         }
         if (mode === "manage") {
-            openFlashcardManagement("", window.siyuan.languages.flashcardManageSubtree, `subtree:${id}`, {blockIDs});
+            const narrow = flashcardManagementQuery({blockIDs: [id]}).root;
+            const wide = flashcardManagementQuery({blockIDs}).root;
+            openFlashcardManagement("", window.siyuan.languages.flashcardManageSubtree, `subtree:${id}`,
+                {context: wide}, undefined, undefined, {label: "flashcardIncludeChildBlocks", expanded: true, narrow, wide});
             return;
         }
         const name = window.siyuan.languages.flashcardReviewSubtree;
         const query = flashcardManagementQuery({blockIDs});
         if (mode === "review") {
-            openFlashcardV2ReviewSetSession(app, "", name, "normal", query);
+            openFlashcardV2ReviewSetSession(app, "", name, "normal", query, {
+                name: window.siyuan.languages.flashcardReviewBlock,
+                label: window.siyuan.languages.flashcardIncludeChildBlocks, query: flashcardManagementQuery({blockIDs: [id]}),
+            });
         } else if (!window.siyuan.dialogs.some(item => item.element.getAttribute("data-key") === Constants.DIALOG_OPENCARD ||
             item.element.hasAttribute("data-flashcard-v2-review"))) {
             openFlashcardV2ReviewSession(app, "", name, {reviewMode: "normal", query});
@@ -3726,15 +4370,38 @@ export const openFlashcardV2BlockScope = (app: App, id: string, type: string, mo
 
 export const openFlashcardV2ManagementByRoots = (rootIDs: string[], name: string) => {
     const uniqueRootIDs = [...new Set(rootIDs.filter(Boolean))];
-    ensureFlashcardV2(() => openFlashcardManagement("", name, `roots:${[...uniqueRootIDs].sort().join(",")}`, {rootIDs: uniqueRootIDs}));
+    if (uniqueRootIDs.length === 0) { return; }
+    const filterKey = `roots:${[...uniqueRootIDs].sort().join(",")}`;
+    ensureFlashcardV2(async () => {
+        const [id] = uniqueRootIDs;
+        if (uniqueRootIDs.length !== 1) {
+            openFlashcardManagement("", name, filterKey, {rootIDs: uniqueRootIDs});
+            return;
+        }
+        const response = await fetchSyncPost("/api/filetree/getPathByID", {id}).catch((): undefined => undefined);
+        const data = response?.code === 0 ? response.data : undefined;
+        if (!data?.notebook || !data.path?.endsWith(".sy")) {
+            openFlashcardManagement("", name, filterKey, {rootIDs: uniqueRootIDs});
+            return;
+        }
+        const narrow = flashcardV2LocationQuery("rootID", id).root;
+        const wide = flashcardV2DocumentTreeQuery(id, data.notebook, data.path).root;
+        openFlashcardManagement("", name, filterKey, {context: narrow}, undefined, undefined, {
+            label: "flashcardIncludeChildDocuments", expanded: false, narrow, wide, documentID: id,
+        });
+    });
 };
 
-export const confirmFlashcardV2RemovalByRoots = (rootIDs: string[]) => {
-    const scope = [...new Set(rootIDs.filter(Boolean))];
+export const confirmFlashcardV2RemovalByRoots = (rootIDs: string[]) => confirmFlashcardV2ScopeRemoval("rootID", rootIDs);
+
+export const confirmFlashcardV2RemovalByBlocks = (blockIDs: string[]) => confirmFlashcardV2ScopeRemoval("primaryBlockID", blockIDs);
+
+const confirmFlashcardV2ScopeRemoval = (field: "rootID" | "primaryBlockID", ids: string[]) => {
+    const scope = [...new Set(ids.filter(Boolean))];
     const canRemove = () => !window.siyuan.config.readonly && !window.siyuan.isPublish;
     if (scope.length === 0 || !canRemove()) { return; }
     const query: IFlashcardQueryAST = {version: 1, root: {operator: "and", children: [
-        {operator: "predicate", field: "rootID", comparator: "in", value: scope},
+        {operator: "predicate", field, comparator: "in", value: scope},
         {operator: "predicate", field: "generationStatus", comparator: "notEqual", value: "deleted"},
     ]}};
     const load = async (includeInactive: boolean) => {
@@ -3799,7 +4466,7 @@ export const confirmFlashcardV2RemovalByRoots = (rootIDs: string[]) => {
                 },
             });
         }).catch(error => {
-            console.error("Flashcard document removal query failed", error);
+            console.error("Flashcard scope removal query failed", error);
             if (canRemove()) { showMessage(lang.flashcardLoadFailed); }
         });
     });
@@ -3807,10 +4474,10 @@ export const confirmFlashcardV2RemovalByRoots = (rootIDs: string[]) => {
 
 export const openFlashcardV2NotebookReviewOptions = (app: App, id: string, name: string) => {
     ensureFlashcardV2(() =>
-        openFlashcardV2ReviewSetSession(app, "", name, "normal", flashcardV2LocationQuery("notebookID", id)));
+        openFlashcardV2ReviewSetSession(app, "", name, "normal", flashcardV2LocationQuery("notebookID", id), undefined, true));
 };
 
-export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review" | "manage" | "statistics") => {
+export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review" | "statistics") => {
     ensureFlashcardV2(() => {
         void fetchPost("/api/filetree/getPathByID", {id}, ({data}) => {
             if (!data?.notebook || !data.path?.endsWith(".sy")) {
@@ -3818,17 +4485,18 @@ export const openFlashcardV2DocumentTree = (app: App, id: string, mode: "review"
             }
             const query = flashcardV2DocumentTreeQuery(id, data.notebook, data.path);
             if (mode === "review") {
-                openFlashcardV2ReviewSetSession(app, "", window.siyuan.languages.flashcardReviewDocumentTree, "normal", query);
-            } else if (mode === "statistics") {
-                openFlashcardV2Statistics("", query);
+                openFlashcardV2ReviewSetSession(app, "", window.siyuan.languages.flashcardReviewDocumentTree, "normal", query, {
+                    name: window.siyuan.languages.flashcardReviewDocument,
+                    label: window.siyuan.languages.flashcardIncludeChildDocuments, query: flashcardV2LocationQuery("rootID", id),
+                });
             } else {
-                openFlashcardManagement("", window.siyuan.languages.flashcardManageDocumentTree, `tree:${id}`, {documentTree: query.root});
+                openFlashcardV2Statistics("", query);
             }
         });
     });
 };
 
-const resumePreviousFlashcardReview = (app: App) => {
+export const resumePreviousFlashcardReview = (app: App) => {
     const saved = availableFlashcardV2ReviewResume();
     if (saved) {
         openFlashcardV2ReviewSession(app, saved.reviewSetID, saved.name,
@@ -3838,6 +4506,9 @@ const resumePreviousFlashcardReview = (app: App) => {
 
 let flashcardReviewPickerPending = false;
 let flashcardReviewPicker: Dialog | undefined;
+
+const startAllFlashcardV2Review = (app: App) =>
+    openFlashcardV2ReviewSession(app, "", window.siyuan.languages.riffCard, {reviewMode: "normal"});
 
 export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
     if (window.siyuan.config.readonly) { return; }
@@ -3859,10 +4530,9 @@ export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
             if (availableFlashcardV2ReviewResume()) {
                 menu.addItem({icon: "iconPlay", label: lang.flashcardResumePreviousReview, click: () => resumePreviousFlashcardReview(app)});
             }
-            menu.addItem({icon: "iconRiffCard", label: lang.flashcardReviewAll, click: () =>
-                openFlashcardV2ReviewSession(app, "", lang.riffCard, {reviewMode: "normal"})});
+            menu.addItem({icon: "iconRiffCard", label: lang.flashcardReviewAll, click: () => startAllFlashcardV2Review(app)});
             menu.addItem({icon: "iconList", label: lang.flashcardChooseDeck, click: () => openFlashcardV2ReviewPicker(app)});
-            menu.addItem({icon: "iconEdit", label: lang.flashcardPendingEdits, click: openFlashcardV2PendingEdits});
+            menu.addItem({icon: "iconEdit", label: lang.flashcardPendingEdits, click: () => openFlashcardV2PendingEdits()});
             if (decks.length > 0 || selected) {
                 menu.addItem({label: lang.flashcardPreferredDeck, icon: "iconSettings", submenu: [
                     {type: "submenu", label: lang.flashcardChooseDeck, checked: !decks.some(deck => deck.id === selected),
@@ -3877,27 +4547,35 @@ export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
     });
 };
 
-export const openFlashcardV2ReviewPicker = (app: App, usePreferredDeck = false) => {
+export const openFlashcardV2ReviewPicker = (app: App, mode: "choose" | "preferredOrChoose" | "preferredOrAll" | "all" = "choose") => {
     if (flashcardReviewPickerPending || flashcardReviewPicker?.element.isConnected) { return; }
     flashcardReviewPickerPending = true;
     const releasePicker = () => { flashcardReviewPickerPending = false; };
     ensureFlashcardV2(() => {
         void (async () => {
-            const preferredID = usePreferredDeck ? window.siyuan.config.flashcard.preferredReviewSetID : undefined;
+            const preferredID = mode === "preferredOrChoose" || mode === "preferredOrAll" ?
+                window.siyuan.config.flashcard.preferredReviewSetID : undefined;
             if (preferredID) {
                 const response = await fetchSyncPost("/api/flashcard/getEntity", {
                     entityType: "reviewSet", entityID: preferredID,
                 }, undefined, true);
-                const revision = response.code === 0 && response.data?.found ? response.data.revision : undefined;
+                if (response.code !== 0) { return; }
+                const revision = response.data?.found ? response.data.revision : undefined;
                 if (revision && !revision.deleted) {
                     const preferred = readFlashcardV2Revision(revision, isFlashcardReviewSet);
-                    if (!window.siyuan.dialogs.some(item => item.element.hasAttribute("data-flashcard-v2-review"))) {
+                    if (!window.siyuan.config.readonly && !window.siyuan.dialogs.some(item => item.element.hasAttribute("data-flashcard-v2-review"))) {
                         openFlashcardV2ReviewSession(app, preferred.entityID, getFlashcardDeckDisplayName(preferred.payload), {
                             reviewMode: preferred.payload.defaultReviewMode || "normal",
                         });
                     }
                     return;
                 }
+            }
+            if (mode === "preferredOrAll" || mode === "all") {
+                if (!window.siyuan.config.readonly && !window.siyuan.dialogs.some(item => item.element.hasAttribute("data-flashcard-v2-review"))) {
+                    startAllFlashcardV2Review(app);
+                }
+                return;
             }
             await fetchPost("/api/flashcard/listEntities", {
                 entityType: "reviewSet",
@@ -3910,7 +4588,7 @@ export const openFlashcardV2ReviewPicker = (app: App, usePreferredDeck = false) 
                 const dialog = flashcardReviewPicker = new Dialog({
                     title: window.siyuan.languages.spaceRepetition,
                     width: isMobile() ? "92vw" : "520px",
-                    height: `min(70vh, ${240 + revisions.length * 36}px)`,
+                    containerClassName: "card__v2-picker-dialog",
                     destroyCallback: () => {
                         if (flashcardReviewPicker === dialog) { flashcardReviewPicker = undefined; }
                         if (next) {
@@ -3919,7 +4597,7 @@ export const openFlashcardV2ReviewPicker = (app: App, usePreferredDeck = false) 
                     },
                     content: `<div class="b3-dialog__content card__v2-panel card__v2-review-picker">
 <div class="b3-list b3-list--background card__v2-panel-list">
-${resumable ? `<button type="button" data-type="resume" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconPlay"></use></svg><span class="b3-list-item__text">${escapeHtml(window.siyuan.languages.flashcardResumePreviousReview)}</span><span class="b3-list-item__meta">${escapeHtml(resumable.name)}</span></button>` : ""}
+${resumable ? `<button type="button" data-type="resume" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconPlay"></use></svg><span class="b3-list-item__text">${escapeHtml(window.siyuan.languages.flashcardResumePreviousReview)}</span><span class="b3-list-item__meta card__v2-picker-resume" title="${escapeAttr(resumable.name)}">${escapeHtml(resumable.name)}</span></button>` : ""}
 <button data-type="all" class="b3-list-item"><svg class="b3-list-item__graphic"><use xlink:href="#iconRiffCard"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.all}</span></button>
 ${revisions.map((revision, index) => {
     const name = getFlashcardDeckDisplayName(revision.payload);
@@ -3927,9 +4605,10 @@ ${revisions.map((revision, index) => {
 }).join("")}
 </div>
 <div data-type="selectionOptions" class="card__v2-picker-options fn__none">
-<label class="fn__flex"><span class="fn__flex-1">${window.siyuan.languages.reviewMode}</span><select data-type="reviewMode" class="b3-select"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
+<label class="fn__flex"><span class="fn__flex-1">${window.siyuan.languages.flashcardSessionMode}</span><select data-type="reviewMode" class="b3-select"><option value="normal">${window.siyuan.languages.flashcardReviewNormal}</option><option value="reinforcement">${window.siyuan.languages.flashcardReviewReinforcement}</option></select></label>
 <div data-type="modeTip" class="ft__on-surface"></div>
 ${flashcardV2ReviewOptionsHTML()}
+${flashcardV2StudyOrderHTML()}
 </div></div>
 <div class="b3-dialog__action card__v2-picker-actions"><button data-type="pendingEdits" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardPendingEdits}</button><button data-type="manage" class="b3-button b3-button--outline">${window.siyuan.languages.flashcardManageDecks}</button><button data-type="multiple" class="b3-button b3-button--outline" aria-pressed="false"${revisions.length === 0 ? " disabled" : ""}>${window.siyuan.languages.multiSelect}</button><button data-type="start" class="b3-button b3-button--text fn__none" disabled>${window.siyuan.languages.flashcardStudy}</button></div>`,
                 });
@@ -3981,16 +4660,17 @@ ${flashcardV2ReviewOptionsHTML()}
                     if (target.dataset.type === "resume") {
                         next = () => resumePreviousFlashcardReview(app);
                     } else if (target.dataset.type === "pendingEdits") {
-                        next = openFlashcardV2PendingEdits;
+                        next = () => openFlashcardV2PendingEdits();
                     } else if (target.dataset.type === "manage") {
                         next = () => openFlashcardV2ReviewSets(app);
                     } else if (target.dataset.type === "all") {
-                        next = () => openFlashcardV2ReviewSession(app, "", window.siyuan.languages.riffCard, {reviewMode: "normal"});
+                        next = () => startAllFlashcardV2Review(app);
                     } else if (target.dataset.type === "review") {
                         const revision = revisions[Number(target.dataset.index)];
-                        next = () => openFlashcardV2ReviewSession(app, revision.entityID, getFlashcardDeckDisplayName(revision.payload), {
-                            reviewMode: revision.payload.defaultReviewMode || "normal",
-                        });
+                        const name = getFlashcardDeckDisplayName(revision.payload);
+                        next = revision.payload.defaultReviewMode === "reinforcement" ?
+                            () => openFlashcardV2ReviewSetSession(app, revision.entityID, name, "reinforcement") :
+                            () => openFlashcardV2ReviewSession(app, revision.entityID, name, {reviewMode: "normal"});
                     } else if (target.dataset.type === "start") {
                         const selected = checkboxes.filter((checkbox) => checkbox.checked)
                             .map((checkbox) => revisions[Number(checkbox.dataset.index)]);
@@ -4012,25 +4692,34 @@ ${flashcardV2ReviewOptionsHTML()}
     }, {isCurrent: () => flashcardReviewPickerPending, cancelled: releasePicker, failed: releasePicker});
 };
 
-export const openFlashcardV2ReviewSets = (app: App) => {
-    ensureFlashcardV2(() => {
+const showFlashcardV2ReviewSets = (app: App, owner?: {
+    canOpen: () => boolean;
+    onClose: (revisions: IFlashcardEntityRevision<IReviewSet>[], selectedID?: string) => void;
+}) =>
         fetchPost("/api/flashcard/listEntities", {
             entityType: "reviewSet",
             options: {limit: 1000, offset: 0},
         }, (response) => {
-            const revisions = response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
+            if (owner && !owner.canOpen()) { return; }
+            const revisions: IFlashcardEntityRevision<IReviewSet>[] =
+                response.data.entities.map((revision) => readFlashcardV2Revision(revision, isFlashcardReviewSet));
             const summaries: Record<string, IFlashcardReviewSetSummary> = {};
+            let changed = false;
+            let selectedID: string;
             const dialog = new Dialog({
                 title: window.siyuan.languages.flashcardManageDecks,
+                destroyCallback: () => {
+                    if (changed || selectedID) { owner?.onClose(revisions, selectedID); }
+                },
                 width: isMobile() ? "92vw" : "640px",
                 height: "70vh",
-                content: `<div class="b3-dialog__content card__v2-panel">
+                content: `<div class="b3-dialog__content card__v2-panel${owner ? " card__v2-panel--with-actions" : ""}">
 <div class="card__v2-panel-toolbar">
     <input class="b3-text-field fn__flex-1" placeholder="${window.siyuan.languages.flashcardReviewSet}">
     <button data-type="create" class="b3-button b3-button--text"><svg><use xlink:href="#iconAdd"></use></svg>${window.siyuan.languages.new}</button>
 </div>
 <ul class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${revisions.map((revision) => renderReviewSet(revision)).join("")}</ul>
-</div>`,
+</div>${owner ? `<div class="b3-dialog__action"><button type="button" data-type="closeDeckSettings" class="b3-button b3-button--cancel">${escapeHtml(window.siyuan.languages.close)}</button></div>` : ""}`,
             });
             const refreshReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>) => {
                 const item = [...dialog.element.querySelectorAll<HTMLElement>(".b3-list-item")]
@@ -4057,10 +4746,15 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                 const actionTarget = target.closest("[data-type]");
                 while (target && target !== dialog.element) {
                     const type = target.getAttribute("data-type");
+                    if (type === "closeDeckSettings") {
+                        dialog.destroy();
+                        return;
+                    }
                     if (type === "create") {
                         const input = dialog.element.querySelector("input") as HTMLInputElement;
                         const initialName = input.value.trim();
                         openFlashcardV2ReviewSetEditor(undefined, (saved) => {
+                            changed = true;
                             revisions.unshift(saved);
                             dialog.element.querySelector(".b3-list").insertAdjacentHTML("afterbegin",
                                 renderReviewSet(saved));
@@ -4074,6 +4768,7 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                         const index = revisions.findIndex((entry) => entry.entityID === item.dataset.id);
                         if (index >= 0) {
                             openFlashcardV2ReviewSetEditor(revisions[index], (saved) => {
+                                changed = true;
                                 revisions[index] = saved;
                                 item.outerHTML = renderReviewSet(saved, summaries[saved.entityID]);
                                 refreshReviewSetSummary(saved);
@@ -4109,6 +4804,9 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                                     deletedAt: Date.now(),
                                 }, () => {
                                     item.remove();
+                                    const index = revisions.findIndex(revision => revision.entityID === item.dataset.id);
+                                    if (index >= 0) { revisions.splice(index, 1); }
+                                    changed = true;
                                     removed = true;
                                 });
                                 return removed;
@@ -4118,6 +4816,11 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                         return;
                     }
                     if (item && (type === "cards" || (!type && !actionTarget))) {
+                        if (owner) {
+                            selectedID = item.dataset.id;
+                            dialog.destroy();
+                            return;
+                        }
                         openFlashcardManagement(item.dataset.id, item.querySelector(".b3-list-item__text").textContent, `pack:${item.dataset.id}`);
                         return;
                     }
@@ -4129,7 +4832,9 @@ export const openFlashcardV2ReviewSets = (app: App) => {
                 revisions.forEach(refreshReviewSet);
             });
         });
-    });
+
+export const openFlashcardV2ReviewSets = (app: App) => {
+    ensureFlashcardV2(() => { void showFlashcardV2ReviewSets(app); });
 };
 
 export const openFlashcardV2BasicSource = (blockIDs: string[]) => {
@@ -6567,6 +7272,16 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
     }
     const typeLabels = flashcardV2SourceTypeLabels();
     const blockNumbers = new Map(results.map(({blockID}, index) => [blockID, index + 1]));
+    const activeSources = [...sources].filter(([, cards]) => cards.some(card => card.card.generationStatus === "active"));
+    const openSources = (ids: string[], blockID?: string) => {
+        const context: IFlashcardQueryExpression = {operator: "predicate", field: "sourceID", comparator: "in", value: ids};
+        const scopeSwitch: IFlashcardManagementScopeSwitch | undefined = blockID ? {
+            label: "flashcardIncludeOtherBlockSources", expanded: false, narrow: context,
+            wide: {operator: "predicate", field: "primaryBlockID", comparator: "equal", value: blockID},
+        } : undefined;
+        openFlashcardManagement("", lang.flashcardManageCards, `sources:${[...ids].sort().join(",")}`, {context},
+            undefined, undefined, scopeSwitch);
+    };
     let position = 0;
     for (const [sourceID, cards] of sources) {
         const active = cards.filter(card => card.card.generationStatus === "active");
@@ -6578,6 +7293,11 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
             label: lang.flashcardPreview,
             icon: "iconPreview",
             click: () => openFlashcardV2Preview(active.map(card => card.card.id)),
+        }, {
+            label: lang.flashcardViewInManagement,
+            icon: "iconList",
+            click: () => openSources([sourceID], activeSources.some(([id, results]) =>
+                id !== sourceID && results[0].sourceBlockID === cards[0].sourceBlockID) ? cards[0].sourceBlockID : undefined),
         }];
         if (showImageMasks && sourceType === "image-occlusion") {
             items.push({
@@ -6641,12 +7361,13 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
             }
             const suspensionItems: IMenu[] = active.map((card, index) => {
                 const suspended = card.reviewState.suspended;
-                const label = suspended ? lang.flashcardResumeReview : lang.flashcardSuspendUntilResumed;
+                const label = suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend;
                 const variant = card.card.variantKey === "forward" ? lang.flashcardDirectionForward :
                     card.card.variantKey === "reverse" ? lang.flashcardDirectionReverse : String(index + 1);
                 return {
                     label: active.length > 1 ? variant + " - " + label : label,
                     icon: suspended ? "iconPlay" : "iconPause",
+                    bind: suspended ? undefined : (element) => { element.title = lang.flashcardReviewSuspendTip; },
                     click: () => {
                         void fetchPost("/api/flashcard/manageCards", {
                             operationID: genUUID(), cardIDs: [card.card.id],
@@ -6695,12 +7416,19 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
                 }, undefined, () => isCurrent() && !window.siyuan.config.readonly);
             }});
         }
-        if (sources.size > 1) {
+        if (activeSources.length > 1) {
             const number = blocks.size > 1 ? blockNumbers.get(cards[0].sourceBlockID) : ++position;
             menuItems.push({label: `${number}. ${escapeHtml(typeLabels[sourceType] || sourceType)}`, submenu: items});
         } else {
             menuItems.push(...items);
         }
+    }
+    if (activeSources.length > 1) {
+        menuItems.push({type: "separator"}, {
+            label: lang.flashcardViewAllInManagement,
+            icon: "iconList",
+            click: () => openSources(activeSources.map(([id]) => id)),
+        });
     }
     if (results.some(result => !result.data)) {
         menuItems.push({label: lang.flashcardLoadFailed, disabled: true});

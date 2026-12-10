@@ -1545,6 +1545,7 @@ table + .protyle-action__table {
     }
 
     &--cell {
+      z-index: 3;
       width: 16px;
       height: 24px;
 
@@ -1586,6 +1587,15 @@ table + .protyle-action__table {
       color: var(--b3-theme-on-surface);
       background-color: var(--b3-table-even-background);
       background-image: none;
+    }
+
+    &--overlap {
+      background-color: var(--b3-theme-background);
+
+      &:hover {
+        background-color: var(--b3-theme-background);
+        background-image: linear-gradient(var(--b3-table-even-background), var(--b3-table-even-background));
+      }
     }
 
     &--active,

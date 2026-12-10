@@ -258,13 +258,18 @@ func refreshDocInfo0(tree *parse.Tree, size uint64) {
 		}
 	}
 
+	title := treenode.ReadDocumentTitle(tree.Root)
+	name := title.Text
+	if IsBoxDoc(tree.Box, tree.ID) {
+		name = boxDocTitleName(name)
+	}
 	docInfo := map[string]any{
-		"titleFormat":   treenode.ReadDocumentTitle(tree.Root).Format,
+		"titleFormat":   title.Format,
 		"titleRevision": treenode.DocumentTitleRevision(tree.Root),
-		"titleEmpty":    treenode.ReadDocumentTitle(tree.Root).Empty,
+		"titleEmpty":    title.Empty,
 		"box":           tree.Box,
 		"rootID":        tree.ID,
-		"name":          treenode.ReadDocumentTitle(tree.Root).Text,
+		"name":          name,
 		"alias":         tree.Root.IALAttr("alias"),
 		"name1":         tree.Root.IALAttr("name"),
 		"memo":          tree.Root.IALAttr("memo"),

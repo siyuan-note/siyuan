@@ -1,6 +1,6 @@
 import {renderDocTreeRow, renderDocTreeRowHTML} from "../../layout/dock/docTree/row";
 import {updateNotebookBreadcrumbIcon} from "../../protyle/breadcrumb/iconRefresh";
-import {getDocTreeItem, isEncryptedDocTreeItem, notebookTreeItem} from "../../layout/dock/docTree/rowData";
+import {getDocTreeItem, isEncryptedDocTreeItem, notebookTreeItem, partitionNotebookTree} from "../../layout/dock/docTree/rowData";
 import {DocTreeController, getActiveDocTreeController} from "../../layout/dock/docTree/DocTreeController";
 import {refreshImportedDocTree} from "../../layout/dock/docTree/importRefresh";
 import type {IDocTreeItem} from "../../layout/dock/docTree/types";
@@ -173,6 +173,14 @@ export class MobileFiles extends Model {
         }, {capture: true, passive: true});
         filesElement.addEventListener("click", (event: MouseEvent & { target: HTMLElement }) => {
             let target = event.target as HTMLElement;
+            const item = this.docTree.getItemFromElement(target);
+            if (item?.unavailable && item.kind === "notebook") {
+                this.parentDocClick.cancel();
+                event.preventDefault();
+                event.stopPropagation();
+                if (!window.siyuan.config.readonly) openEncryptedNotebook(this.app, item.notebookId, item.name);
+                return;
+            }
             const parentTitle = target.closest<HTMLElement>(".b3-list-item__text");
             const parentRow = parentTitle?.parentElement;
             const isParentTitle = window.siyuan.config.fileTree.parentDocTitleClickMode !== 0 &&
@@ -506,7 +514,7 @@ export class MobileFiles extends Model {
                 await this.pinnedDocs.drop([source.id], state.pointerX, state.pointerY);
                 return;
             }
-            if (!target || target.id === source.id) { return; }
+            if (!target || target.unavailable || target.id === source.id) { return; }
             if (source.kind === "notebook") {
                 if (target.kind === "notebook" && window.siyuan.config.fileTree.sort === 6) {
                     await fetchSyncPost("/api/notebook/reorder", getRelativeReorderRequest([source.id], target.id, after));
@@ -579,7 +587,7 @@ export class MobileFiles extends Model {
         this.pinnedDocs.clearDrop();
         const row = target?.closest<HTMLElement>("li[data-tree-key]");
         const item = this.docTree.getItemFromElement(row);
-        if (!item || item.occurrenceKey === source.occurrenceKey ||
+        if (!item || item.unavailable || item.occurrenceKey === source.occurrenceKey ||
             (source.kind === "notebook" && item.kind !== "notebook")) { return; }
         if (source.kind === "document" && item.kind === "notebook") {
             row.classList.add("dragover");
@@ -693,18 +701,14 @@ export class MobileFiles extends Model {
     public init(init = true) {
         if (this.disposed) { return; }
         this.pinnedDocs?.scheduleRefresh();
-        const notebooks = window.siyuan.notebooks;
-        this.docTree.setRoots(notebooks.filter(item => !item.closed).map(item => ({
-            id: item.id, notebookId: item.id, path: "/", name: item.name, kind: "notebook",
-            subFileCount: item.subFileCount || 0, effectiveSortMode: item.sortMode, notebook: item,
-        })));
-        const closed = notebooks.filter(item => item.closed);
+        const {roots, closed} = partitionNotebookTree(window.siyuan.notebooks, window.siyuan.config.fileTree.showLockedNotebooks);
+        this.docTree.setRoots(roots);
         this.closeElement.lastElementChild.innerHTML = closed.map(item => this.genNotebook(item)).join("");
         this.closeElement.querySelector(".counter").textContent = String(closed.length);
         this.closeElement.classList.toggle("fn__none", closed.length === 0);
         if (init) {
             void restoreDocTreeState(this.docTree);
-            const hasOpen = notebooks.some(item => !item.closed);
+            const hasOpen = roots.length > 0;
             this.closeElement.style.height = hasOpen ? "42px" : "40%";
             this.closeElement.querySelector("svg").classList.toggle("b3-list-item__arrow--open", !hasOpen);
             this.closeElement.lastElementChild.classList.toggle("fn__none", hasOpen);

@@ -26,6 +26,7 @@ import {
     updatePublishConfig
 } from "./accessRuntime";
 import {sendAppSetting} from "./appRuntime";
+import {fileConfigApi} from "./fileRuntime";
 import zxcvbn = require("zxcvbn");
 import {canOpenExternalURL, getHostCapabilities} from "../../util/hostCapabilities";
 import {openNotebookArchiveDialog, openNotebookArchiveImportDialog} from "../notebookArchive";
@@ -751,7 +752,7 @@ const registerEncryptedNotebookGroup = (tab: SettingTabBuilder) => {
         html: () =>
             // 开关行：结构与标准 group.switch 一致（label + config-item + b3-switch fn__flex-center）
             `<label class="fn__flex b3-label config-item" data-config-item-id="access.__slot.encryptedNotebookStatus">
-	    ${genConfigItemMainHtml(window.siyuan.languages.enableEncryptedNotebook, window.siyuan.languages.encryptedNotebookTip + "<br><span class=\"ft__error\">" + window.siyuan.languages.encryptedNotebookRiskTip + "</span><br>" + window.siyuan.languages.featurePreview)}
+	    ${genConfigItemMainHtml(window.siyuan.languages.enableEncryptedNotebook, window.siyuan.languages.encryptedNotebookTip + "<br><span class=\"ft__error\">" + window.siyuan.languages.encryptedNotebookRiskTip + "</span>")}
     <span class="fn__space"></span>
     <input class="b3-switch fn__flex-center" id="encryptedNotebookSwitch" type="checkbox">
 </label>
@@ -839,6 +840,11 @@ const registerEncryptedNotebookGroup = (tab: SettingTabBuilder) => {
             },
         });
     }
+    group.switch("fileTree.showLockedNotebooks", {
+        title: window.siyuan.languages.showLockedNotebooks,
+        desc: window.siyuan.languages.showLockedNotebooksDesc,
+        save: (value) => fileConfigApi.patch("showLockedNotebooks", value),
+    });
 };
 
 const isEncryptedNotebookDisableBlockedBySync = () => {

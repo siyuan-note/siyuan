@@ -1,12 +1,12 @@
 // 此文件由内核契约生成，请运行 pnpm run api:generate 更新。
 
-export type AIActionRequestInput = { "action": string; "background"?: boolean | null; "ids": Array<string>; };
+export type AIActionRequestInput = { "action": string; "background"?: boolean | null; "builtinRequestKey"?: string; "ids": Array<string>; "modelId"?: string; };
 
 export type AIAgentAttachment = { "detail"?: string; "documentId": string; "height"?: number; "mimeType"?: string; "path": string; "pdfImage"?: AIPDFImageSelection; "type": string; "width"?: number; };
 
 export type AIAgentAttachmentInput = { "detail"?: string | null; "documentId"?: string | null; "height"?: number | null; "mimeType"?: string | null; "path"?: string | null; "pdfImage"?: AIPDFImageSelectionInput | null; "type"?: string | null; "width"?: number | null; };
 
-export type AIAgentChatRequestInput = { "blockHTML"?: string | null; "contentRevision"?: number | null; "editorContext"?: AIEditorContextInput | null; "frontendCapabilities"?: Array<AIFrontendCapabilityInput> | null; "language"?: string | null; "message"?: string | null; "model"?: string | null; "reasoningEffort"?: string | null; "references"?: Array<AIReferenceInput> | null; "regenerate"?: boolean | null; "sessionID"?: string | null; "userEntryID"?: string | null; };
+export type AIAgentChatRequestInput = { "blockHTML"?: string | null; "builtinRequestKey"?: string; "contentRevision"?: number | null; "editorContext"?: AIEditorContextInput | null; "frontendCapabilities"?: Array<AIFrontendCapabilityInput> | null; "language"?: string | null; "message"?: string | null; "model"?: string | null; "reasoningEffort"?: string | null; "references"?: Array<AIReferenceInput> | null; "regenerate"?: boolean | null; "sessionID"?: string | null; "userEntryID"?: string | null; };
 
 export type AIAgentGoogleToolCallProviderData = { "thoughtSignature"?: string; };
 
@@ -20,9 +20,9 @@ export type AIAgentMessage = { "content": string; "editorContext"?: AIEditorCont
 
 export type AIAgentMessageInput = { "content"?: string | null; "editorContext"?: AIEditorContextInput | null; "entryID"?: string | null; "nativeContent"?: AINativeContentInput | null; "reasoningContent"?: string | null; "references"?: Array<AIReferenceInput> | null; "responseOutput"?: Array<JSONValue> | null; "responseOutputTokens"?: number | null; "role"?: string | null; "roundID"?: string | null; "toolCalls"?: Array<AIAgentToolCallInput> | null; };
 
-export type AIAgentToolCall = { "arguments": { [key: string]: JSONValue } | null; "argumentsJSON"?: string; "attachments"?: Array<AIAgentAttachment>; "id"?: string; "name": string; "providerData"?: AIAgentToolCallProviderData; "result"?: string; "state"?: string; };
+export type AIAgentToolCall = { "arguments": { [key: string]: JSONValue } | null; "argumentsJSON"?: string; "attachments"?: Array<AIAgentAttachment>; "id"?: string; "name": string; "providerData"?: AIAgentToolCallProviderData; "result"?: string; "sourceNotebookIds"?: Array<string> | null; "state"?: string; };
 
-export type AIAgentToolCallInput = { "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AIAgentAttachmentInput> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AIAgentToolCallProviderDataInput | null; "result"?: string | null; "state"?: string | null; };
+export type AIAgentToolCallInput = { "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AIAgentAttachmentInput> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AIAgentToolCallProviderDataInput | null; "result"?: string | null; "sourceNotebookIds"?: Array<string> | null; "state"?: string | null; };
 
 export type AIAgentToolCallProviderData = { "google"?: AIAgentGoogleToolCallProviderData; };
 
@@ -30,7 +30,69 @@ export type AIAgentToolCallProviderDataInput = { "google"?: AIAgentGoogleToolCal
 
 export type AIBrowserCapabilityResultRequestInput = { "callID"?: string | null; "isError"?: boolean | null; "result"?: string | null; "structuredContent"?: JSONValue | null; "structuredContentSet"?: boolean | null; };
 
+export type AIBuiltinAccepted = { "priceVersion": string; "requestId": string; "requestKey": string; };
+
+export type AIBuiltinAccount = { "accountStatus": number; "availableUnits"?: string; "cashAvailableUnits"?: string; "channels"?: Array<AIBuiltinChannel>; "contractVersion": number; "debtUnits"?: string; "giftAvailableUnits"?: string; "hasAIHistory": boolean; "hasPaidAIRecharge"?: boolean; "limits"?: AIBuiltinLimits; "models"?: Array<AIBuiltinModel>; "priceVersion"?: string; "prices"?: Array<AIBuiltinPrice>; "reason"?: string; "retryAfterSeconds"?: number; "serviceState"?: string; "statusVersion": number; };
+
+export type AIBuiltinAppStoreOrder = { "appAccountToken": string; "id": string; "orderAmountFen": number; "productId": string; "reason"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinAppStoreRequestInput = { "productId": string; "requestKey": string; };
+
+export type AIBuiltinAutomationRequestInput = { "reasoningEffort"?: string; };
+
+export type AIBuiltinBilling = { "availableUnits": string; "billingState": string; "cachedTokens"?: number; "cashChargedUnits": string | null; "chargedUnits": string | null; "completionTokens"?: number; "debtIncurredUnits": string | null; "generationState": string; "giftChargedUnits": string | null; "promptTokens"?: number; "reason"?: string; "requestId": string; "requestKey": string; "retryAfterSeconds"?: number; "settlementReason": string | null; "terminal": boolean; "totalTokens": number | null; };
+
+export type AIBuiltinCapabilities = { "reasoning": boolean; "text": boolean; "tools": boolean; "vision": boolean; };
+
+export type AIBuiltinChannel = { "enabled": boolean; "maxAmountFen"?: number; "minAmountFen"?: number; "orderAmountFen"?: number; "paymentChannel": string; "productId"?: string; };
+
+export type AIBuiltinDelta = { "text": string; };
+
+export type AIBuiltinGrantBill = { "createdAt": number; "grantReason": string; "grantState": string; "grantedUnits": string; "id": string; "remainingUnits": string; };
+
+export type AIBuiltinGrantBills = { "items": Array<AIBuiltinGrantBill> | null; "nextCursor": string | null; "reason"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinLimits = { "maxImageBytes": number; "maxImages": number; "maxOutputTokens": number; "maxRequestBytes": number; "maxStreamSeconds": number; "maxTextBytes": number; };
+
+export type AIBuiltinLookupRequestInput = { "requestId"?: string; "requestKey"?: string; };
+
+export type AIBuiltinModel = { "capabilities": AIBuiltinCapabilities; "defaultReasoningEffort": string; "modelKey": string; "name": string; "providerKey": string; "reasoningEfforts": Array<string> | null; };
+
+export type AIBuiltinOutputDone = { "finishReason": string; "generationState": string; };
+
+export type AIBuiltinPageRequestInput = { "cursor"?: string; "limit"?: number; };
+
+export type AIBuiltinPrice = { "currency": string; "effectiveAt": number; "hitPriceUnits": string; "meteringMode": string; "missPriceUnits": string; "modelKey": string; "outputPriceUnits": string; "priceSlot": string; "providerKey": string; "timeZone": string; "tokensPerUnit": number; };
+
+export type AIBuiltinRecharge = { "alipayPayDeadlineAt": number | null; "availableAfterCreditUnits": string | null; "createdAt": number; "creditedUnits": string; "debtRepaidAtCreditUnits": string; "id": string; "orderAmountFen": number; "orderState": string; "paidAmount": string | null; "paidAt": number | null; "paidCurrency": string | null; "paymentChannel": string; "reason"?: string; "retryAfterSeconds"?: number; "transactionId": string | null; };
+
+export type AIBuiltinRechargeBills = { "items": Array<AIBuiltinRecharge> | null; "nextCursor": string | null; "reason"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinRechargeRequestInput = { "id": string; };
+
+export type AIBuiltinRequest = { "billingState": string; "cashChargedUnits": string | null; "chargedUnits": string | null; "debtIncurredUnits": string | null; "generationState": string; "giftChargedUnits": string | null; "reason"?: string; "requestId": string; "requestKey": string; "retryAfterSeconds"?: number; "settlementReason": string | null; "terminal": boolean; "totalTokens": number | null; };
+
 export type AIBuiltinSkillInfo = { "description": string; "digest": string; "enabled": boolean; "id": string; "name": string; "source": string; "version": string; };
+
+export type AIBuiltinStreamError = { "availableUnits"?: string; "reason"?: string; "requestId"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinStreamFailure = { "availableUnits"?: string; "reason"?: string; "retryAfterSeconds"?: number; };
+
+export type AIBuiltinStreamRequestInput = { "requestKey": string; };
+
+export type AIBuiltinToolDelta = { "arguments"?: string; "id"?: string; "index": number; "name"?: string; };
+
+export type AIBuiltinUsage = { "asOf": number; "availableUnits": string; "daily": Array<AIBuiltinUsageDay> | null; "lifetimeChargedUnits": string; "models": Array<AIBuiltinUsageModel> | null; "period": AIBuiltinUsagePeriod; "reason"?: string; "retryAfterSeconds"?: number; "timeZone": string; };
+
+export type AIBuiltinUsageDay = { "cashChargedUnits": string; "chargedUnits": string; "day": string; "debtIncurredUnits": string; "giftChargedUnits": string; "requestCount": number; "totalTokens": number | null; };
+
+export type AIBuiltinUsageModel = { "daily": Array<AIBuiltinUsageDay> | null; "modelKey": string; "providerKey": string; "sums": AIBuiltinUsageTotals; };
+
+export type AIBuiltinUsagePeriod = { "cashChargedUnits": string; "chargedUnits": string; "debtIncurredUnits": string; "from": string; "giftChargedUnits": string; "requestCount": number; "to": string; "totalTokens": number | null; };
+
+export type AIBuiltinUsageRequestInput = { "from"?: string; "modelKey"?: string; "providerKey"?: string; "range"?: string; "to"?: string; };
+
+export type AIBuiltinUsageTotals = { "cashChargedUnits": string; "chargedUnits": string; "debtIncurredUnits": string; "giftChargedUnits": string; "requestCount": number; "totalTokens": number | null; };
 
 export type AICapabilityAction = { "effects": AIToolEffects; "name": string; };
 
@@ -48,7 +110,7 @@ export type AIEditorActionIDRequestInput = { "id": string; };
 
 export type AIEditorActionSaveRequestInput = { "action": string; "id"?: string | null; "name": string; };
 
-export type AIEditorChatRequestInput = { "action"?: string | null; "history"?: Array<AIEditorMessageInput> | null; "ids"?: Array<string> | null; "input"?: string | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "taskID"?: string | null; };
+export type AIEditorChatRequestInput = { "action"?: string | null; "builtinRequestKey"?: string; "history"?: Array<AIEditorMessageInput> | null; "ids"?: Array<string> | null; "input"?: string | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "taskID"?: string | null; };
 
 export type AIEditorContext = { "activeDocID"?: string; "activeDocTitle"?: string; "focusedBlockID"?: string; "notebookID"?: string; "selectedBlockIDs"?: Array<string>; "visibleBlockIDs"?: Array<string>; };
 
@@ -84,7 +146,7 @@ export type AIMemoryListData = { "errors": Array<string> | null; "incomplete": b
 
 export type AIMemoryListRequestInput = { "limit"?: number; "offset"?: number; "query"?: string; };
 
-export type AIMemoryMaintainRequestInput = { "operationId": string; "sourceIDs"?: Array<string>; "text": string; };
+export type AIMemoryMaintainRequestInput = { "builtinRequestKey"?: string; "operationId": string; "sourceIDs"?: Array<string>; "text": string; };
 
 export type AIMemoryOverviewData = { "count": number; "countComplete": boolean; "memory": string; "stale": boolean; "user": string; };
 
@@ -106,11 +168,11 @@ export type AIMemoryTaskStarted = { "taskId": string; };
 
 export type AIMemoryTranslateData = { "language": string; "memory": string; };
 
-export type AIMemoryTranslateRequestInput = { "language": string; "memory": string; };
+export type AIMemoryTranslateRequestInput = { "builtinRequestKey"?: string; "language": string; "memory": string; };
 
-export type AIMessageRequestInput = { "msg": string; };
+export type AIMessageRequestInput = { "builtinRequestKey"?: string; "modelId"?: string; "msg": string; };
 
-export type AIModelRequestInput = { "model": string; "provider"?: string | null; "providerConfig"?: SettingProviderInput | null; };
+export type AIModelRequestInput = { "builtinRequestKey"?: string; "model": string; "modelId"?: string; "provider"?: string | null; "providerConfig"?: SettingProviderInput | null; };
 
 export type AIModelTestData = { "available": Array<string> | null; "matched": boolean; "msg"?: string; };
 
@@ -119,6 +181,8 @@ export type AIModelsData = { "contextLengths": Record<string, number> | null; "d
 export type AINativeContent = { "blocks": Array<JSONValue> | null; "protocol": string; "version": number; };
 
 export type AINativeContentInput = { "blocks": Array<JSONValue>; "protocol": string; "version": number; };
+
+export type AIOCRAssetRequestInput = { "builtinRequestKey"?: string; "modelId"?: string; "path": string; };
 
 export type AIPDFImageSelection = { "object": number; "page": number; "revision": string; };
 
@@ -141,6 +205,8 @@ export type AIRerankTestData = { "matched": boolean; "msg"?: string; };
 export type AISSEAgentError = { "message": string; "snapshotFailed"?: boolean; };
 
 export type AISSEBrowserCapabilityCall = { "arguments": { [key: string]: JSONValue } | null; "callID": string; "capabilityID": string; "generation": number; "name": string; };
+
+export type AISSEBuiltinRequest = { "requestKey": string; "titleSnapshotId"?: string; };
 
 export type AISSEConfirm = { "arguments": { [key: string]: JSONValue } | null; "confirmID": string; "effects": AIToolEffects; "forced": boolean; "name": string; };
 
@@ -188,9 +254,9 @@ export type AISessionExtensionAIAgentMessage = ({ "content"?: string | null; "ed
 
 export type AISessionExtensionAIAgentMessageInput = ({ "content"?: string | null; "editorContext"?: AISessionExtensionAIEditorContextInput | null; "entryID"?: string | null; "nativeContent"?: AISessionExtensionAINativeContentInput | null; "reasoningContent"?: string | null; "references"?: Array<AISessionExtensionAIReferenceInput> | null; "responseOutput"?: Array<JSONValue> | null; "responseOutputTokens"?: number | null; "role"?: string | null; "roundID"?: string | null; "toolCalls"?: Array<AISessionExtensionAIAgentToolCallInput> | null; } & { [key: string]: JSONValue });
 
-export type AISessionExtensionAIAgentToolCall = ({ "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AISessionExtensionAIAgentAttachment> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AISessionExtensionAIAgentToolCallProviderData | null; "result"?: string | null; "state"?: string | null; } & { [key: string]: JSONValue });
+export type AISessionExtensionAIAgentToolCall = ({ "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AISessionExtensionAIAgentAttachment> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AISessionExtensionAIAgentToolCallProviderData | null; "result"?: string | null; "sourceNotebookIds"?: Array<string> | null; "state"?: string | null; } & { [key: string]: JSONValue });
 
-export type AISessionExtensionAIAgentToolCallInput = ({ "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AISessionExtensionAIAgentAttachmentInput> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AISessionExtensionAIAgentToolCallProviderDataInput | null; "result"?: string | null; "state"?: string | null; } & { [key: string]: JSONValue });
+export type AISessionExtensionAIAgentToolCallInput = ({ "arguments"?: { [key: string]: JSONValue } | null; "argumentsJSON"?: string | null; "attachments"?: Array<AISessionExtensionAIAgentAttachmentInput> | null; "id"?: string | null; "name"?: string | null; "providerData"?: AISessionExtensionAIAgentToolCallProviderDataInput | null; "result"?: string | null; "sourceNotebookIds"?: Array<string> | null; "state"?: string | null; } & { [key: string]: JSONValue });
 
 export type AISessionExtensionAIAgentToolCallProviderData = ({ "google"?: AISessionExtensionAIAgentGoogleToolCallProviderData | null; } & { [key: string]: JSONValue });
 
@@ -258,7 +324,7 @@ export type AISkillRenameRequestInput = { "newName"?: string | null; "oldName"?:
 
 export type AISkillSaveRequestInput = { "content"?: string | null; "name"?: string | null; "source"?: string | null; };
 
-export type AITitleRequestInput = { "language"?: string | null; "message"?: string | null; "model"?: string | null; };
+export type AITitleRequestInput = { "builtinRequestKey"?: string; "language"?: string | null; "message"?: string | null; "model"?: string | null; "snapshotId"?: string; };
 
 export type AIToolEffects = { "dataEgress"?: boolean; "externalCost"?: boolean; "localRead"?: boolean; "localWrite"?: boolean; };
 
@@ -1422,9 +1488,11 @@ export type FlashcardQueryInput = { "root": FlashcardQueryExpressionFieldsInput;
 
 export type FlashcardReviewState = { "buriedReason"?: string; "buriedUntil"?: number; "cardID": string; "difficulty": number; "due": number; "elapsedDays": number; "lapses": number; "lastReview"?: number; "reps": number; "scheduledDays": number; "stability": number; "state": string; "stateRevisionID": string; "suspended": boolean; };
 
-export type FlashcardSearchOptionsInput = { "groupBySource"?: boolean | null; "includeBuried"?: boolean | null; "includeConflicts"?: boolean | null; "includeInactive"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "limit"?: number | null; "now"?: number | null; "offset"?: number | null; "returnCards"?: boolean | null; "sortBy"?: "due" | "reps" | "interval" | "difficulty" | "stability"; "sortDescending"?: boolean | null; };
+export type FlashcardSearchOptionsInput = { "groupBySource"?: boolean | null; "includeBuried"?: boolean | null; "includeConflicts"?: boolean | null; "includeInactive"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "includeTotal"?: boolean | null; "limit"?: number | null; "now"?: number | null; "offset"?: number | null; "orderedCardIDs"?: Array<string> | null; "returnCards"?: boolean | null; "sortBy"?: "due" | "reps" | "interval" | "difficulty" | "stability" | "createdAt" | "priority"; "sortDescending"?: boolean | null; };
 
 export type FlashcardSearchResult = { "card": FlashcardCard; "cardTagIDs": Array<string> | null; "defaultPresetID": string; "effectivePresetID": string; "effectivePriority": string; "effectiveTagIDs": Array<string> | null; "hasUnresolvedConflict"?: boolean; "inheritedPriority": string; "reviewState": FlashcardReviewState; "sourceAvailable": boolean; "sourceBlockID"?: string; "sourceNotebookID"?: string; "sourcePath"?: string; "sourcePriority": string; "sourceRootID"?: string; "sourceStatus": string; "sourceTagIDs": Array<string> | null; "sourceTitle"?: string; "sourceType": string; };
+
+export type FlashcardSourceBlockIDsRequestInput = { "blockIDs": Array<string>; };
 
 export type FlashcardV2ActivateFlashcardMigrationRequestInput = { "migrationID"?: string | null; "recordDigest"?: string | null; };
 
@@ -1476,9 +1544,9 @@ export type FlashcardV2CardSchema = { "builtinType"?: string; "createdAt": numbe
 
 export type FlashcardV2CardSchemaField = { "id": string; "name": string; "required": boolean; "sort": number; "type": string; };
 
-export type FlashcardV2CardSearchOptionsInput = { "groupBySource"?: boolean | null; "includeBuried"?: boolean | null; "includeConflicts"?: boolean | null; "includeInactive"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "limit"?: number | null; "now"?: number | null; "offset"?: number | null; "returnCards"?: boolean | null; "sortBy"?: "due" | "reps" | "interval" | "difficulty" | "stability"; "sortDescending"?: boolean | null; };
+export type FlashcardV2CardSearchOptionsInput = { "groupBySource"?: boolean | null; "includeBuried"?: boolean | null; "includeConflicts"?: boolean | null; "includeInactive"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "limit"?: number | null; "now"?: number | null; "offset"?: number | null; "orderedCardIDs"?: Array<string> | null; "returnCards"?: boolean | null; "sortBy"?: "due" | "reps" | "interval" | "difficulty" | "stability" | "createdAt" | "priority"; "sortDescending"?: boolean | null; };
 
-export type FlashcardV2CardSearchResult = { "card": FlashcardV2Card; "cardTagIDs": Array<string> | null; "defaultPresetID": string; "effectivePresetID": string; "effectivePriority": string; "effectiveTagIDs": Array<string> | null; "inheritedPriority": string; "reviewState": FlashcardV2ReviewState; "sourceAvailable": boolean; "sourceNotebookID"?: string; "sourcePath"?: string; "sourcePriority": string; "sourceRootID"?: string; "sourceStatus": string; "sourceTagIDs": Array<string> | null; "sourceType": string; };
+export type FlashcardV2CardSearchResult = { "card": FlashcardV2Card; "cardTagIDs": Array<string> | null; "defaultPresetID": string; "effectivePresetID": string; "effectivePriority": string; "effectiveTagIDs": Array<string> | null; "hasUnresolvedConflict"?: boolean; "inheritedPriority": string; "reviewState": FlashcardV2ReviewState; "sourceAvailable": boolean; "sourceNotebookID"?: string; "sourcePath"?: string; "sourcePriority": string; "sourceRootID"?: string; "sourceStatus": string; "sourceTagIDs": Array<string> | null; "sourceType": string; };
 
 export type FlashcardV2CardSource = { "defaultPresetID"?: string; "disabledTemplateIDs"?: Array<string>; "generationConfig": JSONValue; "id": string; "pluginData"?: JSONValue; "pluginDataVersion"?: number; "pluginNamespace"?: string; "primaryRefID": string; "priority"?: string; "schemaID": string; "sourceType": string; "status": string; };
 
@@ -1496,6 +1564,8 @@ export type FlashcardV2DeleteInvalidSourcesRequestInput = { "changedAt"?: number
 
 export type FlashcardV2DeleteInvalidSourcesResult = { "deleted": Array<string> | null; "skipped": Array<string> | null; };
 
+export type FlashcardV2DeleteTagRequestInput = { "deletedAt": number; "operationID": string; "tagID": string; "token": string; };
+
 export type FlashcardV2EntityConflictGroup = { "detectedAt": number; "entityID": string; "entityType": string; "revisions": Array<FlashcardV2EntityRevision> | null; "selectedRevisionID": string; };
 
 export type FlashcardV2EntityData = { "found": boolean; "revision": FlashcardV2EntityRevision; };
@@ -1506,7 +1576,7 @@ export type FlashcardV2EntityMutationInput = { "deleted"?: boolean | null; "enti
 
 export type FlashcardV2EntityMutationResult = { "batch": FlashcardV2OperationBatch; "revisions": Array<FlashcardV2EntityRevision> | null; };
 
-export type FlashcardV2EntityPage = { "entities": Array<FlashcardV2EntityRevision> | null; "total": number; };
+export type FlashcardV2EntityPage = { "defaultPresetID"?: string; "defaultPresetWeights"?: Array<number>; "entities": Array<FlashcardV2EntityRevision> | null; "total": number; };
 
 export type FlashcardV2EntityRevision = { "deleted": boolean; "entityID": string; "entityType": string; "parentRevisionIDs"?: Array<string>; "payload": JSONValue; "revisionID": string; "updatedAt": number; };
 
@@ -1568,6 +1638,8 @@ export type FlashcardV2OrderedSourceDetailsRequestInput = { "sourceID": string; 
 
 export type FlashcardV2PreviewFlashcardReviewSetRequestInput = { "options"?: FlashcardV2CardSearchOptionsInput | null; "query"?: FlashcardV2QueryASTInput | null; "reviewSetID"?: string | null; };
 
+export type FlashcardV2PreviewTagDeletionRequestInput = { "tagID": string; };
+
 export type FlashcardV2QueryASTInput = { "root"?: FlashcardV2QueryExpressionInput | null; "version"?: number | null; };
 
 export type FlashcardV2QueryExpressionInput = { "children"?: Array<FlashcardV2QueryExpressionInput> | null; "comparator"?: string | null; "field"?: string | null; "operator"?: string | null; "value"?: JSONValue | null; };
@@ -1584,7 +1656,7 @@ export type FlashcardV2ReorderAdvancedSourceResult = { "batch": FlashcardV2Opera
 
 export type FlashcardV2RestoreSourceHistoryRequestInput = { "expectedRevisionID"?: string | null; "operationID"?: string | null; "revisionID"?: string | null; "sourceID"?: string | null; "updatedAt"?: number | null; };
 
-export type FlashcardV2ReviewRequestInput = { "answerResult"?: JSONValue | null; "buryUntil"?: number | null; "cardID"?: string | null; "durationMS"?: number | null; "operationID"?: string | null; "rating"?: string | null; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewedAt"?: number | null; "sessionID"?: string | null; "stateRevisionID"?: string | null; };
+export type FlashcardV2ReviewRequestInput = { "answerResult"?: JSONValue | null; "buryUntil"?: number | null; "cardID"?: string | null; "durationMS"?: number | null; "learnAhead"?: boolean | null; "operationID"?: string | null; "rating"?: string | null; "requeueAgain"?: boolean | null; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewedAt"?: number | null; "sessionID"?: string | null; "stateRevisionID"?: string | null; };
 
 export type FlashcardV2ReviewResult = { "afterState"?: FlashcardV2ReviewStateSnapshot; "batch": FlashcardV2OperationBatch; "beforeState": FlashcardV2ReviewStateSnapshot; "buriedSiblingIDs": Array<string> | null; "event": FlashcardV2Event; "leechTagged": boolean; "presetRevisionID": string; "schedulerVersion": string; "sessionCard"?: FlashcardV2SessionCard; "skippedSessionCardIDs": Array<string> | null; };
 
@@ -1606,13 +1678,13 @@ export type FlashcardV2SaveStudyPolicyRequestInput = { "defaultPresetID"?: strin
 
 export type FlashcardV2SaveTagRequestInput = { "expectedRevisionID"?: string | null; "name"?: string | null; "operationID"?: string | null; "parentID"?: string | null; "tagID"?: string | null; "updatedAt"?: number | null; };
 
-export type FlashcardV2SessionCard = { "cardID": string; "dynamicOptions"?: Array<FlashcardV2SessionChoiceOption>; "id": string; "optionOrder"?: Array<string>; "sessionID": string; "skipReason"?: string; "sort": number; "stateRevisionID"?: string; "status": "queued" | "shown" | "reviewed" | "skipped"; "stepResults"?: JSONValue; };
+export type FlashcardV2SessionCard = { "cardID": string; "dynamicOptions"?: Array<FlashcardV2SessionChoiceOption>; "id": string; "optionOrder"?: Array<string>; "practiceAttempt"?: number; "sessionID": string; "skipReason"?: string; "sort": number; "stateRevisionID"?: string; "status": "queued" | "shown" | "reviewed" | "skipped"; "stepResults"?: JSONValue; };
 
 export type FlashcardV2SessionCardUpdateRequestInput = { "cardID"?: string | null; "operationID"?: string | null; "sessionID"?: string | null; "skipReason"?: string | null; "status"?: string | null; "updatedAt"?: number | null; };
 
 export type FlashcardV2SessionChoiceOption = { "entityID": string; "entityType": string; "id": string; };
 
-export type FlashcardV2SessionQueueCard = { "card": FlashcardV2Card; "repeatDue"?: number; "reviewState": FlashcardV2ReviewState; "sessionCard": FlashcardV2SessionCard; };
+export type FlashcardV2SessionQueueCard = { "card": FlashcardV2Card; "repeatDue"?: number; "reviewState": FlashcardV2ReviewState; "sessionCard": FlashcardV2SessionCard; "undoBlocked"?: boolean; };
 
 export type FlashcardV2SetReviewSetMembershipsRequestInput = { "cardIDs"?: Array<string> | null; "changedAt"?: number | null; "mode"?: string | null; "operationID"?: string | null; "reviewSetID"?: string | null; };
 
@@ -1658,15 +1730,19 @@ export type FlashcardV2StatisticsStudyDay = { "correct": number; "durationKnown"
 
 export type FlashcardV2StatisticsTimePoint = { "correct": number; "durationKnown": number; "durationTotalMS": number; "reviews": number; "start": number; "uniqueCards": number; };
 
-export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
+export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reinforcementLimit"?: number | null; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
 
-export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
+export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "presetDailyLimited"?: boolean; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
 
-export type FlashcardV2StudySession = { "cardIDs"?: Array<string>; "endedAt"?: number; "id": string; "includeBuried": boolean; "includePaused": boolean; "includeSuspended": boolean; "newLimit": number; "queryAST"?: JSONValue; "reviewDayEnd"?: number; "reviewDayStart"?: number; "reviewLimit": number; "reviewMode": string; "reviewSetID"?: string; "reviewSetIDs"?: Array<string>; "seed": string; "selectionDigest": string; "startedAt": number; "status": string; };
+export type FlashcardV2StudySession = { "cardIDs"?: Array<string>; "endedAt"?: number; "id": string; "includeBuried": boolean; "includePaused": boolean; "includeSuspended": boolean; "newLimit": number; "queryAST"?: JSONValue; "reinforcementLimit"?: number; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reinforcementTotal"?: number; "reviewDayEnd"?: number; "reviewDayStart"?: number; "reviewLimit": number; "reviewMode": string; "reviewSetID"?: string; "reviewSetIDs"?: Array<string>; "seed": string; "selectionDigest": string; "startedAt": number; "status": string; };
 
 export type FlashcardV2SummariesData = { "summaries": Record<string, FlashcardV2ReviewSetSummary> | null; };
 
 export type FlashcardV2SummarizeFlashcardReviewSetsRequestInput = { "now"?: number | null; "reviewSetIDs"?: Array<string> | null; };
+
+export type FlashcardV2TagDeletionPreview = { "cardCount": number; "childCount": number; "protected": boolean; "reviewSets": Array<FlashcardV2TagDeletionReviewSet> | null; "sourceCount": number; "token": string; };
+
+export type FlashcardV2TagDeletionReviewSet = { "id": string; "name": string; };
 
 export type FlashcardV2TypedAnswerConfigInput = { "caseSensitive"?: boolean | null; "collapseWhitespace"?: boolean | null; "fuzzyMaxDistance"?: number | null; "fuzzyMaxRatio"?: number | null; "ignoreDiacritics"?: boolean | null; "trimWhitespace"?: boolean | null; };
 
@@ -2180,7 +2256,7 @@ export type PublishedBlockInfo = { "publishAccessRequired": true; "rootID": stri
 
 export type PutFileRequestInput = { "app"?: string; "file"?: Blob; "isDir"?: string; "modTime"?: string; "path"?: string; };
 
-export type QueryFlashcardsData = { "cards": Array<FlashcardSearchResult>; };
+export type QueryFlashcardsData = { "cards": Array<FlashcardSearchResult>; "total"?: number; };
 
 export type QueryFlashcardsRequestInput = { "options"?: FlashcardSearchOptionsInput | null; "query"?: FlashcardQueryInput | null; };
 
@@ -2472,7 +2548,7 @@ export type SetEntryVisibilityRequestInput = { "active"?: string | null; "profil
 
 export type SetExportRequestInput = { "addTitle"?: boolean | null; "blockEmbedMode"?: number | null; "blockRefMode"?: number | null; "blockRefTextLeft"?: string | null; "blockRefTextRight"?: string | null; "fileAnnotationRefMode"?: number | null; "headingNumber"?: boolean | null; "imageWatermarkDesc"?: string | null; "imageWatermarkStr"?: string | null; "includeRelatedDocs"?: boolean | null; "includeSubDocs"?: boolean | null; "inlineMemo"?: boolean | null; "markdownYFM"?: boolean | null; "pandocBin"?: string | null; "pandocParams"?: string | null; "paragraphBeginningSpace"?: boolean | null; "pdfFooter"?: string | null; "pdfWatermarkDesc"?: string | null; "pdfWatermarkStr"?: string | null; "removeAssetsID"?: boolean | null; "tagCloseMarker"?: string | null; "tagOpenMarker"?: string | null; };
 
-export type SetFiletreeRequestInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
+export type SetFiletreeRequestInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
 
 export type SetFlashcardEditLaterRequestInput = { "cardID": string; "changedAt": number; "enabled": boolean; "expectedRevisionID"?: string; "note"?: string; "operationID": string; };
 
@@ -2524,9 +2600,9 @@ export type SettingAIWeb = { "apiKey": string; "exaApiKey": string; "fetchProvid
 
 export type SettingAIWebInput = { "apiKey"?: string | null; "exaApiKey"?: string | null; "fetchProvider"?: string | null; "searchProvider"?: string | null; "timeout"?: number | null; };
 
-export type SettingAgent = { "approvalPolicy": SettingApprovalPolicy | null; "capabilityPolicy": SettingCapabilityPolicy | null; "confirmTimeout": number; "maxCompletionTokens": number; "maxRetries": number; "maxToolCallRounds": number; "modelId": string; "sessionTimeout": number; "skills": SettingAgentSkills | null; "streamIdleTimeout": number; "streamingMarkdown": boolean; "temperature": number; };
+export type SettingAgent = { "approvalPolicy": SettingApprovalPolicy | null; "builtinDefault": SettingBuiltinAIDefault | null; "capabilityPolicy": SettingCapabilityPolicy | null; "confirmTimeout": number; "maxCompletionTokens": number; "maxRetries": number; "maxToolCallRounds": number; "modelId": string; "sessionTimeout": number; "skills": SettingAgentSkills | null; "streamIdleTimeout": number; "streamingMarkdown": boolean; "temperature": number; };
 
-export type SettingAgentInput = { "approvalPolicy"?: SettingApprovalPolicyInput | null; "capabilityPolicy"?: SettingCapabilityPolicyInput | null; "confirmTimeout"?: number | null; "maxCompletionTokens"?: number | null; "maxRetries"?: number | null; "maxToolCallRounds"?: number | null; "modelId"?: string | null; "sessionTimeout"?: number | null; "skills"?: SettingAgentSkillsInput | null; "streamIdleTimeout"?: number | null; "streamingMarkdown"?: boolean | null; "temperature"?: number | null; };
+export type SettingAgentInput = { "approvalPolicy"?: SettingApprovalPolicyInput | null; "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "capabilityPolicy"?: SettingCapabilityPolicyInput | null; "confirmTimeout"?: number | null; "maxCompletionTokens"?: number | null; "maxRetries"?: number | null; "maxToolCallRounds"?: number | null; "modelId"?: string | null; "sessionTimeout"?: number | null; "skills"?: SettingAgentSkillsInput | null; "streamIdleTimeout"?: number | null; "streamingMarkdown"?: boolean | null; "temperature"?: number | null; };
 
 export type SettingAgentSkills = { "builtinDisabled": Array<string> | null; "userEnabled": Array<string> | null; };
 
@@ -2590,6 +2666,10 @@ export type SettingBootAppearanceSelection = { "appearance": string; "provider":
 
 export type SettingBootAppearancesData = { "appearances": Array<SettingBootAppearance | null> | null; "current": SettingBootAppearanceCurrent; };
 
+export type SettingBuiltinAIDefault = { "cloudRegion": number; "deviceId": string; "modelId": string; "statusVersion": number; "userId": string; "workspaceDir": string; };
+
+export type SettingBuiltinAIDefaultInput = { "cloudRegion": number; "deviceId": string; "modelId": string; "statusVersion": number; "userId": string; "workspaceDir": string; };
+
 export type SettingCapabilityApproval = { "actions": Record<string, string> | null; "default": string; };
 
 export type SettingCapabilityApprovalInput = { "actions"?: Record<string, string> | null; "default"?: string | null; };
@@ -2608,9 +2688,9 @@ export type SettingDecisionProfile = { "apiKey": string; "endpoint": string; "na
 
 export type SettingDecisionProfileInput = { "apiKey": string; "endpoint": string; "name": string; "timeout": number; };
 
-export type SettingEditing = { "maxCompletionTokens": number; "maxHistoryMessages": number; "modelId": string; "reasoningEffort": string; "temperature": number; };
+export type SettingEditing = { "builtinDefault": SettingBuiltinAIDefault | null; "maxCompletionTokens": number; "maxHistoryMessages": number; "modelId": string; "reasoningEffort": string; "temperature": number; };
 
-export type SettingEditingInput = { "maxCompletionTokens"?: number | null; "maxHistoryMessages"?: number | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "temperature"?: number | null; };
+export type SettingEditingInput = { "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "maxCompletionTokens"?: number | null; "maxHistoryMessages"?: number | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "temperature"?: number | null; };
 
 export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayImgTitleAbove": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "localFileOpenConfirmation": "all" | "risky-or-unknown"; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "mindmapDefaultNodeShape": string; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "rtl": boolean; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
 
@@ -2638,9 +2718,9 @@ export type SettingExport = { "addTitle": boolean; "blockEmbedMode": number; "bl
 
 export type SettingExportInput = { "addTitle"?: boolean | null; "blockEmbedMode"?: number | null; "blockRefMode"?: number | null; "blockRefTextLeft"?: string | null; "blockRefTextRight"?: string | null; "fileAnnotationRefMode"?: number | null; "headingNumber"?: boolean | null; "imageWatermarkDesc"?: string | null; "imageWatermarkStr"?: string | null; "includeRelatedDocs"?: boolean | null; "includeSubDocs"?: boolean | null; "inlineMemo"?: boolean | null; "markdownYFM"?: boolean | null; "pandocBin"?: string | null; "pandocParams"?: string | null; "paragraphBeginningSpace"?: boolean | null; "pdfFooter"?: string | null; "pdfWatermarkDesc"?: string | null; "pdfWatermarkStr"?: string | null; "removeAssetsID"?: boolean | null; "tagCloseMarker"?: string | null; "tagOpenMarker"?: string | null; };
 
-export type SettingFileTree = { "allowCreateDeeper": boolean; "alwaysSelectOpenedFile": boolean; "boxDocEnabled": boolean | null; "closeTabOnDoubleClick": boolean; "closeTabsOnStart": boolean; "closeWindowOnLastTabClosed": boolean | null; "createDocAtTop": boolean | null; "docCreateSaveBox": string; "docCreateSavePath": string; "docCreateTemplatePath": string; "docIconClickMode": number; "docTreeBatchSize": number | null; "largeFileWarningSize": number; "maxListCount": number; "maxOpenTabCount": number; "noSplitScreenWhenOpenTab": boolean; "openFilesUseCurrentTab": boolean; "parentDocTitleClickMode": number; "recentDocsMaxListCount": number; "recentDocsSort": string; "refCreateSaveBox": string; "refCreateSavePath": string; "removeDocWithoutConfirm": boolean; "restoreDocPosition": boolean | null; "shorthandSaveBox": string; "shorthandSavePath": string; "sort": number; "tabStartupMode": number | null; "useSVGDefaultIcon": boolean | null; "useSingleLineSave": boolean; };
+export type SettingFileTree = { "allowCreateDeeper": boolean; "alwaysSelectOpenedFile": boolean; "boxDocEnabled": boolean | null; "closeTabOnDoubleClick": boolean; "closeTabsOnStart": boolean; "closeWindowOnLastTabClosed": boolean | null; "createDocAtTop": boolean | null; "docCreateSaveBox": string; "docCreateSavePath": string; "docCreateTemplatePath": string; "docIconClickMode": number; "docTreeBatchSize": number | null; "largeFileWarningSize": number; "maxListCount": number; "maxOpenTabCount": number; "noSplitScreenWhenOpenTab": boolean; "openFilesUseCurrentTab": boolean; "parentDocTitleClickMode": number; "recentDocsMaxListCount": number; "recentDocsSort": string; "refCreateSaveBox": string; "refCreateSavePath": string; "removeDocWithoutConfirm": boolean; "restoreDocPosition": boolean | null; "shorthandSaveBox": string; "shorthandSavePath": string; "showLockedNotebooks": boolean | null; "sort": number; "tabStartupMode": number | null; "useSVGDefaultIcon": boolean | null; "useSingleLineSave": boolean; };
 
-export type SettingFileTreeInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
+export type SettingFileTreeInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
 
 export type SettingFlashcard = { "ankiConnectEnabled": boolean; "ankiConnectLocalWithoutKey": boolean; "ankiConnectNotebook": string; "blockquote": boolean; "callout": boolean; "deck": boolean; "heading": boolean; "list": boolean; "mark": boolean; "maximumInterval": number; "newCardLimit": number; "openMode": number; "preferredReviewSetID": string; "requestRetention": number; "reviewCardLimit": number; "reviewMode": number; "showOtherImageMasks": boolean; "superBlock": boolean; "weights": string; };
 
@@ -2672,9 +2752,9 @@ export type SettingMarkdown = { "blockFullWidthTaskList": boolean | null; "codeB
 
 export type SettingMarkdownInput = { "blockFullWidthTaskList"?: boolean | null; "codeBlockMiddleDot"?: boolean | null; "inlineAsterisk"?: boolean | null; "inlineFullWidthStrikethrough"?: boolean | null; "inlineMark"?: boolean | null; "inlineMath"?: boolean | null; "inlineStrikethrough"?: boolean | null; "inlineSub"?: boolean | null; "inlineSup"?: boolean | null; "inlineTag"?: boolean | null; "inlineUnderscore"?: boolean | null; };
 
-export type SettingMemory = { "enabled": boolean; "modelId": string; "reasoningEffort": string; };
+export type SettingMemory = { "builtinDefault": SettingBuiltinAIDefault | null; "enabled": boolean; "modelId": string; "reasoningEffort": string; };
 
-export type SettingMemoryInput = { "enabled"?: boolean | null; "modelId"?: string | null; "reasoningEffort"?: string | null; };
+export type SettingMemoryInput = { "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "enabled"?: boolean | null; "modelId"?: string | null; "reasoningEffort"?: string | null; };
 
 export type SettingMobileBars = { "autoHide": boolean | null; "sidebarButtons": boolean | null; "sidebarSwipe": boolean | null; };
 
@@ -2931,6 +3011,8 @@ export type SystemOIDCClaimRule = { "claim": string; "operator": string; "values
 export type SystemOIDCClaimRuleInput = { "claim"?: string | null; "operator"?: string | null; "values"?: Array<string> | null; };
 
 export type SystemOIDCCompletedData = { "status": "completed"; "to": string; };
+
+export type SystemOIDCDesktopPollRequestInput = { "handoffToken"?: string | null; "pollToken"?: string | null; };
 
 export type SystemOIDCMobileData = (SystemOIDCMobileValidationData & { "to"?: never; }) | (SystemOIDCMobileRedirectData & { "validation"?: never; });
 
@@ -3321,7 +3403,8 @@ export interface APIGETRoutes {
     };
     /**
      * 无需登录，仅返回已启用的单张壁纸，不接受文件路径或笔记本参数。
-     * 成功返回 image/jpeg 且禁止缓存；未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
+     * 浏览器中仅允许同源页面读取或嵌入壁纸。成功返回 image/jpeg 且禁止缓存。
+     * 未启用、文件缺失或不可读时返回无正文的 404，认证页保留默认背景。
      */
     "/api/system/getLockScreenWallpaper": {
         request: EmptyRequestInput;
@@ -3493,7 +3576,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
         output: "sse";
         additionalErrorStatuses: [409];
-        sse: { events: { "browser_capability_call": AISSEBrowserCapabilityCall; "confirm": AISSEConfirm; "content": AISSEToken; "done": AISSETurn; "error": AISSEAgentError; "interrupted": AISSEMessage; "permission": AIPermissionData; "question": AISSEQuestion; "reasoning": AISSEToken; "retry": AISSERetry; "snapshot": AISSESnapshot; "thinking": AISSEThinking; "tool_call": AISSEToolCall; "tool_result": AISSEToolResult; "turn": AISSETurn; "usage": AISSEUsage; }; };
+        sse: { events: { "browser_capability_call": AISSEBrowserCapabilityCall; "builtin_request": AISSEBuiltinRequest; "confirm": AISSEConfirm; "content": AISSEToken; "done": AISSETurn; "error": AISSEAgentError; "interrupted": AISSEMessage; "permission": AIPermissionData; "question": AISSEQuestion; "reasoning": AISSEToken; "retry": AISSERetry; "snapshot": AISSESnapshot; "thinking": AISSEThinking; "tool_call": AISSEToolCall; "tool_result": AISSEToolResult; "turn": AISSETurn; "usage": AISSEUsage; }; };
     };
     "/api/ai/agent/confirm": {
         request: AIConfirmRequestInput;
@@ -3674,7 +3757,122 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
     };
-    "/api/ai/chatGPT": {
+    /**
+     * 确认当前账号、工作空间和思考级别的自动记忆范围。仅保存授权，不发送对话或记忆。
+     */
+    "/api/ai/builtin/authorizeMemory": {
+        request: AIBuiltinAutomationRequestInput;
+        response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 确认当前账号、工作空间和思考级别的自动图片识别范围。仅授权，不读取图片或发起模型请求。
+     */
+    "/api/ai/builtin/authorizeOCR": {
+        request: AIBuiltinAutomationRequestInput;
+        response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 取消当前账号按 ID 或稳定键指定的一次调用。原键重放读取同一终态。
+     */
+    "/api/ai/builtin/cancelRequest": {
+        request: AIBuiltinLookupRequestInput;
+        response: { "code": 0; "data": AIBuiltinRequest; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "billingState"?: never; "cashChargedUnits"?: never; "chargedUnits"?: never; "debtIncurredUnits"?: never; "generationState"?: never; "giftChargedUnits"?: never; "reason"?: never; "requestId"?: never; "requestKey"?: never; "retryAfterSeconds"?: never; "settlementReason"?: never; "terminal"?: never; "totalTokens"?: never; }) | null | (AIBuiltinRequest & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 读取当前链滴账号状态。未开通视为 0；仅正常账号返回模型目录、价目、充值渠道与余额。金额单位为人民币 10⁻⁸ 元的十进制整数字符串。
+     */
+    "/api/ai/builtin/getAccount": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": AIBuiltinAccount; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "accountStatus"?: never; "availableUnits"?: never; "cashAvailableUnits"?: never; "channels"?: never; "contractVersion"?: never; "debtUnits"?: never; "giftAvailableUnits"?: never; "hasAIHistory"?: never; "hasPaidAIRecharge"?: never; "limits"?: never; "models"?: never; "priceVersion"?: never; "prices"?: never; "reason"?: never; "retryAfterSeconds"?: never; "serviceState"?: never; "statusVersion"?: never; }) | null | (AIBuiltinAccount & { "closeTimeout"?: never; }); "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 读取当前账号的充值原单。渠道实付按主币单位返回，入账后余额保存原入账时点。
+     */
+    "/api/ai/builtin/getRecharge": {
+        request: AIBuiltinRechargeRequestInput;
+        response: { "code": 0; "data": AIBuiltinRecharge; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "alipayPayDeadlineAt"?: never; "availableAfterCreditUnits"?: never; "createdAt"?: never; "creditedUnits"?: never; "debtRepaidAtCreditUnits"?: never; "id"?: never; "orderAmountFen"?: never; "orderState"?: never; "paidAmount"?: never; "paidAt"?: never; "paidCurrency"?: never; "paymentChannel"?: never; "reason"?: never; "retryAfterSeconds"?: never; "transactionId"?: never; }) | null | (AIBuiltinRecharge & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 按请求 ID 或稳定键读取当前账号的单次调用状态。尚待结算的消费与未知用量返回 null。
+     */
+    "/api/ai/builtin/getRequest": {
+        request: AIBuiltinLookupRequestInput;
+        response: { "code": 0; "data": AIBuiltinRequest; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "billingState"?: never; "cashChargedUnits"?: never; "chargedUnits"?: never; "debtIncurredUnits"?: never; "generationState"?: never; "giftChargedUnits"?: never; "reason"?: never; "requestId"?: never; "requestKey"?: never; "retryAfterSeconds"?: never; "settlementReason"?: never; "terminal"?: never; "totalTokens"?: never; }) | null | (AIBuiltinRequest & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 读取北京时间内的已结算日用量。range 缺省为 month；custom 包含首尾日期。全部用量未知时 totalTokens 为 null。
+     */
+    "/api/ai/builtin/getUsage": {
+        request: AIBuiltinUsageRequestInput;
+        response: { "code": 0; "data": AIBuiltinUsage; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "asOf"?: never; "availableUnits"?: never; "daily"?: never; "lifetimeChargedUnits"?: never; "models"?: never; "period"?: never; "reason"?: never; "retryAfterSeconds"?: never; "timeZone"?: never; }) | null | (AIBuiltinUsage & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 按创建时间倒序读取当前账号的赠额账单，limit 默认为 20，最多 50。
+     */
+    "/api/ai/builtin/listGrantBills": {
+        request: AIBuiltinPageRequestInput;
+        response: { "code": 0; "data": AIBuiltinGrantBills; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "items"?: never; "nextCursor"?: never; "reason"?: never; "retryAfterSeconds"?: never; }) | null | (AIBuiltinGrantBills & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 按创建时间倒序读取当前账号已到账的充值账单，limit 默认为 20，最多 50。nextCursor 为 null 表示最后一页。
+     */
+    "/api/ai/builtin/listRechargeBills": {
+        request: AIBuiltinPageRequestInput;
+        response: { "code": 0; "data": AIBuiltinRechargeBills; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "items"?: never; "nextCursor"?: never; "reason"?: never; "retryAfterSeconds"?: never; }) | null | (AIBuiltinRechargeBills & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 原生 iOS 取当前链滴账号的苹果消耗包原单和 appAccountToken。同一 requestKey 与同一商品返回原单。
+     */
+    "/api/ai/builtin/prepareAppStoreRecharge": {
+        request: AIBuiltinAppStoreRequestInput;
+        response: { "code": 0; "data": AIBuiltinAppStoreOrder; "msg": string; } | { "code": -1; "data": ({ "closeTimeout": number; } & { "appAccountToken"?: never; "id"?: never; "orderAmountFen"?: never; "productId"?: never; "reason"?: never; "retryAfterSeconds"?: never; }) | null | (AIBuiltinAppStoreOrder & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 测试内置模型时直接发送固定测试语句。
+     */
+    "/api/ai/builtin/stream": {
+        request: AIBuiltinStreamRequestInput;
+        response: string | { "code": -1; "data": ({ "closeTimeout": number; } & { "availableUnits"?: never; "reason"?: never; "retryAfterSeconds"?: never; }) | null | (AIBuiltinStreamFailure & { "closeTimeout"?: never; }); "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+        output: "sse";
+        sse: { events: { "accepted": AIBuiltinAccepted; "billing": AIBuiltinBilling; "content": AIBuiltinDelta; "error": AIBuiltinStreamError; "output_done": AIBuiltinOutputDone; "reasoning": AIBuiltinDelta; "tool_call_delta": AIBuiltinToolDelta; }; };
+    };
+    /**
+     * 使用已配置的编辑模型处理文本。明确选择内置模型时需要提交对应的材料授权快照和请求键。
+     */
+    "/api/ai/chat": {
         request: AIMessageRequestInput;
         response: { "code": 0; "data": string; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
@@ -3684,8 +3882,9 @@ export interface APIPOSTRoutes {
     /**
      * 使用已配置的编辑模型处理指定内容块和操作。省略 background 或传 false 时，
      * 进度遮罩在所有前台 AI 请求结束后关闭。传 true 时不显示全局进度和提示，取材范围和响应格式一致。
+     * 明确选择内置模型时需要提交对应的材料授权快照和请求键。
      */
-    "/api/ai/chatGPTWithAction": {
+    "/api/ai/chatWithAction": {
         request: AIActionRequestInput;
         response: { "code": 0; "data": string; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
@@ -3773,6 +3972,7 @@ export interface APIPOSTRoutes {
      * modelId 可覆盖智能编辑的模型，必须是已启用模型的 ID；省略、null 或空字符串沿用设置。
      * reasoningEffort 省略或为 null 时沿用设置，空字符串使用模型默认值。覆盖仅作用于本次请求。
      * 可选档位为 none、low、medium、high、xhigh、max，实际支持范围由供应商和模型决定。
+     * 显式选择思源内置模型时，提供 builtinRequestKey 后可直接发送。
      */
     "/api/ai/editor/chat": {
         request: AIEditorChatRequestInput;
@@ -3972,9 +4172,10 @@ export interface APIPOSTRoutes {
      * 请求上限为两分钟，提供商配置的更短超时仍生效；模型不支持图片时返回错误，不降级为纯文本请求。
      * 成功将完整文本（含换行和空白，图片无文字时可为空）保存到现有 OCR 存储并更新索引。
      * 失败、取消、拒绝或截断时保留已有文本；不返回虚构的坐标和置信度。
+     * 保留原 OCR 请求。按量计费 OCR 需要当前图片预览的授权快照和稳定请求键。
      */
     "/api/ai/ocr": {
-        request: AssetPathRequestInput;
+        request: AIOCRAssetRequestInput;
         response: { "code": 0; "data": AssetTextData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
@@ -4015,6 +4216,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 按提供商协议验证实际生成能力，模型清单命中本身不代表测试通过。
+     * 明确选择内置模型并提交检测快照时，使用原键发送固定的极简提示词，等待该笔结算。
      * gemini-interactions 使用原生端点、store=false 和有限输出预算，必须收到已校验的流式终止事件。
      * 测试允许无上游错误且不含工具调用的 incomplete 响应，避免思考耗尽测试预算导致误判；正常生成仍报错。
      */
@@ -5323,6 +5525,10 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated"];
     };
+    /**
+     * 发布只读会话只返回有权读取的子块。标签、分页和 hasChildren 均按发布权限计算；
+     * 请求不可访问的父块时返回空列表。
+     */
     "/api/block/getBlockBreadcrumbChildren": {
         request: BlockBreadcrumbChildrenRequestInput;
         response: { "code": 0; "data": BlockBreadcrumbChildren | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -6774,6 +6980,17 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
+     * 使用预览令牌原子删除标签和分配关系。内置标签、有子标签、被动态卡包引用或预览过期时拒绝删除。
+     * 使用相同操作 ID 和参数可安全重试。
+     */
+    "/api/flashcard/deleteTag": {
+        request: FlashcardV2DeleteTagRequestInput;
+        response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
      * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
      */
     "/api/flashcard/finishSession": {
@@ -6804,7 +7021,8 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 在启动加载结束后返回当前迁移状态；失败返回 code=-1 和空 data。
+     * GetFlashcardMigrationStatus waits for any startup flashcard load before returning the migration state.
      */
     "/api/flashcard/getMigrationStatus": {
         request: EmptyRequestInput;
@@ -6843,6 +7061,18 @@ export interface APIPOSTRoutes {
     "/api/flashcard/getSessionQueue": {
         request: FlashcardV2GetFlashcardSessionQueueRequestInput;
         response: { "code": 0; "data": FlashcardV2QueueData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 等待启动加载后返回输入中拥有有效闪卡的普通块 ID，忽略缺失和加密块。
+     * GetFlashcardSourceBlockIDs waits for startup loading and returns IDs with active flashcards in ordinary notebooks.
+     * Missing blocks and encrypted notebooks are excluded. The operation does not open storage or change cards.
+     */
+    "/api/flashcard/getSourceBlockIDs": {
+        request: FlashcardSourceBlockIDsRequestInput;
+        response: { "code": 0; "data": Array<string> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "structJSON";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
@@ -6985,6 +7215,7 @@ export interface APIPOSTRoutes {
     /**
      * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
      * 合并动态成员、纳入和排除后，按 queryCards 的同一规则排序再分页。
+     * orderedCardIDs 与卡包成员和查询条件取交集，再按相同规则排序和分页。
      */
     "/api/flashcard/previewReviewSet": {
         request: FlashcardV2PreviewFlashcardReviewSetRequestInput;
@@ -6994,7 +7225,19 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 可按到期、复习次数、间隔、难度或稳定度排序，再做分页。同值按卡片 ID 排序；按卡源分组时不使用按列排序。
+     * 返回卡片和卡源的直接分配数、子标签数、引用该标签的动态卡包以及内置标签保护状态。
+     */
+    "/api/flashcard/previewTagDeletion": {
+        request: FlashcardV2PreviewTagDeletionRequestInput;
+        response: { "code": 0; "data": FlashcardV2TagDeletionPreview; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
+     * 可按到期、复习次数、间隔、难度、稳定度、创建时间或有效优先级排序，同值按卡片 ID 排序。
+     * 按卡源分组时不使用按列排序。includeTotal 为 true 时返回分页前匹配的卡片总数。
+     * orderedCardIDs 限制查询范围，未指定列排序或分组时按该列表的相对顺序分页。
      * primaryBlockID 匹配主来源块；blockID 匹配任一引用块。includeConflicts 为 true 时，每张卡片返回 hasUnresolvedConflict。
      */
     "/api/flashcard/queryCards": {
@@ -7049,7 +7292,9 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 记录正常或强化评分；失败返回 code=-1 和空 data。
+     * 强化会话可用 requeueAgain 将 Again 卡片留在本轮，仍不更新正常排期。
+     * 正常会话可用 learnAhead 提前作答本会话产生的当日短期学习或重学卡，按实际作答时间更新排期。
      */
     "/api/flashcard/reviewCard": {
         request: FlashcardV2ReviewRequestInput;
@@ -7106,7 +7351,10 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
+     * 创建闪卡会话；失败返回 code=-1 和空 data。
+     * 新建间隔复习使用默认排序且未提供 cardIDs 时，同优先级先选学习中和重学中卡片，再选到期旧卡和新卡。
+     * 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
+     * 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
      */
     "/api/flashcard/startSession": {
         request: FlashcardV2StudyQueueRequestInput;
@@ -9833,6 +10081,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["public"];
     };
+    /**
+     * 撤销当前工作空间的登录会话，关闭依赖该会话的推送连接，并清除当前 Cookie 中的会话。
+     */
     "/api/system/logoutAuth": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1 | 1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -9847,8 +10098,11 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["public"];
     };
+    /**
+     * 桌面端使用发起登录时的会话和轮询令牌查询状态，完成登录时还需提交系统浏览器交回的一次性凭据。
+     */
     "/api/system/oidc/poll": {
-        request: SystemOIDCPollRequestInput;
+        request: SystemOIDCDesktopPollRequestInput;
         response: { "code": 0; "data": SystemOIDCPollData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "structJSON";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
@@ -9941,6 +10195,7 @@ export interface APIPOSTRoutes {
     /**
      * 修改锁屏密码并更新当前会话；已有有效会话保留其启动绑定及记住策略。
      * 没有有效会话时，本机桌面端新建的会话绑定本次内核启动。
+     * 密码实际变更时，关闭认证已失效的主服务 WebSocket 连接。
      */
     "/api/system/setAccessAuthCode": {
         request: SystemAccessAuthCodeRequestInput;

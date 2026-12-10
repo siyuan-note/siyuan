@@ -1198,17 +1198,18 @@ func writeReplacementTree(tree *parse.Tree, original []byte, title string, renam
 	if sourceTitleBefore != nil && !titleChanged && !emptyAttrUpdated {
 		IncSync()
 	}
-	if rename && IsBoxDocPath(tree.Box, tree.Path) {
+	if (rename || sourceTitleBefore != nil) && IsBoxDocPath(tree.Box, tree.Path) {
 		box := Conf.Box(tree.Box)
-		boxConf := box.GetConf()
-		boxConf.Name = treenode.ReadDocumentTitle(tree.Root).Text
-		if err = box.SaveConf(boxConf); err != nil {
+		previousName := box.Name
+		if err = syncBoxDocTitleName(tree); err != nil {
 			return err
 		}
-		box.Name = boxConf.Name
-		event := util.NewCmdResult("renamenotebook", 0, util.PushModeBroadcast)
-		event.Data = map[string]any{"box": box.ID, "name": box.Name}
-		util.PushEvent(event)
+		name := boxDocTitleName(treenode.ReadDocumentTitle(tree.Root).Text)
+		if rename || previousName != name {
+			event := util.NewCmdResult("renamenotebook", 0, util.PushModeBroadcast)
+			event.Data = map[string]any{"box": box.ID, "name": name}
+			util.PushEvent(event)
+		}
 	}
 	return nil
 }

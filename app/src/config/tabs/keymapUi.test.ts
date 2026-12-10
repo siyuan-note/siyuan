@@ -145,7 +145,11 @@ test("callout shortcut rows use localized labels without requiring separate tran
         compilerOptions: {module: ModuleKind.CommonJS},
     }).outputText;
     const exports = {} as {label: (key: string) => string};
-    runInNewContext(code, {exports, CALLOUT_PRESETS, window: {siyuan: {languages: {callout: "提示块", quote: "引述块"}}}});
+    runInNewContext(code, {exports, CALLOUT_PRESETS, window: {siyuan: {languages: {
+        callout: "提示块", quote: "引述块", spaceRepetition: "间隔重复", flashcardReviewAll: "复习全部卡片",
+    }}}});
+    assert.equal(exports.label("riffCard"), "间隔重复");
+    assert.equal(exports.label("flashcardReviewAll"), "复习全部卡片");
     for (const preset of CALLOUT_PRESETS) {
         assert.equal(exports.label(preset.id), `提示块 - ${preset.title}`);
     }

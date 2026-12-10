@@ -9,6 +9,38 @@ import (
 	"strings"
 )
 
+// 将两个文档管理入口合并，优先保留已显示入口的位置。
+func migrateFlashcardDocumentManagementMenu(profile *EntryVisibilityProfile) {
+	for _, parent := range []string{"docTree.document.riffCard", "document.title.riffCard"} {
+		const legacyKey = "flashcardManageDocumentTree"
+		legacy := parent + "." + legacyKey
+		target := parent + ".manage"
+		legacyVisible, legacyConfigured := profile.Entries[legacy]
+		manageVisible, manageConfigured := profile.Entries[target]
+		legacyFirst := legacyConfigured && legacyVisible && manageConfigured && !manageVisible
+		if legacyConfigured {
+			if legacyFirst {
+				profile.Entries[target] = true
+			}
+			delete(profile.Entries, legacy)
+		}
+		if order := profile.Orders[parent]; slices.Contains(order, legacyKey) {
+			useLegacyPosition := legacyFirst || !slices.Contains(order, "manage")
+			migrated := make([]string, 0, len(order))
+			for _, key := range order {
+				if key == legacyKey {
+					if useLegacyPosition {
+						migrated = append(migrated, "manage")
+					}
+				} else if key != "manage" || !useLegacyPosition {
+					migrated = append(migrated, key)
+				}
+			}
+			profile.Orders[parent] = migrated
+		}
+	}
+}
+
 // 将块闪卡移入制卡菜单，沿用旧入口的显隐及同级菜单顺序。
 func migrateFlashcardCreationMenu(profile *EntryVisibilityProfile) {
 	for _, parent := range []string{"gutter.single", "gutter.multi", "docTree.document.riffCard", "docTree.multi.riffCard", "document.title.riffCard"} {

@@ -153,6 +153,14 @@ var getFlashcardMigrationStatus = contractHandler(apicontract.GetFlashcardMigrat
 	return flashcardPayloadResponse[apicontract.FlashcardV2LegacyMigrationStatus](status)
 })
 
+var getFlashcardSourceBlockIDs = contractHandler(apicontract.GetFlashcardSourceBlockIDs, func(c *gin.Context, request apicontract.FlashcardSourceBlockIDsRequest) apicontract.Response[[]string] {
+	ids, err := model.ResolveFlashcardSourceBlockIDs(c.Request.Context(), request.BlockIDs)
+	if err != nil {
+		return apicontract.Failure[[]string](-1, err.Error())
+	}
+	return apicontract.Success(ids)
+})
+
 var previewFlashcardMigration = contractHandler(apicontract.PreviewFlashcardMigration, func(c *gin.Context, input apicontract.EmptyRequest) apicontract.Response[apicontract.FlashcardV2LegacyFlashcardMigrationPreview] {
 	preview, err := model.PreviewLegacyFlashcardMigration(c.Request.Context())
 	if err != nil {
@@ -475,6 +483,21 @@ var saveFlashcardTag = contractHandler(apicontract.SaveFlashcardTag, func(c *gin
 		return apicontract.Failure[apicontract.FlashcardV2EntityRevision](-1, err.Error())
 	}
 	return flashcardPayloadResponse[apicontract.FlashcardV2EntityRevision](result)
+})
+
+var previewFlashcardTagDeletion = contractHandler(apicontract.PreviewFlashcardTagDeletion, func(c *gin.Context, input apicontract.FlashcardV2PreviewTagDeletionRequest) apicontract.Response[apicontract.FlashcardV2TagDeletionPreview] {
+	result, err := model.PreviewFlashcardV2TagDeletion(c.Request.Context(), input.TagID)
+	if err != nil {
+		return apicontract.Failure[apicontract.FlashcardV2TagDeletionPreview](-1, err.Error())
+	}
+	return flashcardPayloadResponse[apicontract.FlashcardV2TagDeletionPreview](result)
+})
+
+var deleteFlashcardTag = contractHandler(apicontract.DeleteFlashcardTag, func(c *gin.Context, input apicontract.FlashcardV2DeleteTagRequest) apicontract.Response[apicontract.Null] {
+	if err := model.DeleteFlashcardV2Tag(c.Request.Context(), flashcardv2.DeleteTagRequest(input)); err != nil {
+		return apicontract.Failure[apicontract.Null](-1, err.Error())
+	}
+	return apicontract.Success(apicontract.Null{})
 })
 
 var getFlashcardStudyPolicy = contractHandler(apicontract.GetFlashcardStudyPolicy, func(c *gin.Context, input apicontract.FlashcardV2GetFlashcardStudyPolicyRequest) apicontract.Response[apicontract.FlashcardV2EntityData] {

@@ -99,8 +99,9 @@ func TestDocumentCollectionRecoveryAndReplayDoNotTrigger(t *testing.T) {
 				id = ast.NewNodeID()
 				tree := treenode.NewTree(fixture.box.ID, "/"+id+".sy", "/Recovered", "Recovered")
 				tree.Root.SetIALAttr("tags", "todo")
-				createTreeTx(tree)
-				FlushTxQueue()
+				if err := createTreeTxSync(tree); err != nil {
+					t.Fatal(err)
+				}
 			case "history":
 				tree, err := LoadTreeByBlockID(id)
 				if err != nil {

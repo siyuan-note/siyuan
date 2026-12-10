@@ -155,7 +155,8 @@ func TestAPIContractSystemWallpaper(t *testing.T) {
 	patch(`{"appearance":{"lockScreenWallpaper":true}}`, true)
 	first := get()
 	if first.Code != 200 || !strings.HasPrefix(first.Header().Get("Content-Type"), "image/jpeg") ||
-		first.Header().Get("Cache-Control") != "no-store" || first.Header().Get("X-Content-Type-Options") != "nosniff" {
+		first.Header().Get("Cache-Control") != "no-store" || first.Header().Get("X-Content-Type-Options") != "nosniff" ||
+		first.Header().Get("Cross-Origin-Resource-Policy") != "same-origin" {
 		t.Fatalf("invalid public image response: %d %v", first.Code, first.Header())
 	}
 	if response := upload([]byte("<svg onload='alert(1)'/>"), true); code(response) != -1 {

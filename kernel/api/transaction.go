@@ -76,7 +76,7 @@ var performTransactions = contractHandler(apicontract.PerformTransactions, func(
 		model.FlushTxQueue()
 	}
 
-	if err = model.ValidateFlashcardTransactions(transactions); err != nil {
+	if err = model.ValidateFlashcardTransactions(c.Request.Context(), transactions); err != nil {
 		return apicontract.Failure[[]*apicontract.Transaction](-1, err.Error())
 	}
 	if err = holdTransactionEncryptedBoxRequests(c, transactions); err != nil {

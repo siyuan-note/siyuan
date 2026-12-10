@@ -7,7 +7,7 @@ const sourceModules = [
     "menus/menuToggle",
     "config/tabs/ai/aiDecisionUi", "config/tabs/ai/aiProviderUi", "config/render/fragments", "util/escape",
     "config/tabs/ai/aiModelOrder", "config/tabs/ai/aiProviderHeaders", "config/tabs/ai/aiModelTestResult",
-    "config/tabs/ai/aiProviderPresets",
+    "config/tabs/ai/aiProviderPresets", "ai/builtinSelection",
 ];
 
 const runCases = async (sources, languages, reproduceUnsafeFocus = false) => {
@@ -20,6 +20,10 @@ const runCases = async (sources, languages, reproduceUnsafeFocus = false) => {
     window.addEventListener("error", onError);
     window.addEventListener("unhandledrejection", onError);
     const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+    const finishTransition = async element => {
+        element.getBoundingClientRect();
+        await Promise.all(element.getAnimations().map(animation => animation.finished));
+    };
     const unexpected = () => { throw new Error("Opening and closing decision profiles must not call an external service"); };
     const mocks = {
         "config/tabs/ai/aiRuntime": {AI_CONFIG_CHANGED_EVENT: "siyuan-ai-config-changed", aiConfigApi: {
@@ -32,6 +36,11 @@ const runCases = async (sources, languages, reproduceUnsafeFocus = false) => {
         "menus/Menu": {markMenuInnerScroll: unexpected},
         "util/upDownHint": {upDownHint: unexpected},
         "config/tabs/ai/chatGPTAccount": {genChatGPTAccountHTML: unexpected, mountChatGPTAccount: unexpected},
+        "config/tabs/ai/builtinAIWallet": {mountBuiltinAIWalletCard: unexpected},
+        "ai/builtinAccount": {
+            getBuiltinAIAccount: () => undefined, getBuiltinAISession: () => undefined, refreshBuiltinAIAccount: unexpected,
+        },
+        "protyle/util/compatibility": {isDisabledFeature: () => false},
     };
     const loaded = {};
     const load = id => {
@@ -199,7 +208,7 @@ const runCases = async (sources, languages, reproduceUnsafeFocus = false) => {
                     return;
                 }
                 checkScroll(input, "immediately after click");
-                await wait(360);
+                await finishTransition(view);
                 checkScroll(input, "after the entry animation");
                 const back = view.querySelector("[data-action='back']");
                 visible(view, `${context} detail`);

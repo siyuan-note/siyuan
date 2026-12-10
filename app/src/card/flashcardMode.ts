@@ -70,6 +70,15 @@ const FLASHCARD_ANSWERS: Array<[keyof FlashcardCreationConfig, string, string]> 
 
 const FLASHCARD_HIDE_CLASSES = FLASHCARD_ANSWERS.map(([, className]) => className);
 
+export const prepareFlashcardBlockReference = (reference: Element) => {
+    reference.setAttribute("data-flashcard-block-card", "true");
+    // 卡面展开源列表项，子列表的答案由闪卡复习流程控制。
+    const item = reference.querySelector(':scope > .li[data-type="NodeListItem"][fold="1"]');
+    if (item && item.getAttribute("data-node-id") === reference.getAttribute("data-flashcard-reference")) {
+        item.removeAttribute("fold");
+    }
+};
+
 export const hasFlashcardAnswer = (wysiwygElement: Element, config: FlashcardCreationConfig) => {
     return FLASHCARD_ANSWERS.some(([key, , selector]) => {
         return config[key] && Boolean(wysiwygElement.querySelector(selector));

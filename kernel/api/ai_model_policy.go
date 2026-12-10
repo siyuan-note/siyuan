@@ -23,10 +23,12 @@ func aiRouteUnavailable(path string) bool {
 		return true
 	case util.AIModelsDeepSeek:
 		switch path {
-		case "/api/setting/setAI", "/api/ai/lsCapabilities", "/api/ai/chatGPT", "/api/ai/chatGPTWithAction":
+		case "/api/setting/setAI", "/api/ai/lsCapabilities", "/api/ai/ocr", "/api/ai/testModel",
+			"/api/ai/chat", "/api/ai/chatWithAction":
 			return false
 		}
-		return !strings.HasPrefix(path, "/api/ai/editor/") && !strings.HasPrefix(path, "/api/ai/agent/")
+		return !strings.HasPrefix(path, "/api/ai/editor/") && !strings.HasPrefix(path, "/api/ai/agent/") &&
+			!strings.HasPrefix(path, "/api/ai/builtin/") && !strings.HasPrefix(path, "/api/ai/memory/")
 	}
 	return false
 }

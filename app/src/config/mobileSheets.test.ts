@@ -28,7 +28,7 @@ test("settings and sync route every confirmation through the shared adapter", ()
         visit(source);
     }
     assert.deepEqual(original.sort(), ["config/index.ts:Dialog"]);
-    assert.equal(adapters, 74);
+    assert.equal(adapters, 75);
 });
 
 test("settings reuse shared viewport, delayed focus and pending save contracts", () => {

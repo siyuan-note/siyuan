@@ -478,7 +478,7 @@ func (preset *SchedulerPreset) validate(entityID string) error {
 		return fmt.Errorf("unsupported scheduler version [%s]", preset.SchedulerVersion)
 	}
 	if len(preset.Weights) != 19 {
-		return errors.New("FSRS-6 scheduler preset requires 19 weights")
+		return errors.New("scheduler preset requires 19 FSRS-5 weights")
 	}
 	for _, weight := range preset.Weights {
 		if math.IsNaN(weight) || math.IsInf(weight, 0) {

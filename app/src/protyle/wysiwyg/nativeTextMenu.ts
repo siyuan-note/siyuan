@@ -1,3 +1,5 @@
+import {resolvePlatformClass} from "../util/compatibility";
+
 // 正文使用系统文字菜单，块控件和语义元素仍由各自的菜单处理。
 export const usesNativeTextMenu = (target: HTMLElement, editor: HTMLElement) => {
     const editable = target.closest('[contenteditable="true"]');
@@ -9,6 +11,14 @@ export const usesNativeTextMenu = (target: HTMLElement, editor: HTMLElement) => 
     );
     return !!editable && editable.closest(".protyle-wysiwyg") === editor &&
         (!excluded || !editable.contains(excluded));
+};
+
+export const shouldUseNativeTextMenu = (target: HTMLElement, editor: HTMLElement) => {
+    const platform = resolvePlatformClass();
+    // 支持控制系统菜单的鸿蒙客户端已在正文中关闭系统菜单。
+    return (platform === "body--ios" || platform === "body--android" ||
+        (platform === "body--harmony" && !window.JSHarmony?.setNativeTextSelectionMenuDisabled)) &&
+        usesNativeTextMenu(target, editor);
 };
 
 type NativeTextMenuState = {range: Range, timer?: number, requested?: boolean};

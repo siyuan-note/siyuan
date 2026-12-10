@@ -97,6 +97,20 @@
 			]
 		},
 		{
+			"ID": "20261208111929-g9yakd2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208111929-g9yakd2",
+				"updated": "20261208111929"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイルレイアウトでは、文字を長押しし、選択ハンドルをドラッグして範囲を調整します。太字や斜体などは、キーボードの上にあるツールバーで設定できます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-wlqefeq",
 			"Type": "NodeList",
 			"ListData": {},
@@ -2320,6 +2334,29 @@
 				{
 					"Type": "NodeText",
 					"Data": "コールアウトブロック"
+				}
+			]
+		},
+		{
+			"ID": "20261206103200-b3f8hg2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206103200-b3f8hg2",
+				"updated": "20261206103200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "コールアウトブロック末尾の空の段落で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと、ブロックの下に続けて入力できます。"
 				}
 			]
 		},

@@ -3,8 +3,54 @@ import {toggleMenu} from "../menus/menuToggle";
 import {isEncryptedBox} from "../util/pathName";
 
 const sourceSelector = `[data-node-id][${Constants.DATA_FLASHCARD_SOURCE}="true"]`;
+const pendingSourceSelector = `[data-node-id][${Constants.DATA_FLASHCARD_SOURCE}="pending"]`;
+const sourceSelectors = `${sourceSelector}, ${pendingSourceSelector}`;
 const badgeSelector = "[data-flashcard-badge]";
 const badgeSources = new WeakMap<HTMLButtonElement, ReadonlyMap<string, Element>>();
+
+const pendingSourceBlocks = new Set<Element>();
+const requestedSourceBlocks = new WeakSet<Element>();
+
+const resolveSourceMarkers = async (blocks: Element[]) => {
+    const {fetchSyncPost} = await import("../util/fetch");
+    const blocksByID = new Map<string, Element[]>();
+    for (const block of blocks) {
+        const id = block.getAttribute("data-node-id");
+        const group = blocksByID.get(id) || [];
+        group.push(block);
+        blocksByID.set(id, group);
+    }
+    const ids = Array.from(blocksByID.keys());
+    for (let offset = 0; offset < ids.length; offset += 256) {
+        const blockIDs = ids.slice(offset, offset + 256);
+        const response = await fetchSyncPost("/api/flashcard/getSourceBlockIDs", {blockIDs}, undefined, false);
+        if (response.code !== 0) { continue; }
+        const markedIDs = new Set(response.data);
+        for (const id of blockIDs) {
+            for (const block of blocksByID.get(id)) {
+                // 加载期间可能已完成编辑、制卡或切换文档，只更新仍在等待的原块。
+                if (block.getAttribute("data-node-id") === id && block.matches(pendingSourceSelector)) {
+                    updateSourceMarker(block, markedIDs.has(id));
+                }
+            }
+        }
+    }
+};
+
+const queueSourceMarker = (block: Element) => {
+    if (requestedSourceBlocks.has(block)) { return; }
+    requestedSourceBlocks.add(block);
+    pendingSourceBlocks.add(block);
+    if (pendingSourceBlocks.size === 1) {
+        queueMicrotask(() => {
+            const blocks = Array.from(pendingSourceBlocks);
+            pendingSourceBlocks.clear();
+            void resolveSourceMarkers(blocks).catch((): undefined => undefined).finally(() => {
+                blocks.forEach(item => requestedSourceBlocks.delete(item));
+            });
+        });
+    }
+};
 
 const firstAlignedBlock = (block: Element) => {
     if (block.matches('[data-type="NodeList"]')) {
@@ -38,6 +84,9 @@ export const renderFlashcardV2Badge = (block: Element) => {
     const enabled = editor && editor.getAttribute("data-protyle-lite") !== "true" &&
         !window.siyuan.isPublish && !isEncryptedBox(editor.getAttribute("data-notebook-id")) &&
         !block.closest(".protyle-wysiwyg__embed, .card__block");
+    if (enabled && block.matches(pendingSourceSelector)) {
+        queueSourceMarker(block);
+    }
     const marked = enabled ? slots.filter(slot => slot.attrs && slot.source.matches(sourceSelector)) : [];
     const host = marked[0];
     for (const slot of slots) {
@@ -75,11 +124,11 @@ export const renderFlashcardV2Badges = (element: Element) => {
     if (!element.closest(".protyle-wysiwyg") || !element.closest(".protyle") || window.siyuan.isPublish) {
         return;
     }
-    if (element.matches(sourceSelector) || element.querySelector(`:scope > .protyle-attr > ${badgeSelector}`) ||
+    if (element.matches(sourceSelectors) || element.querySelector(`:scope > .protyle-attr > ${badgeSelector}`) ||
         element.parentElement?.matches('[data-type="NodeList"], [data-type="NodeListItem"]')) {
         renderFlashcardV2Badge(element);
     }
-    element.querySelectorAll(sourceSelector).forEach(renderFlashcardV2Badge);
+    element.querySelectorAll(sourceSelectors).forEach(renderFlashcardV2Badge);
 };
 
 // 旧块与替换后的块仅按 ID 对应，拆分产生的新块不继承卡源标记。
@@ -104,16 +153,19 @@ export const restoreFlashcardV2Badges = (source: Element, replacements: readonly
     replacements.forEach(renderFlashcardV2Badges);
 };
 
+const updateSourceMarker = (element: Element, marked: boolean) => {
+    if (marked || element.hasAttribute(Constants.CUSTOM_RIFF_DECKS)) {
+        element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, String(marked));
+    } else {
+        element.removeAttribute(Constants.DATA_FLASHCARD_SOURCE);
+    }
+    renderFlashcardV2Badge(element);
+};
+
 export const markFlashcardV2SourceBlock = (blockID: string, marked = true) => {
     const block = `[data-node-id="${CSS.escape(blockID)}"]`;
-    document.querySelectorAll(`.protyle-title${block}, .protyle-wysiwyg ${block}`).forEach(element => {
-        if (marked || element.hasAttribute(Constants.CUSTOM_RIFF_DECKS)) {
-            element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, String(marked));
-        } else {
-            element.removeAttribute(Constants.DATA_FLASHCARD_SOURCE);
-        }
-        renderFlashcardV2Badge(element);
-    });
+    document.querySelectorAll(`.protyle-title${block}, .protyle-wysiwyg ${block}`)
+        .forEach(element => updateSourceMarker(element, marked));
 };
 
 export const handleFlashcardV2Badge = (event: MouseEvent, protyle: IProtyle) => {

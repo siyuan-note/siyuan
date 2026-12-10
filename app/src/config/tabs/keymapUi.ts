@@ -25,7 +25,7 @@ import {CALLOUT_PRESETS} from "../../protyle/wysiwyg/calloutType";
 
 const getKeymapLabel = (key: string) => {
     if (key === "riffCard") {
-        return window.siyuan.languages.keymapFlashcardReviewWorkspace;
+        return window.siyuan.languages.spaceRepetition;
     }
     if (key === "spaceRepetition") {
         return window.siyuan.languages.keymapFlashcardReviewScope;
@@ -295,7 +295,8 @@ const genKeymapItem = (keys: string) => {
             continue;
         }
         const item = config[key] ?? template[key];
-        html.push(genKeymapRowHtml(label, keys + Constants.ZWSP + key, item));
+        const description = key === "riffCard" ? window.siyuan.languages.keymapFlashcardReviewWorkspaceTip : undefined;
+        html.push(genKeymapRowHtml(label, keys + Constants.ZWSP + key, item, description));
     }
     return html.join("");
 };

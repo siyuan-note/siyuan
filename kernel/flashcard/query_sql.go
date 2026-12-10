@@ -17,22 +17,30 @@ import (
 
 const maxCardSearchLimit = 1000000
 
+var (
+	errReviewSetNotFound = errors.New("flashcard review set was not found")
+	errReviewSetConflict = errors.New("flashcard review set has an unresolved conflict")
+)
+
 // CardSearchOptions 控制管理查询是否包含不可复习状态。
 type CardSearchOptions struct {
 	// 学习入口排除待编辑卡片；管理查询仍能查看和修复这些卡片。
-	ForStudy         bool   `json:"-"`
-	Now              int64  `json:"now"`
-	IncludeInactive  bool   `json:"includeInactive"`
-	IncludeSuspended bool   `json:"includeSuspended"`
-	IncludeBuried    bool   `json:"includeBuried"`
-	IncludePaused    bool   `json:"includePaused"`
-	IncludeConflicts bool   `json:"includeConflicts"`
-	GroupBySource    bool   `json:"groupBySource"`
-	ReturnCards      bool   `json:"returnCards"`
-	SortBy           string `json:"sortBy,omitempty"`
-	SortDescending   bool   `json:"sortDescending,omitempty"`
-	Limit            int    `json:"limit"`
-	Offset           int    `json:"offset"`
+	ForStudy         bool     `json:"-"`
+	Now              int64    `json:"now"`
+	IncludeInactive  bool     `json:"includeInactive"`
+	IncludeSuspended bool     `json:"includeSuspended"`
+	IncludeBuried    bool     `json:"includeBuried"`
+	IncludePaused    bool     `json:"includePaused"`
+	IncludeConflicts bool     `json:"includeConflicts"`
+	GroupBySource    bool     `json:"groupBySource"`
+	ReturnCards      bool     `json:"returnCards"`
+	SortBy           string   `json:"sortBy,omitempty"`
+	SortDescending   bool     `json:"sortDescending,omitempty"`
+	OrderedCardIDs   []string `json:"orderedCardIDs,omitempty"`
+	Limit            int      `json:"limit"`
+	Offset           int      `json:"offset"`
+	// 会话刷新只重新校验已进入该会话的卡片。
+	studyCardIDsJSON string
 }
 
 // CardSearchResult 返回卡片、共享复习状态和当前卡源配置。
@@ -156,11 +164,15 @@ var numericQueryFields = map[string]struct{}{
 
 var flashcardSearchSortColumns = map[string]string{
 	"due": "rs.due", "reps": "rs.reps", "interval": "rs.scheduled_days",
-	"difficulty": "rs.difficulty", "stability": "rs.stability",
+	"difficulty": "rs.difficulty", "stability": "rs.stability", "createdAt": "c.created_at",
+	"priority": "CASE " + effectivePrioritySQL + " WHEN 'paused' THEN 0 WHEN 'retaining' THEN 2 WHEN 'learning' THEN 3 WHEN 'exam' THEN 4 ELSE 1 END",
 }
 
 func cardSearchOrder(options CardSearchOptions) (string, error) {
 	if options.SortBy == "" {
+		if options.OrderedCardIDs != nil && !options.GroupBySource {
+			return "card_order.position", nil
+		}
 		return "c.id", nil
 	}
 	column, valid := flashcardSearchSortColumns[options.SortBy]
@@ -176,14 +188,21 @@ func cardSearchOrder(options CardSearchOptions) (string, error) {
 // SearchCards 使用受限 AST 查询业务投影，不接受调用方提供 SQL。
 func (projection *Projection) SearchCards(ctx context.Context, query *QueryAST,
 	options CardSearchOptions) ([]CardSearchResult, error) {
-	if options.Now < 0 || options.Offset < 0 || options.Limit < 0 || options.Limit > maxCardSearchLimit {
+	if options.Now < 0 || options.Offset < 0 || options.Limit < 0 || options.Limit > maxCardSearchLimit ||
+		len(options.OrderedCardIDs) > maxCardSearchLimit {
 		return nil, errors.New("flashcard search options are invalid")
 	}
 	limit := options.Limit
 	if limit == 0 {
 		limit = maxCardSearchLimit
 	}
-	where, args, err := compileCardSearchFilter(query, options)
+	filterOptions := options
+	var orderedCardIDs []string
+	if options.SortBy == "" && !options.GroupBySource {
+		orderedCardIDs = options.OrderedCardIDs
+		filterOptions.OrderedCardIDs = nil
+	}
+	where, args, err := compileCardSearchFilter(query, filterOptions)
 	if err != nil {
 		return nil, err
 	}
@@ -210,7 +229,37 @@ func (projection *Projection) SearchCards(ctx context.Context, query *QueryAST,
 		offset = 0
 		order = "c.source_id, c.id"
 	}
-	return projection.searchCardsWithFilter(ctx, where, args, order, limit, offset, options.IncludeConflicts)
+	return projection.searchCardsWithFilter(ctx, where, args, order, limit, offset, options.IncludeConflicts, orderedCardIDs)
+}
+
+// CountMatchingCards 使用卡片查询的同一组条件统计分页前的卡片数。
+func (projection *Projection) CountMatchingCards(ctx context.Context, query *QueryAST, options CardSearchOptions) (int, []string, error) {
+	where, args, err := compileCardSearchFilter(query, options)
+	if err != nil {
+		return 0, nil, err
+	}
+	rows, err := projection.db.QueryContext(ctx, `SELECT c.source_id, COUNT(*), MAX(`+effectiveGenerationStatusSQL+` = 'active') `+
+		cardSearchFromSQL+` WHERE `+strings.Join(where, " AND ")+` GROUP BY c.source_id`,
+		append([]any{EntityCard, EntityReviewState}, args...)...)
+	if err != nil {
+		return 0, nil, err
+	}
+	defer rows.Close()
+	var total int
+	var activeSources []string
+	for rows.Next() {
+		var sourceID string
+		var count int
+		var active bool
+		if err = rows.Scan(&sourceID, &count, &active); err != nil {
+			return 0, nil, err
+		}
+		total += count
+		if active {
+			activeSources = append(activeSources, sourceID)
+		}
+	}
+	return total, activeSources, rows.Err()
 }
 
 func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]string, []any, error) {
@@ -227,6 +276,21 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 	}
 	where := []string{"(" + compiled.sql + ")"}
 	args := append([]any(nil), compiled.args...)
+	if options.studyCardIDsJSON != "" {
+		where = append(where, "c.id IN (SELECT value FROM json_each(?))")
+		args = append(args, options.studyCardIDsJSON)
+	}
+	if options.OrderedCardIDs != nil {
+		if len(options.OrderedCardIDs) > maxCardSearchLimit {
+			return nil, nil, errors.New("too many ordered flashcard IDs")
+		}
+		ids, err := json.Marshal(options.OrderedCardIDs)
+		if err != nil {
+			return nil, nil, err
+		}
+		where = append(where, "c.id IN (SELECT value FROM json_each(?))")
+		args = append(args, string(ids))
+	}
 	if options.ForStudy {
 		where = append(where, "json_extract(ce.payload, '$.editLater') IS NULL")
 	}
@@ -317,10 +381,21 @@ func (projection *Projection) searchCardSourcePage(ctx context.Context, where []
 }
 
 func (projection *Projection) searchCardsWithFilter(ctx context.Context, where []string, args []any, order string,
-	limit, offset int, includeConflicts bool) ([]CardSearchResult, error) {
+	limit, offset int, includeConflicts bool, orderedCardIDs []string) ([]CardSearchResult, error) {
 	conflict := compiledQuery{sql: "NULL"}
 	if includeConflicts {
 		conflict = unresolvedCardConflict()
+	}
+	from := cardSearchFromSQL
+	queryArgs := append(conflict.args, EntityCard, EntityReviewState)
+	if orderedCardIDs != nil {
+		ids, err := json.Marshal(orderedCardIDs)
+		if err != nil {
+			return nil, err
+		}
+		from += ` JOIN (SELECT value AS card_id, MIN(key) AS position FROM json_each(?) GROUP BY value) card_order
+			ON card_order.card_id = c.id`
+		queryArgs = append(queryArgs, string(ids))
 	}
 	statement := `SELECT ce.payload, se.payload, s.source_type, s.status, s.priority, ` + inheritedPrioritySQL +
 		`, ` + sourcePresetSQL + `, ` + effectivePrioritySQL + `, COALESCE(` + primaryBlockNotebookSQL +
@@ -334,8 +409,7 @@ func (projection *Projection) searchCardsWithFilter(ctx context.Context, where [
 			SELECT ta.tag_id FROM tag_assignments ta WHERE ta.target_type = 'source' AND ta.target_id = c.source_id
 			ORDER BY ta.tag_id
 		)), '[]')
-		` + cardSearchFromSQL + ` WHERE ` + strings.Join(where, " AND ") + ` ORDER BY ` + order + ` LIMIT ? OFFSET ?`
-	queryArgs := append(conflict.args, EntityCard, EntityReviewState)
+		` + from + ` WHERE ` + strings.Join(where, " AND ") + ` ORDER BY ` + order + ` LIMIT ? OFFSET ?`
 	queryArgs = append(queryArgs, args...)
 	queryArgs = append(queryArgs, limit, offset)
 	rows, err := projection.db.QueryContext(ctx, statement, queryArgs...)
@@ -487,7 +561,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		return ReviewSetCardPage{}, err
 	}
 	if !found || revision.Deleted {
-		return ReviewSetCardPage{}, errors.New("flashcard review set was not found")
+		return ReviewSetCardPage{}, errReviewSetNotFound
 	}
 	if !options.IncludeConflicts {
 		conflicted, conflictErr := projection.entityHasUnresolvedConflict(ctx, EntityReviewSet, reviewSetID)
@@ -495,7 +569,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 			return ReviewSetCardPage{}, conflictErr
 		}
 		if conflicted {
-			return ReviewSetCardPage{}, errors.New("flashcard review set has an unresolved conflict")
+			return ReviewSetCardPage{}, errReviewSetConflict
 		}
 	}
 	var reviewSet ReviewSet
@@ -512,7 +586,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 	filterOptions := setOptions
 	filterOptions.SortBy = ""
 	filterOptions.SortDescending = false
-	if !reuseEligible || options.SortBy != "" {
+	if !reuseEligible || options.SortBy != "" || options.OrderedCardIDs != nil {
 		eligibleResults, err = projection.SearchCards(ctx, nil, setOptions)
 		if err != nil {
 			return ReviewSetCardPage{}, err
@@ -536,11 +610,16 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 			selected[result.Card.ID] = struct{}{}
 		}
 	}
-	rows, err := projection.db.QueryContext(ctx, `SELECT membership.card_id, membership.mode,
+	membershipSQL := `SELECT membership.card_id, membership.mode,
 		EXISTS(SELECT 1 FROM entity_conflicts conflict WHERE conflict.entity_type = ?
 			AND conflict.entity_id = membership.id AND conflict.resolved = 0)
-		FROM review_set_memberships membership WHERE membership.review_set_id = ?
-		ORDER BY membership.card_id`, EntityReviewSetMembership, reviewSetID)
+		FROM review_set_memberships membership WHERE membership.review_set_id = ?`
+	membershipArgs := []any{EntityReviewSetMembership, reviewSetID}
+	if options.studyCardIDsJSON != "" {
+		membershipSQL += " AND membership.card_id IN (SELECT value FROM json_each(?))"
+		membershipArgs = append(membershipArgs, options.studyCardIDsJSON)
+	}
+	rows, err := projection.db.QueryContext(ctx, membershipSQL+" ORDER BY membership.card_id", membershipArgs...)
 	if err != nil {
 		return ReviewSetCardPage{}, fmt.Errorf("query review set memberships: %w", err)
 	}
@@ -591,7 +670,7 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		}
 	}
 	ret := make([]string, 0, len(selected))
-	if options.SortBy != "" {
+	if options.SortBy != "" || options.OrderedCardIDs != nil && !options.GroupBySource {
 		for _, card := range eligibleResults {
 			if _, included := selected[card.Card.ID]; included {
 				ret = append(ret, card.Card.ID)

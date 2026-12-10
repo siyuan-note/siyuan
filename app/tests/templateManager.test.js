@@ -184,6 +184,21 @@ const runCases = async (sources, css, mobile, legacyMobile) => {
     const more = async name => {row(name).querySelector(".template-manager__more").click(); await tick();};
     const action = name => menuElement.querySelector(`[data-id="${name}"]`).click();
     const edit = value => {source.value = value; source.dispatchEvent(new Event("input"));};
+    const checkRowIconAlignment = () => {
+        const entry = row("alpha.md");
+        const globe = entry.querySelector('[role="img"] svg');
+        const more = entry.querySelector(".template-manager__more svg");
+        const centerY = rect => rect.top + rect.height / 2;
+        for (const fontSize of ["", "28px"]) {
+            entry.style.fontSize = fontSize;
+            const globeRect = globe.getBoundingClientRect();
+            const moreRect = more.getBoundingClientRect();
+            assert.ok(globeRect.height > 0 && moreRect.height > 0, "both file row icons are visible");
+            assert.ok(Math.abs(centerY(globeRect) - centerY(moreRect)) <= 0.5,
+                "the permission globe and more menu icon share a vertical center");
+        }
+        entry.style.fontSize = "";
+    };
     assert.equal(source.value, "Original source");
     assert.equal(button("rename"), null);
     assert.equal(button("move"), null);
@@ -208,6 +223,7 @@ const runCases = async (sources, css, mobile, legacyMobile) => {
         confirmations.pop().callback();
         await tick();
         assert.equal(root.classList.contains("template-manager--editing"), false);
+        checkRowIconAlignment();
         assert.equal(closed, 0);
         await more("folder");
         assert.equal(root.classList.contains("template-manager--editing"), false);
@@ -215,6 +231,7 @@ const runCases = async (sources, css, mobile, legacyMobile) => {
         menu.remove();
         await select("alpha.md");
     } else {
+        checkRowIconAlignment();
         await select("folder");
         root.querySelector(".template-manager__heading [data-action=more]").click();
         await tick();
@@ -360,7 +377,7 @@ if (process.versions.electron && process.type === "browser") {
             const sass = require("sass");
             const theme = fs.readFileSync(path.join(__dirname, "../appearance/themes/daylight/theme.css"), "utf8");
             for (const [mobile, legacyMobile] of [[false, false], [true, false], [true, true]]) {
-                await win.loadURL("data:text/html,<html><body></body></html>");
+                await win.loadURL("data:text/html,<!doctype html><html><body></body></html>");
                 const sources = {
                     mobileRuntime: require("./fixtures/dialogRuntime.cjs").dialogRuntimeSource(),
                     dialog: require("./fixtures/anchoredInputRuntime.cjs").withAnchoredInputRuntime(ts.transpileModule(

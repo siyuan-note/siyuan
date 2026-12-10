@@ -97,9 +97,15 @@ func TestReplaceFlashcardBlockMetadataUpdatesChangedInputs(t *testing.T) {
 	}
 	defer projection.Close()
 	ctx := context.Background()
-	metadata := []BlockMetadata{{BlockID: "block", NotebookID: "notebook", RootID: "document",
-		Path: "/document.sy", HPath: "/Document", Content: "Original"}}
-	availability := map[string]bool{"source": true}
+	metadata := []BlockMetadata{
+		{BlockID: "block", NotebookID: "notebook", RootID: "document",
+			Path: "/document.sy", HPath: "/Document", Content: "Original"},
+		{BlockID: "untouched", NotebookID: "notebook", RootID: "document",
+			Path: "/document.sy", HPath: "/Document", Content: "Untouched"},
+		{BlockID: "removed", NotebookID: "notebook", RootID: "document",
+			Path: "/document.sy", HPath: "/Document", Content: "Removed"},
+	}
+	availability := map[string]bool{"source": true, "unchanged": true, "removed": true}
 	replace := func() {
 		t.Helper()
 		if err := projection.ReplaceBlockMetadataAndSourceAvailability(ctx, metadata, availability); err != nil {
@@ -126,12 +132,47 @@ func TestReplaceFlashcardBlockMetadataUpdatesChangedInputs(t *testing.T) {
 		}
 	}
 	replace()
+	if _, err = projection.db.Exec(`CREATE TRIGGER protect_untouched_block BEFORE DELETE ON block_metadata
+		WHEN old.block_id = 'untouched' BEGIN SELECT RAISE(ABORT, 'untouched block was deleted'); END;
+		CREATE TRIGGER protect_untouched_source BEFORE DELETE ON source_availability
+		WHEN old.source_id = 'unchanged' BEGIN SELECT RAISE(ABORT, 'untouched source was deleted'); END`); err != nil {
+		t.Fatal(err)
+	}
 	metadata[0].Content = "Updated"
+	metadata[0].RootID = "new-document"
+	metadata[0].Path = "/new-document.sy"
+	metadata = metadata[:2]
+	delete(availability, "removed")
+	availability["new-source"] = false
 	replace()
 	assertState("Updated", true)
+	var path string
+	if err = projection.db.QueryRow("SELECT path FROM block_metadata WHERE block_id = 'block'").Scan(&path); err != nil ||
+		path != "/new-document.sy" {
+		t.Fatalf("updated path = %q, error = %v", path, err)
+	}
+	checkRows := func(table, key, id string, want int) {
+		t.Helper()
+		var count int
+		err := projection.db.QueryRow("SELECT COUNT(*) FROM "+table+" WHERE "+key+" = ?", id).Scan(&count)
+		if err != nil || count != want {
+			t.Fatalf("%s has %d rows for %s, want %d, error = %v", table, count, id, want, err)
+		}
+	}
+	checkRows("block_metadata", "block_id", "removed", 0)
+	checkRows("block_search_content", "block_id", "removed", 0)
+	if flashcardFTSAvailable {
+		checkRows("block_search_fts", "block_id", "removed", 0)
+		checkRows("block_search_fts", "block_id", "block", 1)
+	}
+	checkRows("source_availability", "source_id", "removed", 0)
+	checkRows("source_availability", "source_id", "new-source", 1)
 	availability["source"] = false
 	replace()
 	assertState("Updated", false)
+	if _, err = projection.db.Exec("DROP TRIGGER protect_untouched_block; DROP TRIGGER protect_untouched_source"); err != nil {
+		t.Fatal(err)
+	}
 
 	if err = projection.ReplaceBlockMetadata(ctx, nil); err != nil {
 		t.Fatal(err)

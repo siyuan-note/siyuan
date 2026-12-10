@@ -32,7 +32,8 @@ func disableAIMemory() error {
 	if err := memoryWriteAllowed(); err != nil {
 		return err
 	}
-	ai := cloneConfSection(Conf.LoadAI())
+	previous := Conf.AI.Load()
+	ai := cloneConfSection(previous)
 	if ai == nil {
 		ai = conf.NewAI()
 	}
@@ -55,6 +56,7 @@ func disableAIMemory() error {
 	}
 	Conf.AI.Store(ai)
 	recordPersistedConf(data)
+	revokeBuiltinMemoryScopeOnChange(previous, ai)
 	return nil
 }
 

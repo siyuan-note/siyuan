@@ -18,6 +18,7 @@ import (
 
 	"github.com/gorilla/websocket"
 	"github.com/olahol/melody"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -34,11 +35,9 @@ type assetUploadNotificationEvent struct {
 func TestUploadAssetsNotificationScope(t *testing.T) {
 	originalConf, originalLangs := Conf, util.Langs
 	originalWorkspace, originalData, originalConfDir, originalRepo := util.WorkspaceDir, util.DataDir, util.ConfDir, util.RepoDir
-	originalToken, originalTokenTime := uploadToken, uploadTokenTime
 	t.Cleanup(func() {
 		Conf, util.Langs = originalConf, originalLangs
 		util.WorkspaceDir, util.DataDir, util.ConfDir, util.RepoDir = originalWorkspace, originalData, originalConfDir, originalRepo
-		uploadToken, uploadTokenTime = originalToken, originalTokenTime
 	})
 	Conf = NewAppConf()
 	Conf.Lang = "en"
@@ -62,6 +61,9 @@ func TestUploadAssetsNotificationScope(t *testing.T) {
 	if err != nil || closeErr != nil {
 		t.Fatalf("prepare oversized asset: %v, %v", err, closeErr)
 	}
+	mockCloudAuthResponse(t, func(request *http.Request) (*http.Response, error) {
+		return cloudAuthResponse(request, http.StatusOK, `{"code":0,"data":{"uploadToken":"test-upload-token"}}`), nil
+	})
 
 	push := melody.New()
 	connected := make(chan *melody.Session, 1)
@@ -117,14 +119,21 @@ func TestUploadAssetsNotificationScope(t *testing.T) {
 		for _, ignore := range []bool{false, true} {
 			for _, target := range []string{"first", "second", "absent", "legacy"} {
 				t.Run(fmt.Sprintf("%s/ignore=%v/%s", failure, ignore, target), func(t *testing.T) {
-					// 未登录直接拒绝令牌请求；缓存令牌配合超限本地文件在上传请求前退出。
-					uploadToken, uploadTokenTime = "unused-test-token", 0
+					// 令牌错误通过调用结果返回，超限文件仍通过发起实例的通知报告。
+					var user *conf.User
+					wantError := "Sign in required"
 					if failure == "size" {
-						uploadTokenTime = time.Now().Unix()
+						user = &conf.User{UserId: "owner", UserToken: "test-account-token"}
+						wantError = ""
 					}
+					Conf.SetUser(user)
 					app := map[string]string{"first": first, "second": second, "absent": first + "-closed"}[target]
 					count, uploadErr := uploadAssets2CloudWithApp([]string{"assets/oversized.dat"}, bizTypeUploadAssets, ignore, app)
-					if count != 0 || uploadErr != nil {
+					var errorMessage string
+					if uploadErr != nil {
+						errorMessage = uploadErr.Error()
+					}
+					if count != 0 || errorMessage != wantError {
 						t.Fatalf("unexpected upload result: count=%d err=%v", count, uploadErr)
 					}
 					// 同步状态可与上传提示交错发送，且 data 是布尔值。
@@ -171,15 +180,18 @@ func TestUploadAssetsNotificationScope(t *testing.T) {
 							}
 							continue
 						}
-						wantCount, errorIndex := 3, 1
-						if ignore {
-							wantCount, errorIndex = 1, 0
+						wantCount, errorIndex := 0, 0
+						if !ignore {
+							wantCount, errorIndex = 2, 1
+						}
+						if failure == "size" {
+							wantCount++
 						}
 						if len(events) != wantCount {
 							t.Fatalf("client %d received %+v, want %d events", i, events, wantCount)
 						}
 						if !ignore {
-							initial, clear := events[0], events[2]
+							initial, clear := events[0], events[len(events)-1]
 							if initial.Cmd != "msg" || initial.Code != 0 || initial.Msg != "Uploading 1" || initial.Data.ID == "" || initial.Data.CloseTimeout != 3000 {
 								t.Fatalf("unexpected initial notification: %+v", initial)
 							}
@@ -187,13 +199,12 @@ func TestUploadAssetsNotificationScope(t *testing.T) {
 								t.Fatalf("cleanup did not clear the operation's notification: %+v", clear)
 							}
 						}
-						failureEvent := events[errorIndex]
-						wantCode, wantTimeout, wantMessage := 0, 5000, "Sign in required"
 						if failure == "size" {
-							wantCode, wantTimeout, wantMessage = -1, 30000, "Asset oversized.dat exceeds 3.0 MiB"
-						}
-						if failureEvent.Cmd != "msg" || failureEvent.Code != wantCode || failureEvent.Data.ID == "" || failureEvent.Data.CloseTimeout != wantTimeout || failureEvent.Msg != wantMessage {
-							t.Fatalf("unexpected failure notification: %+v", failureEvent)
+							failureEvent := events[errorIndex]
+							if failureEvent.Cmd != "msg" || failureEvent.Code != -1 || failureEvent.Data.ID == "" ||
+								failureEvent.Data.CloseTimeout != 30000 || failureEvent.Msg != "Asset oversized.dat exceeds 3.0 MiB" {
+								t.Fatalf("unexpected failure notification: %+v", failureEvent)
+							}
 						}
 					}
 				})

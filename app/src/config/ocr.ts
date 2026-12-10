@@ -12,6 +12,9 @@ import {AI_CONFIG_CHANGED_EVENT} from "./tabs/ai/aiRuntime";
 import type {SettingTabBuilder} from "./setting/builder";
 import {trackSettingSave} from "./setting/pending";
 import {getReasoningEffortOptions} from "../ai/reasoningEffort";
+import {getBuiltinAIModels, getBuiltinAISelectionScope, isBuiltinAIModelID} from "../ai/builtinSelection";
+import {requestBuiltinAI, subscribeBuiltinAIAccount} from "../ai/builtinAccount";
+import {BuiltinAISendCancelled, confirmBuiltinAutomation} from "../ai/builtinDisclosure";
 
 const mounts = new WeakMap<HTMLElement, () => void>();
 
@@ -111,6 +114,7 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
     let refreshTask: Promise<void>;
     let writeRevision = 0;
     let importDialog: ReturnType<typeof openOCRImportModelsDialog> | undefined;
+    let authorizing = false;
     const languages = window.siyuan.languages;
     const thresholdFields = getThresholdFields();
     const tooltipFields = getTooltipFields();
@@ -147,20 +151,25 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
         root.querySelector("#ocrReasoningEffort").closest(".config-item").classList.toggle("fn__none", !isAI);
         root.querySelector('[data-config-group-id="advanced"]')?.classList.toggle("fn__none", !isPaddleOCR);
         root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>("input, select, .config-item button").forEach(element => {
-            element.disabled = busy || (element.tagName === "BUTTON" && pendingSaves > 0);
+            element.disabled = busy || authorizing || (element.tagName === "BUTTON" && pendingSaves > 0);
         });
-        root.querySelector<HTMLSelectElement>("#ocrModel").disabled = busy || !isPaddleOCR;
-        root.querySelector<HTMLSelectElement>("#ocrAIModel").disabled = busy || !isAI;
-        root.querySelector<HTMLSelectElement>("#ocrReasoningEffort").disabled = busy || !isAI;
+        root.querySelector<HTMLSelectElement>("#ocrModel").disabled = busy || authorizing || !isPaddleOCR;
+        root.querySelector<HTMLSelectElement>("#ocrAIModel").disabled = busy || authorizing || !isAI;
+        root.querySelector<HTMLSelectElement>("#ocrReasoningEffort").disabled = busy || authorizing || !isAI;
         thresholdFields.forEach(field => {
-            root.querySelector<HTMLInputElement>(`#ocrThreshold_${field.key}`).disabled = busy || !isPaddleOCR;
+            root.querySelector<HTMLInputElement>(`#ocrThreshold_${field.key}`).disabled = busy || authorizing || !isPaddleOCR;
         });
-        root.querySelector<HTMLButtonElement>("#ocrImport").disabled = busy || pendingSaves > 0 || !isPaddleOCR;
+        root.querySelector<HTMLButtonElement>("#ocrImport").disabled = busy || authorizing || pendingSaves > 0 || !isPaddleOCR;
         updateOCRTabBorders(root);
     };
+    const managedModels = () => getBuiltinAIModels().filter(model => model.capabilities.vision);
     const providerOptions = () => {
         const providers = [...data.providers].sort((left, right) => Number(right.id === "paddleocr") - Number(left.id === "paddleocr"));
-        return providers.map(provider => `<option value="${escapeAttr(provider.id)}" ${data.config.provider === provider.id ? "selected" : ""}>${provider.id === "paddleocr" ? "PaddleOCR" : provider.id === "ai" ? "AI" : "Tesseract"}${provider.available ? "" : ` (${escapeHtml(languages.ocrUnavailable)})`}</option>`).join("");
+        const hasManaged = managedModels().length > 0;
+        if (hasManaged && !providers.some(provider => provider.id === "ai")) {
+            providers.push({id: "ai", available: true});
+        }
+        return providers.map(provider => `<option value="${escapeAttr(provider.id)}" ${data.config.provider === provider.id ? "selected" : ""}>${provider.id === "paddleocr" ? "PaddleOCR" : provider.id === "ai" ? "AI" : "Tesseract"}${provider.available || (hasManaged && provider.id === "ai") ? "" : ` (${escapeHtml(languages.ocrUnavailable)})`}</option>`).join("");
     };
     const modelOptions = () => {
         let html = data.models.map(model => `<option value="${escapeAttr(model.id)}" ${model.id === data.config.model ? "selected" : ""}>${escapeHtml(model.name)}${model.builtIn ? ` (${escapeHtml(languages.builtIn)})` : ""}</option>`).join("");
@@ -170,7 +179,12 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
         return html;
     };
     const aiModelOptions = () => {
-        const models = data.aiModels || [];
+        const models = [
+            ...(data.aiModels || []).filter(model => !isBuiltinAIModelID(model.id)),
+            ...managedModels().map(model => ({
+                id: model.id, name: model.label, provider: languages.aiBuiltinProvider,
+            })),
+        ];
         const selected = data.config.aiModelId || "";
         let html = selected ? "" : `<option value="" disabled>${escapeHtml(languages.noModelConfigured)}</option>`;
         if (selected && !models.some(model => model.id === selected)) {
@@ -215,17 +229,17 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
     };
     const load = (): Promise<void> => {
         refreshPending = true;
-        if (refreshTask || closed || busy || pendingSaves > 0) {
+        if (refreshTask || closed || busy || authorizing || pendingSaves > 0) {
             return refreshTask || Promise.resolve();
         }
         // 合并通知，写入期间延后读取，避免旧响应覆盖正在保存的选择。
         refreshTask = (async () => {
-            while (refreshPending && !closed && !busy && pendingSaves === 0) {
+            while (refreshPending && !closed && !busy && !authorizing && pendingSaves === 0) {
                 refreshPending = false;
                 const readRevision = writeRevision;
                 const response = await fetchSyncPost("/api/asset/getOCRConfig", {}, undefined, true, controller.signal);
                 if (closed) return;
-                if (readRevision !== writeRevision || busy || pendingSaves > 0 || refreshPending) {
+                if (readRevision !== writeRevision || busy || authorizing || pendingSaves > 0 || refreshPending) {
                     refreshPending = true;
                     continue;
                 }
@@ -241,7 +255,7 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
             }
         })().finally(() => {
             refreshTask = undefined;
-            if (refreshPending && !closed && !busy && pendingSaves === 0) {
+            if (refreshPending && !closed && !busy && !authorizing && pendingSaves === 0) {
                 void load().catch(handleError);
             }
         });
@@ -262,6 +276,15 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
     });
     window.addEventListener(OCR_CHANGED_EVENT, () => { void load().catch(handleError); }, {signal: controller.signal});
     window.addEventListener(AI_CONFIG_CHANGED_EVENT, () => { void load().catch(handleError); }, {signal: controller.signal});
+    const unwatchAccount = subscribeBuiltinAIAccount(() => {
+        if (!data || closed || authorizing || pendingSaves > 0) return;
+        const provider = root.querySelector<HTMLSelectElement>("#ocrProvider");
+        provider.innerHTML = providerOptions();
+        provider.value = data.config.provider;
+        const select = root.querySelector<HTMLSelectElement>("#ocrAIModel");
+        select.innerHTML = aiModelOptions();
+        select.value = data.config.aiModelId || "";
+    });
     const saveConfig = async (thresholds?: OCRThresholds): Promise<boolean> => {
         if (closed || busy || !data) {
             return false;
@@ -330,7 +353,7 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
     root.addEventListener("change", async event => {
         event.stopPropagation();
         const target = event.target as HTMLInputElement | HTMLSelectElement;
-        if (!data) return;
+        if (!data || authorizing) return;
         const field = thresholdFields.find(field => target.id === `ocrThreshold_${field.key}`);
         if (field) {
             const input = target as HTMLInputElement;
@@ -349,8 +372,37 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
         }
         if (target.id === "ocrProvider" && target.value === "ai" && data.config.provider !== "ai") {
             root.querySelector<HTMLInputElement>("#ocrAuto").checked = false;
-            if (!data.config.aiModelId && data.aiModels?.length) {
-                root.querySelector<HTMLSelectElement>("#ocrAIModel").value = data.aiModels[0].id;
+            const regular = data.aiModels?.find(model => !isBuiltinAIModelID(model.id));
+            if (!data.config.aiModelId && regular) {
+                root.querySelector<HTMLSelectElement>("#ocrAIModel").value = regular.id;
+            }
+        }
+        const model = root.querySelector<HTMLSelectElement>("#ocrAIModel");
+        const enableManagedOCR = root.querySelector<HTMLSelectElement>("#ocrProvider").value === "ai" &&
+            isBuiltinAIModelID(model.value) && root.querySelector<HTMLInputElement>("#ocrAuto").checked &&
+            ["ocrAuto", "ocrAIModel", "ocrReasoningEffort", "ocrProvider"].includes(target.id);
+        if (enableManagedOCR) {
+            const scope = getBuiltinAISelectionScope();
+            const reasoningEffort = root.querySelector<HTMLSelectElement>("#ocrReasoningEffort").value;
+            authorizing = true;
+            updateControls();
+            try {
+                if (!await confirmBuiltinAutomation(window.siyuan.languages.aiBuiltinAutomaticOCRScope, controller.signal)) {
+                    throw new BuiltinAISendCancelled();
+                }
+                if (closed || scope !== getBuiltinAISelectionScope()) throw new BuiltinAISendCancelled();
+                await requestBuiltinAI("authorizeOCR", {reasoningEffort}, controller.signal);
+                if (closed || scope !== getBuiltinAISelectionScope()) throw new BuiltinAISendCancelled();
+            } catch (error) {
+                if (!(error instanceof BuiltinAISendCancelled)) handleError(error);
+                if (!closed) {
+                    render();
+                    if (refreshPending) queueMicrotask(() => { void load().catch(handleError); });
+                }
+                return;
+            } finally {
+                authorizing = false;
+                if (!closed) updateControls();
             }
         }
         updateControls();
@@ -381,6 +433,7 @@ export const mountOCRSettings = (root: HTMLElement): (() => void) => {
     });
     return () => {
         closed = true;
+        unwatchAccount();
         controller.abort();
         importDialog?.destroy();
     };

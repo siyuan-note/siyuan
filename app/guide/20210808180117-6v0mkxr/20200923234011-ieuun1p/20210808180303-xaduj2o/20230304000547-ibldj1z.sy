@@ -6,7 +6,7 @@
 		"id": "20230304000547-ibldj1z",
 		"title": "Artificial Intelligence",
 		"type": "doc",
-		"updated": "20261204105418"
+		"updated": "20261205215444"
 	},
 	"Children": [
 		{
@@ -35,6 +35,108 @@
 				{
 					"Type": "NodeText",
 					"Data": "SiYuan provides AI editing, an AI agent, and semantic search. Before using them, configure the API providers and models required for your use case. The API base URL is read-only for official provider presets. Model aggregators, local services, and custom providers allow editing the address."
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-a71ad18",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261205212628-a71ad18",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use SiYuan DeepSeek"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-0887587",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-0887587",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If your LD246 account has access to SiYuan DeepSeek, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Model providers"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and open the SiYuan DeepSeek card to see your balance, prices, usage, and bills. Hover over or tap the usage charts to see the figures for each day. Recharge through LD246 or use the App Store purchase on native iOS. Recharge history shows credited orders. If the Alipay payment window expires, check the payment status in Alipay. If the iOS app cannot load the App Store price, tap Retry to reload it."
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-fcacecc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-fcacecc",
+				"updated": "20261205212628"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose siyuan-dsf in a supported model selector. In Agent, clicking Send forwards the message and relevant conversation context to DeepSeek. Intelligent editing sends the material and the current editing context to DeepSeek. Charges use verified usage, using gift credit first. The next recharge pays off any outstanding debt. SiYuan remembers the last model selected in the editor and Agent separately. The managed model selection belongs to the current account and workspace. In the Memory settings, select the paid model and approve the background sending scope before enabling automatic organization. Choose Translate in the memory overview to start a paid translation."
+				}
+			]
+		},
+		{
+			"ID": "20261205215444-7fe41af",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205215444-7fe41af",
+				"updated": "20261205215444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To use SiYuan DeepSeek for automatic image recognition, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select the AI provider and the SiYuan pay-as-you-go model. Turn on automatic recognition and approve its sending scope before images are sent in the background."
 				}
 			]
 		},
@@ -162,39 +264,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126162137-o6y04h8",
-				"updated": "20261126162137"
+				"updated": "20261205212628"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the Android builds for Chinese app stores, the native HarmonyOS app, and the China mainland App Store edition, AI editing and the AI agent use the official DeepSeek service with the deepseek-flash model. Enter your own DeepSeek API Key in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "API Provider"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "AI features are unavailable in Android builds for mainland China app stores, the native HarmonyOS app, and the mainland China App Store edition."
 				}
 			]
 		},

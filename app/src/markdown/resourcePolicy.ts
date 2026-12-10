@@ -13,7 +13,8 @@ const blockedElements = new Set(["SCRIPT", "IFRAME", "OBJECT", "EMBED", "LINK", 
     "FORM", "SVG", "AUDIO", "VIDEO", "SOURCE", "TRACK"]);
 const resourceAttributes = new Set(["src", "srcset", "href", "xlink:href", "action", "formaction", "poster", "data",
     "background", "codebase", "manifest", "ping"]);
-const diagramLanguages = /\blanguage-(?:abc|mermaid|smiles|markmap|flowchart|echarts|mindmap|plantuml|graphviz|wavedrom)\b/g;
+const diagramPreviewAttribute = "data-markdown-diagram-preview";
+const diagramLanguages = /\blanguage-(?:abc|smiles|markmap|flowchart|echarts|mindmap|plantuml|wavedrom)\b/g;
 const hasControlCharacter = (value: string) => Array.from(value).some(character => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127);
 
 export const isRelativeMarkdownResource = (reference: string): boolean => Boolean(reference) &&
@@ -89,9 +90,13 @@ export const createMarkdownResourcePolicy = (document: Document, resolveResource
     };
 
     const restore = (html: string): string => {
-        if (!html.includes(preservationAttribute)) return html;
+        if (!html.includes(preservationAttribute) && !html.includes(diagramPreviewAttribute)) return html;
         const template = document.createElement("template");
         template.innerHTML = html;
+        template.content.querySelectorAll(`[${diagramPreviewAttribute}="${scope}"]`).forEach(element => {
+            element.previousElementSibling?.removeAttribute("hidden");
+            element.remove();
+        });
         template.content.querySelectorAll(`[${preservationAttribute}]`).forEach(element => {
             const preserved = readPreserved(element);
             if (!preserved) return;
@@ -195,6 +200,9 @@ export const createMarkdownResourcePolicy = (document: Document, resolveResource
     return {
         sanitize,
         restore,
+        markDiagramPreview(element: Element): void {
+            element.setAttribute(diagramPreviewAttribute, scope);
+        },
         hydrate,
         originalAttribute(element: Element, name: string): string | null {
             const attribute = readPreserved(element)?.attributes?.find(value => value.name === name);

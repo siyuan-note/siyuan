@@ -54,7 +54,7 @@ func init() {
 		r.parseError = json.NewDecoder(reader).Decode(&r)
 		return
 	}
-	SystemOIDCPoll.decodeRequest = func(reader io.Reader) (r SystemOIDCPollRequest, err error) {
+	SystemOIDCPoll.decodeRequest = func(reader io.Reader) (r SystemOIDCDesktopPollRequest, err error) {
 		r.parseError = json.NewDecoder(reader).Decode(&r)
 		return
 	}

@@ -12,13 +12,13 @@ assert.ok(start > 0 && end > start);
 const compiled = transpileModule(source.slice(start, end), {
     compilerOptions: {target: ScriptTarget.ES2021},
 }).outputText;
-const render = (retention: number, mobile = false, newLimit = 5, reviewLimit = 10) => {
+const render = (retention: number, mobile = false, newLimit = 5, reviewLimit = 10, defaultPresetID?: string) => {
     const payload = {name: "QA <preset>", requestRetention: retention, maximumInterval: 36500, newLimit, reviewLimit};
     const original = JSON.stringify(payload);
-    const html = runInNewContext(`${compiled}\nrenderFlashcardV2Preset(revision);`, {
-        revision: {entityID: "preset", revisionID: "revision", payload}, escapeAttr, escapeHtml,
+    const html = runInNewContext(`${compiled}\nrenderFlashcardV2Preset(revision, defaultPresetID);`, {
+        revision: {entityID: "preset", revisionID: "revision", payload}, defaultPresetID, escapeAttr, escapeHtml,
         isMobile: () => mobile, window: {siyuan: {languages: {
-            flashcardNewCardLimit: "New <limit>", flashcardReviewCardLimit: "Review limit",
+            flashcardDailyNewLimit: "New <limit>", flashcardDailyReviewLimit: "Review limit", default: "Default",
             flashcardTargetRetention: "Target retention", copy: "Copy", edit: "Edit", delete: "Delete",
         }}},
     }) as string;
@@ -54,6 +54,16 @@ test("preset summary retains row identity and copy edit delete actions on deskto
             assert.ok(html.includes(`data-type="${action}"`));
         }
         assert.equal(html.includes("b3-list-item--hide-action"), !mobile);
+    }
+});
+
+test("the built-in preset retains edit and copy actions and cannot be deleted", () => {
+    for (const mobile of [false, true]) {
+        const html = render(0.9, mobile, 5, 10, "preset");
+        assert.match(html, />Default<\/span>/);
+        assert.match(html, /data-type="edit"/);
+        assert.match(html, /data-type="copy"/);
+        assert.doesNotMatch(html, /data-type="delete"/);
     }
 });
 
@@ -121,4 +131,48 @@ test("the source chooser shows document inheritance without selecting a stale Al
     assert.equal(explicit.selected, "fixed");
     assert.equal(explicit.mutation.presetOverrideID, undefined);
     assert.equal(explicit.mutation.defaultPresetID, "old");
+});
+
+test("settings preset entry ignores repeated, read-only and closed sources", async () => {
+    const start = source.indexOf("let openingFlashcardV2Presets");
+    const end = source.indexOf("\nconst openFlashcardV2ReviewSetSession", start);
+    assert.ok(start > 0 && end > start);
+    const script = transpileModule(source.slice(start, end).replace("export const", "const") +
+        "\nopenFlashcardV2Presets;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const config = {readonly: true};
+    const settings = {isConnected: true, closest: (): HTMLElement | null => null};
+    let requests = 0;
+    let opened = 0;
+    let receive: () => void;
+    const open = runInNewContext(script, {
+        window: {siyuan: {config, languages: {}}},
+        ensureFlashcardV2: (ready: () => void) => ready(),
+        fetchPost: (_url: string, _body: unknown, done: (data: unknown) => void) => {
+            requests++;
+            return new Promise<void>(resolve => {
+                receive = () => { done({data: {entities: []}}); resolve(); };
+            });
+        },
+        isMobile: () => false,
+        Dialog: class {
+            element = {addEventListener() {}};
+            constructor() { opened++; }
+        },
+    }) as (source?: typeof settings) => void;
+    open(settings);
+    assert.equal(requests, 0);
+    config.readonly = false;
+    open(settings);
+    open(settings);
+    assert.equal(requests, 1);
+    settings.isConnected = false;
+    receive();
+    await Promise.resolve();
+    assert.equal(opened, 0);
+    settings.isConnected = true;
+    open(settings);
+    assert.equal(requests, 2);
+    receive();
+    await Promise.resolve();
+    assert.equal(opened, 1);
 });

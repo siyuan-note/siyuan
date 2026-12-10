@@ -116,14 +116,16 @@ test("encrypted notebook system lock is offered only for supported local desktop
         ["windows", false, false, false, false],
         ["darwin", false, true, true, false],
     ] as const) {
-        const switches: Array<{id: string, save: (value: unknown) => void}> = [];
+        const switches: Array<{id: string, save: (value: unknown) => void | Promise<void>}> = [];
         const requests: Array<{url: string, enabled: boolean}> = [];
+        const fileTreePatches: Array<[string, unknown]> = [];
         const system = {os, encryptedNotebookFollowSystemLock: false};
         let confirmSave: () => void;
         const dependencies = {
             isBrowser: () => browser,
             isMobile: () => mobile,
             getHostCapabilities: () => ({ownsKernel, importExport: ownsKernel}),
+            fileConfigApi: {patch: (field: string, value: unknown) => fileTreePatches.push([field, value])},
             fetchPost: (url: string, data: {enabled: boolean}, callback: () => void) => {
                 requests.push({url, enabled: data.enabled});
                 confirmSave = callback;
@@ -141,7 +143,11 @@ test("encrypted notebook system lock is offered only for supported local desktop
             number: () => {},
             switch: (id: string, spec: {save: (value: unknown) => void}) => switches.push({id, save: spec.save}),
         })});
-        assert.equal(switches.length, expected ? 1 : 0);
+        assert.equal(switches.length, expected ? 2 : 1);
+        const visibility = switches.at(-1);
+        assert.equal(visibility.id, "fileTree.showLockedNotebooks");
+        void visibility.save(true);
+        assert.deepEqual(fileTreePatches, [["showLockedNotebooks", true]]);
         if (expected) {
             assert.equal(switches[0].id, "system.encryptedNotebookFollowSystemLock");
             switches[0].save(true);
@@ -238,6 +244,7 @@ test("key backup actions have their own settings search entry", () => {
         slot: (spec: {key: string; keywords: string[]; html: () => string}) => slots.set(spec.key, spec),
         button: (spec: {id: string; desc: string}) => buttons.set(spec.id, spec.desc),
         number: () => {},
+        switch: () => {},
     })});
     const status = slots.get("encryptedNotebookStatus");
     const actions = slots.get("encryptedNotebookActions");

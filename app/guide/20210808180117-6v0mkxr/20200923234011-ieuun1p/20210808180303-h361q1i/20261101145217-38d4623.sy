@@ -613,7 +613,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTTP and HTTPS images, including SVG badges, are displayed directly without folder authorization. Protocol-relative image URLs use HTTPS. Image loading does not change the Markdown links. Audio, video, embedded pages, scripts, and remote diagram services remain blocked. Ordinary HTTP, HTTPS, and email links open through the system only after you click them. Math uses local resources; dynamic diagram source is shown as code."
+					"Data": "HTTP and HTTPS images, including SVG badges, are displayed directly without folder authorization. Protocol-relative image URLs use HTTPS. Image loading does not change the Markdown links. Audio, video, embedded pages, scripts, and remote diagram services remain blocked. Ordinary HTTP, HTTPS, and email links open through the system only after you click them. Math uses local resources. Mermaid and Graphviz code blocks can be previewed offline in all three editing modes. Diagrams that cannot be rendered and other diagram types are shown as source."
 				}
 			]
 		},

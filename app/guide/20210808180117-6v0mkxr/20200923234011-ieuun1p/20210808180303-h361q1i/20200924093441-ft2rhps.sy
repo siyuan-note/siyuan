@@ -95,6 +95,20 @@
 			]
 		},
 		{
+			"ID": "20261208111929-w8zq5dy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208111929-w8zq5dy",
+				"updated": "20261208111929"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On the mobile layout, touch and hold a word to select it, then drag the selection handles to adjust the range. Use the toolbar above the keyboard to apply formatting such as bold or italics."
+				}
+			]
+		},
+		{
 			"ID": "20210104091509-8csaq4j",
 			"Type": "NodeList",
 			"ListData": {},
@@ -2195,6 +2209,29 @@
 				{
 					"Type": "NodeText",
 					"Data": "Callout block"
+				}
+			]
+		},
+		{
+			"ID": "20261206103200-8p3r2nv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206103200-8p3r2nv",
+				"updated": "20261206103200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the empty paragraph at the end of a callout to continue writing below it."
 				}
 			]
 		},

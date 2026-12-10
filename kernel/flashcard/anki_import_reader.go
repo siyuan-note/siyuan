@@ -6,17 +6,26 @@ package flashcard
 
 import (
 	"archive/zip"
+	"bufio"
 	"context"
+	"crypto/sha1"
 	"database/sql"
+	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/url"
 	"os"
 	"path"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
+	"unicode/utf8"
+
+	"github.com/klauspost/compress/zstd"
+	"google.golang.org/protobuf/encoding/protowire"
 )
 
 const (
@@ -128,8 +137,7 @@ func readAnkiImportPackage(ctx context.Context, packagePath string,
 		return ankiImportPackage{}, err
 	}
 	ret := ankiImportPackage{Preview: preview, MediaPaths: map[string]string{}}
-	dsn := "file:" + filepath.ToSlash(collectionPath) + "?mode=ro&immutable=1&_query_only=1"
-	db, err := sql.Open("sqlite3", dsn)
+	db, err := openAnkiCollection(collectionPath)
 	if err != nil {
 		return ankiImportPackage{}, err
 	}
@@ -162,7 +170,7 @@ func readAnkiImportPackage(ctx context.Context, packagePath string,
 		return ankiImportPackage{}, err
 	}
 	if mediaEntry != nil {
-		ret.MediaPaths, err = importAnkiMedia(ctx, archive.File, mediaEntry, writer)
+		ret.MediaPaths, err = importAnkiMedia(ctx, archive.File, mediaEntry, collectionEntry.Name == "collection.anki21b", writer)
 		if err != nil {
 			return ankiImportPackage{}, err
 		}
@@ -176,18 +184,137 @@ func readAnkiImportPackage(ctx context.Context, packagePath string,
 	return ret, nil
 }
 
-func importAnkiMedia(ctx context.Context, files []*zip.File, mediaEntry *zip.File,
-	writer AnkiContentWriter) (map[string]string, error) {
-	mappingData, err := readLimitedZipEntry(mediaEntry, maxAnkiMediaMapSize)
+type ankiMediaEntry struct {
+	name string
+	size uint64
+	hash [sha1.Size]byte
+}
+
+func readAnkiMediaMap(entry *zip.File, modern bool) (map[string]ankiMediaEntry, bool, error) {
+	reader, err := entry.Open()
+	if err != nil {
+		return nil, false, err
+	}
+	defer reader.Close()
+	source := bufio.NewReader(reader)
+	compressed := false
+	if modern {
+		// 兼容使用 collection.anki21b、但仍将媒体表和文件按旧格式打包的卡包。
+		header, _ := source.Peek(4)
+		if len(header) == 4 {
+			magic := binary.LittleEndian.Uint32(header)
+			compressed = magic == 0xfd2fb528 || magic&0xfffffff0 == 0x184d2a50
+		}
+	}
+	if !compressed && entry.UncompressedSize64 > maxAnkiMediaMapSize {
+		return nil, false, errors.New("Anki media map is too large")
+	}
+	data, err := readAnkiMediaData(source, maxAnkiMediaMapSize, compressed)
+	if err != nil {
+		return nil, false, err
+	}
+	if compressed {
+		mapping, parseErr := parseModernAnkiMediaMap(data)
+		return mapping, true, parseErr
+	}
+	if len(data) == 0 {
+		return nil, false, nil
+	}
+	var names map[string]string
+	if json.Unmarshal(data, &names) != nil {
+		return nil, false, errors.New("Anki media map is invalid")
+	}
+	if len(names) > maxAnkiMediaFiles {
+		return nil, false, errors.New("Anki package contains too many media files")
+	}
+	mapping := make(map[string]ankiMediaEntry, len(names))
+	for key, name := range names {
+		mapping[key] = ankiMediaEntry{name: name}
+	}
+	return mapping, false, nil
+}
+
+func parseModernAnkiMediaMap(data []byte) (map[string]ankiMediaEntry, error) {
+	mapping := map[string]ankiMediaEntry{}
+	for len(data) != 0 {
+		number, typ, length := protowire.ConsumeTag(data)
+		if length < 0 {
+			return nil, protowire.ParseError(length)
+		}
+		data = data[length:]
+		if number == 1 && typ == protowire.BytesType {
+			entry, entryLength := protowire.ConsumeBytes(data)
+			if entryLength < 0 {
+				return nil, protowire.ParseError(entryLength)
+			}
+			length = entryLength
+			name, _, nameErr := ankiProtoString(entry, 1)
+			size, _, sizeErr := ankiProtoVarint(entry, 2)
+			hash, _, hashErr := ankiProtoString(entry, 3)
+			if nameErr != nil || sizeErr != nil || hashErr != nil || name == "" || !utf8.ValidString(name) ||
+				len(hash) != sha1.Size {
+				return nil, errors.New("Anki media map is invalid")
+			}
+			if len(mapping) == maxAnkiMediaFiles {
+				return nil, errors.New("Anki package contains too many media files")
+			}
+			// 新版媒体表以记录在 protobuf 中的顺序对应 ZIP 中的数字文件名。
+			mapping[strconv.Itoa(len(mapping))] = ankiMediaEntry{name: name, size: size, hash: [sha1.Size]byte([]byte(hash))}
+		} else {
+			length = protowire.ConsumeFieldValue(number, typ, data)
+			if length < 0 {
+				return nil, protowire.ParseError(length)
+			}
+		}
+		data = data[length:]
+	}
+	return mapping, nil
+}
+
+func readAnkiMediaData(source io.Reader, limit uint64, compressed bool) ([]byte, error) {
+	if compressed {
+		decoder, err := zstd.NewReader(source, zstd.WithDecoderConcurrency(1), zstd.WithDecoderMaxMemory(maxAnkiMediaFileSize))
+		if err != nil {
+			return nil, err
+		}
+		defer decoder.Close()
+		source = decoder
+	}
+	data, err := io.ReadAll(io.LimitReader(source, int64(limit)+1))
 	if err != nil {
 		return nil, err
 	}
-	var mapping map[string]string
-	if err = json.Unmarshal(mappingData, &mapping); err != nil {
-		return nil, errors.New("Anki media map is invalid")
+	if uint64(len(data)) > limit {
+		return nil, errors.New("Anki media exceeds its size limit")
 	}
-	if len(mapping) > maxAnkiMediaFiles {
-		return nil, errors.New("Anki package contains too many media files")
+	return data, nil
+}
+
+func readAnkiMediaFile(entry *zip.File, metadata ankiMediaEntry, compressed bool) ([]byte, error) {
+	reader, err := entry.Open()
+	if err != nil {
+		return nil, err
+	}
+	defer reader.Close()
+	limit := uint64(maxAnkiMediaFileSize)
+	if compressed {
+		limit = metadata.size
+	}
+	data, err := readAnkiMediaData(reader, limit, compressed)
+	if err == nil && compressed && (uint64(len(data)) != metadata.size || sha1.Sum(data) != metadata.hash) {
+		return nil, errors.New("Anki media does not match its media map")
+	}
+	return data, err
+}
+
+func importAnkiMedia(ctx context.Context, files []*zip.File, mediaEntry *zip.File, modern bool,
+	writer AnkiContentWriter) (map[string]string, error) {
+	mapping, compressed, err := readAnkiMediaMap(mediaEntry, modern)
+	if err != nil {
+		return nil, err
+	}
+	if mapping == nil {
+		return nil, errors.New("Anki media map is invalid")
 	}
 	entries := make(map[string]*zip.File, len(files))
 	for _, file := range files {
@@ -204,7 +331,7 @@ func importAnkiMedia(ctx context.Context, files []*zip.File, mediaEntry *zip.Fil
 	originalNames := make(map[string]struct{}, len(mapping))
 	var totalSize uint64
 	for _, key := range keys {
-		originalName := strings.TrimSpace(mapping[key])
+		originalName := strings.TrimSpace(mapping[key].name)
 		clean := path.Clean(strings.ReplaceAll(originalName, "\\", "/"))
 		if originalName == "" || clean == "." || clean == ".." || strings.HasPrefix(clean, "../") ||
 			path.IsAbs(clean) {
@@ -214,11 +341,14 @@ func importAnkiMedia(ctx context.Context, files []*zip.File, mediaEntry *zip.Fil
 		if entry == nil {
 			return nil, fmt.Errorf("Anki media entry [%s] is missing", key)
 		}
-		if entry.UncompressedSize64 > maxAnkiMediaFileSize ||
-			totalSize > maxAnkiMediaTotalSize-entry.UncompressedSize64 {
+		size := entry.UncompressedSize64
+		if compressed {
+			size = mapping[key].size
+		}
+		if size > maxAnkiMediaFileSize || totalSize > maxAnkiMediaTotalSize-size {
 			return nil, errors.New("Anki package media exceeds its size limit")
 		}
-		totalSize += entry.UncompressedSize64
+		totalSize += size
 		if _, duplicate := originalNames[originalName]; duplicate {
 			return nil, fmt.Errorf("Anki media name [%s] is duplicated", originalName)
 		}
@@ -229,10 +359,11 @@ func importAnkiMedia(ctx context.Context, files []*zip.File, mediaEntry *zip.Fil
 		if err = ctx.Err(); err != nil {
 			return nil, err
 		}
-		originalName := strings.TrimSpace(mapping[key])
+		metadata := mapping[key]
+		originalName := strings.TrimSpace(metadata.name)
 		clean := path.Clean(strings.ReplaceAll(originalName, "\\", "/"))
 		entry := entries[key]
-		data, readErr := readLimitedZipEntry(entry, maxAnkiMediaFileSize)
+		data, readErr := readAnkiMediaFile(entry, metadata, compressed)
 		if readErr != nil {
 			return nil, fmt.Errorf("read Anki media [%s]: %w", originalName, readErr)
 		}

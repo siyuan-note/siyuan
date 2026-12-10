@@ -21,6 +21,7 @@ func TestAPIContractFlashcardQueryCompatibility(t *testing.T) {
 	for _, body := range []string{
 		`{}`, `null`, `{"QUERY":null,"OPTIONS":null,"unknown":1}`,
 		`{"query":{"version":1,"root":{"operator":"matchAll"}},"options":{"now":1786431600000,"limit":0}}`,
+		`{"options":{"sortBy":"createdAt","sortDescending":true,"limit":20,"offset":40}}`,
 		`{"query":{"version":1,"root":{"operator":"and","children":[{"operator":"predicate","field":"editLater","comparator":"equal","value":true},{"operator":"predicate","field":"cardID","comparator":"in","value":["a","b"]}]}}}`,
 		`{"query":{"version":1,"root":{"operator":"predicate","field":"due","comparator":"equal","value":9007199254740993}}}`,
 		`{"query":{"version":1,"root":{"operator":"matchAll","value":null}}}`,

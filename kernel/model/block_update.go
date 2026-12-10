@@ -152,6 +152,7 @@ func buildBlockUpdateOperations(inputs []BlockUpdateInput, resolveTree blockUpda
 		}
 
 		updatedNode.SetIALAttr("id", input.ID)
+		updatedNode.SetIALAttr("updated", util.CurrentTimeSecondsStr())
 		var explicitIDs map[string]bool
 		if input.DataType == "dom" {
 			explicitIDs = explicitBlockUpdateDOMIDs(input.Data)

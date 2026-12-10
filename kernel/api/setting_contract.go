@@ -51,7 +51,8 @@ func settingAIPayload(value *conf.AI) *apicontract.SettingAI {
 	result := &apicontract.SettingAI{}
 	if value.Memory != nil {
 		result.Memory = &apicontract.SettingMemory{Enabled: value.Memory.Enabled,
-			ModelID: value.Memory.ModelID, ReasoningEffort: value.Memory.ReasoningEffort}
+			ModelID: value.Memory.ModelID, ReasoningEffort: value.Memory.ReasoningEffort,
+			BuiltinDefault: settingBuiltinAIDefaultPayload(value.Memory.BuiltinDefault)}
 	}
 	if value.Web != nil {
 		result.Web = &apicontract.SettingAIWeb{SearchProvider: value.Web.SearchProvider,
@@ -181,6 +182,7 @@ func settingAgentPayload(value *conf.Agent) *apicontract.SettingAgent {
 	result := &apicontract.SettingAgent{}
 	result.StreamingMarkdown = value.StreamingMarkdown
 	result.ModelID = value.ModelID
+	result.BuiltinDefault = settingBuiltinAIDefaultPayload(value.BuiltinDefault)
 	result.SessionTimeout = value.SessionTimeout
 	result.StreamIdleTimeout = value.StreamIdleTimeout
 	result.ConfirmTimeout = value.ConfirmTimeout
@@ -235,11 +237,20 @@ func settingEditingPayload(value *conf.Editing) *apicontract.SettingEditing {
 	}
 	result := &apicontract.SettingEditing{}
 	result.ModelID = value.ModelID
+	result.BuiltinDefault = settingBuiltinAIDefaultPayload(value.BuiltinDefault)
 	result.ReasoningEffort = value.ReasoningEffort
 	result.MaxHistoryMessages = value.MaxHistoryMessages
 	result.Temperature = value.Temperature
 	result.MaxCompletionTokens = value.MaxCompletionTokens
 	return result
+}
+
+func settingBuiltinAIDefaultPayload(value *conf.BuiltinAIDefault) *apicontract.SettingBuiltinAIDefault {
+	if value == nil {
+		return nil
+	}
+	choice := apicontract.SettingBuiltinAIDefault(*value)
+	return &choice
 }
 
 func settingImageGenerationPayload(value *conf.ImageGeneration) *apicontract.SettingImageGeneration {
@@ -552,6 +563,8 @@ func settingFileTreePayload(value *conf.FileTree) *apicontract.SettingFileTree {
 	result.ParentDocTitleClickMode = value.ParentDocTitleClickMode
 	boxDocEnabled := value.BoxDocEnabled
 	result.BoxDocEnabled = &boxDocEnabled
+	showLockedNotebooks := value.ShowLockedNotebooks
+	result.ShowLockedNotebooks = &showLockedNotebooks
 	useSVGDefaultIcon := value.UseSVGDefaultIcon
 	result.UseSVGDefaultIcon = &useSVGDefaultIcon
 	result.RefCreateSaveBox = value.RefCreateSaveBox

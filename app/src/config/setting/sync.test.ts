@@ -395,10 +395,15 @@ for (const mobile of [false, true]) {
         const agentClass = agentSource.statements.find(statement => isClassDeclaration(statement) && statement.name.text === "AgentChat");
         assert.ok(isClassDeclaration(agentClass));
         const checkConfig = agentClass.members.find(member => isMethodDeclaration(member) && member.name.getText(agentSource) === "checkConfigChanged");
-        const agentExports = {} as {Observer: {prototype: {checkConfigChanged: () => void}}};
+        const availableModels = agentClass.members.find(member => isMethodDeclaration(member) && member.name.getText(agentSource) === "availableModels");
+        const agentExports = {} as {Observer: {prototype: {
+            checkConfigChanged: () => void;
+            availableModels: () => {options: ReturnType<typeof getUsableAgentModels>; customDefault: string; defaultID: string};
+        }}};
         const agent = {
             modelOptions: getUsableAgentModels(config.ai), defaultModelID: "", entries: [{}],
             checkStreamingMarkdownChanged() {},
+            availableModels() { return agentExports.Observer.prototype.availableModels.call(this); },
             refreshModelOptions() {
                 const options = getUsableAgentModels(config.ai);
                 this.modelOptions = options;
@@ -411,9 +416,10 @@ for (const mobile of [false, true]) {
             changed++;
             agentExports.Observer.prototype.checkConfigChanged.call(agent);
         }};
-        runInNewContext(transpileModule(`export class Observer {${checkConfig.getText(agentSource)}}`, {
+        runInNewContext(transpileModule(`export class Observer {${checkConfig.getText(agentSource)} ${availableModels.getText(agentSource)}}`, {
             compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
-        }).outputText, {exports: agentExports, window: windowContext, getUsableAgentModels, getAgentDefaultModelID});
+        }).outputText, {exports: agentExports, window: windowContext, getUsableAgentModels, getAgentDefaultModelID,
+            getBuiltinAIDefault: () => "", getBuiltinAIModels: (): never[] => [], isBuiltinAIModelID: () => false});
         const aiExports = {} as {aiConfigApi: {apply: (value: AIConfig) => void}};
         runInNewContext(compile("src/config/tabs/ai/aiRuntime.ts"), {
             exports: aiExports, window: windowContext, CustomEvent: class {constructor(public type: string) {}},
@@ -447,6 +453,38 @@ for (const mobile of [false, true]) {
 }
 
 for (const mobile of [false, true]) {
+    test(`locked notebook visibility refreshes the document tree and access settings (mobile=${mobile})`, async () => {
+        const {parse} = require("ifdef-loader/preprocessor");
+        const compiled = transpileModule(parse(readFileSync("src/config/setting/sync.ts", "utf8"),
+            {MOBILE: mobile, BROWSER: mobile}, false, true), {
+            compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+        }).outputText;
+        const config = {fileTree: {showLockedNotebooks: false}};
+        const applied: boolean[] = [];
+        const remounted: string[] = [];
+        const file = {init: (restore: boolean) => {
+            assert.equal(restore, false);
+            applied.push(config.fileTree.showLockedNotebooks);
+        }};
+        let showLockedNotebooks = false;
+        const exports = {} as typeof import("./sync");
+        runInNewContext(compiled, {exports, console, window: {siyuan: {config, layout: {}, mobile: {docks: {file}}}},
+            require: () => ({
+                fetchSyncPost: async () => ({code: 0, data: {conf: {fileTree: {showLockedNotebooks}}}}),
+                systemConfig: (value: unknown) => value,
+                syncSettingTasks() {},
+                getDockByType: () => ({data: {file}}),
+                getSettingTabDefs: () => [{id: "file"}, {id: "access"}],
+                remountOpenSettingTab: async (tab: string) => { remounted.push(tab); },
+            })});
+        for (const show of [true, true, false]) {
+            showLockedNotebooks = show;
+            await exports.refreshSettingConfig("fileTree");
+        }
+        assert.deepEqual(applied, [true, false]);
+        assert.equal(remounted.filter(tab => tab === "access").length, 2);
+    });
+
     test(`system notifications synchronize access fields and preserve masked values (mobile=${mobile})`, async () => {
         const {parse} = require("ifdef-loader/preprocessor");
         const compiled = transpileModule(parse(readFileSync("src/config/setting/sync.ts", "utf8"),

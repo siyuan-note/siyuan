@@ -156,8 +156,7 @@ const flashcardCreationEntry = (simple = true) => node("addToDeck", lang("config
 ]);
 
 const flashcardDocumentScopeEntries = () => [
-    node("flashcardReviewDocumentTree", lang("flashcardReviewDocumentTree"), false),
-    node("flashcardManageDocumentTree", lang("flashcardManageDocumentTree"), false),
+    node("flashcardReviewDocumentTree", lang("flashcardCustomReview"), false),
     node("flashcardStatisticsDocumentTree", lang("flashcardStatisticsDocumentTree"), false),
     node("flashcardScopeSettings", lang("flashcardDocumentSettings"), false),
 ];
@@ -388,6 +387,7 @@ const gutterMultiple = () => [
     gutterHeight(),
     separator("separator_quickMakeCard"),
     node("removeCard", lang("removeCard"), false),
+    node("flashcardManageSelectedBlocks", lang("flashcardManageSelectedBlocks"), false),
     flashcardCreationEntry(false),
 ];
 
@@ -791,7 +791,9 @@ export const entryCatalog: IEntryCatalogSection[] = [
         label: lang("mainMenu"),
         sortable: false,
         children: [node("riffCard", lang("riffCard"), true, [
-            node("spaceRepetition", lang("spaceRepetition")),
+            node("spaceRepetition", lang("flashcardReviewPreferredDeck")),
+            node("flashcardReviewAll", lang("flashcardReviewAll")),
+            node("resumeReview", lang("flashcardResumePreviousReview")),
             node("manage", lang("flashcardManageCards")),
             node("reviewSets", lang("flashcardManageDecks")),
             node("presets", lang("flashcardPreset")),
@@ -823,7 +825,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("sort", lang("sort"), true, sortChildren("sortByFiletree")),
             node("riffCard", lang("riffCard"), false, [
                 node("spaceRepetition", lang("flashcardReviewNotebook")),
-                node("flashcardSessionMode", lang("flashcardSessionMode"), false),
+                node("flashcardSessionMode", lang("flashcardCustomReview"), false),
                 node("manage", lang("flashcardManageNotebook")),
                 node("statistics", lang("flashcardStatistics"), false),
                 node("flashcardScopeSettings", lang("flashcardNotebookSettings"), false),

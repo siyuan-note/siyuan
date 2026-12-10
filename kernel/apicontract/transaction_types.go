@@ -36,6 +36,8 @@ type TransactionSourceFields struct {
 
 type TransactionSource struct{ TransactionOperationData }
 
+// TransactionContext 携带操作专用选项。removeAttrViewBlock 的 cascadeSubItems 为 true 时，删除选中条目的所有后代，
+// 并要求提供选中条目的撤销操作。该选项仅对启用了父子条目的数据库生效。省略时保留未选中的子条目。
 type TransactionContext map[string]JSONValue
 
 type TransactionCellUpdate struct {

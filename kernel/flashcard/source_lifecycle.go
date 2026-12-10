@@ -35,16 +35,23 @@ type SourceLifecycleResult struct {
 // ReconcileSourceAvailability 按批次协调块的可用性，卡源和生成的卡片在同一事务中提交。
 func (store *Store) ReconcileSourceAvailability(ctx context.Context, dependencies []SourceBlockDependency,
 	availability map[string]bool) error {
+	if len(dependencies) == 0 {
+		return nil
+	}
+	restoredSources, err := store.projection.activeSourcesWithOrphanedCards(ctx)
+	if err != nil {
+		return err
+	}
 	targets := make([]SourceBlockDependency, 0)
 	for _, dependency := range dependencies {
-		if availability[dependency.SourceID] == (dependency.SourceStatus == "active") {
-			continue
+		available := availability[dependency.SourceID]
+		if available != (dependency.SourceStatus == "active") || (available && restoredSources[dependency.SourceID]) {
+			targets = append(targets, dependency)
 		}
-		targets = append(targets, dependency)
 	}
 	for batch := range slices.Chunk(targets, 256) {
 		store.mu.Lock()
-		err := store.reconcileSourceAvailabilityLocked(ctx, batch)
+		err := store.reconcileSourceAvailabilityLocked(ctx, batch, availability)
 		store.mu.Unlock()
 		if err != nil {
 			return err
@@ -53,7 +60,8 @@ func (store *Store) ReconcileSourceAvailability(ctx context.Context, dependencie
 	return nil
 }
 
-func (store *Store) reconcileSourceAvailabilityLocked(ctx context.Context, dependencies []SourceBlockDependency) error {
+func (store *Store) reconcileSourceAvailabilityLocked(ctx context.Context, dependencies []SourceBlockDependency,
+	availability map[string]bool) error {
 	if store.closed {
 		return errors.New("flashcard store is closed")
 	}
@@ -78,9 +86,26 @@ func (store *Store) reconcileSourceAvailabilityLocked(ctx context.Context, depen
 		if err = decodeStrictJSON(current.Payload, &source); err != nil {
 			return err
 		}
-		desiredStatus := "active"
-		if source.Status == "active" {
-			desiredStatus = "orphaned"
+		desiredStatus := "orphaned"
+		if availability[source.ID] {
+			desiredStatus = "active"
+		}
+		if source.Status == desiredStatus {
+			// 旧版本可能已恢复卡源，但仍留下来源缺失的卡片。
+			mutations, err := store.projection.orphanedCardRestores(ctx, source.ID, current.UpdatedAt+1)
+			if err != nil {
+				return err
+			}
+			for _, mutation := range mutations {
+				operationID := DeterministicID("restore-orphaned-card", current.RevisionID, mutation.ExpectedRevisionID)
+				revision, err := NewOperationEntityRevision(operationID, EntityCard, mutation.EntityID,
+					[]string{mutation.ExpectedRevisionID}, mutation.UpdatedAt, false, mutation.Payload)
+				if err != nil {
+					return err
+				}
+				changes = append(changes, Change{Kind: RecordEntityRevision, Revision: &revision})
+			}
+			continue
 		}
 		source.Status = desiredStatus
 		updatedAt := current.UpdatedAt + 1
@@ -111,15 +136,67 @@ func (store *Store) reconcileSourceAvailabilityLocked(ctx context.Context, depen
 	_, err = store.applyLocked(ctx, DeterministicID("source-availability-batch", digest), changes)
 	if errors.Is(err, errSegmentTooLarge) && len(dependencies) > 1 {
 		middle := len(dependencies) / 2
-		if err = store.reconcileSourceAvailabilityLocked(ctx, dependencies[:middle]); err != nil {
+		if err = store.reconcileSourceAvailabilityLocked(ctx, dependencies[:middle], availability); err != nil {
 			return err
 		}
-		return store.reconcileSourceAvailabilityLocked(ctx, dependencies[middle:])
+		return store.reconcileSourceAvailabilityLocked(ctx, dependencies[middle:], availability)
 	}
 	return err
 }
 
-// ManageSourceLifecycle 通过卡源状态控制整组卡片是否可复习，并保留卡片原生成状态。
+func (projection *Projection) activeSourcesWithOrphanedCards(ctx context.Context) (map[string]bool, error) {
+	rows, err := projection.db.QueryContext(ctx, `SELECT DISTINCT c.source_id FROM cards c
+		JOIN card_sources source ON source.id = c.source_id
+		WHERE c.generation_status = ? AND source.status = 'active'`, GenerationOrphaned)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	sources := make(map[string]bool)
+	for rows.Next() {
+		var sourceID string
+		if err = rows.Scan(&sourceID); err != nil {
+			return nil, err
+		}
+		sources[sourceID] = true
+	}
+	return sources, rows.Err()
+}
+
+func (projection *Projection) orphanedCardRestores(ctx context.Context, sourceID string,
+	updatedAt int64) ([]EntityMutation, error) {
+	rows, err := projection.db.QueryContext(ctx, `SELECT e.entity_id, e.revision_id, e.updated_at, e.payload
+		FROM cards c JOIN entities e ON e.entity_type = ? AND e.entity_id = c.id
+		WHERE c.source_id = ? AND c.generation_status = ? AND e.deleted = 0 ORDER BY c.id`,
+		EntityCard, sourceID, GenerationOrphaned)
+	if err != nil {
+		return nil, err
+	}
+	revisions, err := scanCurrentRevisions(rows, EntityCard)
+	if err != nil {
+		return nil, err
+	}
+	mutations := make([]EntityMutation, 0, len(revisions))
+	for _, revision := range revisions {
+		conflicted, err := projection.entityHasUnresolvedConflict(ctx, EntityCard, revision.EntityID)
+		if err != nil {
+			return nil, err
+		}
+		if conflicted {
+			continue
+		}
+		var card Card
+		if err = decodeStrictJSON(revision.Payload, &card); err != nil {
+			return nil, err
+		}
+		card.GenerationStatus = GenerationActive
+		card.UpdatedAt = updatedAt
+		mutations = append(mutations, legacyMutation(EntityCard, card.ID, revision, true, updatedAt, card))
+	}
+	return mutations, nil
+}
+
+// ManageSourceLifecycle 通过卡源状态控制整组卡片是否可复习，恢复时同步恢复来源缺失的卡片。
 func (store *Store) ManageSourceLifecycle(ctx context.Context,
 	request SourceLifecycleRequest) (SourceLifecycleResult, error) {
 	store.mu.Lock()
@@ -166,25 +243,24 @@ func (store *Store) ManageSourceLifecycle(ctx context.Context,
 		return SourceLifecycleResult{SourceRevision: current}, nil
 	}
 	source.Status = desiredStatus
-	revision, err := NewOperationEntityRevision(request.OperationID, EntityCardSource, request.SourceID,
-		[]string{current.RevisionID}, request.ChangedAt, false, source)
+	mutations := []EntityMutation{legacyMutation(EntityCardSource, source.ID, current, true, request.ChangedAt, source)}
+	if request.Action == SourceActionRestore {
+		cards, err := store.projection.orphanedCardRestores(ctx, source.ID, request.ChangedAt)
+		if err != nil {
+			return SourceLifecycleResult{}, err
+		}
+		mutations = append(mutations, cards...)
+	}
+	result, err := store.mutateEntitiesLocked(ctx, request.OperationID, mutations)
 	if err != nil {
 		return SourceLifecycleResult{}, err
 	}
-	changes := []Change{{Kind: RecordEntityRevision, Revision: &revision}}
-	if err = store.projection.ValidateBusinessChanges(ctx, changes); err != nil {
-		return SourceLifecycleResult{}, err
-	}
-	batch, err := store.applyLocked(ctx, request.OperationID, changes)
-	if err != nil {
-		return SourceLifecycleResult{}, err
-	}
-	return SourceLifecycleResult{Batch: &batch, SourceRevision: revision}, nil
+	return sourceLifecycleResultFromBatch(result.Batch, request)
 }
 
 func sourceLifecycleResultFromBatch(batch OperationBatch,
 	request SourceLifecycleRequest) (SourceLifecycleResult, error) {
-	if len(batch.Changes) != 1 || batch.Changes[0].Kind != RecordEntityRevision ||
+	if len(batch.Changes) == 0 || batch.Changes[0].Kind != RecordEntityRevision ||
 		batch.Changes[0].Revision == nil {
 		return SourceLifecycleResult{}, ErrOperationConflict
 	}
@@ -203,6 +279,19 @@ func sourceLifecycleResultFromBatch(batch OperationBatch,
 	}
 	if source.Status != expectedStatus {
 		return SourceLifecycleResult{}, ErrOperationConflict
+	}
+	for _, change := range batch.Changes[1:] {
+		if request.Action != SourceActionRestore || change.Kind != RecordEntityRevision || change.Revision == nil ||
+			change.Revision.EntityType != EntityCard || change.Revision.Deleted || change.Revision.UpdatedAt != request.ChangedAt {
+			return SourceLifecycleResult{}, ErrOperationConflict
+		}
+		var card Card
+		if err := decodeStrictJSON(change.Revision.Payload, &card); err != nil {
+			return SourceLifecycleResult{}, err
+		}
+		if card.SourceID != source.ID || card.GenerationStatus != GenerationActive {
+			return SourceLifecycleResult{}, ErrOperationConflict
+		}
 	}
 	return SourceLifecycleResult{Batch: &batch, SourceRevision: revision}, nil
 }

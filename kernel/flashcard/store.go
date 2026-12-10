@@ -34,18 +34,27 @@ func ProjectionPath(tempDir string) string {
 
 // OpenStore 打开闪卡 v2 存储，并在需要时从权威日志重建投影。
 func OpenStore(ctx context.Context, journalRoot, projectionPath, deviceID string, options *JournalOptions) (*Store, error) {
+	defer StartStartupPhase("open_store")()
 	journal, err := OpenJournal(journalRoot, deviceID, options)
 	if err != nil {
 		return nil, err
 	}
 	batches := journal.Batches()
-	if ProjectionNeedsRebuild(projectionPath) {
-		if err = RebuildProjectionWithSnapshots(ctx, projectionPath, batches, SnapshotRoot(journalRoot)); err != nil {
+	stop := StartStartupPhase("sqlite_projection_check")
+	needsRebuild := ProjectionNeedsRebuild(projectionPath)
+	stop()
+	if needsRebuild {
+		stop = StartStartupPhase("sqlite_projection_rebuild")
+		err = RebuildProjectionWithSnapshots(ctx, projectionPath, batches, SnapshotRoot(journalRoot))
+		stop()
+		if err != nil {
 			_ = journal.Close()
 			return nil, err
 		}
 	}
+	stop = StartStartupPhase("sqlite_projection_open")
 	projection, err := OpenProjection(projectionPath)
+	stop()
 	if err != nil {
 		_ = journal.Close()
 		return nil, err
@@ -54,14 +63,22 @@ func OpenStore(ctx context.Context, journalRoot, projectionPath, deviceID string
 	rebuild, err := store.hasOutdatedLegacyProjection(ctx)
 	if err == nil {
 		if rebuild {
+			stop = StartStartupPhase("sqlite_legacy_projection_rebuild")
 			err = store.rebuildProjectionLocked(ctx, batches)
+			stop()
 		} else {
+			stop = StartStartupPhase("sqlite_projection_replay")
 			err = store.replayJournal(ctx, batches)
+			stop()
 		}
 	}
 	if err != nil {
 		_ = store.Close()
 		return nil, fmt.Errorf("catch up flashcard projection: %w", err)
+	}
+	if err = store.restoreDefaultPresetLocked(ctx); err != nil {
+		_ = store.Close()
+		return nil, fmt.Errorf("restore default flashcard preset: %w", err)
 	}
 	if _, err = store.resolveReviewConflictsLocked(ctx); err != nil {
 		_ = store.Close()
@@ -137,6 +154,7 @@ func (store *Store) findAppliedOperationLocked(ctx context.Context, operationID 
 
 // Refresh 导入同步后新增的权威分段，并幂等推进本地 SQLite 投影。
 func (store *Store) Refresh(ctx context.Context) error {
+	defer StartStartupPhase("refresh_store")()
 	store.mu.Lock()
 	defer store.mu.Unlock()
 	if store.closed {
@@ -158,6 +176,9 @@ func (store *Store) Refresh(ctx context.Context) error {
 	}
 	if err = store.replayJournal(ctx, store.journal.Batches()); err != nil {
 		return store.invalidateLocked(err)
+	}
+	if err = store.restoreDefaultPresetLocked(ctx); err != nil {
+		return store.invalidateLocked(fmt.Errorf("restore default flashcard preset: %w", err))
 	}
 	_, err = store.resolveReviewConflictsLocked(ctx)
 	if err != nil {
@@ -183,7 +204,7 @@ func (store *Store) hasOutdatedLegacyProjection(ctx context.Context) (bool, erro
 
 func (store *Store) replayJournal(ctx context.Context, batches []OperationBatch) error {
 	for _, batch := range batches {
-		if err := store.projection.ApplyBatch(ctx, batch); err != nil {
+		if err := store.projection.applyBatch(ctx, batch, true); err != nil {
 			return fmt.Errorf("replay flashcard operation [%s]: %w", batch.OperationID, err)
 		}
 	}
@@ -204,7 +225,10 @@ func (store *Store) RebuildProjection(ctx context.Context) error {
 	if store.closed {
 		return errors.New("flashcard store is closed")
 	}
-	return store.rebuildProjectionLocked(ctx, store.journal.Batches())
+	if err := store.rebuildProjectionLocked(ctx, store.journal.Batches()); err != nil {
+		return err
+	}
+	return store.restoreDefaultPresetLocked(ctx)
 }
 
 func (store *Store) rebuildProjectionLocked(ctx context.Context, batches []OperationBatch) error {

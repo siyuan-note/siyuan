@@ -110,6 +110,37 @@ func documentTitleTestProcess(t *testing.T) bool {
 	return false
 }
 
+func TestBlockAttrsPlainTitleClearsEmptyMarker(t *testing.T) {
+	if !documentTitleTestProcess(t) {
+		return
+	}
+	boxID := prepareDocumentTitleFeatureBox(t)
+	source := newHPathTestDoc(t, boxID, "/", "Untitled", 1)
+	target := newHPathTestDoc(t, boxID, "/", "Untitled", 1)
+	for _, tree := range []*parse.Tree{source, target} {
+		tree.Root.SetIALAttr(treenode.DocumentTitleEmptyAttr, "true")
+		saveDocumentTitleFeatureTree(t, tree)
+	}
+	if err := SetBlockAttrs(source.ID, map[string]string{"title": "Untitled"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := BatchSetBlockAttrs([]map[string]any{
+		{"id": target.ID, "attrs": map[string]string{"Title": "New title", treenode.DocumentTitleEmptyAttr: "true"}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	for id, name := range map[string]string{source.ID: "Untitled", target.ID: "New title"} {
+		tree, err := LoadTreeByBlockID(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		title := treenode.ReadDocumentTitle(tree.Root)
+		if title.Text != name || title.Empty {
+			t.Fatalf("stored title = %+v, want %q without the empty marker", title, name)
+		}
+	}
+}
+
 func TestDocumentTitleTransactionPersistenceUndoAndConflict(t *testing.T) {
 	if !documentTitleTestProcess(t) {
 		return

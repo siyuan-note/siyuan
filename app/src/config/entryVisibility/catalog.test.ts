@@ -1573,14 +1573,24 @@ test("card creation submenu includes block cards and follows its parent profile"
     }
 });
 
-test("workspace and document flashcard menus give global and scoped actions separate paths", () => {
+test("workspace and document flashcard menus give global and scoped actions separate paths", t => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+    Object.defineProperty(globalThis, "window", {configurable: true, value: {siyuan: {languages: {}}}});
+    t.after(() => {
+        if (descriptor) {
+            Object.defineProperty(globalThis, "window", descriptor);
+        } else {
+            Reflect.deleteProperty(globalThis, "window");
+        }
+    });
     const path = "mainMenu.riffCard";
+    assert.equal(getEntryCatalogNode(path + ".spaceRepetition").label(), "flashcardReviewPreferredDeck");
     assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key),
-        ["spaceRepetition", "manage", "reviewSets", "presets", "statistics", "anki"]);
+        ["spaceRepetition", "flashcardReviewAll", "resumeReview", "manage", "reviewSets", "presets", "statistics", "anki"]);
     assert.equal(isEntryOrderSortable(path), true);
     for (const parent of ["docTree.document.riffCard", "document.title.riffCard"]) {
         assert.deepEqual(getEntryCatalogChildren(parent).map(item => item.key), [
-            "spaceRepetition", "manage", "flashcardReviewDocumentTree", "flashcardManageDocumentTree",
+            "spaceRepetition", "manage", "flashcardReviewDocumentTree",
             "flashcardStatisticsDocumentTree", "flashcardScopeSettings", "removeCard", "addToDeck",
         ]);
     }

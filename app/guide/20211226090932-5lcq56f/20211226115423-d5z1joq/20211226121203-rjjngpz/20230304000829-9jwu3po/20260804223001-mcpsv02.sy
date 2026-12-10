@@ -293,6 +293,20 @@
 			]
 		},
 		{
+			"ID": "20261206093000-az5n3p1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-az5n3p1",
+				"updated": "20261206093000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "資料庫工具支援父子項目。使用項目 ID 指定父項，可以直接新增子項、移動既有項目或移回根層級。啟用樹狀顯示後，讀取表格或清單時可展開指定的父項。"
+				}
+			]
+		},
+		{
 			"ID": "20260926135700-8fdatrx",
 			"Type": "NodeHeading",
 			"Properties": {

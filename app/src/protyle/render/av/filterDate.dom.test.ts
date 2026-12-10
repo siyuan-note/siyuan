@@ -317,6 +317,12 @@ for (const [width, scheme, frontend] of [[400, "daylight", "browser-desktop"], [
             compile(`src/assets/scss/${frontend === "browser-desktop" ? "base" : "mobile"}.scss`, {logger: {warn() {}}}).css;
         const result = await runBrowserCase(async (source, stylesheet) => {
             const ok = (value: unknown, message: string) => { if (!value) { throw new Error(message); } };
+            const nextFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+            const waitFor = async (ready: () => boolean, message: string) => {
+                const deadline = performance.now() + 2000;
+                while (!ready() && performance.now() < deadline) { await nextFrame(); }
+                ok(ready(), message);
+            };
             const style = document.createElement("style");
             style.textContent = stylesheet;
             document.documentElement.dataset.frontend = source.frontend;
@@ -367,7 +373,15 @@ for (const [width, scheme, frontend] of [[400, "daylight", "browser-desktop"], [
                 inputs[0].focus(); inputs[1].focus();
                 const before = menu.getBoundingClientRect().toJSON();
                 inputs[1].dispatchEvent(new PointerEvent("pointerdown", {bubbles: true, button: 0}));
-                await new Promise<void>(resolve => setTimeout(resolve, 400));
+                const popup = window.siyuan.dialogs.at(-1)?.element as HTMLElement;
+                ok(popup?.querySelector(".date-picker") && !menu.contains(popup), kind + " owns a separate popup");
+                await waitFor(() => popup.classList.contains("b3-dialog--open") && popup.contains(document.activeElement),
+                    kind + " opens and focuses its popup");
+                await nextFrame();
+                await waitFor(() => popup.getAnimations({subtree: true}).every(animation =>
+                    !Number.isFinite(animation.effect?.getComputedTiming().endTime) || animation.playState !== "running"),
+                kind + " finishes opening before layout checks");
+                ok(popup.isConnected, kind + " keeps its popup open for layout checks");
                 const scroll = menu.querySelector<HTMLElement>(".b3-menu__items");
                 ok(getComputedStyle(menu).fontSize === "24px", kind + " uses the large menu font");
                 ok(menu.querySelectorAll(".date-picker--inline").length === 0, kind + " never embeds a calendar");
@@ -377,8 +391,6 @@ for (const [width, scheme, frontend] of [[400, "daylight", "browser-desktop"], [
                 ok(menu.getBoundingClientRect().right <= innerWidth, kind + " menu remains inside the viewport");
                 ok(scroll.scrollWidth <= scroll.clientWidth + 1,
                     `${kind} has no horizontal overflow (${scroll.scrollWidth}/${scroll.clientWidth})`);
-                const popup = window.siyuan.dialogs.at(-1)?.element as HTMLElement;
-                ok(popup && !menu.contains(popup), kind + " owns a separate popup");
                 const calendar = popup.querySelector<HTMLElement>(".date-picker");
                 const container = popup.querySelector<HTMLElement>(".b3-dialog__container");
                 const bounds = container.getBoundingClientRect();
@@ -403,11 +415,10 @@ for (const [width, scheme, frontend] of [[400, "daylight", "browser-desktop"], [
                     ok(target === button || button.contains(target), kind + " popup control is unobscured: " + button.outerHTML);
                 }
                 panel.remove();
-                await new Promise<void>(resolve => setTimeout(resolve, 100));
-                ok(!popup.isConnected, kind + " closing the owner releases its popup");
+                await waitFor(() => !popup.isConnected, kind + " closing the owner releases its popup");
             }
             return "production filter layout passed";
-        }, sources, css, {width, height: 400});
+        }, sources, css, {width, height: 400, show: false});
         assert.match(result, /production filter layout passed/);
     });
 }

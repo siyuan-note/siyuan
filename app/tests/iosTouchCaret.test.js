@@ -11,6 +11,7 @@ const rendererSource = () => {
         statement.declarationList.declarations.some(declaration => declaration.name.getText(selection) === "focusByRange"));
     assert.ok(focus);
     const source = "const Constants = {SIZE_DRAG_THRESHOLD: 5, TIMEOUT_LONGPRESS: 460};\n" +
+        'const resolvePlatformClass = () => "body--ios";\n' +
         "const revealTabsForTarget = () => {};\n" + focus.getText(selection) + "\n" +
         ["wysiwyg/compositionInput", "wysiwyg/touchNavigation", "wysiwyg/touchCaret", "wysiwyg/nativeTextMenu"].map(name => {
             const parsed = ts.createSourceFile(name + ".ts", read(name), ts.ScriptTarget.Latest, true);
@@ -40,7 +41,6 @@ const rendererSource = () => {
     assert.ok(contentMenu);
     const integration = `exports.bindNativeDoubleClick = function(element, toolbar) {
         const protyle = {toolbar};
-        const isIOSDevice = () => true;
         const getAVTemplateInteractiveElement = () => undefined;
         (function() { ${doubleClick}; }).call({element});
     };

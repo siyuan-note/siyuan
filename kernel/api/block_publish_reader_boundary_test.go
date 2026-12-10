@@ -79,6 +79,14 @@ func TestPublishReaderBoundary(t *testing.T) {
 		protTitle   = "Protected Canary Doc"
 		titleLabel  = "Visible title"
 		titleMemo   = "Private title memo"
+		headingID   = "20261119000004-crumbhd"
+		disabledID  = "20261119000005-crumbpr"
+		siblingID   = "20261119000006-crumbok"
+		quoteID     = "20261119000007-crumbqt"
+		quoteLeafID = "20261119000008-crumbpv"
+		trailingID  = "20261119000009-crumbtl"
+		privateText = "Disabled breadcrumb label"
+		siblingText = "Visible breadcrumb label"
 	)
 
 	box := &model.Box{ID: boxID}
@@ -109,6 +117,21 @@ func TestPublishReaderBoundary(t *testing.T) {
 		TextMarkInlineMemoContent: memoCanary,
 	})
 	tree.Root.AppendChild(paragraph)
+	heading := &ast.Node{Type: ast.NodeHeading, ID: headingID, HeadingLevel: 1}
+	heading.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("Breadcrumb heading")})
+	tree.Root.AppendChild(heading)
+	appendParagraph := func(parent *ast.Node, id, text string) {
+		child := treenode.NewParagraph(id)
+		child.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte(text)})
+		parent.AppendChild(child)
+	}
+	appendParagraph(tree.Root, disabledID, privateText)
+	appendParagraph(tree.Root, siblingID, siblingText)
+	quote := &ast.Node{Type: ast.NodeBlockquote, ID: quoteID}
+	quote.AppendChild(&ast.Node{Type: ast.NodeBlockquoteMarker, Tokens: []byte(">")})
+	appendParagraph(quote, quoteLeafID, privateText)
+	tree.Root.AppendChild(quote)
+	appendParagraph(tree.Root, trailingID, privateText)
 	if _, err := filesys.WriteTree(tree); err != nil {
 		t.Fatalf("write tree: %v", err)
 	}
@@ -130,6 +153,9 @@ func TestPublishReaderBoundary(t *testing.T) {
 	if err := model.SetPublishAccess(model.PublishAccess{
 		{ID: docID, Visible: true},
 		{ID: protID, Visible: false},
+		{ID: disabledID, Disable: true},
+		{ID: quoteLeafID, Disable: true},
+		{ID: trailingID, Disable: true},
 	}); err != nil {
 		t.Fatalf("set publish access: %v", err)
 	}
@@ -205,6 +231,47 @@ func TestPublishReaderBoundary(t *testing.T) {
 	if !strings.Contains(names, visibleText) {
 		t.Fatalf("breadcrumb children dropped visible text: %s", names)
 	}
+
+	t.Run("BreadcrumbChildPublishAccess", func(t *testing.T) {
+		const route = "/api/block/getBlockBreadcrumbChildren"
+		getPage := func(role model.Role, id string, offset int) apicontract.BlockBreadcrumbChildren {
+			t.Helper()
+			body := fmt.Sprintf(`{"id":%q,"notebook":%q,"offset":%d,"limit":1}`, id, boxID, offset)
+			recorder := postAs(role, route, body, getBlockBreadcrumbChildren)
+			requireAPIContract(t, http.MethodPost, route, recorder)
+			var response struct {
+				Code int
+				Data apicontract.BlockBreadcrumbChildren
+			}
+			if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil || response.Code != 0 {
+				t.Fatalf("breadcrumb read for role %d failed: code %d, %v", role, response.Code, err)
+			}
+			return response.Data
+		}
+
+		for _, role := range []model.Role{model.RoleReader, model.RoleVisitor} {
+			first := getPage(role, headingID, 0)
+			if len(first.Items) != 1 || first.Items[0].ID != siblingID || first.Items[0].Name != siblingText ||
+				!first.HasMore {
+				t.Fatalf("role %d did not receive the first accessible breadcrumb child", role)
+			}
+			last := getPage(role, headingID, 1)
+			if len(last.Items) != 1 || last.Items[0].ID != quoteID || last.Items[0].Name != "" ||
+				last.Items[0].HasChildren || last.HasMore {
+				t.Fatalf("role %d received a label or pagination metadata from disabled children", role)
+			}
+			empty := getPage(role, quoteID, 0)
+			if empty.Items == nil || len(empty.Items) != 0 || empty.HasMore {
+				t.Fatalf("role %d did not receive an empty list for a container with no accessible children", role)
+			}
+		}
+
+		admin := getPage(model.RoleAdministrator, headingID, 0)
+		if len(admin.Items) != 1 || admin.Items[0].ID != disabledID || admin.Items[0].Name != privateText ||
+			!admin.HasMore {
+			t.Fatal("administrator lost access to stored breadcrumb children")
+		}
+	})
 
 	// 受保护文档的标题命中与不存在必须同形
 	hitProtected := post("/api/search/searchRefBlock",

@@ -62,6 +62,7 @@ const browserCases = async (sources: Record<string, string>, css: string, mobile
         "emoji/fileTreeIcon": {getFileTreeDefaultIconAttr: () => "", getFileTreeIconHTML: () => "icon"},
         "protyle/util/publishAccess": {getPublishAccessOptionByLevel: () => ({iconHTML: ""})},
         "util/treeItemTail": {getTreeItemTailHTML: (count: string, actions: string) => count + actions},
+        "util/processMessage": {processMessage: (response: {code: number}) => response.code === 0},
         "util/fetch": {fetchPost: (url: string, _request: unknown, callback: (response: unknown) => void) => {
             if (url === "/api/av/searchAttributeView") {
                 queueMicrotask(() => callback({code: 0, data: {results: []}}));

@@ -1,4 +1,5 @@
-import {createDesktopConfirmDialog} from "../dialog/confirmDialog";
+import {confirmDialog, createDesktopConfirmDialog, type IConfirmDialogOptions} from "../dialog/confirmDialog";
+import {openMobileSheetDialog, resolveMobileSheetOptions, type MobileSheetOptions} from "../dialog/adaptiveDialog";
 import {openColorPicker} from "../colorPicker";
 import {openDatePicker} from "../datePicker";
 import {Plugin} from "./index";
@@ -412,17 +413,27 @@ const isBottomDockVisible = () => {
     /// #endif
 };
 
-// 插件 API 保持位置参数与桌面行为，与内部统一后的 options 调用形态解耦。
-const confirmForPlugin = (title: string, text: string,
-                          confirmCallback?: (dialog?: Dialog) => void,
-                          cancelCallback?: (dialog: Dialog) => void,
-                          isDelete = false,
-                          extraAction?: {label: string, callback: () => void},
-                          confirmLabel?: string) => {
+type PluginConfirmDialogOptions = Pick<IConfirmDialogOptions,
+    "title" | "text" | "confirm" | "cancel" | "isDelete" | "extraAction" | "confirmLabel" | "cancelLabel"
+> & {mobileSheet?: boolean | MobileSheetOptions};
+
+function confirmForPlugin(options: PluginConfirmDialogOptions): Dialog;
+function confirmForPlugin(title: string, text: string, confirmCallback?: (dialog?: Dialog) => void,
+    cancelCallback?: (dialog: Dialog) => void, isDelete?: boolean,
+    extraAction?: {label: string, callback: () => void}, confirmLabel?: string): Dialog;
+function confirmForPlugin(title: string | PluginConfirmDialogOptions, text?: string,
+    confirmCallback?: (dialog?: Dialog) => void, cancelCallback?: (dialog: Dialog) => void, isDelete = false,
+    extraAction?: {label: string, callback: () => void}, confirmLabel?: string): Dialog {
+    if (typeof title === "object" && title !== null) {
+        const mobileSheet = resolveMobileSheetOptions(title.mobileSheet);
+        const options = {...title, mobileSheet};
+        return mobileSheet ? confirmDialog(options) : createDesktopConfirmDialog(options);
+    }
     return createDesktopConfirmDialog({
-        title, text, confirm: confirmCallback, cancel: cancelCallback, isDelete, extraAction, confirmLabel,
+        title: typeof title === "string" ? title : "", text,
+        confirm: confirmCallback, cancel: cancelCallback, isDelete, extraAction, confirmLabel,
     });
-};
+}
 
 const createAPI = () => ({
     openColorPicker,
@@ -449,6 +460,7 @@ const createAPI = () => ({
     ProtyleMethod,
     Plugin,
     Dialog,
+    openMobileSheetDialog,
     openInputDialog: openPluginInputDialog,
     Menu,
     Setting,

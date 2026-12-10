@@ -28,10 +28,12 @@ import (
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/cookie"
 	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 	"github.com/mssola/useragent"
 	"github.com/olahol/melody"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/api"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cmd"
 	"github.com/siyuan-note/siyuan/kernel/heif"
@@ -285,12 +287,10 @@ func Serve(fastMode bool, cookieKey string) {
 	}()
 
 	httpHandler := ginServer.Handler()
-	util.HttpServer = &http.Server{
-		Handler: httpHandler,
-	}
+	util.HttpServer = util.NewInboundHTTPServer(httpHandler)
 
 	if "" != certPath {
-		util.HttpsServer = &http.Server{Handler: httpHandler}
+		util.HttpsServer = util.NewInboundHTTPServer(httpHandler)
 		if _, _, err = util.ServeMultiplexed(ln, httpHandler, certPath, keyPath, util.HttpServer, util.HttpsServer); err != nil {
 			// 服务退出时通过 cmux 派生 listener 关掉 root，
 			// m.Serve() 随后返回 *net.OpError("use of closed network connection")；
@@ -1922,15 +1922,32 @@ func isLocalHostHeader(host string) bool {
 }
 
 func serveWebSocket(ginServer *gin.Engine) {
-	util.WebSocketServer = melody.New()
+	server, authServer := melody.New(), melody.New()
+	util.WebSocketServer, util.AuthWebSocketServer = server, authServer
 	// 校验 Origin，防止跨站 WebSocket 劫持（CSWSH） https://github.com/siyuan-note/siyuan/security/advisories/GHSA-3cc2-h3v6-rqpq
-	util.WebSocketServer.Upgrader.CheckOrigin = func(r *http.Request) bool {
-		return util.IsSessionOriginAllowedRequest(r)
+	server.Upgrader.CheckOrigin = util.IsSessionOriginAllowedRequest
+	authServer.Upgrader.CheckOrigin = server.Upgrader.CheckOrigin
+	server.Config.MaxMessageSize = 1024 * 1024 * 8
+
+	// 授权页只使用控制帧保活，在读取前限制应用消息大小。
+	authServer.Config.MaxMessageSize = 1
+	authServer.HandleConnect(func(s *melody.Session) {
+		s.Set("authSession", true)
+		util.AddPushChan(s)
+	})
+	authServer.HandleDisconnect(util.RemovePushChan)
+	closeOnAuthMessage := func(s *melody.Session, _ []byte) {
+		s.CloseWithMsg(websocket.FormatCloseMessage(websocket.ClosePolicyViolation, "keepalive only"))
 	}
-	util.WebSocketServer.Config.MaxMessageSize = 1024 * 1024 * 8
+	authServer.HandleMessage(closeOnAuthMessage)
+	authServer.HandleMessageBinary(closeOnAuthMessage)
 
 	ginServer.GET("/ws", func(c *gin.Context) {
-		if err := util.WebSocketServer.HandleRequest(c.Writer, c.Request); err != nil {
+		ws := server
+		if util.IsAuthPageKeepaliveRequest(c.Request) && !util.HasDuplicateQueryValues(c.Request) {
+			ws = authServer
+		}
+		if err := ws.HandleRequest(c.Writer, c.Request); err != nil {
 			logging.LogErrorf("handle command failed: %s", err)
 		}
 	})
@@ -1952,9 +1969,17 @@ func serveWebSocket(ginServer *gin.Engine) {
 
 		// 未设置锁屏密码时只放行本机连接，与 HTTP 接口的放行策略保持一致，
 		// 否则远程客户端可以完全跳过认证接收内核推送
-		authOk := !model.IsAccessAuthRequired() && (util.SiYuanAccessAuthCodeBypass || isLocalWebSocketRequest(s.Request))
+		accessEpoch := model.AccessAuthCodeEpoch()
+		authRequired := model.IsAccessAuthRequired()
+		authOk := !authRequired && (util.SiYuanAccessAuthCodeBypass || isLocalWebSocketRequest(s.Request))
+		var revalidate func() bool
+		if authOk {
+			revalidate = func() bool {
+				return accessEpoch == model.AccessAuthCodeEpoch() && !model.IsAccessAuthRequired()
+			}
+		}
 
-		if model.IsAccessAuthRequired() {
+		if authRequired {
 			session, err := sessionStore.Get(s.Request, util.SessionCookieName)
 			if err != nil {
 				authOk = false
@@ -1974,6 +1999,12 @@ func serveWebSocket(ginServer *gin.Engine) {
 						accessCodeAuth := model.IsAccessCodeSessionAuthenticated(workspaceSess)
 						oidcAuth := model.IsOIDCSessionAuthenticated(workspaceSess)
 						authOk = accessCodeAuth || oidcAuth
+						if authOk {
+							revalidate = func() bool {
+								return (accessEpoch == model.AccessAuthCodeEpoch() && model.IsAccessCodeSessionAuthenticated(workspaceSess)) ||
+									model.IsOIDCSessionAuthenticated(workspaceSess)
+							}
+						}
 						if oidcAuth && !accessCodeAuth {
 							s.Set("oidcSessionVersion", workspaceSess.OIDCSessionVersion)
 						}
@@ -1983,21 +2014,16 @@ func serveWebSocket(ginServer *gin.Engine) {
 		}
 
 		// REF: https://github.com/siyuan-note/siyuan/issues/11364
-		if !authOk {
-			if token := model.ParseXAuthToken(s.Request); token != nil {
-				authOk = token.Valid && model.IsValidRole(model.GetClaimRole(model.GetTokenClaims(token)), []model.Role{
-					model.RoleAdministrator,
-					model.RoleEditor,
-					model.RoleReader,
-				})
-			}
-		}
-
-		if !authOk {
-			// 用于授权页保持连接，避免非常驻内存内核自动退出 https://github.com/siyuan-note/insider/issues/1099
-			if util.IsAuthPageKeepaliveRequest(s.Request) {
+		token := model.ParseXAuthToken(s.Request)
+		if token != nil {
+			if token.Valid && model.IsValidRole(model.GetClaimRole(model.GetTokenClaims(token)), []model.Role{
+				model.RoleAdministrator,
+				model.RoleEditor,
+				model.RoleReader,
+			}) {
 				authOk = true
-				s.Set("authSession", true)
+				revalidate = nil
+				s.UnSet("oidcSessionVersion")
 			}
 		}
 
@@ -2008,13 +2034,13 @@ func serveWebSocket(ginServer *gin.Engine) {
 		}
 
 		// 标记发布服务的连接
-		if token := model.ParseXAuthToken(s.Request); token != nil {
+		if token != nil {
 			if model.IsPublishServiceToken(token) {
 				s.Set("isPublish", true)
 			}
 		}
 
-		util.AddPushChan(s)
+		util.AddPushChan(s, revalidate)
 		//sessionId, _ := s.Get("id")
 		//logging.LogInfof("ws [%s] connected", sessionId)
 	})
@@ -2054,15 +2080,8 @@ func handleWebSocketMessage(s *melody.Session, msg []byte) {
 	start := time.Now()
 	logging.LogTracef("request [%s]", shortReqMsg(msg))
 
-	if util.IsAuthSession(s) {
+	if util.IsAuthSession(s) || !util.RevalidatePushChannel(s) {
 		return
-	}
-	if value, ok := s.Get("oidcSessionVersion"); ok {
-		version, valid := value.(string)
-		if !valid || !model.IsOIDCSessionVersionCurrent(version) {
-			s.CloseWithMsg([]byte("  OIDC session expired"))
-			return
-		}
 	}
 
 	request := map[string]any{}
@@ -2381,8 +2400,19 @@ func corsMiddleware() gin.HandlerFunc {
 	allowWebDavMethods := strings.Join(WebDavMethods, ", ")
 	allowCalDavMethods := strings.Join(CalDavMethods, ", ")
 	allowCardDavMethods := strings.Join(CardDavMethods, ", ")
+	wallpaperPath := apicontract.SystemGetLockScreenWallpaper.Definition().Path
+	oidcCallbackPath := apicontract.SystemOIDCCallback.Definition().Path
 
 	return func(c *gin.Context) {
+		// 壁纸由登录页同源加载，OIDC 回调由浏览器直接导航，两者都不授予跨源读取权限。
+		if c.Request.URL.Path == wallpaperPath || c.Request.URL.Path == oidcCallbackPath {
+			if c.Request.Method == http.MethodOptions {
+				c.AbortWithStatus(http.StatusNoContent)
+				return
+			}
+			c.Next()
+			return
+		}
 		c.Header("Access-Control-Allow-Origin", "*")
 		c.Header("Access-Control-Allow-Credentials", "true")
 		c.Header("Access-Control-Allow-Headers", "origin, Content-Length, Content-Type, Authorization, X-SiYuan-App-ID")

@@ -25,9 +25,12 @@ export const flashcardV2InlineSource = (model: IFlashcardV2RenderModel, frontRef
     const isParagraphCloze = (model.source.sourceType === "cloze" || model.source.sourceType === "ordered") &&
         (frontReferences[0].role === "content" || frontReferences[0].role.startsWith("occlusion:")) &&
         source?.dataset.type === "NodeParagraph";
-    if (isBlockCard || isParagraphCloze) {
-        return source;
+    if (isBlockCard) {
+        const reference = [...front.querySelectorAll<HTMLElement>("[data-flashcard-reference]")].find(element =>
+            element.dataset.flashcardReference === sourceID && element.querySelector(":scope > [data-document-title]"));
+        return reference || source;
     }
+    return isParagraphCloze ? source : undefined;
 };
 
 export const revealedFlashcardSources = (model: IFlashcardV2RenderModel, face: HTMLElement) => {

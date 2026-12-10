@@ -11,8 +11,10 @@ const argName = (arg: string): string => arg.split("=", 1)[0];
 // 深链不是 name=value 形式，按协议前缀判断。
 const isDeepLink = (arg: string): boolean => arg.startsWith("siyuan://");
 
+const isDesktopOIDCHandoff = (arg: string): boolean => /^siyuan:\/\/oidc-login(?:[/?#]|$)/i.test(arg);
+
 // 命令行里的第一个深链参数，没有时返回 undefined。
-const findDeepLink = (args: string[]): string | undefined => args.find(isDeepLink);
+const findDeepLink = (args: string[]): string | undefined => args.find(arg => isDeepLink(arg) && !isDesktopOIDCHandoff(arg));
 
 const isBuiltinArg = (arg: string): boolean => isDeepLink(arg) || BUILTIN_ARG_NAMES.includes(argName(arg));
 
@@ -28,4 +30,4 @@ const RESET_ON_SWITCH = new Set(["--no-proxy-server"]);
 const isDroppedOnConnectionSwitch = (arg: string): boolean => RESET_ON_SWITCH.has(argName(arg)) ||
     (isBuiltinArg(arg) && !RECOMPUTED_ON_SWITCH.has(argName(arg)) && !PRESERVED_ON_SWITCH.has(argName(arg)));
 
-export {isBuiltinArg, isDroppedOnConnectionSwitch, argName, findDeepLink, isDeepLink};
+export {isBuiltinArg, isDroppedOnConnectionSwitch, argName, findDeepLink, isDeepLink, isDesktopOIDCHandoff};

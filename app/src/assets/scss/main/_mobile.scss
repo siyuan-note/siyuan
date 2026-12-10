@@ -384,8 +384,13 @@ body.mobile-keyboard--open {
 
       > .mobile-document-title-editor {
         max-height: 30px;
-        overflow: auto;
+        scrollbar-width: none;
         cursor: text;
+
+        > .protyle-title__rich {
+          width: max-content;
+          min-width: 100%;
+        }
 
         .protyle-wysiwyg {
           font-size: inherit;
@@ -1212,7 +1217,7 @@ body.mobile-topbar--merged {
       }
 
       &__content {
-        margin: 1px max(12px, env(safe-area-inset-right)) 1px max(12px, env(safe-area-inset-left));
+        margin: 12px max(12px, env(safe-area-inset-right)) 1px max(12px, env(safe-area-inset-left));
 
         .b3-card {
           min-width: 0;
@@ -2462,7 +2467,7 @@ body.mobile-topbar--merged {
 }
 
 .av__row-actions {
-  .av__row-action {
+  > .av__cell-action {
     height: 28px;
     width: 28px;
 
@@ -2471,6 +2476,11 @@ body.mobile-topbar--merged {
       width: 16px;
     }
   }
+}
+
+.av__row[data-id] > .av__cell,
+.av__row[data-id] > .av__colsticky--freeze > .av__cell {
+  align-content: center;
 }
 
 .av__cell[data-dtype="block"]:not(.av__cell--header) {
@@ -2483,6 +2493,10 @@ body.mobile-topbar--merged {
     flex: 1;
     min-width: 0;
     gap: 4px;
+
+    .av__row[data-id] & {
+      align-items: center;
+    }
   }
 
   .av__cellprimary {

@@ -38,12 +38,13 @@ test("shared AI settings place long-term memory last, immediately after rerank",
     ]);
 });
 
-test("restricted AI settings expose only the fixed provider's API key", async () => {
+test("restricted AI settings keep the fixed provider's API key and the account-gated wallet", async () => {
     const provider = {id: "deepseek-preview", displayName: "DeepSeek", baseURL: "https://api.deepseek.com",
         apiKey: "", models: [{name: "deepseek-flash"}]};
     const saved: {path: string; value: unknown}[] = [];
     const groups: string[] = [];
     const controls: {desc: string; mode: string; save: (value: string) => Promise<void>}[] = [];
+    const slots: {key: string; html: () => string}[] = [];
     const exported = {} as {registerAiTab: (tab: unknown) => void};
     const source = readFileSync("src/config/tabs/ai/aiTab.ts", "utf8");
     runInNewContext(transpileModule(source, {compilerOptions: {module: ModuleKind.CommonJS}}).outputText, {
@@ -59,14 +60,25 @@ test("restricted AI settings expose only the fixed provider's API key", async ()
                     return Promise.resolve();
                 }}};
             }
+            if (name === "./aiUi") {
+                return {getModelPickerKeywords: (): string[] => []};
+            }
+            if (name === "./aiMemory") {
+                return {registerAiMemoryGroup: (_tab: unknown, builtinOnly: boolean) => assert.equal(builtinOnly, true)};
+            }
             return {};
         },
     });
     exported.registerAiTab({group: (id: string) => {
         groups.push(id);
-        return {textBlock: (_id: string, control: typeof controls[0]) => controls.push(control)};
+        return {
+            textBlock: (_id: string, control: typeof controls[0]) => controls.push(control),
+            slot: (slot: typeof slots[0]) => slots.push(slot),
+        };
     }});
-    assert.deepEqual(groups, ["providers"]);
+    assert.deepEqual(groups, ["providers", "editing", "agent"]);
+    assert.deepEqual(slots.map(slot => slot.key), ["builtinAI", "editingModelPicker", "agentModelPicker"]);
+    assert.match(slots[0].html(), /data-builtin-ai-wallet><\/div>/);
     assert.equal(controls.length, 1);
     assert.equal(controls[0].mode, "input-password");
     assert.match(controls[0].desc, /deepseek-flash.*https:\/\/api\.deepseek\.com/);

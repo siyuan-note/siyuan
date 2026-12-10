@@ -612,7 +612,7 @@ export class Title {
                 const label = document.getElementById("toolbarNameReadonly");
                 if (!label) return;
                 const container = document.createElement("div");
-                container.className = "mobile-document-title-editor";
+                container.className = "mobile-document-title-editor fn__hidescrollbar";
                 container.dataset.documentTitleId = id;
                 container.dataset.notebookId = notebook;
                 const editable = document.createElement("div");

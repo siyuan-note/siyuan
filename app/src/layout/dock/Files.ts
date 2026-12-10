@@ -1,6 +1,6 @@
 import {renderDocTreeRow, renderDocTreeRowHTML} from "./docTree/row";
 import {updateNotebookBreadcrumbIcon} from "../../protyle/breadcrumb/iconRefresh";
-import {getDocTreeItem, isEncryptedDocTreeItem, notebookTreeItem} from "./docTree/rowData";
+import {getDocTreeItem, isEncryptedDocTreeItem, notebookTreeItem, partitionNotebookTree} from "./docTree/rowData";
 import {DocTreeController, getActiveDocTreeController} from "./docTree/DocTreeController";
 import {refreshImportedDocTree} from "./docTree/importRefresh";
 import type {IDocTreeItem} from "./docTree/types";
@@ -278,6 +278,17 @@ export class Files extends Model {
         });
         this.element.addEventListener("click", (event) => {
             let target = event.target as HTMLElement;
+            const item = this.docTree.getItemFromElement(target);
+            if (item?.unavailable && item.kind === "notebook") {
+                this.parentDocClick.cancel();
+                event.preventDefault();
+                event.stopPropagation();
+                if (!window.siyuan.config.readonly && isNotCtrl(event) && !event.altKey && !event.shiftKey) {
+                    window.siyuan.menus.menu.remove();
+                    openEncryptedNotebook(this.app, item.notebookId, item.name);
+                }
+                return;
+            }
             // 源版本高于当前客户端的文档仅占位显示，仍允许展开子文档和打开菜单。
             if (target.closest<HTMLElement>("li[data-spec-too-new]") &&
                 !target.closest(".b3-list-item__toggle, .b3-list-item__action")) {
@@ -530,7 +541,7 @@ export class Files extends Model {
             if (window.siyuan.config.readonly) { event.preventDefault(); return; }
             const row = event.target.closest<HTMLElement>("li[data-tree-key]");
             const item = this.docTree.getItemFromElement(row);
-            if (!item) { event.preventDefault(); return; }
+            if (!item || item.unavailable) { event.preventDefault(); return; }
             window.getSelection().removeAllRanges();
             hideTooltip();
             if (!this.docTree.getSelectedItems().some(value => value.occurrenceKey === item.occurrenceKey)) {
@@ -677,7 +688,7 @@ export class Files extends Model {
                 if (!liElement) {
                     liElement = document.elementFromPoint(event.clientX, event.clientY - 1)?.closest("li") as HTMLElement;
                 }
-                if (!liElement || !this.element.contains(liElement)) {
+                if (!liElement || !this.element.contains(liElement) || this.docTree.getItemFromElement(liElement)?.unavailable) {
                     dragOverLastObj.element?.classList.remove("dragover", "dragover__bottom", "dragover__top");
                     dragOverLastObj.element = null;
                     dragOverLastObj.positionY = null;
@@ -852,7 +863,7 @@ export class Files extends Model {
                 return;
             }
             const targetItem = this.docTree.getItemFromElement(newElement);
-            if (!targetItem) { return; }
+            if (!targetItem || targetItem.unavailable) { return; }
             const toURL = targetItem.notebookId;
             const toPath = targetItem.path;
             if (documentTabData) {
@@ -1061,17 +1072,13 @@ export class Files extends Model {
     public init(init = true) {
         if (this.disposed) { return; }
         this.pinnedDocs?.scheduleRefresh();
-        const notebooks = window.siyuan.notebooks;
-        const closed = notebooks.filter(item => item.closed);
-        this.docTree.setRoots(notebooks.filter(item => !item.closed).map(item => ({
-            id: item.id, notebookId: item.id, kind: "notebook", path: "/", name: item.name,
-            subFileCount: item.subFileCount || 0, notebook: item, effectiveSortMode: item.sortMode,
-        })));
+        const {roots, closed} = partitionNotebookTree(window.siyuan.notebooks, window.siyuan.config.fileTree.showLockedNotebooks);
+        this.docTree.setRoots(roots);
         this.closeElement.lastElementChild.innerHTML = closed.map(item => this.genNotebook(item)).join("");
         this.closeElement.querySelector(".counter").textContent = closed.length.toString();
         this.closeElement.classList.toggle("fn__none", !closed.length);
         if (init) {
-            const hasOpen = notebooks.some(item => !item.closed);
+            const hasOpen = roots.length > 0;
             this.closeElement.style.height = hasOpen ? "30px" : "40%";
             this.closeElement.querySelector("svg").classList.toggle("b3-list-item__arrow--open", !hasOpen);
             this.closeElement.lastElementChild.classList.toggle("fn__none", hasOpen);

@@ -12,20 +12,105 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
+	"github.com/siyuan-note/siyuan/kernel/task"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+func TestNotebookDocumentEmptyTitleReload(t *testing.T) {
+	if !documentTitleFeatureTestProcess(t) {
+		return
+	}
+	boxID := prepareDocumentTitleFeatureBox(t)
+	notebook := treenode.NewTree(boxID, boxDocPath(boxID), "/", "")
+	documentID := ast.NewNodeID()
+	document := treenode.NewTree(boxID, "/"+documentID+".sy", "/", "")
+	paragraph := parse.Parse("", []byte("![](assets/p.png)"), util.NewLute().ParseOptions).Root.FirstChild
+	if err := treenode.SetDocumentTitleParagraph(notebook.Root, paragraph); err != nil {
+		t.Fatal(err)
+	}
+
+	expected := map[string]string{boxID: Conf.Language(16), documentID: ""}
+	client := reloadTestSocket(t)("filetree")
+	refreshDocInfo0(notebook, 0)
+	refreshDocInfo0(document, 0)
+	time.Sleep(500 * time.Millisecond)
+	task.ExecAsyncTaskJob()
+	for range 2 {
+		var result struct {
+			Cmd  string
+			Data struct{ RootID, Name string }
+		}
+		if err := client.ReadJSON(&result); err != nil {
+			t.Fatal(err)
+		}
+		name, ok := expected[result.Data.RootID]
+		if result.Cmd != "reloadDocInfo" || !ok || result.Data.Name != name {
+			t.Fatalf("unexpected document refresh: %+v", result)
+		}
+		delete(expected, result.Data.RootID)
+	}
+}
 
 func TestNotebookDocumentRichTitle(t *testing.T) {
 	if !documentTitleTestProcess(t) {
 		return
 	}
 	testNotebookDocumentRichTitle(t, prepareDocumentTitleFeatureBox(t))
+}
+
+func TestNotebookDocumentAttrTitle(t *testing.T) {
+	if !documentTitleTestProcess(t) {
+		return
+	}
+	testNotebookDocumentAttrTitle(t, prepareDocumentTitleFeatureBox(t))
+}
+
+func testNotebookDocumentAttrTitle(t *testing.T, boxID string) {
+	t.Helper()
+	box := Conf.Box(boxID)
+	if !box.Exist(boxDocPath(boxID)) {
+		if err := createBoxDoc(box, boxID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	assertName := func(name string) {
+		t.Helper()
+		box := Conf.Box(boxID)
+		if box.Name != name || box.GetConf().Name != name {
+			t.Fatalf("notebook name was not synchronized: runtime=%q config=%q, want %q", box.Name, box.GetConf().Name, name)
+		}
+		if err := reconcileBoxDoc(box, boxID); err != nil {
+			t.Fatal(err)
+		}
+		tree, _, err := filesys.ReadTreeSnapshot(boxID, boxDocPath(boxID))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if actual := treenode.ReadDocumentTitle(tree.Root); actual.Text != name || actual.Format != "plain" ||
+			tree.Root.IALAttr(boxDocTitleSourceAttr) != "document" || box.Name != name || box.GetConf().Name != name {
+			t.Fatalf("notebook title projections disagree: title=%+v runtime=%q config=%q", actual, box.Name, box.GetConf().Name)
+		}
+	}
+	if err := SetBlockAttrs(boxID, map[string]string{"title": "Notebook from attributes", "icon": "1f4da"}); err != nil {
+		t.Fatal(err)
+	}
+	assertName("Notebook from attributes")
+	if box.GetConf().Icon != "1f4da" {
+		t.Fatal("setting the title lost the requested icon")
+	}
+	if err := BatchSetBlockAttrs([]map[string]any{
+		{"id": boxID, "attrs": map[string]string{"Title": "Notebook from batch"}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	assertName("Notebook from batch")
 }
 
 func testNotebookDocumentRichTitle(t *testing.T, boxID string) {

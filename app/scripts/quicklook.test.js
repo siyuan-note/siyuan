@@ -71,7 +71,7 @@ test("both Darwin packages embed the universal extension before signing, preserv
         const config = fs.readFileSync(path.join(__dirname, "..", name), "utf8");
         assert.match(config, /afterPack: "\.\/scripts\/afterPack.js"/);
         assert.match(config, /sign: "\.\/scripts\/sign-darwin.js"/);
-        assert.match(config, /minimumSystemVersion: "12.0.0"/);
+        assert.match(config, /^  minimumSystemVersion: "13\.0\.0"$/m);
     }
     const afterPack = fs.readFileSync(path.join(__dirname, "afterPack.js"), "utf8");
     assert.ok(afterPack.indexOf("await extractPackagedPandoc") < afterPack.indexOf(".compileQuickLook"));

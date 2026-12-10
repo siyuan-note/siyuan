@@ -130,7 +130,7 @@ test("macOS Markdown icon covers standard and Retina sizes with the approved tra
     }
 });
 
-test("both macOS packages write and copy the Markdown document icon without replacing the app icon or handler rank", async () => {
+test("both macOS packages write the minimum OS and Markdown document icon without replacing defaults", async () => {
     const {MacPackager} = builderRequire("app-builder-lib");
     const {createMacApp} = require(path.join(library, "electron/electronMac.js"));
     const {savePlistFile, parsePlistFile} = require(path.join(library, "util/plist.js"));
@@ -157,6 +157,7 @@ test("both macOS packages write and copy the Markdown document icon without repl
             await createMacApp(packager, destination, null, false);
             const builtContents = path.join(destination, "SiYuan.app/Contents");
             const plist = await parsePlistFile(path.join(builtContents, "Info.plist"));
+            assert.equal(plist.LSMinimumSystemVersion, "13.0.0", name);
             assert.deepEqual(plist.CFBundleDocumentTypes, [{
                 CFBundleTypeExtensions: ["md", "markdown"],
                 CFBundleTypeName: "SiYuan Markdown",

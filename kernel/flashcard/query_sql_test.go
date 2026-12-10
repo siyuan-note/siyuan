@@ -7,6 +7,7 @@ package flashcard
 import (
 	"context"
 	"encoding/json"
+	"slices"
 	"sort"
 	"testing"
 )
@@ -50,6 +51,62 @@ func TestPrimaryBlockQueryFiltersBeforePagination(t *testing.T) {
 			assertSearchCardIDs(t, rows, []string{tc.first})
 		})
 	}
+}
+
+func TestTagExclusionInCardSearchAndDynamicReviewSet(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+
+	const queryJSON = `{"version":1,"root":{"operator":"not","children":[{"operator":"or","children":[
+		{"operator":"predicate","field":"tagID","comparator":"descendantOf","value":"tag-root"},
+		{"operator":"predicate","field":"tagID","comparator":"descendantOf","value":"tag-other"}
+	]}]}}`
+	query, err := ParseQueryAST([]byte(queryJSON))
+	if err != nil {
+		t.Fatal(err)
+	}
+	other := Tag{ID: "tag-other", Name: "Other", NormalizedName: "other"}
+	deck := ReviewSet{ID: "deck-no-selected-tags", Name: "Regular", DefaultReviewMode: "normal", QueryAST: json.RawMessage(queryJSON)}
+	if _, err = store.MutateEntities(ctx, "create-exclusion-deck", []EntityMutation{
+		{EntityType: EntityTag, EntityID: other.ID, Payload: mustRawJSON(t, other), UpdatedAt: now + 1},
+		{EntityType: EntityReviewSet, EntityID: deck.ID, Payload: mustRawJSON(t, deck), UpdatedAt: now + 1},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	assertMatches := func(want ...string) {
+		t.Helper()
+		options := CardSearchOptions{Now: now, IncludeBuried: true, IncludeSuspended: true}
+		rows, searchErr := store.Projection().SearchCards(ctx, &query, options)
+		if searchErr != nil {
+			t.Fatal(searchErr)
+		}
+		ids := make([]string, 0, len(rows))
+		for _, row := range rows {
+			ids = append(ids, row.Card.ID)
+		}
+		if !slices.Equal(ids, want) {
+			t.Fatalf("search returned %v, want %v", ids, want)
+		}
+		ids, deckErr := store.Projection().ReviewSetCardIDs(ctx, deck.ID, options)
+		if deckErr != nil || !slices.Equal(ids, want) {
+			t.Fatalf("deck returned %v, want %v, err=%v", ids, want, deckErr)
+		}
+	}
+	assertMatches("card-query-2")
+	request := SetTagAssignmentsRequest{OperationID: "assign-excluded-tag", TargetType: "card",
+		TargetIDs: []string{"card-query-2"}, TagIDs: []string{other.ID}, ChangedAt: now + 2}
+	if _, err = store.SetTagAssignments(ctx, request); err != nil {
+		t.Fatal(err)
+	}
+	assertMatches()
+	request.OperationID, request.TagIDs, request.ChangedAt = "remove-excluded-tag", nil, now+3
+	if _, err = store.SetTagAssignments(ctx, request); err != nil {
+		t.Fatal(err)
+	}
+	assertMatches("card-query-2")
 }
 
 func TestCardSearchUsesTypedPredicatesAndAvailabilityFilters(t *testing.T) {
@@ -152,6 +209,10 @@ func TestCardSearchGroupsBeforePagination(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertSearchCardIDs(t, second, []string{"card-query-3", "card-query-4", "card-query-5"})
+	total, sources, err := store.Projection().CountMatchingCards(ctx, nil, options)
+	if err != nil || total != 5 || len(sources) != 2 {
+		t.Fatalf("expected 5 cards across 2 active sources, got %d cards and %v (%v)", total, sources, err)
+	}
 }
 
 func TestCardSearchSortsAcrossPagesAndReviewSetMembership(t *testing.T) {
@@ -177,9 +238,94 @@ func TestCardSearchSortsAcrossPagesAndReviewSetMembership(t *testing.T) {
 	if err != nil || page.Total != 3 || len(page.CardIDs) != 1 || page.CardIDs[0] != "card-query-4" {
 		t.Fatalf("review set did not sort before paging: %+v (%v)", page, err)
 	}
+	options.SortBy = "priority"
+	options.Limit = 4
+	prioritized, err := store.Projection().SearchCards(ctx, nil, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, prioritized, []string{"card-query-1", "card-query-2", "card-query-3", "card-query-4"})
 	options.SortBy = "unrecognized column"
 	if _, err = store.Projection().SearchCards(ctx, nil, options); err == nil {
 		t.Fatal("unknown sort column was accepted")
+	}
+}
+
+func TestCardSearchPagesInSnapshotOrderAfterFiltering(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	now := int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	projection := store.Projection()
+	query := &QueryAST{Version: QueryVersion, Root: QueryExpression{Operator: QueryPredicate, Field: "cardID",
+		Comparator: QueryIn, Value: json.RawMessage(`["card-query-1","card-query-3","card-query-4"]`)}}
+	options := CardSearchOptions{Now: now, IncludeInactive: true, IncludeSuspended: true, IncludeBuried: true,
+		OrderedCardIDs: []string{"card-query-2", "card-query-4", "missing", "card-query-3", "card-query-4"},
+		Limit:          1, ReturnCards: true}
+	for offset, want := range []string{"card-query-4", "card-query-3"} {
+		options.Offset = offset
+		cards, err := projection.SearchCards(ctx, query, options)
+		if err != nil {
+			t.Fatal(err)
+		}
+		assertSearchCardIDs(t, cards, []string{want})
+		pack, err := projection.ReviewSetCardPageWithQuery(ctx, "review-set-query", query, options)
+		if err != nil || pack.Total != 2 || len(pack.CardIDs) != 1 || pack.CardIDs[0] != want {
+			t.Fatalf("unexpected review set page at %d: %+v (%v)", offset, pack, err)
+		}
+	}
+	if total, _, err := projection.CountMatchingCards(ctx, query, options); err != nil || total != 2 {
+		t.Fatalf("unexpected snapshot total: %d (%v)", total, err)
+	}
+	options.Offset = 0
+	options.SortBy = "priority"
+	cards, err := projection.SearchCards(ctx, query, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, cards, []string{"card-query-3"})
+	options.SortBy = ""
+	options.GroupBySource = true
+	options.Limit = 10
+	cards, err = projection.SearchCards(ctx, query, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, cards, []string{"card-query-3", "card-query-4"})
+	options.OrderedCardIDs = []string{}
+	pack, err := projection.ReviewSetCardPageWithQuery(ctx, "review-set-query", query, options)
+	if err != nil || pack.Total != 0 || len(pack.CardIDs) != 0 {
+		t.Fatalf("empty snapshot matched cards: %+v (%v)", pack, err)
+	}
+}
+
+func TestCardSearchSortsByCreationTime(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	now := int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true,
+		SortBy: "createdAt", SortDescending: true, Limit: 2, ReturnCards: true}
+	first, err := store.Projection().SearchCards(ctx, nil, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, first, []string{"card-query-1", "card-query-3"})
+	options.Offset = 2
+	second, err := store.Projection().SearchCards(ctx, nil, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, second, []string{"card-query-4", "card-query-2"})
+
+	options.SortDescending = false
+	options.Offset = 0
+	page, err := store.Projection().ReviewSetCardPage(ctx, "review-set-query", options)
+	if err != nil || page.Total != 2 || len(page.CardIDs) != 2 ||
+		page.CardIDs[0] != "card-query-4" || page.CardIDs[1] != "card-query-3" {
+		t.Fatalf("review set did not sort by creation time: %+v (%v)", page, err)
 	}
 }
 
@@ -819,11 +965,11 @@ func setupQueryFixtures(t *testing.T, ctx context.Context, store *Store, now int
 		{EntityCard, "card-query-1", queryFixtureCard("card-query-1", "source-query-1", "template-1", "a",
 			GenerationActive, 1, now)},
 		{EntityCard, "card-query-2", queryFixtureCard("card-query-2", "source-query-1", "template-2", "b",
-			GenerationActive, 2, now)},
+			GenerationActive, 2, now-2000)},
 		{EntityCard, "card-query-3", queryFixtureCard("card-query-3", "source-query-2", "template-3", "c",
 			GenerationActive, 3, now)},
 		{EntityCard, "card-query-4", queryFixtureCard("card-query-4", "source-query-2", "template-4", "d",
-			GenerationActive, 4, now)},
+			GenerationActive, 4, now-1000)},
 		{EntityCard, "card-query-5", queryFixtureCard("card-query-5", "source-query-2", "template-5", "e",
 			GenerationDisabledByTemplate, 5, now)},
 		{EntityTag, "tag-root", Tag{ID: "tag-root", Name: "Root", NormalizedName: "root"}},

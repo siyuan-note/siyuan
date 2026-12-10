@@ -134,7 +134,7 @@ func StartKernel(container, appDir, workspaceBaseDir, timezoneID, localIPs, lang
 		model.BootSyncData()
 		model.CleanupEmptyPluginStorageDirs()
 		model.InitBoxes()
-		model.LoadFlashcards()
+		model.StartFlashcardLoading()
 		util.LoadAssetsTexts()
 
 		util.SetBooted()

@@ -23,6 +23,7 @@ export const renderDocTreeRowHTML = (item: IDocTreeItem, options: IDocTreeRowOpt
     const root = item.kind === "notebook";
     const closed = root && notebook?.closed;
     const encrypted = notebook?.encrypted;
+    const unlockEntry = closed && encrypted && item.unavailable;
     const publish = !pinned && options.editingPublishAccess && !encrypted;
     const boxDoc = root && !closed && config.fileTree.boxDocEnabled;
     const hasChildren = item.subFileCount > 0;
@@ -38,7 +39,7 @@ export const renderDocTreeRowHTML = (item: IDocTreeItem, options: IDocTreeRowOpt
         hasChildren && config.fileTree.parentDocTitleClickMode !== 0 ? " file-tree__item--title-expand" : ""}` : "";
     const nodeID = root && !boxDoc ? "" : item.id;
     const type = closed ? "navigation-closed" : root ? "navigation-root" : "navigation-file";
-    const iconLabel = pinned ? (mobile ? language.docIconClickExpand : config.fileTree.docIconClickMode === 1 ? "" : language.changeIcon) :
+    const iconLabel = unlockEntry ? "" : pinned ? (mobile ? language.docIconClickExpand : config.fileTree.docIconClickMode === 1 ? "" : language.changeIcon) :
         mobile && boxDoc ? (hasChildren ? language.docIconClickExpand : language.openDocument) : language.changeIcon;
     const tooltip = specTooNew ? escapeTooltipTextAttr(window.siyuan.languages._kernel[275]) :
         pinned && (item.unavailable || !file?.hSize) ? escapeTooltipTextAttr(item.name +
@@ -50,15 +51,16 @@ export const renderDocTreeRowHTML = (item: IDocTreeItem, options: IDocTreeRowOpt
     const more = pinned ? "data-pin-more=\"true\"" : `data-type="${root ? "more-root" : "more-file"}"`;
     const add = pinned ? "data-pin-new=\"true\"" : 'data-type="new"';
     const actionTooltip = pinned || mobile && root ? "" : root ? " b3-tooltips b3-tooltips__w" : " b3-tooltips b3-tooltips__nw";
-    const actions = closed ? `<span data-type="open" class="b3-list-item__action${actionTooltip}${config.readonly ? " fn__none" : ""}" aria-label="${language.openBy}"><svg><use xlink:href="#iconOpen"></use></svg></span>` :
+    const actions = unlockEntry ? "" : closed ? `<span data-type="open" class="b3-list-item__action${actionTooltip}${config.readonly ? " fn__none" : ""}" aria-label="${language.openBy}"><svg><use xlink:href="#iconOpen"></use></svg></span>` :
         `<span ${more} data-menu="true" class="b3-list-item__action${actionTooltip}${root && config.readonly ? " fn__none" : ""}" aria-label="${language.more}"><svg><use xlink:href="#iconMore"></use></svg></span>${
             pinned && (item.unavailable || config.readonly) ? "" : `<span ${add} class="b3-list-item__action${actionTooltip}${config.readonly ? " fn__none" : ""}" aria-label="${language.newSubDoc}"><svg><use xlink:href="#iconAdd"></use></svg></span>`}`;
     const count = file?.count > 0 && !pinned ? `<span class="${!mobile ? "popover__block b3-tooltips b3-tooltips__nw " : ""}counter"${!mobile ? ` aria-label="${language.ref}"` : ""}>${file.count}</span>` : "";
     const title = root ? escapeHtml(item.name) : getDocDisplayName(item.name, file?.titleEmpty, true);
-    return `<li class="b3-list-item file-tree__row${!mobile ? " b3-list-item--hide-action" : ""}${specTooNew ? " file-tree__row--spec-too-new" : ""}${actionClasses}" data-type="${type}" data-node-id="${nodeID}" data-tree-key="${escapeHtmlTextAndAttr(item.occurrenceKey)}"${specTooNew ? ' data-spec-too-new="true" aria-disabled="true"' : ""} draggable="${!mobile && !closed && !item.unavailable && !specTooNew && !config.readonly && (!root || config.fileTree.sort === 6)}" style="--file-tree-depth:${item.depth}"${getFileTreeDefaultIconAttr(closed && encrypted ? "" : icon, defaultIcon)}${item.unavailable ? ' aria-disabled="true"' : ""}>
+    const unlockLabel = unlockEntry ? escapeHtmlTextAndAttr(language.unlockEncryptedNotebook.replace("${x}", () => item.name)) : "";
+    return `<li class="b3-list-item file-tree__row${!mobile ? " b3-list-item--hide-action" : ""}${specTooNew ? " file-tree__row--spec-too-new" : ""}${actionClasses}" data-type="${type}" data-node-id="${nodeID}" data-tree-key="${escapeHtmlTextAndAttr(item.occurrenceKey)}"${specTooNew ? ' data-spec-too-new="true" aria-disabled="true"' : ""} draggable="${!mobile && !closed && !item.unavailable && !specTooNew && !config.readonly && (!root || config.fileTree.sort === 6)}" style="--file-tree-depth:${item.depth}"${getFileTreeDefaultIconAttr(closed && encrypted ? "" : icon, defaultIcon)}${item.unavailable && (!unlockEntry || config.readonly) ? ' aria-disabled="true"' : ""}${unlockLabel ? ` aria-label="${unlockLabel}"` : ""}>
     <span ${pinned ? 'data-pin-toggle="true" ' : ""}class="b3-list-item__toggle${!mobile ? " b3-list-item__toggle--hl" : ""}${closed || (!root || boxDoc) && !hasChildren ? " fn__hidden" : ""}"><svg class="b3-list-item__arrow"><use xlink:href="#iconRight"></use></svg></span>
     ${iconHTML}${switchHTML}
-    <span class="b3-list-item__text${!mobile || pinned ? " ariaLabel" : ""}" data-delay="200" data-position="parentE" data-tooltip-encoding="none"${tooltip ? ` aria-label="${tooltip}"` : ""}>${title}${item.unavailable ? ` (${language.closeNotebook})` : ""}</span>
+    <span class="b3-list-item__text${!mobile || pinned ? " ariaLabel" : ""}" data-delay="200" data-position="parentE" data-tooltip-encoding="none"${tooltip ? ` aria-label="${tooltip}"` : ""}>${title}${item.unavailable && !unlockEntry ? ` (${language.closeNotebook})` : ""}</span>
     ${mobile && !pinned ? getTreeItemTailHTML(count, actions, true) : actions + count}
 </li>`;
 };

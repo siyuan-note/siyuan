@@ -1238,6 +1238,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 ### Update a block
 
 * `/api/block/updateBlock`
+* Updating a content block sets its `updated` timestamp and those of its ancestors, including the document, to the current time. For the target block, this replaces any `updated` value supplied in the content.
 * Parameters
 
   ```json
@@ -1282,6 +1283,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 ### Delete a block
 
 * `/api/block/deleteBlock`
+* Deleting a content block sets the `updated` timestamps of its surviving ancestors, including the document, to the current time.
 * Parameters
 
   ```json
@@ -1514,6 +1516,7 @@ Block insert, prepend, append and update operations validate block IDs throughou
 
     * `id`: Block ID
     * `attrs`: Block attributes, custom attributes must be prefixed with `custom-`
+    * A non-empty `title` clears the untitled marker for a plain document title. For a plain notebook document title, it also updates the notebook name
 * Return value
 
   ```json
@@ -2239,7 +2242,9 @@ The field types (`keyType`) are:
 
 * `/api/av/renderAttributeView`
 
-For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access.
+Temporary filters are decoded within the request nesting and size limits. Requests that exceed the limits are rejected before rendering.
+
+For publish readers, requests without `blockID` require at least one discoverable and accessible block containing the database. Calculations use only the rows and related values the reader is allowed to access. A target item the reader cannot access returns `itemNotFound`.
 
 Ordinary HTTP template parsing or evaluation errors are returned in the affected field while the database remains available; cancellation, notebook locking, and execution limits still terminate rendering.
 

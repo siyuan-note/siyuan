@@ -1693,6 +1693,7 @@ export const removeAttrViewColAnimation = (blockElement: Element, id: string) =>
         if (data && isTableLikeView(data.viewType)) {
             removeAVTableColumn(data.view as IAVTable, id);
         }
+        block.querySelector(`:scope > .av__container > .av__group-width > [data-col-id="${id}"]`)?.remove();
     };
     if (avID) {
         document.querySelectorAll<HTMLElement>(`.av[data-av-id="${avID}"]`).forEach(prepare);

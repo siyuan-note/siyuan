@@ -664,13 +664,32 @@
     overflow-y: hidden;
     cursor: auto;
 
-    &--grouped {
-      width: 100%;
+    &--grouped > .av__scroll > .av__group-title {
+      contain: inline-size;
     }
 
     &.fn__block {
       overflow: visible;
     }
+  }
+
+  // 分组内容折叠后，继续用可见列和表头控件撑开工具栏。
+  &__group-width {
+    display: flex;
+    font-size: 87.5%;
+    height: 0;
+    overflow: clip;
+    visibility: hidden;
+
+    > span {
+      flex-shrink: 0;
+    }
+  }
+
+  &__row--header > .block__icons > .block__icon svg,
+  &__group-width > .block__icons > .block__icon svg {
+    height: 1em;
+    width: 1em;
   }
 
   &__pulse {
@@ -1236,11 +1255,6 @@
 
     &--header {
       z-index: 3;
-
-      & > .block__icons > .block__icon svg {
-        height: 1em;
-        width: 1em;
-      }
     }
 
     &--footer {

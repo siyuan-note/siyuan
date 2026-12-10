@@ -358,6 +358,16 @@ export const getGroupFoldTip = (folded: boolean) => {
     return `${action}<div class='ft__on-surface'>${updateHotkeyTip("⌥" + window.siyuan.languages.click)} ${actionAll}</div>`;
 };
 
+const getGroupedTableWidthHTML = (columns: IAVColumn[]) => {
+    const columnWidths = columns.filter(column => !column.hidden).map(column =>
+        `<span data-col-id="${escapeAttr(column.id)}" style="width: ${escapeAttr(column.width) || "200px"}"></span>`).join("");
+    return `<div class="av__group-width" aria-hidden="true">
+    <div class="av__firstcol"><svg></svg></div>
+    ${columnWidths}
+    <div class="block__icons"><div class="block__icon"><svg></svg></div><div class="fn__space"></div><div class="block__icon"><svg></svg></div></div>
+</div>`;
+};
+
 const renderGroupTable = (options: ITableOptions) => {
     setGroupFoldedStates(options.blockElement, options.data.view.groups);
     const searchInputElement = options.blockElement.querySelector('[data-type="av-search"]');
@@ -376,16 +386,23 @@ const renderGroupTable = (options: ITableOptions) => {
 <div data-group-id="${escapeAttr(group.id)}" data-page-size="${group.pageSize}"${group.nested ? ` data-root-page="${group.nested.page}"` : ""} data-dtype="${escapeAttr(group.groupKey.type)}" data-content="${escapeHtmlTextAndAttr(group.groupValue.text?.content || "")}"${virtualData?.locate ? ' data-av-locate-window="true"' : ""} style="float: left" class="av__body${group.groupFolded ? " fn__none" : ""}">${renderBody ? getTableHTMLs(group, options.blockElement, virtualData, true) : ""}</div>`;
         }
     });
+    const widthHTML = options.data.viewType === "table" ? getGroupedTableWidthHTML((options.data.view as IAVTable).columns) : "";
     if (options.renderAll) {
         replaceAVContainer(options.blockElement, `<div class="av__container av__container--grouped">
     ${genTabHeaderHTML(options.data, isSearching || !!query, !options.protyle.disabled, options.blockElement)}
     <div class="av__scroll">
         ${avBodyHTML}
     </div>
+    ${widthHTML}
     <div class="av__cursor" contenteditable="true">${Constants.ZWSP}</div>
 </div>`);
     } else {
-        options.blockElement.firstElementChild.querySelector(".av__scroll").innerHTML = avBodyHTML;
+        const container = options.blockElement.firstElementChild;
+        container.classList.add("av__container--grouped");
+        const scroll = container.querySelector(".av__scroll");
+        scroll.innerHTML = avBodyHTML;
+        container.querySelector(":scope > .av__group-width")?.remove();
+        scroll.insertAdjacentHTML("afterend", widthHTML);
     }
     afterRenderTable(options);
 };
@@ -844,7 +861,10 @@ export const avRender = async (element: Element, protyle: IProtyle, cb?: (data: 
     <div class="av__cursor" contenteditable="true">${Constants.ZWSP}</div>
 </div>`);
         } else {
-            e.firstElementChild.querySelector(".av__scroll").innerHTML = avBodyHTML;
+            const container = e.firstElementChild;
+            container.classList.remove("av__container--grouped");
+            container.querySelector(":scope > .av__group-width")?.remove();
+            container.querySelector(".av__scroll").innerHTML = avBodyHTML;
         }
         afterRenderTable({
             renderAll,
@@ -1058,7 +1078,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
                 // 折叠分组和虚拟滚动从缓存创建单元格，列宽需同步更新到全部分组。
                 updateAVTableColumnWidths(data.view as IAVTable, widths);
             }
-            item.querySelectorAll(".av__row, .av__row--footer").forEach(rowItem => {
+            item.querySelectorAll(".av__row, .av__row--footer, .av__group-width").forEach(rowItem => {
                 Object.entries(widths).forEach(([columnID, width]) => {
                     const columnElement = rowItem.querySelector(`[data-col-id="${columnID}"]`) as HTMLElement;
                     if (columnElement) {

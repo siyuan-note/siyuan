@@ -811,6 +811,8 @@ export const addAttrViewColAnimation = (options: {
                 value: createEmptyAVValue(options.id, options.type, rowID),
             }));
         }
+        blockElement.querySelector(":scope > .av__container > .av__group-width > .block__icons")?.insertAdjacentHTML(
+            "beforebegin", `<span data-col-id="${escapeAttr(options.id)}" style="width: 200px"></span>`);
         blockElement.querySelectorAll(".av__row").forEach((item) => {
             let previousElement;
             if (options.previousID) {

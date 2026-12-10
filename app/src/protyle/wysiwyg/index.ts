@@ -1769,6 +1769,11 @@ export class WYSIWYG {
                         columnElements.push(columnElement);
                     }
                 });
+                const groupWidthElement = nodeElement.querySelector<HTMLElement>(
+                    `:scope > .av__container > .av__group-width > [data-col-id="${dragColId}"]`);
+                if (groupWidthElement) {
+                    columnElements.push(groupWidthElement);
+                }
                 const initialDragRight = dragRect.right;
                 const widthScale = dragRect.width / oldWidth || 1;
                 const snapGuideThreshold = 16;

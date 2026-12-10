@@ -161,9 +161,13 @@ export const fitAndroidTabletTabs = (rows: HorizontalBounds[], toolbar: Horizont
     document.documentElement.toggleAttribute("data-android-tablet-tabs-fallback", needsFallback);
 };
 
-export const getAndroidTabletTabBounds = (row: HorizontalBounds, toolbar: HorizontalBounds) => {
+export const getAndroidTabletTabBounds = (row: HorizontalBounds, toolbar: HorizontalBounds, actionsWidth?: number) => {
     if (!useCutout()) return;
     const bounds = {left: Math.max(row.left, toolbar.left), right: Math.min(row.right, toolbar.right)};
+    // 两侧都至少能容纳一个页签时，新建和列表按钮留在右端。
+    if (actionsWidth !== undefined && cutout.left - bounds.left >= 64 && bounds.right - cutout.right >= 64 + actionsWidth) {
+        return {...bounds, gap: cutout};
+    }
     const segment = widerSegment(bounds, cutout);
-    if (segment.right - segment.left >= minTabRowWidth) return segment;
+    if (segment.right - segment.left >= minTabRowWidth) return {...segment, gap: undefined};
 };

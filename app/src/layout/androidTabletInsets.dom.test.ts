@@ -8,7 +8,7 @@ import {promisify} from "node:util";
 import {compile, Logger} from "sass";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 
-const exerciseLayout = (scripts: string[], css: string, theme: string) => {
+const exerciseLayout = async (scripts: string[], css: string, theme: string) => {
     const check: typeof assert = require("node:assert/strict");
     const root = document.documentElement;
     const style = document.createElement("style");
@@ -27,7 +27,7 @@ const exerciseLayout = (scripts: string[], css: string, theme: string) => {
     <div class="layout__wnd fn__flex-column fn__flex-1"><div data-type="wnd" class="fn__flex-column fn__flex-1">
         <div id="tabs" class="fn__flex">
             <ul class="fn__flex layout-tab-bar">${Array.from({length: 7}, (_, index) =>
-        `<li class="item">Document ${index + 1}</li>`).join("")}</ul>
+        `<li data-type="tab-header" class="item">Document ${index + 1}</li>`).join("")}</ul>
             <ul class="fn__flex-1 layout-tab-bar layout-tab-bar--readonly">
                 <li class="item item--readonly"><button id="newTab">+</button><span class="fn__flex-1"></span></li>
             </ul>
@@ -42,18 +42,21 @@ const exerciseLayout = (scripts: string[], css: string, theme: string) => {
     const toolbar = element("toolbar");
     const row = element("tabs");
     const center = element("center");
-    const tabStrip = row.firstElementChild;
+    const tabStrip = row.firstElementChild as HTMLElement;
     const insets = {} as typeof import("./androidTabletInsets");
+    const stripLayout = {} as typeof import("./androidTabletTabStrip");
     const tabs = {} as typeof import("./tabUtil");
     const topBar = {} as Pick<typeof import("./util"), "resizeTopBar">;
     const lookup: Record<string, unknown> = {
         "./androidTabletInsets": insets,
+        "./androidTabletTabStrip": stripLayout,
         "./getAll": {getAllWnds: (_: unknown, windows: unknown[]) => {
             windows.push({element: center.firstElementChild, headersElement: tabStrip});
         }},
         "../util/functions": {isWindow: () => false},
     };
     new Function("exports", scripts[0])(insets);
+    new Function("exports", scripts[3])(stripLayout);
     new Function("exports", "require", scripts[1])(tabs, (name: string) => lookup[name] || {});
     new Function("exports", "Constants", "fitAndroidTabletToolbar", scripts[2])(
         topBar, {MENU_BAR_MAIN_MENU: "barMain"}, insets.fitAndroidTabletToolbar);
@@ -108,16 +111,42 @@ const exerciseLayout = (scripts: string[], css: string, theme: string) => {
     document.body.classList.add("body--toolbar-hide");
     window.siyuan.config.appearance.hideToolbar = true;
     update();
-    const tabRect = tabStrip.getBoundingClientRect();
     const plusRect = element("newTab").getBoundingClientRect();
-    check.ok((tabRect.right < gapLeft && plusRect.right < gapLeft)
-        || (tabRect.left > gapRight && plusRect.left > gapRight), `tabs and actions clear the cutout: ${tabRect.x}, ${tabRect.right}, ${plusRect.x}`);
+    const checkTabs = (bothSides: boolean) => {
+        const viewport = tabStrip.getBoundingClientRect();
+        const boxes = Array.from(tabStrip.children, item => item.getBoundingClientRect())
+            .filter(box => box.right > viewport.left && box.left < viewport.right);
+        if (bothSides) {
+            check.ok(boxes.some(box => box.right <= gapLeft) && boxes.some(box => box.left >= gapRight),
+                "visible tabs use both sides of the cutout");
+        }
+        check.ok(boxes.every(box => box.right <= gapLeft || box.left >= gapRight), "whole tabs avoid the cutout");
+        check.ok(boxes.every((box, index) => !index || boxes[index - 1].right <= box.left), "visual order follows the tab list");
+        check.ok(!tabStrip.contains(document.elementFromPoint((gapLeft + gapRight) / 2, viewport.top + viewport.height / 2)),
+            "the cutout cannot hit a tab");
+    };
+    const waitForLayout = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    check.ok(plusRect.left >= gapRight, "tab actions remain on the right");
+    checkTabs(true);
     check.equal(row.getBoundingClientRect().top, toolbar.getBoundingClientRect().top);
     check.ok(row.getBoundingClientRect().height >= 44, "fused tabs share the toolbar height");
     check.ok(tabStrip.scrollWidth > tabStrip.clientWidth, "overflowing tabs remain scrollable");
     tabStrip.scrollLeft = 80;
+    await waitForLayout();
     check.ok(tabStrip.scrollLeft > 0, "tab overflow scrolls without reordering");
     check.equal(tabStrip.firstElementChild.textContent, "Document 1");
+    checkTabs(true);
+    const lastTab = tabStrip.lastElementChild as HTMLElement;
+    check.ok(stripLayout.revealAndroidTabletTab(tabStrip, lastTab), "selection scrolls the split strip");
+    check.ok(lastTab.getBoundingClientRect().right <= tabStrip.getBoundingClientRect().right, "the last selected tab is fully visible");
+    checkTabs(false);
+    tabStrip.scrollLeft = 0;
+    const movedTab = tabStrip.firstElementChild;
+    tabStrip.children[3].after(movedTab);
+    await waitForLayout();
+    check.equal(tabStrip.children[3], movedTab, "a drag reorder preserves the moved tab element");
+    checkTabs(true);
+    tabStrip.prepend(movedTab);
 
     const available = {left: 0, right: width};
     const rectangular = insets.getAndroidTabletTabBounds(available, available);
@@ -143,6 +172,7 @@ const exerciseLayout = (scripts: string[], css: string, theme: string) => {
     publish([width * 2, 0, 0, 0, 0, 0, 0, 0]);
     check.equal(root.hasAttribute("data-android-tablet-cutout"), false);
     check.equal(row.hasAttribute("data-android-tablet-top-row"), false);
+    check.equal(tabStrip.hasAttribute("data-android-tablet-tab-strip"), false);
 };
 
 test("Android tablet corners and cutouts preserve toolbar targets and fused tabs", {timeout: 45000}, async () => {
@@ -152,7 +182,8 @@ test("Android tablet corners and cutouts preserve toolbar targets and fused tabs
     const topBar = readFileSync(join(__dirname, "util.ts"), "utf8").match(/^export const resizeTopBar = .*?^};/ms)?.[0];
     assert.ok(topBar);
     const scripts = [readFileSync(join(__dirname, "androidTabletInsets.ts"), "utf8"),
-        readFileSync(join(__dirname, "tabUtil.ts"), "utf8"), topBar].map(transpile);
+        readFileSync(join(__dirname, "tabUtil.ts"), "utf8"), topBar,
+        readFileSync(join(__dirname, "androidTabletTabStrip.ts"), "utf8")].map(transpile);
     const css = compile(join(__dirname, "../assets/scss/base.scss"), {logger: Logger.silent}).css;
     const themes = ["daylight", "midnight"].map(theme =>
         readFileSync(join(__dirname, `../../appearance/themes/${theme}/theme.css`), "utf8"));
@@ -163,11 +194,11 @@ app.setPath("userData",${JSON.stringify(join(directory, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");
 app.whenReady().then(async()=>{
     const win=new BrowserWindow({show:false,width:720,height:900,useContentSize:true,
-        webPreferences:{nodeIntegration:true,contextIsolation:false,offscreen:true}});
+        webPreferences:{nodeIntegration:true,contextIsolation:false,offscreen:true,backgroundThrottling:false}});
     try {
         for (const theme of ${JSON.stringify(themes)}) {
             await win.loadURL("about:blank");
-            const failure = await win.webContents.executeJavaScript("(()=>{const __name=value=>value;try {(" +
+            const failure = await win.webContents.executeJavaScript("(async()=>{const __name=value=>value;try {await (" +
                 ${JSON.stringify(exerciseLayout.toString())} + ")(" +
                 [${JSON.stringify(scripts)},${JSON.stringify(css)},theme].map(value=>JSON.stringify(value)).join(",") +
                 ");} catch(error){return error.stack;}})()");

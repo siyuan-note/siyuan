@@ -178,6 +178,35 @@ body.body--harmony {
     top: var(--android-tablet-cutout-height);
     max-height: calc(100vh - var(--android-tablet-cutout-height));
   }
+
+  .layout-tab-bar[data-android-tablet-tab-strip] {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-anchor: none;
+    clip-path: polygon(evenodd,
+      0 0, var(--android-tablet-tab-gap-left, 50%) 0, var(--android-tablet-tab-gap-left, 50%) 100%, 0 100%, 0 0,
+      var(--android-tablet-tab-gap-right, 50%) 0, 100% 0, 100% 100%, var(--android-tablet-tab-gap-right, 50%) 100%,
+      var(--android-tablet-tab-gap-right, 50%) 0);
+
+    & + .layout-tab-bar--readonly {
+      flex: 0 0 auto;
+      margin-left: 0;
+    }
+
+    &::after {
+      content: "";
+      flex: 0 0 var(--android-tablet-tab-tail, 0px);
+    }
+
+    > .item {
+      max-width: var(--android-tablet-tab-max-width, 186px);
+      transition-property: background-color, color, box-shadow;
+
+      &[data-android-tablet-tab-break] {
+        margin-left: var(--android-tablet-tab-margin-left);
+      }
+    }
+  }
 }
 
 :root[data-harmony-window-controls] .body--harmony {

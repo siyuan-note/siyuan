@@ -4,6 +4,7 @@ import {join} from "node:path";
 import test from "node:test";
 import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
 import type {Tab} from "./Tab";
+import {setAndroidTabletTabStripGap} from "./androidTabletTabStrip";
 
 const loadTabUtil = (headerTop: number, frontend = "desktop-window", platform = "windows") => {
     const source = readFileSync(join(__dirname, "tabUtil.ts"), "utf8");
@@ -70,6 +71,7 @@ const loadTabUtil = (headerTop: number, frontend = "desktop-window", platform = 
     });
     const exports = {} as typeof import("./tabUtil");
     const modules: Record<string, unknown> = {
+        "./androidTabletTabStrip": {setAndroidTabletTabStripGap},
         "./getAll": {getAllWnds: (_layout: unknown, wnds: unknown[]) => wnds.push(item)},
         "../util/functions": {isWindow: () => frontend === "desktop-window"},
     };

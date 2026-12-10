@@ -28,6 +28,7 @@ import {Wnd} from "./Wnd";
 import {requestResponsiveDockLayout} from "./dock/responsive";
 import {cloneSearchConfig} from "../search/config";
 import {fitAndroidTabletTabs, getAndroidTabletTabBounds} from "./androidTabletInsets";
+import {setAndroidTabletTabStripGap} from "./androidTabletTabStrip";
 
 const MIN_TAB_DRAG_WIDTH = 24;
 const tabDragResizeTargets = new Set<HTMLElement>();
@@ -147,7 +148,9 @@ const positionTabHeaders = (wndsTemp: Wnd[], centerRect: DOMRect, toolbarDragEle
         headerElement.style.paddingRight = "";
         (headerElement.lastElementChild as HTMLElement).style.marginRight = "";
         headerElement.style.visibility = "";
-        const tabletBounds = tabletCutout && atTop && getAndroidTabletTabBounds(headerRect, toolbarDragRect);
+        const actions = headerElement.lastElementChild as HTMLElement;
+        const tabletBounds = tabletCutout && atTop &&
+            getAndroidTabletTabBounds(headerRect, toolbarDragRect, parseFloat(getComputedStyle(actions).minWidth) || 71);
         if (tabletBounds) {
             headerElement.style.paddingLeft = Math.max(0, tabletBounds.left - headerRect.left) + "px";
             (headerElement.lastElementChild as HTMLElement).style.marginRight =
@@ -190,6 +193,7 @@ const positionTabHeaders = (wndsTemp: Wnd[], centerRect: DOMRect, toolbarDragEle
                 }
             }
         }
+        setAndroidTabletTabStripGap(item.headersElement, tabletBounds ? tabletBounds.gap : undefined);
 
         if (onlyPadding) {
             return;

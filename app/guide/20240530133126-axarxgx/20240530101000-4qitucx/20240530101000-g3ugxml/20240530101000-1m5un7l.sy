@@ -418,6 +418,20 @@
 			]
 		},
 		{
+			"ID": "20261210215500-r9cw6pb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-r9cw6pb",
+				"updated": "20261210215500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "JPEG XL（.jxl）ファイルをドキュメントにドラッグまたは貼り付けると、画像として挿入できます。インラインプレビューには、Electron 45 以降を使用するデスクトップ版など、JPEG XL に対応するブラウザーまたはシステムの WebView が必要です。"
+				}
+			]
+		},
+		{
 			"ID": "20261021003402-btwcz9x",
 			"Type": "NodeHeading",
 			"Properties": {

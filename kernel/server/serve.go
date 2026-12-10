@@ -1007,6 +1007,8 @@ func assetInlineMediaType(absPath string) string {
 		return "image/x-icon"
 	case ".avif":
 		return "image/avif"
+	case ".jxl":
+		return "image/jxl"
 	case ".heic":
 		return "image/heic"
 	case ".heif":

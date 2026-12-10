@@ -411,6 +411,20 @@
 			]
 		},
 		{
+			"ID": "20261210215500-h4s8f2k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-h4s8f2k",
+				"updated": "20261210215500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Drag or paste a JPEG XL (.jxl) file into a document to insert an image. Inline previews require a browser or system WebView that supports JPEG XL, such as the desktop app with Electron 45 or later."
+				}
+			]
+		},
+		{
 			"ID": "20261021003402-19jkwn2",
 			"Type": "NodeHeading",
 			"Properties": {

@@ -407,6 +407,20 @@
 			]
 		},
 		{
+			"ID": "20261210215500-v2z7a4h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-v2z7a4h",
+				"updated": "20261210215500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "將 JPEG XL（.jxl）檔案拖曳或貼到文件中即可插入圖片。行內預覽需要瀏覽器或系統 WebView 支援 JPEG XL，例如使用 Electron 45 或更新版本的思源桌面端。"
+				}
+			]
+		},
+		{
 			"ID": "20261021003402-8jtd6hy",
 			"Type": "NodeHeading",
 			"Properties": {

@@ -2839,6 +2839,7 @@ func (r *ValueRollup) calcContents(calc *RollupCalc, destKey *Key) {
 		}
 		r.Contents = []*Value{{Type: KeyTypeNumber, Number: NewFormattedValueNumber(sum.float64(), destKey.NumberFormat)}}
 	case CalcOperatorAverage:
+		r.Contents = nonEmptyValues(r.Contents)
 		var sum decimalSum
 		count := 0
 		for _, v := range r.Contents {
@@ -2856,6 +2857,7 @@ func (r *ValueRollup) calcContents(calc *RollupCalc, destKey *Key) {
 			r.Contents = []*Value{{Type: KeyTypeNumber, Number: NewFormattedValueNumber(sum.average(count), destKey.NumberFormat)}}
 		}
 	case CalcOperatorMedian:
+		r.Contents = nonEmptyValues(r.Contents)
 		var numbers []float64
 		for _, v := range r.Contents {
 			if KeyTypeNumber == v.Type && nil != v.Number && v.Number.IsNotEmpty {
@@ -2875,6 +2877,7 @@ func (r *ValueRollup) calcContents(calc *RollupCalc, destKey *Key) {
 			}
 		}
 	case CalcOperatorMin:
+		r.Contents = nonEmptyValues(r.Contents)
 		minVal := math.MaxFloat64
 		for _, v := range r.Contents {
 			if KeyTypeNumber == v.Type && nil != v.Number && v.Number.IsNotEmpty {
@@ -2893,6 +2896,7 @@ func (r *ValueRollup) calcContents(calc *RollupCalc, destKey *Key) {
 			r.Contents = []*Value{{Type: KeyTypeNumber, Number: NewFormattedValueNumber(minVal, destKey.NumberFormat)}}
 		}
 	case CalcOperatorMax:
+		r.Contents = nonEmptyValues(r.Contents)
 		maxVal := -math.MaxFloat64
 		for _, v := range r.Contents {
 			if KeyTypeNumber == v.Type && nil != v.Number && v.Number.IsNotEmpty {
@@ -2911,6 +2915,7 @@ func (r *ValueRollup) calcContents(calc *RollupCalc, destKey *Key) {
 			r.Contents = []*Value{{Type: KeyTypeNumber, Number: NewFormattedValueNumber(maxVal, destKey.NumberFormat)}}
 		}
 	case CalcOperatorRange:
+		r.Contents = nonEmptyValues(r.Contents)
 		if 2 > len(r.Contents) {
 			return
 		}

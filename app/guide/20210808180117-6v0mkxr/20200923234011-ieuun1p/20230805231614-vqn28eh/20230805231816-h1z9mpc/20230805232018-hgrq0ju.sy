@@ -662,7 +662,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": sync to a specified local directory"
+									"Data": ": sync to a specified local directory. On macOS, when using a locally mounted exFAT volume, choose a sync directory dedicated to SiYuan and keep other apps from writing to it"
 								}
 							]
 						}

@@ -374,7 +374,8 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
     }).outputText;
     const counter = runInNewContext(counterSource + "\nexports;", {exports: {}, require: () => ({escapeAttr}),
         window: {siyuan: {languages: {flashcardSessionProgress: "Review progress"}}}});
-    const render = loadSurface({...breadcrumbGlobals, flashcardSessionTitle: () => '<span class="fn__ellipsis">闪卡</span>',
+    const flashcardSessionTitle = loadSurface(breadcrumbGlobals, "flashcardSessionTitle");
+    const render = loadSurface({...breadcrumbGlobals, flashcardSessionTitle,
         flashcardV2ReviewCounterHTML: counter.flashcardV2ReviewCounterHTML,
         window: {speechSynthesis: {}, siyuan: {languages: JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"))}}}, "sessionContent");
     const css = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
@@ -422,6 +423,10 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 reference.remove();
                 if (header.getBoundingClientRect().height !== documentToolbarHeight) {
                     throw Error("Review toolbar differs in height from document toolbar");
+                }
+                const title = header.querySelector<HTMLElement>(".toolbar__title .fn__ellipsis");
+                if (title.scrollWidth > title.clientWidth) {
+                    throw Error("Flashcard title is clipped at " + width + " px");
                 }
                 bound.destroy();
             } else {

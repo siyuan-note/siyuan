@@ -95,6 +95,17 @@
     }
   }
 
+  @container flashcard-review (max-width: 340px) {
+    .card__v2-session-header {
+      padding-inline: 2px;
+
+      .block__logoicon {
+        margin-inline: 0 2px;
+        padding: 0;
+      }
+    }
+  }
+
   .card__v2-session-meta {
     align-items: center;
 
